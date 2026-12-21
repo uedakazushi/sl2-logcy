@@ -25,7 +25,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月22日\quad v0.5（研究草稿）}
+\date{2026年12月22日\quad v0.6（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -175,7 +175,9 @@ $E$ 型では全空間の同型も有限個である。$D_r$ 型（$r\ge5$）で
 第\ref{sec:axes}節では二列の $A$ 型の周囲の座標環を二曲線から復元し、
 第\ref{sec:binomial}節では一般点上で底の変換が無限に残る場合のアフィン化を分類する。
 従って可約値のない輪型では全空間の同型が許す底の変換はいつでも有限個である。
-輪型全体の分類、特に別の表示での $D_r$ ($r\ge5$) や $E$ 型の実現は未解決である。
+定理\ref{th:constant}では $D_r$ 型（$r\ge5$）で二重切断の分岐値が有限部分で
+衝突しないとき奇数階を排除し、偶数階を一つの標準形と $D_6$ の例外に絞る。
+輪型全体の分類、特に残る $D_r$ ($r\ge5$) や $E$ 型の実現は未解決である。
 
 \subsection{先行研究との関係}
 Poloni \cite[Theorem 1.1(2), §3]{Poloni} は $\A^n$ ($n\ge3$) で
@@ -263,6 +265,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/quartic}
 \input{sections/axes}
 \input{sections/binomial}
+\input{sections/constant}
 
 \bibliographystyle{alpha}
 \bibliography{references}

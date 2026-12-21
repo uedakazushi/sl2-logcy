@@ -1,4 +1,4 @@
-"""Symbolic identities and finite integer checks for sections 18–19 and 26–27 (v0.5)."""
+"""Symbolic identities and finite integer checks for sections 18–19, 26–27 and 30 (v0.6)."""
 from itertools import product
 
 from sympy import cancel, expand, symbols
@@ -61,3 +61,15 @@ for M, A, B in product((-3, 0, 1, 3), range(3), range(3)):
     assert disc.LC() == 16*(4-M**2)**2
     samples += 1
 print(f"Conic determinant and square completion OK, {samples} quartic discriminants OK")
+
+# Section 30. Split coordinate on the conic and the surviving even models.
+lam = symbols("lambda")
+theta = lam-1/lam
+coord = theta*(y+lam*z)+d-lam*b
+norm = coord*coord.subs(lam, 1/lam)
+conic = y**2+x*y*z+z**2-b*y-d*z
+assert cancel(norm-(b**2+d**2-x*b*d-(x**2-4)*conic).subs(x, lam+1/lam)) == 0
+for n in range(3, 9):
+    model = (t+x**n)**2+(x**2-4)*(x**2-1)
+    assert Poly(discriminant(model, x), t).degree() == 2*n+2
+print("Split norm and six even-model discriminant degrees OK")
