@@ -1,0 +1,87 @@
+% !TeX root = ../sl2-logcy.tex
+\section{二つの端の非対称性と同型の延長}\label{sec:ends}
+
+楕円型では、$G$ のコホモロジーを使うと、定理\ref{th:elliptic}の二つの鎖が
+独立でないことが分かる。鎖ごとの $M$ に添字 $0,\infty$ を付ける。
+
+\begin{theorem}\label{th:ends}
+定理\ref{th:elliptic}の仮定の下で
+\[
+ d=4,\qquad M_0=1,\qquad M_\infty=2
+\]
+である。零の末端は次数四の del Pezzo 曲面で、そこから隣接する楕円曲線を除いた
+開部分が $D$ に同型である。特に $D$ は滑らかである。
+無限遠の末端は $\mathbb P^1\times\mathbb P^1$ である。
+この型の二つの開部分の間の任意の同型 $\varphi:U\to U'$ は、
+$\varphi^* f'=\kappa f$（$\kappa\in\C^*$）を満たし、$G$ の自己同型に一意に延びる。
+\end{theorem}
+
+\subsection{境界の曲面の数と Picard 数}
+\begin{proof}[定理\ref{th:ends}の次数と滑らかさの証明]
+定理\ref{th:filling}の模型で $\ord_D=\ord_{V_i}$ とする。
+$Y$ から零の鎖の $V_i$ を除く全ての境界成分を取り去った開集合を $G'$ と書く。
+同定理より、$i=r$ なら $G'\simeq G$、$i<r$ なら $G'\simeq G\setminus\{p\}$ である。
+$Y\setminus G'$ の成分数を $n$ とし、交叉グラフの連結成分数を $c$ と置く。
+これは前者で $c=1$、後者で $c=2$ である。
+$\operatorname{Pic}(G')=0,\ \Gamma(G',\mathcal O)^*=\C^*$ より、
+局所化列から $\operatorname{Pic}(Y)$ はこれら $n$ 成分の類を基底に持つ。
+
+コンパクト台 Hodge--Deligne 多項式
+\[
+ e(T)=\sum_{k,p,q}(-1)^k h^{p,q}(H_c^k(T,\Q))u^pv^q
+\]
+の $uv$ の係数を比較する。ここで $h^{p,q}$ は重さ $p+q$ の次数部分の Hodge 数である。
+開閉加法性 \cite[§§8.2--8.3]{DeligneIII} を使い、$L=uv$ と置く。
+$Y$ は滑らかで射影的かつ有理的だから、この係数は $h^{1,1}(Y)=n$ である。
+一方、$G$ は第一列によって $\A^2\setminus\{0\}$ 上の局所自明な $\A^1$ 束だから
+$e(G)=L^3-L$ であり、$G'$ の係数も $-1$ である。
+各境界面 $V$ は有理曲面または線織面だから、係数は Picard 数 $\rho(V)$ である。
+交曲線は $n-c$ 本で全て係数一、三重交叉はない。従って
+\[
+ n=-1+\sum_{V\subset Y\setminus G'}\rho(V)-(n-c).
+\]
+$H$ と中間の各面の Picard 数は二、重複度 $M$ の末端では
+Noether の公式により $10-Md$ である。$i<r$ の場合、零の末端は
+射影平面なので、その $\rho(V)-2=-1$ は $c$ の増分と相殺する。
+従ってどちらの場合にも無限遠の末端の Picard 数が二、すなわち
+\begin{equation}\label{eq:infty-degree}
+ M_\infty d=8
+\end{equation}
+となる。
+
+$d=8$ は不可能である。実際、$K=\C(f)$ 上の射影一般ファイバーの Picard 群は
+$H$ の制限すなわち反標準類で生成される。任意の因子を $Y$ に閉包し、
+$\operatorname{Pic}(Y)$ が境界成分で生成されることを使えばよい。
+次数八の del Pezzo 曲面は代数閉包上で $\mathbb F_1$ または
+$\mathbb P^1\times\mathbb P^1$ である。
+前者なら唯一の $(-1)$ 曲線が $K$ 上に降下し、反標準次数一だから矛盾する。
+後者では $\mathcal O(1,1)$ の類は反標準類の一意な半分なので Galois 不変である。
+しかも $H$ が積であることから、境界に $K$ 有理点がある。
+この点で束を自明化すると、各 Galois 共役からの同型が自明化を保つという条件で
+一意になる。射影幾何整な曲面上の単元は定数だけだからである。
+一意性よりコサイクル条件が従うのでこの束は $K$ 上に降下し、やはり生成性に反する。
+
+以上と \eqref{eq:elliptic-degrees} から $M_\infty=2,d=4$ で、
+無限遠の末端は $\mathbb P^1\times\mathbb P^1$ である。
+定理\ref{th:filling}の $i<r$ なら $d=3$ という結論と両立しないので、
+$i=r$ かつ $M_0=1$ となり、同定理から $D$ の記述を得る。
+\end{proof}
+
+\subsection{開部分から回復する付値}
+\begin{proof}[定理\ref{th:ends}の同型に関する主張の証明]
+$\eta$ の定数倍を除いた類は $U$ の内在的なものである。実際、別の厳密な対から
+来る体積形式も全ての因子的付値において極が高々一位なので、
+$Y$ 上で $K_Y+\partial Y$ の大域切断を定める。ここで $\partial Y=Y\setminus U$ である。
+$\eta$ が一位の極を持ち、剰余体が有理曲面の函数体である因子的付値はちょうど
+二つの末端である。実際、定理\ref{th:filling}の冒頭と同様、中心は境界成分または
+交曲線である。交曲線を支配する曲面は楕円曲線への優勢な有理写像を持ち、有理的でない。
+境界成分が中心なら付値はその成分のものに一致し、有理曲面は末端だけである。
+
+この二つの付値で $f$ の位数は順序を除いて $1,-2$ である。
+同型はこれらの付値を保ち、単元群から $\varphi^*f'=\kappa f^{\pm1}$ であるから、
+指数は $+1$ に限られ、$\ord_D$ は $\ord_{D'}$ に対応する。ゆえに
+\[
+ \C[G]=\{a\in\Gamma(U,\mathcal O):\ord_D(a)\ge0\}
+\]
+により、同型は $G$ の自己同型に延びる。一意性は稠密性から従う。
+\end{proof}

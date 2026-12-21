@@ -1,0 +1,139 @@
+% !TeX root = ../sl2-logcy.tex
+\section{楕円曲線を無限遠に持つ二次式の分類}\label{sec:quadrics}
+この節では $G=\{x^{\mathsf t}x=1\}\subset\A^4$ の表示を使う。
+無限遠の二次曲面を滑らかな曲線で切る二次式を考える。
+直交変換で二次部を対角化し、定数項を $x^{\mathsf t}x$ の倍数に置き換えると
+\begin{equation}\label{eq:ell-quad}
+ f(x)=x^{\mathsf t}A x+\mu^{\mathsf t}x,\qquad
+ A=\operatorname{diag}(\alpha_1,\ldots,\alpha_4),\qquad
+ \alpha_i\ne\alpha_j\quad(i\ne j)
+\end{equation}
+となる。例えば $\sum_i\lambda_i x_i^2+\sum_i\mu_i x_i+c$ なら $\alpha_i=\lambda_i+c$ である。
+異なる固有値という条件と無限遠の滑らかさの同値は下で確認する。
+$D_f=(f=0)\subset G$、$X_f=G\setminus D_f$ と書く。
+
+\begin{theorem}\label{th:quadrics}
+式\eqref{eq:ell-quad}の全ての係数について次が成り立つ。
+\begin{enumerate}
+\item $D_f$ は被約既約である。$U\subset X_f$ が開で
+$\operatorname{codim}_{X_f}(X_f\setminus U)\ge2$ のとき、$U$ が厳密な log CY であるための
+必要十分条件は $U=X_f$ かつ $D_f$ が滑らかなことである。
+滑らかさは次の五次多項式が重根を持たないことと同値である。
+\[
+ \Delta_f(T)=T\prod_{i=1}^4(\alpha_i-T)
+ -\frac14\sum_{i=1}^4\mu_i^2\prod_{j\ne i}(\alpha_j-T).
+\]
+\item $X_f\to X_{f'}$ の任意の同型は、ある $\kappa\in\C^*$ に対して
+$f'(Rx)=\kappa f(x)$ を満たす直交変換 $R\in\operatorname{O}_4(\C)$ の制限であり、
+この延長は一意である。この主張には $D_f,D_{f'}$ の滑らかさは不要である。
+\item 従って完全不変量は四組の順序なしのデータ
+\[
+ \big\{(\alpha_i,\mu_i^2):1\le i\le4\big\}
+ \quad\text{を}\quad
+ (\alpha,\beta)\longmapsto(\kappa\alpha,\kappa^2\beta)
+ \quad\text{で割ったもの}
+\]
+である。全ての組に同一の $\kappa$ を用いる。
+\end{enumerate}
+\end{theorem}
+
+\subsection{二次式の鉛筆と特異ファイバー}
+同次座標を $[x:h]$ とし、
+\[
+ Q_0=x^{\mathsf t}x-h^2,\qquad
+ P_t=x^{\mathsf t}A x+h\mu^{\mathsf t}x-th^2,\qquad
+ \bar S_t=\{Q_0=P_t=0\}\subset\mathbb P^4
+\]
+と置く。射影三次元二次曲面 $\bar G=(Q_0=0)$ の中で
+$\bar S_t$ は $f=t$ の閉包であり、無限遠は
+$E=\{x^{\mathsf t}x=x^{\mathsf t}A x=0\}\subset\mathbb P^3$ である。
+
+非退化対称形式 $J$ と対称形式 $M$ の交わりが余次元二のとき、
+交わりが特異であることは $J^{-1}M$ に $J$ 等方的な固有ベクトルがあることと同値である。
+これは勾配の従属条件である。そのような固有ベクトルがあるのは
+$\det(M-TJ)$ に重根があるときに限る。実際、異なる一般固有空間は直交し、
+単純固有値の固有直線は非退化である。重複固有値では固有空間が二次元以上なら
+複素数体上で等方的な元を持ち、長さ二以上の Jordan 鎖があれば
+その先頭の固有ベクトルは自己共役性から自身と直交する。
+従って無限遠が滑らかなら二次部の固有値は相異なり、直交基底で対角化できる。
+また $\bar S_0$ については $\det(P_0-TQ_0)$ を行列式の意味で計算すると $\Delta_f(T)$ を得る。
+
+$E$ は滑らかな連結な二次式二つの完全交叉で、随伴により種数一である。
+$\bar S_t$ は $E$ に沿って滑らかで、$h=0$ と横断する。
+各既約成分が豊富な超平面と交わるため、$E$ の既約性とその近くでの滑らかさから
+$\bar S_t$ も既約である。完全交叉ゆえ被約でもある。
+その特異集合は射影的かつアフィンなので有限であり、$\bar S_t$ は正規である。
+一般の $t$ では滑らかであり、随伴により次数四の del Pezzo 曲面となる。
+従って定理\ref{th:holes}で除かれた曲線を考慮しても、
+一般ファイバーの交叉形式の根基の階数は二であり、厳密な log CY の場合は定理\ref{th:elliptic}の楕円境界型になる。
+$D_f$ が滑らかなら $\bar G$ の二次切断 $\bar S_0$ と超平面切断 $h=0$ の和は
+SNC 反標準因子なので $X_f$ は厳密な log CY である。
+
+逆に $U$ が厳密なら、定理\ref{th:elliptic}と定理\ref{th:ends}より
+$U=X_f$ で $D_f$ は滑らかである。これで第一項を得た。
+
+\subsection{開多様体の同型の延長}
+\begin{proof}[定理\ref{th:quadrics}の第二項と第三項の証明]
+同型 $X_f\to X_{f'}$ は単元群から底の同型
+$t'=\kappa t^{\pm1}$ を誘導する。$K=\C(t)$ としてこの同型を用いて底を同一視する。
+一般ファイバーの同型は $K$ 上の射影対
+$(\bar S_t,E)\to(\bar S'_{t'},E')$ の同型に一意に延長する。
+実際、代数閉包上で双有理写像の共通解消を取り、開部分を変更しないようにする。
+境界で非有理な曲線は楕円曲線の狭義変換のみで、両射はそれ以外の境界曲線を全て収縮する。
+従って同じ曲線を収縮し、正規性と連結ファイバー性により互いの射を経由する。
+延長の一意性から $K$ に降下する。
+
+反標準埋め込みは完全線形系で与えられる。実際、二次式二つの完全交叉の Koszul 分解から、
+一次式の制限が反標準束の全切断を与え、消える二次式は $Q_0,P_t$ の張る空間になる。
+また $E$ が張る超平面は $h=0$ である。従って同型は $h=1$ で
+$x\mapsto M(t)x+v(t)$ と書ける。
+無限遠で $\mathbb P(M(t))$ は固定された二つの偏極楕円曲線の同型を与える。
+これらの射影同型は有限個である。実際、原点を保つ自己同型は有限個であり、
+次数四の偏極を保つ平行移動は四等分点によるものに限られ、
+射影変換の制限は非退化な曲線上で忠実である。
+従って $M(t)=r(t)M$ と書け、$r(t)\in K^*$、$M\in\operatorname{GL}_4(\C)$ である。
+
+無限遠の二次式を比較し、定数 $a,b$ で $M^{\mathsf t}M=aI+bA$ と書く。
+$Q_0$ の引き戻しは二次部から $r^2(aQ_0+bP_t)$ と決まる。一次項と定数項を比較すれば
+\[
+ 2rM^{\mathsf t}v=r^2b\mu,\qquad
+ v=rV,\quad V=\tfrac b2 (M^{\mathsf t})^{-1}\mu,\qquad
+ r^2(V^{\mathsf t}V+a+bt)=1 .
+\]
+$b\ne0$ なら最後の式の括弧内は単純零を持ち、$K$ の平方にならない。
+従って $b=0$、$v=0$、$r$ は定数で $R=rM$ は直交変換となる。
+同様に $P'_{t'}$ の引き戻しを二次部から $d Q_0+e P_t$ と書くと、
+$d,e$ は定数で $e\ne0$ である。定数項は $t'=d+et$ を与え、
+$t'=\kappa t^{\pm1}$ との比較から $d=0,\ e=\kappa$ である。
+以上の等式は函数体上の一般ファイバーで得たので $X_f$ 全体で成り立つ。
+
+$R^{\mathsf t}A'R=\kappa A$ で固有値は相異なるから、
+$R e_i=\varepsilon_i e_{\sigma(i)}$ ($\varepsilon_i=\pm1$) である。
+残る条件は
+\[
+ \alpha'_{\sigma(i)}=\kappa\alpha_i,\qquad
+ \varepsilon_i\mu'_{\sigma(i)}=\kappa\mu_i .
+\]
+後者を満たす符号が存在する条件は $(\mu'_{\sigma(i)})^2=\kappa^2\mu_i^2$ である。
+逆にこれらを満たせばこの直交変換が同型を与える。
+\end{proof}
+
+\begin{corollary}\label{cor:quad-aut}
+$I_0=\{i:\mu_i=0\}$ とし、定理\ref{th:quadrics}の四組を保つ倍率の群を
+$H_f\subset\C^*$ とする。このとき
+\[
+ \operatorname{Aut}(X_f)\simeq\{\pm1\}^{I_0}\rtimes H_f .
+\]
+$H_f$ は有限巡回群で、その作用は添字の置換である。
+厳密な log CY を与える同型類のパラメータ空間は
+$\mathbb P(1,1,1,1,2,2,2,2)$ の開部分の対称群 $\mathfrak S_4$ による商であり、
+次元は七、一般の自己同型群は自明である。
+\end{corollary}
+\begin{proof}
+非零の固有値があり、倍率から置換が一意に決まるので $H_f$ は有限である。
+$I_0$ では符号を $+1$ とし、それ以外では上の式で決めると群準同型の切断が得られる。
+重み一の四座標を $\alpha_i$、重み二の四座標を $\mu_i^2$ とすれば、
+除く条件は $\alpha_i$ の一致と $\Delta_f$ の重根である。開部分は
+$\mu=0$ で四つの相異なる非零の $\alpha_i$ を選べば空でない。
+一般には $\mu_i$ は全て非零で、固有値の集合を保つ倍率も $1$ のみである。
+\end{proof}
