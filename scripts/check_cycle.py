@@ -1,4 +1,4 @@
-"""Symbolic identities and finite integer checks for sections 18–19 (v0.4)."""
+"""Symbolic identities and finite integer checks for sections 18–19 and 26–27 (v0.5)."""
 from itertools import product
 
 from sympy import cancel, expand, symbols
@@ -38,3 +38,26 @@ for k, a in product(range(2, 11), range(1, 11)):
             assert (a*(k-1)-1)*twice_i >= d*(2*h+n)*(k-1)
             count += 1
 print(f"Fricke and nodal identities OK, {count} slope checks OK")
+
+# Sections 26–27. The conic determinant, the two square values, and
+# completing a polynomial with two pairs of close roots.
+from sympy import Matrix, Poly, discriminant
+a, b, c, d, p = symbols("a b c d p")
+form = Matrix([[2, x, -b], [x, 2, -c], [-b, -c, 2*(p*x**2-a*x-d)]])
+quartic = (x**2-4)*(p*x**2-a*x-d)+b**2+c**2-x*b*c
+assert expand(form.det()+2*quartic) == 0
+for e in (-1, 1):
+    assert expand(quartic.subs(x, 2*e)-(b-e*c)**2) == 0
+w1, w2 = symbols("w1 w2")
+g = (x-u)*(x-v)-(w1**2+w2**2)/2
+pair = ((x-u)**2-w1**2)*((x-v)**2-w2**2)
+assert Poly(expand(pair-g**2), x).degree() == 1
+# The standard pencils with one linear coefficient, all with m^2 != 4.
+samples = 0
+for M, A, B in product((-3, 0, 1, 3), range(3), range(3)):
+    model = quartic.subs({p: 1, a: A, b: B, c: t+1, d: 2-M*t})
+    disc = Poly(discriminant(model, x), t)
+    assert disc.degree() == 6
+    assert disc.LC() == 16*(4-M**2)**2
+    samples += 1
+print(f"Conic determinant and square completion OK, {samples} quartic discriminants OK")

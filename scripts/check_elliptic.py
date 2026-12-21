@@ -1,4 +1,4 @@
-"""Exact, finite checks for the elliptic case, sections 11–14 (v0.4)."""
+"""Exact, finite checks for the elliptic case, sections 11–14 (v0.5)."""
 from itertools import product
 
 import sympy as sp

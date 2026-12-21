@@ -1,0 +1,142 @@
+% !TeX root = ../sl2-logcy.tex
+\section{境界面の Euler 数と無限遠の不変部分}\label{sec:charge}
+
+単元階数一の輪型で $f:G\to\A^1$ に可約値がないとする。
+定理\ref{th:reducible}により一般点上の曲面は二列の $A$ 型か $D,E$ 型である。
+$D=(f=0)\subset G$ とし、$h$ をアフィン化 $X=G\setminus D$ から
+$U$ を得るときに除く直線の本数とする。定理\ref{th:positive}より $D,E$ 型なら $h=0$ である。
+
+定理\ref{th:structure}の射 $g:Y\to\mathbb P^1$ を取り、境界を $B=\sum_i B_i$ とする。
+$B_i^\circ$ は $B_i$ から他の境界成分を除いた開集合とする。
+$s=0,\infty$ について
+\[
+ q_s=\sum_{g(B_i)=s}\chi_c(B_i^\circ),\qquad
+ q_H=\sum_{B_i\ \text{水平}}\chi_c(B_i^\circ)
+\]
+と書く。一般の開ファイバー $S$ の $H_2(S,\Q)$ とその根基 $\Q\tau$ による商
+$L_{\Q}$ における各 $s\in\mathbb P^1$ のモノドロミーをともに $T_s$ とする。
+$r_s=\dim L_{\Q}^{T_s}$ とし、$H_2(S,\Q)$ 上で $T_s$ が有限位数なら
+$\epsilon_s=0$、無限位数なら $\epsilon_s=1$ とする。
+以下 $b^j_c$ は有理係数のコンパクト台 Betti 数である。
+有限の各 $s$ で $D_s=f^{-1}(s)\subset G$ とし、次の数を考える。
+\[
+ \delta_s=\dim H_2(S,\Q)^{T_s}-b_c^2(D_s),\qquad
+ e_s=b_c^3(D_s).
+\]
+
+\begin{theorem}\label{th:charge}
+$q_s=r_s+2$ である。$q_H$ は各水平成分の $\Gm$ 上のファイバーに現れる
+節点の総数である。各 $\delta_s$ は非負であり、
+\begin{equation}\label{eq:charge-defects}
+ 2=r_\infty+\sum_{s\in\C}(\epsilon_s+\delta_s+e_s),\qquad
+ q_H-h=\sum_{s\in\C^*}(\epsilon_s+\delta_s+e_s)\ge0 .
+\end{equation}
+また次が成り立つ。
+\begin{equation}\label{eq:charge}
+ \chi_c(D)=r_0+r_\infty+q_H-h,\qquad
+ r_\infty+q_H+\epsilon_0+b_c^3(D)\le 2+h.
+\end{equation}
+これより $r_\infty\le 2$ である。$D,E$ 型で等号なら
+水平成分の制限は $\Gm$ 上滑らかで、$T_0$ は $H_2(S,\Q)$ 上でも有限位数である。
+\end{theorem}
+
+\subsection{垂直成分と水平成分}
+一般の射影ファイバー上の境界成分の類は有理係数で一次独立である。
+実際、第\ref{sec:recognition}節の二列の模型では二本の無限遠の辺に加え、
+他の二辺の類はそれぞれの列の例外類で区別できる。$D,E$ 型では二成分境界の
+交叉行列が非退化である。節点のブローアップは独立性を保つ。
+これらの議論は幾何的一般点上で適用でき、一般の複素ファイバーでは
+定理\ref{th:structure}の証明で見たように成分の張る空間に豊富類があるため、
+同じ非退化な交叉行列を使える。よって同定理の相対ホモロジー列の交点数写像は
+有理係数で全射で、$H_1(S,\Q)=0$ である。
+
+$s$ での交代トレース \eqref{eq:local-trace} を $T_s|_{L_\Q}$ の位数と全重複度の
+公倍数を周期として平均する。右辺では重複度 $m_i$ の係数の平均が一である。
+左辺では $H_0$ と根基が各一、商が $r_s$ を寄与する。
+従って $q_s=2+r_s$ となる。
+
+水平成分 $H$ から底への射は一般ファイバーが射影直線であり、
+補題\ref{lem:split-cycle}の二本の水平辺が互いに交わらない切断を与える。
+実際、$\Gm$ 上の三重点は対数標準性に反し、両端では垂直成分も通るので
+水平な三成分は交われない。水平二成分の交線が垂直となることも、
+有限非零値では対数標準性に、両端では SNC 性に反する。
+この射は平坦で Stein 分解からファイバーは連結である。
+$\Gm$ 上のファイバーは第\ref{sec:holes}節の随伴の議論により被約で節点しか持たず、
+算術種数零なので滑らかな有理曲線の木である。
+節点が $k$ 個なら Euler 数は $2+k$ であり、二切断を除いて $k$ となる。
+従って $\chi_c(H^\circ)$ はこれらの $k$ の和である。
+また $H$ は一般点上で切断を持つ種数零の曲線を与えるので有理曲面である。
+
+\subsection{全境界の寄与}
+境界成分、二成分の交線の連結成分、三重点の総数をそれぞれ $n,e,p$ とする。
+垂直成分は有理曲面で、それを含む辺は有理曲線である（補題\ref{lem:split-cycle}）。
+水平なものも上で有理性を見た。任意の辺上の三重点は随伴公式から二点なので
+$2e=3p$ である。また $K_Y+B\sim0$ と $Y$ の有理性より
+\[
+ n-e+p=\chi(\mathcal O_B)=\chi(\mathcal O_Y)-\chi(\mathcal O_Y(K_Y))=2 .
+\]
+最初の等号では SNC 因子の構造層の交代和を用いた。従って $e=3n-6$ である。
+
+$B_i$ に属する辺数を $d_i$ とすれば、同じ数の三重点がその上にあるので
+\[
+ q_i:=\chi_c(B_i^\circ)=2+\rho(B_i)-d_i,\qquad \sum_i d_i=2e.
+\]
+一方、$\operatorname{Pic}(U)=0$ と単元階数一から $\rho(Y)=n-1$ である。
+定理\ref{th:parabolic}の $H^3(Y,\Q)=0$ を用い、
+第\ref{sec:ends}節の Hodge--Deligne 多項式をここでは $E(-)$、
+$\mathbb L=uv$ と書く。加法性と双対性から
+\[
+ \begin{aligned}
+ E(U)&=E(Y)-\sum_i E(B_i)+e(1+\mathbb L)-p\\
+     &=\mathbb L^3-\mathbb L^2+
+        \bigl(n-1-\textstyle\sum_i\rho(B_i)+e\bigr)\mathbb L-1\\
+     &=\mathbb L^3-\mathbb L^2+
+        (5-q_0-q_\infty-q_H)\mathbb L-1 .
+ \end{aligned}
+\]
+$E(G)=\mathbb L^3-\mathbb L$ と定理\ref{th:lines}から
+$E(D)=E(G)-E(U)-h\mathbb L$ である。$\mathbb L=1$ と置けば
+式\eqref{eq:charge}の等式を得る。
+
+\subsection{アフィンなファイバーからの制限}
+ここでは $U$ 上の単元を $G$ 全体に戻した射 $f$ を使う。
+$D_t=f^{-1}(t)$ と置く。$G$ と $G\setminus D_t$ はともに滑らかなアフィン
+三次元多様体であるから、開閉完全列より $H_c^j(D_t,\Q)=0$ ($j<2$) である。
+従ってコンパクト台の基底変換と Leray スペクトル系列から
+\[
+ H_c^0(\A^1,R^2 f_!\Q)=H_c^2(G,\Q)=0
+\]
+となる。特に $R^2 f_!\Q$ は一点に台を持つ非零切断を持たない。
+任意の有限な $s$ の小円板上で穴あき円板への制限の直像と比較すると、
+核は $s$ に台を持つので
+\[
+ H_c^2(D_s,\Q)\ \lhook\joinrel\longrightarrow\
+ H_c^2(S,\Q)^{T_s}\simeq H_2(S,\Q)^{T_s}
+\]
+を得る。最後は向きを保つモノドロミーと可換な Poincaré 双対性である。これで $\delta_s\ge0$ を得る。
+
+右辺の次元は $1+r_s-\epsilon_s$ である。実際、境界の分裂から補題\ref{lem:node-period}と同じく、
+どの $s$ でも $T_s$ は $\tau$ を固定する。商の不変元を持ち上げて
+$T_s-1$ を作用させると根基への線形写像が定まる。この写像が零なら
+商での作用の位数を $N$ として、任意の元の $T_s$ による $N$ 項の和が
+商の不変元を持ち上げるので $T_s^N-1=0$ となる。
+逆に有限位数なら平均して不変な持ち上げを取れる。
+従って全ての有限値で $D_s$ の既約性により
+\[
+ \chi_c(D_s)=1+b_c^2(D_s)-b_c^3(D_s)
+            =2+r_s-\epsilon_s-\delta_s-e_s
+\]
+である。$s=0$ として先の $\chi_c(D)$ の等式と比較すれば
+$r_\infty+q_H-h+\epsilon_0+\delta_0+e_0=2$ である。
+
+最後に $l=\dim L_\Q$ と書く。一般の $D_s$ の Euler 数は $2+l$ であり、
+$\epsilon_s,\delta_s,e_s,l-r_s$ は有限個の点を除いて全て零である。
+$\chi_c(G)=0$ と $\chi_c(\A^1)=1$ より
+\[
+ 2+l=\sum_{s\in\C}\bigl(2+l-\chi_c(D_s)\bigr)
+    =\sum_{s\in\C}(l-r_s)+\sum_{s\in\C}(\epsilon_s+\delta_s+e_s).
+\]
+定理\ref{th:parabolic}で全基底にわたる $l-r_s$ の和は $2l$ であり、
+有限値だけの和は $l+r_\infty$ になる。この二式から
+式\eqref{eq:charge-defects}の第一式を得る。先に零ファイバーで得た式との差を取れば
+第二式も従い、定理\ref{th:charge}が証明された。

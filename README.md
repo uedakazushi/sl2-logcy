@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-22 / v0.4　研究草稿
+2026-12-22 / v0.5　研究草稿
 
 [研究方針](00_research_plan.md)から再開する。[主原稿](papers/sl2-logcy.tex)と[研究ノート](01_research_notes.md)をこのリポジトリの main で管理する。
 
@@ -12,7 +12,10 @@
 - [第17節](papers/sections/reducible.tex)で可約ファイバーがある全ての場合を扱う。二つなら可約値の比を反転で割ったものが完全不変量。一つなら平面内の $\mathbb C^*$ の埋め込みを用いて厳密性・同型・追加で除ける直線を判定する。抽象データからの実現には周囲の三次元多様体 $G_F$ が $G$ と同型という条件が残る。
 - [第18節](papers/sections/fricke.tex)と[第19節](papers/sections/nodal.tex)で、無限遠に沿って零因子の射影閉包が滑らかな二次式を比較する。無限遠が横断する滑らかな二円錐曲線なら $D_4$ 型の五次元族を Fricke 方程式で分類できる。既約一節点曲線なら $D_5$ 型の一般曲面を持つが、どの射影 SNC 模型でも厳密性は実現できない。この障害は任意の $r\ge5$ について $D_r$ 型の一族に及ぶ。
 - [第20節](papers/sections/base.tex)で、可約値がない輪型について、単元の取り替え $t'=\kappa t^{\pm1}$ が一般点上で有限個に限られることを示す。例外は二列の $A$ 型のうち両方の方程式が二項式で係数が単項式になる場合である。
-- [第21節](papers/sections/ruling.tex)と合わせると、$E$ 型の同型候補は有限個で、$D_r$ 型（$r\ge5$）では有限個の系列ごとに一つの整数の等式と合同に帰着する。後者の自己同型群は有限または有限指数の無限巡回部分群を持つ。これらの型そのものの実現・非存在は未解決である。
+- [第21節](papers/sections/ruling.tex)と合わせると、$E$ 型の同型候補は有限個で、$D_r$ 型（$r\ge5$）では各系列の回転指数の解が空、一点、全整数のいずれかに限られる。後者の自己同型群の有限性は二重切断の係数の零点で判定できる。これらの型そのものの実現・非存在は未解決である。
+- [第22節](papers/sections/parabolic.tex)・[第23節](papers/sections/charge.tex)・[第24節](papers/sections/signed.tex)で三次コホモロジーの消滅から各局所モノドロミーの階数の和を求め、無限遠の固定部分と両端の符号付き置換を制限する。
+- **[定理27.1](papers/sections/quartic.tex)で $D_4$ 型の全体が第18節の五次元族に一致することを示す。** [第25–26節](papers/sections/words.tex)で全ての有限値にわたる一つの方程式を作り、三つの鉛筆の四次判別式から次数を決定する。除く因子は滑らかで、全ての同型が $G$ に延長する。
+- [第28節](papers/sections/axes.tex)で二列の周囲の座標環を二本の有理曲線から復元する。[第29節](papers/sections/binomial.tex)では第20節の二項式の場合にアフィン化を同型で分類する。従って可約値なしの輪型で全空間の同型が誘導する底の変換は常に有限個である。全ての表示の $G$ への実現と直線の除去条件は未決定である。
 
 **定理1.2の楕円型の分類。** 単元階数一のとき、一般ファイバーの交叉形式の根基の階数が二なら、適切な座標で次の形に限られる。
 
@@ -42,4 +45,4 @@ python3 scripts/check_elliptic.py
 python3 scripts/check_cycle.py
 ```
 
-出力は `build/sl2-logcy.pdf` と `build/sl2-logcy.synctex.gz`。VS Code ではリポジトリ全体を開き LaTeX Workshop の既定レシピを使う。[検算](scripts/check_swap.py)は Python 3 と SymPy（1.14.0 で確認）を使用する。二つの除算の剰余、交換と逆写像、Jacobian イデアルを有限範囲で確認する。一般の証明は第6節にある。 [楕円型の検算](scripts/check_elliptic.py)では鎖の多重度と切断の係数、五次式の行列式表示、判別式の次数と最高次係数を有限例で確認する。 [輪型の検算](scripts/check_cycle.py)では Fricke 方程式と対合、節点の二次式の変換を記号的に、付値の傾きの不等式を有限範囲で確認する。
+出力は `build/sl2-logcy.pdf` と `build/sl2-logcy.synctex.gz`。VS Code ではリポジトリ全体を開き LaTeX Workshop の既定レシピを使う。[検算](scripts/check_swap.py)は Python 3 と SymPy（1.14.0 で確認）を使用する。二つの除算の剰余、交換と逆写像、Jacobian イデアルを有限範囲で確認する。一般の証明は第6節にある。 [楕円型の検算](scripts/check_elliptic.py)では鎖の多重度と切断の係数、五次式の行列式表示、判別式の次数と最高次係数を有限例で確認する。 [輪型の検算](scripts/check_cycle.py)では Fricke 方程式と対合、節点の二次式の変換、円錐曲線束の行列式と平方完成を記号的に、付値の傾きの不等式と四次判別式の次数・最高次係数を有限範囲で確認する。
