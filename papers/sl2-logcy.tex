@@ -35,6 +35,7 @@
 記述される族を扱う。一般ファイバーの整数交叉格子と対数周期を用いて抽象同型を判定し、
 滑らかな既約因子と特異な既約因子が同型な厳密 log Calabi--Yau 補空間を持つ例を与える。
 さらに同じ正則関数環を持つ非アフィンな開部分を構成する。
+境界の巡回被覆と近接ファイバーの整数モノドロミーから、この族の厳密 log CY 性を判定する。
 \end{abstract}
 
 \section{Introduction}
@@ -61,7 +62,9 @@ $u=z-1$ とし、$a,q\ge2,\ \kappa\in\C^*$ に対し
 \]
 と置く。右の記号では $\kappa$ を省略した。
 \begin{theorem}\label{th:counter}
-$G\setminus D_{a,q}$ と $G\setminus D_{q,a}$ は同型な厳密 log CY である。
+$G\setminus D_{a,q}$ と $G\setminus D_{q,a}$ は同型な厳密 log CY であり、
+そのホモトピー型は常に $S^1\vee S^3\vee S^3$ である。
+この系列の補空間の同型類は順序を忘れた次数対 $\{a,q\}$ と $\kappa$ で一意に決まる。
 $a\ne q$ なら二つの被約既約因子は同型でない。特に $q\ge3$ のとき
 $D_{2,q}$ は滑らかで、$D_{q,2}$ は一本の直線に沿って特異である。
 \end{theorem}
@@ -69,6 +72,8 @@ $D_{2,q}$ は滑らかで、$D_{q,2}$ は一本の直線に沿って特異であ
 第\ref{sec:family}節で族とその射影対を構成し、第\ref{sec:period}節で一般ファイバーの
 二列の点配置を復元する。定理\ref{th:class}でこの族の同型判定を与え、
 第\ref{sec:swap}節で交換の公式と定理\ref{th:counter}を証明する。
+最後に定理\ref{th:necessity}では、条件\eqref{eq:R}を満たさなければ
+どのような射影 SNC 対を選んでも厳密な log CY にはならないことを示す。
 一成分の全ての開部分がこの族に属するとは主張しない。
 
 \subsection{先行研究との関係}
@@ -91,13 +96,22 @@ Gross--Hacking--Keel の Looijenga 対の Torelli 定理 \cite[Theorem 1.8]{GHK}
 SNC 因子補空間で二成分以上の場合の分類、および一成分で二列の点を持つ曲面族の構成がある。
 本稿の第\ref{sec:conic}節ではその $A_1$ の論証を、補集合への仮定を除くために記し直した。
 一成分ではそこでの $A_1$ の第二列は二点であり、ここでは列の長さを独立に動かし、
-補空間の抽象同型と余次元二の曲線を調べる。以下の証明は wrapped 圏の同定に依存しない。
+補空間の抽象同型と余次元二の曲線を調べる。命題\ref{prop:wedge}は同稿第13節で
+用いた法円の付着を、直線を除いた開部分と特異因子の補空間に適用する。以下の証明は wrapped 圏の同定に依存しない。
+
+単根条件の必要性には、Gross--Hacking--Keel のトーリック模型の存在定理
+\cite[Proposition 1.3]{GHKmirror}を、三次元のコンパクト化の各垂直境界面に適用する。
+法方向の巡回被覆で中心の逆像を結ぶ管を作ると、そのモノドロミー和が
+一般ファイバーの交叉形式の根基の原始元になる。
+近接サイクルの交代トレースでこの構成が全ての非自明な巡回を捉えることを示す。
+非零点での衝突はこの原始性と両立しない。
 
 \input{sections/open}
 \input{sections/conic}
 \input{sections/family}
 \input{sections/period}
 \input{sections/swap}
+\input{sections/necessity}
 
 \bibliographystyle{alpha}
 \bibliography{references}
