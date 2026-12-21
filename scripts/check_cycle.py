@@ -1,4 +1,4 @@
-"""Symbolic identities and finite integer checks for sections 18–19 (v0.3)."""
+"""Symbolic identities and finite integer checks for sections 18–19 (v0.4)."""
 from itertools import product
 
 from sympy import cancel, expand, symbols
