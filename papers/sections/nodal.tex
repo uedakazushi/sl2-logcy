@@ -1,0 +1,215 @@
+% !TeX root = ../sl2-logcy.tex
+\section{非分裂な円錐曲線束の無限遠での障害}\label{sec:nodal}
+$G=\{xb+rz=1\}$ とし、
+\begin{equation}\label{eq:nodal}
+ f=b+r^2+\sigma rz+z^2+\ell r+mz+P(x),\qquad
+ \sigma^2\ne4,\qquad k=\deg P\ge2
+\end{equation}
+を取る。ここで $\sigma,\ell,m\in\C$ とする。$f=t$ で $b$ を消去すると
+\[
+ x(r^2+\sigma rz+z^2)-rz+x(\ell r+mz)=tx-1-xP(x).
+\]
+この式はどの $t$ についても $\C(x)$ 上で非特異な射影円錐曲線を与える。
+実際、二次部は非退化で、平方完成しても無限遠での右辺の最高次項は変わらない。
+係数は $x$ の多項式として互いに素なので全ての $f-t$ は素元である。
+
+\begin{theorem}\label{th:nodal}
+式\eqref{eq:nodal}に対し、$X=G\setminus\{f=0\}$ は厳密な log CY ではない。
+さらに、$U\subset X$ が開で $\operatorname{codim}_X(X\setminus U)\ge2$ ならば、
+$U$ も厳密な log CY ではない。
+\end{theorem}
+
+\subsection{二種類の付値の比較}
+$s=1/f$、$\eta=\Omega/f$ と置く。$\C(G)=\C(x,r,z)$ 上の $x=0$ の付値を $v_0$ とする。
+これは $G$ 上の $x=0$ の素因子の付値とは異なる。$v_0$ では $r,z$ の剰余は独立で、
+\[
+ v_0(s)=1,\qquad x=s(1-rz)+O(s^2),\qquad v_0(\eta)=0
+\]
+である。実際 $s=x/(1-rz+x(r^2+\sigma rz+z^2+\ell r+mz+P(x)))$ で、
+$\Omega=d\log x\wedge dr\wedge dz$ である。
+
+\begin{lemma}\label{lem:nodal-bounded}
+$v$ を値群を $\Z$ に正規化した任意の因子的付値で
+$v(s)=1,\ v(\eta)=-1$ を満たすものとする。$g\in\mathcal O(X)$ が
+$v(g)\ge0$ を満たせば $v_0(g)\ge0$ であり、$v_0$ での剰余は定数となる。
+\end{lemma}
+
+\begin{proof}
+\noindent\textbf{円錐曲線を分裂させる二重被覆。}
+$A,B$ を $sr,sz$ の可逆な定数係数一次変換として
+\[
+ AB=s^2(r^2+\sigma rz+z^2),\qquad
+ \delta(A^2+B^2)+\epsilon AB=s^2rz,\qquad
+ \delta=\frac1{4-\sigma^2},\quad\epsilon=-\sigma\delta
+\]
+と取れる。実際、$2A,2B$ を
+$s(\sqrt{2+\sigma}(r+z)\pm\sqrt{-1}\sqrt{2-\sigma}(r-z))$ と取ればよい。
+$J(A,B)=s(\ell r+mz)$ として
+\begin{equation}\label{eq:nodal-aff}
+ (x-\epsilon)AB-\delta(A^2+B^2)+s xJ(A,B)
+       =s x-s^2(1+xP(x)).
+\end{equation}
+$g$ は $\C[s^{\pm1},x,A,B]$ の元で表せる。
+$w=(x-\epsilon)/\delta$ とし、
+$\lambda+\lambda^{-1}=w$ により二重被覆を取る。
+$w(0)=\sigma$ だから $x=0$ は分岐点ではない。
+式\eqref{eq:nodal-aff}の平方完成により $A,B$ に $s$ と $x$ の有理函数の積を加えて
+$\widetilde A,\widetilde B$ とし、
+\[
+ w\widetilde A\widetilde B-\widetilde A^2-\widetilde B^2=p(s,x)
+\]
+と書く。平行移動に使う $x$ の有理函数は $x=0,\infty$ で正則で、
+$p(s,x)=\delta^{-1}(s x-s^2(1+xP(x)))+s^2 O(x)$ と $x=\infty$ で書ける。
+これは二次部の行列の逆が無限遠で $O(1/x)$ となることによる。さらに
+\[
+ U_1=\widetilde A-\lambda^{-1}\widetilde B,\qquad
+ U_2=\widetilde B-\lambda^{-1}\widetilde A,\qquad
+ U_1U_2=\lambda^{-1}p(s,x).
+\]
+被覆の函数体は $\C(s,\lambda,U_1)$ であり、この上で $\eta$ は
+$d\log s\wedge d\log\lambda\wedge d\log U_1$ の非零定数倍である。
+実際、$s$ を固定すると式\eqref{eq:nodal-aff}の両辺の差は
+$s^2 x(f-1/s)$ である。従って留数形式は定数倍を除き
+$d\log s\wedge dx\wedge d\widetilde A/(w\widetilde A-2\widetilde B)$ となり、
+上の変数変換で主張を得る。
+
+$v$ の任意の延長も $\eta$ の一位の極であり、$s,\lambda,U_1$ について単項式付値となる。
+前者は分岐指数 $e$ に対し形式の位数が $e\cdot(-1)+(e-1)=-1$ であることによる。
+後者のため、正規化した延長付値に対してトーラス座標を整数基底変換で
+位数 $(d,0,0)$ に取る。留数が非零だから後二座標の剰余は代数独立である。
+よって全ての Laurent 多項式の位数は各項の位数の最小値であり、
+値群より $d=1$ となる。特に $\lambda$ の位数が零ならその剰余は超越的である。
+従って $v(x)\le0$ である。$v(x)=0$ なら分岐式の判別式が単元であり、
+$v(x)<0$ なら二根は完備化上で分離する。どちらも不分岐なので、
+延長も引き続き $v$ と書いてよい。
+
+\smallskip
+\noindent\textbf{有限の $x$。}
+$v(x)=0$ の場合、$v(U_1)+v(U_2)=1$ である。従って少なくとも一方は非正となる。
+$g$ を上の変数で展開し、$U_1U_2$ を消去して
+\[
+ g=c_0+\sum_{j>0}(c_j U_1^j+c'_j U_2^j)
+\]
+と書く。各係数は $s$ の Laurent 多項式で、$\lambda$ の有理函数を係数とし、
+後者は $x=0$ の上で正則である。分母は二次部の行列式と
+$1-\lambda^{-2}$ および $\lambda$ の冪で足りる。
+単項式付値なので各項の位数は非負である。
+被覆変換 $\lambda\mapsto\lambda^{-1}$ は $U_1,U_2$ をそれぞれ
+$-\lambda U_2,-\lambda U_1$ に移すから、$c_j,c'_j$ の $s$ 進位数は一致する。
+ゆえに全ての係数が $s$ について非負の位数を持つ。
+$v_0$ の延長では両方の $U_i$ が正の位数で $\lambda$ の剰余は定数だから結論を得る。
+
+\smallskip
+\noindent\textbf{無限遠での二座標の位数。}
+$v(x)=-a<0$ の場合、$v(\lambda)=-a$ の延長を使う。
+$b_1=v(U_1), b_2=v(U_2)$ とすれば $b_1+b_2=2-ka$ である。
+式\eqref{eq:nodal-aff}の二次部を保つ
+\[
+ (A,B)\longmapsto(B,wB-A),\qquad (A,B)\longmapsto(B,A)
+\]
+を用いる。平方完成後の変数では、第一の変換は $U_1,U_2$ を
+$\lambda^{-1}U_1,\lambda U_2$ に、第二の変換は互いに交換する。
+従って反復により
+\begin{equation}\label{eq:nodal-balance}
+ 0\le\Delta=b_2-b_1\le a
+\end{equation}
+としてよい。
+
+この際、平方完成前にも多項式座標を保てることを確認する。
+上の線形変換後、一次項は $s x$ と多項式係数の一次形式の積になる。
+二次部の対称行列を $M(x)$ とする。これは $x$ の一次式で最高次係数が可逆だから、
+多項式ベクトルを $M(x)q(x)+c$（$q$ は多項式ベクトル、$c$ は定数ベクトル）と
+最高次から順次割り算して書ける。従って $s x$ の多項式倍の平行移動で
+一次項を再び定数係数の $s x J$ にできる。
+定数項の変化は $s^2 x^2$ の多項式倍で、平方完成後の $p(s,x)$ は不変である。
+ゆえに新たな $P$ と元の $P$ の差は無限遠で $O(1)$ であり、次数と最高次係数は変わらない。
+こうして取り直した $A,B$ も $v_0$ で位数一以上である。
+以後この座標と記号を用いる。新たな $s,\lambda,U_1$ についても $v$ は単項式付値である。
+実際、$U_1$ の $\lambda$ 倍による変換は単項式的で、$U_2$ への交換についても、
+$U_2=\lambda^{-1}p/U_1$ を代入したとき異なる $U_2$ の冪の間に相殺はなく、
+$p$ の初項は単項式である。
+
+\smallskip
+\noindent\textbf{重みの比較。}
+$a_*=1/(k-1)$ と置く。まず
+\[
+ \Delta\le(k-1)(a-a_*)
+\]
+の場合を扱う。これは $k\ge3$ なら常に成り立ち、$k=2$ でも整数性から
+$\Delta<a$ なら成り立つ。$0\le t\le1$ に対し
+\[
+ a_t=a_*+(a-a_*)t,\qquad \Delta_t=t\Delta
+\]
+とし、$s,\lambda,U_1$ にそれぞれ重み $1,-a_t,(2-ka_t-\Delta_t)/2$ を与える
+単項式付値を $\nu_t$ とする。ここで $\nu_1=v$ であり、
+$\nu_0$ は先の $v_0$ とは異なる。$g$ の展開で $\lambda$ のみに依存する
+分母を払えば、その分母の位数は $t$ の一次函数である。
+従って $g\ne0$ に対し $\nu_t(g)$ は有限個の一次函数の最小値であって凹である。
+
+$\nu_0$ で $A,B$ の位数はともに $b_*=1-ka_*/2\in[0,1)$ である。
+実際 $U_1,U_2$ の位数が $b_*$ で、逆変換での $\lambda^{-1}$ の項と平行移動項は
+より高い位数を持つ。
+\[
+ L=AB+sJ(A,B)-s+s^2P(x),\qquad
+ xL=\epsilon AB+\delta(A^2+B^2)-s^2
+\]
+と置く。$AB$ と $A^2+B^2$ が $\C[s^{\pm1},x,L]$ 上の $1,A,B$ の線形結合で
+書けるので、$g$ はこの環上の $1,A,B,A^2$ の線形結合である。
+実際、混合項は $AB$、三乗は $A(A^2+B^2)-B(AB)$ とその対称式を用いて次数を下げる。
+
+$\nu_0$ の初項をバーで表す。$\bar x=\delta\bar\lambda$ であり、
+$C$ を $P$ の最高次係数の負として
+\[
+ \bar A=\bar s\,\bar x^{k/2}\alpha,\qquad
+ \bar B=C\bar s\,\bar x^{k/2}\alpha^{-1},\qquad
+ \bar L=\bar s^2\bar x^{k-1}
+       \bigl(\epsilon C+\delta(\alpha^2+C^2\alpha^{-2})\bigr).
+\]
+ここで $\bar A=\bar U_1$ により $\alpha$ を定め、必要なら $\bar x$ の平方根を加える。
+第二式は $U_1U_2=\lambda^{-1}p$ の初項から従う。
+$\bar s,\bar x,\alpha$ は代数独立なので $\nu_0(L)=1$ となる。
+また $\alpha\mapsto\epsilon C+\delta(\alpha^2+C^2\alpha^{-2})$ は次数四の有理函数で、
+$1,\alpha,\alpha^{-1},\alpha^2$ はその函数の生成する体上一次独立である。
+従って $g$ を
+\begin{equation}\label{eq:nodal-monomials}
+ s^c x^j L^h A^p B^q,\quad
+ c\in\Z,\quad j,h\ge0,\quad(p,q)=(0,0),(1,0),(0,1),(2,0)
+\end{equation}
+の定数係数線形結合としたとき、同類項をまとめれば $\nu_0$ で最低次項の相殺はない。
+
+$\nu_t(g)$ の $t=0$ での右微分は $\nu_0$ で残る各 Laurent 単項式の重みの
+微分の最小値である。実際、共通分母の初項は $\bar\lambda$ の単項式の定数倍であり、
+これを割った形で計算してよい。式\eqref{eq:nodal-monomials}の初項を
+$\bar s,\bar x,\alpha$ で展開すると、$\bar x$ の指数 $i$ と $\alpha$ の指数 $N$ は
+\[
+ i=j+(k-1)h+\tfrac{k}{2}(p+q),\qquad |N|\le2h+p+q .
+\]
+$\alpha$ の重みの微分は $-\Delta/2$ なので、いずれの微分も
+\[
+ -(a-a_*)i-\tfrac{\Delta}{2}N\le0
+\]
+である。従って凹性から $0\le v(g)=\nu_1(g)\le\nu_0(g)$ となる。
+この結果、各項で $c-a_*j+h+b_*(p+q)\ge0$ である。
+一方で $v_0(x)=1,\ v_0(A),v_0(B)\ge1,\ L=-s+O(s^2)$ だから、
+$v_0$ での位数は $c+j+h+p+q$ 以上である。
+これは非負であり、零になり得るのは $j=p=q=0$ の場合に限る。
+その場合にも剰余は定数である。
+
+\smallskip
+\noindent\textbf{端の重み。}
+残る $k=2,\ \Delta=a$ の場合、$b_1=1-3a/2,\ b_2=1-a/2$ であり、
+整数性から $a$ は偶数である。従って $b_1,b_2\le0$ である。
+$A$ の初項は $U_1$ の初項、$B$ の初項は $U_2+\lambda^{-1}U_1$ の初項である。
+後者の二項は $U_1$ の指数が異なるため相殺しない。
+式\eqref{eq:nodal-aff}の初項関係は
+\[
+ \bar x\bar A\bar B-\delta\bar A^2-C\bar s^2\bar x^3=0
+\]
+となる。ここではバーは $v$ の初項である。$\bar s,\bar x,\bar A$ は代数独立で、
+この関係は $\bar B$ に関し原始的な一次式なので全ての初項関係を生成する。
+元の式で $x$ の次数を二以下に下げておけば、三次のこの関係の倍数は現れない。
+従って各単項式で $v(s^c x^j A^p B^q)=c-aj+b_1p+b_2q\ge0$ となる。
+特に $c\ge0$ なので $v_0$ での主張を得る。
+\end{proof}
+
+\input{sections/nodal-end}

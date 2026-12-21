@@ -25,7 +25,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月22日\quad v0.2（研究草稿）}
+\date{2026年12月22日\quad v0.3（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -35,6 +35,9 @@
 有理曲線の輪になる。楕円型を全て分類し、同型類が重み付き射影空間の開部分の
 有限商で与えられることを示す。輪型では一般点上のファイバーの境界直交格子を用いて
 分裂トーラスを含む場合を特徴付け、整数モノドロミーによる分岐の制限を与える。
+アフィン化で加わる曲線は全て滑らかなアフィン直線である。
+可約ファイバーを持つ場合の表示と同型判定を与え、二次式では
+二本の円錐曲線が現れる場合の分類と既約な節点曲線が現れる場合の障害を示す。
 二列の点を持つ具体族については厳密性と同型を判定し、
 滑らかな既約因子と特異な既約因子が同型な厳密 log CY 補空間を持つ例を構成する。
 \end{abstract}
@@ -105,8 +108,46 @@ $D_{2,q}$ は滑らかで、$D_{q,2}$ は一本の直線に沿って特異であ
 定理\ref{th:recognition}は一般点上のファイバーの境界直交格子を $A,D,E$ 型に分け、
 分裂トーラスを含むのが高々二列の $A$ 型に限ることを示す。
 定理\ref{th:winding}はこの場合の両端での分岐指数と根の位数が互いに素であることを示す。
-$D_4$ 型も実際に生じる。輪型では一般点上のファイバーから全空間への延長や
-非アフィンな開部分に残る選択を含めた全分類は未解決である。
+
+\begin{theorem}\label{th:cycle-main}
+$U$ が単元階数一の厳密な log CY であるとする。
+\begin{enumerate}
+\item アフィン化 $X$ との差の各成分は $\A^1$ に同型である。差が空でなければ
+一般点上の曲面は分裂トーラスを開部分として含む。
+\item $f:G\to\A^1$ に可約ファイバーがあれば、それは一つまたは二つであり、
+各々二成分からなる。可約値を $c$ とすれば
+\[
+ G\simeq\{AB=F(p,q)\},\qquad f=pq+c,\qquad (F=0)\simeq\Gm
+\]
+と書ける。アフィン化との差は高々一本である。可約値が二つならば $U=X$ で、
+二つの可約値の比が反転を除いて完全不変量である。
+\end{enumerate}
+\end{theorem}
+第一項は定理\ref{th:positive}と定理\ref{th:lines}、
+第二項は定理\ref{th:reducible}による。可約値が一つの場合にも
+定理\ref{th:axis}、定理\ref{th:one-row-iso}は厳密性と同型を判定する。
+ここで周囲の多様体を抽象的に表示するときには、それが $G$ に同型であるという条件が残る。
+
+\begin{theorem}\label{th:contrast}
+$G$ 上の二次式 $f$ で、無限遠の二次曲面上の最高次部の零因子 $C$ が節点のみを持ち、
+$(f=0)$ の射影閉包が $C$ に沿って滑らかであるものを考える。
+\begin{enumerate}
+\item $C$ が二本の滑らかな円錐曲線の和なら、$(f=0)$ の滑らかさと
+補空間が厳密な log CY であることは同値である。
+一般点上で $D_4$ 型となり、厳密な補空間の同型類は五次元の族をなす。
+\item $C$ が一つの節点を持つ既約曲線なら、一般点上では $D_5$ 型になるが、
+補空間は厳密な log CY にならず、さらに余次元二以上を除いても実現できない。
+\end{enumerate}
+\end{theorem}
+第一項では Fricke 三次曲面の族を使って同型条件と自己同型群を記述する
+（定理\ref{th:fricke}）。第二項の障害は特定の解消方法によらない。
+無限遠での二つの付値について正則函数の初項を比較すると、
+射影埋め込みと対数体積形式の位数が両立しない（系\ref{cor:nodal-quadric}）。
+同じ障害は任意の $k\ge2$ に対する $D_{k+3}$ 型の一族に及ぶ（定理\ref{th:nodal}）。
+第\ref{sec:ruling}節ではさらに任意の $D_r$ 型（$r\ge5$）で円錐曲線束が内在的なことを示し、
+単元の対応を固定したときの同型の延長を有限個の系列ごとに一つの整数に関する条件へ帰着する。
+$E$ 型では同じ条件の下で同型の候補は有限である（命題\ref{prop:exceptional}）。
+輪型全体の分類、特に別の表示での $D_r$ ($r\ge5$) や $E$ 型の実現は未解決である。
 
 \subsection{先行研究との関係}
 Poloni \cite[Theorem 1.1(2), §3]{Poloni} は $\A^n$ ($n\ge3$) で
@@ -147,6 +188,15 @@ Fujino--Gongyo \cite[Theorem 3.6]{FG} によるモジュライ部分の数値的
 $G$ 自身の Hodge--Deligne 多項式と Euler 数を二段階で使い、
 係数の次数に上限を設けずに定理\ref{th:ell-main}の表示を得る。
 
+Cantat--Loray \cite[Theorem 3.1]{CantatLoray} は個々の Fricke 三次曲面で
+三つの対合が生成する群と自己同型群の関係を調べた。ここでは異なる曲面間の写像を
+一般点上で比較し、単元の底への作用から五つの係数を復元する。
+また可約値を持つ場合には、Dubouloz--Finston \cite[Theorem 2.5]{DF} の
+アフィン三次元多様体の判別と関連して、平面曲線に沿う留数で周囲の体積形式の周期を計算する。
+アフィン化の差を滑らかと示す際に、対数標準中心をなす曲線には
+Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
+それ以外は特殊ファイバーの二つの曲面模型の間で極を追跡する。
+
 単根条件の必要性には、Gross--Hacking--Keel のトーリック模型の存在定理
 \cite[Proposition 1.3]{GHKmirror}を、三次元のコンパクト化の各垂直境界面に適用する。
 法方向の巡回被覆で中心の逆像を結ぶ管を作ると、そのモノドロミー和が
@@ -167,6 +217,12 @@ $G$ 自身の Hodge--Deligne 多項式と Euler 数を二段階で使い、
 \input{sections/ends}
 \input{sections/reconstruction}
 \input{sections/quadrics}
+\input{sections/positive}
+\input{sections/holes}
+\input{sections/reducible}
+\input{sections/fricke}
+\input{sections/nodal}
+\input{sections/ruling}
 
 \bibliographystyle{alpha}
 \bibliography{references}
