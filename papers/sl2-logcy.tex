@@ -1,0 +1,104 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=24mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lc}{\operatorname{lc}}
+\title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
+\author{}
+\date{2026年12月22日\quad v0.1（研究草稿）}
+\begin{document}
+\maketitle
+\begin{abstract}
+複素三次元アフィン二次曲面 $\mathrm{SL}_2$ の開部分で、滑らかな射影コンパクト化と
+被約単純正規交叉反標準境界を持つものを考える。アフィン化で加わり得る曲線を制限し、
+定数を除く単元の階数が二以上の場合を分類する。階数一では二つの多項式と定数で
+記述される族を扱う。一般ファイバーの整数交叉格子と対数周期を用いて抽象同型を判定し、
+滑らかな既約因子と特異な既約因子が同型な厳密 log Calabi--Yau 補空間を持つ例を与える。
+さらに同じ正則関数環を持つ非アフィンな開部分を構成する。
+\end{abstract}
+
+\section{Introduction}
+複素数体上で
+\[
+ G=\{(x,b,r,z)\in\A^4:xb+rz=1\}\simeq\mathrm{SL}_2
+\]
+を固定する。これは $x_1^2+x_2^2+x_3^2+x_4^2=1$ の線形座標変換でもある。
+$U\subset G$ を滑らかな射影多様体 $Y$ と被約単純正規交叉（SNC）因子 $B$ によって
+$U=Y\setminus B,\ K_Y+B\sim0$ と書けるとき、厳密な log Calabi--Yau（log CY）と呼ぶ。
+分類の同値関係は開多様体の双正則な代数的同型である。埋め込み、体積形式、単元の基底は指定しない。
+
+\subsection{結果}
+定数を除いた単元の階数 $\ell$ は $G\setminus U$ の因子的成分の個数に等しい。
+定理\ref{th:holes}は余次元二以上の残りを制限し、非アフィンの場合には $\ell=1$ を強制する。
+定理\ref{th:conic}は $\ell\ge2$ の場合をトーラスと三種類の多角形および一次元の台を持つ
+円錐曲線束によって分類する。
+
+$\ell=1$ を考える動機の一つは、同じ開多様体を $G$ に戻したときの自由度にある。
+$u=z-1$ とし、$a,q\ge2,\ \kappa\in\C^*$ に対し
+\[
+ P_q(z)=\frac{(1-z)^{q-1}-1}{z},\qquad
+ D_{a,q}=\{u(r+P_q(z))=\kappa x^{a-1}(x-1)\}\subset G
+\]
+と置く。右の記号では $\kappa$ を省略した。
+\begin{theorem}\label{th:counter}
+$G\setminus D_{a,q}$ と $G\setminus D_{q,a}$ は同型な厳密 log CY である。
+$a\ne q$ なら二つの被約既約因子は同型でない。特に $q\ge3$ のとき
+$D_{2,q}$ は滑らかで、$D_{q,2}$ は一本の直線に沿って特異である。
+\end{theorem}
+この同型は、二つの多項式を動かすとき例外的な位置を占める。
+第\ref{sec:family}節で族とその射影対を構成し、第\ref{sec:period}節で一般ファイバーの
+二列の点配置を復元する。定理\ref{th:class}でこの族の同型判定を与え、
+第\ref{sec:swap}節で交換の公式と定理\ref{th:counter}を証明する。
+一成分の全ての開部分がこの族に属するとは主張しない。
+
+\subsection{先行研究との関係}
+Poloni \cite[Theorem 1.1(2), §3]{Poloni} は $\A^n$ ($n\ge3$) で
+滑らかな超曲面と特異な超曲面の補空間が同型になる例を与えた。
+同論文の具体例では積に現れる変数を可逆化し、超曲面の方程式の値を座標にして
+一次の変数を消去すると、補空間にアフィン直線を因子とする稠密開集合がある。
+そのような開集合上で零点のない最高次形式は直線の無限遠で二位の極を持つので、
+本稿の厳密な条件を満たさない。Blanc--van Santen \cite[§§4--5]{BVS} は
+$\mathrm{SL}_2$ のアフィン修正による表示を使い、アフィン平面の埋め込みと周囲の自己同型を調べた。
+本稿の滑らかな $D_{2,q}$ は一次ホモロジーに捩れを持つ。
+
+Gross--Hacking--Keel の Looijenga 対の Torelli 定理 \cite[Theorem 1.8]{GHK}
+では標識と錐の情報が役割を果たす。トーリック模型での周期の記述および
+余次元二を除く同型については \cite[Theorems 3.9, 5.5]{Cluster} も参照されたい。
+本稿では開曲面のコンパクトな二サイクルを直接使い、射影対への同型の延長を仮定しない。
+三次元上で単元の値を動かすことが係数の復元に重要である。
+
+先行する研究稿 \cite[§§11--13]{AK} には $A_1,A_2$ 型 Milnor ファイバーの
+SNC 因子補空間で二成分以上の場合の分類、および一成分で二列の点を持つ曲面族の構成がある。
+本稿の第\ref{sec:conic}節ではその $A_1$ の論証を、補集合への仮定を除くために記し直した。
+一成分ではそこでの $A_1$ の第二列は二点であり、ここでは列の長さを独立に動かし、
+補空間の抽象同型と余次元二の曲線を調べる。以下の証明は wrapped 圏の同定に依存しない。
+
+\input{sections/open}
+\input{sections/conic}
+\input{sections/family}
+\input{sections/period}
+\input{sections/swap}
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

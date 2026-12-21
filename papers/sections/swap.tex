@@ -1,0 +1,80 @@
+% !TeX root = ../sl2-logcy.tex
+\section{二列の交換と補空間問題}\label{sec:swap}
+\subsection{逆写像を伴う交換公式}
+データ \eqref{eq:special} では $s=y$ は単元であり、
+\[
+ H_q(u,s)=(-1)^{q-1}u^q-s(1+u),\qquad
+ K_a(x,s)=\kappa x^{a-1}(x-1)+s
+\]
+と書ける。$X$ は次の二式で表される。
+\[
+ xw=H_q(u,s),\qquad uv=K_a(x,s),\qquad s\ne0.
+\]
+実際 $w=ub+(1+u)B(x)/x$ と取ればよい。逆に $u\ne0$ ではこの式、
+$x\ne0$ では元の式から $b$ が決まる。$x=u=0$ は不可能なのでこれらが全体を覆う。
+
+\begin{proposition}\label{prop:swap}
+次の式は $G\setminus D_{a,q}$ から $G\setminus D_{q,a}$ への同型を与える。
+\begin{equation}\label{eq:swap}
+ s'=\kappa/s,\quad U=w/s,\quad W=s'u,\qquad
+ X_1=\frac{H_a(U,s')}{s'u},\qquad V=\frac{K_q(X_1,s')}{U}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+$u=0$ の座標環では $xU=-1$ であり、
+\[
+ H_a(-1/x,\kappa/s)=-K_a(x,s)/(sx^a)=0.
+\]
+従って $X_1$ は正則である。次に $U=0$ の座標環では $X_1u=-1$ なので
+\[
+ K_q(-1/u,\kappa/s)=\kappa(-1)^{q-1}H_q(u,s)/(su^q)=0.
+\]
+従って $V$ も正則である。像は $X_1W=H_a(U,s'),\ UV=K_q(X_1,s')$ を満たす。
+$a,q$ を交換して同じ式を適用すると $W/s'=u,\ sU=w$ であり、
+稠密開集合上で残りの座標も復元される。従って互いに逆である。
+\end{proof}
+これで定理\ref{th:class}の十分性も従った。なお $s$ を逆数にするこの同型は
+$G$ の自己同型に延長しない。
+
+\subsection{除いた因子の特異スキーム}
+\begin{proof}[定理\ref{th:counter}の証明]
+\eqref{eq:special} では非零根は第一列の $1$ のみで単純であり、命題\ref{prop:compact}と
+命題\ref{prop:swap}を適用できる。$D_{a,q}$ の $xu\ne0$ の外には
+$M=\{x=1,u=0\}$ と $L=\{x=u=0\}$ の二本の直線だけがある（いずれも因子上で考える）。
+$M$ に沿い滑らかである。$L$ の近傍では $1+u$ は可逆で、$r$ を消去し
+$t=b+\kappa x^{a-2}(x-1),\ m=a-1,\ n=q,\ \varepsilon=(-1)^{q-1}$ とすれば局所方程式は
+\[
+ \varepsilon u^n+\kappa x^m(1-x)-xut=0 .
+\]
+従って $a=2$ なら滑らか、$a\ge3$ なら特異集合は $L$ である。
+
+$a,q\ge3$ の場合を比較する。$\operatorname{Fitt}_2\Omega^1_{D_{a,q}}$ が定める
+内在的な特異スキームでは
+\[
+ xu=0,\qquad ut=\kappa x^{m-1}(m-(m+1)x),\qquad
+ xt=\varepsilon n u^{n-1}.
+\]
+$L$ の近くで $x^m=u^n=0$ となるので冪零根基 $(x,u)$ の冪零指数は高々 $\max(m,n)$。
+これは等号である。実際、ベクトル空間
+\[
+ \C[t]\ \oplus\ x\C[x]/(x^m)\ \oplus\ u\C[u]/(u^n)
+\]
+で後二項の相互積を零とし、$tx=\varepsilon n u^{n-1}$、
+$tu=\kappa m x^{m-1}$、$t$ と二次以上の $x,u$ の冪の積を零と定める。
+$t$ の作用の反復で $\C[t]$ の作用を定めれば、後二項の積と両立する
+（$t$ の像はその積を零にする）ので結合的な環になる。
+この環は上の全方程式を満たし $1+u$ は可逆で、$x^{m-1},u^{n-1}$ はともに残る。
+よって指数は $\max(a-1,q)$ であり、$a\ne q$ なら $\max(q-1,a)$ と異なる。
+\end{proof}
+
+\begin{corollary}\label{cor:torsion}
+滑らかな $D_{2,q}$ では
+$H_1(D_{2,q},\Z)\simeq\operatorname{Pic}(D_{2,q})\simeq\Z/q$ である。
+\end{corollary}
+\begin{proof}
+$L$ 上では局所方程式より $x$ は $u^q$ の単元倍である。
+$M$ 上では $x$ は単元で $u$ は局所方程式である。
+従って二つの法円の $(x,u)$ に関する巻き数は $(q,1),(0,1)$ である。
+$D_{2,q}\setminus(L\cup M)$ は二次元トーラスなので、Thom 列ではこの行列、
+因子類群の局所化列では転置の余核を取ればよい。
+\end{proof}
