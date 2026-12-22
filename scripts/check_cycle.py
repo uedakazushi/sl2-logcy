@@ -1,4 +1,4 @@
-"""Symbolic identities and finite integer checks for sections 18–19, 26–27 and 30–40 (v0.10)."""
+"""Symbolic identities and finite integer checks for sections 18–19, 26–27 and 30–41 (v0.10)."""
 from itertools import product
 
 from sympy import cancel, expand, symbols
@@ -239,3 +239,24 @@ for r in range(5,51):
         n=r-m
         assert (n-1+2*m)*n+m*(m-1)==r*(r-1)
 print("Two axes, critical value, Pfaffians, signed roots and slope bounds OK")
+
+# Section 41. Work with pi^h=u, pi^L=v, pi^p=A, pi^epsilon=c.
+x,y,z,u,v,A,c,B,D,P,J,H,lam = symbols("x y z u v A c B D P J H lam")
+def model_terms(x,y,z,A,C,b,d,P,lam):
+    theta=lam-A*C/lam
+    return (A*y**2+x*y*z+C*z**2-b*y-d*z+P,
+            (x**2-4*A*C)*P+C*b**2+A*d**2-x*b*d,
+            theta*(y+lam*z/A)+d-lam*b/A)
+small=model_terms(x,y,z,1,c,B,D,P,lam)
+big=model_terms(u*x,v*y,A*v*z/u,A,u**2*c/A,A*v*B,u*v*D,A*v**2*P,u*lam)
+for lhs,rhs,scale in zip(big,small,(A*v**2,A*v**2*u**2,u*v)):
+    assert cancel(lhs-scale*rhs)==0
+C,b,d,a=symbols("C b d a")
+base=model_terms(x,y,z,A,C,b,d,P,lam)
+swap=model_terms(x,z,y,C,A,d,b,P,lam)
+assert cancel(swap[2]+lam/C*base[2].subs(lam,A*C/lam))==0
+target=model_terms(a*x,H*y/a,H*J*z/(a**2*A),J,a**2*A*C/J,
+                   H*J*b/(a*A),H*d,H**2*J*P/(a**2*A),a*lam)
+for lhs,rhs,scale in zip(target,base,(H**2*J/(a**2*A),H**2*J/A,H)):
+    assert cancel(lhs-scale*rhs)==0
+print("Bounded model, ruling swap, diagonal isomorphism and split coordinates OK")

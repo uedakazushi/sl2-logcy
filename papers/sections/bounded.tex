@@ -1,0 +1,237 @@
+% !TeX root = ../sl2-logcy.tex
+\section{高階数の円錐曲線束の有界な表示と同型条件}\label{sec:bounded}
+
+ここでは $D_r$ 型、$r\ge5$ の厳密な開部分同士を比較する。
+以下の表示に現れる係数から逆にどの開部分が実現するかは未解決である。
+定理\ref{th:positive}から開部分は $U=\{t\ne0\}\subset G$ であり、
+唯一の衝突点 $s$ のファイバーがここに残るかどうかで表示が異なる。
+
+\subsection{衝突点を除いた表示}
+第\ref{sec:logslope}節の記号を使い、
+\[
+ e=2h+\epsilon,\qquad (r-2)h-p=2L+\delta,\qquad
+ \epsilon,\delta\in\{0,1\}
+\]
+と書く。$U^\circ=U\cap\{\pi\ne0\}$ は
+$R=\C[t^{\pm1},\pi^{-1}]$ 上で次の超曲面である。
+\begin{equation}\label{eq:bounded}
+ \begin{gathered}
+ y^2+xyz+\pi^\epsilon z^2-B y-D z+P_*(\pi,x)=0,\\
+ B=\pi^{-p-L}b,\qquad D=\pi^{-h-L}d,\qquad
+ P_*(\pi,x)=\pi^{-p-2L}P(t,\pi^h x),\\
+ F_*=(x^2-4\pi^\epsilon)P_*+\pi^\epsilon B^2+D^2-xBD
+     =\pi^{-rh+\delta}F(t,\pi^h x).
+ \end{gathered}
+\end{equation}
+実際、命題\ref{prop:collision-integral}で
+$X=\pi^h x,\ Y=\pi^L y,\ Z=\pi^{p+L-h}z$ と取ればよい。
+この節では小文字の $z$ を超曲面の座標に使い、分裂座標を別に書く。
+
+\begin{proposition}\label{prop:bounded}
+式\eqref{eq:bounded}の $B,D,P_*,F_*$ の係数は $\pi$ の Laurent 多項式で、
+その指数の絶対値は $B_r+(r+2)/2$ 以下である。
+$s=0$ ならこれが $U$ 全体の表示である。$s\ne0$ なら
+$\C[U]$ は $\C[U^\circ]$ の中で次の一つの付値が非負となる部分環である。
+\begin{equation}\label{eq:bounded-val}
+ \begin{gathered}
+ x=\mu+\pi^\epsilon/\mu,\qquad
+ w=(\mu-\pi^\epsilon/\mu)(y+\mu z)+D-\mu B,\\
+ (v(\pi),v(\mu),v(w))=(1,-h,-h-L-p).
+ \end{gathered}
+\end{equation}
+右辺は $\C(\pi,\mu,w)$ の単項式付値を表し、その制限を使う。
+特に $r\ge6$ なら、階数を固定すれば付値の三つの整数の候補も有限である。
+\end{proposition}
+\begin{proof}
+$\pi=u^2$ とすると $F_*(u^2,u^\epsilon\xi)=u^{r\epsilon+2\delta}\mathcal F(u,\xi)$
+となる。従って両端の指数は
+$[-2B_r+r\epsilon+2\delta,2B_r+r\epsilon+2\delta]$ に入る。
+$\xi=\pm2$ での値は $(D\mp u^\epsilon B)^2$ だから、平方根で指数の範囲は半分になり、
+和と差から $D,u^\epsilon B$ にも同じ評価を得る。
+これらの項を引いて $\xi^2-4$ で割れば
+$u^{2\epsilon}P_*(u^2,u^\epsilon\xi)$ にも元の範囲が使える。
+$x$ 次数は $F_*$ で $r$、$P_*$ で $r-2$ なので、$u$ から $\pi$ に戻せば主張を得る。
+
+$s\ne0$ のとき補う素因子は整な $G_s$ 一つである。
+式\eqref{eq:collision-integral}の $\lambda$ と分裂座標は
+$\pi^h\mu$ と $\pi^{h+L}w$ であるから、同命題の証明で用いた
+$\lambda$ の位数が零の延長から式\eqref{eq:bounded-val}を得る。
+正規アフィン性で主張が従い、最後は定理\ref{th:logslope}による。
+\end{proof}
+
+\subsection{分裂座標による比較}
+二つの開部分の記号をプライムで区別し、
+定理\ref{th:base}による候補 $t'=\kappa t^{\pm1}$ を固定する。
+プライム付きの函数にはこの代入を行う。
+定理\ref{th:ruling}により $X'=aX$、$a^2=c'/c$ が必要である。
+実際、二つの分岐値の中点は両側で原点であり、第\ref{sec:ruling}節の
+底の規格化により $a\in\C[t^{\pm1}]^*$ である。
+従って $s=0$ と $s'\ne0$ の間に同型はなく、
+$s,s'\ne0$ なら $s$ は $s'$ に移り、$e'=e$ となる。
+
+以下の比較を二種類の表示に共通に用いる。
+式\eqref{eq:collision-integral}の記号で分裂座標を $\zeta$ とし、
+$\lambda'=a\lambda$ の持ち上げを選ぶ。
+\begin{lemma}\label{lem:bounded-monomial}
+同型があれば $F'(t',aX)/F(t,X)$ は $K=\C(t)$ の非零元で、
+ある $H\in K^*,\ j\in\Z$ に対し
+\[
+ \zeta'=H\lambda^j\zeta\quad\text{または}\quad
+ \zeta'=H\lambda^j\iota(\zeta),\qquad
+ H^2 c^j=\frac{A F'(t',aX)}{A' F(t,X)}
+\]
+である。式\eqref{eq:bounded}でも $A=A'=1$ とし、規格化した底と係数を使えば
+同じ主張が成り立つ。
+\end{lemma}
+\begin{proof}
+退化値の集合が一致し、各多項式の根は単純だから比は定数である。
+分裂した一般の円錐曲線上では $\zeta$ か $\iota(\zeta)$ の
+$K(\lambda)^*$ 倍であり、その倍率のノルムが右辺になる。
+$\theta=\lambda-c/\lambda$ が零の点では対合がその点を固定するから、
+ノルムが定数であることから倍率の位数は零である。
+$\theta\ne0$ のところではアフィン円錐曲線の族は
+$\zeta\iota(\zeta)=F/A$ で与えられる。
+各ファイバーに $\zeta$ が非零の点も $\iota(\zeta)$ が非零の点もあるから、
+$\zeta'$ の正則性により倍率は極を持たない。ノルムから零点もない。
+従って倍率は Laurent 単項式となる。
+\end{proof}
+
+\subsection{衝突点が除かれているとき}
+\begin{theorem}\label{th:bounded-zero}
+$s=s'=0$ とする。指定した $t'$ の下での $U,U'$ の同型の必要十分条件は、
+式\eqref{eq:bounded}において $\epsilon=\epsilon'$ で、ある
+$a\in\C[t^{\pm1}]^*$ が
+\begin{equation}\label{eq:bounded-test}
+ a^2=(t'/t)^\epsilon,\qquad
+ q=\frac{F_*'(t',a x)}{F_*(t,x)}\in\C[t^{\pm1}]^*
+\end{equation}
+を満たし、さらに $\epsilon=0$ なら $q$ が平方であることである。
+従ってこの場合の同型類には、分岐指数 $e$ 自体を記録する必要がない。
+\end{theorem}
+\begin{proof}
+必要性は底の変換と補題\ref{lem:bounded-monomial}から従う。
+実際、$a^2=(t')^{\epsilon'}/t^\epsilon$ が平方となるには偶奇が等しく、
+$F_*$ の最高次係数は単元である。
+
+十分性を示す。$C_0=t^\epsilon$ と置く。
+$\mu^2=C_0$ の上の値を比べるため、
+$R=\C[t^{\pm1}]$、$E=R[\mu]/(\mu^2-C_0)$ とする。
+まず $H^2 C_0^j=q$ を満たす $H\in R^*,\ j\in\Z$ が取れる。
+実際、$\epsilon=1$ なら $q$ の指数の偶奇を $j$ に合わせればよい。
+$E$ の中で
+\[
+ (D'-a\mu B')^2=q(D-\mu B)^2
+               =\bigl(H\mu^j(D-\mu B)\bigr)^2 .
+\]
+$\epsilon=1$ なら $E$ は整域だから $H$ の符号で平方根を合わせられる。
+$\epsilon=0$ なら $E=R\times R$ であり、$H$ の符号と $j$ の偶奇で
+両方の符号を独立に合わせられる。どちらの平方根も零の成分は制約を課さない。
+
+$\mu'=a\mu,\ w'=H\mu^j w$ とする。直前の等式で平方根を合わせたので、
+\[
+ \frac{H\mu^j w-D'+a\mu B'}{a(\mu-C_0/\mu)}
+\]
+は $R[\mu^{\pm1},y,z]$ に属する。
+$R[\mu^{\pm1}]$ は $R[x]$ 上 $1,\mu$ を基底とするから、
+この式を $y'+a\mu z'$ と一意に書ける。こうして得た $y',z'$ は正則で、
+ノルムの等式により相手の超曲面の方程式を満たす。
+同じ割り算は逆変換にも使えるので同型である。
+\end{proof}
+
+\subsection{衝突点が残るとき}
+\begin{theorem}\label{th:bounded-nonzero}
+$s,s'\ne0$ とする。指定した $t'$ の下での同型は次の条件で判定できる。
+まず $s$ が $s'$ に移り、$e'=e$ を要する。
+式\eqref{eq:collision-integral}で、必要なら相手の $Y',Z'$ を交換し、
+同時に $p'$ を $e-p'$ に、$b',d'$ を $d',b'$ に取り替える。
+このとき $p'=p$ かつ、ある $a,H\in\C[t^{\pm1}]^*$ に対し
+\begin{equation}\label{eq:bounded-diagonal}
+ a^2=c'/c,\qquad d'=Hd,\qquad
+ b'=\frac{HA'}{aA}b,\qquad
+ P'(t',aX)=\frac{H^2 A'}{a^2 A}P(t,X)
+\end{equation}
+となることが必要十分である。全ての同型が、上の交換の後
+\[
+ X'=aX,\qquad Y'=(H/a)Y,\qquad Z'=\frac{HA'}{a^2 A}Z
+\]
+で与えられる。
+\end{theorem}
+\begin{proof}
+$Y',Z'$ の交換は分裂座標を $-(\lambda'/C')\iota(\zeta')$ に替える。
+従って補題\ref{lem:bounded-monomial}の第一の形にできる。
+$F,F'$ は各有限非零値で原始的であり、$a$ は単元だから
+$F'(t',aX)/F(t,X)$ は $\C[t^{\pm1}]$ の単元である。
+よって $s$ の外の有限非零値で $H$ の位数は零である。
+$s$ で $\lambda$ の位数が零である延長を取れば、$\lambda'$ も位数零であり、
+式\eqref{eq:collision-integral}の規格化とノルムから
+\[
+ -p'=\ord_s H-p,\qquad
+ 2\ord_s H+ej=p-p' .
+\]
+従って $ej=p'-p$ であり、$0<p,p'<e$ により $j=0,\ p'=p$ となる。
+特に $H$ も単元である。
+
+$\zeta'=H\zeta$ を $\theta=0$ 上で制限すると
+$d'-a\lambda b'/A'=H(d-\lambda b/A)$ となる。
+実際、一般点上の曲面では二つの分岐値の上にも点があるので、
+両方の値を比較できる。定数項と一次の係数を比較して $d',b'$ を得る。
+ノルムから $P'$ の式が従い、残りを $\theta$ で割れば表示された
+$Y',Z'$ の式が従う。
+
+逆にこの変換は超曲面の式を単元倍で保つ。
+実際、$A'/A$ も $\C[t^{\pm1}]$ の単元である。
+命題\ref{prop:collision-integral}から $\pi=X=0$ の外で同型を与え、
+除いた部分は両側で余次元二以上である。
+従って正規アフィン性で $U$ 全体の同型を得る。
+\end{proof}
+
+以上により、$s\ne0$ では $e$ と順序を忘れた $\{p,e-p\}$ 自体が
+開部分の不変量である。$s=0$ では式\eqref{eq:bounded-test}が示す通り、
+単元による座標の取り替えを許して有界な退化値の方程式で比較できる。
+いずれの条件も、与えられた厳密な開部分同士を比較するものである。
+
+
+\begin{corollary}\label{cor:bounded-extension}
+$s\ne0$ の場合、開部分同士の全ての同型は周囲の $G$ の同型に一意に延長する。
+定理\ref{th:bounded-nonzero}では $t'=(s'/s)t$ だけを調べればよく、
+$a,H$ は定数である。特に自己同型群は位数四以下の可換群である。
+\end{corollary}
+\begin{proof}
+$t'=\kappa/t$ と仮定すると $\ord_0 a=-e/2$ である。
+一方、$t=0$ で $F$ の最高次係数は単元であるため全ての $X_i$ は有界である。
+従って $aX_i$ の極の位数は高々 $e/2$ であり、$t'=\infty$ で
+定理\ref{th:growth}の正の巡回が持つ極の位数に届かない。
+よって $t'=\kappa t,\ \kappa=s'/s$ である。
+$a^2=\kappa^e$、$A'/A=\kappa^p$ であり、比 $F'(t',aX)/F(t,X)$ は
+今度は零を含む全ての有限値で分子、分母が原始的なので定数である。
+従って $H$ も定数である。式\eqref{eq:bounded-diagonal}をそのまま $t=0$ まで使い、
+命題\ref{prop:collision-integral}と両側の正規アフィン性を使えば
+$G$ の同型が得られる。一意性は稠密性による。
+
+自己同型なら $\kappa=1$ である。交換を要するには $p=e/2$ が必要だから、
+定理\ref{th:remaining}の第一の場合に限られる。
+しかしこの場合は $\ord_s b=\ell<\ord_s d$ であり、交換後に
+式\eqref{eq:bounded-diagonal}を満たすことはない。従って交換はなく、
+$a=\pm1$ である。$P$ の $X$ 次数 $r-2$ の係数から $H^2=a^{r-2}$ となる。
+$b$ または $d$ が非零なら $H=a$ または $H=1$ である。
+いずれも $(a,H)$ は高々四通りで、合成は成分ごとの積となる。
+\end{proof}
+
+
+\begin{corollary}\label{cor:bounded-ambient}
+$s=s'=0$ の場合にも、周囲の $G$ の同型から来る同型だけを求めるには
+$t'=\kappa t$、$e'=e$ を課し、定理\ref{th:bounded-nonzero}の交換と
+式\eqref{eq:bounded-diagonal}を定数 $a,H$ で用いればよい。
+従って、この場合には周囲に延びない自己同型が必ずある。
+\end{corollary}
+\begin{proof}
+周囲に延びれば $t'$ の引き戻しは $G$ 上正則だから逆数は使えない。
+第\ref{sec:ruling}節の底の規格化を今度は $G_0$ の付値にも用いる。
+実際、命題\ref{prop:collision-integral}により $X,X'$ は対応する零ファイバー上で
+ともに非定数であり、$X'=aX$ において $a$ は零でも単元である。
+よって $e'=e$ となり、$G_0$ の付値の二つの延長を比較すれば、
+定理\ref{th:bounded-nonzero}と系\ref{cor:bounded-extension}の議論が
+そのまま使える。逆も同じく余次元二からの延長による。
+自己同型で $t$ を固定するもののうち延びるものは高々四つであるが、
+系\ref{cor:rotation}で $t$ を固定する無限位数の自己同型がある。
+\end{proof}
