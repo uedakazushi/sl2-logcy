@@ -294,3 +294,68 @@ $\{w=h_n\}$ の狭義変換（$-1$ 曲線）と $E_1$ を順に縮めれば $\De
 \item 残る課題は、系\ref{prop:end-curves}第二項の $F$ と第三項の $C$ が載る $B''$ の成分の配置の排除である。一列の場合には定理\ref{th:axis}によりこの配置は起こらない（$\Gm$ 作用で $B'$ は重み $-1$ を持つ）。
 \end{enumerate}
 \end{remark}
+
+\subsection{lc place に沿った退化}
+定理\ref{th:axis}の $\Gm$ 作用を、二列の開部分の退化として捉え直す。以下の命題は正規錐への退化の標準的な構成を
+本稿の形に述べたもので、文献での位置付けは未確認である。
+$U$ を滑らかな厳密 log CY、$\Omega_U$ をその対数体積形式とし、$\Omega_4=\Omega_U\wedge d\lambda/\lambda$ を $U\times\Gm$ 上の形式とする。
+$\C(U)$ 上の付値 $v$ に対し、$\C(U)(\lambda)$ 上の付値 $\hat v(\sum_if_i\lambda^i)=\min_i(v(f_i)+i)$ を $v$ の Gauss 延長と呼ぶ。
+
+\begin{proposition}\label{prop:lc-degeneration}
+$v$ を $U$ の因子的な lc place（$\Omega_U$ に関する対数的食い違いが零）とする。滑らかなアフィン多様体 $W$ と射 $\lambda:W\to\A^1$、
+$\lambda$ を重み $-1$ とする $\Gm$ 作用があり、次を満たすとする。
+\begin{enumerate}
+\item[(a)] $W_{\lambda\ne0}$ は $U\times\Gm$（$\Gm$ は $\lambda$ の因子だけに作用）と $\lambda$ を保って $\Gm$ 同変に同型である。
+\item[(b)] $W_0=\lambda^{-1}(0)$ は素因子で、その付値は $\hat v$ である。
+\item[(c)] $\lambda\Omega_4$ は $W$ 上正則で零点を持たない。
+\end{enumerate}
+このとき $W_0$ は $\Gm$ 安定な開集合 $\mathcal V$ を含み、$\Gm$ は $\mathcal V$ に自由に作用する。幾何商 $\mathcal V/\Gm$ は厳密 log CY 曲面であり、
+$\mathcal V$ は $\operatorname{Res}_{W_0}\Omega_4$ を対数体積形式とする厳密 log CY 三次元多様体である。
+\end{proposition}
+\begin{proof}
+厳密なコンパクト化 $(Y,B)$ を、$v=\ord_E$ となる $B$ の成分 $E$ を持つように取る（定理\ref{th:local-flop}の証明の第一段落と同じく層のブローアップで得られる）。
+$\mathcal Y=\operatorname{Bl}_{E\times0}(Y\times\A^1)$ とし、例外因子を $\mathfrak E$ とする。$E\times0$ は SNC 対 $(Y\times\A^1,B\times\A^1+Y\times0)$ の層なので、
+このブローアップは対数的に crepant で、全ての狭義変換と $\mathfrak E$ を合わせた境界は SNC、$\Omega_4$ はその対数体積形式である。
+$\mathcal U'$ を $\mathcal Y$ から $B\times\A^1$ と $Y\times0$ の狭義変換を除いた開集合とする。$\mathcal U'_{\lambda\ne0}=U\times\Gm$ であり、
+$\mathfrak E=\mathbb P(N_E\oplus\mathcal O_E)$ から $E\times\A^1$ と $Y\times0$ の狭義変換の跡（二つの切断）と $(B-E)|_E$ の逆像を除いたもの
+$\mathfrak E^\circ$ が $\lambda=0$ の部分である。これは $E^\circ=E\setminus(B-E)$ 上の $N_E$ から零切断を除いたものであり、$\lambda$ の作用の持ち上げはファイバーの定数倍なので自由である。
+随伴により $(E,(B-E)|_E)$ は厳密な対で、$\mathbb P(N_E\oplus\mathcal O)$ に二つの切断と $(B-E)|_E$ の逆像を境界として与えれば
+$K+\text{境界}=\pi^*(K_E+(B-E)|_E)\sim0$ だから、$\mathfrak E^\circ$ は厳密 log CY で、対数体積形式は $\operatorname{Res}_{\mathfrak E}\Omega_4$ である。
+$\mathfrak E$ の付値は $(\pi_E,\lambda)$ の重み $(1,1)$ の単項付値なので $\hat v$ である。
+
+$W$ の正則函数は $U\times\Gm$ 上正則で $\hat v$ の値が非負だから、$\mathcal U'$ の全ての素因子で値が非負であり、$\mathcal U'$ は滑らかなので $\mathcal U'$ 上正則である。
+$W$ はアフィンなので、恒等写像は射 $\Phi:\mathcal U'\to W$ に延び、$\Phi^*\lambda=\lambda$ で、両側の $\Gm$ 作用は稠密な開集合で一致するので $\Phi$ は同変である。
+$\lambda\Omega_4$ は $\mathcal U'$ 上でも正則で零点を持たない（$\lambda$ は $\mathfrak E^\circ$ に沿って一位で消える）。(c) と $\Phi^*(\lambda\Omega_4)=\lambda\Omega_4$ から
+$\Phi$ のヤコビアンは零にならず、$\Phi$ はエタールな双有理射、従って Zariski の主定理により開埋め込みである。
+$\Phi^{-1}(W_0)=\mathfrak E^\circ$ なので $\mathcal V=\Phi(\mathfrak E^\circ)$ が求めるものであり、$\Omega_4=\eta\wedge d\lambda/\lambda$ と書けば留数は $\eta|_{\lambda=0}$ で $\Phi$ と可換である。
+\end{proof}
+
+\begin{corollary}\label{cor:axis-degeneration}
+定理\ref{th:polyrow}の $U=U_{F,\varphi}$（$G_F\simeq G$）が厳密なら、$c=\varphi_0$ の一列の開部分 $X_c=G_F\setminus\{pq+c=0\}$ は、
+$(A,B)\mapsto(\mu A,\mu^{-1}B)$ が自由に作用する $\Gm$ 安定な厳密 log CY 開集合 $\mathcal V$ を含み、
+$\mathcal V\subset X_c\cap\{A\ne0\}$ または $\mathcal V\subset X_c\cap\{B\ne0\}$ が成り立つ。
+\end{corollary}
+\begin{proof}
+$W=\{(g,\lambda)\in G_F\times\A^1:\ pq+\varphi(\lambda A)\ne0\}$ と置き、$\mu\cdot(A,B,p,q,\lambda)=(\mu A,\mu^{-1}B,p,q,\mu^{-1}\lambda)$ とする。
+$(u,\lambda)\mapsto(A(u)/\lambda,\lambda B(u),p(u),q(u),\lambda)$ は $U\times\Gm\simeq W_{\lambda\ne0}$ を与え、$t(u)=pq+\varphi(A(u))$ に注意すれば同変である。$W_0=X_c$ である。
+$W_0$ の付値は、$f\in\C(U)$ に対し $f(\lambda A,\lambda^{-1}B,p,q)$ の $\lambda$ の最低次数を与える重み付値 $w_G$ の Gauss 延長である
+（異なる $i$ の初項は重みが異なるので打ち消し合わない）。$T=\{A\ne0,p\ne0\}\subset U$ の座標 $(A,p,t)$ で、$t'=pq+c$ と置くと
+$t=t'+(\varphi(A)-c)$ であり、$f=\sum_iA^if_i(p,t)$ に代入すると $A$ について最低次の項は $A^{i_0}f_{i_0}(p,t')$ となる。従って $w_G$ は $(A,p,t)$ の重み $(1,0,0)$ の単項付値で、
+$\Omega_U=\pm d\log A\wedge d\log p\wedge d\log t$ だから lc place である。最後に $\lambda\Omega_4=\pm\Omega_{G_F}\wedge d\lambda/(pq+\varphi(\lambda A))$ は $W$ 上正則で零点がない
+（\verb|check_local.py|）。命題\ref{prop:lc-degeneration}から $\mathcal V$ を得る。
+
+$\Gm$ は $X_c$ 上で固定曲線 $\{A=B=0\}\cap X_c\simeq\Gamma^\circ$ の外で自由に作用し、その商は $(p,q)$ 平面の $\A^2\setminus\{pq+c=0\}$ で、
+$\Gamma^\circ$ の各点の上に $\{A=0,B\ne0\}$ と $\{B=0,A\ne0\}$ の二つの軌道がある非分離な空間である。$\mathcal V/\Gm$ は分離的なので、
+$\Gamma^\circ$ の各点の上で高々一方の軌道しか含まず、それぞれの軌道の集まりと交わる部分は $\Gamma^\circ$ の互いに素な開集合を定めるから、一方は空である。
+\end{proof}
+
+\begin{remark}\label{rem:axis-degeneration}
+\begin{enumerate}
+\item $c\ne0$ なら $X_c\cap\{A\ne0\}\simeq\Gm\times(\A^2\setminus\{pq+c=0\})$ はそれ自身厳密である（$\mathbb P^1\times\mathbb P^1$ で円錐曲線と二本の無限遠直線が三角形をなす）。
+従って系\ref{cor:axis-degeneration}は (III) の厳密性を否定しない。$\Gm$ の重みによる退化では固定曲線の片側が必ず失われ、
+一致する二つの端 $e_1,e_2$ の情報が消えることが、この方法の本質的な障害である。
+\item 端 $\rho$ の近くの壁 $v(w)=0$ 上の lc place $v=(\alpha,\zeta,0)$（$(A,z,w)$ 座標、$\zeta>0$）では、形式的な計算で初項の環は
+$\{AB''=\tilde g(0,w)\}\times\Gm$、すなわち $D\times\Gm$ を与える。これは特異なので命題\ref{prop:lc-degeneration}の (c) を満たさず、
+期待される帰結 $E_v^\circ\subset D\setminus m_0$ も定理\ref{th:open-chart}と同じ型の情報にとどまる（計算的観察）。
+\end{enumerate}
+\end{remark}

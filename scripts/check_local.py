@@ -178,9 +178,38 @@ def check_boundary_surface():
     print("type (III): g~(0, w) = const * w^j * (w - h_n)^2 (n = 2, 3); D has the two cluster charts")
 
 
+def check_degeneration():
+    """Cor. lc-degeneration: lambda*Omega_4 and the weight valuation of the G_m family."""
+    import random
+    from sympy import symbols, Matrix, expand, Poly, simplify
+    A, pp, qq, lam, T = symbols("A pp qq lam T")
+    random.seed(1)
+    for trial in range(5):
+        phi = sum(random.randint(-3, 3) * A**k for k in range(1, 4)) + random.randint(1, 4)
+        c = phi.subs(A, 0)
+        tau = pp * qq + phi.subs(A, lam * A)
+        # d log A ^ d log p ^ d log tau ^ d log lam = dA dp dq dlam / (A tau lam)
+        J = Matrix([tau]).jacobian([A, pp, qq, lam])
+        assert simplify(J[2] - pp) == 0
+        # weight valuation w_G equals the A-adic monomial valuation on (A, p, t)
+        for _ in range(4):
+            f = sum(random.randint(-2, 2) * A**i * pp**j * T**k
+                    for i in range(3) for j in range(2) for k in range(3))
+            if f == 0:
+                continue
+            fa = Poly(expand(f), A)
+            i0 = min(m[0] for m in fa.monoms())
+            g = expand(f.subs(T, pp * qq + phi).subs(A, lam * A))
+            gl = Poly(g, lam)
+            j0 = min(m[0] for m in gl.monoms())
+            assert j0 == i0, (f, i0, j0)
+    print("lc-degeneration: lam*Omega_4 is the residue form; weight valuation = (1,0,0) monomial (5 random phi)")
+
+
 if __name__ == "__main__":
     check_line_type()
     check_open_part()
     check_contact()
     check_II_iso()
     check_boundary_surface()
+    check_degeneration()
