@@ -160,7 +160,7 @@ def check_iso():
     F = implicit(*gam2(-1 - a, al * b, -g / al))
     pt, qt = gam2(a, g, b)
     assert on_curve(F, al * qt, -pt / al)
-    print("type (I) scaling, the order-four group and the swap of type (II) checked")
+    print("type (I) scaling and the three generators for type (II) checked")
 
 
 if __name__ == "__main__":
