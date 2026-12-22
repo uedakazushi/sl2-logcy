@@ -1,0 +1,307 @@
+% !TeX root = ../sl2-logcy.tex
+\section{周囲の三次元多様体の認識}\label{sec:ambient}
+第\ref{sec:reducible}節の一列の場合と第\ref{sec:binomial}節の二項式の場合には、
+開部分 $U$ を抽象的に分類した後で、$U$ を含む周囲の多様体が $G$ と同型かどうかが残る。
+本節ではこの認識問題を整理する。主な結論は次の三つである。
+\begin{itemize}
+\item 平面曲線 $\Gamma$ に交わらない直線があり $\Gamma$ がその上のグラフなら、
+$G_F$ は穴あき平面上の主 $\mathbb G_a$ 束である。その Čech 類の長さと留数を
+定義し、留数が命題\ref{prop:plane-period}の周期に一致することを示す（命題\ref{prop:graph-type}）。
+\item 研究ノートの最小試験例 $F=pq^2+q-1$ と定理\ref{th:binomial}の第三行は、
+同じ一つの多様体 $X_*$ が $G$ と同型かという問題に帰着する（系\ref{cor:xstar}）。
+定理\ref{th:binomial}の各表示について、第\ref{sec:axes}節の制約を満たす
+周囲の候補を全て書き出す（命題\ref{prop:binomial-candidates}）。
+\item $X_*\simeq G$ ならば、$G$ 上に線形化できない $\Gm$ 作用と、右からの
+冪単群の作用に共役でない自由な $\mathbb G_a$ 作用が存在する（定理\ref{th:linearization}）。
+\end{itemize}
+いずれも $X_*$ と $G$ の同型の有無は決めていない。
+
+\subsection{穴あき平面上の \texorpdfstring{$\mathbb G_a$}{Ga} 束の類}
+$\A^2_*=\A^2\setminus\{0\}$ の座標を $a,b$ とする。主 $\mathbb G_a$ 束の同型類は
+\[
+ H^1(\A^2_*,\mathcal O)=\C[a^{\pm1},b^{\pm1}]\big/\bigl(\C[a^{\pm1},b]+\C[a,b^{\pm1}]\bigr)
+\]
+の元 $\xi$ で与えられ、$\xi=\sum_{i,j\ge1}\xi_{ij}a^{-i}b^{-j}$ と一意に書ける
+（\cite[1.2]{DF}）。$\xi\ne0$ のとき全空間 $X_\xi$ はアフィンである（\cite[Proposition 1.2]{DF}）。
+$\C[a,b]$ は $H^1$ に掛け算で作用する。
+\[
+ \theta_\xi(g)=(g\xi)_{11},\qquad r(\xi)=\theta_\xi(1)=\xi_{11},\qquad
+ \ell(\xi)=\dim_\C\C[a,b]/\operatorname{Ann}\xi
+\]
+と置き、$r(\xi)$ を留数、$\ell(\xi)$ を長さと呼ぶ。$\theta_\xi(a^ib^j)=\xi_{i+1,j+1}$ なので
+$\theta_\xi$ は $\xi$ を決め、$g\xi=0$ は $\theta_\xi(g\,\C[a,b])=0$ と同値である。
+$\operatorname{Ann}\xi$ は $\mathfrak m=(a,b)$ の冪を含むので長さは有限である。
+束の $\mathbb G_a$ 作用の導分を $\delta$ とすると、$\delta$ の二乗で消える函数の $\delta$ による像は
+$\operatorname{Ann}\xi$ に一致する。実際、$\delta f=g$ となる $f$ の存在は
+局所切片の差 $g\xi$ が余境界であることと同値である。
+
+\begin{lemma}\label{lem:bundle-length}
+\begin{enumerate}
+\item $\phi\in\operatorname{Aut}(\A^2_*)$ と $\kappa\in\C^*$ について
+$\ell(\kappa\phi^*\xi)=\ell(\xi)$ である。$r(\xi)\ne0$ は全空間の同型で保たれる。
+\item $\ell(\xi)=1$ と $\xi\in\C^*a^{-1}b^{-1}$ は同値であり、このとき $X_\xi\simeq G$ である。
+\item $\ell(\xi)=2$ かつ $r(\xi)\ne0$ を満たす $\xi$ は $\operatorname{Aut}(\A^2_*)\times\C^*$ の一つの軌道をなす。
+その全空間を $X_*$ と書く。例えば $\xi=(1-a)/(a^2b)$ の全空間である。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$\phi$ は原点を固定する $\A^2$ の自己同型に延び、$\phi^*$ は環同型で
+$\phi^*(g\xi)=\phi^*(g)\phi^*(\xi)$ を満たす。従って
+$\operatorname{Ann}\phi^*\xi=\phi^*\operatorname{Ann}\xi$ であり長さは等しい。
+留数の主張は \cite[Theorem 2.5]{DF} の証明そのものである。
+零点のない三形式は定数倍を除き一意で、その $H^3_{\mathrm{dR}}$ の類が生成元であることと
+$r(\xi)\ne0$ が同値になる。
+
+$\ell(\xi)=1$ なら $\operatorname{Ann}\xi=\mathfrak m$ であり、$a\xi=b\xi=0$ から
+$\xi=\xi_{11}a^{-1}b^{-1}$ を得る。$xv-yu=1$ の一列目への射影は類 $(xy)^{-1}$ を持つ
+（\cite[Example 1.1]{DF}）。
+
+$\ell(\xi)=2$ なら $\mathfrak m/\operatorname{Ann}\xi$ は一次元で、中山の補題から
+$\mathfrak m^2\subset\operatorname{Ann}\xi$ である。従って一次形式 $\lambda$ で
+$\operatorname{Ann}\xi=(\lambda)+\mathfrak m^2$ となる。線形座標変換で $\lambda=b$ とすれば
+$\xi=\xi_{11}a^{-1}b^{-1}+\xi_{21}a^{-2}b^{-1}$、$\xi_{21}\ne0$ である。
+$(a,b)\mapsto(\kappa a,b)$ による引き戻しは比 $\xi_{11}/\xi_{21}$ を $\kappa$ 倍する。
+$\xi_{11}=r(\xi)\ne0$ なので比は任意の非零値に合わせられ、残りは定数倍である。
+\end{proof}
+
+長さは束としての不変量にすぎない。\cite[Example 2.4]{DF} によれば
+長さ $4$ と $3$ の $x^2v-y^2u=1$ と $x^3v-yu=1$ の全空間は同型である。
+一方、$r(\xi)\ne0$ は全空間の不変量だが、長さ二の $X_*$ を $G$ から区別しない。
+
+\subsection{交わらない直線を持つ一列の場合}
+\begin{proposition}\label{prop:graph-type}
+$\Gamma=(F=0)\subset\A^2$ を $\Gm$ に同型な閉曲線とする。座標直線 $L$ で
+$L\cap\Gamma=\varnothing$、かつ $L$ の座標の $\Gamma$ への制限が $\Gamma\simeq\Gm$ の
+同型を与えるものがあるとする。
+\begin{enumerate}
+\item 座標を選び直すと $L=(q=0)$、$F=q^mp-h(q)$、$m\ge1$、
+$h(0)\ne0$、$\deg h<m$ と書ける。
+\item $G_F\to\A^2_*$、$(A,B,p,q)\mapsto(q,A)$ は主 $\mathbb G_a$ 束で、類は
+$h(q)/(q^mA)$、長さは $m$、留数は $h_{m-1}$ である。後者は命題\ref{prop:plane-period}の留数の符号違いである。
+\item $m=1$ なら $\Gamma$ は標準双曲線で $G_F\simeq G$ である。$h_{m-1}=0$ なら $G_F\not\simeq G$ である。
+$m=2$、$h_1\ne0$ なら $G_F\simeq X_*$ である。$m\ge2$ なら $\Gamma$ は標準双曲線と
+$\A^2$ の自己同型で同値でない。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+仮定から $\Gamma$ は $q\ne0$ 上の Laurent 多項式 $g(q)$ のグラフ $p=g(q)$ である。
+$g$ の多項式部分を $p$ の平行移動で消し、$\Gamma$ が閉なので残りは極を持つ。
+これが第一項である。
+
+第二項では $s\in\mathbb G_a$ を $(A,B,p,q)\mapsto(A,B+sq^m,p+sA,q)$ と作用させる。
+$AB-q^mp$ は不変であり、$(q,A)\ne0$ なので固定点はない。
+$q\ne0$ では $B$ を自由として $p=(AB+h)/q^m$、$q=0$ では $B=-h(0)/A$ で $p$ が自由である。
+$q=A=0$ の点はない。局所切片 $B/q^m$ と $p/A$ の差は
+$(q^mp-AB)/(q^mA)=h(q)/(q^mA)$ である。$\theta(q^iA^j)$ は $j=0$ でのみ非零で
+$h_{m-1-i}$ に等しく、$h_0\ne0$ から $\operatorname{Ann}=(A,q^m)$ となる。
+命題\ref{prop:plane-period}では $p,q$ の役割が入れ替わっている。
+
+第三項の前半は $p$ を $p+h(q)$ で置き換えればよく、次は留数と
+補題\ref{lem:bundle-length}、その次は同補題の第三項である。
+最後に $\Gamma$ と交わらない直線を数える。そのような直線上で $F$ は零点のない多項式なので定数であり、
+直線は $F$ のあるファイバーに含まれる。$h(0)+\kappa\ne0$ なら $F=\kappa$ は
+$q\ne0$ 上のグラフで $\Gm$ に同型である。
+$F+h(0)=q\,(q^{m-1}p-h'(q))$、$h'=(h-h(0))/q$ である。
+$m\ge2$ のとき第二因子の零点が直線を含むのは $h$ が定数の場合だけで、その直線は $p=0$ である。
+このとき $p|_\Gamma$ は次数 $m$ の被覆を与える。標準双曲線は交わらない直線を二本持ち、
+どちらに対してもグラフである。従って $m\ge2$ では同値でない。
+\end{proof}
+
+\begin{corollary}\label{cor:xstar}
+研究ノートの試験例 $p=t(t-1)$、$q=1/t$、$F=pq^2+q-1$ では $G_F\simeq X_*$ である。
+定理\ref{th:binomial}の第三行のアフィン化を $t=0$ で閉じた
+\[
+ V_3=\{xX=(t-c)u-1,\ uW=(t-d)x-1\}\subset\A^5
+\]
+も $X_*$ に同型である。
+\end{corollary}
+\begin{proof}
+前者は $m=2$、$h=1-q$ の場合である。$V_3$ では $x=u=0$ は起こらず、
+$(x,u)$ への射に対し $\delta t=xu$、$\delta X=u^2$、$\delta W=x^2$ が
+自由な $\mathbb G_a$ 作用を与える。$x=0$ では $t=c+1/u$、$u=0$ では $t=d+1/x$ に決まる。
+局所切片 $W/x^2$ と $X/u^2$ の差は
+\[
+ \frac{(c-d)xu+x-u}{x^2u^2}
+\]
+である。$\theta$ は $(c-d)g(0)+\partial_ug(0)-\partial_xg(0)$ であり、
+$\operatorname{Ann}=(x+u)+\mathfrak m^2$ から長さは二、留数は $c-d\ne0$ である。
+\end{proof}
+
+\subsection{除去直線と単項式の座標}
+定理\ref{th:axis}の条件 \eqref{eq:axis} を満たす場合を考える。
+$p|_\Gamma$ は $\Gm$ 上にただ一つの単純零点を持つので、$\Gamma$ の座標 $t$ を選べば
+$p=t^d(t-1)$、$d\ge0$ である（$t\mapsto1/t$ で $d$ と $-d-1$ が入れ替わる）。
+$d=0$ なら標準双曲線である（研究ノート）。ここでは $q$ が $\Gamma$ 上で零点を持たない、
+すなわち $q|_\Gamma=\lambda t^{-\mu}$ の場合を分類する。
+
+\begin{proposition}\label{prop:monomial-q}
+$d\ge1$ で $q|_\Gamma=\lambda t^{-\mu}$ とする。定理\ref{th:axis}の (i)、(ii)、
+\eqref{eq:axis} が成り立ち $\Gamma$ が閉埋め込みであるのは、次の場合に限る。
+\begin{description}
+\item[(A)] $\mu=d$、$\lambda=c$。$F=q(pq+c)^d-c^{d+1}$、$y|_\Gamma=ct$。
+\item[(A$'$)] $\mu=d=1$、$\lambda\ne0,c$。$F=q(pq+\lambda)-\lambda^2$、$y|_\Gamma=\lambda(t-1)+c$。
+\item[(B)] $\mu=d+1$、$\lambda=-c$。$F=(pq+c)^{d+1}+c^dq$、$y|_\Gamma=c/t$。
+\end{description}
+これらは全て命題\ref{prop:plane-period}の条件も満たす。(A) の $d=1$ と (A$'$) では
+$G_F\simeq X_*$ である。それ以外では $\Gamma$ と交わらない直線は $q=0$ だけで、
+$q|_\Gamma$ は次数 $\mu\ge2$ の被覆なので命題\ref{prop:graph-type}は適用できない。
+\end{proposition}
+\begin{proof}
+$y=pq+c=\lambda t^{d-\mu}(t-1)+c$ である。$t=0$ では $q$ が極を持つので、
+\eqref{eq:axis} の後半から $y(0)\ne c$ でなければならない。従って $\mu\ge d$ である。
+$\mu=d$ なら $y=\lambda(t-1)+c$ で、$y(0)=0$ なら $\lambda=c$ となり $(d,1)$ は原始的である。
+$y(0)\in\C^*$ なら (ii) から $q$ の極は単純で $d=1$ である。
+$\mu>d$ なら $t=\infty$ で $y$ の位数は $\mu-d-1$ である。
+これが負なら $\mu\le d$ に反し、零なら $y(\infty)=\lambda+c$ である。
+$y(\infty)\in\C^*$ では $p$ の極の位数 $d+1\ge2$ が (ii) に反するので $\lambda=-c$、
+$\mu=d+1$ であり、正なら $y(\infty)=c$ で再び (ii) に反する。
+(A)、(A$'$)、(B) のいずれでも $y$ は $\Gm$ 上で零点を持たないか単純零点を一つ持つだけで、
+両端の位数ベクトル $(d,1),(-d-1,-1)$、$(d,-1),(-d-1,1)$ は原始的である。
+
+閉埋め込みであることを確かめる。$q(s)=q(t)$、$s\ne t$ なら $s=\zeta t$、$\zeta^\mu=1\ne\zeta$ であり、
+$p(s)=p(t)$ は $t(\zeta^{d+1}-1)=\zeta^d-1$ と同値である。
+$\mu\in\{d,d+1\}$ なら $\zeta^d=1$ または $\zeta^{d+1}=1$ のどちらかが成り立ち、解は $t=0$ か存在しない。
+$q'$ は零にならず、$t\to0,\infty$ で $q$ または $p$ は発散する。方程式 $F$ は
+$t=c/(pq+c)$（(A) では $t=(pq+c)/c$）を代入して得る。
+留数は (A) で $d\lambda$、(B) で $(d+1)c$ である。
+
+(A) の $d=1$ と (A$'$) は定数倍の変換で $m=2$、$h_1\ne0$ のグラフ型になる。
+最後の主張は命題\ref{prop:graph-type}の証明と同じくファイバーを調べる。
+(A) では $F+c^{d+1}=q(pq+c)^d$、(B) では $F-c^{d+1}=q\,(p\,S(pq)+c^d)$、
+$S(w)=((w+c)^{d+1}-c^{d+1})/w$ である。後者の第二因子の零点は
+$w=pq$ を座標として $\C$ から $d$ 点を除いたものなので直線を含まない。
+\end{proof}
+
+\begin{remark}
+(A) の $d\ge2$ と (B) は、試験例と同じく定理\ref{th:axis}と命題\ref{prop:plane-period}の
+全条件を満たす無限系列である。これらの $G_F$ が $G$ や $X_*$ と同型かは分からない。
+一般の $q$ については研究ノートの差商の方法が残る。
+\end{remark}
+
+\subsection{二項式の表示の周囲}
+定理\ref{th:binomial}の各表示は $t\ne0$ 上のアフィン化である。$U\subset G$ なら、
+定理\ref{th:axes}の規格化 $x_G,u_G$ は表の $x,u$ と $t$ の冪の定数倍だけ異なる。
+また $G$ から除かれる素因子は単元の零点なので、$t=0$ と $t=\infty$ のどちらかの上にある。
+冪の選び方を整数 $(\alpha,\beta)$ で表し、$P,Q$ を原始的な多項式に取り直して
+定理\ref{th:axes}の二つのチャートを貼った多様体を候補と呼ぶ。
+
+\begin{proposition}\label{prop:binomial-candidates}
+定理\ref{th:punctures}と補題\ref{lem:wt}を満たす候補は次に限る。
+\begin{enumerate}
+\item 第一行：$V_1=\{xX=(t-c)(t-d)u-1,\ uW=x-1\}$。$t=\infty$ で閉じた候補も
+定数倍で同じ形になる。
+\item 第二行：$t=0$ と $t=\infty$ で閉じた $(\alpha,\beta)=(0,0)$ の表示。
+前者は第\ref{sec:binomial}節の注意で $G$ に同型である。
+\item 第三行：系\ref{cor:xstar}の $V_3$ と $t=\infty$ での同じ形の候補。いずれも $X_*$ に同型である。
+\item 式\eqref{eq:single-jump}で $j\not\equiv\pm1\pmod b$ のとき：$n\equiv \pm j\pmod b$、$n\ne0$ に対し
+\[
+ \text{(I)}\ \ xX=(t-1)u-1,\ uW=Q_n(t,x),\qquad
+ \text{(II)}\ \ xX=(t-1)u-t,\ uW=x^b-t^n\ (n>0).
+\]
+ここで $Q_n=x^b-t^n$ ($n>0$)、$t^{-n}x^b-1$ ($n<0$) である。(I) は $x=u=0$ を含まず、
+(II) の $x=u=0$ の部分は定理\ref{th:punctures}から一つの既約成分を持たねばならない。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$t=0$ で閉じる場合を示す。$t=\infty$ では $s=1/t$ に置き換えて同じ計算をする。
+式\eqref{eq:single-jump}では $j$ を $-j$ に替えたものと一致する。
+いずれの表示でも両列の曲線は無限遠の上に端を一つずつ持つので、
+定理\ref{th:punctures}から有限の端の組はちょうど二つで値が異なる。
+
+第三行で $u$ を $t^\beta u$ に替えると、$C_x$ の有限の端は $t=c$ の極端と、
+$\beta\ne0$ のとき $t=0$ の端（$\beta<0$ で零端）である。$C_u$ も同様で $t=d$ と $t=0$ である。
+$t=0$ の端が一方だけなら組は三つ、両方とも零端でまとめても組は三つである。
+従って $\alpha=\beta=0$ である。第一行では $C_x$ が既に $t=c,d$ の二つの極端を持つので、
+$t=0$ に端を加えることはできず $\alpha=\beta=0$ となる。
+
+式\eqref{eq:single-jump}では $C_u$ は $x^b=t^n$、$n=j-\alpha b$ で
+$t=0$ にただ一つの端を持つ。$C_x$ は $t=1$ の極端を持つ。
+$\beta=0$ なら組は二つで (I) を得る。$\beta>0$ では $t=0$ の極端が加わる。
+$\beta<0$ では $t=0$ の零端が $C_u$ の零端（$n>0$）とまとまる場合に限り組は二つである。
+$p(t)=P(t,0)=-t^{-\beta}$、$q(t)=Q(t,0)=-t^n$ なので、補題\ref{lem:wt}は
+$-\beta\ge2$ かつ $n\ge2$ を禁じる。$n=1$ なら $j\equiv1$ である。
+従って新しい候補は $\beta=-1$ の (II) である。
+$x=u=0$ の部分の成分数は定理\ref{th:punctures}の $N-4$ で与えられる。
+\end{proof}
+
+この候補の決定は実現された例と整合する。第二行は $(0,0)$ で実現し、
+式\eqref{eq:single-jump}の $j=1$ は第\ref{sec:family}節の族で (II) の $n=1$ として実現する。
+$V_1$ は $x=1+uW$ を消去し $S=t-(c+d)/2$、$\kappa=(c-d)^2/4$ と置けば
+\[
+ V_1\simeq\{u(WX-S^2+\kappa)+X+1=0\}\subset\A^4
+\]
+と書ける。これは $\A^3_{W,X,S}$ を滑らかなアフィン二次曲面 $WX-S^2+\kappa=0$ に沿って、
+その上の円錐曲線 $X=-1$ を中心にアフィン修正したものである。
+$Y=(t-c)(t-d)-WX$ とすれば $X=uY-1$ で、$V_1\simeq\{Y(1+uW)-W=(t-c)(t-d)\}$ とも書ける。
+この表示で $\delta Y=\delta W=0$、$\delta u=2t-c-d$、$\delta t=YW$ は $u$ を動かす局所冪零導分である。
+$V_1$ が $G$ と同型かは分からない。
+
+\subsection{線形化問題との関係}
+$G$ の自己同型群は $xb+rz$ を保つ一次変換の群 $O_4$ を含む。
+$\Gm$ 作用が $O_4$ を経由する作用と $\operatorname{Aut}(G)$ で共役であるとき線形化可能と呼ぶ。
+
+\begin{theorem}\label{th:linearization}
+$\Gamma\simeq\Gm$ が標準双曲線と同値でなく $G_F\simeq G$ ならば、$G$ には商が $\A^2$ で
+固定点集合が曲線である線形化できない $\Gm$ 作用がある。特に $X_*\simeq G$ ならば
+このような $\Gm$ 作用と、商が $\A^2_*$ で類の長さが二の自由な $\mathbb G_a$ 作用が $G$ 上に存在する。
+後者は冪単上三角行列の右からの掛け算と共役でない。
+\end{theorem}
+\begin{proof}
+$G_F$ 上の作用 $A\mapsto\lambda A$、$B\mapsto\lambda^{-1}B$ は商 $\C[p,q]$ を持ち、
+固定点集合 $A=B=0$ は商で $\Gamma$ に同型に写る。同型で移した作用が線形化可能なら、
+商と固定点集合の像の組は線形作用のものと $\A^2$ の自己同型で一致する。
+$G$ を $\mathrm{SL}_2$ と同一視すると $O_4$ の単位成分は左右からの掛け算 $(\mathrm{SL}_2\times\mathrm{SL}_2)/\pm1$ で、
+一次元トーラスは $g\mapsto\operatorname{diag}(\lambda^a,\lambda^{-a})\,g\,
+\operatorname{diag}(\lambda^{b},\lambda^{-b})$ に共役である。行列成分の重みは
+$\pm a\pm b$ であり、固定点があるのは $a=\pm b$ に限る。$a=b\ne0$ なら
+固定点集合は反対角トーラスで、商は二つの非対角成分を座標とする平面、
+固定点集合の像はその積が $-1$ の双曲線である。
+$a=-b$ も同様である。これは標準双曲線なので仮定に反する。
+
+$X_*$ には命題\ref{prop:graph-type}の $m=2$ の $G_F$ を使う。$\mathbb G_a$ 作用の主張は、
+共役な自由作用が $\operatorname{Aut}(\A^2_*)\times\C^*$ で移り合う類を持つことと
+補題\ref{lem:bundle-length}による。右掛け算の類は $(xy)^{-1}$ で長さは一である。
+\end{proof}
+
+$\C^3$ では $\Gm$ 作用の線形化 \cite{KKMLR} と自由な $\mathbb G_a$ 作用の平行移動性
+\cite{KalimanFree} が知られている。$G$ について同種の結果が成り立てば $X_*\not\simeq G$ となり、
+系\ref{cor:xstar}の二つの場合は実現しない。Bisi--Furter--Lamy \cite{BFL} は
+$G$ の順な自己同型群の有限部分群が線形化可能であることを示している。
+
+\begin{remark}\label{rem:xstar-invariants}
+次の不変量は $X_*$ と $G$ を区別しない。
+\begin{itemize}
+\item いずれも $\A^2_*$ 上の非自明な $\mathbb G_a$ 束なので微分同相であり、
+$X_*\times\A^1\simeq G\times\A^1$ である（\cite[1.3]{DF}）。
+$N$ 元体上の点の数はともに $N^3-N$ で、Makar-Limanov 不変量は自明である（\cite[1.3]{DF}）。
+\item 留数 $r\ne0$、すなわち零点のない三形式の類が $H^3$ を生成すること。
+\item 命題\ref{prop:plane-period}の周期と、定理\ref{th:axis}の端の条件。
+試験例はこれらを満たす。
+\item 計算上の観察：三形式の周期による双線形形式 $(f,g)\mapsto\int fg\,\Omega$ は、
+$G$ ではコンパクト実形上の積分なので非退化である。$G_F$ でも、重みで分解して
+重み $0,1,2$ の成分について $\C[p,q]$ の次数 $3$ 以下と $8$ 以下の単項式の間の行列を
+計算した範囲では退化しない。
+\end{itemize}
+\end{remark}
+
+\subsection{実現問題の現状}
+以上をまとめると、現在の実現問題は次の具体的な多様体の認識問題である。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+場合 & 周囲の候補 & 状態\\
+\midrule
+一列・グラフ型 $m=1$ & $G$ & 実現\\
+一列・グラフ型 $h_{m-1}=0$ & $X(m,1,h)$ & 実現しない \cite{DF}\\
+一列・グラフ型 $m=2$、試験例、(A$'$) & $X_*$ & 未決定\\
+一列・グラフ型 $m\ge3$、$h_{m-1}\ne0$ & 長さ $m$ の束 & 未決定\\
+一列・命題\ref{prop:monomial-q}の (A) $d\ge2$、(B) & $G_F$（束ではない） & 未決定\\
+二項式・第二行、$j\equiv\pm1$ & $G$ & 実現\\
+二項式・第三行 & $X_*$ & 未決定\\
+二項式・第一行 & $V_1$ & 未決定\\
+二項式・$j\not\equiv\pm1$ & 命題\ref{prop:binomial-candidates}の (I)、(II) & 未決定\\
+\bottomrule
+\end{tabular}
+\end{center}
+ここで $X(m,1,h)$ は類 $h(a)/(a^mb)$ の全空間である。
+特に $X_*\not\simeq G$ が示されれば、一列の最小の場合と第三行がともに除かれる。

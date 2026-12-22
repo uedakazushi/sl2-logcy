@@ -25,7 +25,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月22日\quad v0.10（研究草稿）}
+\date{2026年12月22日\quad v0.11（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -48,6 +48,9 @@ $49$ 以下であることを示す。
 可約ファイバーを持つ場合の表示と同型判定、二列の中心曲線からの復元も与える。
 二列の点を持つ具体族については厳密性と同型を判定し、
 滑らかな既約因子と特異な既約因子が同型な厳密 log CY 補空間を持つ例を構成する。
+最後に、抽象的に構成した周囲の多様体が $G$ と同型かという実現問題を、
+穴あき平面上の $\mathbb G_a$ 束の類の長さと留数で整理する。一列の最小例と二項式の一つの表示は
+同じ三次元多様体 $X_*$ の認識に帰着し、$X_*\simeq G$ なら $G$ 上に線形化できない $\Gm$ 作用がある。
 \end{abstract}
 
 \section{Introduction}
@@ -135,6 +138,11 @@ $U$ が単元階数一の厳密な log CY であるとする。
 第二項は定理\ref{th:reducible}による。可約値が一つの場合にも
 定理\ref{th:axis}、定理\ref{th:one-row-iso}は厳密性と同型を判定する。
 ここで周囲の多様体を抽象的に表示するときには、それが $G$ に同型であるという条件が残る。
+第\ref{sec:ambient}節でこの条件を調べる。$\Gamma$ がある直線の上のグラフなら
+$G_F$ は穴あき平面上の主 $\mathbb G_a$ 束であり、その類の長さが一なら $G$、
+留数が零なら $G$ でない（命題\ref{prop:graph-type}）。長さ二で留数が非零の全空間 $X_*$ は一つに決まり、
+研究ノートの試験例と定理\ref{th:binomial}の第三行はともに $X_*\simeq G$ かという問題に帰着する（系\ref{cor:xstar}）。
+$X_*\simeq G$ なら $G$ 上に線形化できない $\Gm$ 作用がある（定理\ref{th:linearization}）。
 
 \begin{theorem}\label{th:contrast}
 $G$ 上の二次式 $f$ で、無限遠の二次曲面上の最高次部の零因子 $C$ が節点のみを持ち、
@@ -218,6 +226,9 @@ Poloni \cite[Theorem 1.1(2), §3]{Poloni} は $\A^n$ ($n\ge3$) で
 本稿の厳密な条件を満たさない。Blanc--van Santen \cite[§§4--5]{BVS} は
 $\mathrm{SL}_2$ のアフィン修正による表示を使い、アフィン平面の埋め込みと周囲の自己同型を調べた。
 本稿の滑らかな $D_{2,q}$ は一次ホモロジーに捩れを持つ。
+Dubouloz--Finston \cite{DF} は穴あき平面上の $\mathbb G_a$ 束の全空間を調べ、
+零点のない三形式の類による判定法と、$\mathrm{SL}_2$ と微分同相で同型でない例を与えた。
+第\ref{sec:ambient}節ではこの枠組みを周囲の多様体の認識に用いる。
 
 Gross--Hacking--Keel の Looijenga 対の Torelli 定理 \cite[Theorem 1.8]{GHK}
 では標識と錐の情報が役割を果たす。トーリック模型での周期の記述および
@@ -309,6 +320,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/weight}
 \input{sections/logslope}
 \input{sections/bounded}
+\input{sections/ambient}
 
 \bibliographystyle{alpha}
 \bibliography{references}
