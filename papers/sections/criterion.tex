@@ -1,0 +1,83 @@
+% !TeX root = ../sl2-logcy.tex
+\section{二列の開部分の厳密性の判定法}\label{sec:criterion}
+第\ref{sec:axes}節の記号で、$C_x,C_u$ を $\C[t]$ 上原始的な既約多項式 $P(t,u)$、$Q(t,x)$ の定める
+$\{u\ne0\}$、$\{x\ne0\}$ 内の滑らかな有理曲線とし、式\eqref{eq:row-charts}の二つのチャートを貼った多様体を $V_{P,Q}$ と書く。
+これまでの厳密性の構成（命題\ref{prop:compact}、\ref{prop:ad-family}、\ref{prop:line-row-types}、定理\ref{th:polyrow-strict}）を
+一つの判定法にまとめる。周囲が $G$ であることは仮定しない。
+
+$C_x^\circ=C_x\cap\{t\ne0\}$ を $(u,t)$ のトーラス $\Gm^2$ 内の曲線と見て、その滑らかな完備化で $C_x^\circ$ に属さない点を
+$C_x^\circ$ の端と呼ぶ（$C_x$ の端と $t$ の零点）。$C_u^\circ$ も $(x,t)$ のトーラスで同様に定める。
+\begin{description}
+\item[(E)] $C_x^\circ$ の各端 $e$ でベクトル $(a,b)=(\ord_eu,\ord_et)$ は原始的であり、
+同じベクトルを持つ二つの端では $u^bt^{-a}$ の値が異なる。$C_u^\circ$ についても $(\ord_ex,\ord_et)$ で同じことが成り立つ。
+\end{description}
+$\ord_et=0$ の端では (E) は、$u$（または $x$）が単純な零点か単純な極を持ち、同じ側の端では $t$ の値が異なることを意味する。
+これは一列の場合の条件 (i)、(ii) を二つの列の両方に課したものである。
+
+\begin{theorem}\label{th:criterion}
+\begin{enumerate}
+\item 両列が (E) を満たせば、$V_{P,Q}\setminus\{t=0\}$ は厳密な log CY である。
+\item 逆に $V_{P,Q}\setminus\{t=0\}$、またはそれを補集合が余次元二以上の開部分として含む滑らかな多様体の
+$\{t\ne0\}$ の部分が厳密なら、$\ord_et\ne0$ の各端でベクトルは原始的であり、$t$ の零点は全て単純である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+第一項。$(t,x,u)$ のトーラス $T$ の滑らかな射影トーリック多様体 $Z$ を次のように取る。$(\mathbb P^1)^3$ から始め、
+$x=u=0$ の不変曲線を吹いて二つの面 $D_x=\{x=0\}$、$D_u=\{u=0\}$ の狭義変換を交わらなくする。
+$D_x$ はトーラス $(u,t)$ のトーリック曲面で、その扇は $N/\Z e_x$ の上の商扇である。
+二つの隣接する射線の和を挿入する曲面の細分は、三次元では対応する二次元錐の星状細分、すなわち不変曲線のブローアップで実現できる。
+従って不変曲線のブローアップを繰り返して、$D_x$ の扇が $C_x^\circ$ の全ての端のベクトルを射線に持ち、
+$D_u$ の扇が $C_u^\circ$ の全ての端のベクトルを射線に持つようにできる。トーリックなブローアップでは例外因子を境界に加え、
+$K_Z+\partial Z\sim0$ と SNC 性が保たれる。
+
+$C_x^\circ$ の $D_x$ での閉包 $\bar C_x$ を考える。(E) の前半により、各端の枝は対応する境界曲線の
+トーラス軌道の点に横断的に達する。実際、ベクトルに対し位数一を持つ単項式と $u^bt^{-a}$ が局所座標を与える。
+後半によりその点は端ごとに異なる。$C_x^\circ$ は滑らかなので $\bar C_x$ は滑らかで、境界の滑らかな部分にだけ横断的に交わる。
+$\bar C_u\subset D_u$ も同様で、二つの面は交わらないので $\bar C_x\cap\bar C_u=\varnothing$ である。
+
+$\bar C_x$ は境界の一枚 $D_x$ に含まれ、他の境界と横断的に交わる滑らかな曲線である。これを吹いて例外因子を境界に加えないと、
+対数標準束は引き戻しのままで、境界の狭義変換は SNC である（命題\ref{prop:compact}の証明の第二の規則）。$\bar C_u$ も同様に吹く。
+開部分は $T$ に、$C_x^\circ$ と $C_u^\circ$ の各点の上のアフィン直線を加えたものである。
+端の点の上の例外曲線は他の境界の狭義変換に含まれるからである。$D_x$ の近傍で $x$ は面の方程式であり、
+例外因子のチャートの座標は $X=P(t,u)/x$ で、$\{xX=P(t,u),\ u\ne0,\ t\ne0\}$ となる。$C_u$ の側も同様で、
+重なりで式\eqref{eq:row-charts}と一致する。従って開部分は $V_{P,Q}\setminus\{t=0\}$ である。
+
+第二項。開部分のファイバーは一般点で式\eqref{eq:K-models}の二列の曲面であり、根の被覆は $C_x$、$C_u$ の $t$ への射である。
+定理\ref{th:winding}は $t=0,\infty$ の上の各点で分岐指数と根の位数が互いに素であることを述べる。
+これはベクトルの原始性に等しく、有限非零の根の値で分岐しないことは $t$ の零点の単純性である。
+補集合が余次元二以上の場合も、一般ファイバーと $t=0,\infty$ の近くの単元の値は変わらないので、定理\ref{th:winding}がそのまま適用できる。
+\end{proof}
+
+\begin{corollary}\label{cor:criterion}
+\begin{enumerate}
+\item 命題\ref{prop:compact}の $X^\circ$、命題\ref{prop:ad-family}の第二項、命題\ref{prop:line-row-types}の第一項、
+定理\ref{th:polyrow-strict}の十分性は定理\ref{th:criterion}の特別な場合である。
+\item 命題\ref{prop:binomial-candidates}の $V_1$ と定理\ref{th:binomial}の各表示、第\ref{sec:bundle-rows}節の束型で $e,f\ge2$ のもの
+（係数の非零根が単純な場合）はいずれも (E) を満たし、抽象的には厳密な log CY である。
+\item 両列が (E) を満たし、二つの列の同じ $t$ の値に零端がなければ（$E=\varnothing$）、$V_{P,Q}$ がアフィンなら
+$V_{P,Q}\setminus\{t=0\}$ はアフィンな厳密 log CY である。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+第一項は各構成の端の条件が (E) であることを確かめればよい。第二項。$V_1$ では $C_x$ は $t$ 上のグラフ $u=1/((t-c)(t-d))$ で、
+端は $t=c,d$（$u$ の単純極、$t$ の値が異なる）、$t=\infty$（ベクトル $(2,-1)$）、$t=0$（$u$ は有限非零）である。
+$C_u=\{x=1\}$ の端は $t=0,\infty$ でベクトル $(0,\pm1)$ である。束型では $C_x$ は $u$ 上のグラフで、$u=0,\infty$ でのベクトルは
+$(1,-e)$ と $(-1,e-\deg\beta)$ で（後者は $\deg\beta=e$ なら $t$ の値が $\beta_e/\kappa\ne0$ の端）、互いに異なる。$\Gm$ 上の端は $t=0$ の単純根である。$C_u$ も同様である。定理\ref{th:binomial}の表示の端は第\ref{sec:binomial}節の最後の命題の証明で確かめた。
+第三項は第一項と定理\ref{th:punctures}の証明の $E$ の記述による。
+\end{proof}
+
+\begin{remark}\label{rem:criterion}
+\begin{enumerate}
+\item 二列の場合、(E) の前半の一部（$t=0,\infty$ での原始性）は必要だが、後半（同じベクトルの端の値が異なること）の必要性は分かっていない。
+一列の場合には $\Gm$ 作用によりこれも必要である（定理\ref{th:axis}）。後半が破れる典型例が定理\ref{th:polyrow-standard}の (III) であり、
+定理\ref{th:local-flop}はそのときの障害の形を記述する。$\ord_et=0$ の端の条件の必要性も分かっていない。
+\item 従って二列の場合の分類は次の三つに分かれる。
+\begin{enumerate}
+\item 周囲の認識：$V_{P,Q}$ に $E$ を加えたものが $G$ と同型か（第\ref{sec:ambient}、\ref{sec:bundle-rows}、\ref{sec:polyrow}節）。
+\item 厳密性：(E) が成り立てば厳密。(E) の後半が破れる場合は未決定。
+\item 同型判定と直線の除去。
+\end{enumerate}
+\item 第一項の構成は $E\ne\varnothing$ のときの $E$ を含む開部分を与えない。命題\ref{prop:compact}の $c\ne0$ の場合のように、
+$x=u=0$ を吹かずに一方の面を一時的に境界から外す構成が必要である。
+\end{enumerate}
+\end{remark}
