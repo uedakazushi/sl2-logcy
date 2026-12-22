@@ -1,7 +1,7 @@
 % !TeX root = ../sl2-logcy.tex
 \section{直線型の同型判定と一致する端の局所模型}\label{sec:local}
 第\ref{sec:bundle-rows}節と第\ref{sec:polyrow}節に残った二点を扱う。
-第一に、新しく実現した直線型の開部分の同型を決める。
+第一に、新しく実現した直線型と多項式グラフの列の (II) の開部分の同型を決める（後者は最後の小節）。
 第二に、定理\ref{th:polyrow-standard}の (III) が厳密かという問題を、二つの端の近くの
 局所模型の問題に帰着する。一列の場合に定理\ref{th:axis}の条件 (i) の後半が破れるときも同じ局所模型が現れる。
 その模型は代数的には階乗的な $cA$ 型の孤立特異点であり、射影的な小解消を持たない。
@@ -152,9 +152,52 @@ $N_0$ は階乗的なので \cite[Corollary 2.63]{KM} により例外集合は�
 \end{remark}
 
 \subsection{(II) の同型}
-定理\ref{th:polyrow-standard}の (II) について、命題\ref{prop:standard-iso}の三つの変換は、
-$\Gamma_0$ の同型 $\tau\mapsto\rho\tau^{\pm1}$ と $p,q$ の交換・定数倍 $(p,q,c)\mapsto(\alpha p,\beta q,\alpha\beta c)$ から来る。
+定理\ref{th:polyrow-standard}の (II) を $U(\varphi;\gamma,a,\beta)$ と書き、$\varphi_0\ne0$ とする。
+命題\ref{prop:standard-iso}の位数八以下の群を $\mathcal G$ とし、$g\in\mathcal G$ が $c$ を $\epsilon_gc$ ($\epsilon_g=\pm1$) に移すとする。
+$s^2=a(1+a)$、$\sigma=2a+1$、$\delta=\sigma\gamma-2\beta$ と置く。
+
+\begin{theorem}\label{th:polyrow-II-iso}
+$U(\varphi;\gamma,a,\beta)\simeq U(\varphi';\gamma',a',\beta')$ であることと、$g\in\mathcal G$ と $\mu\in\C^*$ があって
+\[
+ g(\gamma,a,\beta,\varphi_0)=(\gamma',a',\beta',\varphi'_0),\qquad \varphi'(u)=\epsilon_g\varphi(\mu u)
+\]
+となることは同値である。従って $\deg\varphi=d$ の (II) の同型類は $d+3$ 次元の族を有限群で割ったものである。
+定理\ref{th:polyrow-standard}の (I) は命題\ref{prop:ad-family-iso}と定理\ref{th:class}で分類済みなので、
+$\Gamma$ が標準の多項式グラフの列の開部分は (III) を除いて同型まで分類された。
+\end{theorem}
+\begin{proof}
+十分性。$\mathcal G$ の生成元は $\Gamma_0$ の同型 $\tau\mapsto\rho\tau^{\pm1}$ と $p,q$ の交換・定数倍 $(p,q,c)\mapsto(\alpha p,\beta q,\alpha\beta c)$ から来る。
 前者は $A,B$ を固定する $G_0$ の自己同型 $(P,Q)\mapsto(\rho P,\rho^{-1}Q)$、$P\leftrightarrow Q$ に延び、
-後者は $\varphi$ を $\alpha\beta\varphi$ に替えれば $t$ の定数倍になる。$t=pq+\varphi(A)$ は $p,q$ について対称である。$(A,B)\mapsto(\mu A,\mu^{-1}B)$ は $\varphi(A)$ を $\varphi(\mu A)$ に替える。
-従って三つの変換のいずれかで $(\gamma,a,\beta,\varphi_0)$ が移り、$\varphi$ が対応して $\pm\varphi(\mu A)$ に替わる (II) の開部分は同型である。逆が成り立つかは、第一列の $\varphi$ の根の被覆と
-第二列の長さ四の被覆を同時に比べる必要があり、調べていない。
+後者は $\alpha\beta=\epsilon_g$ なので $t=pq+\varphi(A)$ を $\epsilon_gt$ に移すには $\varphi$ を $\epsilon_g\varphi$ に替えればよい。
+$t$ は $p,q$ について対称である。$(A,B)\mapsto(\mu A,\mu^{-1}B)$ は $\varphi(A)$ を $\varphi(\mu A)$ に替える。
+
+必要性。同型は単元を $t'=\lambda t^{\epsilon}$ に移し、一般点上の二列の曲面の同型を誘導する。
+第一列の被覆 $u\mapsto t=\varphi(u)$ は $t=\infty$ の上で一点、$t=0$ の上で $d$ 点（厳密性から不分岐）である。
+第二列の被覆は $\Gamma_0\setminus(p=0)\to\A^1$、$\tau\mapsto pq+\varphi_0$ で、$t=\infty$ の上に分岐指数二の二点、$t=0$ の上に四点を持つ。
+これらの比較から $\epsilon=1$ で、$d=4$ の場合も含め列は列に対応する。
+$d\ge2$ なら補題\ref{lem:period}により第一列の根の集合が定数倍または逆数の定数倍で対応し、
+命題\ref{prop:ad-family-iso}の証明と同じ議論で $\varphi'(u)=\lambda\varphi(\mu u)$、特に $\varphi'_0=\lambda\varphi_0$ を得る。$d=1$ でも後で得る $\lambda$ について同じ形に書ける。
+
+第二列の方程式は、$S=t-\varphi_0$ と置くと $x=p$ について
+\[
+ Q_2(S,x)=(S-\beta x-ax(x-\gamma))\bigl((1+a)x(x-\gamma)-S+\beta x\bigr)-x^2
+ =-s^2x^4+\tfrac{\sigma\delta-\gamma}{2}x^3+(\sigma S+C)x^2-\delta Sx-S^2
+\]
+である。ここで $C=-(\delta^2-\gamma^2)/4-1$ である。補題\ref{lem:period}から、ある $k,\mu\in\bar K^*$ について
+(A) $Q_2'(S',x)=k\mu^4Q_2(S,x/\mu)$ または (B) $Q_2'(S',x)=kx^4Q_2(S,\mu/x)$ が成り立つ。$S'=\lambda t-\varphi'_0$ である。
+
+(A) の場合、$x^4$ の係数から $k$ は定数で、定数項と一次または二次の係数の比から $S'/S$ は定数、従って $S'=\lambda S$、$\varphi'_0=\lambda\varphi_0$、$\mu$ は定数である。
+定数項から $k\mu^4=\lambda^2$、二次の係数から $\sigma'\lambda=k\mu^2\sigma$、$C'=k\mu^2C$ である。$\sigma'^2=k\sigma^2$ と $\sigma^2-1=4s^2$ を
+$x^4$ の係数 $s'^2=ks^2$ に入れると $k=1$ を得る。$\eta=\mu^2/\lambda=\pm1$ と置くと $\sigma'=\eta\sigma$、一次の係数から $\delta'=\eta\mu\delta$、
+三次の係数から $\gamma'=\mu\gamma$ である。これを $C'=\mu^2C$ に入れると $\mu^2=1$ となる。従って $\lambda=\eta=\pm1$、$\mu=\pm1$ で、
+$(\gamma',a',\beta',\varphi'_0)$ は $\lambda=1$ なら $(\mu\gamma,a,\mu\beta,\varphi_0)$、$\lambda=-1$ なら $(\mu\gamma,-1-a,-\mu\beta,-\varphi_0)$ である。
+
+(B) の場合、$x^4$ の係数から $k=s'^2/S^2$、$x^3$ と定数項の係数から $\mu/S$ と $S'/S$ は定数で、$\mu=\nu S$、$S'=\lambda S$ と書ける。
+二次の係数から $\sigma'=\rho\sigma$、$\rho=s'^2\nu^2/\lambda$、定数項から $\rho^2=s'^2/s^2$ である。$\sigma'^2=4s'^2+1$ と比べて $s'^2=s^2$、$\rho=\pm1$ を得る。
+一次と三次の係数から $\delta'=-\rho\nu(\sigma\delta-\gamma)/2$、$\gamma'=\nu\beta$ であり、$\delta'^2-\gamma'^2=s^2\nu^2(\delta^2-\gamma^2)$ となる。
+これを $C'=s^2\nu^2C$ に入れると $s^2\nu^2=1$ で、$\lambda=\rho$、$\beta'=\rho s^2\nu\gamma$ を得る。これは $\mathcal G$ の第三の生成元とその合成である。
+
+いずれの場合も $\lambda=\epsilon_g$ で、第一列から $\varphi'(u)=\epsilon_g\varphi(\mu u)$ を得る。
+$d=1$ なら $\varphi$ は一次式で、$\varphi'_0=\epsilon_g\varphi_0$ だけから $\varphi'(u)=\epsilon_g\varphi(\mu u)$ となる $\mu$ がある。
+次元は $\varphi$ の $d+1$ 個と $(\gamma,a,\beta)$ の三個の係数から $\mu$ の一個を引いたものである。
+\end{proof}

@@ -15,7 +15,7 @@ Requires SymPy (checked with 1.14.0).
 import random
 
 from sympy import (Poly, Rational, cancel, expand, series, symbols, together,
-                   factor, sqrt, O, Symbol, solve, nsimplify)
+                   factor, sqrt, O, Symbol, solve, nsimplify, simplify)
 
 u, t, A, p, q, P, Q, z, tau = symbols("u t A p q P Q z tau")
 random.seed(47)
@@ -118,7 +118,44 @@ def check_contact():
     print("type (III): contact order n - 1 of the two branches checked (n = 2, 3, 4)")
 
 
+def check_II_iso():
+    from sympy import solve, Poly as Pl
+    x_, t_, lam, mu, kap, k = symbols("x_ t_ lam mu kap k")
+    g2, a2, b2, c2 = symbols("g2 a2 b2 c2")
+
+    def Q2(g, a, b, c, T, X):
+        return expand((T - c - b * X - a * X * (X - g)) * ((1 + a) * X * (X - g) - T + c + b * X) - X**2)
+    g, a, b, c = Rational(2, 3), Rational(3, 5), Rational(-1, 4), Rational(7, 3)
+    s = sqrt(a * (1 + a))
+    group = set()
+    for G, A_, B_, C_ in [(g, a, b, c)]:
+        pass
+    found = []
+    for case in "AB":
+        if case == "A":
+            rhs = expand(Q2(g, a, b, c, t_, x_ / mu) * mu**4)
+            un = [g2, a2, b2, c2, lam, k, mu]
+        else:
+            rhs = expand(cancel(x_**4 * Q2(g, a, b, c, t_, kap * (t_ - c) / x_) / (t_ - c)**2))
+            un = [g2, a2, b2, c2, lam, k, kap]
+        eqs = Pl(expand(Q2(g2, a2, b2, c2, lam * t_, x_) - k * rhs), x_, t_).coeffs()
+        for d in solve(eqs, un, dict=True):
+            if d.get(lam, 1) != 0 and d.get(k, 1) != 0:
+                found.append((d[g2], d[a2], d[b2], d[c2], d[lam]))
+    expect = set()
+    for (G, A_, B_, C_) in [(g, a, b, c), (-g, a, -b, c), (g, -1 - a, -b, -c), (-g, -1 - a, b, -c)]:
+        expect.add((G, A_, B_, C_))
+        expect.add((simplify(B_ / s), A_, simplify(s * G), C_))
+        expect.add((simplify(-B_ / s), A_, simplify(-s * G), C_))
+    got = {(simplify(f[0]), f[1], simplify(f[2]), f[3]) for f in found}
+    assert got == expect, (got, expect)
+    for f in found:
+        assert f[4] == (1 if f[3] == c else -1)
+    print("type (II): root-set isomorphisms of the second row = the group of order 8 (lam = sign of c)")
+
+
 if __name__ == "__main__":
     check_line_type()
     check_open_part()
     check_contact()
+    check_II_iso()
