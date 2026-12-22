@@ -1,0 +1,160 @@
+% !TeX root = ../sl2-logcy.tex
+\section{直線型の同型判定と一致する端の局所模型}\label{sec:local}
+第\ref{sec:bundle-rows}節と第\ref{sec:polyrow}節に残った二点を扱う。
+第一に、新しく実現した直線型の開部分の同型を決める。
+第二に、定理\ref{th:polyrow-standard}の (III) が厳密かという問題を、二つの端の近くの
+局所模型の問題に帰着する。一列の場合に定理\ref{th:axis}の条件 (i) の後半が破れるときも同じ局所模型が現れる。
+その模型は代数的には階乗的な $cA$ 型の孤立特異点であり、射影的な小解消を持たない。
+厳密なコンパクト化があれば、それはこの点の上で必ず不定な双有理写像を持つことを示す（定理\ref{th:local-flop}）。
+
+\subsection{直線型の同型判定}
+定理\ref{th:line-row}の $P=u^i(u-1)t-\beta(u)$ で $i\ge1$、$d=\deg\beta\ge i+2$ とし、
+$U_{i,\beta}=H_P\setminus\{t=0\}$ を厳密とする（$\beta$ の非零根は単純）。
+\begin{proposition}\label{prop:line-iso}
+$U_{i,\beta}\simeq U_{i',\beta'}$ であることと、$\lambda\in\C^*$ があって次のいずれかが成り立つことは同値である。
+\begin{enumerate}
+\item $i'=i$、$\beta'=\lambda\beta$。
+\item $i'=d-i-1$、$\beta'(u)=\lambda u^d\beta(1/u)$。
+\end{enumerate}
+従って同型類は $\beta(0)\beta(1)\ne0$ の $\beta$ の係数から $\lambda$ を除いた $d$ 次元の族を、位数二の変換で割ったものである。
+\end{proposition}
+\begin{proof}
+十分性。$(u,W,X,t)\mapsto(u,W,\lambda X,\lambda t)$ が第一を与える。第二は命題\ref{prop:line-row-types}の第三項の
+座標交換 $u\mapsto W=-1/u$ に $u\mapsto-u$ を合成したもので、同じ多様体の別の表示である。
+実際 $u^dP(t,1/u)=-\bigl(u^{d-i-1}(u-1)t+u^d\beta(1/u)\bigr)$ であり、符号は $t$ と $X$ の定数倍で調整する。
+
+必要性。同型は単元を $t'=\lambda t^\epsilon$ に移し、一般点上の曲面の同型を誘導する。長さ $d\ge3$ の列は長さ一の列には対応しないので、
+補題\ref{lem:period}と同じく、ある代数函数 $\mu(t)$ について、$P'(\lambda t^\epsilon,u)=0$ の根の集合は
+$P(t,u)=0$ の根の集合の $\mu$ 倍、またはその逆数の $\mu$ 倍である。
+$i\ge1$ なので $P(t,u)$ の $u$ についての定数項は $-\beta(0)$、最高次係数は $-\beta_d$ であり、根の積 $\pm\beta(0)/\beta_d$ は $t$ によらない。
+$P'$ も同じだから、逆数を取らない場合は $\mu^d$ が定数となり $\mu$ は定数である。逆数の場合も同様である。
+
+$\epsilon=-1$ とする。$t\to0$ で $P$ の根は $\beta$ の根に近づき、全て有限非零である。一方 $t'\to\infty$ で $P'$ の根は
+$u=0,1,\infty$ に近づく。$\mu$ が定数なので、どちらの場合も有限非零の極限集合が $0$ または $\infty$ を含む集合に移ることになり矛盾する。
+従って $\epsilon=1$ である。$t\to\infty$ で $P$ の根のうち $1$ に近づくものはただ一つで不分岐であり、
+$0$ と $\infty$ に近づく根はそれぞれ $i$ 個、$d-i-1$ 個である。逆数を取らない場合、$\mu\cdot1=1$ から $\mu=1$ であり、
+根の集合が一致するので二つの多項式は比例し、$i'=i$、$\beta'=\lambda\beta$ を得る。
+逆数を取る場合は $1$ に近づく根の比較から $\mu=1$ となり、根の集合の比較から $P'(\lambda t,u)$ は $u^dP(t,1/u)$ に比例し、第二の変換を得る。
+\end{proof}
+
+\subsection{一列の開部分との共通部分}
+定理\ref{th:polyrow}の状況に戻り、$c=\varphi_0=\varphi(0)$ とする。
+$X_c=G_F\setminus\{pq+c=0\}$ は第\ref{sec:reducible}節の一列の開部分である（厳密とは限らない）。
+
+\begin{proposition}\label{prop:polyrow-common}
+$U_{F,\varphi}\cap\{p\ne0\}$ と $X_c\cap\{p\ne0\}$ は同型である。どちらも
+\[
+ W_F=\{(A,B',p,t)\in\A^2\times\Gm^2:\ AB'=g(p,t)\},\qquad g(p,t)=F\Bigl(p,\frac{t-c}{p}\Bigr)
+\]
+に同型であり、体積形式はともに $d\log A\wedge d\log p\wedge d\log t$ に写る。
+\end{proposition}
+\begin{proof}
+$p\ne0$ では $q=(t-\varphi(A))/p$ により $(A,B,p,t)$ が座標で、方程式は $AB=F(p,(t-\varphi(A))/p)$ となる。
+右辺から $g(p,t)$ を引いたものは $\C[A,p^{\pm1},t]$ で $A$ により割り切れるので、その商を $R$ として $B'=B-R$ と置けばよい。
+$X_c$ では $\varphi$ が定数なので $R=0$ である。体積形式は $\Omega_G=dA\wedge dp\wedge dq/A$ を $t$ で割ったもので、
+$dq\equiv dt/p$ ($dA,dp$ を法として) から主張を得る。
+\end{proof}
+
+\subsection{一致する端の局所模型}
+$\Gamma^\circ$ の二つの端 $e_1,e_2$ が条件 (i) の同じ原始ベクトル $(a,b)=(\ord p,\ord y)$ を持ち、$p^by^{-a}$ の値も一致するとする。
+定理\ref{th:polyrow-standard}の (III) では両端で $(a,b)=(-1,-n-1)$、値は $h$ の最高次係数 $h_n$ である。
+以下この場合を書く。一般の場合も単項式の座標変換で同じになる。
+\[
+ z=1/p,\qquad w=t/p^{n+1}
+\]
+は $(p,t)$ のトーラスの座標で、$\Gamma'=\{(p,pq+c):(p,q)\in\Gamma,\ p\ne0\}$ の閉包は $\A^1_z\times\Gm{}_w$ の中で
+$(z,w)=(0,h_n)$ を二つの枝で通り、各枝は $z=0$ に横断的である。この閉包の方程式を $\tilde g(z,w)$ とし、
+\[
+ M=\{(A,B',z,w)\in\A^3\times\Gm:\ AB'=\tilde g(z,w)\},\qquad D=M\cap\{z=0\},\qquad m_0=(0,0,0,h_n)
+\]
+と置く。$M\setminus D=W_F$ である。二つの枝の接触の位数を $k$ とする。
+
+\begin{proposition}\label{prop:local-model}
+\begin{enumerate}
+\item (III) では $k=n-1$ である。
+\item $M$ は正規で、$m_0$ だけを特異点に持ち、そこで解析的に $AB'=X^2-Z^{2k}$ の $cA_{2k-1}$ 型である。
+\item $\operatorname{Cl}(M)=0$、すなわち $M$ は階乗的である。
+\item $D$ は既約な Cartier 因子で $m_0$ に $A_1$ 型の曲面特異点を持つ。$\Omega=d\log A\wedge d\log p\wedge d\log t$ は $D$ に沿って単純極を持ち、
+$M\setminus D$ では正則で零点がない。対 $(M,D)$ は $m_0$ の近傍で plt である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+第一項。$\tau\to\infty$ と $\tau\to0$ の枝で $\tau$ を $z$ の級数で表し、$w=(pq+c)z^{n+1}$ を比べると、
+差は $pq$ の差 $p(\tau-\tau^{-1})$ から来て $z^{n-1}$ の位数を持つ。
+
+第二項。$\Gamma'$ は滑らかである。$(p,t)$ から $q=(t-c)/p$ が決まるからである。
+従って $\tilde g=0$ の特異点は $m_0$ に来る節点だけで、$M$ の特異点は $A=B'=0$ のその点だけである。
+$m_0$ で $\tilde g=(w-h_n-b_1(z))(w-h_n-b_2(z))\cdot(\text{単元})$、$b_1-b_2$ は $z^k$ の単元倍なので、
+$X=w-h_n-(b_1+b_2)/2$、$Z$ を $z$ の適当な単元倍として主張の形になる。孤立特異点を持つ超曲面なので正規である。
+
+第三項。$M\setminus D=W_F$ の座標環は $\C[U_{F,\varphi}][1/p]$ に等しく、一意分解整域である。
+実際 $\C[G_F]$ は一意分解整域で（系\ref{cor:characterization}の証明）、その局所化である。
+$W_F$ の素因子は $\operatorname{div}(f)$ と書け、$M$ での閉包は $\operatorname{div}_M(f)-\ord_D(f)D$ である。
+$D=\operatorname{div}(z)$ も主因子なので $\operatorname{Cl}(M)=0$ である。
+
+第四項。$D=\{AB'=\tilde g(0,w)\}$ で、$\tilde g(0,w)$ は $\Gm$ 上で $(w-h_n)^2$ の単元倍である。
+$p=1/z$、$t=wz^{-n-1}$ を代入すると $\Omega=-d\log A\wedge d\log z\wedge d\log w$ である。
+一方 $M$ の留数形式 $\omega_M=dA\wedge dz\wedge dw/A$ は $M$ 上で正則で零点がないから、$\Omega=-\omega_M/(zw)$ となる。
+$K_M$ と $D$ は Cartier で、$D$ は正規で klt（$A_1$ 型）なので、随伴の逆 \cite[Theorem 5.50]{KM} により $(M,D)$ は $D$ の近くで plt である。
+\end{proof}
+
+一列の場合も、命題\ref{prop:polyrow-common}で $\varphi$ を定数とすれば同じ $M$ が得られる。
+そこでは定理\ref{th:axis}により $X_c$ は厳密でない。$\Gm$ 作用による証明は、ここでの射影性の障害を大域的に捉えたものと見なせる。
+
+\begin{theorem}\label{th:local-flop}
+$U=U_{F,\varphi}$ が二つの端 $e_1,e_2$ について上の状況にあり、厳密な log CY であるとする。
+厳密なコンパクト化 $(Y,B)$ と、$Y\times\bar M$ の中の双有理写像 $\psi:Y\dashrightarrow M$ のグラフの閉包の正規化 $Z$ を取る。
+ここで $\bar M$ は $M$ の射影的な正規コンパクト化、$p_Y:Z\to Y$ と $q:Z\to\bar M$ は射影である。
+$Y$ を境界の層のブローアップで取り替えると、次が成り立つ。
+\begin{enumerate}
+\item $\ord_D$ は $B$ の成分の付値である。
+\item $m_0$ の近傍 $N$ の上で、$Y$ と $M$ は余次元一で同型である。すなわち $q^{-1}(N)$ の素因子は、
+$p_Y$ と $q$ の両方で例外的であるか、どちらでも例外的でない。
+\item $K=q^{-1}(m_0)$ は連結で、$p_Y(K)$ は一点ではない。従って $Y$ は完備な曲線 $C\subset p_Y(K)$ を含む。
+\item $\psi$ は $p_Y(K)$ のどの近傍でも射にならない。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$\Omega$ は $Y$ 上 $B$ に沿って単純極を持つ。$\ord_D$ は $\Omega$ の対数的食い違いが零なので $(Y,B)$ の lc place である。
+SNC 対の lc place は境界の層での準単項付値であり、その有理的な射線は層のブローアップを繰り返して因子にできる。
+この操作で $Y$ は滑らかで射影的なまま、$(Y,B)$ は厳密なままである。これが第一項である。
+
+第二項。$N$ を、$(M,D)$ が plt で $M\setminus m_0$ が滑らか、$D\setminus m_0$ が滑らかとなる近傍に取る。
+$q$ で例外的で $q$ による中心が $N$ に入る素因子 $E$ は $A_{(M,D)}(E)>0$ を満たす。
+$Y$ と $M$ で $\Omega$ が定める対数的食い違いは一致するから、$E$ は $B$ の成分ではない。
+$E$ が $Y$ の因子で $B$ に含まれなければ、その生成点は $U$ にある。生成点が $W_F$ にあれば $E$ は $M$ の因子であり、
+$U\setminus W_F=\{p=0\}$ にあれば $z=1/p$ の値が負なので $M$ に中心を持たない。いずれも仮定に反するので $E$ は $p_Y$ でも例外的である。
+逆に $q$ で例外的でない素因子は $M$ の因子で、$D$ であるか $W_F$ と交わる。前者は第一項、後者は $U$ の因子の閉包として $Y$ の因子である。
+
+第三項。$M$ は正規なので Zariski の主定理により $K$ は連結である。$p_Y(K)$ が一点 $y_0$ だとする。
+$y_0$ のアフィン近傍 $V$ を取ると、$q$ は固有なので $q^{-1}(N_0)\subset p_Y^{-1}(V)$ となる $m_0$ の近傍 $N_0$ がある。
+$V$ の正則函数を $Z$ に引き戻すと $q^{-1}(N_0)$ で正則であり、$q_*\mathcal O_Z=\mathcal O_{\bar M}$ から $N_0$ で正則である。
+従って $\psi^{-1}:N_0\to V$ は双有理な射である。$Y$ は滑らかなので、その例外集合は純余次元一である（\cite[Corollary 2.63]{KM}）。
+第二項から $N_0$ の因子で例外的なものはないので、$\psi^{-1}$ は準有限な双有理射であり、Zariski の主定理により開埋め込みである。
+これは $m_0$ が $M$ の特異点であることに反する。
+
+第四項。$\psi$ が $p_Y(K)$ の近傍 $V$ で射なら、第三項と同じく $q^{-1}(N_0)\subset p_Y^{-1}(V)$ となる $N_0$ を取る。
+$V$ の上では $p_Y$ は同型なので、$\psi^{-1}(N_0)\cap V\simeq q^{-1}(N_0)$ であり、$\psi:\psi^{-1}(N_0)\cap V\to N_0$ は固有な双有理射である。第二項からその例外集合は余次元二以上だが、
+$N_0$ は階乗的なので \cite[Corollary 2.63]{KM} により例外集合は純余次元一であり、空となる。
+すると $\psi$ は有限な双有理射で、$N_0$ が正規なので同型になる。これは $Y$ が滑らかで $m_0$ が特異点であることに反する。
+\end{proof}
+
+\begin{remark}\label{rem:local-flop}
+\begin{enumerate}
+\item 定理\ref{th:local-flop}は、$m_0$ の解析的な小解消を $Y$ が実現できないことを述べている。
+小解消は一方の枝の平面 $\{A=X-Z^k=0\}$ のブローアップで、局所的には境界も SNC になる。
+しかしこの平面は二つの端が $\Gamma$ の同じ既約成分に属するため代数的な因子ではない（命題\ref{prop:local-model}の第三項）。
+\item 残る可能性は、$m_0$ の上に $Y$ の完備な曲線があり、$\psi$ がその上の点で不定な場合である。
+これは $M$ の側に曲線のないフロップ型の配置である。一列の場合には $\Gm$ 作用によりこれが起こらない（定理\ref{th:axis}）。
+\item (III) が厳密でないことを予想する。予想が正しければ、定理\ref{th:polyrow-standard}は $\Gamma$ が標準の場合の
+多項式グラフの列の完全な分類となり、(I)、(II) だけが残る。
+\end{enumerate}
+\end{remark}
+
+\subsection{(II) の同型}
+定理\ref{th:polyrow-standard}の (II) について、命題\ref{prop:standard-iso}の三つの変換は、
+$\Gamma_0$ の同型 $\tau\mapsto\rho\tau^{\pm1}$ と $p,q$ の交換・定数倍 $(p,q,c)\mapsto(\alpha p,\beta q,\alpha\beta c)$ から来る。
+前者は $A,B$ を固定する $G_0$ の自己同型 $(P,Q)\mapsto(\rho P,\rho^{-1}Q)$、$P\leftrightarrow Q$ に延び、
+後者は $\varphi$ を $\alpha\beta\varphi$ に替えれば $t$ の定数倍になる。$t=pq+\varphi(A)$ は $p,q$ について対称である。$(A,B)\mapsto(\mu A,\mu^{-1}B)$ は $\varphi(A)$ を $\varphi(\mu A)$ に替える。
+従って三つの変換のいずれかで $(\gamma,a,\beta,\varphi_0)$ が移り、$\varphi$ が対応して $\pm\varphi(\mu A)$ に替わる (II) の開部分は同型である。逆が成り立つかは、第一列の $\varphi$ の根の被覆と
+第二列の長さ四の被覆を同時に比べる必要があり、調べていない。

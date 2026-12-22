@@ -1,0 +1,124 @@
+"""Checks for section 47 (isomorphisms of the line type and the local model
+at two ends with the same vector and the same value, v0.16).
+
+1. Proposition 47.1: for P = u^i (u-1) t - beta(u) the product of the u-roots
+   is independent of t (i >= 1), and the coordinate change u -> -1/u gives
+   i' = deg(beta) - i - 1 with a new beta' satisfying beta'(0) != 0.
+2. Proposition 47.3: for type (III) of Theorem 46.5 the open set p != 0 is the
+   one-row open set with c = phi(0): F(p, (t - phi(A))/p) - F(p, (t - phi(0))/p)
+   is divisible by A in C[A, p^{+-1}, t].
+3. Proposition 47.4: for type (III) with deg h = n the two branches of
+   w = t / p^(n+1) at the two ends, as series in z = 1/p, agree up to order
+   n - 2 and differ at order n - 1 (contact order k = n - 1).
+Requires SymPy (checked with 1.14.0).
+"""
+import random
+
+from sympy import (Poly, Rational, cancel, expand, series, symbols, together,
+                   factor, sqrt, O, Symbol, solve, nsimplify)
+
+u, t, A, p, q, P, Q, z, tau = symbols("u t A p q P Q z tau")
+random.seed(47)
+
+
+def rnz():
+    c = 0
+    while c == 0:
+        c = Rational(random.randint(-5, 5), random.randint(1, 3))
+    return c
+
+
+def check_line_type():
+    for i in range(1, 4):
+        for d in range(i + 2, i + 5):
+            beta = sum(rnz() * u**k for k in range(d + 1))
+            Pol = Poly(expand(u**i * (u - 1) * t - beta), u)
+            assert Pol.degree() == d
+            cs = Pol.all_coeffs()
+            prod = cancel((-1)**d * cs[-1] / cs[0])
+            assert t not in prod.free_symbols, (i, d)
+            # swap u -> -1/u
+            new = expand(u**(i + 1) * (-1)**(i + 1) * (u**i * (u - 1) * t - beta).subs(u, -1 / u) * u**0)
+            new = expand(cancel(new * u**max(0, d - i - 1)))
+            Pn = Poly(new, u, t)
+            # coefficient of t should be u^(i') (1 + u) times a constant
+            ct = cancel(Poly(new, t).all_coeffs()[0])
+            ip = d - i - 1
+            assert cancel(ct / (u**ip * (1 + u))).is_constant(), (i, d, ct)
+            b0 = Poly(new, t).all_coeffs()[1]
+            assert b0.subs(u, 0) != 0
+            # Proposition 47.1 (2): u^d P(t, 1/u) = -(u^(d-i-1)(u-1)t + u^d beta(1/u))
+            lhs = expand(cancel(u**d * (u**i * (u - 1) * t - beta).subs(u, 1 / u)))
+            rhs = expand(-(u**ip * (u - 1) * t + cancel(u**d * beta.subs(u, 1 / u))))
+            assert expand(lhs - rhs) == 0
+    print("line type: product of roots constant, swap i -> d - i - 1 checked")
+
+
+def F_of_standard(pe, qe):
+    """F(p,q) with F(sigma(P,Q)) = PQ - 1 for the explicit tame maps used."""
+    from sympy import resultant
+    pp, qq = symbols("pp qq")
+    # solve P, Q from p = pe, q = qe (pe linear in Q)
+    Qs = solve(pe - pp, Q)[0]
+    Ps = solve(qe.subs(Q, Qs) - qq, P)
+    assert len(Ps) == 1
+    Ps = Ps[0]
+    Qs = Qs.subs(P, Ps)
+    return expand((Ps * Qs - 1).subs({pp: p, qq: q}))
+
+
+def check_open_part():
+    gam = Rational(2, 3)
+    h = 2 * p**2 - p + 3
+    pe = P + Q + gam
+    qe = P + h.subs(p, pe)
+    F = F_of_standard(pe, qe)
+    phi = Rational(5, 2) - 3 * A + A**2 + 2 * A**3
+    diff = together(F.subs(q, (t - phi) / p) - F.subs(q, (t - phi.subs(A, 0)) / p))
+    num, den = diff.as_numer_denom()
+    assert expand(num).subs(A, 0) == 0
+    assert Poly(den, A).degree() == 0
+    print("type (III): p != 0 part agrees with the one-row open set modulo A")
+
+
+def branches(n, gam, hc, phi0, order):
+    """Series of w = t/p^(n+1) in z = 1/p along the two ends of Gamma_0."""
+    h = sum(c * p**k for k, c in enumerate(hc))
+    res = []
+    for end in ("inf", "zero"):
+        # tau as a series in z from p = tau + 1/tau + gam
+        s = Symbol("s")
+        if end == "inf":
+            # tau = 1/z * (1 + a1 z + ...): solve iteratively
+            T = 1 / z
+            for _ in range(order + 3):
+                T = 1 / z - gam - 1 / T
+                T = series(T, z, 0, order + 2).removeO()
+        else:
+            T = z
+            for _ in range(order + 3):
+                T = 1 / (1 / z - gam - T)
+                T = series(T, z, 0, order + 3).removeO()
+        pp = 1 / z
+        qq = T + h.subs(p, pp)
+        tt = pp * qq + phi0
+        w = series(expand(tt * z**(n + 1)), z, 0, order + 1).removeO()
+        res.append(expand(w))
+    return res
+
+
+def check_contact():
+    for n in (2, 3, 4):
+        hc = [rnz() for _ in range(n + 1)]
+        w1, w2 = branches(n, Rational(1, 3), hc, Rational(7, 5), n + 1)
+        d = expand(w1 - w2)
+        low = min(Poly(d, z).monoms())[0] if d != 0 else None
+        assert low == n - 1, (n, low)
+        assert w1.subs(z, 0) == hc[n] == w2.subs(z, 0)
+    print("type (III): contact order n - 1 of the two branches checked (n = 2, 3, 4)")
+
+
+if __name__ == "__main__":
+    check_line_type()
+    check_open_part()
+    check_contact()
