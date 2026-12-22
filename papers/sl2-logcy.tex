@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月22日\quad v0.18（研究草稿）}
+\date{2026年12月22日\quad v0.19（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -178,6 +178,8 @@ $X_*\not\simeq G$ も従う（系\ref{cor:hyperbola}）。
 局所模型を調べる。それは階乗的な $cA_{2k-1}$ 型特異点を持つ plt 対で、厳密なコンパクト化はその点の上に
 不定点を持つ完備曲線を含まねばならない（定理\ref{th:local-flop}）。
 第\ref{sec:criterion}節ではこれまでの構成を、二つの列の端のベクトルの原始性と値の相異という一つの十分条件にまとめる（定理\ref{th:criterion}）。
+第\ref{sec:involution}節では二項式の第一行の周囲 $V_1$ が $\A^3$ の二重被覆で、分岐曲面の Picard 群が零であることから、
+$V_1\simeq G$ なら $G$ に線形化できない対合があることを示す（定理\ref{th:V1-involution}）。
 
 \begin{theorem}\label{th:contrast}
 $G$ 上の二次式 $f$ で、無限遠の二次曲面上の最高次部の零因子 $C$ が節点のみを持ち、
@@ -362,6 +364,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/polyrow}
 \input{sections/local}
 \input{sections/criterion}
+\input{sections/involution}
 
 \bibliographystyle{alpha}
 \bibliography{references}

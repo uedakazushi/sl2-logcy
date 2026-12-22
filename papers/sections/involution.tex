@@ -1,0 +1,74 @@
+% !TeX root = ../sl2-logcy.tex
+\section{\texorpdfstring{$V_1$}{V1} の認識と対合の線形化}\label{sec:involution}
+定理\ref{th:linearization}は、一列の場合の実現問題 $X_*\simeq G$ を $\Gm$ 作用の線形化問題に結び付けた。
+ここでは二項式の第一行の周囲 $V_1$（命題\ref{prop:binomial-candidates}）について、同じことを位数二の作用で行う。
+$G$ を $Q=\{x_1^2+x_2^2+x_3^2+x_4^2=1\}$ と同一視し、$Q$ の一次の対合を $O_4$ の位数二の元の制限とする。
+$\Sigma_0=Q\cap\{x_1=0\}$ は滑らかなアフィン二次曲面であり、$\mathbb P^1\times\mathbb P^1$ から対角線を除いたものに同型で、
+$\operatorname{Pic}(\Sigma_0)\simeq\Z$ である。
+
+\begin{lemma}\label{lem:linear-involution}
+$Q$ の一次の対合 $\sigma$ で商 $Q/\sigma$ が $\A^3$ に同型なものは、座標を取り替えて $x_1\mapsto-x_1$ であり、
+その固定点集合は $\Sigma_0$ である。
+\end{lemma}
+\begin{proof}
+$\sigma$ は対角化でき、$-1$ の重複度を $k$ とする。$k=4$ なら固定点はなく、商は基本群 $\Z/2$ を持つので $\A^3$ でない。
+$1\le k\le3$ なら $-1$ の固有空間に直交する単位ベクトルが固定点で、そこでの接空間に $\sigma$ は $-1$ を $k$ 個持つ。
+商が滑らかであるためには固定点での作用が鏡映でなければならないので（Chevalley--Shephard--Todd）、$k=1$ である。
+$k=0$ は恒等写像である。
+\end{proof}
+
+\begin{proposition}\label{prop:V1-cover}
+$c\ne d$ とし、$m=(c+d)/2$、$\kappa=(c-d)^2/4$ と置く。
+\begin{enumerate}
+\item $V_1\simeq\{(t-m)^2=Y(1+uW)-W+\kappa\}\subset\A^4_{u,W,Y,t}$ であり、
+$\sigma_1:t-m\mapsto-(t-m)$ は商が $\A^3_{u,W,Y}$ の対合である。
+\item 固定点集合 $\Sigma=\{Y(1+uW)-W+\kappa=0\}\subset\A^3$ は滑らかで、$\operatorname{Pic}(\Sigma)=0$ である。
+特に $\Sigma\not\simeq\Sigma_0$ である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+第一項は命題\ref{prop:binomial-candidates}の後の表示 $V_1\simeq\{Y(1+uW)-W=(t-c)(t-d)\}$ と
+$(t-c)(t-d)=(t-m)^2-\kappa$ による。不変式環は $\C[u,W,Y]$ である。
+
+第二項。$f=Y(1+uW)-W+\kappa$ の偏微分は $1+uW$、$WY$、$uY-1$ で、$1+uW=0$ なら $W\ne0$ なので $Y=0$ となり $uY-1\ne0$ である。
+従って $\Sigma$ は滑らかである。$1+uW\ne0$ の部分では $Y=(W-\kappa)/(1+uW)$ のグラフなので
+$\A^2_{u,W}$ から双曲線 $uW=-1$ を除いたものに同型であり、その Picard 群は零である。
+$1+uW=0$ の部分は直線 $L=\{u=-1/\kappa,\ W=\kappa\}$ である。従って $\operatorname{Pic}(\Sigma)$ は $[L]$ で生成される。
+$L$ の一般点の近くでは $(u,Y)$ が座標で $W=(\kappa+Y)/(1-uY)$ と書け、
+\[
+ 1+uW=\frac{1+\kappa u}{1-uY}
+\]
+は $L$ に沿って単純零点を持つ。$1+uW$ は $\Sigma$ 上で $L$ の外では零にならないので $\operatorname{div}(1+uW)=L$ であり、
+$[L]=0$ である。
+\end{proof}
+
+\begin{theorem}\label{th:V1-involution}
+$V_1\simeq G$ ならば、$G$ には商が $\A^3$ に同型で、$\operatorname{Aut}(G)$ の中で $O_4$ の元に共役でない対合がある。
+この対合は順な自己同型群 $\operatorname{Tame}(G)$ のどの元とも共役でない。
+\end{theorem}
+\begin{proof}
+同型で $\sigma_1$ を移した対合 $\sigma$ の商は $\A^3$ で、固定点集合は $\Sigma$ に同型である。
+$\sigma$ が一次の対合に共役なら、補題\ref{lem:linear-involution}により固定点集合は $\Sigma_0$ に同型だが、
+命題\ref{prop:V1-cover}の第二項に反する。Bisi--Furter--Lamy \cite{BFL} は $\operatorname{Tame}(G)$ の有限部分群が
+$\operatorname{Tame}(G)$ の中で $O_4$ の部分群に共役であることを示した。従って $\sigma$ が順な対合に共役なら一次の対合に共役となり、矛盾する。
+\end{proof}
+
+\begin{corollary}\label{cor:V1}
+「$G$ の対合で商が $\A^3$ に同型なものは全て $O_4$ の元に共役である」が成り立てば $V_1\not\simeq G$ であり、
+定理\ref{th:binomial}の第一行の表示は $G$ の開部分として実現しない。
+\end{corollary}
+
+\begin{remark}\label{rem:involution}
+\begin{enumerate}
+\item これで第\ref{sec:ambient}節の表の主な未決定欄は、いずれも $G$ 上の簡約群の作用の線形化問題に帰着した。
+$X_*$ と一列の非標準な $G_F$ は $\Gm$ 作用（定理\ref{th:linearization}）、$V_1$ は位数二の作用である。
+$\C^3$ では $\Gm$ 作用の線形化は Kaliman--Koras--Makar-Limanov--Russell \cite{KKMLR} の定理である。
+有限群の作用について対応する結果は本稿では確認していない。
+\item 同じ論法は、$t$ について二次で $t^2$ の係数が定数の直線型 $H_P$ にも適用できる。$P=at^2+b(u)t+c(u)$ なら
+$t\mapsto -b(u)/a-t$ が対合で、商は $\A^3$、固定点集合は $\{(1+uW)X=c(u)-b(u)^2/(4a)\}$ である。
+その類群は、右辺の相異なる非零根の数を $k$、重複度を $m_j$ として $\Z^k/\Z(m_1,\ldots,m_k)$ であり（$1+uW$ の因子が $\sum m_jL_j$ となる）、
+$\Z$ に同型でなければ同じ結論を得る。
+\item 位相的には $\Sigma$ は $\Sigma_0$ と同じく $H_1=0$、$H_2\simeq\Z$ である。$1+uW$ による $L$ の周りのループの像が
+$\A^2\setminus\{uW=-1\}$ の一次ホモロジーの生成元だからである。従って区別には代数的な Picard 群が必要である。
+\end{enumerate}
+\end{remark}
