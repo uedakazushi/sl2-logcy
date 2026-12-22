@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-22 / v0.7　研究草稿
+2026-12-22 / v0.8　研究草稿
 
 [研究方針](00_research_plan.md)から再開する。[主原稿](papers/sl2-logcy.tex)と[研究ノート](01_research_notes.md)をこのリポジトリの main で管理する。
 
@@ -17,6 +17,7 @@
 - **[定理27.1](papers/sections/quartic.tex)で $D_4$ 型の全体が第18節の五次元族に一致することを示す。** [第25–26節](papers/sections/words.tex)で全ての有限値にわたる一つの方程式を作り、三つの鉛筆の四次判別式から次数を決定する。除く因子は滑らかで、全ての同型が $G$ に延長する。
 - [第28節](papers/sections/axes.tex)で二列の周囲の座標環を二本の有理曲線から復元する。[第29節](papers/sections/binomial.tex)では第20節の二項式の場合にアフィン化を同型で分類する。従って可約値なしの輪型で全空間の同型が誘導する底の変換は常に有限個である。全ての表示の $G$ への実現と直線の除去条件は未決定である。
 - [第30節](papers/sections/constant.tex)で分岐値が有限部分で衝突しない高階数の $D_r$ 型を二通りに絞る。[第31節](papers/sections/six.tex)の両端の移動格子の原始性と[第32節](papers/sections/vertex.tex)の付値による射影性の障害で、**分岐値の衝突がない $D_r$ 型（$r\ge5$）を全て排除した**。第31節では $E$ 型の無限遠の作用も放物部分群の Coxeter 元に制限する。
+- [第33節](papers/sections/collision.tex)で分岐値の衝突は唯一の有限値で起こり、開曲面の二次ホモロジーへの作用はそこで無限位数であることを示す。[第34節](papers/sections/deeper.tex)の二次式の鉛筆と[第35節](papers/sections/growth.tex)の無限遠での下界から、固定直線を持つ場合だけが残る。
 
 **定理1.2の楕円型の分類。** 単元階数一のとき、一般ファイバーの交叉形式の根基の階数が二なら、適切な座標で次の形に限られる。
 
@@ -46,4 +47,4 @@ python3 scripts/check_elliptic.py
 python3 scripts/check_cycle.py
 ```
 
-出力は `build/sl2-logcy.pdf` と `build/sl2-logcy.synctex.gz`。VS Code ではリポジトリ全体を開き LaTeX Workshop の既定レシピを使う。[検算](scripts/check_swap.py)は Python 3 と SymPy（1.14.0 で確認）を使用する。二つの除算の剰余、交換と逆写像、Jacobian イデアルを有限範囲で確認する。一般の証明は第6節にある。 [楕円型の検算](scripts/check_elliptic.py)では鎖の多重度と切断の係数、五次式の行列式表示、判別式の次数と最高次係数を有限例で確認する。 [輪型の検算](scripts/check_cycle.py)では Fricke 方程式と対合、節点の二次式の変換、円錐曲線束の行列式と平方完成を記号的に、付値の傾きの不等式と四次判別式の次数・最高次係数を有限範囲で確認する。第30–32節では分裂座標のノルム、偶数階の六例、例外型の部分図形、頂点での変数変換と持ち上げの指数の不等式を確認する。
+出力は `build/sl2-logcy.pdf` と `build/sl2-logcy.synctex.gz`。VS Code ではリポジトリ全体を開き LaTeX Workshop の既定レシピを使う。[検算](scripts/check_swap.py)は Python 3 と SymPy（1.14.0 で確認）を使用する。二つの除算の剰余、交換と逆写像、Jacobian イデアルを有限範囲で確認する。一般の証明は第6節にある。 [楕円型の検算](scripts/check_elliptic.py)では鎖の多重度と切断の係数、五次式の行列式表示、判別式の次数と最高次係数を有限例で確認する。 [輪型の検算](scripts/check_cycle.py)では Fricke 方程式と対合、節点の二次式の変換、円錐曲線束の行列式と平方完成を記号的に、付値の傾きの不等式と四次判別式の次数・最高次係数を有限範囲で確認する。第30–32節では分裂座標のノルム、偶数階の六例、例外型の部分図形、頂点での変数変換と持ち上げの指数の不等式を確認する。第33–35節では一般のノルムと逆変換、二次式の鉛筆と両軸の判別式、四次被覆での重みの置換を検算する。

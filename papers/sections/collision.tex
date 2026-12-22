@@ -1,0 +1,435 @@
+% !TeX root = ../sl2-logcy.tex
+\section{二重切断の二分岐値が衝突する場合}\label{sec:collision}
+
+$D_r$ 型、$r\ge5$ とし、補題\ref{lem:conic-gauss}の $h$ を引いて
+$X=\lambda+c(t)/\lambda$ とする。$c\in\C[t]\setminus\{0\}$ は定数とは限らない。
+退化値を $X_i$、選んだ成分と二重切断との交点の座標を $\lambda_i$ と書く。
+分岐点と退化値の一致も許す。
+
+\begin{theorem}\label{th:collision}
+$c$ の任意の零点 $s$ で $e=\ord_s c$ と置く。$\ord_s X_i\ge e/2$ を
+満たす退化値は高々四つであり、開ファイバーの $H_2$ へのモノドロミーは無限位数である。
+従って
+\[
+ \#\{s\in\C:c(s)=0\}+r_\infty\le 2 .
+\]
+特に $c$ が非定数なら、零点は一つで $r_\infty=1$ である。
+\end{theorem}
+
+\subsection{衝突点での重み}
+$t-s=\pi,\ e=\ord_s c>0$ とする。もしモノドロミーが有限位数ならば、
+第\ref{sec:signed}節の周期の計算から
+\begin{equation}\label{eq:collision-balance}
+ \ord_\pi\lambda_i=e/2\qquad(1\le i\le r)
+\end{equation}
+が成り立つ。実際、どの根の持ち上げも底の有限被覆に移れば不変である。
+その積分は一価だから、指数化した周期は小円上で巻き数零である。
+$\lambda_i/\lambda_j$ と $\lambda_i\lambda_j/c$ の位数がともに零となるので結論を得る。
+式\eqref{eq:collision-balance}が成立すれば全ての $X_i$ の位数は $e/2$ 以上である。
+以下、より一般に $\ord_s X_i\ge e/2$ を満たす $X_i$ の個数 $q$ が
+五以上であると仮定して $G$ の滑らかさに矛盾を導く。
+
+$K=\C(t)$ 上で、第\ref{sec:constant}節と同じく二重切断の線形系を用いると
+\begin{equation}\label{eq:collision-form}
+ \begin{gathered}
+ Y^2+XYZ+cZ^2-bY-dZ+P(t,X)=0,\qquad b,d\in K,\quad P\in K[X],\\
+ F=(X^2-4c)P+c b^2+d^2-Xbd,\qquad
+ z=\theta(Y+\lambda Z)+d-\lambda b,\quad \theta=\lambda-c/\lambda
+ \end{gathered}
+\end{equation}
+と書ける。実際、一次項の簡約には
+$\left(\begin{smallmatrix}2&X\\X&2c\end{smallmatrix}\right)$ の余核を
+定数ベクトルで生成できることを使えばよい。
+$\iota(\lambda)=c/\lambda$ に対し $z\iota(z)=F$ であり、
+$F$ は $X_i$ を単根とする次数 $r$ の多項式である。
+
+補題\ref{lem:conic-gauss}より、$G_s$ の付値の二つの延長は
+$(\pi,\lambda,z)$ の単項式付値である。
+$\lambda$ の値が $0,e$ である延長での $z$ の値を順に $b_+,b_-$ と置く。
+$F(t,\pi^{e/2}\xi)$ を $\xi$ の多項式とみて、係数の最小位数を $2\beta$ とする。
+$\beta\in\frac14\Z$ である。重みを
+\begin{equation}\label{eq:collision-weight}
+ v_*(\pi)=1,\qquad v_*(\lambda)=e/2,\qquad v_*(z)=\beta
+\end{equation}
+とする単項式付値を考える。値群は $\frac14\Z$ に含まれる。
+
+$\pi^{1/4}$ を加え、$\lambda,z,X,Y,Z$ をそれぞれ
+\[
+ \pi^{e/2},\qquad\pi^\beta,\qquad\pi^{e/2},
+ \qquad\pi^{\beta-e/2},\qquad\pi^{\beta-e}
+\]
+で割った変数を取る。これらの剰余を $\Lambda,\zeta,\xi,y_0,z_0$ とし、
+$c_0$ を $c/\pi^e$ の剰余とする。
+実際に全て位数が非負であることを確かめる。
+$F(t,\pi^{e/2}\xi)/\pi^{2\beta}$ は整係数で、剰余 $F_0(\xi)$ は次数 $q$ である。
+実際、根による積表示の各因子をその最小位数で割ると、$\ord_s X_i\ge e/2$ のとき
+だけ一次式が残る。
+$X=\pm2\sqrt c$ での $F$ の値は $(d\mp\sqrt c\, b)^2$ なので、
+$d/\pi^\beta,b/\pi^{\beta-e/2}$ は整である。
+従って $P(t,\pi^{e/2}\xi)/\pi^{2\beta-e}$ もモニック除法により整となる。
+$Y,Z$ の主張は $z,\iota(z)=F/z$ からの逆変換
+\[
+ Z=\frac{z+\iota(z)-2d+Xb}{\theta^2},\qquad
+ Y=\frac{-(c/\lambda)z-\lambda\iota(z)+Xd-2cb}{\theta^2}
+\]
+で分かる。こうして剰余で式\eqref{eq:collision-form}と同じ形の円錐曲線束を得る。
+底は $\xi=\Lambda+c_0/\Lambda$、分裂座標は $\zeta$ で、
+$\Lambda,\zeta$ は代数独立である。剰余の式は $\C(\xi)$ 上で
+非退化な円錐曲線を与えるので整である。
+
+\subsection{最高係数による下界}
+$0\ne g\in\C[G]$ に対し $m=v_*(g)$ とする。
+$\pi^{-m}g$ の剰余 $g_0$ は上の剰余のアフィン円錐曲線束の正則函数である。
+実際、$g$ は一般点上で $X,Y,Z$ の多項式であり、規格化した $Y$ に関して
+モニックな二次関係を使い次数を一以下とする。
+剰余でもこの関係はモニックかつ既約なので、残った単項式は一次独立である。
+従って $m$ は規格化後の係数の最小位数であり、主張を得る。
+
+$\zeta$ の Laurent 展開で $g_0$ に現れる最大の指数を $N$ とする。
+対合が $\zeta$ を $F_0/\zeta$ に移すので最小の指数は $-N$ となる。
+$N>0$ の場合、最高係数は
+\[
+  [\zeta^N]g_0=
+ \frac{\Phi(\Lambda)}{(\Lambda-c_0/\Lambda)^{2N}},\qquad
+ \Phi\in\C[\Lambda^{\pm1}]\setminus\{0\}
+\]
+の形である。実際、$y_0$ の次数を一以下とした表示で
+$y_0,z_0$ の総次数を $D>0$ とする。
+最高次部は $A(\xi)z_0^D+B(\xi)y_0z_0^{D-1}$ であり、
+逆変換により $\zeta^D$ の係数の分子は $A(\xi)-(c_0/\Lambda)B(\xi)$ となる。
+$\Lambda\notin\C(\xi)$ より相殺はなく $D=N$ である。
+同じ議論から $N=0$ なら $g_0\in\C[\xi]$ となる。
+
+$u\in[0,e/2]$ で重みを
+\[
+ v_u(\pi)=1,\qquad v_u(\lambda)=e/2-u,\qquad
+ v_u(z)=\beta-\sigma u,\qquad
+ \sigma=\frac{2(\beta-b_+)}{e}
+\]
+とする。$v_0=v_*$ であり、$v_{e/2}$ は $b_+$ に対応する $G_s$ の付値の延長である。
+$u\mapsto v_u(g)$ は凹である。実際、逆変換により分母は
+$\theta$ の冪と $\pi$ の有理函数の積で足り、
+$v_u(\theta)=e/2-u$ は一次函数だからである。
+零での右微分は、$g_0$ において $\Lambda,\zeta$ にそれぞれ重み $1,\sigma$ を
+付けた重み付き次数の負である。有理函数の重み付き次数は分子の最高次数から
+分母の最高次数を引いて定める。これは共通分母を払った上で、
+最小位数を与える各項の重みの右微分の最小値を取ればよい。
+$v_{e/2}(g)\ge0$ より、$g_0$ の重み付き次数は $2m/e$ 以下である。
+
+$N>0$ なら $\Phi$ の最大と最小の指数を $h,k$ と書く。
+$\zeta^{N},\zeta^{-N}$ の二項の重み付き次数はそれぞれ
+\[
+ h-2N+\sigma N,\qquad -k-2N+(q-\sigma)N .
+\]
+異なる冪の間で相殺はないので、二つの平均を取ると
+\begin{equation}\label{eq:collision-bound}
+ m\ge \frac e4 \bigl((q-4)N+h-k\bigr).
+\end{equation}
+$N=0$ なら $m\ge(e/2)\deg_\xi g_0$ である。
+
+\subsection{滑らかな点での体積形式}
+以上より $v_*$ は $G$ 上に中心を持ち、位数零の函数の剰余が全て定数なので
+中心は閉点 $p$ となる。$p$ の正則パラメータ $g_1,g_2,g_3$ を
+$\C[G]$ 内に選ぶと
+\begin{equation}\label{eq:collision-smooth}
+ \sum_{i=1}^3 v_*(g_i)\le1
+\end{equation}
+でなければならない。実際、$dg_1\wedge dg_2\wedge dg_3$ は $p$ での
+単元倍を除き $\Omega$ であり、被覆上では式\eqref{eq:ruling-form}により
+$\Omega$ は $d\pi\wedge d\log\lambda\wedge d\log z$ の非零定数倍である。
+$\pi=w^4,\ \lambda=w^{2e}\Lambda,\ z=w^{4\beta}\zeta$ と置けば
+右辺の $w$ の位数は三である。左辺は $4\sum v_*(g_i)-1$ 以上の位数を持つから
+上式を得る。
+
+ところが各 $v_*(g_i)$ は正で、$\frac14\Z$ に属する。
+従って少なくとも二つが $1/4$ である。
+$N=0$ で $m=1/4$ なら $g_0$ は定数だが、元の係数は $K$ に属し、
+定数単項式の位数は整数なので不可能である。
+$N>0$ なら式\eqref{eq:collision-bound}から
+$q=5,\ e=1,\ N=1,\ h=k$ である。
+しかも上の二つの次数はともに $1/2$ であり、$h$ は一意に決まる。
+従って位数 $1/4$ の二つのパラメータがあれば、
+定数係数の線形結合で最高係数を消せる。対合から最低係数も同時に消えるので、
+線形結合の位数は $N=0$ の排除により真に上がる。
+この操作で正則パラメータの一つを取り替えると式\eqref{eq:collision-smooth}に反する
+（元の三つ全てが $1/4$ のときは二つを取り替える）。
+よって $q\le4$ であり、式\eqref{eq:collision-balance}は起こらない。
+定理\ref{th:charge}と系\ref{cor:few-negative}で定理\ref{th:collision}の結論を得る。
+
+\subsection{衝突点を含む整係数の表示}
+以下 $c$ が非定数とし、$s$ をその唯一の零点とする。
+定数倍で $c=\pi^e,\ \pi=t-s$ とする。定理\ref{th:collision}と
+式\eqref{eq:charge-defects}から、全ての有限値 $a$ で
+\begin{equation}\label{eq:collision-charge}
+ \chi_c(G_a)=2+r_a-\mathbf 1_{\{a=s\}}
+\end{equation}
+となる。
+
+\begin{proposition}\label{prop:collision-integral}
+ある整数 $0\le p<e$ について $A=\pi^p,\ C=\pi^{e-p}$ と置けば、
+一般点上の表示を次の形にできる。
+\begin{equation}\label{eq:collision-integral}
+ \begin{gathered}
+ AY^2+XYZ+CZ^2-bY-dZ+P(t,X)=0,\qquad b,d\in\C[t],\quad P\in\C[t,X],\\
+ F=(X^2-4c)P+C b^2+A d^2-Xbd=A z\iota(z),\qquad
+ z=\theta(Y+\lambda Z/A)+d-\lambda b/A .
+ \end{gathered}
+\end{equation}
+$X,Y,Z$ は $G$ 上正則で、$F(a,X)$ はどの有限値でも零多項式ではない。
+表示は $(t,X)=(s,0)$ の外で $G$ を与える。
+$p=0$ なら全体で $G$ を与え、$p>0$ なら
+$b(s)=d(s)=P(s,0)=0$ が必要である。
+\end{proposition}
+
+\begin{proof}
+式\eqref{eq:collision-form}の $z$ を $u\lambda^j z$ ($u\in K^*,\ j\in\Z$) に替え、
+$\lambda$ の位数が $0,e$ の延長で $z$ の位数が順に $-p,0$ となるようにする。
+二つの位数の差を $e$ の整数倍だけ動かせるからである。
+他の各有限値で $z$ の位数の最小値は零としておく。
+新しい $z$ の $\theta$ を法とする剰余を $d-\lambda b/A$ として $b,d\in K$ を決める。
+これは $K[\lambda^{\pm1}]/(\theta)$ の基底が $1,\lambda$ であることによる。
+差を $\theta$ で割り $1,\lambda$ で展開すれば、式\eqref{eq:collision-integral}の
+$Y,Z$ が得られる。線形部は単元の乗法と座標の定数倍なので $K[X]$ 上可逆である。
+ノルムを計算すれば同式を得る。$F-C b^2-A d^2+Xbd$ は
+$X^2-4c$ で割り切れる。
+
+全ての垂直付値で $F$ の位数が非負なので $F\in\C[t,X]$ であり、
+$s$ での位数は零である。モニック除法より $P,C b^2+A d^2,bd$ は整である。
+従って $b,d$ に極があれば一方だけで、$s$ に限る。
+逆変換は $\Delta=X^2-4c$ として
+\[
+ Y=\frac{-(c/\lambda) z-\lambda\iota(z)+Xd-2Cb}{\Delta},
+ \qquad Z=\frac{A(z+\iota(z)-2d)+Xb}{\Delta}
+\]
+となる。$s$ 以外では第\ref{sec:constant}節の整係数表示の議論を適用できる。
+実際、そこでは $A,C$ は単元、$\Delta$ の特殊化は平方でなく、
+最小値零の延長で $\bar z$ が $\C(\bar\lambda)$ 上超越的である。
+従って表示は $G$ そのものを与える。
+$F(a,X)$ が零多項式なら $b(a)=d(a)=0$ かつ $P(a,X)=0$ なので、
+同節と同じく $\chi_c(G_a)=1$ となり式\eqref{eq:collision-charge}に反する。
+また式\eqref{eq:escape}より $a\ne s$ では $X=\infty$ に向かう根はない。
+
+以下 $s$ で局所化し、剰余を上線で表す。まず $b,d$ が整とする。
+逆変換により $Y,Z$ は正則であり、$\lambda$ の位数が零の延長で
+$\bar Y$ は $\overline{\iota(z)}$ の係数が $-1/\bar X$ となるので
+$\C(\bar X)$ 上超越的である。$\bar F\ne0$ より特殊化した式は
+$\C(X)$ 上で非退化なアフィン円錐曲線を与え、$X\ne0$ 上で整である。
+従ってこの範囲では上と同じ素因子の比較で $G$ と一致する。
+さらに特殊化した式が $X$ で割り切れなければ全体で同じ結論となる。
+実際、係数 $X$ の項 $XYZ$ があるので、$X$ 以外の共通因子はない。
+特殊ファイバーが整で一般ファイバーが滑らかならば、この超曲面は余次元一で正則、
+従って正規であり、特殊ファイバーの一般点を支配することからその付値も一致する。
+
+$b$ が位数 $l>0$ の極を持つと仮定する。
+$b'=\pi^l b,\ d'=d/\pi^l,\ C'=C/\pi^{2l}$ は整で $b'$ は単元である。
+逆変換で $Y,Z'=\pi^l Z$ は正則であり、先と同じく $\bar Y$ は
+$\C(\bar X)$ 上超越的、$\bar X\bar Z'=\bar b'$ である。
+特に $G_s$ では $X$ は可逆である。$X$ を逆にしたところで
+$W=(XZ'-b')/\pi^l$ を加えると
+\[
+ Z'=(b'+\pi^l W)/X,\qquad
+ Y(W+AY)=-C'(Z')^2+d'Z'-P
+\]
+となる。$Y$ の付値は零なので右の式から $W$ も正則である。
+特殊化した右辺は $-\bar F/X^2$ であり、恒等的には零でないから
+この式も素因子の比較で $G$ を与える。$d$ に極がある場合には
+$A,Y,b$ と $C,Z,d$ を入れ替えればよい。このときは $p\ge2l$ なので
+$\bar Z$ において $\overline{Az}$ の係数が $1/\bar X^2$ となり、超越性を得る。
+
+以上の全ての場合に、$X\ne0$ では特殊化した式は座標変換で
+$uv=-\bar F/X^2$ の形にできる。極がない場合は二次部を分解して平方完成すればよい。
+各非零根の近傍では全空間でも解析的に $uv=F$ と書ける。
+実際、二変数の二次部が非退化で、一次項を除いた定数項は
+行列式の単元倍である。極のある場合も変数の置換と方程式に掛かる
+$\pi$ の冪はなく、$Z=(W+b)/X$ という置換の線形部の行列式は $1/X$ である。
+従って非零根では $F=0$ は滑らかで、正の巡回が一つ生じる。
+$\bar F$ の相異なる非零根の数を $n$ とすれば $r_s\ge n$ で、
+$G_s$ の $X\ne0$ の部分の Euler 数は $n$ である。
+極があるとこれが $G_s$ の Euler 数になり、式\eqref{eq:collision-charge}に反する。
+
+$X=\infty$ に向かう巡回数を $a_\infty$、$X=0$ に向かう正の巡回数を $a_0^+$ とする。
+前者は二方向が区別できるため全て正であり、$r_s=n+a_\infty+a_0^+$ より
+\begin{equation}\label{eq:collision-euler}
+ h:=\chi_c(G_s\cap\{X=0\})=1+a_\infty+a_0^+
+\end{equation}
+となる。$p>0$ で特殊化が $X$ で割り切れないとすると、
+$X=0$ では空集合かアフィン直線だから後者でなければならず、
+$a_0^+=0$ である。一方 $\bar F(0)=0$ で、
+零点での射影円錐曲線は一次式を斉次化した二直線の和である。
+階数二なので少なくとも一つの正の巡回があり、矛盾である。
+\end{proof}
+
+\subsection{有限非零値での境界の節点と周期}
+\begin{lemma}\label{lem:collision-period}
+$s\ne0$ とし、$G_s$ の特異点は孤立した $A_j$ 型だけとする。
+それらの $j$ の和を $\mu\le r-r_s$ と仮定すると、$s$ の上の水平境界に
+ただ一つ節点があり、そこで局所座標 $u,v,w$ を取れば
+\[
+ \pi=uv-w^m,\qquad m=1+r-r_s-\mu
+\]
+となる。ただし $w=0$ が境界である。
+$m>1$ ならば、動く部分 $(1-T_s)L_\Q$ に属するある根の指数化された周期の
+極限は原始 $m$ 乗根である。
+\end{lemma}
+
+\begin{proof}
+式\eqref{eq:charge-defects}より $q_H=1$ である。
+定理\ref{th:structure}の射影模型で $s$ の上に水平境界の節点があれば、
+第\ref{sec:holes}節で用いたパラメータ付き Morse の補題により
+$\pi=uv-w^m$ の形になる。$\pi=uv$ は特異曲線が開部分に入るから除かれる。
+他の境界点では各層上で射は滑らかである。
+
+射影曲面の Euler 数の一般値からの減少を比較する。
+$A_j$ 型の点の寄与は $j$、上記の節点では $m-1$ である。
+実際、滑らかな三次元全空間での $A_j$ 型でも同様に
+$\pi=uv-w^{j+1}$ と書ける。小さい閉多重円板で $|u|,|v|\le R, |w|\le\rho$ とし、
+$|\pi|<\rho^{j+1},\ \rho^{j+1}+|\pi|<R^2$ とすれば、$w$ による射のファイバーは
+環帯または二円板の一点和である。従って Euler 数は近接値で $j+1$、中央で一となる。
+多重円板の面とその交わりでは射は沈め込みであり、
+これらの近傍の外は固有な滑らかな族として比較できる。
+
+他方、開曲面の Euler 数の減少は式\eqref{eq:collision-charge}より
+$r-r_s+1$ で、境界曲線の Euler 数の増加は節点の数に等しい。
+節点がなければ $\mu=r-r_s+1$ となり矛盾する。
+一つなら $\mu+m-1=r-r_s$ を得る。
+
+$m>1$ とする。$w^m=-\pi$ の隣り合う二根を正の角度 $2\pi/m$ の円弧で結び、
+その上で $|u|=|v|$ を取る。両端で円がつぶれるため開曲面内の二次元球面となる。
+両端付近では $w$ は $uv$ の正則函数で、$v$ は $\bar u$ に
+$|u|^2$ の滑らかな単元を掛けた形なので滑らかである。
+この球面は標準 Kähler 形式に関し Lagrange 部分多様体である。
+実際、$u,v$ の半径が等しく、偏角の和は弧の変数だけに依存し、$w$ の像は弧である。
+従って法束が向きを逆にした接束と同型なので自己交叉は $-2$ である。
+底を一周させるとこの球面は次の弧に移り、$m$ 周で元に戻る。
+
+$m$ 個の球面の和は、向きを合わせて境界節点の小トーラス $\pm\tau$ である。
+実際、$|u|=|v|$ を $|u|^2-|v|^2=\epsilon>0$ に動かせば
+$w$ の円上のトーラスとなる。これは $\epsilon$ を零まで減らす連続写像を
+$(w,\arg u)$ で表示すれば分かる。両端では $u=v=0$ となるので連続である。
+$\epsilon>0$ のまま $w$ の半径を十分小さくし、$|u|$ を一定に変形すると、
+$w=0$ 上の $uv=\pi$ の周回の法円の管になる。
+この周回は近接する水平境界曲線上で二切断を分ける。
+実際、補題\ref{lem:escape}の証明の通り、中央ファイバーの二成分には
+切断が一本ずつ付き、節点の外は滑らかに自明化できる。
+従って管は境界の隣の交点での小トーラスと符号を除いて一致する。
+
+これで球面の像は $L$ の根で、その巡回和は $L$ で零である。
+有限位数の $T_s|_{L_\Q}$ で平均すれば動く部分に入ることが分かる。
+さらに式\eqref{eq:primitive-trace}と同じ条件を満たすので、
+第\ref{sec:signed}節の積分の計算から周期の主張が従う。
+\end{proof}
+
+\subsection{二次部の片方の平方項が残る場合}
+\begin{proposition}\label{prop:collision-degree}
+式\eqref{eq:collision-integral}で $p=0$ とする。
+$F$ の $X$ に関する最高次係数は定数である。
+$N=\ord_{X=0}\bar F,\ D_F=\operatorname{disc}_X F$ とすれば、可能性は次に限られる。
+\[
+\begin{array}{c|l|c}
+ h& X=0\text{ に向かう巡回}&\deg_t D_F-(r+1)\\ \hline
+ 1&\text{なし}&0\\
+ 2&\text{正一つ、長さ } N\ge2,\quad\gcd(e,N)=1 &(N-1)(e-1)\\
+ 1&\text{負二つ、長さ }1,1,\quad e\text{ 奇数},\ s\ne0 &e-1\\
+ 1&\text{負二つ、長さ }1,2,\quad e\text{ 奇数}&3(e-1)
+\end{array}
+\]
+特に $\deg_t D_F\le(r-1)e+2$ となる。
+\end{proposition}
+
+\begin{proof}
+$A=1$ なので $G_s$ の $X=0$ の部分の式は
+\[
+ Y^2-\bar bY-\bar d Z+\bar P(0)=0 .
+\]
+$\bar d\ne0$ なら $N=0,\ h=1$ である。
+$\bar d=0$ なら $\bar F=X^2\bar P$ なので $N\ge2$ であり、
+$h$ は $Y$ の二次式の相異なる根の数である。
+$h=2$ では極限の射影円錐曲線が階数二なので、ここに来る巡回は全て正である。
+式\eqref{eq:collision-euler}よりこの場合は正の巡回一つであり、
+$h=1$ では正の巡回は一つも来ない。どの場合にも $a_\infty=0$、
+従って最高次係数は定数である。
+
+$h=1,\ N>0$ の場合、負の巡回に属するため全ての $N$ 根で
+$\ord_\pi X_i\ge e/2$ である。実際、これより小さければ
+$\sqrt{X_i^2-4c}$ の符号をその枝で決められる。従って定理\ref{th:collision}から
+$N\le4$ である。$N\ge3$ では $\bar b=\bar P(0)=0$ であり、
+$N=4$ ならさらに $\bar P'(0)=0$ である。このとき $X=Y=\pi=0$ に沿って
+全空間が滑らかであるには
+\[
+ C'(s)Z^2-d'(s)Z+P_t(s,0)
+\]
+が零点を持たないことを要する。よって $e\ge2,\ P_t(s,0)\ne0$ となるが、
+すると $F$ の $X^2$ の係数の位数は一である。
+四根の位数からは少なくとも $e$ となるので矛盾する。
+
+$X=0$ では、$h=2$ なら $G_s$ は滑らかである。
+$h=1,\ N=3$ でも $\bar b=0,\ \bar P'(0)\ne0$ より滑らかである。
+$h=1,\ N=2$ では $\bar b\ne0$ で、$Y=\bar b/2,\ Z=-2\bar P'(0)/\bar b$ に
+ただ一つ $A_1$ 特異点を持つ。これは方程式の二次部に
+$Y$ の変位の平方と $X$ と $Z$ の変位の積が非零係数で現れることによる。
+非零の重複度 $k$ の根では既に見た $uv=F$ の表示から $A_{k-1}$ となる
+（$k=1$ なら滑らか）。
+
+以下 $N>0$ とする。$s\ne0$ なら補題\ref{lem:collision-period}を使える。
+実際、非零根に対応する $k-1$ の和は $(r-N)-n$ だから、
+同補題の $m$ は $h=2$ で $N$、$h=1$ では $N=2,3$ の順に $2,4$ となる。
+そこで得られる根は $X=0$ に向かう座標のみに台を持つ。
+正の巡回に触れる根は、成分の符号を揃えて、その巡回内での二座標の差に限られる。
+非零根に集まる正の巡回の中なら $\lambda_i/\lambda_j$ の極限が一なので除かれる。
+$s=0$ では定理\ref{th:signed}を直接使う。
+
+まず $h=2$ の場合、長さ $N$ の正の巡回について $\pi=w^N$ とした
+$\ord_w\lambda_i$ は $N$ と互いに素である。$s\ne0$ でもこれは
+$\lambda_i/\lambda_j$ の極限が原始 $N$ 乗根であることから従う。
+$l=\ord_\pi d$ とし、$d=0$ なら $l=+\infty$ とする。
+$N=2$ で $l<e/2$ なら $X=d\xi$ として $F/d^2$ の剰余は
+$\bar P(0)\xi^2-\bar b\xi+1$ であり、相異なる二根を持つので一巡回にならない。
+$l\ge e/2$ なら二根とも位数 $e/2$ 以上で $\ord_w\lambda_i=e$ となるので
+$e$ は奇数である。従って $l>e/2$ で、$X=\pi^{e/2}\xi$ とした $F/\pi^e$ は
+$\bar P(0)\xi^2+\bar b^2-4\bar P(0)$ に特殊化し、二根の先頭項は異なる。
+
+$N>2$ なら $\bar P(0)=0$ かつ $\bar b\ne0$ である。
+$l\le e/2$ とすると $F(t,0)$ の位数は $2l$ 以上で、$F_X(t,0)$ の位数は $l$ である。
+一巡回の $N$ 根は同じ位数だから後者は少なくとも $2l(N-1)/N$ のはずで、矛盾する。
+よって $l>e/2$ であり、$F(t,0)$ の位数は $e$ である。
+各根の位数は $e/N<e/2$ なので $\ord_w\lambda_i$ は $e$ または $(N-1)e$ となる。
+以上から $N\ge2$ で $\gcd(e,N)=1$ であり、相異なる先頭項を持つので、
+この群内での根の差の平方の積の位数は $(N-1)e$ である。
+
+次に $h=1$ とする。負の巡回数は偶数であり、$N=2,3$ のいずれでも二つとなる。
+$N=3$ なら長さは $1,2$ であり、$e$ は奇数である。
+実際、$s\ne0$ の場合も、偶数なら全ての $\lambda_i/\sqrt c$ の極限は
+第\ref{sec:signed}節の計算で $\pm1$ となり原始四乗根の周期に反する。
+長さ一の巡回で $X_i/\sqrt c$ の極限は零、長さ二の巡回では $2,-2$ である。
+従ってこの群の寄与は $3e$ となる。
+
+$N=2$ なら長さは $1,1$ であり、$F_X(t,0)$ の位数が $e/2$ 以上なので
+$\ord_\pi d\ge e/2$ である。$B=b^2/4,\ a=2d/b,\ R=P-B$ とすれば
+\[
+ F=B(X-a)^2+(X^2-4c)R(t,X),\qquad R(s,0)=0 .
+\]
+よって二つの $X_i/\sqrt c$ の極限は一致する。
+$e$ が偶数なら共通の極限は $2$ または $-2$ であり、
+二つの $\lambda_i/\sqrt c$ も同じ符号の $1$ または $-1$ に収束する。
+周期が $-1$ となる根の存在に反する。従って $e$ は奇数であり、
+定理\ref{th:signed}より $s\ne0$ となる。
+
+$\gamma=(d/dt)R(t,a(t))|_{t=s}$ と書く。
+上の $A_1$ 点で全空間が滑らかである条件は
+\[
+ \gamma+\mathbf 1_{\{e=1\}}\bar P'(0)^2/\bar B\ne0
+\]
+である。これは $t$ による偏微分を同点で評価すれば得られる。
+$\ord_\pi a>e/2$ なので、$X=a+\pi^{(e+1)/2}\xi$ として $F/\pi^{e+1}$ を
+特殊化すると
+\[
+ \bar B\xi^2-4\gamma-4\mathbf 1_{\{e=1\}}\bar P'(0)\xi
+\]
+となり、二根が相異なる。よってこの群の寄与は $e+1$ である。
+
+最後に補題\ref{lem:quartic-degree}と同じく、
+$s$ 以外の有限値 $a$ では判別式の位数は $r-r_a$ である。
+$s$ でも非零根では同様の計算ができる。
+従って式\eqref{eq:parabolic-ranks}で得る有限値の和 $r+1$ に対し、
+$X=0$ での寄与と $N-a_0^+$ の差だけ補正すれば表を得る。
+\end{proof}

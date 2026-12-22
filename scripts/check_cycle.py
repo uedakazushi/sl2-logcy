@@ -1,4 +1,4 @@
-"""Symbolic identities and finite integer checks for sections 18–19, 26–27 and 30–32 (v0.7)."""
+"""Symbolic identities and finite integer checks for sections 18–19, 26–27 and 30–35 (v0.8)."""
 from itertools import product
 
 from sympy import cancel, expand, symbols
@@ -127,3 +127,27 @@ for height in range(1, 21):
                 assert p > 0 and height-j-p >= 0
             count += 1
 print(f"E diagrams, vertex identities and {count} lifting inequalities OK")
+
+# Sections 33–35. A and C are independent before specializing their orders.
+A, C, b, d, P, H, l = symbols("A C b d P H l")
+theta = lam-A*C/lam
+split = theta*(Y+lam*Z/A)+d-lam*b/A
+dual = split.subs(lam, A*C/lam)
+D = X**2-4*A*C
+F = D*P+C*b**2+A*d**2-X*b*d
+J = A*Y**2+X*Y*Z+C*Z**2-b*Y-d*Z+P
+assert cancel(A*split*dual-(F-D*J).subs(X, lam+A*C/lam)) == 0
+assert cancel((D*Y+A*C/lam*split+lam*dual-X*d+2*C*b).subs(X, lam+A*C/lam)) == 0
+assert cancel((D*Z-A*(split+dual-2*d)-X*b).subs(X, lam+A*C/lam)) == 0
+K = (u**2-4*A*C)*(u*H+P)+C*b**2+A*d**2-u*b*d
+assert expand(F.xreplace({A:l*A,C:l*C,b:l*b,d:l*d,X:l*u,P:l*(u*H+P)})-l**3*K) == 0
+assert expand(discriminant(K.subs(H,0), u)-(b**2-4*A*P)*(d**2-4*C*P)) == 0
+a, R, L, B, D, h0, h1, h2 = symbols("a R L B D h0 h1 h2")
+for e in range(1, 24, 2):
+    r, s = (a*R, a**3*L) if 3*e % 4 == 1 else (a**3*L, a*R)
+    b1, d1 = (a*B, a**3*D) if 3*e % 4 == 1 else (a**3*D, a*B)
+    x1 = a**2*X
+    J = r**2+x1*r*s+s**2-b1*r-d1*s+x1**3+a**2*h2*x1**2+h1*x1+a**2*h0
+    J1 = R**2-B*R+h1*X+h0+a**4*(L**2+X*R*L-D*L+X**3+h2*X**2)
+    assert expand(J-a**2*J1) == 0
+print("Twisted norm, inverse, scaled pencil, axis discriminant and 12 weight substitutions OK")
