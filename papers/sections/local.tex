@@ -202,33 +202,95 @@ $d=1$ なら $\varphi$ は一次式で、$\varphi'_0=\epsilon_g\varphi_0$ だけ
 次元は $\varphi$ の $d+1$ 個と $(\gamma,a,\beta)$ の三個の係数から $\mu$ の一個を引いたものである。
 \end{proof}
 
-\subsection{一致する端の近くの境界曲線}
-定理\ref{th:local-flop}の状況をさらに絞る。$\rho=(\ord A,\ord p,\ord t)=(0,-1,-(n+1))$ の単項付値は $\Omega$ の対数的食い違いが零なので、
-境界の層のブローアップの後 $B$ の成分 $D_\rho$ の付値である。$D_\rho$ の剰余体は $\C(A,w)$ で、$D_\rho^\circ$（他の境界成分の外）は
-$d\log A\wedge d\log w$ を体積形式とする対数 Calabi--Yau 曲面である。$D_u$ を $U$ の因子 $\{A=0\}$、$\bar D_u$ を $Y$ での閉包とし、
-$s=w-h_n$ と置く。$(0,h_n)$ の上の $D_\rho$ の曲線で $(A,s)$ について重み $(a,1)$ の単項付値を持つものを $E_a$ と書く。
+\subsection{一致する端の近くの境界成分}
+定理\ref{th:local-flop}の状況をさらに絞る。$\rho=\ord_D$ は $(\ord A,\ord p,\ord t)=(0,-1,-(n+1))$ の単項付値であり、
+定理\ref{th:local-flop}の第一項により $B$ の成分 $D_\rho$ の付値である。$B''=B-D_\rho$、$B_\rho=B''|_{D_\rho}$、$D_\rho^\circ=D_\rho\setminus B''$ と書く。
+$(D_\rho,B_\rho)$ は滑らかな射影 SNC 対で、$\omega_\rho=\operatorname{Res}_{D_\rho}\Omega$ は $B_\rho$ の各成分に沿って単純極を持ち $D_\rho^\circ$ で零点を持たない。
+$P_0=U\cap\{p=0\}$、$D_u=U\cap\{A=0\}$ とし、$\bar P_0,\bar D_u$ を $Y$ での閉包とする。$s=w-h_n$ と置き、$D$ の中の二直線を
+\[
+ L=\{A=s=0\}\cap D,\qquad L'=\{B'=s=0\}\cap D
+\]
+とする。$D=\{AB'=\tilde g(0,w)\}$ で $\tilde g(0,w)$ は $s^2$ と $w$ の単項式の積の定数倍だから（\verb|check_local.py|）、
+$D\cap\{w=h_n\}=L\cup L'$、$L\cap L'=\{m_0\}$ であり、$D\setminus L=D\cap\{A\ne0\}$ と $D\setminus L'=D\cap\{B'\ne0\}$ はそれぞれ座標 $(A,w)$、$(B',w)$ の二次元トーラスである。
+$\omega_D=\operatorname{Res}_D\Omega$ はそこで $\pm d\log A\wedge d\log w$、$\pm d\log B'\wedge d\log w$ である。
 
-\begin{proposition}\label{prop:end-curves}
-$c$ を $\bar D_u\cap D_\rho$ の既約成分で、その一般点で $D_\rho$ だけが境界成分であるものとする。このとき $c$ は $E_2$ であり、
-$\bar D_u$ は $c$ に沿って $D_\rho$ と重複度二で交わる。特に $E_1$ は $D_\rho$ の曲線として現れない。
-\end{proposition}
+\begin{theorem}\label{th:open-chart}
+$Y_\rho=Y\setminus(\bar P_0\cup B'')$ と置く。
+\begin{enumerate}
+\item $\bar P_0\cap D_\rho\subset B''$ である。従って $Y_\rho=(U\setminus P_0)\cup D_\rho^\circ$ である。
+\item $\psi=(A,B',z,w)$ は $Y_\rho$ 上の射で、$M$ への開埋め込みである。その像は $M\setminus\Delta$ で、$\Delta\subset D$ は $m_0$ を含む閉集合、
+$\psi(D_\rho^\circ)=D\setminus\Delta$ である。
+\item $\Delta=L$ または $\Delta=L'$ である。特に $D_\rho^\circ$ は $D$ の二つのトーラス $D\cap\{A\ne0\}$、$D\cap\{B'\ne0\}$ のいずれかに同型で、
+$(D_\rho,B_\rho)$ はトーリック曲面の対である。
+\end{enumerate}
+\end{theorem}
 \begin{proof}
-$c$ の一般点 $y$ の近くで境界は $D_\rho$ だけである。$A,z=1/p,w,B'$ は $U$ 上正則で、$\rho$ での値はそれぞれ $0,1,0,0$ だから、$y$ の近くで正則である。
-$D_u$ の点が $y$ に近づくと $z\to0$、すなわち $\Gamma$ 上で $p\to\infty$ なので二つの端に近づき、$w\to h_n$ となる。従って $c$ 上で $A\equiv0$、$w\equiv h_n$ である。
-$c$ は $D_\rho^\circ$ の内部の曲線なので、曲面の対 $(D_\rho,B_\rho)$ についての対数的食い違いは一である。$D_\rho$ のトーリック模型で
-$(0,h_n)$ は境界 $\{A=0\}$ の滑らかな点であり、そこに中心を持ち食い違いが一の因子は、境界の狭義変換上の点を繰り返し吹いて得る $E_a$ に限る。
+第一項。$y\in D_\rho^\circ$ の近くで境界は $D_\rho$ だけである。$A$ は $U$ 上正則で $\ord_\rho A=0$、$Y$ は正規なので $A$ は $y$ で正則である。
+$t$ は $U$ の単元で $\ord_\rho t=-(n+1)$ だから、$D_\rho$ の局所方程式 $\pi$ により $t=e\pi^{-(n+1)}$（$e$ は $y$ での単元）と書ける。
+すると $t-\varphi(A)=\pi^{-(n+1)}(e-\varphi(A)\pi^{n+1})$ は $y$ の近傍の $U$ の点で零にならない。一方 $U$ 上 $t-\varphi(A)=pq$ は $P_0$ で消えるから、$y\notin\bar P_0$ である。
 
-$B'=\tilde g(z,w)/A$ の $D_\rho$ への制限は $\tilde g(0,w)/A$ の単元倍で、$\tilde g(0,w)$ は $s^2$ の単元倍である。従って $\ord_{E_a}(B'|_{D_\rho})=2-a$ である。
-$B'$ は $y$ で正則なので $a\le2$ である。$a=1$ とすると $B'|_c\equiv0$ で、$\psi=(A,B',z,w)$ は $c$ の一般点の近傍 $V$ で射であり、$c\cap V$ を $m_0$ に潰す。
-$M$ は階乗的なので、\cite[Corollary 2.63]{KM} により $\psi|_V$ の例外集合は純余次元一であり、$c$ の一般点を通る因子で $\psi$ が潰すものがある。
-しかし $c$ を通る因子は $D_\rho$（$D$ に双有理に写る）と、$U$ の因子の閉包（$W_F$ と交わり $M$ の因子に双有理に写る）だけで、矛盾する。
-従って $a=2$ である。$c$ の一般点の近くで $A$ は $\bar D_u$ の方程式なので、$\bar D_u$ と $D_\rho$ の交わりの重複度は $\ord_c(A|_{D_\rho})=2$ である。最後の主張は、$E_1$ が $D_\rho$ の曲線なら $A|_{D_\rho}$ がそれに沿って消え、
-$c=E_1$ が上の条件を満たしてしまうことによる。
+第二項。$A,B',z,w,w^{-1}$ は $U\setminus P_0=W_F$ 上正則で、$\ord_\rho$ はそれぞれ $0,0,1,0,0$ である（$B'$ については $AB'=\tilde g(z,w)$ と $\tilde g(0,w)\ne0$ による）。
+$Y_\rho$ は正規で、その素因子は $D_\rho^\circ$ と $W_F$ の素因子の閉包だから、これらは $Y_\rho$ 上正則であり $\psi:Y_\rho\to M$ は双有理な射である。
+$M$ は階乗的なので \cite[Corollary 2.63]{KM} により $\psi$ の例外集合は純余次元一である。$D_\rho^\circ$ は $D$ を支配し（$\rho=\ord_D$）、
+他の素因子は $W_F$ と交わって同型に写るから、例外集合は空である。$\psi$ は準有限な双有理射となり、Zariski の主定理により開埋め込みである。
+像は $W_F=M\setminus D$ を含む開集合なので $M\setminus\Delta$（$\Delta\subset D$ 閉）と書け、$\psi^{-1}(D)\cap Y_\rho$ は $z$ の零点 $D_\rho^\circ$ である。
+$Y_\rho$ は滑らかで $m_0$ は $M$ の特異点だから $m_0\in\Delta$ である。
+
+第三項。$\phi=(\psi|_{D_\rho^\circ})^{-1}:D\dashrightarrow D_\rho$ と置く。$\omega_D$ は $D\setminus m_0$ で正則かつ零点がなく、$m_0$ は $A_1$ 型で標準的なので、
+$D$ 上に中心を持つ例外因子の $\omega_D$ に関する対数的食い違いは一以上である。
+
+(a) $\Delta$ は純一次元である。$x\in\Delta$ が孤立点だとする。$\phi$ が $x$ で定義されないなら、$x$ の上の $\phi$ のグラフの曲線で $D_\rho$ の曲線 $T$ に写るものがあり、$\ord_T$ は $D$ 上 $x$ に中心を持つ。
+$T\not\subset B_\rho$ なら $T$ の生成点は $D_\rho^\circ$ にあり、$\ord_T$ の $D$ 上の中心は曲線 $\overline{\psi(T\cap D_\rho^\circ)}$ になって矛盾する。
+$T\subset B_\rho$ なら $\ord_T$ の対数的食い違いは零で、上の下界に反する。従って $\phi$ は $x$ で定義される。$\phi(x)\in D_\rho^\circ$ なら $\psi\circ\phi=\mathrm{id}$ から $x=\psi(\phi(x))\notin\Delta$ となるので、
+$\phi(x)\in B_\rho$ である。$x$ の近くで $\phi$ のファイバー $\phi^{-1}(\phi(x))$ は $\Delta$ に含まれるので $\{x\}$ であり、$\phi$ は準有限な双有理射、Zariski の主定理により開埋め込みである。
+すると $B_\rho$ の $\phi(x)$ を通る曲線の逆像は $x$ を通り $\Delta$ に含まれる曲線であり、$x$ が孤立点であることに反する。
+
+(b) $\Delta$ の既約成分 $\Delta_j$ 上で、$D_\rho^\circ$ の単元 $f$ で $\ord_{\Delta_j}f=0$ となるものは定数である。$\ord_{\Delta_j}$ の $\omega_D$ に関する対数的食い違いは一である。
+その $D_\rho$ 上の中心は $D_\rho^\circ$ と交わらず（交われば $\psi$ により $D$ 上の中心が $D\setminus\Delta$ と交わる）、$B_\rho$ の成分でもない（食い違いが零になる）ので、$B_\rho$ の一点である。
+$B_\rho$ の結節点でのブローアップを繰り返した曲面 $W$ を取り、中心 $x_j$ が境界の一つの成分 $\{\pi_1=0\}$ の滑らかな点となるようにする
+（中心が結節点であり続ければ、Zariski の定理により $\ord_{\Delta_j}$ は結節点のブローアップの例外曲線となり食い違いが零になる）。
+$f$ の因子は $W$ の境界に台を持つので、$x_j$ の近くで $f=e\pi_1^{m}$（$e$ は単元）であり、$0=\ord_{\Delta_j}f=m\ord_{\Delta_j}\pi_1$ から $m=0$ である。
+$\ord_{\Delta_j}$ を因子 $\hat\Delta_j$ として持つ $W$ 上の固有な双有理模型を取ると、$\hat\Delta_j$ は $x_j$ の上の完備な曲線で $f$ はその近傍で正則かつ可逆なので、
+$f|_{\hat\Delta_j}=f|_{\Delta_j}$ は定数である。
+
+(c) $w$ は $D$ の単元なので $D_\rho^\circ$ の単元である。(a) から $m_0$ を通る成分 $\Delta_j$ があり、(b) から $w|_{\Delta_j}\equiv w(m_0)=h_n$、すなわち $\Delta_j\subset L\cup L'$ である。
+$L\subset\Delta$ とする。$D_\rho^\circ=D\setminus\Delta\subset D\cap\{A\ne0\}$ なので $A$ は $D_\rho^\circ$ の単元である。$\Delta_j\ne L$ なら $A|_{\Delta_j}\not\equiv0$ だから、(b) により $A$ と $w$ は $\Delta_j$ 上定数で、
+$A\ne0$ では $B'=\tilde g(0,w)/A$ も定まるので $\Delta_j$ は点となり (a) に反する。従って $\Delta=L$ である。$L'\subset\Delta$ なら $B'$ について同じ議論で $\Delta=L'$ である。
+最後の主張は、$D_\rho^\circ$ がトーラスで $\omega_\rho$ がその標準形式であり、$B_\rho$ の各成分がトーリック付値なので、$D_\rho$ とトーリック曲面が余次元一で同型、従って同型になることによる。
+\end{proof}
+
+\begin{corollary}\label{prop:end-curves}
+\begin{enumerate}
+\item $\bar D_u\cap D_\rho^\circ$ は $\Delta=L$ なら空、$\Delta=L'$ なら $L\setminus m_0$ に対応する曲線 $E_2$ である。後者で $(A,s)$ に関する $E_2$ の付値の重みは $(2,1)$ で、
+$\bar D_u$ は $E_2$ に沿って $D_\rho$ と重複度二で交わる。$A_1$ 特異点の例外曲線 $E_1$（重み $(1,1)$）の $D_\rho$ 上の中心は $B_\rho$ の一点である。
+\item $\psi^{-1}$ は $\Delta$ の生成点で定義されない。$Z$ の素因子 $F$ で $q(F)=\bar\Delta$ となるものがあり、$F$ は $p_Y$ でも例外的で、$Y$ 上の中心は $B''$ に含まれる。
+\item $p_Y(K)\subset B''$ である。特に定理\ref{th:local-flop}の完備な曲線 $C$ は $B''$ に含まれる。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+第一項。$\psi(\bar D_u\cap Y_\rho)=\{A=0\}\cap(M\setminus\Delta)$ であり、$\{A=0\}\cap D=L$ 上で $A|_D=\tilde g(0,w)/B'$ は $s$ について二位で消える。
+$E_1$ の中心は定理\ref{th:open-chart}第三項 (b) の前半と同じく $B_\rho$ の一点である。
+
+第二項。$\psi^{-1}$ が $\Delta$ の生成点 $\delta$ の近傍 $N_\delta$ で射 $f$ になるとする。$f$ は $N_\delta\setminus\Delta$ で開埋め込みで、$Y$ は滑らかなので \cite[Corollary 2.63]{KM} により
+$f$ の例外集合は純余次元一だが $\Delta$ に含まれるので空であり、$f$ は開埋め込みである。$f(\delta)\in Y_\rho$ なら $\psi(f(\delta))=\delta\notin\psi(Y_\rho)$ となるので $f(\delta)\in Y\setminus Y_\rho$ であり、
+$f^{-1}(Y\setminus Y_\rho)$ は $N_\delta$ の空でない因子で $\Delta$ に含まれ、矛盾する。従って $q^{-1}(\delta)$ は正の次元を持ち、$M$ は $\delta$ で滑らかなので $\bar\Delta$ を支配する $q$ の例外因子 $F$ がある。
+$(M,D)$ は $\delta$ で SNC なので $F$ の $\Omega$ に関する対数的食い違いは正で、$F$ は $B$ の成分ではない。
+$F$ の付値 $v$ は $M$ に中心を持つので $v(z)\ge0$ である。$F$ の $Y$ 上の中心の生成点が $U$ にあれば、それは $Y_\rho$（$\psi$ が開埋め込みで $M$ 上の中心が $M\setminus\Delta$ に入る）にも
+$P_0$（$v(p)>0$ と $v(z)=-v(p)$ が矛盾）にもないので不可能である。従って $F$ は $p_Y$ で例外的で、中心は $B\cap(Y\setminus Y_\rho)\subset B''$ に含まれる（第一項）。
+
+第三項。$x\in K$、$y=p_Y(x)$ とする。$y\in Y_\rho$ なら $q(x)=\psi(y)\ne m_0$ である。$y\in P_0$ なら $p_Y^*p$ と $q^*z$ はともに $x$ で正則かつ零で、積が一であることに反する。
+$\bar P_0\setminus B''\subset P_0$ だから $y\in B''$ である。
 \end{proof}
 
 \begin{remark}\label{rem:end-curves}
-命題\ref{prop:end-curves}は、$m_0$ の解析的な小解消を大域的に実現しようとすると、二つの端の枝が同じ曲線 $E_2$ に沿って交わり、
-$E_2$ 上の $B'=0$ の点 $y_0$ では $\psi$ が定義されないことを示す。$y_0$ は $D_\rho^\circ$ では $\psi$ が正則なので他の境界成分 $D''$ の上にある。局所座標の計算からは $(\ord_{D''}A,\ord_{D''}w)=(-\mu,0)$、$\mu>0$ と見込まれる。
-(S) の証明には、この $D''$ と $E_2$ の配置、および $\bar D_u\cap D_\rho$ の成分で二本の境界成分の交わりに乗るものを排除することが残る。
-一列の場合には定理\ref{th:axis}によりこの配置は起こらない（$\Gm$ 作用で $B'$ は重み $-1$ を持つ）。
+\begin{enumerate}
+\item 定理\ref{th:open-chart}は、$Y$ が $m_0$ の近くで $M$ の二つの「クラスター座標近傍」$M\setminus L\supset\{A\ne0\}$、$M\setminus L'\supset\{B'\ne0\}$ のどちらかを含むことを示す。
+$(A,z,w)$、$(B',z,w)$ はいずれも $\Omega$ を $\pm d\log\wedge d\log\wedge d\log$ とする座標で、$U$ の本質的骨格はどちらの座標でも $\mathbb{R}^3$ と同一視され、
+両者は $v(A)+v(B')=v(\tilde g)$ による区分線形写像（変異）で移り合う。
+\item 曲面の段階ではどちらの場合も実現する。$(A,w)$ のトーリック曲面で $(0,h_n)$ と、その上の境界の方向の無限小近傍点を順に吹くと、例外曲線は $E_1$（$-2$ 曲線）と $E_2$（$-1$ 曲線）である。
+境界の狭義変換の補集合は $D$ の最小特異点解消であり、$E_2$ と $E_1$ を順に縮めれば $\Delta=L$ の場合に戻る。
+$\{w=h_n\}$ の狭義変換（$-1$ 曲線）と $E_1$ を順に縮めれば $\Delta=L'$ の場合となり、境界の自己交点数は $(-2,0,2,0)$ である。
+後者では $E_2$ 上で $B'\to0$ となる極限点 $y_0$ が $\{A=\infty\}$ の境界上にあり、$p_Y(K)$ に属する（v0.24 の見込みと整合する）。従って (S) の証明には、$D_\rho$ 上の情報を超えた三次元の議論が要る。
+\item 残る課題は、系\ref{prop:end-curves}第二項の $F$ と第三項の $C$ が載る $B''$ の成分の配置の排除である。一列の場合には定理\ref{th:axis}によりこの配置は起こらない（$\Gm$ 作用で $B'$ は重み $-1$ を持つ）。
+\end{enumerate}
 \end{remark}

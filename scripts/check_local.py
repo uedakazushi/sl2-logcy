@@ -10,6 +10,10 @@ at two ends with the same vector and the same value, v0.16).
 3. Proposition 47.4: for type (III) with deg h = n the two branches of
    w = t / p^(n+1) at the two ends, as series in z = 1/p, agree up to order
    n - 2 and differ at order n - 1 (contact order k = n - 1).
+4. Theorem 47.7: for type (III) the equation g~(z, w) of the closure of Gamma'
+   restricts to z = 0 as const * w^j * (w - h_n)^2, so D = {A B' = g~(0, w)}
+   has the two cluster charts D cap {A != 0} and D cap {B' != 0} (coordinates
+   (A, w) and (B', w)) and D cap {w = h_n} = {A B' = 0} = L cup L'.
 Requires SymPy (checked with 1.14.0).
 """
 import random
@@ -154,8 +158,29 @@ def check_II_iso():
     print("type (II): root-set isomorphisms of the second row = the group of order 8 (lam = sign of c)")
 
 
+def check_boundary_surface():
+    from sympy import factor_list, degree
+    w = Symbol("w")
+    for n, hc, gam, c in ((2, [3, -1, 2], Rational(2, 3), Rational(5, 2)),
+                          (3, [1, 2, 0, -3], Rational(-1, 2), Rational(4, 3))):
+        h = sum(cf * p**k for k, cf in enumerate(hc))
+        F = F_of_standard(P + Q + gam, P + h.subs(p, P + Q + gam))
+        num = together(F.subs({p: 1 / z, q: w * z**(-n) - c * z})).as_numer_denom()[0]
+        num = expand(num)
+        while expand(num.subs(z, 0)) == 0:
+            num = expand(cancel(num / z))
+        g0 = Poly(num.subs(z, 0), w)
+        fl = factor_list(g0.as_expr())
+        hn = hc[n]
+        rest = cancel(g0.as_expr() / (w - hn)**2)
+        assert Poly(rest, w).is_monomial, (n, fl)
+        assert cancel(rest.subs(w, hn)) != 0
+    print("type (III): g~(0, w) = const * w^j * (w - h_n)^2 (n = 2, 3); D has the two cluster charts")
+
+
 if __name__ == "__main__":
     check_line_type()
     check_open_part()
     check_contact()
     check_II_iso()
+    check_boundary_surface()
