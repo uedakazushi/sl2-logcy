@@ -39,6 +39,7 @@ $U_{D,B}$（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）、式\eqref
 \item (L$_{\Gm}$)：商が $\A^2$ で固定点集合が曲線の $\Gm$ 作用は線形化できる。これは予想\ref{conj:hyperbola}と同値である。
 特に $X_*\not\simeq G$ を含み、これは Dubouloz--Finston の異種球面の問題として文献上も未解決である。
 \item (L$_{\mu_2}$)：商が $\A^3$ の対合は $O_4$ の元に共役である（系\ref{cor:V1}）。
+\item (L$_{\mathbb G_a}$)：二列の表示の $\mathbb G_a$ 作用の原始部分 $\delta_U^\flat$ は一次である（予想\ref{conj:ga-linear}）。
 \end{itemize}
 \item[(S) 二列の厳密性] 条件 (E) の後半（同じベクトルの端の値が異なること）は必要か。
 \item[(N) 高階数] $D_r$（$r\ge5$）と $E$ 型の開部分は存在しないか。
@@ -50,6 +51,10 @@ $U_{D,B}$（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）、式\eqref
 二列で一つの列の上の単元が座標の多項式なら、$U$ は定理\ref{th:polyrow-standard}の (I)(II)(III) のいずれかである。
 束型で $\min(e,f)\le1$、長さ二以上のものと、二項式の第三行は実現しない。
 \item (L$_{\mu_2}$) のもとで、二項式の第一行は実現しない。
+\item (L$_{\mathbb G_a}$) のもとで、二列の開部分のアフィン化は定理\ref{th:polyrow-standard}の (I)(II)(III) と $\deg_tP=1$ の直線型で尽くされる
+（系\ref{cor:linear-lnd}、命題\ref{prop:line-lnd}）。(L$_{\mathbb G_a}$) と (S) のもとでは (III) が除かれ、
+残りは全て同型まで分類されている（命題\ref{prop:ad-family-iso}、定理\ref{th:class}、\ref{th:polyrow-II-iso}、命題\ref{prop:line-iso}）。
+$V_1$ と二項式の (I)(II)、束型の長さ二以上も (L$_{\mathbb G_a}$) により除かれる。
 \item (S) のもとで、定理\ref{th:polyrow-standard}の (III) は厳密でない。
 \item (N) のもとで、輪型の分類は $A$ 型と $D_4$ 型で尽くされる。
 \end{enumerate}
@@ -62,9 +67,8 @@ $U_{D,B}$（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）、式\eqref
 
 \begin{remark}\label{rem:summary}
 \begin{enumerate}
-\item 四つの仮定をすべて置いても、二列の場合の分類は完了しない。グラフの列を持たない一般の配置では、
-$V_{P,Q}$ に $E$ を加えたものが $G$ と同型かという認識問題が個別に残るからである。
-これまでに現れた候補（$X_*$、$V_1$、非標準な $G_F$）はいずれも (L) に帰着した。
+\item (L$_{\mathbb G_a}$)、(L$_{\Gm}$)、(S)、(N) の全てのもとで、分類に残るのは二列の場合のアフィン化から直線を除く問題だけである。
+すなわち $A$ 型の全てのアフィン化はここまでの族で尽くされ、同型まで分類される。
 命題\ref{prop:binomial-candidates}の (I)(II) には $\mu_b$ 作用 $x\mapsto\zeta x$ があるが、商が特異で同じ論法は直ちには使えない。
 \item 無条件の結果のうち、第42–49節は第43節の Jung--van der Kulk の議論、
 第\ref{sec:necessity}節の巻き数、Bisi--Furter--Lamy の線形化定理、Kollár--森の双有理幾何の標準的な結果に依存する。

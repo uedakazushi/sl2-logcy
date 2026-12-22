@@ -93,6 +93,90 @@ $x=p$、$u=A$ は $\delta_c$ で消え、$\delta_c q=\delta_cP=A$ なので $\de
 (II) の $q=(1+a)P+aQ+\beta$ は $P+a(p-\gamma)+\beta$ に等しい。
 \end{proof}
 
+\begin{theorem}\label{th:conjugation-lnd}
+定理\ref{th:standard-lnd}と同じ仮定で、$\delta_U$ が $\operatorname{Aut}(G)$ の中で $\delta_c$ の定数倍に共役であるとする。
+このとき $x,u$ を必要なら交換すると、$G\simeq G_0$ のもとで
+\[
+ u=A,\qquad x=p=P+Q+\gamma,\qquad t=pq+\varphi(A),\qquad q=P+H(p)
+\]
+と書ける（$H\in\C[p]$、$\varphi\in\C[A]$、$p,q$ の定数倍を除く）。従って $U$ は定理\ref{th:polyrow-standard}の (II)、(III)、
+または $\deg H\le1$ の退化した場合であり、後者は (I) に帰着する。
+\end{theorem}
+\begin{proof}
+共役で $\delta_U=\lambda\delta_c$、$t$ を定数倍して $\lambda=1$ とする。$S=P+Q$ と置くと $\ker\delta_c=\C[A,S]=\C[x,u]$ なので、
+$(x,u)=\sigma(A,S)$、$\sigma\in\operatorname{Aut}(\A^2)$ と書ける。商写像 $\pi=(A,S):G\to\A^2$ のファイバーは、
+$A\ne0$ では一つの軌道、$A=0$、$S\ne\pm2$ では二本の軌道、$(0,\pm2)$ では一本の固定直線である。
+$L_1=\{\sigma_1=0\}$、$L_2=\{\sigma_2=0\}$、$z_0=\sigma^{-1}(0,0)$ と置く。
+
+$L_1\ne\{A=0\}$ と仮定する。$\{x=0,\ u\ne0\}=\pi^{-1}(L_1\setminus z_0)$ は $C_x\times\A^1_X$ で、各直線は軌道か固定直線である。
+従って $C_x$ の点は $\pi^{-1}(L_1\setminus z_0)$ の直線に対応し、$u|_{C_x}:C_x\to L_1\setminus z_0$ は $A\ne0$ の点の上で単射、
+従って双有理である。滑らかな曲線の間の双有理な射は開埋め込みである。よって $L_1\setminus z_0$ の点で $A=0$ のものはなく
+（$S\ne\pm2$ なら二点が、$S=\pm2$ なら命題\ref{prop:canonical-ga}の第二項により分岐点が上にあることになる）、
+$L_1\cap\{A=0\}\subset\{z_0\}$ である。
+
+一方、$xu=\delta_ct$ は固定点で零なので、$\pi$ による固定点の像 $(0,\pm2)$ で $xu$ は消える。つまり $(0,\pm2)\in L_1\cup L_2$ である。
+$L_1,L_2$ がともに $\{A=0\}$ でなければ、上の議論から $\{A=0\}$ との交点は高々 $z_0$ の一点で、二点 $(0,\pm2)$ を含めない。
+従って、$x,u$ を交換すれば $L_2=\{A=0\}$、すなわち $u=\kappa A$ である。$\sigma$ は自己同型なので $x=\kappa'S+g(A)$ と書ける。
+
+$\delta_c(uP)=uA$ なので $\kappa^{-1}t-xP\in\ker\delta_c$ であり、$t=\kappa(xP+h(A,S))$ と書ける。
+$r=(g(A)-g(0))/(\kappa'A)$ と置き、$G_0$ の自己同型 $P\mapsto P+Ar$、$B\mapsto B+rQ$ を施すと $x=\kappa'S+g(0)$ となる。
+このとき $t/\kappa=xP+h_2(A,x)$ で、$h_2(A,x)=\varphi_1(A)+xH_1(A,x)$、$H_1(A,x)=H(x)+Am(A,x)$ と分ける。
+$m\in\C[A,S]$ なので $P\mapsto P+Am$、$Q\mapsto Q-Am$、$B\mapsto B+m(Q-P)-Am^2$ は $S$ と $A$ を保つ自己同型であり、
+$t/\kappa=x(P+H(x))+\varphi_1(A)$ を得る。$p=x$、$q=P+H(p)$ と置き、$p,q$ と $t$ の定数倍を調整すれば主張の形である。
+$q=P+a(p-\gamma)+\beta$ は定理\ref{th:polyrow-standard}の (II) の $q=(1+a)P+aQ+\beta$ に等しく、$\deg H\ge2$ が (III) である。
+$\deg H\le1$ で $a\in\{0,-1\}$ または $H$ が定数なら、同定理の証明により (I) に帰着する。
+\end{proof}
+
+\begin{corollary}\label{cor:linear-lnd}
+定理\ref{th:standard-lnd}の仮定のもとで、$\delta_U$ が一次の局所冪零導分の定数倍に共役であることと、
+$U$ の二列の表示が、$\Gamma$ が標準双曲線と同値な多項式グラフの列の表示（定理\ref{th:polyrow-standard}）であることは同値である。
+\end{corollary}
+\begin{proof}
+定理\ref{th:standard-lnd}、\ref{th:conjugation-lnd}と命題\ref{prop:conjugation-lnd}、および定理\ref{th:polyrow-standard}の
+(I) の導分が $\delta_0$ 型であること（定理\ref{th:standard-lnd}の証明の逆向き）による。$U_{D,B}$ は (I) の $\gamma=0$ である。
+\end{proof}
+
+\subsection{直線型の作用}
+一方の列の座標が定数の場合、すなわち第\ref{sec:bundle-rows}節の直線型 $Q=x-1$ では、$\delta_U$ は因子 $u=0$ を固定する。
+実際 $\delta_U(t)=xu$、$\delta_U(W)=0$ である。$G\simeq H_P=\{(1+uW)X=P(t,u)\}$ 上で
+\[
+ \delta'=x\,\partial_t+P_t(t,u)\,\partial_X,\qquad \delta_U=u\,\delta'
+\]
+と書ける。$\delta'$ は作用 $t\mapsto t+sx$、$X\mapsto X+(P(t+sx,u)-P(t,u))/x$ の導分で、核は $\C[u,W]$ である。
+一般に $\C[G]$ は一意分解整域なので、局所冪零導分 $\delta$ は $\delta=f\delta^\flat$（$f\in\ker\delta$、$\delta^\flat$ の像の生成するイデアルは
+核の元で割り切れない）と一意に書ける。列が定数でなければ $\delta_U^\flat=\delta_U$、直線型では $\delta_U^\flat=\delta'$ である。
+
+\begin{proposition}\label{prop:line-lnd}
+直線型 $H_P\simeq G$ について次が成り立つ。
+\begin{enumerate}
+\item $\deg_tP=1$、$P=u^i(u-1)t-\beta(u)$（定理\ref{th:line-row}）なら $\delta'$ は自由で、$\delta_0$ に共役である。
+\item $\deg_tP\ge2$ なら $\delta'$ はどの一次の局所冪零導分の定数倍にも共役でない。特に $V_1$ の $\delta'$ は一次でない。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+商写像は $(u,W):G\to\A^2$ で、$x=1+uW\ne0$ の上では一つの軌道、$x=0$ の上では $P(\cdot,u)$ の根の数の直線である。
+
+第一項。$x=0$ の上の根は $\alpha(u)=u^i(u-1)\ne0$ のとき一つで、$\alpha(u)=0$ の点 $(u,W)=(1,-1)$ の上には点がない（$\beta(1)\ne0$）。
+従って $\delta'$ は自由で、$\A^2\setminus\{(1,-1)\}$ 上の主 $\mathbb G_a$ 束を与える。$\{x\ne0\}$ と $\{\alpha\ne0\}$ は $\A^2\setminus\{(1,-1)\}$ を覆い、局所切片
+$t/x$ と $X/\alpha$ の差は $\beta(u)/(x\alpha(u))$ である。$(x,u)=(1)$ なので $u^{-i}$ の因子は余境界の違いで吸収でき、$(1,-1)$ の局所座標 $u-1$ と $x$ について留数が $\beta(1)/1\ne0$、
+零化イデアルは極大イデアルである。従って類の長さは一で、補題\ref{lem:bundle-length}の第二項により $\mathrm{SL}_2$ の
+片側の掛け算と同変に同型である。
+
+第二項。$\delta_0$ の全ての商のファイバーは高々一つの軌道である。$\delta_c$ で二本以上の軌道を持つファイバーの像の閉包は
+直線 $\{A=0\}\simeq\A^1$ である。$\delta'$ ではそれは $\{1+uW=0\}\simeq\Gm$ である（$P(\cdot,u)$ が一般の $u$ で二つ以上の根を持つため）。
+共役は核の同型、従って $\A^2$ の自己同型を通じてこれらの閉包を対応させるので矛盾する。
+\end{proof}
+
+\begin{conjecture}[二列の線形化予想]\label{conj:ga-linear}
+$G$ の二列の $A$ 型の厳密な開部分の表示について、$\delta_U^\flat$ は一次の局所冪零導分の定数倍に共役である。
+\end{conjecture}
+予想\ref{conj:ga-linear}のもとでは、系\ref{cor:linear-lnd}により、列が定数でない二列の開部分は全て $\Gamma$ が標準の
+多項式グラフの列の表示を持ち、定理\ref{th:polyrow-standard}の (I)(II)(III) で尽くされる。
+列が定数の場合は命題\ref{prop:line-lnd}により $\deg_tP=1$ の直線型（定理\ref{th:line-row}）に限られる。
+二つの列がともに定数になることはない（端の総数が四以上なので）。
+予想は、束型で長さ二以上の $X_*$ などの非実現も含む（それらの $\delta_U$ は自由で、$\delta_0$ に共役でない）。
+$\delta_U$ の固定点集合は直線の和（余次元二）であり、核の元の倍 $f\delta_0$ のような因子的な固定点集合を持つ導分は現れない。
+
 \begin{remark}\label{rem:gaaction}
 \begin{enumerate}
 \item 二列の表示は、$G$ 上の局所冪零導分 $\delta$ で核が $\C[x,u]$（$x,u$ は素元）となるものと、$\delta t=xu$ を満たす $t$ の組に対応する。

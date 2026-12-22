@@ -125,8 +125,44 @@ def check_pole():
     print("standard derivation with sigma(0) = (0, u0): simple pole at u0 on x = 0")
 
 
+def check_autos():
+    r = symbols("r")
+    m = symbols("m")
+    rel = A * B - P * Q
+    e1 = expand(rel.subs({P: P + A * r, B: B + r * Q}, simultaneous=True) - rel)
+    e2 = expand(rel.subs({P: P + A * m, Q: Q - A * m, B: B + m * (Q - P) - A * m**2},
+                         simultaneous=True) - rel)
+    assert e1 == 0 and e2 == 0
+    # delta_c(u P) = u A for u in the kernel
+    dc = {P: A, Q: -A, B: Q - P}
+    uu = 3 * A**2 - 2 * (P + Q) + 1
+    assert expand(D(dc, uu * P) - uu * A) == 0
+    print("theorem 50.5: the two automorphisms preserve AB - PQ, delta_c(uP) = uA")
+
+
+def check_line_lnd():
+    i, Wv = 2, symbols("Wv")
+    beta = 3 + u - 2 * u**3
+    Pl = u**i * (u - 1) * t - beta
+    xx = 1 + u * W
+    # delta' = x d/dt + P_t d/dX preserves (1+uW)X - P
+    rel = xx * X - Pl
+    dlt = expand(xx * diff(Pl, t) - diff(Pl, t) * xx)
+    assert dlt == 0
+    # difference of the local slices t/x and X/alpha on (1+uW)X = P
+    alpha = u**i * (u - 1)
+    Xs = Pl / xx
+    diffsl = cancel(t / xx - Xs / alpha)
+    assert cancel(diffsl - beta / (xx * alpha)) == 0
+    # (x, u) is the unit ideal: 1 = x - uW
+    assert expand(xx - u * W) == 1
+    print("line type: delta' = x d_t + P_t d_X, slice difference beta/(x alpha), (x, u) = (1)")
+
+
 if __name__ == "__main__":
     check_action()
     d0, dc = check_linear()
     check_types(d0, dc)
     check_pole()
+    check_autos()
+    check_line_lnd()
