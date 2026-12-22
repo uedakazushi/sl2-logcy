@@ -1,0 +1,208 @@
+% !TeX root = ../sl2-logcy.tex
+\section{標準双曲線を持つ一列の場合}\label{sec:standard}
+第\ref{sec:reducible}節の一列の場合（$r=1$）を、周囲の表示 $G_F$ の曲線 $\Gamma=(F=0)$ が
+標準双曲線と同値な場合に完全に分類する。第\ref{sec:ambient}節の認識問題を次の予想にまとめると、
+この分類は予想のもとで一列の場合の完全分類になる。
+
+\begin{definition}\label{def:standard}
+$\Gamma\subset\A^2_{p,q}$ が\emph{標準双曲線と同値}であるとは、$\sigma\in\operatorname{Aut}(\A^2)$ で
+$F\circ\sigma\in\C^*\cdot(PQ-1)$ となるものがあることをいう。このとき
+$G_F\simeq G_0=\{AB=PQ-1\}\simeq G$ であり、$\Gm$ 作用は線形な作用に移る。
+\end{definition}
+
+\begin{conjecture}[双曲線予想]\label{conj:hyperbola}
+$\Gamma=(F=0)\simeq\Gm$ のとき、$G_F\simeq G$ ならば $\Gamma$ は標準双曲線と同値である。
+\end{conjecture}
+
+定理\ref{th:linearization}の証明により、予想\ref{conj:hyperbola}は次と同値である：
+$G$ 上の $\Gm$ 作用で、代数的商が $\A^2$、固定点集合が曲線、その法方向の重みが $\pm1$ のものは
+全て線形化できる。$\C^3$ の類似は定理である。実際 $\{uv=f(x,y)\}\simeq\C^3$ なら
+$u$ の一般ファイバーは $\C^2$ なので Kaliman \cite{KalimanC2} により $u$ は変数であり、
+$\{f=0\}\times\C\simeq\C^2$ から $\{f=0\}\simeq\C$、Abhyankar--Moh--Suzuki により $f$ は変数である。
+$G$ では「一般ファイバーが $\A^2$ の函数は行列成分と同値」に当たる主張が知られておらず、
+さらに $\Gm$ 上の自明な $\A^2$ 束の自明化の取り替えで中心の埋め込みが変わり得るので、
+同じ論法はそのままでは使えない。
+
+\subsection{分類定理}
+$G_0=\{AB=PQ-1\}$ とし、$\Gamma_0=\{PQ=1\}$ を $t=P$ で $\Gm$ と同一視する。
+
+\begin{theorem}\label{th:standard}
+$U\subset G$ を単元階数一、輪型で一列の厳密な log CY 開部分とし（定理\ref{th:reducible}の $r=1$）、
+その表示の $\Gamma$ が標準双曲線と同値とする。このとき $U$ は次のいずれかと同型である。
+$c\in\C^*$ とし、$y=pq+c$、$X=G_0\setminus(y=0)$ と置く。
+\begin{description}
+\item[(I)] $p=P+\gamma$、$q=Q+H(P)$。ただし $\gamma\in\C$、$H\in\C[P]$、$(\gamma,H)\ne(0,0)$。
+\item[(II)] $p=P+Q+\gamma$、$q=(1+a)P+aQ+\beta$。ただし $a\in\C\setminus\{0,-1\}$、$\gamma,\beta\in\C$。
+\end{description}
+いずれも $y|_{\Gamma_0}$ の $\Gm$ 上の零点が全て単純であることを課す。すなわち
+\begin{align*}
+ \text{(I)}\quad& Y_{\mathrm I}(t)=\gamma+(1+c)t+t(t+\gamma)H(t),\\
+ \text{(II)}\quad& Y_{\mathrm{II}}(t)=(t^2+\gamma t+1)\bigl((1+a)t^2+\beta t+a\bigr)+ct^2
+\end{align*}
+が $\C^*$ に重根を持たない。$U$ は $X$ 自身か、$X$ から一本の直線を除いたものである。
+直線を除けるのは (I) で $\gamma\ne0$ のとき（$p=0$ の上の一点）と、
+(I) で $H\in\C^*$ のとき（$q=0$ の上の一点）に限る。(II) では除けない。
+逆にこれらは全て厳密な log CY である。
+\end{theorem}
+
+例\ref{ex:axis} は (I) の $\gamma=-1,\ H=0,\ c=1$ に当たる。(I) で $H$ の次数に制限はなく、
+(II) は $p,q$ がともに $P,Q$ の一次式で、$\Gamma_0$ の両端で単純極を持つ場合である。
+
+\subsection{両端での次数と Jung--van der Kulk の分解}
+$f\in\C[P,Q]$ と $e\in\{0,\infty\}$ に対し、$d_e(f)=-\ord_e(f|_{\Gamma_0})$ と置く。
+$f|_{\Gamma_0}$ は $t$ の Laurent 多項式であり、$-d_e$ は $\C(t)$ の離散付値の制限なので
+$d_e(fg)=d_e(f)+d_e(g)$、$d_e(f+g)\le\max(d_e(f),d_e(g))$ で、後者は両者が異なれば等号である。
+一次式 $\lambda_1P+\lambda_2Q+\lambda_0$ の $d_\infty,d_0$ は $\lambda_1\ne0,\ \lambda_2\ne0$ のとき
+それぞれ $1$ であり、そうでなければ $0$ 以下である。
+
+$\mathcal A$ をアフィン変換群、$\mathcal B$ を $(u,w)\mapsto(\alpha u+\gamma,\beta w+h(u))$ の形の
+de Jonquières 群とする。$\operatorname{Aut}(\A^2)$ は $\mathcal A\cap\mathcal B$ 上の融合積である
+（Jung--van der Kulk の定理、\cite[Chapter 5]{vdE}）。
+
+\begin{lemma}\label{lem:jung-ends}
+$\sigma\in\operatorname{Aut}(\A^2)$ に対し $(p,q)=\sigma(P,Q)$ と置く。次のいずれかが成り立つ。
+\begin{enumerate}
+\item $\mathcal A$ の元 $(u,w)$ と $h\in\C[u]$ があり、$p,q$ を必要なら交換すると
+$p=\alpha u+\gamma'$、$q=\beta w+h(u)$ である。
+\item ある $e\in\{0,\infty\}$ で $d_e(p),d_e(q)\ge2$ かつ $\gcd(d_e(p),d_e(q))\ge2$ である。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$\sigma=g_m\circ\cdots\circ g_0$ と、$g_0\in\mathcal A$ に続いて $\mathcal B\setminus\mathcal A$ と
+$\mathcal A\setminus\mathcal B$ の元が交互に並ぶ形に書く。$(u_0,w_0)=g_0(P,Q)$、
+$(u_i,w_i)=g_i(u_{i-1},w_{i-1})$ とする。$\mathcal B\setminus\mathcal A$ の因子の個数を $k$、
+その多項式の次数を順に $n_1,\ldots,n_k\ge2$ とする。$k=0$ なら第一の場合である。
+
+$u_0$ は定数でない一次式なので、ある端 $e$ で $d_e(u_0)=1$ であり、$d_e(w_0)\le1$ である。
+以下この $e$ で次数を測る。$N_0=1$、$N_j=n_1\cdots n_j$ とする。
+$j$ 番目の $\mathcal B$ の因子の直後に $(d_e(u),d_e(w))=(N_{j-1},N_j)$ となることを帰納法で示す。
+最初の因子では $d_e(h_1(u_0))=n_1>d_e(w_0)$ である。
+$\mathcal A\setminus\mathcal B$ の因子 $(u,w)\mapsto(au+bw+c,a'u+b'w+c')$ では $b\ne0$ なので
+新しい $u$ の次数は $N_j$ となる。新しい $w$ の次数は $b'\ne0$ なら $N_j$、
+$b'=0$ なら $N_{j-1}$ である。次の $\mathcal B$ の因子で $d_e(h_{j+1}(u))=n_{j+1}N_j$ が
+$w$ の次数より真に大きいので、主張が従う。
+
+最後の因子が $\mathcal B$ のものなら $(d_e(p),d_e(q))=(N_{k-1},N_k)$ である。
+$k\ge2$ なら最大公約数 $N_{k-1}\ge2$ で第二の場合、$k=1$ なら第一の場合である。
+最後が $\mathcal A\setminus\mathcal B$ のものなら、$b'\ne0$ のとき両者は $N_k\ge2$ で第二の場合である。
+$b'=0$ のとき $(N_k,N_{k-1})$ であり、$k\ge2$ なら第二の場合である。
+$k=1$ なら $q=a'u_0+c'$、$p=b(w_0+h_1(u_0))+au_0+c$ となり、$p,q$ を交換すれば第一の場合である。
+\end{proof}
+
+\subsection{定理\ref{th:standard}の証明}
+\begin{proof}
+$\sigma$ を定義\ref{def:standard}のように取り、$G_F\simeq G_0$ により $p,q$ を $P,Q$ の多項式と見る。
+$\Gamma=\sigma(\Gamma_0)$ であり、$\Gamma$ の座標として $t$ を使う。
+定理\ref{th:axis}の条件 (i)、(ii) を調べる。$p,q,c$ を $(\alpha p,\beta q,\alpha\beta c)$ に替えても、
+$P,Q$ を $(\lambda P,\lambda^{-1}Q)$ に替えても $U$ の同型類は変わらない。
+後者は $A,B$ を固定する $G_0$ の自己同型に延びる。
+
+補題\ref{lem:jung-ends}の第二の場合、その端 $e$ で $pq$ は極を持ち
+$(\ord_ep,\ord_ey)=(-d_e(p),-d_e(p)-d_e(q))$ は原始的でない。これは (i) に反する。
+従って第一の場合であり、$p,q$ を交換して $p=\alpha u+\gamma'$、$q=\beta w+h(u)$ としてよい。
+$u=\lambda_1P+\lambda_2Q+\lambda_0$ と書く。
+
+$\lambda_1\lambda_2=0$ なら、$P,Q$ の交換は $G_0$ の自己同型なので $\lambda_2=0$ とする。
+$p$ を定数倍して $p=P+\gamma$ とし、$w$ は $Q$ を含むので $q$ を定数倍して $q=Q+H(P)$ とする。
+これが (I) である。$(\gamma,H)=(0,0)$ なら $y$ は $\Gamma$ 上で定数となり、$r=2$ の場合になる。
+
+$\lambda_1\lambda_2\ne0$ なら、上の二つの取り替えで $u=P+Q+\gamma$ とできる。
+$w$ から $u$ の倍数と定数を $h$ に移せば $w=\kappa P$ であり、$q=P+h(u)$ とできる。
+$n=\deg h\ge2$ なら、$\Gamma_0$ の両端で $p$ は単純極、$q$ は $n$ 位の極を持つ。
+両端の (i) のベクトルはともに $(-1,-n-1)$ であり、$y/p^{n+1}$ の極限はともに $h$ の最高次係数である。
+これは (i) の後半に反する。$n\le1$ で $h=au+b$ のとき、$a=0$ なら $q=P+b$、
+$a=-1$ なら $q=-Q+b'$ である。いずれも $q$ は $\Gamma_0$ の一方の端だけで単純極を持つので、
+$p,q$ を交換して前の場合に帰着する。$a\ne0,-1$ が (II) である。
+
+次に (i)、(ii) を (I) で調べる。$p=t+\gamma$、$q=t^{-1}+H(t)$、$ty=Y_{\mathrm I}(t)$ である。
+\begin{itemize}
+\item $t=0$：$\gamma\ne0$ なら $(\ord p,\ord y)=(0,-1)$。$\gamma=0$、$c\ne-1$ なら $y(0)=1+c\in\C^*$ で
+$q$ が単純極を持つ。$\gamma=0$、$c=-1$ なら $\ord_0p=1$ なのでベクトルは原始的である。
+\item $t=\infty$：$H\ne0$ なら $(-1,-1-\deg H)$。$H=0$ なら $y(\infty)=1+c$ であり、
+$c\ne-1$ なら $p$ が単純極、$c=-1$ なら $(-1,1)$ である。
+\item $\Gm$ 上の $y$ の零点 $e$：$p(e)\ne0$ なので $(0,\ord_ey)$ が原始的であることは単純零点と同値である。
+同じベクトル $(0,1)$ を持つ端での値 $p(e)$ は、$p|_\Gamma$ が単射なので相異なる。
+\end{itemize}
+ベクトルの重複や、極を持つ座標の重複は他に起こらない。従って (i)、(ii) は単純零点の条件と同値である。
+
+(II) では $p=t+t^{-1}+\gamma$、$q=(1+a)t+at^{-1}+\beta$、$t^2y=Y_{\mathrm{II}}(t)$ である。
+両端のベクトルは $(-1,-2)$ で、$y/p^2$ の極限は $\infty$ で $1+a$、$0$ で $a$ なので相異なる。
+有限の零点では (I) と同様である。ただし $p|_\Gamma$ は単射でない。
+二つの零点で $p$ の値が等しければ $q=-c/p$ の値も等しく、$\Gamma$ の埋め込みの単射性に反する。
+
+最後に直線の除去を調べる。条件\eqref{eq:axis}は $\Gamma\cap(p=0)$ が被約な一点で、
+$q$ が極を持つ端で $y=c$ とならないことである。(I) で $p=0$ は $t=-\gamma$ なので $\gamma\ne0$ が必要十分であり、
+$q$ が極を持つ端では $y$ も極を持つ。$q=0$ は $1+tH(t)=0$ なので一点となるのは $H\in\C^*$ に限り、
+このとき $p$ が極を持つ $t=\infty$ で $y$ は極を持つ。(II) では $p=0$、$q=0$ はともに $\Gm$ 上の二次方程式で、
+被約な一点にならない。逆の主張は定理\ref{th:axis}の十分性による。
+\end{proof}
+
+\subsection{同型判定}
+\begin{proposition}\label{prop:standard-iso}
+定理\ref{th:standard}の $X$ について、$y|_{\Gamma_0}$ が $\Gm$ 上に三つ以上の零点を持つとする。
+(II) では常にそうである。二つの表示の $U$ が同型であるのは、必要なら $p,q$ を交換して、
+$\Gamma$ の同型と $(p,q,c)\mapsto(\alpha p,\beta q,\alpha\beta c)$ で一方が他方に移り、
+除去直線も対応する場合に限る。正規形では次のようになる。
+\begin{enumerate}
+\item (I) 同士では $(\gamma,H(P),c)\sim(\lambda\gamma,\lambda^{-1}H(\lambda^{-1}P),c)$、$\lambda\in\C^*$ に限る。
+\item (II) 同士では、次の三つが生成する位数八以下の群の軌道に限る。ここで $s^2=a(1+a)$ とし、
+$s$ の符号はどちらでもよい（$a\mapsto-1-a$ で $s^2$ は変わらない）。
+\[
+ (\gamma,a,\beta,c)\mapsto(-\gamma,a,-\beta,c),\quad
+ (\gamma,a,\beta,c)\mapsto(\gamma,-1-a,-\beta,-c),\quad
+ (\gamma,a,\beta,c)\mapsto(\beta/s,a,s\gamma,c).
+\]
+\item (I) と (II) は同型でない。
+\end{enumerate}
+特に (II) の同型類は四次元の族をなし、(I) の同型類は $H$ の次数ごとに有限次元の族をなす。
+\end{proposition}
+\begin{proof}
+定理\ref{th:one-row-iso}の底の同型を考える。$\delta=1$、$m\ne0$ なら、$y$ の $\Gm$ 上の零点では
+$p\ne0$ だから $\alpha y^mp$ は零点または極を持つ。$p'$ は $\Gamma'$ 上正則で、
+$y'$ の $\Gm$ 上の零点では零にならないので、そのような点は $\Gamma'$ の二つの端に写るしかない。
+$\delta=-1$ なら $y$ の零点は $y'$ の極に写り、それも二つの端に限る。
+零点が三つ以上あるのでどちらも起こらず、$\delta=1$、$m=n=0$ である。
+従って底の同型は $(p,q)\mapsto(\alpha p,\beta q)$（と交換）で、$\Gamma$ を $\Gamma'$ に移す。
+
+(I) で $p|_\Gamma=t+\gamma$ は一方の端だけに単純極を持ち、(II) では $p,q$ のどちらもそうでない。
+これが第三項である。(I) では $t'=\alpha t$ と置き、$q$ の形から $\beta=\alpha^{-1}$ となって第一項を得る。
+(II) では $\Gamma$ の同型 $t\mapsto\rho t^{\pm1}$ について $p$ の形から $\alpha=\rho=\pm1$ である。
+$t\mapsto\rho t$ なら $\beta=\rho$、$t\mapsto\rho/t$ なら $\beta=-\rho$ で、
+最初の二つの変換とその合成を得る。$p,q$ を交換する場合は $\alpha q$ を $p$ の形にするため
+$r=\alpha(1+a)t$、$\alpha^2a(1+a)=1$ と置く。$\beta p$ の形から $\beta=-1/\alpha$ であり、
+\[
+ (\gamma,a,\beta,c)\mapsto(\alpha\beta,-1-a,-\gamma/\alpha,-c)
+\]
+を得る。これに第二の変換を合成したものが第三の変換である。
+
+(II) の零点の個数は、$Y_{\mathrm{II}}$ が次数四で $Y_{\mathrm{II}}(0)=a\ne0$ であることから従う。
+\end{proof}
+
+\begin{remark}
+零点が二つ以下の (I) では、底の同型で $m\ne0$ や $\delta=-1$ が起こり得る。
+例えば $\gamma=0$、$c=-1$ では $y(0)=0$ であり、定理\ref{th:one-row-iso}による個別の判定が要る。
+\end{remark}
+
+\subsection{双曲線予想のもとでの帰結}
+\begin{corollary}\label{cor:hyperbola}
+予想\ref{conj:hyperbola}を仮定する。
+\begin{enumerate}
+\item 一列の厳密な log CY 開部分は、定理\ref{th:standard}の (I)、(II) で尽くされる。
+\item $X_*\not\simeq G$ である。従って研究ノートの試験例、命題\ref{prop:monomial-q}の (A)、(A$'$)、(B)、
+長さ二以上のグラフ型、定理\ref{th:binomial}の第三行はいずれも $G$ の開部分として実現しない。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+第一項は定理\ref{th:standard}である。第二項の前半は $X_*\simeq G_F$、$F=pq^2+q-1$
+（系\ref{cor:xstar}）で、$\Gamma$ が標準双曲線と同値でないこと（命題\ref{prop:graph-type}）による。
+定理\ref{th:standard}の証明は与えられた $p,q$ を定数倍と交換だけで正規形に移すので、
+$\Gamma$ が標準双曲線と同値で (i)、(ii) が成り立てば、$\Gamma$ の各端で $p|_\Gamma,q|_\Gamma$ の一方は単純極を持つ。
+命題\ref{prop:monomial-q}の曲線は $t=\infty$ で $p$ が $d+1\ge2$ 位の極を持ち $q$ は極を持たないので、
+(i)、(ii) を満たすにもかかわらずこれに反する。グラフ型の $m\ge2$ は命題\ref{prop:graph-type}で既に標準でない。
+第三行は $V_3\simeq X_*$（系\ref{cor:xstar}）による。
+\end{proof}
+
+従って予想\ref{conj:hyperbola}のもとで、輪型の $A$ 型のうち一列の場合の分類は完了する。
+無条件には、定理\ref{th:standard}は線形な $\Gm$ 作用を持つ一列の開部分を全て与える。
+二列の場合に残るのは、一般の中心曲線の配置、$V_1$ と命題\ref{prop:binomial-candidates}の (I)、(II) の認識、
+直線の除去である。

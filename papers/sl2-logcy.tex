@@ -12,6 +12,7 @@
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{定義}
 \newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{注意}
 \renewcommand{\proofname}{証明}
@@ -25,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月22日\quad v0.11（研究草稿）}
+\date{2026年12月22日\quad v0.12（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -51,6 +52,8 @@ $49$ 以下であることを示す。
 最後に、抽象的に構成した周囲の多様体が $G$ と同型かという実現問題を、
 穴あき平面上の $\mathbb G_a$ 束の類の長さと留数で整理する。一列の最小例と二項式の一つの表示は
 同じ三次元多様体 $X_*$ の認識に帰着し、$X_*\simeq G$ なら $G$ 上に線形化できない $\Gm$ 作用がある。
+周囲の曲線が標準双曲線と同値な一列の場合は二つの正規形で完全に分類し、
+双曲線予想のもとでこれが一列の場合の全てであることを示す。
 \end{abstract}
 
 \section{Introduction}
@@ -143,6 +146,12 @@ $G_F$ は穴あき平面上の主 $\mathbb G_a$ 束であり、その類の長�
 留数が零なら $G$ でない（命題\ref{prop:graph-type}）。長さ二で留数が非零の全空間 $X_*$ は一つに決まり、
 研究ノートの試験例と定理\ref{th:binomial}の第三行はともに $X_*\simeq G$ かという問題に帰着する（系\ref{cor:xstar}）。
 $X_*\simeq G$ なら $G$ 上に線形化できない $\Gm$ 作用がある（定理\ref{th:linearization}）。
+第\ref{sec:standard}節では $\Gamma$ が標準双曲線と同値な場合を完全に分類する（定理\ref{th:standard}）。
+Jung--van der Kulk の分解を双曲線の両端での極の位数で追うと、端の条件から
+自己同型は一回の三角変換とアフィン変換の合成に限られる。結果は
+$p=P+\gamma,\ q=Q+H(P)$ と、$p,q$ がともに一次式の四次元族の二つの正規形である。
+双曲線予想（予想\ref{conj:hyperbola}）を仮定すれば、これが一列の場合の全てであり、
+$X_*\not\simeq G$ も従う（系\ref{cor:hyperbola}）。
 
 \begin{theorem}\label{th:contrast}
 $G$ 上の二次式 $f$ で、無限遠の二次曲面上の最高次部の零因子 $C$ が節点のみを持ち、
@@ -321,6 +330,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/logslope}
 \input{sections/bounded}
 \input{sections/ambient}
+\input{sections/standard}
 
 \bibliographystyle{alpha}
 \bibliography{references}
