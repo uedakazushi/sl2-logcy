@@ -1,0 +1,212 @@
+% !TeX root = ../sl2-logcy.tex
+\section{多項式グラフの列を持つ二列の場合}\label{sec:polyrow}
+第\ref{sec:axes}節の二列の $A$ 型を続けて調べ、記号は同節と第\ref{sec:bundle-rows}節に従う。
+列 $C_x$ が座標 $u$ 上のグラフ、すなわち $\deg_tP=1$ の場合を考える。
+\begin{itemize}
+\item 両列がグラフなら、定理\ref{th:punctures}だけから束型か式\eqref{eq:family}の族になる（命題\ref{prop:two-graphs}）。
+\item $t|_{C_x}$ が $u$ の多項式なら、周囲は第\ref{sec:reducible}節と同じ形の $G_F=\{AB=F(p,q)\}$ になり、
+単元は $pq+\varphi(A)$ となる（定理\ref{th:polyrow}）。従って実現問題は双曲線予想に帰着する。
+\item $\Gamma$ が標準双曲線なら、第\ref{sec:standard}節の Jung--van der Kulk の議論がそのまま使え、
+正規形 (I)、(II) と未決定の系列 (III) が得られる（定理\ref{th:polyrow-standard}）。
+(II) は第二列がグラフでない新しい族で、$G$ の中に実現する。
+\end{itemize}
+
+\subsection{両列がグラフの場合}
+$P=\alpha(u)t-\beta(u)$、$Q=\gamma(x)t-\delta(x)$ とし、$\alpha,\beta$ と $\gamma,\delta$ はそれぞれ互いに素とする。
+$\alpha$ の相異なる非零根の数を $a$、$e=\ord_0\alpha$ とし、$\gamma$ について $g,f$ を同様に定める。
+
+\begin{proposition}\label{prop:two-graphs}
+この状況で定理\ref{th:punctures}が成り立つのは次の場合に限る。
+\begin{enumerate}
+\item $a=g=0$。すなわち第\ref{sec:bundle-rows}節の束型である。
+\item $a+g=1$、$e=f=0$ で、二つの零端が同じ $t$ の値にある。
+\end{enumerate}
+第二の場合、根を持たない方の列は $t$ が座標の多項式となるグラフであり、
+後の定理\ref{th:polyrow-standard}の (I) で $\gamma\ne0$ のもの、すなわち式\eqref{eq:family}の族に一致する。
+\end{proposition}
+\begin{proof}
+$C_x$ は $u\in\Gm$ のうち $\alpha(u)\ne0$ の部分のグラフで、端は $u=0,\infty$ と $\alpha$ の非零根である。
+非零根では $t$ は極を持つ。$u=0$ は $e\ge1$ なら $t$ の極、$e=0$ なら零端である。
+$u=\infty$ は $\deg\beta>\deg\alpha$ なら $t$ の極、そうでなければ座標の極で $t$ が有限な端である。
+従って $k_x$ と $C_x$ の単独に数える有限の端の数の和は $a+[e\ge1]+1$ である。$C_u$ も同様である。
+零端は $e=0$ と $f=0$ のときに一つずつあり、同じ値ならまとめて一組になる。よって
+\[
+ (k_x-1)+(k_u-1)+m=a+g+2-[\,e=f=0\ \text{かつ二つの零端が同じ値}\,].
+\]
+これが二以下となるのは主張の二つの場合と、$a=g=0$ で零端が同じ値の場合である。
+最後の場合には $\alpha,\gamma$ は定数なので $t$ は両列で座標の多項式となり、$k_x=k_u=1$、$m=1$ となる。
+これは定理\ref{th:punctures}の後半に反する。
+第二の場合、例えば $a=1$ なら $g=f=0$ で $\gamma$ は定数なので $C_u$ は多項式のグラフである。
+最後の主張は定理\ref{th:polyrow}と定理\ref{th:polyrow-standard}で示す。
+\end{proof}
+
+\subsection{多項式グラフの列と周囲の超曲面}
+$t|_{C_x}$ が $u$ の多項式であるとは、$X$ を定数倍して $P=t-\varphi(u)$、$\varphi\in\C[u]$、$\deg\varphi\ge1$ と書けることである。
+このとき $\varphi$ の次数が第一列の長さである。$\varphi_0=\varphi(0)$ と置く。
+$x^iX^j$ の重みを $j-i$ とする。
+
+\begin{theorem}\label{th:polyrow}
+$U\subset G$ を二列の $A$ 型の厳密な開部分とし、$P=t-\varphi(u)$ とする。
+\begin{enumerate}
+\item $Q(xX+\varphi_0,x)=x^kF(x,X)$、$x\nmid F$ と書く。このとき $k$ は $F$ の単項式の重みの最大値であり、
+\[
+ Q(t,x)=x^kF\Bigl(x,\frac{t-\varphi_0}{x}\Bigr)
+\]
+である。
+\item $Y\in\C[G]$ があって、$(A,B,p,q)=(u,Y,x,X)$ により
+\[
+ G\simeq G_F=\{AB=F(p,q)\},\qquad t=pq+\varphi(A)
+\]
+となる。$\Gamma=(F=0)$ は $\Gm$ に同型であり、$E$ は $\Gamma\cap(p=0)$ の各点の上の直線 $p=A=0$ である。
+\item 逆に $\Gamma\simeq\Gm$ と $\deg\varphi\ge1$ に対し、$G_F$ 上の $t=pq+\varphi(A)$ は既約で、
+$x=p$、$u=A$ は上の形の二列の表示を与える。第二列 $C_u$ は $\Gamma\setminus(p=0)$ であり、その上で $t=pq+\varphi_0$ である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+第一項。$Q$ は $C[t]$ 上原始的なので $x\nmid Q(t,x)$ である。$x^iX^j$ を $t$ と $x$ で書けば
+$x^{i-j}(t-\varphi_0)^j$ だから、$x^kF$ が $\C[x,t-\varphi_0]$ に入ることは全ての単項式の重みが $k$ 以下であることと同値である。
+重み $k$ の単項式がなければ $Q(t,0)=0$ となり矛盾する。
+
+第二項。第一の方程式から $t=xX+\varphi(u)$ は $\C[x,X,u]$ に入る。
+$Q(xX+\varphi(u),x)-Q(xX+\varphi_0,x)$ は $u$ で割り切れるので、その商を $S(x,X,u)$ とする。
+第二のチャートで $uW=Q(t,x)$ だから $u(W-S)=x^kF(x,X)$ である。
+$Y=(W-S)/x^k$ は $x\ne0$ で正則で、$u\ne0$ では $F/u$ に等しく正則である。
+従って $Y\in\C[V_{P,Q}]=\C[G]$ で $uY=F(x,X)$ が成り立つ。
+$H=\{uY=F(x,X)\}\subset\A^4$ とし、$Z=H\cap\{x=u=0\}$ と置く。$Z$ は $F(0,X)$ の各根の上の直線の和である。
+$H\cap\{u\ne0\}$ は $t=xX+\varphi(u)$ により第一のチャートと、$H\cap\{x\ne0\}$ は
+$t=xX+\varphi(u)$、$W=x^kY+S$ により第二のチャートと同型である。逆写像は $X=(t-\varphi(u))/x$、$Y=(W-S)/x^k$ と $Y=F/u$ で与えられる。
+これらは重なりで一致するので $V_{P,Q}\simeq H\setminus Z$ である。$Z$ は余次元二で $H\setminus Z$ は滑らかだから、
+超曲面 $H$ は正規であり、$\C[H]=\C[H\setminus Z]=\C[G]$ から $G\simeq H$ を得る。
+特に $H$ は滑らかなので $\Gamma$ は滑らかである。$G$ は一意分解整域なので、Arzhantsev--Shakhmatov \cite[Theorem 1]{AS} により $F$ は素元である。
+$A\ne0$ の部分は $\Gm\times\A^2$、$A=0$ は $\Gamma\times\A^1$ なので $e(\Gamma)=e(G)=0$ であり、
+滑らかな既約アフィン曲線 $\Gamma$ は $\Gm$ である。$E$ の記述は $Z$ の記述である。
+
+第三項。$t$ の零点は $A\ne0$ では二次曲面 $pq=-\varphi(A)$ の族で、$A=0$ では一次元なので $t$ は既約である。
+$pA\ne0$ では $q=(t-\varphi(A))/p$、$B=F/A$ により $G_F$ は $\A^1_t\times\Gm^2$ である。
+$p=0,\ A\ne0$ では $t=\varphi(A)$ で $q$ が自由、$A=0,\ p\ne0$ では $\Gamma$ 上で $t=pq+\varphi_0$ で $B$ が自由である。
+$p$、$A$ はそれぞれ $AB=F(0,q)$、$\Gamma\times\A^1_B$ を零点とする素元である。
+\end{proof}
+
+\begin{corollary}\label{cor:polyrow-reduction}
+定理\ref{th:polyrow}の状況で $\Gamma$ が標準双曲線と同値でなければ、$G_F\simeq G$ は予想\ref{conj:hyperbola}の反例を与える。
+逆に予想のもとでは $\Gamma$ は標準双曲線と同値であり、$U$ は定理\ref{th:polyrow-standard}の正規形のいずれかである。
+特に第二列 $C_u$ に値 $\varphi_0$ の零端がなく（$k=0$）、$C_u$ が $x$ 上の多項式グラフでなければ、$U$ は予想の反例を与える。
+\end{corollary}
+\begin{proof}
+最後の主張だけを示す。$k=0$ なら $\Gamma$ は直線 $p=0$ と交わらない。$\Gamma$ が標準なら、第\ref{sec:ambient}節の命題\ref{prop:graph-type}の
+証明の最後と同じく、$\Gamma$ と交わらない直線は標準双曲線の二本の漸近線だけなので、$\sigma^*p$ は $P$ または $Q$ の定数倍である。
+従って $q$ は他方の定数倍と $p$ の多項式の和で、$F$ は $q$ について一次となり、$Q$ は $t$ について一次で $\gamma$ は定数である。
+\end{proof}
+
+\subsection{厳密性の十分条件}
+第\ref{sec:reducible}節の条件 (i)、(ii) は $y=pq+c$ の $\Gamma$ の端についての条件である。$c=0$ のときは、
+$pq=0$ となる $\Gamma$ の点も $\Gamma^\circ=\Gamma\cap(y\ne0)$ の端として同じ条件を課す。
+
+\begin{theorem}\label{th:polyrow-strict}
+$\Gamma\simeq\Gm$、$\deg\varphi\ge1$ とし、$U_{F,\varphi}=G_F\setminus\{pq+\varphi(A)=0\}$ と置く。
+$\varphi$ の非零根が全て単純で、$c=\varphi_0$ として $\Gamma$ が (i)、(ii) を満たせば、$U_{F,\varphi}$ は厳密な log CY である。
+逆に $U_{F,\varphi}$ が厳密なら、$\varphi$ の非零根は単純であり、(i) の前半（ベクトルの原始性）が成り立つ。
+\end{theorem}
+\begin{proof}
+十分性。命題\ref{prop:compact}の証明の二種類のブローアップを使う。$(p,y)$ のトーリック曲面 $V$ を、
+定理\ref{th:axis}の十分性の証明と同じく (i) の全ての原始ベクトルを射線に加えて取る。
+$V\times\mathbb P^1_A$ をトーリック境界とともに取り、さらに $A=y=\infty$ の境界の交線を
+$\varphi$ の次数だけ吹いて、曲線
+\[
+ S=\{p=0,\ y=\varphi(A)\}
+\]
+の閉包が $A=\infty$ で開軌道に横断するようにする。$S$ は境界 $p=0$ の中の滑らかな曲線で、
+非零の $A$ では $y=0$ の境界に $\varphi$ の単純根で横断的に交わる。$\varphi_0\ne0$ なら $A=0$ の面とは $y=\varphi_0$ で横断的に交わる。
+$\varphi_0=0$ なら、先に $A=0$ の面と $y\to0$ 側の隣接境界の交線を $\ord_0\varphi$ 回吹いて、$S$ をこの面から離す。
+$S$ を吹き、例外因子を境界から外す。$q=(y-\varphi(A))/p$ により、$A\ne0,\infty$ の上の開部分は
+$\{(A,p,q):A\in\Gm,\ pq+\varphi(A)\ne0\}$ である。
+$A=0$ の面の狭義変換は、$\varphi_0\ne0$ なら $V$ を $(0,\varphi_0)$ で吹いた曲面で、その開部分は $\A^2_{p,q}\setminus(y=0)$ である。
+$\varphi_0=0$ なら面は $V$ のままで、開部分は $(\Gm)^2_{p,q}$ である。
+いずれも定理\ref{th:axis}の十分性の証明に現れた曲面であり、(i)、(ii) から
+$\Gamma^\circ$ の閉包はこの面の中で滑らかで、境界の滑らかな部分に横断的に交わる。
+$A=0$ の面は境界に残したまま、この閉包を吹いて例外因子を境界から外す。命題\ref{prop:compact}と同じ計算で、
+面の開部分の座標 $(p,q)$ と $A$ のチャートでは $B=F(p,q)/A$ が座標となり、全体の開部分は $U_{F,\varphi}$ となる。各段階で対数標準束は自明のままである。
+
+必要性。$U\subset U_{F,\varphi}$ のファイバーは定理\ref{th:polyrow}の第三項の二列の表示を持つので、定理\ref{th:winding}を
+$t=0,\infty$ で両列に使う。$C_x$ の $u\ne0$ の点では $w=0$ なので分岐指数は一で、$\varphi$ の非零根は単純である。
+$C_u$ の $p$ が有限非零の点でも同じく $t$ の零点は単純である。$\Gamma$ の端と $p=0$ の点では $(m,w)$ は (i) のベクトルの成分の絶対値なので、
+原始性が従う。
+\end{proof}
+
+\subsection{\texorpdfstring{$\Gamma$}{Gamma} が標準の場合の分類}
+$G_0=\{AB=PQ-1\}$、$\Gamma_0=\{PQ=1\}$ とし、第\ref{sec:standard}節と同じく $\Gamma_0$ を $\tau=P$ で $\Gm$ と同一視する。
+\begin{theorem}\label{th:polyrow-standard}
+定理\ref{th:polyrow}の状況で $\Gamma$ が標準双曲線と同値とする。このとき $U$ は $G_0\setminus\{pq+\varphi(A)=0\}$ と同型で、
+$(p,q)$ は次のいずれかに取れる。
+\begin{description}
+\item[(I)] $p=P+\gamma$、$q=Q+H(P)$。ただし $(\gamma,H)\ne(0,0)$。
+\item[(II)] $p=P+Q+\gamma$、$q=(1+a)P+aQ+\beta$。ただし $a\ne0,-1$。
+\item[(III)] $p=P+Q+\gamma$、$q=P+h(p)$。ただし $n=\deg h\ge2$。
+\end{description}
+$\varphi_0\ne0$ とする。(I)、(II) が厳密であることは、$\varphi$ の非零根が単純で、
+定理\ref{th:standard}の $Y_{\mathrm I}$、$Y_{\mathrm{II}}$ に $c=\varphi_0$ を代入した多項式が $\C^*$ に重根を持たないことと同値である。
+(III) は定理\ref{th:winding}の条件を満たすが条件 (i) の後半を満たさず、厳密かどうかは決まっていない。
+\begin{enumerate}
+\item 定理\ref{th:polyrow}の $E$ の成分数 $\mu$ は、(I) で $\gamma=0$ なら $0$、$\gamma\ne0$ なら $1$、
+(II)、(III) では $\gamma\ne\pm2$ なら $2$、$\gamma=\pm2$ なら $1$ である。
+\item (I) で $\gamma=0$ のものは命題\ref{prop:ad-family}の $U_{D,B}$、$\gamma\ne0$ のものは式\eqref{eq:family}の族である。
+\item (II) の第二列は長さ四で $x$ 上のグラフではない。(II) の開部分は (I) のどれとも、第\ref{sec:bundle-rows}節の直線型とも同型でない。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$G_F\simeq G_0$ を $F\circ\sigma\in\C^*(PQ-1)$ となる $\sigma\in\operatorname{Aut}(\A^2)$ で与え、$(p,q)=\sigma(P,Q)$ とする。
+$p,q$ の交換、$P,Q$ の交換、$(P,Q)\mapsto(\lambda P,\lambda^{-1}Q)$ は $t=pq+\varphi(A)$ の形を保ち、
+$p,q$ の定数倍は $t$ と $\varphi$ の定数倍に吸収される。
+
+補題\ref{lem:jung-ends}の第二の場合、その端 $e$ で $t|_\Gamma$ は位数 $d_e(p)+d_e(q)$ の極を持ち、第二列の座標 $x=p$ の位数は $-d_e(p)$ である。
+両者の最大公約数は $\gcd(d_e(p),d_e(q))\ge2$ となり、定理\ref{th:winding}に反する。
+従って第一の場合であり、定理\ref{th:standard}の証明の第一段落と同じく (I) を得るか、$p=P+Q+\gamma$、$q=P+h(p)$ となる。
+後者で $\deg h\le1$ の場合は同じ証明で (I) に帰着するか (II) となり、残りが (III) である。
+
+厳密性。定理\ref{th:polyrow-strict}の十分性と、定理\ref{th:standard}の証明で $c$ を $\varphi_0$ に替えた計算による。
+そこでは (I)、(II) で (i)、(ii) が単純零点の条件と同値であることを示した。必要性は定理\ref{th:polyrow-strict}の必要性で、
+$\varphi_0\ne0$ なら $p=0$ の点で $t=\varphi_0\ne0$ なので、$t$ の零点はすべて $p$ が有限非零の点にある。
+(III) では両端で $p$ は単純極、$q$ は $n$ 位の極なので両端のベクトルは $(-1,-n-1)$ で原始的であり、
+$t/p^{n+1}$ の極限は両端とも $h$ の最高次係数となって (i) の後半を満たさない。
+
+第一項。$\mu$ は $\Gamma_0$ 上の $p$ の零点の数である。(I) では $p=\tau+\gamma$、(II)、(III) では $p=\tau+\tau^{-1}+\gamma$ である。
+第二項。$\gamma=0$ なら $p=P$ で、$t=PQ+PH(P)+\varphi(A)$ は $a=P,d=Q,b=A,c=B$ として $f_{D,B}$ の形である。
+$\gamma\ne0$ なら、$C_u$ 上で $\tau=p-\gamma$ により $t=1+\varphi_0+\gamma/(p-\gamma)+pH(p-\gamma)$ であり、
+$p=\gamma$ だけに非零の極を持つグラフである。命題\ref{prop:two-graphs}の第二の場合の列の組と一致し、
+式\eqref{eq:family}の二列の表示（$B$ の列が多項式グラフ、$H$ の列が $u=-1$ に極を持つグラフ）と係数を比べると一致する。
+第三項。$C_u=\Gamma_0\setminus(p=0)$ 上で $t=pq+\varphi_0$ は $\tau$ の $-2$ 次から $2$ 次の Laurent 多項式なので長さ四であり、
+$p$ は $\Gamma_0$ 上の二次の函数なのでグラフでない。開部分の同型は単元を $\lambda t^{\pm1}$ に移し、
+長さ二以上の列の根の被覆を底の変換と列の交換を除いて保つ（命題\ref{prop:ad-family}の第三項の証明）。
+(II) の第二列の被覆は $t=\infty$ の上に分岐指数 $2,2$ の二点を持ち、多項式の列は一点を持つ。
+(I) の第二列は $t=\infty$ の上に分岐指数一の点を持つか一点だけであり、$t=0$ の上では厳密性からすべて不分岐である。
+直線型では長さ二以上の列は第\ref{sec:bundle-rows}節の $C_x$ だけで、$t=\infty$ の上に $u=0,1,\infty$ の三点を持つ。
+いずれも (II) と一致しない。
+\end{proof}
+
+\begin{remark}\label{rem:polyrow}
+\begin{enumerate}
+\item (II) は二つの $E$ の直線を持ち、第二列がグラフでない二列の族として新しい。$\varphi$ を定数に替えると
+第\ref{sec:standard}節の (II) に戻る。(III) は一列の場合には定理\ref{th:axis}の条件 (i) の後半により厳密でない。
+二列では $\Gm$ 作用がないので同じ議論は使えず、厳密性は未決定である。
+\item $\varphi_0=0$ の場合も正規形は同じで、厳密性は条件 (i)、(ii) で $c=0$ としたものが十分、原始性が必要である。
+\item 正規形の間の同型判定、直線を除いた非アフィンの開部分の判定は行っていない。
+\item $C_x$ が $u$ 上のグラフであれば、定理\ref{th:punctures}から次のいずれかである：
+$t|_{C_x}$ が多項式（$u\mapsto W$ の座標交換の後も含む、本節）、$C_u\simeq\A^1$（第\ref{sec:bundle-rows}節の直線型）、
+$\alpha=\kappa u^e$ で $t|_{C_x}$ が $u=0,\infty$ の両方に極を持ち $C_u\simeq\Gm$、$E=\varnothing$ の場合（束型を含む）、
+または $\alpha$ がちょうど一つの非零根を持ち、$C_u$ の端が $t$ の極一つと値 $\varphi_0$ の零端だけの場合である。
+\end{enumerate}
+\end{remark}
+
+\subsection{実現問題の表への追加}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+場合 & 周囲の候補 & 状態\\
+\midrule
+二列・多項式グラフの列、$\Gamma$ 標準 (I)、(II) & $G$ & 実現（(II) は新しい族）\\
+二列・多項式グラフの列、$\Gamma$ 標準 (III) & $G$ & 厳密性が未決定\\
+二列・多項式グラフの列、$\Gamma$ 非標準 & $G_F$ & 予想のもとで実現しない\\
+二列・両端に極を持つ Laurent 列、$C_u\simeq\Gm$ & $V_{P,Q}$ & 束型以外は未決定\\
+\bottomrule
+\end{tabular}
+\end{center}

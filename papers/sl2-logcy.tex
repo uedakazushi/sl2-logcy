@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月22日\quad v0.14（研究草稿）}
+\date{2026年12月22日\quad v0.15（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -59,6 +59,8 @@ $49$ 以下であることを示す。
 二列の場合には、両列が座標上のグラフで係数が単項式なら周囲が穴あき平面上の束となり、
 留数と長さで実現が決まる。一列が直線なら周囲は超曲面で、他列が座標上のグラフなら必ず実現する。
 これにより両列の長さが任意の新しい族と、端の型 $(3,1,0)$ の族を $G$ の中に得る。
+さらに一つの列の上で単元が座標の多項式なら、周囲は一列の場合と同じ $\{AB=F(p,q)\}$ の形で単元は $pq+\varphi(A)$ となり、
+実現問題は双曲線予想に帰着する。曲線が標準双曲線なら正規形を決定し、第二列がグラフでない新しい族を得る。
 \end{abstract}
 
 \section{Introduction}
@@ -167,6 +169,9 @@ $X_*\not\simeq G$ も従う（系\ref{cor:hyperbola}）。
 一列が直線なら周囲は $\{(1+uW)X=P(t,u)\}$ で、$P$ が $t$ の一次式なら $G$ に同型である（定理\ref{th:line-row}）。
 こうして第\ref{sec:axes}節の端の不等式が許す型のうち三つが実現し、残る $(2,2,0)$ の束型は
 留数零か、双曲線予想のもとで実現しないか、非曲線的な長さ四以上の束になる。
+第\ref{sec:polyrow}節では、一つの列で単元が座標の多項式になる場合に周囲を $G_F$ と同定し（定理\ref{th:polyrow}）、
+単元が $pq+\varphi(A)$ となることを示す。$\Gamma$ が標準なら第\ref{sec:standard}節と同じ二つの正規形と未決定の一系列が残り、
+厳密性は同じ条件で判定できる（定理\ref{th:polyrow-standard}）。
 
 \begin{theorem}\label{th:contrast}
 $G$ 上の二次式 $f$ で、無限遠の二次曲面上の最高次部の零因子 $C$ が節点のみを持ち、
@@ -348,6 +353,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/standard}
 \input{sections/characterization}
 \input{sections/rows}
+\input{sections/polyrow}
 
 \bibliographystyle{alpha}
 \bibliography{references}
