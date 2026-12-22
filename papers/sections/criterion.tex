@@ -107,6 +107,41 @@ $\varphi(Z)$ が一点なら、滑らかな $Y$ への双有理射の例外集�
 よって $\bigcup_zK_z$ は有限個の曲線で、一般の $z$ では $K_z$ は一定の曲線 $C$ である。$K_z$ が $U$ の点を含めば、グラフ上でその点は $(u,u)$ の形で $z=u\in U$ となるので、$C\subset B$ である。
 \end{proof}
 
+$X$ 自身も厳密な場合には、除去曲線を両側の滑らかな模型の食い違いで比べられる。
+\begin{proposition}\label{prop:removal-discrepancy}
+命題\ref{prop:removal-flop}の状況で、さらに $X$ が厳密な SNC コンパクト化 $(Y',B')$ を持つとし、$\bar Z\subset Y'$ を $Z$ の閉包、$C\subset B$ を同命題の曲線とする。
+\begin{enumerate}
+\item $U$ と $X$ の lc place（$\ord\Omega=-1$ の因子的付値）は一致する。
+\item $X$ 上の中心が $Z$、$Y$ 上の中心が $C$ である素因子 $E$ が存在し、
+\[
+ a(E,Y)-a(E,Y')=\operatorname{mult}_E B\ge1,\qquad a(E,Y)\ge2
+\]
+が成り立つ。特に双有理写像 $Y'\dashrightarrow Y$ は標準因子に関してクレパントでなく、$K$ に関するフロップの合成ではない。
+\item $K_{Y'}\cdot\bar Z=-B'\cdot\bar Z\le-1$ であり、$\bar Z$ は数値的に同値な有理曲線の少なくとも $B'\cdot\bar Z$ 次元の族の中で動く。
+$B'\cdot\bar Z=1$ ならその一般の元は $\bar Z$ と同じく $B'$ と一点で交わり、$X$ の $t$ のファイバーに含まれる、正規化が $\A^1$ の曲線を与える。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+第一項。$X$ は正規で $\Omega$ は $X$ 上零点のない正則形式だから、$\ord_E\Omega=-1$ の付値は $X$ に中心を持たない。
+従って $Z$ に中心を持つ付値は lc place ではなく、$U$ に中心を持たず $X$ に中心を持つ付値は全て $Z$ に中心を持つ。
+
+第二項。$\varphi:X\dashrightarrow Y$ のグラフの閉包 $\Gamma\subset X\times Y$ を取る。$Y$ は完備なので $\Gamma\to X$ は固有であり、
+命題\ref{prop:removal-flop}より一般の $z\in Z$ 上のファイバーは $\{z\}\times C$ である。従って $\Gamma$ は二次元の既約閉集合 $Z\times C$ を含み、
+その正規化上の素因子を $E$ とすればよい。$E$ の $Y'$ 上の中心は $\bar Z\not\subset B'$、$Y$ 上の中心は $C\subset B$ である。
+両方の対で $\operatorname{div}\Omega=-B,-B'$ なので $A_{(Y,B)}(E)=1+\ord_E\Omega=A_{(Y',B')}(E)$ であり、
+$a(E,Y)-\operatorname{mult}_EB=a(E,Y')-\operatorname{mult}_EB'=a(E,Y')$ を得る。$C\subset B$ より $\operatorname{mult}_EB\ge1$、
+$Y'$ は $Z$ の一般点で滑らかで中心は余次元二なので $a(E,Y')\ge1$ である。$K$ に関するフロップは全ての食い違いを保つので最後の主張が従う。
+
+第三項。$Z\simeq\A^1$（定理\ref{th:lines}）は完備でないので $\bar Z$ は $B'$ と交わり、$\bar Z\not\subset B'$ だから $B'\cdot\bar Z\ge1$、
+$K_{Y'}+B'\sim0$ より $K_{Y'}\cdot\bar Z=-B'\cdot\bar Z$ である。正規化 $f:\mathbb P^1\to Y'$ について
+$\dim_{[f]}\operatorname{Hom}(\mathbb P^1,Y')\ge-K_{Y'}\cdot\bar Z+3$（\cite[\S1.2]{KM}）であり、$\operatorname{Aut}\mathbb P^1$ で割れば像の族の次元は $B'\cdot\bar Z$ 以上である。
+$B'\cdot\bar Z=1$ なら$\bar Z$ は $B'$ の滑らかな点で横断的に交わり、近くの元も $B'$ に含まれず同じ交点数一を持つので一点で交わる。従って $X$ 内の部分の正規化は $\A^1$ であり、単元 $t$ はその上で定数である。
+\end{proof}
+第二項により、(R) が破れると $X$ と $U$ の滑らかな厳密模型は、$K$ に関する食い違いの異なる対数的フロップで結ばれる。
+滑らかな三次元多様体には $K$ 負の小収縮がない（森）ので、両者を余次元一で同型にした上で $\mathcal L$（$Y$ の豊富因子の狭義変換）に関する MMP を走らせると、
+フロップでない最初の段は境界内の曲線（$B\cdot R<0$）の反フリップであり、食い違いを増やす $K$ フリップの段では中間の模型が Gorenstein 端末的でない。
+この見通しを (R) の証明に使うには、二つの模型の lc place の共通の滑らかな細分と、その途中の特異点の制御が要る（研究ノート）。
+
 これは定理\ref{th:local-flop}と同じ型の制限である。一列の場合には定理\ref{th:axis}により除ける直線は $\Gamma\cap(p=0)$ の一点の上に限られ、
 二列の場合の類似は $E$ の成分である。
 
