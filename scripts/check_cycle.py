@@ -1,4 +1,4 @@
-"""Symbolic identities and finite integer checks for sections 18–19, 26–27 and 30–35 (v0.8)."""
+"""Symbolic identities and finite integer checks for sections 18–19, 26–27 and 30–38 (v0.9)."""
 from itertools import product
 
 from sympy import cancel, expand, symbols
@@ -151,3 +151,52 @@ for e in range(1, 24, 2):
     J1 = R**2-B*R+h1*X+h0+a**4*(L**2+X*R*L-D*L+X**3+h2*X**2)
     assert expand(J-a**2*J1) == 0
 print("Twisted norm, inverse, scaled pencil, axis discriminant and 12 weight substitutions OK")
+
+# Sections 36–38. Scaled Vieta change, Pfaffians and the second division.
+from sympy import Matrix
+W, T, S, M, H, Q, L, B, b, p, z0 = symbols("W T S M H Q L B b p z0")
+R = A*Y**2+C*Z**2-b*Y-d*Z-P
+xnew = B-Y*Z-p*X
+assert expand((xnew**2+xnew*(Y*Z-B)+p*R)
+              -p*(X*Y*Z+p*X**2-B*X+R)) == 0
+D = Matrix([[0,T,Q,-W,L],[-T,0,M,H,-Z],[-Q,-M,0,Y,X],
+            [W,-H,-Y,0,p],[-L,Z,-X,-p,0]])
+def pfaffian4(m):
+    return m[0,1]*m[2,3]-m[0,2]*m[1,3]+m[0,3]*m[1,2]
+
+v = Matrix([(-1)**i*pfaffian4(D.minor_submatrix(i,i)) for i in range(5)])
+eqs = Matrix([Y*Z+X*H-p*M, X*W+Y*L+p*Q, Z*W-L*H-p*T,
+              X*T+Z*Q+L*M, Y*T-W*M-H*Q])
+assert (v-Matrix([-eqs[0],-eqs[1],-eqs[2],-eqs[3],eqs[4]])).applyfunc(expand).is_zero_matrix
+assert (D*v).applyfunc(expand).is_zero_matrix
+g1,g2,g3,g4,g5 = eqs.subs({L:Y-p*b,Q:p*B})
+s0 = Z*T-M*H
+assert expand(X*s0+p*(Z**2*B+M**2-b*Z*M)-Z*g4+M*g1) == 0
+assert expand(Y*s0-p*(M*(T-b*H)+H*Z*B)-Z*g5-M*g3) == 0
+assert expand(W*s0-p*(T**2-b*H*T+H**2*B)-T*g3-H*g5) == 0
+
+# A local discriminant and all numerical bounds for small ranks.
+a, h, xi = symbols("a h xi")
+assert expand(discriminant(z0**2*xi**2-(4*a+2*z0*b)*xi+b**2-4*h,xi)
+              -16*(a**2+a*z0*b+z0**2*h)) == 0
+for r, h in product(range(5,51),range(1,21)):
+    assert r+1+max(r+3,9)*h < r*(r-1)*h
+    assert r+1+6*(2*h) < r*(r-1)*h
+    assert 2*(3*r+7) < 3*r*(r-1)
+    assert r+4+(r+14)*h < 2*r*(r-1)*h
+    for j in range(1,r-2):
+        assert 2*(r+1+(j+3)*(r-1)*h) < r*(r-1)*(j+2)*h
+# A step of the recurrence (also valid when the last divisor is smaller).
+rho, L, H, h, A, m, W, W0, W1, q, q1 = symbols("rho L H h A m W W0 W1 q q1")
+first = Z*W + A*(h+X*H)-p*W0
+second = X*W0+L*W+q
+step = Z*W0 - L*A*H-rho*W1
+assert expand(X*rho*W1+p*L*W0+Z*q-L*A*h-Z*second+X*step+L*first) == 0
+# Second change of scale with pi^ell=l, pi^k=p.
+l, p, gamma, delta, p0, H, h, b, v = symbols("l p gamma delta p0 H h b v")
+Fw = (X**2-4*l**2*p**2*gamma)*(l*p**2*p0+X*(p*h+X*H)) + l*p**2*gamma*(l*p*b)**2+l*(l*p**2*delta)**2-X*l*p*b*l*p**2*delta
+Kv = (v**2-4*gamma)*(p0+v*(h+l*v*H))+gamma*b**2+delta**2-v*b*delta
+assert expand(Fw.subs(X,l*p*v)-l**3*p**4*Kv) == 0
+assert expand(X*(W*T+L*Q*H)+L*M*W+Q*(L*h+p*T)-W*eqs[3]+Q*eqs[2].subs({H:h+X*H})) == 0
+assert expand(Z*(W*T+L*Q*H)-(L*h+p*T)*T+L**2*H*M-T*eqs[2].subs({H:h+X*H})-L*H*eqs[3]) == 0
+print("Vieta, recurrence, scaled discriminant, Pfaffians, division identities, small-root discriminant and degree bounds OK")

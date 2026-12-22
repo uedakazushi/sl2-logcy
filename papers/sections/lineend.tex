@@ -1,0 +1,211 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{直線に沿う方程式の反復}
+式\eqref{eq:deeper-pencil}の $K(t,u)$ の係数の最小位数を $\kappa$ とする。
+$H_0(t,X)=H(t,X)$ から始め、$h_i(t)=H_i(t,0)$、
+$H_{i+1}=(H_i-h_i)/X$ と置く。ここでの $H_0$ は二変数の函数を表す。
+$\bar\beta\ne0$ なので
+\begin{equation}\label{eq:line-content}
+ \kappa=\min\left\{\ord_s\gamma,\ord_s\delta,\ord_s P_0,
+                  \min_{i\ge0}\{i\ell+\ord_s h_i\}\right\}\ge1 .
+\end{equation}
+実際、$K$ の中で $\gamma\beta^2,-u\beta\delta,u^2P_0$ と
+$\pi^{i\ell}u^{i+3}h_i$ は次数が全て異なり、残る項は右辺より高い位数を持つ。
+
+\begin{proposition}\label{prop:lineend}
+$\bar\beta\ne0$ かつ $\ell\mid\kappa$ ならば、式\eqref{eq:growth}と矛盾する。
+\end{proposition}
+\begin{proof}
+$j=\kappa/\ell\ge1,\ K_j=\pi^{-j\ell}K,\ c_j=h_j(s)$ と置く。
+式\eqref{eq:line-content}より
+\[
+ N\ge j+3,\qquad f:=\deg\bar K_j\le j+3 .
+\]
+$c_j\ne0$ のときに限り両方が等号になる。$W_{-1}=Y,\ W_0=W$ とし、
+$q_0=\gamma Z^2-\delta Z+P_0$ と置く。$1\le i\le j$ で
+\[
+ q_i=\frac{Z q_{i-1}+(-L)^i h_{i-1}}{\pi^\ell},\qquad
+ W_i=\frac{Z W_{i-1}+(-L)^i H_i}{\pi^\ell}
+\]
+と定める。$q_i$ は式\eqref{eq:line-content}により $\pi^{(j-i)\ell}$ で割り切れる
+$t,Y,Z$ の多項式である。$0\le i\le j$ で
+\begin{equation}\label{eq:line-repeat}
+ ZW_{i-1}+(-L)^iH_i=\pi^\ell W_i,\qquad
+ XW_i+LW_{i-1}+q_i=0
+\end{equation}
+が成り立つ。実際、$i=0$ は式\eqref{eq:deeper-model}であり、
+第二式の左辺に $\pi^\ell$ を掛けたものは第一式を使えば
+前段の第二式の左辺の $Z$ 倍になる。従って帰納的に各 $W_i$ は
+$X\ne0$ と $\pi\ne0$ の両方で正則だから $G$ 上正則である。
+
+\paragraph{特殊ファイバーの決定}
+$L\ne0$ で式\eqref{eq:line-repeat}は全ての第二式と最後の第一式だけで足りる。
+実際、これらから $L$ で割って第一式を順にさかのぼれる。
+$X=\pi=0$ では第二式から $Y=W_0=\cdots=W_{j-2}=0$ となる
+（$j=1$ のときは $Y=0$ のみ）。残る条件は
+\[
+ ZW_{j-1}+\bar\beta^j c_j=0,\qquad
+ -\bar\beta W_{j-1}+\bar q_j(0,Z)=0
+\]
+であり、$W_j$ は自由である。$Z\ne0$ では
+\begin{equation}\label{eq:line-repeat-poly}
+ Z\bar q_j(0,Z)+\bar\beta^{j+1}c_j
+    =\frac{Z^{j+3}}{\bar\beta^2}\bar K_j(\bar\beta/Z)
+\end{equation}
+により解は $\bar K_j$ の相異なる非零根に対応し、その個数を $b_j$ と書く。
+$Z=0$ では $c_j=0$ のときだけ一つの解がある。
+従ってこの範囲で式\eqref{eq:line-repeat}は、$X=\pi=0$ の部分の次元が高々一なので
+完全交叉であり、余分な成分はなく余次元一で正則だから正規である。
+$X=\pi=0$ の外では変数消去により $G$ と一致するため、両側の正規アフィン性から
+$G$ の $L\ne0$ の部分と一致する。
+$Y\ne0$ では式\eqref{eq:deeper-model}だけで同じ議論ができる。
+実際、$X=\pi=0$ なら $Z=L=0$ で、$\bar\alpha\ne0$ のときだけ
+$W$ を座標とする直線がある。
+
+こうして式\eqref{eq:collision-euler}は
+\[
+ 1+a_\infty+a_0^+=h=\mathbf 1_{\{\bar\alpha\ne0\}}+b_j+\mathbf 1_{\{c_j=0\}}
+\]
+となる。補題\ref{lem:line-negative}から $a_0^+\ge b_j$ であり、
+$c_j=0$ なら $N>f$ なので $X\to0,\ u\to\infty$ の正の巡回がさらに一つ以上ある。
+よって $\bar\alpha\ne0,\ a_\infty=0$ であり、$u\to0$ の根はなく、
+$c_j=0$ なら $X\to0,\ u\to\infty$ の巡回はただ一つである。
+特に $\bar K_j(0)\ne0$ だから式\eqref{eq:line-content}から
+$\ord_s\gamma=j\ell$ となり、$p=\ell,\ e=(j+2)\ell$ である。
+
+\paragraph{有限非零の $u$ での滑らかさ}
+一般点上の円錐曲線の方程式から退化曲線の滑らかさを導く。
+式\eqref{eq:deeper-pencil}で $Y=\pi^{j\ell}V$ として $\pi^{j\ell}$ で割ると
+\[
+ E=\pi^{j\ell}\alpha V^2+uVZ-\beta V+
+             \pi^{-j\ell}\bigl(q_0+uH(t,\pi^\ell u)\bigr)=0
+\]
+を得る。これは整係数であり、行列式は $K_j$ の非零定数倍である。
+$u\ne0$ なら二次部は特殊化後も非退化なので、アフィン全空間の滑らかさを示せば
+$K_j=0$ の滑らかさが従う。もし $t=s$ 上に特異点があるなら
+$V$ 微分から $Z=\bar\beta/u\ne0$ である。
+
+式\eqref{eq:line-repeat}の最後の第一式の右辺を独立変数 $J$ とする。
+$Z\ne0,\ t=s$ の近くでは $j+1$ 本の第一式によって
+$Y,W_0,\ldots,W_{j-1}$ を解析的に消去できる。実際、これらの変数での
+Jacobian 行列は特殊化すると対角成分が全て $Z$ の下三角行列になる。
+消去後の $LW_{j-1}+q_j$ を $g(t,X,Z,J)$ と書けば、$G$ の局所方程式は
+\[
+ XW_j+g(t,X,Z,\pi^\ell W_j)=0
+\]
+である。ここで $L$ は単元であり、最後の第二式と全ての第一式から
+$Z$ で割って他の第二式を得ることを用いた。
+
+一方、$X=\pi^\ell u,\ Y=\pi^{j\ell}V$ を代入し、第一式を前から順に用いて
+$W_0,\ldots,W_{j-1},J$ を定めると、$W_i$ は $\pi^{(j-i-1)\ell}$ で割り切れる。
+実際、$H_i(t,\pi^\ell u)$ が $\pi^{(j-i)\ell}$ で割り切れるためである。
+規格化した $\pi^{-(j-i-1)\ell}W_i$ の $V$ 微分は $t=s$ で $Z^{i+1}$ である。
+これは $\bar L=-\bar\beta$ が $V$ に依存しないことから帰納的に従う。
+従って $J$ の $V$ 微分も特殊化して $Z^{j+1}$ となり、$V$ の代わりに $J$ を使える。
+第二式の左辺の漸化式から
+\[
+ Z^j E=uJ+g(t,\pi^\ell u,Z,J)
+\]
+である。従って特異点では $J=0$ で、$(t,X,Z,J)=(s,0,Z,0)$ において
+\[
+ g=g_Z=0,\qquad g_J=-u,\qquad g_t+\mathbf1_{\{\ell=1\}}u g_X=0
+\]
+となる。しかしこのとき $G$ の局所方程式は $\pi=X=0,\ W_j=-g_X$ で
+全ての偏微分が零となり矛盾する。
+
+\paragraph{正の巡回と判別式}
+$c_j=0$ の場合、$X\to0,\ u\to\infty$ の巡回の長さを $m=N-f\ge2$ とする。
+$F$ の最高次係数は $s$ で単元であり、
+$F(t,\pi^\ell u)=\pi^{(j+3)\ell}K_j(t,u)$ の係数の最小位数は $(j+3)\ell$ である。
+従ってこの $m$ 根の共通の位数は $b/m$、ただし $b=(j+3-f)\ell$ である。
+
+$s\ne0$ でも周期の制限を使うため、$G_s$ の特異点を調べる。
+$X\ne0$ では第\ref{sec:deeper}節と同じく $A$ 型で Milnor 数の和は $r-N-n$ である。
+$X=0,\ Y\ne0$ では $\bar R(Y,0)$ の単根なので滑らかである。
+$X=Y=0,\ Z\ne0$ の近くでは、前段の消去から特殊ファイバーは
+$XW_j+g(s,X,Z,0)=0$ となる。式\eqref{eq:line-repeat-poly}の左辺は
+$Z g(s,0,Z,0)$ だから、$W_j$ を平行移動すれば対応する非零根の重複度 $a$ に対して
+$XW_j=z^a$ の形になる。従ってこの部分の Milnor 数の和は $f-b_j$ である。
+
+最後に $X=Y=Z=\pi=0$ では、全ての第二式から $Y,W_0,\ldots,W_{j-1}$ を
+解析的に消去できる。実際、対応する Jacobian 行列はこの点で対角成分が
+全て $-\bar\beta$ の下三角行列である。残る式は
+\[
+ ZW_{j-1}+(-L)^j H_j-\pi^\ell W_j=0
+\]
+であり、特殊ファイバーでの微分は
+$W_{j-1}\,dZ+\bar\beta^j H_{j,X}(s,0)\,dX$ となる。
+両係数が零ならば $\bar q_j(0,0)=0$ なので $f\le j+1$、また $N\ge j+5$ である。
+全ての $W_j$ で全空間が滑らかであるために $\ell\ge2,\ H_{j,t}(s,0)\ne0$ となるので、
+$F$ の $X^{j+3}$ の係数は位数一である。
+しかし $N$ 個の零に向かう根のうち少なくとも $N-j-3$ 個がその係数の各項に入るので、
+位数は
+\[
+ \frac{(N-j-3)(j+3-f)\ell}{N-f}>1
+\]
+となり、矛盾する。従ってここでも $G_s$ は滑らかである。
+
+以上から $\mu=r-N-n+f-b_j$、$r_s=n+b_j+1$ なので $1+r-r_s-\mu=m$ である。
+$s\ne0$ なら補題\ref{lem:collision-period}の原始 $m$ 乗根を与える根は
+同じ正の巡回の二座標の差である。有限非零の $X$ または有限非零の $u$ に
+特殊化する巡回では、$\lambda_i\sim X_i$ を選べばその比の極限が一になる。
+従って $m$ 根の巡回内の差であり、$\pi=w^m$ とすると $\lambda_i$ の
+$w$ 位数は $b$ なので $\gcd(b,m)=1$ である。
+$s=0$ なら同じ結論は定理\ref{th:signed}から従う。
+
+よって命題\ref{prop:deeper}と同じ判別式の計算で、$c_j=0$ なら
+\[
+ \deg_t\operatorname{disc}_X F
+ =r+1+(m-1)(b-1)+2fb+f(f-1)\ell .
+\]
+右辺の $\ell$ の係数は
+\[
+ (N+f-1)(j+3-f)+f(f-1)=(j+3)(N-1)+f(j+3-N)\le(j+3)(r-1)
+\]
+である。$c_j\ne0$ なら $N=f=j+3$ 根が全て有限非零の $u$ に向かうから、
+判別式の次数は $r+1+f(f-1)\ell$ となる。
+従ってどちらの場合も次数は $r+1+(j+3)(r-1)\ell$ 以下で、
+$r\ge5,\ e=(j+2)\ell$ なので $\tfrac12r(r-1)e$ より小さい。
+これは式\eqref{eq:growth}に反する。
+\end{proof}
+
+\begin{proposition}\label{prop:remainder}
+$\bar\beta\ne0,\ \kappa=j\ell+d,\ 0<d<\ell$ とする。必要条件は
+\[
+ N\ge j+5,\qquad \ord_s h_j>d
+\]
+である。
+\end{proposition}
+\begin{proof}
+$j=0$ も許す。式\eqref{eq:line-repeat}を $0\le i\le j$ に対して使えば、
+$q_j,h_j$ は $\pi^d$ で割り切れる。そこで
+\[
+ V=\frac{ZW_j+(-L)^{j+1}H_{j+1}}{\pi^d},\qquad
+ q'=\frac{Zq_j+(-L)^{j+1}h_j}{\pi^d}
+\]
+と置くと、同じ計算で
+\[
+ XV+\pi^{\ell-d}LW_j+q'=0
+\]
+を得る。従って $V$ も正則である。
+
+$N<j+5$ または $\ord_s h_j=d$ と仮定する。
+$h_0,\ldots,h_j$ の特殊化は零なので前者は $h_{j+1}(s)\ne0$ を意味する。
+$L\ne0$ の範囲では、全ての第二式と $V$ に関する二式を取る。
+これらから第一式を順に回復できる。$X=\pi=0$ とすると
+$Y=W_0=\cdots=W_{j-1}=0$（$j=0$ なら $Y=0$ のみ）で、
+\[
+ ZW_j+\bar\beta^{j+1} h_{j+1}(s)=0,\qquad \bar q'(0,Z)=0
+\]
+が残る。仮定から $Z=0$ では解がない。$Z\ne0$ では
+\[
+ \bar q'(0,Z)=\frac{Z^{j+3}}{\bar\beta^2}
+         \overline{(\pi^{-\kappa}K)}(\bar\beta/Z)
+\]
+であり、各解ごとに $V$ が自由な直線を得る。
+従って前の証明と同じ次元と正規性の議論でこの表示は正しく、
+$Y\ne0$ の部分も合わせると $h\le1+b'$ となる。
+ただし $b'$ は $\overline{\pi^{-\kappa}K}$ の相異なる非零根の数である。
+この多項式の次数は $j+3$ 以下で、$N\ge j+4$ であるから、
+$X\to0,\ u\to\infty$ の根が少なくとも一つある。
+全巡回が正なので $a_0^+\ge b'+1$ となり、式\eqref{eq:collision-euler}と矛盾する。
+\end{proof}
