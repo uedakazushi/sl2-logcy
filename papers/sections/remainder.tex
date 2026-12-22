@@ -1,0 +1,299 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{余りのある場合の二つの軸}\label{subsec:unit-axes}
+
+命題\ref{prop:remainder}の仮定と結論の下で
+\[
+ K_*=\pi^{-\kappa}K,\quad f=\deg\bar K_*,\quad
+ m=N-j-4,\quad n=j+3-f
+\]
+と置く。式\eqref{eq:line-content}と $\ord_s h_j>d$ から
+$f\le j+2$ であり、$m,n\ge1$ である。$X\to0,\ u=X/\pi^\ell\to\infty$
+の根は重複度込みで $N-f=m+n+1$ 個である。
+
+\paragraph{直線に沿う座標変換}
+$x=X$ と書く。$Y=\pi=0$ の近くで $Z=zL'$ とし、
+\[
+ \alpha Y^2+(L'-\beta)Y+\gamma z^2(L')^2-\delta zL'+P_0
+\]
+を $Y,L'$ の二次式と見る。臨界点 $(Y_c,L_c)$ は
+$L_c=\beta-2\alpha Y_c,\ Y_c=\delta z-2\gamma z^2L_c$ で定まる。
+$\pi=0$ で値が一となる平方根を用いて
+\[
+ L'=L_c-\frac{2\alpha(Y-Y_c)}{1+\sqrt{1-4\alpha\gamma z^2}},\qquad T=YL'
+\]
+と取ると、二次式は臨界値に等しく、
+\[
+ R=-T+Q,\qquad Q=P_0+
+ \frac{(\gamma\beta^2+\alpha\delta^2)z^2-\beta\delta z}{1-4\alpha\gamma z^2}.
+\]
+この変換は代数的なエタール近傍で使える。実際、平方根を添加して
+$(\pi,Y,z)$ を座標とする側から $(\pi,Y,Z)$ と $(\pi,T,z)$ の両方への射は、
+$\pi=Y=0$ でそれぞれ Jacobian が $\bar\beta\ne0$ である。
+分母と $L'$ と Jacobian を逆にし、指定した平方根の枝を残すようにアフィン開集合を取る。
+$\pi=Y=0$ の直線自体は $Z=\bar\beta z$ によって同型に写る。
+以下、$G$ と方程式で与える模型の比較はこの共通のエタール近傍に引き戻して行う。
+$\pi=x=0$ の外で一致する正規アフィン模型が両側でこの集合を余次元二以上に持てば、
+正則函数の延長で一致する。エタール引き戻しは正規性と余次元を保つ。
+
+式\eqref{eq:deeper-model}は $zT+H=\pi^\ell W,\ xW-T+Q=0$ になる。
+$B_0=Q,\ B_{i+1}=(zB_i+h_i)/\pi^\ell$ と置くと、
+式\eqref{eq:line-content}より $0\le i\le j$ で $B_i$ は $\pi^{\kappa-i\ell}$ で
+割り切れる。式\eqref{eq:line-repeat}と同じ反復で $W_{-1}=T,\ W_0=W$ から
+\[
+ zW_{i-1}+H_i=\pi^\ell W_i,\qquad x W_i-W_{i-1}+B_i=0
+ \qquad(0\le i\le j)
+\]
+を得る。ここでは変換後の函数を改めて $W_i$ と書いた。
+$U=W_j,\ V=(zU+H_{j+1})/\pi^d$ と置けば
+\begin{equation}\label{eq:unit-chart}
+ \begin{gathered}
+ zU=xA+p_*+\pi^d V,\qquad xV=zB+q_*+\pi^{\ell-d}U,\\
+ A=-H_{j+2},\quad B=-\pi^{-d}B_j,\qquad
+ p_*=-h_{j+1},\qquad q_*=-\pi^{-d}h_j .
+ \end{gathered}
+\end{equation}
+この小節では $A,B$ をこの意味で用いる。
+各新変数は $\pi\ne0$ と $x\ne0$ の両方で正則なので引き戻した $G$ 上で正則である。
+逆に式\eqref{eq:unit-chart}から第二式をさかのぼって $T$ まで復元でき、
+最初の二式を含む全ての関係が従う。従って $\pi=x=0$ の外でこの表示は正しい。
+$\pi=x=0$ では $T=0$ が自動的に成り立つ。
+実際、$W_{i-1}=xW_i+B_i$ で $B_i$ は全て $\pi$ で割り切れる。
+
+$xz=\pi^\ell$ の上では
+\begin{equation}\label{eq:unit-phi}
+ \Phi=x(xA+p_*)+\pi^d(zB+q_*)
+ =-(H_j+zB_j)=-x^{-j}(H+zQ)
+ =-\frac{F(t,x)}{x^{j+1}(x^2-4c)} .
+\end{equation}
+特に $0<\ord_s x<\ell$ の根は $\Phi=0$ で調べられる。
+$x=\pi^\ell/z$ とすると $\Phi/\pi^d=-z^{j+3}K_*(t,1/z)/(1-4\alpha\gamma z^2)$ であり、
+\[
+ \ord_{x=0}\bar A=m-1,\qquad
+ \bar B=-z^{j+2}\bar K_*(1/z),\qquad \ord_{z=0}\bar B=n-1 .
+\]
+
+\paragraph{中心以外の寄与}
+$z\ne0$ で $U$ を消去すると
+\[
+ (x-\pi^\ell/z)V=zB+q_*+\pi^{\ell-d}(xA+p_*)/z .
+\]
+右辺を $x=\pi^\ell/z$ における値に取り替える差は $V$ の平行移動で吸収でき、
+この値は式\eqref{eq:unit-phi}の $\Phi/\pi^d$ である。
+従って $\pi=x=0$ の部分は $\bar K_*$ の相異なる非零根の個数 $b_*$ だけの直線である。
+この超曲面表示は余分な成分がなく、余次元一で正則なので上の比較が適用できる。
+全空間の滑らかさから $K_*=0$ はこれらの点で滑らかである。
+重複度 $a$ の非零根には長さ $a$ の一巡回が対応し、特殊ファイバーの特異点の
+Milnor 数への寄与は $a-1$ である。実際、特殊化した式は局所的に $xy=w^a$ になる。
+
+$\pi=x=Y=Z=0$ の部分の Euler 数を $h_c$ とし、
+$0<\ord_s X_i<\ell$ の巡回数を $b_c$ とする。
+$Y\ne0$ の直線は命題\ref{prop:lineend}と同じである。
+補題\ref{lem:line-negative}と式\eqref{eq:collision-euler}から
+\begin{equation}\label{eq:unit-count}
+ 1+a_\infty+b_*+b_c+\#\{u\to0\text{ の巡回}\}
+ =\mathbf1_{\{\bar\alpha\ne0\}}+b_*+h_c .
+\end{equation}
+従って $h_c\ge b_c$ であり、等号なら $a_\infty=0,\ \bar\alpha\ne0$、
+かつ $\bar K_*(0)\ne0$ である。
+
+\paragraph{積を用いた次の除算}
+\[
+ \begin{gathered}
+ v=\min(d,\ord_s p_*),\quad w=\min(\ell-d,\ord_s q_*),\quad l=\min(v,w),\\
+ D'=(p_*+\pi^d V)/\pi^l,\qquad R'=(q_*+\pi^{\ell-d}U)/\pi^l
+ \end{gathered}
+\]
+と置く。$l\ge1$ である。式\eqref{eq:unit-chart}から
+\begin{equation}\label{eq:unit-next}
+ UV-AB=\pi^l S,\qquad x S=R'U+D'B,\qquad z S=D'V+R'A
+\end{equation}
+で定める $S$ は正則である。
+$a=\bar A(0),\ b=\bar B(0)$ とし、
+$\epsilon=\mathbf1_{\{d=l\}},\ \eta=\mathbf1_{\{\ell-d=l\}}$、
+$P'=\overline{p_*/\pi^l},\ Q'=\overline{q_*/\pi^l}$ と書く。
+$\pi=x=z=0$ の上に残る条件は
+\begin{equation}\label{eq:unit-center}
+ UV=ab,\qquad (Q'+\eta U)U+(P'+\epsilon V)b=0,\qquad
+ (P'+\epsilon V)V+(Q'+\eta U)a=0 .
+\end{equation}
+
+\begin{proposition}\label{prop:unit-finite}
+式\eqref{eq:unit-center}の解集合は有限ではない。従って、次の二つの場合だけが残る。
+\begin{enumerate}
+\item $v<w$ であり、$n\ge2$、または $n=1,\ m\ge2,\ \ord_s p_*>d=v$ である。
+\item $w<v$ であり、$m\ge2$、または $m=1,\ n\ge2,\ \ord_s q_*>\ell-d=w$ である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+解集合が有限と仮定する。式\eqref{eq:unit-chart}, \eqref{eq:unit-next}の
+五式は符号を除いて次の交代行列の四次 Pfaffian である。
+\[
+ \begin{pmatrix}
+ 0&\pi^l&U&B&x\\
+ -\pi^l&0&A&V&z\\
+ -U&-A&0&S&D'\\
+ -B&-V&-S&0&-R'\\
+ -x&-z&-D'&R'&0
+ \end{pmatrix}.
+\]
+$\pi=x=0$ の外では余次元三、その上では $z\ne0$ の場合も含め次元高々一である。
+全成分が消えるのは高々原点だけなので、命題\ref{prop:double}の証明で述べる
+交代行列の複体と同じ深さの議論で Cohen--Macaulay である。
+従ってこの模型は余分な成分を持たず正規であり、上の比較によって $G$ を与える。
+特に $h_c$ は式\eqref{eq:unit-center}の相異なる解の数である。
+各解で $S$ が自由な直線となるためである。
+
+$\xi=x/\pi^d,\ z=\pi^{\ell-d}/\xi$ とし、
+\begin{equation}\label{eq:unit-middle}
+ \begin{gathered}
+ g(\pi,\xi)=\frac{\Phi}{\pi^{d+l}}=
+ \pi^{d-l}\xi^2 A+\frac{p_*}{\pi^l}\xi+
+ \frac{q_*}{\pi^l}+\pi^{\ell-d-l}\frac{B}{\xi},
+ \\
+ \bar g=\epsilon a\xi^2+P'\xi+Q'+\eta b/\xi
+ \end{gathered}
+\end{equation}
+と置く。ここで $A,B$ にはそれぞれ $x,z$ を代入している。
+$\bar g\ne0$ のとき、$\xi$ が有限非零の値に向かう根はその非零根に
+重複度を込めて対応する。$0<\ord_s X_i<\ell$ の $m+n+1$ 個のうち
+$\xi$ が零、無限大に向かう個数は、
+$\bar g$ の最低次数を $i$、最高次数を $k$ とすると、それぞれ $n+i,\ m+1-k$ 個である。
+実際、式\eqref{eq:unit-phi}で $F(t,\pi^d\xi)$ の初項は定数倍を除き
+$\xi^{j+3}\bar g$ である。零に向かう $j+3+i$ 個から $u$ が有限の $f$ 個を引けばよい。
+
+\smallskip
+\noindent\textbf{$m,n\ge2$ の場合。}
+$a=b=0$ なので原点 $x=z=\pi=U=V=S=0$ が模型に入る。
+ここで五式の微分の階数は三である。式\eqref{eq:unit-chart}の二式と
+$UV-AB-\pi^l S$ の微分を見れば、$l=1$ で $P',Q'$ の少なくとも一つが非零である。
+
+$P'Q'\ne0$ なら $\bar g=P'\xi+Q'$ であり、$\xi$ の極限が
+零、有限非零、無限大の三群が全て現れる。
+従って $3\le b_c\le h_c=1+\epsilon+\eta$ なので $\ell=2,\ d=1$ で等号になる。
+三群での $x$ の位数は順に $2-1/n,\ 1,\ 1/m$ となる。
+実際、$\ord_s x<1$ のとき $x^2 A$ と $xp_*$ が釣り合うには
+$(m+1)\ord_s x=1+\ord_s x$ が必要である。
+$A-\bar A$ の各項は $\pi$ で割り切れ、$x^2$ 倍すると $xp_*$ より高い位数になる。
+反対側では $x,z$ を交換して同じ議論ができる。
+
+$P'=0,\ Q'\ne0$ のときは解の有限性から $\epsilon=1$ である。
+さらに原点で $zS-D'V-R'A$ の微分が $-Q'\,dA$ となるので、階数三のため
+$A_x(0,0)\ne0$、従って $m=2$ である。
+$\bar g=Q'$ より $2\le b_c\le h_c=1+\eta$ で、再び $\ell=2,\ d=1$ で等号になる。
+$\ord_s x<1$ では $x^2 A$ と $\pi q_*$ が釣り合い、
+三根の位数は $2/3$ である。残る $n$ 根は先と同じく $2-1/n$ である。
+$P'\ne0,\ Q'=0$ は対称である。対称性は式\eqref{eq:unit-chart}の
+$(x,U,A,p_*,d)$ と $(z,V,B,q_*,\ell-d)$ の交換であり、
+$xz=\pi^\ell$ 上の $\Phi$ は交換後の式の $\pi^d/z$ 倍である。
+交換後の $\xi$ は交換前の逆数であり、$\bar g$ は $\xi$ を逆数にしてから
+新しい $\xi$ を掛けた式になる。従って両端の根数の計算も交換できる。
+いずれも各群の位数の既約分母が群の根数に等しく、先頭係数は群の中で全て異なる。
+
+\smallskip
+\noindent\textbf{$m=1$ または $n=1$ の場合。}
+上の交換により $m=1$、従って $a\ne0$ としてよい。
+$b\ne0$ なら $\bar g\ne0$ であり、式\eqref{eq:unit-center}の解は
+$U=b/\xi,\ V=a\xi$ によって $\bar g$ の相異なる非零根と一対一に対応する。
+式\eqref{eq:unit-count}より $\xi$ が零または無限大に向かう余地がない。
+従って $i=-1,\ k=2$、すなわち $\epsilon=\eta=1$ である。
+
+$b=0$ のとき、$U=0$ の解は $V=a\xi$ として
+$\epsilon a\xi^2+P'\xi+Q'=0$ で与えられる。ゆえに解の有限性から $\bar g\ne0$ である。
+$U\ne0$ の解は $V=0,\ U=-Q'$ であり、$\eta=1,\ Q'\ne0$ のときだけ現れる。
+$n\ge2$ なので $\xi\to0$ の群が必ずある。$Q'=0$ ならこの群に対して
+$U=V=0$ の一解があるが、このとき $\eta=0$ では $V=0$ で $U$ が自由になる。
+また $Q'\ne0$ なら、$\xi\to0$ の群を数えるために $U\ne0$ の解が必要である。
+従っていずれも $\eta=1$ であり、$\xi\to\infty$ の群は許されず $k=2$、
+すなわち $\epsilon=1$ である。
+
+以上で $d=\ell-d=l,\ h_c=b_c$ を得た。
+$\bar g$ の非零根にはそれぞれ一巡回が対応し、
+$b=0$ のときこれ以外に $\xi\to0$ の $M=n+i$ 根が一巡回を作る。
+
+\paragraph{中間の拡大での重根}
+$\bar g$ の非零根 $\xi_0$ の近くで $g=0$ が滑らかなことを示す。
+$V$ と $A$ は単元なので、模型側で $y=V/A$ を座標に使う。
+$\widetilde p=p_*/\pi^l,\ \widetilde q=q_*/\pi^l$ と書く。
+式\eqref{eq:unit-next}の第一、第三式と式\eqref{eq:unit-chart}の第一式だけで十分であり、
+整理すると
+\begin{align*}
+ U&=(B+\pi^l S/A)/y,\\
+ x&=-\pi^l(y+\widetilde p/A)+\frac{z B}{y A}+\frac{\pi^l z S}{y A^2},\\
+ 0&=\Psi:=y^2 A+\widetilde p y+\widetilde q+B/y+(\pi^l/y-z)S/A .
+\end{align*}
+第二式から $x$ は解析的に消去できる。$\rho=z-\pi^l/y$ とすると
+$\Psi(0,y,0,S)=\bar g(y)$ であり、$\Psi_\rho(0,\xi_0,0,S)$ は
+$S$ に関して傾き $-1/a$ の一次式である。
+$\xi_0$ が重根なら $2a\xi_0+P'-b/\xi_0^2=0$ だから、
+$\rho=0,\ y=\xi_0$ で第二式から $x=\pi^l\xi_0+O(\pi^{l+1})$ となる。
+従って任意の $S$ について
+\[
+ \Psi(\pi,\xi_0,0,S)=g(\pi,\xi_0)+O(\pi^2).
+\]
+もし $g_\pi(0,\xi_0)=0$ なら、$\Psi_\rho$ を消す $S$ で
+$\Psi$ の全ての偏微分が零となる。これは $G$ の滑らかさに反する。
+特殊ファイバーでは $\Psi=\bar g(y)+\rho\,\psi(y,\rho,S)$ で
+$\psi_S=-1/a$ が $\rho=0,\ y=\xi_0$ で成り立つ。
+従って重複度 $a_0$ の根に対する Milnor 数の寄与は $a_0-1$ である。
+
+\paragraph{零に向かう一巡回}
+$b=0$ とする。$\xi\to0$ の $M$ 根について
+\begin{equation}\label{eq:unit-last-slope}
+ \ord_s z=\nu:=\frac{(i+1)l}{n+i}
+\end{equation}
+が成り立つ。実際、$z$ に重み $\lambda\in[0,l]$ を与えた $\Phi$ の最小位数は、
+$\lambda=0$ で $l$、$\lambda=l$ で $2l$ である。
+前者は $\Phi/\pi^l$ の特殊化が $z\bar B$ であること、後者は
+式\eqref{eq:unit-middle}から従う。初めの傾きは $n$ である。
+開区間での傾きの減少はこの一巡回の根の共通の $z$ の位数 $\nu$ での $M$ だけである。
+これは式\eqref{eq:unit-phi}の積表示で分母の最小位数が区間内で一次式であり、
+軸の交換でも単項式の因子しか加わらないためである。
+従って $l=nl-M(l-\nu)$ となり、式\eqref{eq:unit-last-slope}を得る。
+
+この巡回に対して数えた直線上で特殊ファイバーは滑らかである。
+$Q'\ne0$ なら $U=-Q',\ V=0$ であり、$U$ を逆にして
+$V,z$ を消去すると $xS-R'U-D'B$ の特殊化の $U$ 微分は $Q'\ne0$ である。
+$Q'=0$ なら $U=V=0$ である。
+式\eqref{eq:unit-chart}の第一式と式\eqref{eq:unit-next}の第三式で
+$x,U$ を消去でき、残る式は $UV-AB-\pi^l S=0$ である。
+これは $A$ が単元なので他の二式も回復できるためである。
+この式の特殊化の微分は $-a\bar B_z(0)\,dz$ であり、
+$n=2$ なら滑らかである。$n\ge3$ なら全空間の滑らかさが任意の $S$ で必要なので
+$l\ge2,\ B_\pi(0,0)\ne0$ となる。
+しかし $z$ に重み $\nu$ を与えると、$\Phi$ の最小位数は $l+n\nu$ である。
+一方、$\pi^l z B$ の $\pi^{l+1}z$ の項は他の項で相殺されず、
+その位数は $l+1+\nu$ である。
+$n\ge3,\ i\ge1,\ l\ge2$ では $(n-1)\nu>1$ となり矛盾する。
+
+$s=0$ なら定理\ref{th:signed}から $\gcd((i+1)l,M)=1$ を得る。
+$s\ne0$ では、長さ $M$ のこの巡回を除く各巡回はその長さより一小さい
+Milnor 数を与える。従って補題\ref{lem:collision-period}の指数は
+$1+r-r_s-\mu=M$ である。全て正の巡回なので、同補題の根は一巡回内の差である。
+他の巡回では元の底座標 $X$ の先頭係数は一巡回の中で共通であり、
+$\lambda_i\sim X_i$ と選べば指数化された周期の極限は一である。
+従って原始 $M$ 乗根を与える差はこの $M$ 根の中にある。
+元の $X$ の位数は $\nu$ または $2l-\nu$ だから、
+やはり $\gcd((i+1)l,M)=1$ となる。よってこの群の先頭係数は全て異なる。
+
+\paragraph{次数の比較}
+全ての場合に $a_\infty=0$ であり、異なる二根の差の位数は
+両根の位数の小さい方に等しい。ただし拡大後に同じ非零値に集まる巡回内では、
+拡大した底での差の平方の積が、曲線の滑らかさにより巡回の長さより一小さい
+位数を加える。これは軸を交換しても変わらない。
+実際、$xz=\pi^\ell$ なので、同じ位数の二根の比から一を引いたものの位数は
+交換で保存される。全ての根の位数は $\ell$ 以下であり、
+余分な位数の和は $r-r_s$ 以下だから、命題\ref{prop:deeper}と同じ次数計算により
+\[
+ \deg_t\operatorname{disc}_X F\le r+1+r(r-1)\ell
+ <\tfrac12r(r-1)e
+\]
+となる。最後に $e\ge2\ell+1,\ r\ge5$ を用いた。
+式\eqref{eq:growth}に反するので、解集合は有限ではない。
+
+最後に式\eqref{eq:unit-center}で $ab\ne0$ ならば解は有限である。
+$ab=0$ ならば $U=0$ または $V=0$ なので、無限解を持つには
+一方の軸全体が解になる必要がある。
+$U=0$ の軸全体が解になる条件は $P'=\epsilon=0,\ Q'a=0$、
+$V=0$ の軸全体が解になる条件は $Q'=\eta=0,\ P'b=0$ である。
+これが主張の二条件を与える。
+\end{proof}

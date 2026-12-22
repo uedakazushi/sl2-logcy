@@ -1,4 +1,4 @@
-"""Symbolic identities and finite integer checks for sections 18–19, 26–27 and 30–38 (v0.9)."""
+"""Symbolic identities and finite integer checks for sections 18–19, 26–27 and 30–40 (v0.10)."""
 from itertools import product
 
 from sympy import cancel, expand, symbols
@@ -200,3 +200,42 @@ assert expand(Fw.subs(X,l*p*v)-l**3*p**4*Kv) == 0
 assert expand(X*(W*T+L*Q*H)+L*M*W+Q*(L*h+p*T)-W*eqs[3]+Q*eqs[2].subs({H:h+X*H})) == 0
 assert expand(Z*(W*T+L*Q*H)-(L*h+p*T)*T+L**2*H*M-T*eqs[2].subs({H:h+X*H})-L*H*eqs[3]) == 0
 print("Vieta, recurrence, scaled discriminant, Pfaffians, division identities, small-root discriminant and degree bounds OK")
+
+# Local coordinates at the two axes, and the next five Pfaffians.
+pi_l, Dp, Rp, U, V, A1, B1, S = symbols("pi_l Dp Rp U V A1 B1 S")
+from sympy import Matrix
+rows = Matrix([
+    [0,pi_l,U,B1,x],[-pi_l,0,A1,V,z],[-U,-A1,0,S,Dp],
+    [-B1,-V,-S,0,-Rp],[-x,-z,-Dp,Rp,0]])
+def minor_pfaffian(i):
+    sub = rows.minor_submatrix(i, i)
+    return sub[0,1]*sub[2,3]-sub[0,2]*sub[1,3]+sub[0,3]*sub[1,2]
+assert [expand(minor_pfaffian(i)) for i in range(5)] == [
+    z*S-A1*Rp-Dp*V, x*S-U*Rp-Dp*B1, x*V-z*B1-pi_l*Rp,
+    x*A1-z*U+pi_l*Dp, pi_l*S-U*V+B1*A1]
+alpha,beta,gamma,delta,P0 = symbols("alpha beta gamma delta P0")
+den = 1-4*alpha*gamma*z**2
+Lc = (beta-2*alpha*delta*z)/den
+Yc = delta*z-2*gamma*z**2*Lc
+Qcrit = P0+((gamma*beta**2+alpha*delta**2)*z**2-beta*delta*z)/den
+assert cancel(alpha*Yc**2+(Lc-beta)*Yc+gamma*z**2*Lc**2-delta*z*Lc+P0-Qcrit)==0
+root = symbols("root")
+slope = -2*alpha/(1+root)
+assert cancel((alpha+slope+gamma*z**2*slope**2).subs(gamma,(1-root**2)/(4*alpha*z**2)))==0
+
+# Count the action of one reflection on labelled roots, including opposites.
+for r in range(5,51):
+    roots = {(i,j,si,sj) for i in range(r) for j in range(i+1,r)
+             for si,sj in product((-1,1),repeat=2)}
+    def reflect(pair):
+        i,j,si,sj = pair
+        i,j = (1-i if i<2 else i),(1-j if j<2 else j)
+        return (i,j,si,sj) if i<j else (j,i,sj,si)
+    assert sum(reflect(pair)!=pair for pair in roots)==2*(4*r-7)
+    assert (r-1)*((r-3)*21+1) >= 2*(4*r-6)*(r+1)
+    if r>=6:
+        assert (r-1)*((r-5)*50+1) >= 2*(4*r-6)*(r+1)
+    for m in (0,2,3):
+        n=r-m
+        assert (n-1+2*m)*n+m*(m-1)==r*(r-1)
+print("Two axes, critical value, Pfaffians, signed roots and slope bounds OK")
