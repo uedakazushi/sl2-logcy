@@ -391,3 +391,81 @@ $\bar E$ は滑らかなので、二本の枝の端点 $y_1,y_2$ は相異なる
 命題\ref{prop:gm-reduction}は (S) を「$\mu$ を $y_1,y_2$ の近くで正則にすること」に帰着する。$\mu$ は全ての境界付値を固定するが $P_0$ を動かすので、
 $\bar P_0$ の近くでは正則になり得ず、$y_i\in\bar P_0$ の可能性を排除することが最初の段階である。局所データだけでは矛盾は生じない（研究ノート）。
 \end{remark}
+
+\subsection{対数ベクトル場はトーラスの平行移動に限る}
+定理\ref{th:axis}の必要性の証明では、対数二形式 $d\log p\wedge d\log y$ を $\Omega$ で縮約して得た対数ベクトル場の流れを使った。
+この方法が一般にどこまで使えるかを決める。$U$ を厳密な log CY、$\Omega$ をその零点のない体積形式とし、
+開部分 $T\subset U$ で $T\simeq\Gm^3$、$\Omega|_T=\mathrm{const}\cdot d\log z_1\wedge d\log z_2\wedge d\log z_3$ となるものがあるとする。
+$N$ を $T$ の余指標格子、$w\in N_\C$ に対し $\xi_w=\sum w_iz_i\partial_{z_i}$ を $T$ 上の平行移動のベクトル場とし、
+\[
+ \mathfrak t_U=\{w\in N_\C:\ \xi_w\ \text{は}\ U\ \text{上の正則ベクトル場に延びる}\}
+\]
+と置く。
+
+\begin{proposition}\label{prop:log-vector-fields}
+$(Y,B)$ を $U$ の任意の厳密なコンパクト化とする。
+\begin{enumerate}
+\item $H^0(Y,T_Y(-\log B))=\{\xi_w:\ w\in\mathfrak t_U\}$ である。
+\item $\operatorname{Aut}^0(Y,B)$ は $T$ に平行移動で作用する部分トーラス $T_U\subset T$ であり、$\operatorname{Lie}T_U=\mathfrak t_U$ である。
+特に $\mathfrak t_U$ は有理的で、$(Y,B)$ の取り方によらない。
+\item $U\subset X$ を正規アフィン多様体への開埋め込みで $\operatorname{codim}(X\setminus U)\ge2$ のものとすると、$\mathfrak t_U=\mathfrak t_X$
+（$\xi_w$ が $X$ 上正則な $w$ の全体）であり、$T_U$ は $X$ に作用して $X\setminus U$ の各既約成分を保つ。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+零でない $v\in N$ の定める単項付値では $\ord_v\Omega=-1$ である。$\Omega$ は $U$ 上正則なので $v$ の中心は $B$ にあり、
+$\operatorname{div}_Y\Omega=-B$ から $A_{(Y,B)}(v)=1+\ord_v\Omega=0$、すなわち $v$ は lc place である。
+逆に $B$ の各成分は lc place で、$T$ の上で $\ord\Omega=-1$ となる因子的付値は $T$ のトーリック模型の lc place、すなわち単項付値である。
+
+第一項。$\Omega$ は $\Omega^3_Y(\log B)\simeq\mathcal O_Y$ の生成元なので、縮約 $\xi\mapsto\iota_\xi\Omega$ は同型 $T_Y(-\log B)\simeq\Omega^2_Y(\log B)$ を与える。
+$\eta\in H^0(Y,\Omega^2_Y(\log B))$ とする。SNC 対 $(Y,B)$ の lc place は層の上の単項付値であり、層の吹き上げを繰り返したトロイダルな模型の上の因子として
+実現され、対数形式はそのような吹き上げで対数形式に引き戻される。従って $\eta$ は全ての $v\in N$ に沿って対数的である。
+$T$ 上で $\eta=\sum_mz^m\omega_m$（$\omega_m$ は $d\log z_i\wedge d\log z_j$ の定数係数の和）と書く。
+$v$ に沿う因子の局所方程式を $s$ とすれば $z^m\omega_m$ は $s^{\langle m,v\rangle}$ 倍の対数形式で、異なる $m$ の項は打ち消し合わないので、
+$\omega_m\ne0$ なら全ての $v\in N$ で $\langle m,v\rangle\ge0$、すなわち $m=0$ である。よって $\eta$ は定数係数で、
+$\Omega$ による逆の縮約は $\xi_w$（$w\in N_\C$）の形であり、$\eta$ が $U$ で正則なので $w\in\mathfrak t_U$ である。
+逆に $w\in\mathfrak t_U$ なら $\iota_{\xi_w}\Omega$ は $U$ で正則な定数係数の形式である。$B$ の各成分 $B_i$ の生成点での局所環は
+単項付値 $v_i$ の付値環であり、定数係数の形式はトーリック模型の $D_{v_i}$ に沿って対数的だから、$B_i$ の生成点でも対数的である。
+$\Omega^2_Y(\log B)$ は局所自由なので余次元二の外から延び、$\iota_{\xi_w}\Omega\in H^0(Y,\Omega^2_Y(\log B))$ である。
+
+第二項。標数零では $\operatorname{Aut}(Y,B)$ は被約な群スキームで、単位成分 $H$ は連結代数群、$\operatorname{Lie}H=H^0(Y,T_Y(-\log B))$ である。
+$H$ は $B$ を、従って $U$ を保つ。第一項により $\operatorname{Lie}H$ の元の流れは $T$ の平行移動であり、連結な $H$ はこれらで生成されるので
+$H$ は $T$ を平行移動で保つ。$1\in T$ の軌道写像は単射準同型 $H\to T$ を与え、その像は閉連結部分群、すなわち部分トーラスである。
+
+第三項。$X$ は正規で $X\setminus U$ は余次元二以上なので、$U$ 上正則なベクトル場は $X$ 上正則であり $\mathfrak t_U=\mathfrak t_X$ である。
+$T_U$ は $U$ に作用するので $\C[X]=\C[U]$ に作用し、$X$ への作用に延びる。$U$ は安定なので $X\setminus U$ も安定であり、
+連結群は各既約成分を保つ。
+\end{proof}
+
+定理\ref{th:axis}の必要性の証明は、この命題を一列の場合の $(A,p,y)$ のトーラスと $w=(1,0,0)$ に適用したものにあたる。
+二列の場合は $\mathfrak t_U$ が二つの列の曲線から読み取れる。
+
+\begin{corollary}\label{cor:log-vector-fields-rows}
+二列の場合（第\ref{sec:axes}節の記号、$\Omega_U=\Omega/t$）、$T=G_{xut\ne0}$ は $U$ に含まれ、$(x,u,t)$ 座標で $w=(a,b,c)$ と書くと
+\[
+ w\in\mathfrak t_U\iff c\,d\log u=b\,d\log t\ \text{が}\ C_x\ \text{上で、}\ a\,d\log t=c\,d\log x\ \text{が}\ C_u\ \text{上で成り立つ}.
+\]
+特に $t^bu^{-c}$ が $C_x$ 上で、$t^ax^{-c}$ が $C_u$ 上で定数になる $(a,b,c)\ne0$ がなければ、どの厳密なコンパクト化でも
+$\operatorname{Aut}^0(Y,B)$ は自明であり、命題\ref{prop:log-vector-fields}は除去曲線に制約を与えない。
+\end{corollary}
+\begin{proof}
+$G\setminus U$ は $t=0$ と、正規化が $\A^1$ の有限個の曲線（定理\ref{th:lines}）の和である。後者は $\Gm^3$ に含まれ得ないので $T\subset U$ であり、
+定理\ref{th:axes}により $\Omega_U|_T=\mathrm{const}\cdot d\log x\wedge d\log u\wedge d\log t$ である。
+$U\setminus T$ の因子は $D_x=\{x=0\}$ と $D_u=\{u=0\}$ で、$D_x\cap G_{u\ne0}=C_x\times\A^1_X$ の一般点で $x$ は局所方程式である。
+\[
+ \iota_{\xi_w}\Omega_U=d\log x\wedge(c\,d\log u-b\,d\log t)+a\,d\log u\wedge d\log t
+\]
+の $D_x$ に沿う留数は $(c\,d\log u-b\,d\log t)|_{C_x}$ で、残りは $D_x$ の一般点で正則である。$D_u$ も同様で、
+二つの留数が消えれば余次元二の外から $U$ 全体に延びる。
+\end{proof}
+
+\begin{remark}\label{rem:log-vector-fields}
+\begin{enumerate}
+\item 定理\ref{th:polyrow-standard}の (III) では $x=p$、$u=A$、$C_x=\{t=\varphi(u)\}$ である。$\varphi$ が単項式の定数倍でなければ $C_x$ の条件から $b=c=0$、
+$t$ は $C_u$ 上で定数でないので $a=0$ となり、$\mathfrak t_U=0$ である。従って (III) の厳密なコンパクト化があっても自己同型群の単位成分は自明で、
+$\mu$（$(x,u,t)$ 座標の $w=(0,1,0)$）は $\operatorname{Aut}^0(Y,B)$ に入らない。命題\ref{prop:gm-reduction}で $\mu$ の正則性を仮定として残したのはこのためで、
+対数ベクトル場の方法は (S) に届かない。
+\item (R) についても、命題\ref{prop:log-vector-fields}の第三項が与えるのは $T_X$ による不変性だけで、系\ref{cor:log-vector-fields-rows}の条件が
+満たされない一般の二列の表示では制約にならない。一列の場合（定理\ref{th:axis}）に除去直線が決まったのは、$\mathfrak t_X\ne0$ だったためである。
+\end{enumerate}
+\end{remark}
