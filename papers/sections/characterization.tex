@@ -1,0 +1,72 @@
+% !TeX root = ../sl2-logcy.tex
+\section{楕円型の開部分による \texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の特徴付け}\label{sec:characterization}
+第\ref{sec:elliptic}--\ref{sec:reconstruction}節の楕円型の議論は、周囲の多様体について
+少数の内在的な性質しか使っていない。従って楕円型の開部分は周囲の多様体を復元し、
+$G$ を特徴付ける。一列の開部分はこの意味で周囲を決めない（系\ref{cor:xstar}）ので、
+両者の違いが実現問題の所在を示す。
+
+\begin{theorem}\label{th:characterization}
+$X$ を滑らかなアフィン三次元多様体とし、次を仮定する。
+\begin{enumerate}
+\item[(a)] $X$ は有理的である。
+\item[(b)] $\C[X]$ は一意分解整域で、$\C[X]^*=\C^*$ である。
+\item[(c)] 対数小平次元は $\bar\kappa(X)=-\infty$ である。
+\item[(d)] コンパクト台 Hodge--Deligne 多項式は $e(X)=L^3-L$ である。
+\end{enumerate}
+$X$ の厳密な log CY 開部分 $U$ で、単元階数が一で楕円型（定理\ref{th:structure}）のものが存在すれば、
+$X$ は滑らかなアフィン二次曲面 $\{x_1^2+x_2^2+x_3^2+x_4^2=1\}$ に同型である。
+このとき $U$ は定理\ref{th:ell-main}の形である。
+\end{theorem}
+
+\begin{proof}
+第\ref{sec:open}節、定理\ref{th:structure}、第\ref{sec:elliptic}--\ref{sec:reconstruction}節の証明を、
+$G$ を $X$ に置き換えて辿る。使われる $G$ の性質は次の通りである。
+\begin{itemize}
+\item 定理\ref{th:holes}の単元階数一の部分：(b) から局所化列が使え、零点のない三形式 $\Omega$ がある。
+(b) で $\operatorname{Pic}(X)=0$ なので標準束は自明である。$\eta/\Omega$ は単元なので
+$\eta=c\,\Omega f^n$ と書ける。$n\ge0$ なら $\Omega f^n$ は $X$ 上正則で、$U$ の射影 SNC 模型の
+境界のうち $X$ の外にある成分に沿って高々一位の極しか持たない。これは対数幾何種数が正であることを意味し、(c) に反する。
+従って $n=-1$ である。準 Albanese 写像と混合 Hodge 構造の部分は、$U$ の有理性 (a) と
+$X$ のアフィン性だけを使う。
+\item 定理\ref{th:structure}、定理\ref{th:elliptic}、定理\ref{th:filling}：
+$\operatorname{Pic}(U)=0$（(b)）、$X$ の滑らかさ、因子 $D=(f=0)$ の付値、
+Fujino--Gongyo の定理、相対基点自由定理を使う。いずれも $X$ で成り立つ。
+\item 定理\ref{th:ends}：$\operatorname{Pic}(G')=0$、$\Gamma(G',\mathcal O)^*=\C^*$ と、
+$e(G')$ の $L$ の係数が $-1$ であることを使う。$G'$ は $X$ または $X$ から一点を除いたものなので、
+(b)、(d) から従う。
+\item 定理\ref{th:reconstruction}：補題\ref{lem:defect}の Euler 数の比較で $\chi_c(X)=0$ を使う。
+これは (d) で $L=1$ と置いたものである。証明の最後に得る二つの二次式の完全交叉は $X$ に同型であり、
+$t$ を消去すると非退化なアフィン二次曲面になる。平方完成後の定数項は滑らかさから零でない。
+\end{itemize}
+最後の段から $X\simeq\{x^{\mathsf t}x=1\}$ で、$f$ は定理\ref{th:reconstruction}の形である。
+\end{proof}
+
+\begin{corollary}\label{cor:characterization}
+$\Gamma=(F=0)\subset\A^2$ が $\Gm$ に同型なら、$G_F=\{AB=F(p,q)\}$ は (a)--(d) を満たす。
+従って $G_F\simeq G$ であることと、$G_F$ が楕円型の厳密な log CY 開部分を持つことは同値である。
+特に予想\ref{conj:hyperbola}は、$\Gamma$ が標準双曲線と同値でないとき $G_F$ が
+楕円型の開部分を持たない、という主張と同値である。
+\end{corollary}
+\begin{proof}
+$A\ne0$ の部分は $\Gm\times\A^2$ で、$A=0$ は $\Gamma\times\A^1_B$ である。
+従って $G_F$ は有理的で、$e(G_F)=(L-1)L^2+(L-1)L=L^3-L$ である。
+$F$ は既約なので、Arzhantsev--Shakhmatov \cite[Theorem 1]{AS} により $\C[G_F]$ は一意分解整域である。
+直接には、$A$ が素元で $\C[G_F][A^{-1}]=\C[A^{\pm1},p,q]$ が一意分解整域であることと Nagata の判定法による。単元は $A^{\Z}\C^*$ のうち $A=0$ で零にならないものなので
+定数だけである。$\Gm\times\A^2$ は $\A^1$ の柱を含むので、その部分多様体として $\bar\kappa(G_F)=-\infty$ である。
+逆向きは $G$ が楕円型の開部分を持つこと（定理\ref{th:ell-main}）による。
+\end{proof}
+
+\begin{remark}\label{rem:characterization}
+\begin{enumerate}
+\item 一列の型ではこの特徴付けは成り立たない。$X_*\simeq G_F$（$F=pq^2+q-1$）は (a)--(d) を満たし、
+定理\ref{th:axis}により一列の厳密な開部分を持つ。それにもかかわらず $X_*\simeq G$ かは決まっていない。
+\item 楕円型の開部分 $U\subset X$ は、無限遠の末端の付値 $v_\infty$ を内在的に決める（定理\ref{th:ends}の証明）。
+この付値の次数による filtration は $\{x^{\mathsf t}x=1\}\subset\mathbb P^4$ の超平面切断に対応する。
+$X=G_F$ の $\Gm$ 作用が $v_\infty$ を保つ楕円型の $U$ があれば、作用は射影閉包に延び、
+その超平面と二次曲面を保つ。従って中心を固定し $O_4$ を経由する線形な作用となる。
+このとき定理\ref{th:linearization}の証明から $\Gamma$ は標準双曲線と同値である。
+予想\ref{conj:hyperbola}の証明には、このような $U$ を作用の極限から作る方法が考えられる。
+\item 第\ref{sec:quartic}節の $D_4$ 型の分類が同様に内在的であれば、$D_4$ 型の開部分も $G$ を特徴付ける。
+その確認は行っていない。
+\end{enumerate}
+\end{remark}
