@@ -43,6 +43,7 @@ $U_{D,B}$（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）、式\eqref
 \end{itemize}
 \item[(S) 二列の厳密性] 条件 (E) の後半（同じベクトルの端の値が異なること）は必要か。
 \item[(N) 高階数] $D_r$（$r\ge5$）と $E$ 型の開部分は存在しないか。
+\item[(R) 直線の除去] 二列の場合に除ける曲線は $E$ の全体に限るか（予想\ref{conj:removal}）。
 \end{description}
 
 \begin{theorem}\label{th:conditional}
@@ -65,12 +66,33 @@ $V_1$ と二項式の (I)(II)、束型の長さ二以上も (L$_{\mathbb G_a}$) 
 第四項は定理\ref{th:recognition}の三分類による。
 \end{proof}
 
+\begin{theorem}[条件付きの完全分類]\label{th:complete}
+(L$_{\Gm}$)、(L$_{\mathbb G_a}$)、(S)、(N)、(R) を仮定する。$G$ の厳密な log CY 開部分は、同型を除いて次の族で尽くされ、
+各族の中の同型は括弧内の結果で決まる。異なる項目の族は互いに同型でない。第六項の族の重なりは命題\ref{prop:ad-family}と命題\ref{prop:line-row-types}の各第三項に記した。
+\begin{enumerate}
+\item $\ell=3$：$\Gm^3$。$\ell=2$：定理\ref{th:conic}の $W_F$（判別曲線）。
+\item $\ell=1$、楕円型：定理\ref{th:ell-main}の七次元族（直交変換）。
+\item $\ell=1$、$D_4$ 型：定理\ref{th:all-fricke}の五次元族（定理\ref{th:fricke}）。
+\item $\ell=1$、$A$ 型、一般点上で $\Gm^2$：定理\ref{th:reducible}の第一項（二つの可約値の比）。
+\item $\ell=1$、$A$ 型、一列：定理\ref{th:standard}の (I)(II) とその直線除去（命題\ref{prop:standard-iso}、定理\ref{th:axis}）。
+\item $\ell=1$、$A$ 型、二列：命題\ref{prop:ad-family}の $U_{D,B}$（命題\ref{prop:ad-family-iso}）、式\eqref{eq:family}の $X$ と $c\ne0$ の $X^\circ$（定理\ref{th:class}）、
+定理\ref{th:polyrow-standard}の (II)（定理\ref{th:polyrow-II-iso}）、$\deg_tP=1$ の直線型（命題\ref{prop:line-iso}、命題\ref{prop:line-row-types}）。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+定理\ref{th:summary}と定理\ref{th:conditional}による。二列の場合、(L$_{\mathbb G_a}$) によりアフィン化は (I)(II)(III) と一次の直線型であり、
+(S) により (III) が除かれる。(I) は $\gamma=0$ が $U_{D,B}$、$\gamma\ne0$ が式\eqref{eq:family}の族である（定理\ref{th:polyrow-standard}の第二項）。
+直線型で $i=0$ または $\deg\beta\le i+1$ のものは式\eqref{eq:family}に含まれる（命題\ref{prop:line-row-types}の第三項）。
+(R) と注意\ref{rem:criterion}の第四項により、直線を除いた開部分は式\eqref{eq:family}の $c\ne0$ の $X^\circ$ に限る。
+異なる項目の間の同型は、単元の階数と一般ファイバーの型（定理\ref{th:structure}、\ref{th:recognition}）で排除される。
+\end{proof}
+
 \begin{remark}\label{rem:summary}
 \begin{enumerate}
-\item (L$_{\mathbb G_a}$)、(L$_{\Gm}$)、(S)、(N) の全てのもとで、分類に残るのは二列の場合のアフィン化から直線を除く問題だけである。
-すなわち $A$ 型の全てのアフィン化はここまでの族で尽くされ、同型まで分類される。
-命題\ref{prop:binomial-candidates}の (I)(II) には $\mu_b$ 作用 $x\mapsto\zeta x$ があるが、商が特異で同じ論法は直ちには使えない。
-\item 無条件の結果のうち、第42–49節は第43節の Jung--van der Kulk の議論、
+\item 五つの仮定のうち (L$_{\Gm}$) は文献上も未解決の $X_*\not\simeq G$ を含む（第\ref{sec:standard}節）。
+(L$_{\Gm}$) と (L$_{\mathbb G_a}$) は $G$ 上の一次元群の作用の線形化問題であり、(S) と (R) は局所的な射影性の問題（定理\ref{th:local-flop}、命題\ref{prop:removal-flop}）、
+(N) は第30--41節の評価の延長である。$V_1$ は (L$_{\mathbb G_a}$) と (L$_{\mu_2}$) の両方から除かれる。
+\item 無条件の結果のうち、第42–50節は第43節の Jung--van der Kulk の議論、
 第\ref{sec:necessity}節の巻き数、Bisi--Furter--Lamy の線形化定理、Kollár--森の双有理幾何の標準的な結果に依存する。
 \end{enumerate}
 \end{remark}
