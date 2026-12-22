@@ -359,3 +359,35 @@ $\{AB''=\tilde g(0,w)\}\times\Gm$、すなわち $D\times\Gm$ を与える。こ
 期待される帰結 $E_v^\circ\subset D\setminus m_0$ も定理\ref{th:open-chart}と同じ型の情報にとどまる（計算的観察）。
 \end{enumerate}
 \end{remark}
+
+\subsection{双有理な \texorpdfstring{$\Gm$}{Gm} 作用による帰着}
+定理\ref{th:local-flop}の状況で、$W_F=U\setminus P_0$ 上の作用 $\mu\cdot(A,B')=(\mu A,\mu^{-1}B')$（$p,t$ を固定）を考える。
+$T$ の座標 $(A,p,t)$ ではこれは $(\mu,1,1)$ による平行移動なので、$U$ の全ての lc place（$T$ の単項付値）を付値として固定し、$\Omega$ を保つ。
+定理\ref{th:open-chart}により $\mu$ は $Y_\rho\simeq M\setminus\Delta$ 上で正則である。固定曲線 $\{A=B'=0\}\cap W_F$ の、$e_1,e_2$ に対応する二本の枝の $Y$ での端点を $y_1,y_2$ とする。
+
+\begin{proposition}\label{prop:gm-reduction}
+厳密なコンパクト化 $(Y,B)$ と、$\mu$ が正則な作用として延びる $\Gm$ 安定な開集合 $Y^\bullet\subset Y$ で、$W_F$ と $y_1,y_2$ を含むものがあるとする。このとき矛盾が生じる。
+従ってこの状況の $U$（特に定理\ref{th:polyrow-standard}の (III)）が厳密なら、どの厳密なコンパクト化でも $\mu$ は $y_1$ または $y_2$ の近くで正則に延びない。
+\end{proposition}
+\begin{proof}
+$P_0\cap Y^\bullet=\varnothing$ である。実際 $\mu$ は $Y^\bullet$ の自己同型で $W_F$ を保つので、$P_0\cap Y^\bullet$ の像は $W_F$ と交わらない $Y^\bullet$ の素因子であり、
+$\Omega$ が零点も極も持たないので境界成分でもなく、$U$ の素因子で $W_F$ と交わらないものは $P_0$ だけである。ところが $\mu$ は $\ord_{P_0}$ を
+$\{p=0,\ t=\varphi(\mu^{-1}A)\}$ 上の因子の付値に移し、$\varphi$ は定数でないのでこれは $\ord_{P_0}$ と異なる。
+従って $Y^\bullet$ 上で $z=1/p$、$w=t/p^{n+1}$ は境界に台を持つ不変有理函数である。
+
+以下、定理\ref{th:axis}の必要性の証明を $y_i$ の近くで繰り返す。固定曲線の閉包 $\bar E$ は $y_i$ の近くで滑らかで、接重みは $0,1,-1$、$y_i$ を通る境界成分は
+ただ一枚 $D_i$ で $\bar E$ に横断的であり、不変な局所方程式 $\tau$ と重み $\pm1$ の座標 $u,v$ が取れる。不変正則函数は $\tau$ と $uv$ の冪級数である。
+枝の上で $z$ は一様化元、$w\to h_n\ne0$ なので、$z=\tau\cdot(\text{単元})$、$w$ は $y_i$ で単元である。
+$\xi$ を作用の生成元とすると $\iota_\xi\Omega=\pm d\log p\wedge d\log t=\pm d\log z\wedge d\log w$ で、定理\ref{th:axis}の式\eqref{eq:fixed-residue}と同様に
+これは $d\tau/\tau\wedge d(uv)$ の単元倍だから $\partial w/\partial(uv)\ne0$ であり、$(z,w)$ は $y_i$ での不変函数の座標である。
+同じ証明により、$y_i$ で正則な不変有理函数は $\C(z,w)$ の元として $(0,h_n)$ で正則である。
+
+$\bar E$ は滑らかなので、二本の枝の端点 $y_1,y_2$ は相異なる。$Y^\bullet$ は準射影的で正規なので、ある豊富束の冪が $\Gm$ 線形化される（Mumford）。
+固定点でのファイバーの重みは $\bar E$ の連結成分上一定なので、同じ重みの二つの切断の比として、$y_1,y_2$ で正則で値の異なる不変有理函数 $f$ が取れる。
+ところが前段落により $f(y_1)=f(0,h_n)=f(y_2)$ であり矛盾する。
+\end{proof}
+
+\begin{remark}\label{rem:gm-reduction}
+命題\ref{prop:gm-reduction}は (S) を「$\mu$ を $y_1,y_2$ の近くで正則にすること」に帰着する。$\mu$ は全ての境界付値を固定するが $P_0$ を動かすので、
+$\bar P_0$ の近くでは正則になり得ず、$y_i\in\bar P_0$ の可能性を排除することが最初の段階である。局所データだけでは矛盾は生じない（研究ノート）。
+\end{remark}
