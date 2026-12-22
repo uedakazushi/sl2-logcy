@@ -1,0 +1,72 @@
+% !TeX root = ../sl2-logcy.tex
+\section{分類の現状と条件付きの主定理}\label{sec:summary}
+ここまでの結果を、無条件に示したことと、予想や未解決問題に依存することに分けてまとめる。
+証明は各定理の参照先にある。
+
+\subsection{無条件の分類}
+\begin{theorem}\label{th:summary}
+$U\subset G$ を厳密な log CY 開部分とし、$\ell$ を定数を除いた単元の階数とする。
+定理\ref{th:holes}により $1\le\ell\le3$ であり、$U$ はちょうど次のいずれか一つに属する。$\ell=1$ の輪型では $U$ はアフィン化 $X$ から互いに交わらない直線を除いたもので（定理\ref{th:lines}）、
+以下では主に $X$ を記す。
+\begin{enumerate}
+\item $\ell=3$：$U\simeq\Gm^3$（定理\ref{th:conic}）。
+\item $\ell=2$：定理\ref{th:conic}の $W_F$。同型は判別曲線の比較で決まる。
+\item $\ell=1$、楕円型：定理\ref{th:ell-main}の二次式の補空間。同型類は七次元の族をなす。
+\item $\ell=1$、輪型で一般点上の境界直交格子が $D_4$：定理\ref{th:all-fricke}の Fricke 三次曲面の五次元族。
+\item $\ell=1$、輪型で分裂トーラスを持つ（$A$ 型、定理\ref{th:recognition}）：
+\begin{enumerate}
+\item 一般点上で $\Gm^2$：定理\ref{th:reducible}の第一項。不変量は二つの可約値の比。
+\item 一列：$G\simeq G_F$ で、厳密性は条件 (i)(ii)、同型は定理\ref{th:one-row-iso}。
+$\Gamma$ が標準双曲線と同値なら定理\ref{th:standard}の (I)(II) と命題\ref{prop:standard-iso}で分類される。
+\item 二列：$G\setminus E\simeq V_{P,Q}$ で、$P,Q$ は定理\ref{th:punctures}と補題\ref{lem:wt}を満たす（定理\ref{th:axes}）。
+厳密性は定理\ref{th:criterion}の条件 (E) で十分である。$G$ の中に実現して同型まで分類した族は、
+$U_{D,B}$（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）、式\eqref{eq:family}の族（定理\ref{th:class}）、
+直線型の一次の場合（定理\ref{th:line-row}、命題\ref{prop:line-iso}）、
+多項式グラフの列で $\Gamma$ が標準の (I)(II)（定理\ref{th:polyrow-standard}、\ref{th:polyrow-II-iso}）、
+二項式の第二行（定理\ref{th:binomial}）である。
+\end{enumerate}
+\item $\ell=1$、輪型で $D_r$（$r\ge5$）：実例は知られていない。実現すれば定理\ref{th:remaining}、\ref{th:logslope}の条件を満たし、
+命題\ref{prop:bounded}の有界な表示を持つ。
+\item $\ell=1$、輪型で $E$ 型：実例は知られていない。同型の候補は有限個である（定理\ref{th:finite-main}）。
+\end{enumerate}
+\end{theorem}
+
+\subsection{未解決の部分の帰着先}
+残る問題は次の三種類に整理される。
+\begin{description}
+\item[(L) 線形化] $G$ 上の簡約群の作用の線形化問題。
+\begin{itemize}
+\item (L$_{\Gm}$)：商が $\A^2$ で固定点集合が曲線の $\Gm$ 作用は線形化できる。これは予想\ref{conj:hyperbola}と同値である。
+特に $X_*\not\simeq G$ を含み、これは Dubouloz--Finston の異種球面の問題として文献上も未解決である。
+\item (L$_{\mu_2}$)：商が $\A^3$ の対合は $O_4$ の元に共役である（系\ref{cor:V1}）。
+\end{itemize}
+\item[(S) 二列の厳密性] 条件 (E) の後半（同じベクトルの端の値が異なること）は必要か。
+\item[(N) 高階数] $D_r$（$r\ge5$）と $E$ 型の開部分は存在しないか。
+\end{description}
+
+\begin{theorem}\label{th:conditional}
+\begin{enumerate}
+\item (L$_{\Gm}$) のもとで、一列の厳密な開部分は定理\ref{th:standard}の (I)(II) で尽くされる（系\ref{cor:hyperbola}）。
+二列で一つの列の上の単元が座標の多項式なら、$U$ は定理\ref{th:polyrow-standard}の (I)(II)(III) のいずれかである。
+束型で $\min(e,f)\le1$、長さ二以上のものと、二項式の第三行は実現しない。
+\item (L$_{\mu_2}$) のもとで、二項式の第一行は実現しない。
+\item (S) のもとで、定理\ref{th:polyrow-standard}の (III) は厳密でない。
+\item (N) のもとで、輪型の分類は $A$ 型と $D_4$ 型で尽くされる。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+第一項は系\ref{cor:hyperbola}、系\ref{cor:polyrow-reduction}、定理\ref{th:bundle-rows}、系\ref{cor:xstar}による。
+第二項は系\ref{cor:V1}である。第三項は (III) の第二列の両端が同じベクトルと値を持つことによる（定理\ref{th:polyrow-standard}の証明）。
+第四項は定理\ref{th:recognition}の三分類による。
+\end{proof}
+
+\begin{remark}\label{rem:summary}
+\begin{enumerate}
+\item 四つの仮定をすべて置いても、二列の場合の分類は完了しない。グラフの列を持たない一般の配置では、
+$V_{P,Q}$ に $E$ を加えたものが $G$ と同型かという認識問題が個別に残るからである。
+これまでに現れた候補（$X_*$、$V_1$、非標準な $G_F$）はいずれも (L) に帰着した。
+命題\ref{prop:binomial-candidates}の (I)(II) には $\mu_b$ 作用 $x\mapsto\zeta x$ があるが、商が特異で同じ論法は直ちには使えない。
+\item 無条件の結果のうち、第42–49節は第43節の Jung--van der Kulk の議論、
+第\ref{sec:necessity}節の巻き数、Bisi--Furter--Lamy の線形化定理、Kollár--森の双有理幾何の標準的な結果に依存する。
+\end{enumerate}
+\end{remark}
