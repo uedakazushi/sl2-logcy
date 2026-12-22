@@ -1,0 +1,106 @@
+% !TeX root = ../sl2-logcy.tex
+\section{二列の表示が定める \texorpdfstring{$\mathbb G_a$}{Ga} 作用}\label{sec:gaaction}
+第\ref{sec:bundle-rows}節の束型で用いた $\mathbb G_a$ 作用は、実は全ての二列の表示に付随する。
+これにより実現した族は $G$ の一次の局所冪零導分の共役類で区別され、残る二列の分類は
+$G$ 上の局所冪零導分の問題として述べ直せる。記号は第\ref{sec:axes}節に従う。
+
+\begin{proposition}\label{prop:canonical-ga}
+\begin{enumerate}
+\item $V_{P,Q}$ 上に次の $\mathbb G_a$ 作用がある。
+\[
+ s\cdot t=t+sxu,\qquad s\cdot X=X+\frac{P(t+sxu,u)-P(t,u)}{x},\qquad s\cdot W=W+\frac{Q(t+sxu,x)-Q(t,x)}{u}.
+\]
+$U\subset G$ なら、その導分 $\delta_U$ は $G$ の局所冪零導分に延び、$\delta_U(x)=\delta_U(u)=0$、$\delta_U(t)=xu$ を満たす。
+\item $E$ の外での固定点は、$C_x\to\Gm$（$u$ による射影）と $C_u\to\Gm$（$x$ による射影）の分岐点の上の直線である。
+特に両列がそれぞれ $u$、$x$ の上のグラフなら作用は $E$ の外で自由である。
+\item $u|_{C_x}$ と $x|_{C_u}$ がともに定数でなければ $\ker\delta_U=\C[x,u]$ である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+第一項。差 $P(t+sxu,u)-P(t,u)$ は $xu$ で割り切れるので式は多項式であり、二つの方程式を保つ。
+$xu\ne0$ では $X=P/x$、$W=Q/u$ から二つのチャートの式は一致し、群の法則も直接確かめられる。
+$G\setminus V_{P,Q}=E$ は余次元二で $G$ は正規なので、導分は $\C[G]=\C[V_{P,Q}]$ の導分である。
+
+第二項。$xu\ne0$ では $t$ が動く。$x=0$、$u\ne0$ では $t$ は動かず $\delta X=uP_t(t,u)$ である。
+$C_x$ は滑らかなので、$P_t=0$ の点はちょうど $u$ への射影が分岐する点である。
+
+第三項。$G_{xu\ne0}\simeq\Gm^2\times\A^1_t$ で軌道は $t$ 方向の直線だから、不変有理函数体は $\C(x,u)$ であり、
+$\ker\delta_U=\C[G]\cap\C[x^{\pm1},u^{\pm1}]$ である。$g/(x^iu^j)$（$g\in\C[x,u]$ は $x,u$ と互いに素）が $G$ 上正則なら、
+$g$ は $x=0$ の因子の像 $\{(0,u(p)):p\in C_x\}$ で消える。$u|_{C_x}$ が定数でなければこれは $u$ 軸の稠密部分なので
+$x\mid g$ となり矛盾する。$u$ も同様である。
+\end{proof}
+
+$G$ を $\mathrm{SL}_2$ と同一視すると、$O_4$ の単位成分は $(g,h)\cdot M=gMh^{-1}$ で作用する。
+その Lie 環 $\mathfrak{sl}_2\oplus\mathfrak{sl}_2$ の冪零元の定める導分を一次の局所冪零導分と呼ぶ。
+$G_0=\{AB=PQ-1\}$ で次の二つを考える。
+\[
+ \delta_0:\ P\mapsto A,\ B\mapsto Q,\qquad\qquad
+ \delta_c:\ P\mapsto A,\ Q\mapsto -A,\ B\mapsto Q-P
+\]
+（記していない座標は零に写す）。前者は片側からの冪単行列の掛け算、後者は冪単行列による共役である。
+
+\begin{lemma}\label{lem:linear-lnd}
+零でない一次の局所冪零導分は、$O_4$ の共役と定数倍を除いて $\delta_0$ または $\delta_c$ に等しい。
+$\delta_0$ は自由で $\ker\delta_0=\C[A,Q]$、plinth イデアル $\delta_0(\C[G])\cap\ker\delta_0$ は $(A,Q)$ である。
+$\delta_c$ は二本の直線 $\{A=0,\ P=Q=\pm1\}$ を固定し、$\ker\delta_c=\C[A,P+Q]$ である。
+特に $\delta_0$ と $\delta_c$ は $\operatorname{Aut}(G)$ の中でも共役でない。
+\end{lemma}
+\begin{proof}
+冪零元 $(n_1,n_2)$ の各成分は零か $N$ に共役で、$(N,\lambda N)$ は第二成分の対角行列の共役で $(N,N)$ に移る。
+転置 $M\mapsto M^{\mathsf T}$ は $O_4$ の元で二つの成分を入れ替える。従って類は $(N,0)$ と $(N,N)$ の二つである。
+$\delta_0$ の軌道は第一の行を固定した直線で、商は $\A^2\setminus0$ 上の主束（第\ref{sec:ambient}節の類 $(xy)^{-1}$）である。
+従って局所切片を持たない点は原点だけで、plinth イデアルは $(A,Q)$ を含む真のイデアルなので $(A,Q)$ に等しい。
+$\delta_c$ の零点は $A=0$、$P=Q$ で、$PQ=1$ から主張を得る。
+\end{proof}
+
+\begin{theorem}\label{th:standard-lnd}
+$U\subset G$ を二列の $A$ 型の厳密な開部分とし、$u|_{C_x}$、$x|_{C_u}$ は定数でないとする。
+$\delta_U$ が $\operatorname{Aut}(G)$ の中で $\delta_0$ の定数倍に共役であることと、
+$U$ のアフィン化が命題\ref{prop:ad-family}の $U_{D,B}$、または定理\ref{th:polyrow-standard}の (I) で $\gamma\ne0$ のもの
+（すなわち式\eqref{eq:family}の族）に同型であることは同値である。
+\end{theorem}
+\begin{proof}
+逆向き。$U_{D,B}$ では $x=a$、$u=b$ で、$\delta(c)=a$、$\delta(d)=b$ が $\delta_0$ である。
+(I) では $x=p=P+\gamma$、$u=A$、$t=pq+\varphi(A)$ で、$Q\mapsto A$、$B\mapsto P$ は $\delta_0$ と同じ類であり、$\delta t=pA$ を満たす。
+
+順向き。共役で $\delta_U=\lambda\delta_0$ とし、$t$ を定数倍して $\lambda=1$ とする。第一の行を $(a,b)$、第二の行を $(c,d)$ と書き、
+$\delta_0(c)=a$、$\delta_0(d)=b$ とする。命題\ref{prop:canonical-ga}の第三項から $\C[x,u]=\C[a,b]$ なので、
+$\A^2$ の自己同型 $\sigma$ で $(x,u)=\sigma(a,b)$ と書ける。$xu=\delta_0 t$ は plinth イデアル $(a,b)$ に入るので $\sigma(0,0)\in\{xu=0\}$ である。
+$xu=a\alpha+b\beta$ と書けば $t=c\alpha+d\beta+h(a,b)$ である。
+
+直線 $L_1=\{\sigma_1=0\}\subset\A^2_{a,b}$ の上で $a\alpha+b\beta=0$ だから $(\alpha,\beta)=k(b,-a)$、$k\in\C(L_1)$ であり、
+$ad-bc=1$ を使うと $L_1$ の上のファイバーで $t=-k+h$ となる。従って $t|_{C_x}$ は $L_1$ から $(a,b)=0$ を除いた曲線上の正則函数で、
+$u=\sigma_2|_{L_1}$ はその座標である。$L_2=\{\sigma_2=0\}$ でも同様である。
+
+$\sigma(0,0)=(0,0)$ なら原点で $\alpha,\beta$ は消え、$k$ は $L_1$ 全体で正則である。
+従って $t|_{C_x}$、$t|_{C_u}$ はそれぞれ $u$、$x$ の多項式で、$E$ は空である。これは第\ref{sec:bundle-rows}節の束型で $e=f=0$ の場合であり、
+命題\ref{prop:ad-family}の第一項により $U_{D,B}$ を得る。
+
+$\sigma(0,0)=(0,u_0)$、$u_0\ne0$ とする（$(x_0,0)$ は対称である）。原点で
+$(\alpha,\beta)=u_0\nabla\sigma_1\ne0$ であり、$L_1$ 上で $a$ と $b$ の一方は原点で単純零点を持つので、$k$ は原点で単純極を持つ。
+$L_2$ は原点を通らないので $t|_{C_u}$ は $x$ の多項式である。$E$ は $(x,u)=(0,0)$ の上の一本の直線である。
+従って第\ref{sec:polyrow}節の定理\ref{th:polyrow}（$x$ と $u$ の役割を入れ替える）が適用でき、周囲の曲線 $\Gamma$ は
+$u_0$ に単純極を持つ $p=u$ 上のグラフとなる。命題\ref{prop:graph-type}の $m=1$ の場合で $\Gamma$ は標準双曲線であり、
+$C_x$ がグラフなので定理\ref{th:polyrow-standard}の (I) で $\gamma\ne0$ のものとなる。
+\end{proof}
+
+\begin{proposition}\label{prop:conjugation-lnd}
+定理\ref{th:polyrow-standard}の (II)、(III) の $\delta_U$ は $\delta_c$ である。従ってこれらは $\delta_0$ 型の (I) や $U_{D,B}$ とは
+$\delta_U$ の型で区別される。(II)(III) は $q=P+h(p)$、$p=P+Q+\gamma$ の形にまとめられ、(II) は $\deg h=1$、(III) は $\deg h\ge2$ である。
+\end{proposition}
+\begin{proof}
+$x=p$、$u=A$ は $\delta_c$ で消え、$\delta_c q=\delta_cP=A$ なので $\delta_c(pq+\varphi(A))=pA=xu$ である。
+(II) の $q=(1+a)P+aQ+\beta$ は $P+a(p-\gamma)+\beta$ に等しい。
+\end{proof}
+
+\begin{remark}\label{rem:gaaction}
+\begin{enumerate}
+\item 二列の表示は、$G$ 上の局所冪零導分 $\delta$ で核が $\C[x,u]$（$x,u$ は素元）となるものと、$\delta t=xu$ を満たす $t$ の組に対応する。
+実際、逆にそのような組があれば $t/(xu)$ は $xu\ne0$ での切片なので $G_{xu\ne0}\simeq\Gm^2\times\A^1_t$ となり、定理\ref{th:axes}と同じ形の表示が得られる。
+従って二列の場合の分類は、この形の組の $\operatorname{Aut}(G)$ による分類に帰着する。
+\item 一次の導分の二つの類はそれぞれ定理\ref{th:polyrow-standard}の (I) と (II)(III) に対応する。
+束型で長さ二以上のもの（$X_*$ など）、$V_1$、二項式の (I)(II) は一次でない導分を与えるはずの候補である。
+$\C^3$ では一次に共役でない局所冪零導分（Bass の例）が知られており、$G$ でも核の元の倍 $f\delta_0$ などは一次でない。
+\item (III) の厳密性（第\ref{sec:local}節）は、$\delta_c$ 型の組のうち $\deg h\ge2$ のものが厳密かという問題である。
+\end{enumerate}
+\end{remark}
