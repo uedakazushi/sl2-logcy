@@ -1,4 +1,4 @@
-"""Symbolic identities and finite integer checks for sections 18–19, 26–27 and 30 (v0.6)."""
+"""Symbolic identities and finite integer checks for sections 18–19, 26–27 and 30–32 (v0.7)."""
 from itertools import product
 
 from sympy import cancel, expand, symbols
@@ -73,3 +73,57 @@ for n in range(3, 9):
     model = (t+x**n)**2+(x**2-4)*(x**2-1)
     assert Poly(discriminant(model, x), t).degree() == 2*n+2
 print("Split norm and six even-model discriminant degrees OK")
+
+# Sections 31–32. Delete vertices from E_l and check the printed table.
+from itertools import combinations
+def parabolic_types(rank, omitted):
+    edges = [(i, i+1) for i in range(rank-2)]+[(2, rank-1)]
+    rows = set()
+    for skip in combinations(range(rank), omitted):
+        vertices = set(range(rank))-set(skip)
+        adj = {i: {j for j in vertices if (i,j) in edges or (j,i) in edges}
+               for i in vertices}
+        if max(map(len, adj.values())) > 2:
+            continue
+        sizes = []
+        while vertices:
+            part = {vertices.pop()}
+            while new := set().union(*(adj[i] for i in part))-part:
+                part.update(new)
+            vertices -= part
+            sizes.append(len(part))
+        rows.add("".join(map(str, sorted(sizes, reverse=True))))
+    return rows
+
+for rank, row1, row2 in [(6, "5 41 221", "4 31 22 211"),
+                         (7, "6 51 42 321", "5 41 32 311 221 2111"),
+                         (8, "7 61 43 421", "6 51 42 411 33 321 2211")]:
+    assert parabolic_types(rank, 1) == set(row1.split())
+    assert parabolic_types(rank, 2) == set(row2.split())
+
+X, Y, Z, V, xi = symbols("X Y Z V xi")
+z1 = -Y/lam-2*Z-lam*V
+z2 = z1.subs(lam, 1/lam)
+T = Y+V+(lam+1/lam)*Z
+assert cancel(z1*z2-T**2-theta**2*(Y*V-Z**2)) == 0
+assert cancel(theta**2*Y+z1/lam+lam*z2+2*T) == 0
+u0 = -(1+xi/lam)/(xi+1/lam)
+v0 = lam+1/lam+u0+1/u0
+assert cancel(v0-theta**2*xi/((xi+lam)*(xi+1/lam))) == 0
+assert cancel(u0*u0.subs(xi, 1/xi)-1) == 0
+count = 0
+for height in range(1, 21):
+    for j, p in product(range(2*height+1), range(-height, height+1)):
+        for gap, bound in enumerate((2*height+j+2*abs(p),
+                                     max(3*height-2*p, 2*height+j+2*p),
+                                     max(4*height-j-2*p, 2*height+j+p))):
+            if bound >= 3*height:
+                continue
+            if gap == 0:
+                assert height-j-abs(p) >= 0
+            elif gap == 1:
+                assert p > 0 and height-j-2*p >= 0
+            else:
+                assert p > 0 and height-j-p >= 0
+            count += 1
+print(f"E diagrams, vertex identities and {count} lifting inequalities OK")

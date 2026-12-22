@@ -1,0 +1,296 @@
+% !TeX root = ../sl2-logcy.tex
+\section{偶数階の標準形に対する射影性の障害}\label{sec:vertex}
+
+\begin{theorem}\label{th:vertex}
+$n\ge3$ とし、式\eqref{eq:even-conic}で $G$ と $t$ を与える。
+$G\setminus(t=0)$ は厳密な log CY でない。
+特に $r\ge5$ の $D_r$ 型で厳密な開部分が存在すれば、
+第\ref{sec:ruling}節の $c(t)$ は非定数である。
+\end{theorem}
+第二の主張は第一の主張、定理\ref{th:constant}、系\ref{cor:few-negative}と
+定理\ref{th:positive}を合わせたものである。
+ここでは $X$ を式\eqref{eq:even-conic}の座標とする。
+各 $t$ の値で $V$ を消去すると、$Y,Z$ の二次部は $\C(X)$ 上既約で、
+$Y^2$ の係数は一なのでファイバーは全て整である。
+従って厳密性を仮定すると定理\ref{th:structure}の模型が取れ、
+その対数体積形式は定数倍を除いて
+\[
+ \eta=t^{-1}d\log Y\wedge dX\wedge dZ
+\]
+である。実際、分子は $G$ の体積形式である。
+以下、$R=\C[G][t^{-1}]$ と置く。
+
+\subsection{回転で移る極と頂点の付値}
+$X=\lambda+\lambda^{-1},\ \theta=\lambda-\lambda^{-1}$ として、
+式\eqref{eq:constant-model}と同じく
+\[
+ \begin{aligned}
+ z&=\theta(Y+\lambda Z)-\lambda(t+H)
+     =-\lambda^{-1}Y-2Z-\lambda V,\\
+ z'&=-\lambda Y-2Z-\lambda^{-1}V,\qquad
+ zz'=(t+H)^2+(X^2-4)L=:F
+ \end{aligned}
+\]
+を使う。被覆上の体は $\C(t,\lambda,z)$ で、留数計算で
+$\eta$ は $d\log t\wedge d\log\lambda\wedge d\log z$ の非零定数倍である。
+実際、$X,t$ を固定したとき
+$d\log z=\theta\,dZ/(2Y+XZ-t-H)$ と符号を除いて一致する。
+変換
+\[
+ (z,z')\longmapsto(\lambda^{2j}z,\lambda^{-2j}z'),\qquad
+ (z,z')\longmapsto(z',z)
+\]
+は $X,t$ を保つ $G$ の自己同型を与える。後者は $Y,V$ の交換である。
+前者では $z+\lambda(t+H)$ を $\theta$ で割った後に基底 $1,\lambda$ で
+展開すれば、$\lambda^{2j}-1$ が $\theta$ で割り切れるため、
+$Y,Z$ の変換は多項式であり、逆変換も同様である。
+
+以下、付値 $v$ に対して $-v(g)$ を極の位数と呼び、負の値も許す。
+整数 $a\ge1,\ b\in\Z$ に対し
+\[
+ -v(t)=n,\qquad -v(\lambda)=a,\qquad -v(z)=na+b
+\]
+の単項式付値の元の体への制限を $\sigma_{a,b}$ とする。
+$F$ の極の位数は $2na$ なので $-v(z')=na-b$ である。
+特に $w_q=\sigma_{1,q}$ とする。回転と交換で $b$ は $2a$ の倍数の加算と
+符号変更を受ける。$z'$ を座標とするときにも単項式付値である。
+$z'=F/z$ を代入したとき、異なる指数の間では相殺がないためである。
+
+各 $q\in\Z$ に対し $w_q$ と対をなす付値 $v_q$ を構成する。
+回転により $q=0,1$ の場合だけを考えればよい。
+\[
+ \alpha=X^{-1},\quad A=\alpha^{n-1-q}Y,\quad
+ B=\alpha^{n-1}Z,\quad C=\alpha^{n-1+q}V
+\]
+とし、$\widetilde L=\alpha^2L(1/\alpha),\ \widetilde H=\alpha^n H(1/\alpha)$ と置く。
+このチャートは
+\begin{equation}\label{eq:vertex-chart}
+ AC=B^2+\alpha^{2n-4}\widetilde L,\qquad
+ \alpha^n t=J=\alpha^{1+q}A+B+\alpha^{1-q}C-\widetilde H
+\end{equation}
+である。$\alpha=0$ は既約で、その付値は $w_q$ である。
+実際、$\lambda$ の極を持つ方に延長すると $\alpha\lambda$ の剰余は一で、
+$\alpha^{n+q}z$ の剰余は $-C$、$J$ の剰余は $B-\widetilde H(0)$ または
+$B+C-\widetilde H(0)$ となる。この二剰余は代数独立である。
+
+原点を吹いた例外因子の付値を $v_q$ とする。接錐は階数三以上の二次錐であり、
+$\alpha$ チャートで $A,B,C$ を一回ずつ $\alpha$ で割ると
+\[
+ v_q(1/t)=n,\qquad v_q(X)=-1,\qquad v_q(\eta)=0,\qquad w_q(\eta)=-1
+\]
+を得る。実際、$J$ は原点で単元であり、
+$\eta$ は符号を除き $d\log\alpha\wedge d\log A\wedge dB/J$ である。
+回転は体積形式を符号を除いて保つので一般の $q$ についてもこれらは成り立つ。
+
+任意の $0\ne g\in R$ に対し
+\begin{equation}\label{eq:vertex-domination}
+ v_q(g)\ge w_q(g),\qquad
+ v_q(g)=w_q(g)\ \Longrightarrow\
+ \overline{g^n t^{w_q(g)}}^{\,v_q}\in\C^*
+\end{equation}
+となる。実際、$g^n t^{w_q(g)}$ は $w_q$ で位数零である。
+式\eqref{eq:vertex-chart}の原点の近傍では $\alpha=0$ 以外の因子に極はなく、
+超曲面は特異点が孤立するので正規である。従って原点で正則であり、
+例外因子での剰余は原点での値となる。
+
+\subsection{他の極との比較}
+\begin{lemma}\label{lem:vertex-compare}
+$a\ge1,\ b\in\Z$ は整数とする。ある $q\in\Z$ が存在して、
+全ての $0\ne g\in R$ に対し
+$\sigma_{a,b}(g)\le w_q(g)$ が成り立つ。
+\end{lemma}
+\begin{proof}
+$a=1$ では明らかなので $a\ge2$ とする。回転と交換により
+$0\le b\le a$ としてよく、この座標で $q=0$ とする。
+$t$ の極の位数は両側で $n$ だから、$t$ の冪を掛けて $g\in\C[G]$ としてよい。
+$\sigma_{a,b}$ での $g$ の極の位数を $S$ とする。
+
+$X$ の次数を零、$Y,Z,V$ の次数を一としたフィルトレーションで
+$g$ の次数を $h$ とする。随伴次数環の関係は $YV=Z^2$ である。
+二重被覆上で
+\[
+ g=\sum_{i\ge0,\ j\in\Z} c_{ij}(\lambda)t^i z^{[j]},\qquad
+ z^{[j]}=\begin{cases}z^j&j\ge0,\\ (z')^{-j}&j<0\end{cases}
+\]
+と一意に書ける。実際、$\C(\lambda)$ 上で $Y,Z,V$ は $t,z,z'$ の
+アフィン一次式であり、混合項を $zz'=F$ で消せばよい。
+$h=\max_{c_{ij}\ne0}(i+|j|)$ である。最高次での関係は $zz'=t^2$ であり、
+この表示の単項式の独立性は最高次でも成り立つためである。
+
+非零係数の $\lambda=\infty$ での極の位数を $E_{ij}$ とする。
+単項式付値であることから
+\begin{align*}
+ S&=\max_{i,j}\{n(i+|j|)+aE_{ij}+n(a-1)|j|+bj\},\\
+ -w_0(g)&=\max_{i,j}\{n(i+|j|)+E_{ij}\}.
+\end{align*}
+$E_{ij}\ge0$ の項はそのまま比較できる。残りの項では二行目の値が $nh$ 未満なので、
+$S\ge nh$ ならば結論を得る。
+
+\smallskip
+\noindent\textbf{最高次の二つの重み。}
+随伴次数環の分数体で $u=Y/Z,\ v=t/Z=X+u+u^{-1}$ と置く。
+$g$ の最高次部は $Z^h P(X,u)$ と書け、$P$ は $X$ の多項式で、
+$u$ の指数は $-h$ 以上 $h$ 以下である。
+$\xi=z/t$ を同じく最高次部で取ると
+\[
+ \xi=-\lambda^{-1}\frac{u+\lambda}{u+\lambda^{-1}},\qquad
+ u=-\frac{1+\lambda^{-1}\xi}{\xi+\lambda^{-1}},\qquad
+ v=\frac{(u+\lambda)(u+\lambda^{-1})}{u}.
+\]
+従って
+\[
+ \frac{P}{v^h}=\sum_{i+|j|=h} c_{ij}(\lambda)\xi^j.
+\]
+$\lambda,\xi$ に極の位数 $a,\kappa$ を与える単項式付値を考える。
+$\kappa=b\pm n(a-1)$ のどちらについても、上の $S$ の式から
+$P/v^h$ の極の位数は $S-nh$ 以下である。
+
+この重みでの $u,v$ の極の位数を $U_\kappa,V_\kappa$ とすると
+\[
+ (U_\kappa,V_\kappa)=
+ \begin{cases}
+ (-a,2a-\kappa)&\kappa\ge a,\\
+ (-\kappa,a)&-a\le\kappa\le a,\\
+ (a,2a+\kappa)&\kappa\le-a .
+ \end{cases}
+\]
+しかも $u,v$ の初項は代数独立である。実際、$\kappa>a$ では
+$u$ の初項は $-\lambda^{-1}$、$v$ の初項は定数倍を除き
+$\lambda^2/\xi$ であり、$\kappa<-a$ では $\xi$ を反転すると $u$ が逆数になり $v$ は変わらないことを使う。
+中間では $-\xi^{-1},\lambda$ となる。$\kappa=a$ では
+$u$ の初項は $-\xi^{-1}-\lambda^{-1}$、$v$ の初項は $\lambda^2/(\lambda+\xi)$
+であり、やはり独立である。$\kappa=-a$ も反転すればよい。
+従って $X=v-u-u^{-1}$ を代入して $P=\sum C_{jp}v^j u^p$ と展開すれば、
+全ての非零の項で
+\begin{equation}\label{eq:vertex-top}
+ S\ge nh+(j-h)V_\kappa+pU_\kappa
+\end{equation}
+が両方の $\kappa$ で成り立つ。
+
+$n(a-1)\ge2a$ の場合には、二つの下界の平均は
+$nh+(j-h)(2a-n(a-1))$ である。
+ある項で $j\le h$ でなければならない。さもなければ $P$ は
+$(X+u+u^{-1})^{h+1}$ で割り切れ、$u$ の最大指数と最小指数の差が
+$2h$ を超える。よって $S\ge nh$ となる。
+
+\smallskip
+\noindent\textbf{残る重み。}
+残るのは $(n,a)=(3,2)$ だけであり、$b=0,1,2$ となる。
+$h$ に関する帰納法を使う。$S<3h$ としてよいので $h=0$ は起こらない。
+$H_1=(H-H(0))/X,\ W=Z-H_1$ と置くと
+$XW=t+H(0)-Y-V$ である。また
+\[
+ \theta^2Y=-\lambda^{-1}z-\lambda z'-2(t+H),\quad
+ \theta^2V=-\lambda z-\lambda^{-1}z'-2(t+H).
+\]
+従って $\sigma_{2,b}$ での $Y,V,W$ の極の位数はそれぞれ
+$4-b,4+b,2+b$ 以下である。$w_0$ では全て二以下である。
+さらに
+\[
+ D=YW+\frac{2W(H_1-H_1(0))+H_1^2-H_1(0)^2+L-L(0)}{X}
+\]
+を取る。これは多項式で、最高次部が $YZ$ である。等式
+\[
+ XD=Y(t+H(0)-Y)-W^2-2H_1(0)W-H_1(0)^2-L(0)
+\]
+より $\sigma_{2,1}$ と $w_0$ の両方で極の位数は四以下である。
+
+最高次項 $Z^h v^j u^p$ ごとに、同じ最高次項を持ち、
+$\sigma_{2,b},w_0$ のいずれでも極の位数が $S$ 以下の多項式を作る。
+\begin{enumerate}
+\item $b=0$ なら式\eqref{eq:vertex-top}から $S\ge2h+j+2|p|$ なので
+$j+2|p|<h$ である。$p_+=\max(p,0),\ p_-=\max(-p,0)$ として
+$t^jY^{p_+}V^{p_-}W^{h-j-|p|}$ を取ればよい。
+\item $b=1$ なら $S\ge\max(3h-2p,2h+j+2p)$ なので
+$p>0,\ j+2p<h$ である。$t^jD^p W^{h-j-2p}$ を取る。
+両方での極の位数は $3h-2p$ 以下である。
+\item $b=2$ なら $S\ge\max(4h-j-2p,2h+j+p)$ なので
+$p<h-j<2p$ である。$t^jY^p W^{h-j-p}$ を取る。
+極の位数は順に $4h-j-2p,\ 2h+j$ 以下である。
+\end{enumerate}
+これらに $C_{jp}$ を掛けた和を $g$ から引けば次数が下がり、
+$\sigma_{2,b}$ での極の位数は $S$ 以下のままである。従って差が非零なら
+帰納法を適用して結論を得る。
+\end{proof}
+
+\subsection{射影模型上で最大値を取る付値}
+\begin{proof}[定理\ref{th:vertex}の証明]
+厳密な模型 $(M,\sum_i D_i)$ があると仮定する。$t$ は射
+$M\to\mathbb P^1$ を与える。境界に台を持つ非常に豊富な因子
+$A_0=\sum a_iD_i$ を取る。これは開部分の Picard 群が零なので可能である。
+係数の符号を仮定しない。中心を持つ付値 $v$ に対して
+\[
+ \mu_{A_0}(v)=\min_{0\ne g,\ \operatorname{div}(g)+A_0\ge0}v(g)
+           =-\sum_i a_i v(D_i)
+\]
+と置く。$v(D_i)$ は中心での局所方程式の値であり、中心を含まなければ零とする。
+等号は中心の一般点で消えない切断を使えばよい。
+切断を表す $g$ は全て $R$ に属する。
+
+まず $v_q$ の中心を含む境界成分の交わりのうち、その中心を含む連結成分で
+各境界方程式に重み $v_q(D_i)$ を与える単項式付値を $\sigma$ とする。
+この付値は境界の交叉層のブローアップで得る素因子の付値の正整数倍である。
+実際、正の重みの二成分の交線を吹くと、小さい方の重みと二つの重みの差に
+取り替わり、正の重みの和が減る。最後には一成分だけになる。
+この操作で対数体積形式の一位の極が保たれる。
+また $\sigma$ と $v_q$ が各 $D_i$ に与える値は等しく、
+任意の $g\in R$ で $\sigma(g)\le v_q(g)$ である。
+実際、局所的に境界方程式の単項式を掛けて正則にした後、
+重みを与えた変数で展開すればよい。交叉層の一般点で消える係数は
+中心の近くでもその層上で恒等的に消えるので、特殊化で最小重みは下がらない。
+特に
+\[
+ \mu_{A_0}(\sigma)=\mu_{A_0}(v_q),\quad
+ \sigma(t)=-n,\quad \sigma(X)\le-1 .
+\]
+$t$ については単元倍を除いて境界の単項式だからである。
+
+$\sigma$ は補題\ref{lem:vertex-compare}の $\sigma_{a,b}$ の一つである。
+実際、$X$ が極を持つので完備化で $\lambda$ の二根が分離し、極を持つ方への
+延長で値群は変わらない。この延長も対数体積形式の極に対応する。
+第\ref{sec:nodal}節と同じく、$t,\lambda,z$ を整数基底変換して
+後二変数の値を零にすると、対数三形式の留数が非零なのでそれらの剰余は
+代数独立である。従って付値は単項式であり、$a=-\sigma(X)$ も
+$b=-\sigma(z)-na$ も整数となる。式\eqref{eq:vertex-domination}と
+補題\ref{lem:vertex-compare}より、ある $j$ に対し
+\begin{equation}\label{eq:vertex-maximum}
+ \mu_{A_0}(w_q)\le\mu_{A_0}(v_q)=\mu_{A_0}(\sigma)\le\mu_{A_0}(w_j)
+\end{equation}
+を得る。この比較は以下のどの模型と非常に豊富な境界因子でも成り立つ。
+
+$|q|\to\infty$ のとき $\mu_{A_0}(w_q)\to-\infty$ である。
+実際、全切断が $\C(t,X)$ にあれば射影埋め込みにならない。
+それ以外の切断を一つ取り、補題\ref{lem:vertex-compare}の展開を使う。
+被覆の対合で $z,z'$ が交換されるから、正負両方の指数が現れ、主張を得る。
+従って $\mu_{A_0}(w_q)$ の最大を与える添字集合 $I$ は空でなく有限である。
+
+各 $q\in I$ について $w_q$ 自身を境界成分として取り出せる。
+実際、SNC 対で体積形式の一位の極の中心は交叉層である。
+中心が層に真に含まれれば、その一般点の局所座標で、境界の対数微分に加え、
+その層上中心で消える一座標の通常微分がある。これを函数と対数微分の積にすれば、
+外積に高々一度しか極を生じないので一位の極にならない。
+従って二成分以上が中心を通る間は先ほどと同じ減算ができ、
+一成分になれば $w_q$ は原始的なのでその成分の付値となる。
+既に取り出した成分は狭義変換で保たれ、全て同時に取り出せる。
+
+得た射を $\pi:M'\to M$ とする。新しい境界に台を持つ非常に豊富な因子 $A_1$ を、
+$q\in I$ で $v_q,w_q$ の境界成分への値の組が異なるとき
+$\mu_{A_1}(v_q)\ne\mu_{A_1}(w_q)$ となるように選ぶ。
+豊富性の開性と有限個の真の超平面を避けることで可能である。
+$A=k\pi^*A_0+A_1$ は正整数 $k$ で非常に豊富であり、
+$\mu_A=k\mu_{A_0}+\mu_{A_1}$ である。$\mu_{A_1}(w_j)$ も上に有界なので、
+十分大きい $k$ では $\mu_A(w_q)$ の最大を与える $q$ は $I$ に属する。
+この $q$ で式\eqref{eq:vertex-maximum}を両方の模型で使うと
+$\mu_A(v_q)=\mu_A(w_q),\ \mu_{A_0}(v_q)=\mu_{A_0}(w_q)$ である。
+従って $\mu_{A_1}$ でも等号であり、$v_q$ の中心を通る境界は
+$w_q$ の成分ただ一枚である。
+
+最後に、$A$ の切断でその中心の一般点で消えないものを $g_0$ とする。
+$v_q(g_0)=\mu_A(v_q)=\mu_A(w_q)$ より $w_q(g_0)=v_q(g_0)$ である。
+他のどの切断 $g$ に対しても $g/g_0$ の $v_q$ での剰余は定数である。
+実際、$v_q(g)=v_q(g_0)$ なら $w_q(g)=v_q(g)$ となるので
+式\eqref{eq:vertex-domination}により比の $n$ 乗の剰余が定数であり、
+不等号なら比は零に落ちる。ゆえに非常に豊富な束による埋め込みから中心は一点である。
+一枚の境界だけが通る点では境界方程式以外の二座標がともに消えるので、
+対数三形式の位数は少なくとも $2-1=1$ である。これは $v_q(\eta)=0$ に反する。
+\end{proof}

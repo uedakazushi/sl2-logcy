@@ -25,7 +25,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月22日\quad v0.6（研究草稿）}
+\date{2026年12月22日\quad v0.7（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -39,6 +39,7 @@
 $D,E$ 型では根の周期が単元の取り替えを有限個に制限する。
 特に $D_4$ 型では単元の次数に制限を設けず、全ての開部分を
 Fricke 三次曲面の五次元族で分類し、同型が周囲に延長することを示す。
+$D_r$ 型（$r\ge5$）では、二重切断の分岐値が有限部分で衝突しない場合を排除する。
 可約ファイバーを持つ場合の表示と同型判定、二列の中心曲線からの復元も与える。
 二列の点を持つ具体族については厳密性と同型を判定し、
 滑らかな既約因子と特異な既約因子が同型な厳密 log CY 補空間を持つ例を構成する。
@@ -177,6 +178,10 @@ $E$ 型では全空間の同型も有限個である。$D_r$ 型（$r\ge5$）で
 従って可約値のない輪型では全空間の同型が許す底の変換はいつでも有限個である。
 定理\ref{th:constant}では $D_r$ 型（$r\ge5$）で二重切断の分岐値が有限部分で
 衝突しないとき奇数階を排除し、偶数階を一つの標準形と $D_6$ の例外に絞る。
+さらに定理\ref{th:primitive-moving}で両端に現れる根の直交和が整数格子として
+原始的であることを示すと、$D_6$ の例外は排除される。残った標準形でも
+無限遠の頂点に中心を持つ付値とその回転を同時に調べることで
+射影性に矛盾する（定理\ref{th:vertex}）。
 輪型全体の分類、特に残る $D_r$ ($r\ge5$) や $E$ 型の実現は未解決である。
 
 \subsection{先行研究との関係}
@@ -266,6 +271,8 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/axes}
 \input{sections/binomial}
 \input{sections/constant}
+\input{sections/six}
+\input{sections/vertex}
 
 \bibliographystyle{alpha}
 \bibliography{references}

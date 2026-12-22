@@ -1,4 +1,4 @@
-"""Finite checks of the exchange formula and the singular scheme (v0.6)."""
+"""Finite checks of the exchange formula and the singular scheme (v0.7)."""
 from fractions import Fraction
 from itertools import product
 
