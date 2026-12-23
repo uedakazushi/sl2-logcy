@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.48（研究草稿）}
+\date{2026年12月24日\quad v0.49（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -214,7 +214,14 @@ $x=u=0$ に一致し、両列が (E) を満たす（定理\ref{th:removal-presen
 後者では二つの表示の間の交換列を、同一の豊富因子と水平境界の交点数で制限する。
 両列の長さが二以上で積が五以上なら同じ表示で二値とも端を一つずつにでき、
 一列が多項式グラフとなる（定理\ref{th:simultaneous}）。
-有限の端が零にある場合には、零上の端の分離条件 (E) を仮定すると、
+有限の端が零にある場合、不分岐な端の分離は自動的である
+（定理\ref{th:zero-unramified-separation}）。
+二つの横断面を $(x,u)$ 平面に射影し、交点数の保存から
+式\eqref{eq:zero-row-gram}を得る。同じ方向の二端の差は零ファイバーの
+二成分の差になり、終結式により二端の値を比較できる。
+分岐した二端が衝突するには、ほかの端の分岐指数にも制約があり、
+特に $M+N\le11$ なら零上の条件 (E) は自動的である（系\ref{cor:zero-prime-power}）。
+この条件のもとで、
 型 $(1,1,2)$ は多項式グラフの族に帰着し（定理\ref{th:zero-two}）、
 型 $(2,1,1)$ でも帰着が残るのは $(M,N,R,S)=(2,4,2,3)$ に限られる
 （定理\ref{th:zero-gap}、\ref{th:zero-67}、\ref{th:zero-45-exclude}）。
@@ -537,6 +544,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/cubic-ambient}
 \input{sections/pole-width}
 \input{sections/lens-sheaf}
+\input{sections/zero-separation}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.48).
+"""Checks for the recognition section (sections 42 and 48, v0.49).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -11,6 +11,7 @@
 5. Local equations at zero, the subset obstruction and the lens model.
 6. Cubic ambient model, the three lifts and the normalized changes of coordinates.
 7. Small weights, equality binomials and widths for the two modifications.
+8. Congruences on ramification indices from transverse intersections.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -545,7 +546,53 @@ def check_pole_width():
     print("pole width: 9 small weights, restrictions and equality cases")
 
 
+def check_zero_twin_rows():
+    """Congruences in Corollary 48.117. The tail lists the other zero ends."""
+    def tails(n, start=1):
+        yield ()
+        for f in range(start, n + 1):
+            for rest in tails(n - f, f):
+                yield (f,) + rest
+
+    def possible(e, tail):
+        if e == 2:
+            # In the range <= 12, a multiple of four is required.
+            if not any(f % 4 == 0 for f in tail):
+                return False
+            # b even for an odd index. Mod 4 representatives suffice
+            # for b^2 mod 8 and for the parity of (sum f*b)/2.
+            choices = [range(0, 4, 2 if f % 2 else 1) for f in tail]
+            for m, *other in product(range(4), *choices):
+                pairs = list(zip((2, 2) + tail, [m+1, m] + other))
+                if sum(b for f, b in pairs if f % 2 == 0) % 2:
+                    continue
+                p_plus_q = sum(f*b for f, b in pairs) // 2
+                pq_mod_2 = (1 + p_plus_q) % 2
+                if (sum(f*b*b for f, b in pairs) - 2 - 4*pq_mod_2) % 8 == 0:
+                    return True
+        else:
+            assert e == 3
+            if not any(f % 3 == 0 for f in tail):
+                return False
+            # Only indices divisible by 3 can contribute modulo 9.
+            active = [f for f in tail if f % 3 == 0]
+            for m, *other in product(range(3), repeat=1 + len(active)):
+                # Each nonzero winding coefficient modulo 3 is a sign.
+                if not any((2*m + 1 + sum(c*b for c,b in zip(signs,other))) % 3 == 0
+                           for signs in product((-1,1), repeat=len(active))):
+                    continue
+                if (3*((m+1)**2 + m*m) + sum(f*b*b for f,b in zip(active,other)) - 3) % 9 == 0:
+                    return True
+        return False
+
+    survivors = [(e, tail) for e in (2,3) for tail in tails(12-2*e)
+                 if possible(e, tail)]
+    print("zero ends: (e, other indices) passing congruences up to 12", survivors)
+    assert survivors and all(2*e + sum(tail) == 12 for e,tail in survivors)
+
+
 if __name__ == "__main__":
+    check_zero_twin_rows()
     check_pole_width()
     check_cubic_ambient()
     check_plane_and_lens()
