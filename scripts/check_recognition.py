@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.45).
+"""Checks for the recognition section (sections 42 and 48, v0.46).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
