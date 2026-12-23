@@ -306,15 +306,30 @@ $U_{D,B}$ は長さ一の列を持つなら式\eqref{eq:family}に含まれ、�
 \begin{enumerate}
 \item 命題\ref{prop:binomial-candidates}の $V_1$ は $P=(t-c)(t-d)u-1$ の直線型であり、$C_x$ は $t$ 上のグラフだが
 $u$ 上のグラフではない（$\deg_tP=2$）。直線型で $\deg_tP\ge2$ の場合の実現は未決定である。
-\item $U_{D,B}$ と直線型の開部分で直線を除いた非アフィンの場合、および直線型の同型判定は調べていない。
-直線型の同型判定は、$i\ge1$ で $\beta(0)\ne0$ を使えば命題\ref{prop:ad-family-iso}と同じ係数の比較が使えると見込まれる。
+\item 直線型で $\deg_t P=1$ の同型判定は命題\ref{prop:line-iso}、
+二列一般の直線除去と同型判定は第\ref{sec:criterion}節を参照。
 \item 定理\ref{th:punctures}の許す端の型は、列の交換を除いて $(1,1,2)$、$(2,1,1)$、$(3,1,0)$、$(2,2,0)$ である。
 $(1,1,2)$ と $(2,1,1)$ は両列の長さを任意にして（$U_{D,B}$ と式\eqref{eq:family}）、
 $(3,1,0)$ は長さ $(d,1)$、$d\ge3$ で（命題\ref{prop:line-row-types}）$G$ の中に実現する。
 $(2,2,0)$ の束型は $r=0$ なら実現せず、$r\ne0$ かつ $\min(e,f)\le1$ なら予想\ref{conj:hyperbola}のもとで実現しない。
-$e,f\ge2$ の束型と、束型でない $(2,2,0)$ は未決定である。
+$e,f\ge2$、$r\ne0$ の束型の認識が残る。次に示すように $(2,2,0)$ は常に束型である。
 \end{enumerate}
 \end{remark}
+
+\begin{proposition}\label{prop:two-pole-coordinate}
+一列の端が $t$ の極二つだけなら、その列は二つの極を持つ Laurent 多項式のグラフである。
+特に $(k_x,k_u,m)=(2,2,0)$ なら必ず $e,f\ge1$ の束型である。
+\end{proposition}
+\begin{proof}
+$C_x\simeq\Gm$ のパラメータを $z$ とすれば、単元 $u$ は定数倍を除き $z^a$ である。
+定数なら $P$ は $u$ について一次で $t$ によらず、$C_x\simeq\A^1$ となるから、
+$z$ を逆にして $a>0$ としてよい。
+$t=\sum_{j=-b}^d c_jz^j$ と書くと $b,d>0,\ c_{-b}c_d\ne0$ である。
+定理\ref{th:winding}により $\gcd(a,b)=\gcd(a,d)=1$ である。
+$a>1$ なら一の原始 $a$ 乗根 $\zeta$ に対し $t(z)-t(\zeta z)$ は両端の項を持つので
+$\C^*$ に零点を持つ。これは $(u,t)$ による埋め込みの単射性に反する。
+よって $a=1$ である。両列に適用すれば後半も従う。
+\end{proof}
 
 \subsection{実現問題の表への追加}
 第\ref{sec:ambient}節の表に次を加える。
