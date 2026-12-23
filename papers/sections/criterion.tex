@@ -69,21 +69,24 @@ $(1,-e)$ と $(-1,e-\deg\beta)$ で（後者は $\deg\beta=e$ なら $t$ の値�
 
 \begin{remark}\label{rem:criterion}
 \begin{enumerate}
-\item 二列の場合、(E) の前半の一部（$t=0,\infty$ での原始性）は必要だが、後半（同じベクトルの端の値が異なること）の必要性は分かっていない。
+\item 二列の場合、$t=0,\infty$ での原始性は必要である。さらに非アフィンな開部分では
+定理\ref{th:removal-ends}で選ぶ表示に対して (E) 全体が必要となる。
+固定した任意の表示にこの結論を移すことはできない。
 一列の場合には $\Gm$ 作用によりこれも必要である（定理\ref{th:axis}）。後半が破れる典型例が定理\ref{th:polyrow-standard}の (III) であり、
-定理\ref{th:local-flop}はそのときの障害の形を記述する。$\ord_et=0$ の端の条件の必要性も分かっていない。
+定理\ref{th:no-III}がこれを排除する。アフィンな場合の単独の有限非零端については
+補題\ref{lem:jump-at-c}を参照。
 \item 従って二列の場合の分類は次の三つに分かれる。
 \begin{enumerate}
 \item 周囲の認識：$V_{P,Q}$ に $E$ を加えたものが $G$ と同型か（第\ref{sec:ambient}、\ref{sec:bundle-rows}、\ref{sec:polyrow}節）。
-\item 厳密性：(E) が成り立てば厳密。(E) の後半が破れる場合は未決定。
-\item 同型判定と直線の除去。
+\item 厳密性：二つのチャートの和には (E) が十分であり、共通零点を含める構成は別に調べる。
+\item 同型判定と直線の除去：定理\ref{th:nonaffine-iso}と系\ref{cor:two-row-finite}を参照。
 \end{enumerate}
 \item 第一項の構成は $E\ne\varnothing$ のときの $E$ を含む開部分を与えない。命題\ref{prop:compact}の $c\ne0$ の場合のように、
 $x=u=0$ を吹かずに一方の面を一時的に境界から外す構成が必要である。
-\item 定理\ref{th:polyrow-standard}の (II)(III) では $\Gamma\cap(p=0)$ が二点（$\gamma\ne\pm2$）または重複した一点（$\gamma=\pm2$）で、
+\item 定理\ref{th:polyrow-standard}の (II)(III) で $\varphi_0\ne0$ とする。このとき $\Gamma\cap(p=0)$ が二点（$\gamma\ne\pm2$）または重複した一点（$\gamma=\pm2$）で、
 いずれも $t=\varphi_0$ にある。$E$ を除いた $X^\circ$ では、前者は $C_u^\circ$ の二つの零端が同じベクトル $(1,0)$ と同じ値 $\varphi_0$ を持ち、
 後者はベクトル $(2,0)$ が原始的でない。従って (E) は成り立たず、定理\ref{th:criterion}は $X^\circ$ に適用できない。
-(I) で $\gamma\ne0$ の場合（$\Gamma\cap(p=0)$ が被約な一点）は (E) が成り立ち、$X$ と $X^\circ$ がともに厳密である（命題\ref{prop:compact}）。
+(I) で $\gamma\ne0$ の場合（$\Gamma\cap(p=0)$ が被約な一点）は単根条件のもとで (E) が成り立ち、$X$ と $X^\circ$ がともに厳密である（命題\ref{prop:compact}）。
 これは一列の定理\ref{th:axis}で直線を除ける条件と同じ形である。
 \end{enumerate}
 \end{remark}

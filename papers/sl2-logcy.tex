@@ -66,6 +66,7 @@ $D_r$ 型では開部分全体に対し各階数で有界な方程式と同型�
 二つの端が一致する系列では交換を繰り返して切断の極の位数を比較し、射影的な厳密模型を排除する。
 非アフィンな二列の場合は、適切な表示で除去集合を二座標の共通零点集合と特定し、
 両列の端の原始性と分離が厳密性を特徴付けることを示す。
+アフィンな場合には水平境界の節点で二列の座標を比較し、多項式グラフに帰着できる範囲を決定する。
 また同一の開部分に付随する加法群作用が、表示の交換で線形化できなくなる例を与える。
 \end{abstract}
 
@@ -173,7 +174,7 @@ $X_*\not\simeq G$ も従う（系\ref{cor:hyperbola}）。
 留数が零なら実現せず、長さ一なら $G$ である（定理\ref{th:bundle-rows}）。
 後者は $\mathrm{SL}_2$ 上の $f=ad+D(a)+B(b)$ の補空間の族で、両列の長さは任意である（命題\ref{prop:ad-family}）。
 一列が直線なら周囲は $\{(1+uW)X=P(t,u)\}$ で、$P$ が $t$ の一次式なら $G$ に同型である（定理\ref{th:line-row}）。
-こうして第\ref{sec:axes}節の端の不等式が許す型のうち三つが実現し、残る $(2,2,0)$ の束型は
+こうして第\ref{sec:axes}節の端の不等式が許す型のうち三つが実現し、残る $(2,2,0)$ は必ず束型であり（命題\ref{prop:two-pole-coordinate}）、
 留数零か、双曲線予想のもとで実現しないか、非曲線的な長さ四以上の束になる。
 第\ref{sec:polyrow}節では、一つの列で単元が座標の多項式になる場合に周囲を $G_F$ と同定し（定理\ref{th:polyrow}）、
 単元が $pq+\varphi(A)$ となることを示す。$\Gamma$ が標準なら第\ref{sec:standard}節と同じ二つの正規形が残る。
@@ -195,6 +196,14 @@ $x=u=0$ に一致し、両列が (E) を満たす（定理\ref{th:removal-presen
 一般点上での表示の比較から三系列が互いに交わらないことを示し、各系列の同型を決定する
 （定理\ref{th:nonaffine-iso}、系\ref{cor:nonaffine-realization}）。また、二列の一般の表示からアフィン化の同型を判定する有限手順を与える
 （系\ref{cor:two-row-finite}）。表示の選択は本質的である（命題\ref{prop:removal-charts}）。
+アフィンな場合には、有限非零値で端のある各ファイバーに水平境界の節点が
+ただ一つ現れる。この節点の両側での座標の位数の差から、二つの列にまたがる零端を制限する。
+無限遠に計三端があって有限の端の値が非零なら、交換により一列を多項式グラフにできる。
+各列に無限遠の端が一つずつあって有限の端が二つの非零値にあるなら、
+各値について別々に単独の単純零端を持つ表示を取れる
+（定理\ref{th:jump-three}、\ref{th:jump-two}）。三端が一列に集中する場合は
+直線型の一次式と一系列の二次式に絞られる（定理\ref{th:three-poles}）。
+
 第\ref{sec:involution}節では二項式の第一行の周囲 $V_1$ が $\A^3$ の二重被覆で、分岐曲面の Picard 群が零であることから、
 $V_1\simeq G$ なら $G$ に線形化できない対合があることを示す（定理\ref{th:V1-involution}）。
 第\ref{sec:gaaction}節では、全ての二列の表示が $\delta t=xu$ を満たす $\mathbb G_a$ 作用を持つことを示し、
@@ -403,6 +412,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/criterion}
 \input{sections/nonaffine}
 \input{sections/nonaffine-iso}
+\input{sections/affine-ends}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}
