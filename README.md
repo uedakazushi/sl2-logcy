@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-24 / v0.44　研究草稿
+2026-12-24 / v0.45　研究草稿
 
 [研究方針](00_research_plan.md)から再開する。[主原稿](papers/sl2-logcy.tex)と[研究ノート](01_research_notes.md)をこのリポジトリの main で管理する。
 
@@ -32,8 +32,8 @@
 - [第45節](papers/sections/rows.tex)で束型、直線型と $U_{D,B}$ を調べた。端の型 $(2,2,0)$ は必ず束型（命題45.10）。[第46節](papers/sections/polyrow.tex)で多項式グラフの列を $G_F$ に帰着し、標準双曲線なら (I)(II) が残る。$\varphi(0)=0$ の場合も含めて厳密性を判定する。[第47節](papers/sections/local.tex)で各正規形を比較し、[定理47.35](papers/sections/exclude-iii.tex)が (III) の射影 SNC 模型を余次元二の除去後も排除する。
 - [第48節](papers/sections/criterion.tex)で二列の厳密性を調べる。直線を除く場合は[定理48.7–8](papers/sections/removal.tex)で除去と両立する表示を選び、[定理48.9](papers/sections/nonaffine.tex)で三系列に絞る。[定理48.11、系48.12](papers/sections/nonaffine-iso.tex)で三系列を分離し各系列内の同型を決定した。後二系列の実現はそれぞれ $X_*\simeq G$ と $V_1\simeq G$ に同値であり、ともに実現しない。一般の二列のアフィン化の同型は系48.13で有限回の交換と係数比較に帰着する。
 - [定理48.17–20、命題48.23](papers/sections/affine-ends.tex)でアフィン二列を調べる。$(2,1,1)$ で有限端が非零値にある場合は (P) を証明した。$(1,1,2)$ の二つの非零値では各々で単独の単純零端にできる。有限端の値が零を含む場合には $MN\le4$ などで零上の分離を得た。三極の二次式に対する次の境界計算は、周囲による排除と独立な必要条件である。
-- $(1,1,2)$ の二値が非零で $M+N>2$ なら、[定理48.34・系48.36](papers/sections/two-value-extension.tex)で開埋め込みが周囲に一意に延びる。[定理48.102・系48.103](papers/sections/lens-sheaf.tex)により、[貼り合わせ](papers/sections/quadratic-rows.tex) $Z_k$ は $k=0$ のときに限り $G$ と双正則同型である。正の距離の $U_k$ と距離零の逆数を含む模型は $G$ に開埋め込みを持たない。$(+)$ は $U_{D,B}$ となる。残るのは [距離二の修正](papers/sections/two-values.tex) $B_\varphi$ の認識のみであり、長さは $(M,1)$、$M\ge4$（交換を許す）。$M=N=1$ は二項式で扱う。
-- $(2,1,1)$ の有限端が零で零上の両列が (E) を満たせば、[命題48.95–96](papers/sections/plane-reparam.tex)・[補題48.97・定理48.98](papers/sections/plane-gap.tex)により、多項式グラフへの帰着が未決定なのは最小表示の $(M,N,R,S)=(2,4,2,3),(2,3,4,5),(2,4,4,5),(2,3,6,7)$ だけである。係数には連続な自由度があり、実現を主張しない。
+- $(1,1,2)$ の二値が非零で $M+N>2$ なら、[定理48.34・系48.36](papers/sections/two-value-extension.tex)で開埋め込みが周囲に一意に延びる。[定理48.106・系48.107](papers/sections/lens-sheaf.tex)により、[貼り合わせ](papers/sections/quadratic-rows.tex) $Z_k$ は $k=0$ のときに限り $G$ と双正則同型である。正の距離の $U_k$ と距離零の逆数を含む模型は $G$ に開埋め込みを持たない。$(+)$ は $U_{D,B}$ となる。残るのは [距離二の修正](papers/sections/two-values.tex) $B_\varphi$ の認識のみであり、長さは $(M,1)$、$M\ge4$（交換を許す）。$M=N=1$ は二項式で扱う。
+- $(2,1,1)$ の有限端が零で、零上の両列が (E) を満たすとする。[座標の変更](papers/sections/plane-reparam.tex)と[補題48.97・定理48.98](papers/sections/plane-gap.tex)に加え、[節点の排除](papers/sections/node.tex)と[定理48.101・命題48.102–103](papers/sections/special-intersection.tex)により、多項式グラフへの帰着が残る最小表示は $(M,N,R,S)=(2,4,2,3)$ と $(2,3,4,5)$ に限られる。後者では第二列の零上の位数は $(3/2,3/2,2)$ または $(5/3,5/3,5/3)$ である。分岐指数二では零ファイバーが曲線に沿って分裂節点を持つことも必要である。これらの数値の実現は未決定である。
 - [命題48.26–30](papers/sections/three-quadratic.tex)では三極の二次式の候補間の同型を判定し、長さ三を排除した。[補題48.44–命題48.48](papers/sections/three-retraction.tex)では三極の高次の方向を離散化し、単調区間を与えた。[命題48.31](papers/sections/zero-weights.tex)で零上の衝突を根の位数により制限する。
 - [命題48.50–56](papers/sections/three-wall.tex)で三極の二重根による支持函数の降下を第三の極の重みの先まで延ばした。補正項の重みが追いつく最初の点でも降下できるが、無限反復は未証明。
 - [定理48.57–65](papers/sections/quadric-orbits.tex)で $B_\varphi$ の例外面を動かす加法群の一般軌道上での例外面の方程式の次数を $M-1$ 以上とした。曲線中心は直線か双次数 $(1,1)$ に限る。[定理48.66](papers/sections/quadric-matrix.tex)で $Z_k$、$k>0$ の四つの行列成分が円錐曲線について全て一次以下となる可能性を排除。
@@ -70,6 +70,7 @@ python3 scripts/check_swap.py
 python3 scripts/check_elliptic.py
 python3 scripts/check_cycle.py
 python3 scripts/check_recognition.py
+python3 scripts/check_node.py
 python3 scripts/check_standard.py
 python3 scripts/check_two_row.py
 python3 scripts/check_poly_row.py
@@ -88,4 +89,6 @@ python3 scripts/check_affine_ends.py
 
 [周囲の検算](scripts/check_recognition.py)は零の上の局所方程式、整数不等式の有限範囲と部分集合の比較、順序付き二重被覆の恒等式と二指標の合同条件も調べる。層の存在や交叉の論証はこの計算の対象外である。
 
-v0.44 では14本の検算を実行した。LuaLaTeX と BibTeX で316頁の PDF と SyncTeX を生成し、未定義の参照・引用はなかった。検証環境では TeX Live の形式ファイルとキャッシュの場所を一時指定した。VS Code の画面操作、全証明の独立査読・形式検証、新規性の確定は未実施。
+[節点の検査](scripts/check_node.py)は Python 3 の標準ライブラリで有理数を厳密に扱う。補題48.100では左右の折れ線がつながる組がなく、命題48.102ではつながる三組が全て整数格子の条件に違反する。命題48.103では自己交点数の負が26にならないことを検査する。表と検査の上限・遷移は原稿に記した。
+
+v0.45 では15本の検算を実行した。LuaLaTeX と BibTeX で323頁の PDF と SyncTeX を生成し、未定義の参照・引用はなかった。検証環境では TeX Live の形式ファイルとキャッシュの場所を一時指定した。VS Code の画面操作、全証明の独立査読・形式検証、新規性の確定は未実施。

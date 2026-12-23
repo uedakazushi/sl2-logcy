@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.44（研究草稿）}
+\date{2026年12月24日\quad v0.45（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -217,11 +217,15 @@ $x=u=0$ に一致し、両列が (E) を満たす（定理\ref{th:removal-presen
 有限の端が零にある場合には、零上の端の分離条件 (E) を仮定すると、
 型 $(1,1,2)$ は多項式グラフの族に帰着し（定理\ref{th:zero-two}）、
 型 $(2,1,1)$ でも帰着が残るのは第一列の長さが二、第二列が三または四の
-三通りの数値に限られる（定理\ref{th:zero-gap}）。
+二通りの数値に限られる（定理\ref{th:zero-gap}、\ref{th:zero-67}）。
 ここで二極の方向を行列式の和で揃え、無限遠での衝突を定理\ref{th:no-III}と
 同じ交換列の議論で排除する。零の上では、他列の根の部分集合を用いて
 二つの正則写像を作り、それらの像が同一点に達することから、滑らかな因子に
 異なる二枝が現れる矛盾を導く（補題\ref{lem:root-subsets}）。
+さらに $(M,N,R,S)=(2,3,6,7)$ では、零ファイバーの節点が与える
+単項付値の凸多角形を有限の検査で排除し、滑らかな部分の二サイクルを一般ファイバーへ移すと
+自己交点数が両立しないことを示す。$(2,3,4,5)$ でも第二列が不分岐なら
+同様に排除できる（命題\ref{prop:zero-45}）。
 
 二つの非零値の場合に戻る。単独表示の最短距離が正となり得る場合は二つある。
 一列の長さが一なら距離は二に限られ、二次曲面上のアフィン直線に沿う修正 $B_\varphi$ が現れる。
@@ -514,6 +518,8 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/zero-two}
 \input{sections/plane-reparam}
 \input{sections/plane-gap}
+\input{sections/node}
+\input{sections/special-intersection}
 \input{sections/lens-sheaf}
 \input{sections/involution}
 \input{sections/gaaction}
