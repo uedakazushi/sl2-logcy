@@ -312,12 +312,41 @@ $D^{M-1}s\ne0$ を得る。
 \end{proof}
 
 \begin{corollary}\label{cor:quadric-orbit-bound}
-$B_p\simeq G$ なら、どの同型でも $h$ の行列成分に関する次数は $M-1$ 以上である。
+$B_p\simeq G$ なら、どの同型でも $h$ の行列成分に関する次数は $M$ 以上である。
 \end{corollary}
 \begin{proof}
-第二行に第一行の定数倍を足す加法群は $h$ を動かす
-（系\ref{cor:quadric-linear-orders}の証明）。
-各行列成分はその軌道上で一次以下なので、前定理から従う。
+以下の議論は後でも使う。$G$ 上の函数 $h$ と函数体の整数値付値の負 $d$ で
+$d(h)=-1$ とし、行列成分の $d$ の最大値 $m$ は正とする。
+左右いずれからの非自明な冪単一径数群の導分 $\delta$ についても
+次数の増分の上限 $k$ が有限で、ある共通の整数 $l\ge2$ に対し
+\[
+               (\operatorname{gr}_k\delta)^l\operatorname{in}(h)\ne0
+\]
+と仮定する。このとき $h$ の行列成分での最小全次数は $l$ より大きい。
+実際、各成分は軌道上で一次以下なので次数は少なくとも $l$ である。
+ちょうど $l$ とし、次数 $l$ の代表の最高次部分を $H$ とする。
+行列を $Y$ と書き、
+各成分の次数 $m$ の部分を並べた行列を $C$ とする。
+$m>0$ と $\det Y=1$ より $C$ は階数一である。
+
+定数列ベクトル $v\ne0$ と、$v$ を殺す定数行ベクトル $\eta\ne0$ を取る。
+$Y\mapsto (1+\tau v\eta)Y$ に対して
+\[
+ \delta^l h=l!\,H(v\eta Y),\qquad d(\delta^l h)=lk-1 .
+\]
+右の整数は $lm$ に等しくない。左の式の次数は $lm$ 以下だから
+$H(v\eta C)=0$ となる。付随次数環の分数体上で考え、
+一般の $\eta$ で $\eta C$ の張る一定の行方向を $w$ と書く。
+一般の $v$ で $H(vw)=0$ なので全ての $v$ で成り立つ。
+従ってある定数行方向 $w_0$ で $H(vw_0)$ は $v$ について恒等的に零である。
+実際、各係数は $\C$ 上の斉次式で、拡大体上に共通零点があれば
+$\mathbb P^1(\C)$ 上にもある。すると $w_0 b=0$ となる非零の列 $b$ を取り、
+右から $1+\tau b w_0$ を掛けると $l$ 階微分が零となって矛盾する。
+
+本系では系\ref{cor:quadric-linear-orders}により $m>0$ である。
+同系の証明から全ての上記の作用が $h$ を動かすので、
+定理\ref{th:quadric-moving-lnd}と定理\ref{th:quadric-orbit-degree}の証明により
+$l=M-1$ が使え、主張を得る。
 \end{proof}
 
 \begin{proposition}\label{prop:quadric-row-degree}

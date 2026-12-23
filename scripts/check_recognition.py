@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.46).
+"""Checks for the recognition section (sections 42 and 48, v0.47).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -9,6 +9,7 @@
 3. The two one-row families with a removable line and a monomial q.
 4. Cover coordinates, jets, the binomial chart and the exchange inequalities.
 5. Local equations at zero, the subset obstruction and the lens model.
+6. Cubic ambient model, the three lifts and the normalized changes of coordinates.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -472,7 +473,32 @@ def check_plane_and_lens():
     print("local charts, integer bounds and subset obstruction, conic double cover and characters")
 
 
+def check_cubic_ambient():
+    T, V, L, r, lam = symbols("T V L r lam")
+    a, b = a_, b_
+    U = T**2-x*X
+    F = a**5-b**3-p*a**2*b-q*a**3
+    P1 = x**3-T*X-p*x*T-q*x**2
+    P2 = x**2*T-X**2-p*x*X-q*x*T
+    K = (x**2-q*x)*P1-(X+p*x)*P2+(x*T+p*X-q*T+p**2*x)*U
+    for poly, target in [(P1,a*F), (P2,b*F), (K,F**2)]:
+        assert expand(poly.subs({x:a**2,T:a*b,X:b**2})-target) == 0
+    correction = x*(x*T+p*X-q*T+p**2*x)-(X+p*x)**2
+    assert expand(x*P2-T*P1-(X+p*x)*U) == 0
+    assert expand(x*K-P1**2-correction*U) == 0
+    h = z**3+p*z+q
+    assert expand(correction.subs({x:h,T:z*h,X:z**2*h})) == 0
+    # The chart over u != -4, and a transverse slice at a critical line.
+    chart = U.subs(X,x**2*L-A*T-x*(A**2+p)).subs(T,V+x*A)
+    assert expand(chart-V**2-3*x*A*V-x**2*(3*A**2+p-x*L)) == 0
+    assert expand(chart.subs({x:V*L,A:r})).coeff(V,2) == 1+3*r*L+3*r**2*L**2+p*L**2
+    g = z**3+lam**2*p*z+lam**3*q
+    assert expand(lam*g.subs(z,lam*z)-lam**4*h) == 0
+    print("cubic model: graded generators, critical chart and normalized parameters")
+
+
 if __name__ == "__main__":
+    check_cubic_ambient()
     check_plane_and_lens()
     check_cover_charts()
     check_bundles()
