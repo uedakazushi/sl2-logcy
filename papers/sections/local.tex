@@ -556,3 +556,44 @@ $t-\varphi(A)=pq$ は $P_0$ と $Q_0$ の両方で消えるので、定理\ref{t
 $\lim_\gamma(Az^{-\alpha},B'z^{\alpha},z,w)$ は $\psi_\alpha$ の像の点として存在し、$m_0$ ではない（研究ノート）。
 \end{enumerate}
 \end{remark}
+
+\begin{corollary}\label{cor:one-row-endpoint}
+$\varphi$ が定数 $c$ のとき、すなわち一列の開部分 $X_c$（命題\ref{prop:polyrow-common}）で、二つの端が同じ原始ベクトルと同じ値を持ち
+命題\ref{prop:local-model}の局所模型が成り立つなら、$X_c$ は厳密でない。
+\end{corollary}
+\begin{proof}
+定理\ref{th:endpoint-P0}の証明は $\varphi$ が定数でもそのまま通る（$B'=B$、固定曲線は $\{A=B=0\}$、$M$ の階乗性と命題\ref{prop:twisted-chart}だけを使う）。
+$c\ne0$ なら $r_i(\varphi(A))=r_i(c)=0>-(n+1)=r_i(t)$ で同第二項に反する。$c=0$ なら $P_0=\emptyset$ で同第一項に反する。
+\end{proof}
+
+これは定理\ref{th:axis}の条件 (i) 後半の必要性の、$\Gm$ 作用を使わない証明である。二列で $\varphi$ が定数でないときに残るのは、
+$A$ が大きな極を持つ方向から $\bar P_0$ が端点に届く配置だけである。
+
+\begin{proposition}\label{prop:endpoint-Q0}
+定理\ref{th:polyrow-standard}の (III) で $U$ が厳密なら、任意の厳密なコンパクト化で $y_1,y_2$ は $\bar Q_0$（$Q_0=U\cap\{q=0\}$）にも属する。
+\end{proposition}
+\begin{proof}
+注意\ref{rem:endpoint-P0}第二項の $q$ の座標近傍を使う。$W'_F=U\setminus Q_0\simeq M^{(q)}\setminus D^{(q)}$、$M^{(q)}=\{AB'_q=\tilde g^{(q)}(z',w')\}$ は階乗的で、
+命題\ref{prop:twisted-chart}第一項の証明は $p,P_0$ を $q,Q_0$ に替えてそのまま通る。ここで $B'_q=B-R_q$、$R_q|_{A=0}=-\varphi'(0)F_p/q$ であり、
+$E_i$ 上では $B'=0$ から $B=R_p|_{A=0}=-\varphi'(0)F_q/p$ である。従って $E_i$ 上 $A=0$、
+\[
+ B'_q=\delta:=-\varphi'(0)\Bigl(\frac{F_q}{p}-\frac{F_p}{q}\Bigr),
+\]
+$z'$ は一様化元、$w'\to h_n$ であり、(III) の二つの端で $F_q/p-F_p/q\to\mp(n+1)$ である（\verb|check_local.py|）。
+
+$y_i\notin\bar Q_0$ と仮定し、定理\ref{th:endpoint-P0}の証明と同じくトロイダルな変更で端点 $y_i'$ が一つの成分 $D'$ だけに載るようにする。
+$z',w'$ は $W'_F$ の単元なので $\ord_{D'}$ は $(A,z',w')$ で $(\alpha,1,0)$、$\alpha=r_i(A)$ であり、定理\ref{th:endpoint-P0}第二項から $\alpha<0$ である。
+$\psi^{(q)}_\alpha=(Az'^{-\alpha},B'_qz'^{\alpha},z',w')$ は $y_i'$ の近傍で開埋め込みで、$E_i$ 上 $Az'^{-\alpha}=0$、$B'_qz'^{\alpha}=\delta z'^{\alpha}$ である。
+$\varphi'(0)\ne0$ なら $\ord_{E_i}\delta=0$ なので $\delta z'^{\alpha}$ は発散し、$\psi^{(q)}_\alpha$ が $y_i'$ で正則であることに反する。
+$\varphi'(0)=0$ なら $\delta=0$ で極限は $m_0^{(q)}$ となり、$y_i'$ が滑らかな点であることに反する。
+\end{proof}
+
+\begin{remark}\label{rem:endpoint-structure}
+定理\ref{th:endpoint-P0}第三項の状況で、$a=\ord_{D'}A$、$\tau=\ord_{D'}t$、$N=\tau-(\deg\varphi)a>0$、$G=\pi^N\varphi(A)/t$ とし、$r_i=m\ord_{D'}$ と書く。$y_i'$ の近くで次が成り立つ（論理点検のみ）。
+\begin{enumerate}
+\item $G-\pi^N=-\pi^Npq/t$ の因子は $\bar P_0+\bar Q_0$ である。従って $\bar P_0\cup\bar Q_0=\{G=\pi^N\}$、$(\bar P_0\cup\bar Q_0)\cap D'=\bar D_u\cap D'$ である。
+\item $D_u$ 上 $\varphi(A)/t=c/t$ なので $(\bar P_0+\bar Q_0)|_{\bar D_u}=N\,D'|_{\bar D_u}$ であり、$(E_i\cdot(\bar P_0+\bar Q_0))_{y_i'}=mN=-(n+1)-(\deg\varphi)r_i(A)$ である。
+\item $r_i(p)=-1-(E_i\cdot\bar P_0)\le-2$、$r_i(q)=-n-(E_i\cdot\bar Q_0)\le-(n+1)$、$r_i(p)+r_i(q)=(\deg\varphi)\,r_i(A)$ である。
+\end{enumerate}
+これらは互いに整合し、$y_i$ の近傍の情報だけからは矛盾が出ない。(S) の残りには大域的な入力（例えば $\bar P_0$ の $A\to\infty$ 側の構造、$P_0\simeq\{AB=F(0,q)\}\setminus\{\varphi(A)=0\}$）が要る。
+\end{remark}

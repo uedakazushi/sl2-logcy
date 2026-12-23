@@ -17,6 +17,9 @@ at two ends with the same vector and the same value, v0.16).
 5. Remark 47.21 (q-chart): for type (III), along the two ends z' = q/t is a
    uniformizer (leading term 1/p), w' = q^(n+1)/t^n tends to h_n on both ends,
    and the two branches w'(z') have contact order n - 1 (n = 2, 3).
+6. Proposition 47.23: along the two ends of Gamma for type (III),
+   F_q/p - F_p/q tends to -(n+1) and n+1 (n = 2, 3, 4), so
+   (R_p - R_q)|_{A=0} = -phi'(0) (F_q/p - F_p/q) has order 0 when phi'(0) != 0.
 Requires SymPy (checked with 1.14.0).
 """
 import random
@@ -241,6 +244,18 @@ def check_q_chart():
     print("type (III), q-chart: same vector and value h_n at both ends, contact order n - 1 (n = 2, 3)")
 
 
+def check_delta():
+    from sympy import diff, limit, oo
+    for n in (2, 3, 4):
+        hc = [rnz() for _ in range(n + 1)]
+        gam = Rational(2, 5)
+        h = sum(c * p**k for k, c in enumerate(hc))
+        F = (q - h) * (p - q + h - gam) - 1
+        e = (diff(F, q) / p - diff(F, p) / q).subs(q, tau + h).subs(p, tau + 1 / tau + gam)
+        assert limit(e, tau, oo) == -(n + 1) and limit(e, tau, 0) == n + 1, n
+    print("type (III): F_q/p - F_p/q -> -(n+1), n+1 at the two ends (n = 2, 3, 4)")
+
+
 if __name__ == "__main__":
     check_line_type()
     check_open_part()
@@ -248,4 +263,5 @@ if __name__ == "__main__":
     check_II_iso()
     check_boundary_surface()
     check_q_chart()
+    check_delta()
     check_degeneration()
