@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月23日\quad v0.38（研究草稿）}
+\date{2026年12月23日\quad v0.39（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -68,7 +68,10 @@ $D_r$ 型では開部分全体に対し各階数で有界な方程式と同型�
 両列の端の原始性と分離が厳密性を特徴付けることを示す。
 アフィンな場合には、水平境界の節点で二列の座標を比較する。
 各列に無限遠の端が一つずつあり有限の端が二つの非零値にある場合、
-両列の長さが二以上で積が五以上なら、一つの表示で両方の値の端を一つずつにできる。
+列の長さの和が三以上なら、開部分の同型が周囲に一意に延びる。
+同じ表示で各値の端を一つずつにできない場合の候補は、二次曲面に沿う修正と
+二次式の二つの表示を貼り合わせる族に尽きる。両族の厳密性と同型条件を示すが、
+周囲が $\mathrm{SL}_2$ になり得るかは未解決である。
 また同一の開部分に付随する加法群作用が、表示の交換で線形化できなくなる例を与える。
 \end{abstract}
 
@@ -207,9 +210,16 @@ $x=u=0$ に一致し、両列が (E) を満たす（定理\ref{th:removal-presen
 後者では二つの表示の間の交換列を、同一の豊富因子と水平境界の交点数で制限する。
 両列の長さが二以上で積が五以上なら同じ表示で二値とも端を一つずつにでき、
 一列が多項式グラフとなる（定理\ref{th:simultaneous}）。
-一列の長さが一のときには、二次曲面に含まれるアフィン直線に沿う修正が現れる。
-これは厳密な開部分を与え、周囲を $G$ と認識できれば多項式グラフへの帰着に反例を与える
-（命題\ref{prop:gap-two-quadric}）。
+二つの値での単独表示の最短距離が正となり得る場合は二つある。
+一列の長さが一なら距離は二に限られ、二次曲面上のアフィン直線に沿う修正 $B_\varphi$ が現れる。
+両列の長さが二なら、二つの対合の積の冪で貼り合わせた $Z_k$ が現れる。
+このとき任意の正の偶数が抽象模型で距離として現れる
+（命題\ref{prop:gap-two-quadric}、定理\ref{th:gap-quadratic}）。
+列の長さの和が三以上のときは、単元の反転を端の数で排除し、
+除いたファイバーの付値を復元する。これにより開部分の同型が周囲に一意に延びる。
+従って両族の実現問題は、開埋め込みを全く指定しなくても周囲が $G$ となるかに帰着する
+（定理\ref{th:two-value-extension}、系\ref{cor:two-value-list}）。
+実現すれば、いずれも多項式グラフへの帰着の反例となる。
 三端が一列に集中する場合は
 直線型の一次式と一系列の二次式に絞られる（定理\ref{th:three-poles}）。
 二次式では、境界の留数を衝突点の双対化層と比較し、列の長さ三を排除する
@@ -313,6 +323,13 @@ Poloni \cite[Theorem 1.1(2), §3]{Poloni} は $\A^n$ ($n\ge3$) で
 そのような開集合上で零点のない最高次形式は直線の無限遠で二位の極を持つので、
 本稿の厳密な条件を満たさない。Blanc--van Santen \cite[§§4--5]{BVS} は
 $\mathrm{SL}_2$ のアフィン修正による表示を使い、アフィン平面の埋め込みと周囲の自己同型を調べた。
+とくに同論文の補題2.2は、滑らかなアフィン二次曲面上の直線 $\nu_p$ の同値条件を
+$\deg p\ge3$ で決定する。修正 $B_\varphi$ の中心はこの直線である。
+本稿では、例外面を保つ同型が修正前の三次元空間の同型に降りることを示し、
+この補題を使って例外面付きの同型を判定する（定理\ref{th:relative-quadric}）。
+また、行列成分が一つの平面座標について一次以下の閉埋め込みを調べ、
+その像が標準平面と同値であることを示す（定理\ref{th:ruled-plane}）。
+この条件は同論文の Definition 1.2 で行列成分の一つを平面座標にする条件とは区別する。
 本稿の滑らかな $D_{2,q}$ は一次ホモロジーに捩れを持つ。
 Dubouloz--Finston \cite{DF} は穴あき平面上の $\mathbb G_a$ 束の全空間を調べ、
 零点のない三形式の類による判定法と、$\mathrm{SL}_2$ と微分同相で同型でない例を与えた。
@@ -427,6 +444,10 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/two-values}
 \input{sections/three-quadratic}
 \input{sections/zero-weights}
+\input{sections/quadratic-rows}
+\input{sections/two-value-extension}
+\input{sections/marked-quadric}
+\input{sections/three-retraction}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}
