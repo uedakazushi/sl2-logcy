@@ -14,6 +14,9 @@ at two ends with the same vector and the same value, v0.16).
    restricts to z = 0 as const * w^j * (w - h_n)^2, so D = {A B' = g~(0, w)}
    has the two cluster charts D cap {A != 0} and D cap {B' != 0} (coordinates
    (A, w) and (B', w)) and D cap {w = h_n} = {A B' = 0} = L cup L'.
+5. Remark 47.21 (q-chart): for type (III), along the two ends z' = q/t is a
+   uniformizer (leading term 1/p), w' = q^(n+1)/t^n tends to h_n on both ends,
+   and the two branches w'(z') have contact order n - 1 (n = 2, 3).
 Requires SymPy (checked with 1.14.0).
 """
 import random
@@ -206,10 +209,43 @@ def check_degeneration():
     print("lc-degeneration: lam*Omega_4 is the residue form; weight valuation = (1,0,0) monomial (5 random phi)")
 
 
+def check_q_chart():
+    u, Z = Symbol("u"), Symbol("Z")
+    for n in (2, 3):
+        hc = [rnz() for _ in range(n + 1)]
+        h = sum(c * p**k for k, c in enumerate(hc))
+        gam, phi0, order = Rational(1, 3), Rational(7, 5), n + 1
+        res = []
+        for end in ("inf", "zero"):
+            if end == "inf":
+                T = 1 / u
+                for _ in range(order + 4):
+                    T = series(1 / u - gam - 1 / T, u, 0, order + 3).removeO()
+            else:
+                T = u
+                for _ in range(order + 4):
+                    T = series(1 / (1 / u - gam - T), u, 0, order + 4).removeO()
+            qq = T + h.subs(p, 1 / u)
+            tt = qq / u + phi0
+            zq = series(qq / tt, u, 0, order + 2).removeO()
+            wq = series(qq**(n + 1) / tt**n, u, 0, order + 2).removeO()
+            assert expand(series(zq, u, 0, 2).removeO()) == u
+            U = Z
+            for _ in range(order + 3):
+                U = expand(series(Z - (zq.subs(u, U) - U), Z, 0, order + 2).removeO())
+            res.append(expand(series(wq.subs(u, U), Z, 0, order + 1).removeO()))
+        w1, w2 = res
+        assert w1.subs(Z, 0) == hc[n] == w2.subs(Z, 0)
+        d = expand(w1 - w2)
+        assert min(m[0] for m in Poly(d, Z).monoms()) == n - 1
+    print("type (III), q-chart: same vector and value h_n at both ends, contact order n - 1 (n = 2, 3)")
+
+
 if __name__ == "__main__":
     check_line_type()
     check_open_part()
     check_contact()
     check_II_iso()
     check_boundary_surface()
+    check_q_chart()
     check_degeneration()

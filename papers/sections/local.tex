@@ -469,3 +469,90 @@ $\mu$（$(x,u,t)$ 座標の $w=(0,1,0)$）は $\operatorname{Aut}^0(Y,B)$ に入
 満たされない一般の二列の表示では制約にならない。一列の場合（定理\ref{th:axis}）に除去直線が決まったのは、$\mathfrak t_X\ne0$ だったためである。
 \end{enumerate}
 \end{remark}
+
+\subsection{捻った座標近傍と固定曲線の端点}
+定理\ref{th:local-flop}の状況を続ける。$T$ の座標 $(A,z,w)$ の単項付値を値の組 $(v(A),v(z),v(w))$ で表す。$U$ の lc place は全てこの形である（命題\ref{prop:log-vector-fields}の証明）。
+整数 $\alpha$ に対し $\rho_\alpha=(\alpha,1,0)$ と置き（$\rho_0=\rho$）、$W_F$ の自己同型
+\[
+ \Phi_\alpha(A,B',z,w)=(Az^{-\alpha},\,B'z^{\alpha},\,z,\,w)
+\]
+を考える。$\Phi_\alpha$ は $AB'=\tilde g(z,w)$ と $\Omega=\pm d\log A\wedge d\log z\wedge d\log w$ を保ち、$\mu$ と可換で、付値 $\rho_\alpha$ を $\rho$ に移す。
+$\Phi_\alpha$ は $U$ には延びないが、$W_F$ の近くの局所的な議論には十分である。
+
+\begin{proposition}\label{prop:twisted-chart}
+$D$ を付値 $\rho_\alpha$ を持つ $B$ の成分とし、$D^\circ=D\setminus(B-D)$、$Y_D=Y\setminus(\bar P_0\cup(B-D))$ と置く。
+\begin{enumerate}
+\item $\psi_\alpha=(Az^{-\alpha},B'z^{\alpha},z,w)$ は $Y_D$ 上の射で、$M$ への開埋め込みである。$\psi_\alpha(D^\circ\setminus\bar P_0)\subset D_M$（$M$ の因子 $\{z=0\}$）である。
+\item $\min\{j\alpha:\varphi_j\ne0\}>-(n+1)$（特に $\alpha\ge0$）なら $\bar P_0\cap D^\circ=\emptyset$ である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+第一項。$\ord_D$ は $(A,z,w)$ の単項付値なので、$\ord_D\tilde g(z,w)=0$（$\tilde g(0,w)\ne0$）、$\ord_DB'=-\alpha$ であり、
+$Az^{-\alpha},B'z^{\alpha},z,w,w^{-1}$ の $\ord_D$ は $0,0,1,0,0$ である。これらは $W_F$ 上正則で、$Y_D$ の素因子は $D^\circ\setminus\bar P_0$ と $W_F$ の素因子の閉包なので、
+$\psi_\alpha$ は $Y_D$ 上の射であり、像は $M$ に入る。$W_F$ 上では $\psi_\alpha$ は $\Phi_\alpha$ と $W_F=M\setminus D_M$ の合成で、同型である。
+$(Az^{-\alpha},z,w)$ も $T$ の座標で $\ord_D$ はそこで $(0,1,0)$ だから、$\psi_\alpha$ は $D$ の生成点を $D_M$ の生成点に写す。
+以下は定理\ref{th:open-chart}第二項の証明と同じである：$M$ は階乗的なので \cite[Corollary 2.63]{KM} により例外集合は純余次元一だが、どの素因子も潰れないので空であり、
+Zariski の主定理により開埋め込みである。
+
+第二項。$y\in D^\circ$ とする。$\ord_D t=\ord_D(wz^{-(n+1)})=-(n+1)$、$\ord_D\varphi(A)=\min\{j\alpha:\varphi_j\ne0\}$ なので、
+$U$ 上正則な $\varphi(A)/t$ は $\ord_D$ が正であり、$y$ の近くで境界は $D$ だけだから $y$ で正則かつ零となる。
+従って $t-\varphi(A)=t\,(1-\varphi(A)/t)$ は $y$ の近傍の $U$ の点で零にならず、$P_0\subset\{t=\varphi(A)\}$ から $y\notin\bar P_0$ である。
+\end{proof}
+
+固定曲線 $\{A=B'=0\}\cap W_F$ の二本の枝を $E_1,E_2$、$Y$ での端点を $y_1,y_2$ とする（命題\ref{prop:gm-reduction}の記号）。
+$E_i$ は端の近くで $z$ の上のグラフ $w=h_n+b_i(z)$ であり、$z$ は $E_i$ の端での一様化元である。$y_i$ を通る $B$ の成分を $D_k$ とし、
+$E_i$ の熱帯化を $r_i=\sum_k(E_i\cdot D_k)_{y_i}\ord_{D_k}$（$y_i$ を含む層の上の準単項付値）と定める。
+
+\begin{theorem}\label{th:endpoint-P0}
+$U$ が厳密なら、任意の厳密なコンパクト化 $(Y,B)$ と $i=1,2$ に対し次が成り立つ。
+\begin{enumerate}
+\item $y_i\in\bar P_0$ である。
+\item $r_i$ は lc place で、$r_i(t)=-(n+1)$ かつ $r_i(\varphi(A))<r_i(t)$、すなわち $(\deg\varphi)\,r_i(A)<-(n+1)$ である。特に $r_i(A)<0$ である。
+\item トロイダルな変更で $y_i$ が $B$ のただ一つの成分 $D'$ に載るようにすると、$y_i$ の近くで $\bar P_0\cap D'\subset\bar D_u$ である。
+すなわち $\bar P_0$、$\bar D_u$、$D'$ は $y_i$ を通る曲線を共有する。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$r_i$ は SNC 対の層の上の正の整数の重みの準単項付値なので lc place である。$t$ は $U$ の単元なので $\operatorname{div}_Yt$ は $B$ に台を持ち、
+$r_i(t)=\ord_{E_i}t=\ord_{E_i}(wz^{-(n+1)})=-(n+1)$ である。
+
+層の吹き上げを繰り返すトロイダルな変更 $Y'\to Y$ で、$r_i$ が $B'$ のある成分 $D'$ の付値の正の整数倍となるものを取る。$Y'$ も滑らかな射影的な厳密コンパクト化であり、
+熱帯化はトロイダルな変更で変わらないので、$E_i$ の $Y'$ での端点 $y_i'$ は $D'$ だけに載る（$y_i'$ を含む層の錐の相対内部に $r_i$ がある）。
+
+第一項。$y_i\notin\bar P_0$ と仮定する。$y_i'$ は $y_i$ の上にあり、$\bar P_0$ の狭義変換は $y_i$ の近傍の逆像と交わらないので $y_i'\notin\bar P_0$ である。
+$z,w$ は $W_F$ の単元なので $y_i'$ の近くで $\operatorname{div}z,\operatorname{div}w$ は $D'$ に台を持ち、$r_i=m\ord_{D'}$ と書けば
+$m\ord_{D'}z=\ord_{E_i}z=1$、$m\ord_{D'}w=\ord_{E_i}w=0$ である。従って $m=1$ で、$\ord_{D'}=\rho_\alpha$（$\alpha=r_i(A)\in\Z$）である。
+命題\ref{prop:twisted-chart}第一項により $\psi_\alpha$ は $y_i'$ の近傍で開埋め込みである。$E_i$ 上で $Az^{-\alpha}=B'z^{\alpha}=0$ だから
+$\psi_\alpha(y_i')=\lim_{E_i}(0,0,z,w)=(0,0,0,h_n)=m_0$ となり、$Y'$ が滑らかで $m_0$ が $M$ の特異点であることに反する。
+
+第二項。$Y'$ で $a=\ord_{D'}A$、$\tau=\ord_{D'}t<0$ と置く。$\varphi(A)/t=\sum_j\varphi_jA^j/t$ の各項は $U$ 上正則で $\ord_{D'}=ja-\tau$ を持つ。
+$r_i(\varphi(A))\ge r_i(t)$、すなわち全ての $\varphi_j\ne0$ で $ja\ge\tau$ と仮定する。$y_i'$ の近くで境界は $D'$ だけなので各項は $y_i'$ で正則である。
+$ja>\tau$ の項は $D'$ 上で消える。$ja=\tau$ の項は $j\ge1$（$\tau<0$）なので $\bar D_u$ 上で消え、$y_i'\in\bar E_i\subset\bar D_u$ である。
+従って $(\varphi(A)/t)(y_i')=0$ であり、$1-\varphi(A)/t$ は $y_i'$ で単元、$t-\varphi(A)=pq$ は $y_i'$ の近傍の $U$ の点で零にならず、$y_i'\notin\bar P_0$ となって
+第一項を $Y'$ に適用したものに反する。$a\ge0$ なら全ての $j$ で $ja\ge0>\tau$ だから、$a<0$ であり、最小値は $j=\deg\varphi$ で取られる。
+
+第三項。$N=\tau-(\deg\varphi)a>0$（第二項）とし、$\pi$ を $y_i'$ での $D'$ の局所方程式とする。$G=\pi^N\varphi(A)/t$ は $y_i'$ で正則で、
+$j<\deg\varphi$ の項は $D'$ 上で消えるから、$G|_{D'}=\varphi_d(\pi^NA^d/t)|_{D'}$（$d=\deg\varphi$）である。$\pi^NA^d/t$ は $y_i'$ の近くで正則で、
+零点は $A$ の零点 $\bar D_u$ だけだから、$G|_{D'}$ の零点は $\bar D_u\cap D'$ である。一方 $P_0$ 上 $\varphi(A)/t=1$ なので $\bar P_0$ 上 $G=\pi^N$ であり、
+$\bar P_0\cap D'$ 上で $G=0$ となる。従って $\bar P_0\cap D'\subset\bar D_u$ である。$y_i'\in\bar P_0\cap D'$ は二つの Cartier 因子の交わりなので、これは $y_i'$ を通る曲線である。
+\end{proof}
+
+\begin{corollary}\label{cor:endpoint-P0}
+命題\ref{prop:gm-reduction}の仮定（$\mu$ が $y_1$ または $y_2$ を含む $\Gm$ 安定な開集合 $Y^\bullet\supset W_F$ 上で正則）のもとでは、
+同命題の証明の第一段落により $P_0\cap Y^\bullet=\emptyset$、$\bar P_0$ は既約なので $\bar P_0\cap Y^\bullet=\emptyset$ であり、定理\ref{th:endpoint-P0}第一項に直ちに反する。
+特に命題\ref{prop:gm-reduction}の結論は、不変函数による $y_1,y_2$ の分離を使わず、一方の端点だけで得られる。
+\end{corollary}
+
+\begin{remark}\label{rem:endpoint-P0}
+\begin{enumerate}
+\item 定理\ref{th:endpoint-P0}により、(S) の (III) についての部分は「固定曲線の端点 $y_i$ が $\bar P_0$ に載る配置」の排除と同値になった。
+その配置では $\bar D_u$ と $\bar P_0$ が $y_i$ を通る境界の曲線を共有し（定理\ref{th:endpoint-P0}第三項）、$A$ は $y_i$ を通る境界成分に沿って $t^{1/\deg\varphi}$ より高い位数の極を持つ（同第二項）。
+トーリック模型では $P_0$ は $\{p=0\}$ の面の曲線 $\{t=\varphi(A)\}$ の上の例外因子、$E_i$ は $\rho$ の端の上にあり、両者は離れている。
+\item $p$ と $q$ の役割を入れ替えても同じ状況になる。(III) の二つの端は $(q,t)$ でも同じ原始ベクトル $(-n,-(n+1))$ と同じ値 $q^{n+1}/t^n\to h_n$ を持ち、
+$z'=q/t$、$w'=q^{n+1}/t^n$ で二本の枝は接触の位数 $n-1$ で $(0,h_n)$ を通る（\verb|check_local.py|）。$\C[U][1/q]$ は一意分解整域なので命題\ref{prop:local-model}と同じ局所模型が得られ、
+$\mu^{(q)}\cdot(A,B'_q)=(\mu A,\mu^{-1}B'_q)$（$q,t$ を固定）の固定曲線の端点は $\bar Q_0$（$Q_0=U\cap\{q=0\}$）に載る。
+$t-\varphi(A)=pq$ は $P_0$ と $Q_0$ の両方で消えるので、定理\ref{th:endpoint-P0}第二項の証明は $\bar Q_0$ についても同時に働く。
+\item 同じ議論は、$W_F$ の中の $z$ の上の切断である曲線の芽 $\gamma$ で、$Y$ での端点が $\bar P_0$ に載らないものに適用できる。そのとき $\alpha=r_\gamma(A)$ について
+$\lim_\gamma(Az^{-\alpha},B'z^{\alpha},z,w)$ は $\psi_\alpha$ の像の点として存在し、$m_0$ ではない（研究ノート）。
+\end{enumerate}
+\end{remark}
