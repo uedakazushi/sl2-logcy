@@ -1,0 +1,513 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{例外面の五次方程式の排除}
+\label{subsec:quintic}
+\begin{theorem}\label{th:quintic}
+定理\ref{th:two-modification-bound}の両模型で $L=3$ ならば $D\ge6$ である。
+特に $Y_h$ および $M=4$ の $B_p$ では、周囲を $G$ と同一視する
+どの座標でも、例外面の方程式は六次以上となる。
+\end{theorem}
+定理\ref{th:pole-width}により、排除すべき次数は五だけである。
+最高重み部分の三重の零に沿って展開し、修正前の曲面への写像を作る。
+滑らかな二次曲面ではその上の正則性が、二次錐では二重被覆上の曲線の次数が障害になる。
+
+\begin{lemma}\label{lem:five-leading}
+$D=5,\ L=3$ と仮定する。定理\ref{th:pole-width}の証明と同じ記号で
+場合 I または II の形にでき、場合 II では $\beta\ne2\alpha$ とできる。
+$K=3,\ W+1=3R_*$ である。さらに次のどちらかが成り立つ。
+\begin{enumerate}
+\item $Y_0,Z_0$ はともに非零定数である。
+\item 場合 II で $Y_0$ は超越的、$\beta=3\alpha,\ m=3\alpha+1$、
+$P$ は $(Z-cY^3)^3$ の非零定数倍である。ただし $c\in\C^*$。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$D<2L$ なので定理\ref{th:two-modification-bound}により最大の次数 $m$ を左上に集中できる。
+まず $y=b/a,\ z=c_0/a$ とする。ここでは左下の成分を $c_0$ と書く。
+$\alpha=m-d(b)\le\beta=m-d(c_0)$ とし、$\alpha+\beta<m$ である。
+重複度 $K\ge3$ の証明は $\alpha=\beta$ でも有効である。
+$Y_0,Z_0$ がともに定数でなければ、$P(Y,Z,1)$ が消えるので
+この二元の生成体の超越次数は一である。従って $P$ は、
+この点を重み作用で動かした閉包の既約方程式の三乗で割れる。
+実際、$T$ の $m$ 乗根を取って $T=1$ に戻せば、生成点での重複度が保たれる。
+この議論は以下の座標変更後にも使える。
+
+いま既約方程式の各項には $i+r,j+r\le1$ が必要である。
+$1,Y,Z,YZ,T$ のうち同重みとなり得るのは $Y,Z$ のみである。
+従って $\alpha<\beta$ なら場合 I で両剰余は定数となる。
+$\alpha=\beta$ なら常に $b,c_0$ の初項は比例する。
+場合 II のように $z=(b-\lambda c_0)/a$ と取り直し、$\beta=m-d(b-\lambda c_0)$ とする。
+同定理の証明の正値性と行変換により、$0<\alpha<\beta<m,\ 2\alpha<m$ で、
+$\beta=2\alpha$ なら $Z_0/Y_0^2$ は非定数とできる。
+
+新しい二元の少なくとも一つが非定数なら、既約方程式では $i+2j+2r\le3$ である。
+$Y_0$ が定数なら $Y^j$ と $T^r$ の重みの一致から $m=3\alpha$ であり、
+$W\le 5m-3m=2m$ となる。ところが $Z_0$ が超越的だから
+$k_1=2m-\beta$ である。これは定理\ref{th:two-modification-bound}の証明で
+$da\wedge db$ を $da\wedge d(b-\lambda c_0)$ に取り替えた外積の計算による。
+従って $W+1\ge3(k_1-\alpha)>2m+1$ となり矛盾する。
+
+$Y_0$ が超越的なら $k_2=2m-\alpha$ である。
+$1,Y,Y^2,Z,T,Y^3,YZ,YT$ の重みを比較する。
+$Z$ と $Y^2$ だけの関係は既に除いた。
+$YZ$ と $T$ の一致を使うなら、$Y^3$ も同じ重みの場合を含めて
+$\alpha+\beta=m,\ W\le2m$ なので $W+1\ge3(k_2-\beta)=3m$ に反する。
+残るのは $Z$ と $Y^3$ の一致であり、
+\[
+ \beta=3\alpha<m,\qquad 5m-9\alpha+1\ge W+1\ge3(2m-4\alpha).
+\]
+よって $m=3\alpha+1$ で全て等号となり、三乗以外の因子は定数である。
+
+定数の場合も含め $\beta=2\alpha$ は場合 II から除かれたので、
+定理\ref{th:pole-width}の因子ごとの幅の評価を足して $3K\le10$ を得る。
+従って $K=3$ であり、式\eqref{eq:pole-congruence}が適用できる。
+\end{proof}
+
+$R_i=R_*$ を満たすどの方向についても、対応する純三階微分は
+$(Y_0,Z_0,1)$ で消えない。実際、式\eqref{eq:pole-pure}の右辺は
+$W+3\alpha$ または $W+3\beta$ に一致する。このうち一方向を選ぶ。
+補題\ref{lem:five-leading}の第二の場合には $z$ 方向を選べる。
+
+\begin{lemma}\label{lem:degree-five-residue}
+補題\ref{lem:five-leading}の設定で、両剰余が定数の場合に限り、
+必要に応じて $y,z$ と $\alpha,\beta$ および二つの添字を同時に交換する。
+$R_2=R_*$ で $P(Y,Z,1)$ の $Z$ に関する三階微分は
+$(Y_0,Z_0)$ で非零、かつ $W+1=3R_*$ とする。
+$\nu=-d$ を $\sigma^m=1/a$ を添加した体に延長する。
+このとき拡大後の剰余体は二つの独立な元 $\eta,\zeta$ で生成され、
+元の剰余体 $\C(S)$ はその有限次の部分体である。
+$H$ を $f/\sigma$ の剰余とすると
+\[
+ H=C\zeta^3+C_1(\eta)\zeta+C_0(\eta),
+ \qquad C\in\C^*,\quad C_i\in\C[\eta].
+\]
+さらに $\C[S]$ の像は $\C[\eta,\zeta]$ に入る。
+また $H^m=(a f^m)|_S$ は $S$ で正則で、体積形式の留数は
+拡大後 $d\eta\wedge d\zeta$ の定数倍である。
+さらに $\delta=\partial_z$ の最高部の導分 $\Delta$ に対し、
+$\ker\Delta$ の次数零の有理函数は拡大後 $\C(\eta)$ に入る。
+\end{lemma}
+\begin{proof}
+$\nu(\sigma)=1$ であり、$\nu$ の値群は変わらない。
+$\theta=\operatorname{in}(\sigma)^{-1}$ と取る。
+実際、もとの付値の一様化元で $\sigma$ を割ると単元の $m$ 乗根を添加することになり、
+この拡大は不分岐である。
+$x=y/\sigma^\alpha,\ w=z/\sigma^\beta$ とし、
+\[
+ G(\sigma,x,w)=\sigma^W f(\sigma^{-m},\sigma^\alpha x,\sigma^\beta w)
+\]
+と書く。ここで $f$ の変数は $(a,y,z)$ である。
+$G$ は多項式で $G(0,x,w)=P(x,w,1)$ である。
+$G_{ww}=0$ を $w=\psi(\sigma,x)$ と解く。
+補題\ref{lem:five-leading}の第一の場合は $x=Y_0$ の近くの形式級数で、$\psi(0,Y_0)=Z_0$ となる。
+第二の場合は $\psi(0,x)=c x^3$ であり、
+$\psi\in\C[x][[\sigma]]$ である。実際、逐次決定の際の分母は非零定数である。
+
+$k=k_2$ と置く。$\Delta^3\operatorname{in}(f)\ne0$ により
+$\nu(\delta^2 f)=1-2k$ である。
+従って $G_{ww}$ の位数は $W+2\beta+1-2k=k-\beta>0$ で、
+$G_{www}$ の剰余は非零定数となる。よって
+\[
+ Z_*=(z-\sigma^\beta\psi(\sigma,x))/\sigma^k
+\]
+は位数零である。ここでの代入は付値の完備化で行う。
+
+$y$ から $\sigma$ の定数係数の項を順に引き、初めて非定数の剰余が現れる位置を $h$ とし、
+\[
+                   y=\sum_{j<h} c_j\sigma^j+\sigma^h Y_*
+\]
+と書く。$Y_*,Z_*$ の剰余を $\eta,\zeta$ とする。
+この $h$ は有限で $h+k=2m$、かつ $\eta,\zeta$ は独立である。
+これを見るため、まず任意の有理函数 $b'$ に対し
+\[
+ (\delta b')\Omega=\mathrm{const}\cdot\sigma^{-2m}
+                  d\log\sigma\wedge dy\wedge db'
+\]
+を使う。$y$ の定数項の除去が任意の位数まで可能なら
+右辺の位数はいくらでも大きくなり矛盾する。
+$\Omega$ が単純極を持つことから $k\le2m-h$ を得る。
+逆に $\eta$ と代数独立な剰余を持つ位数零の $b'$ は元の函数体から取れる。
+このとき対数微分の外積の先頭部は非零なので $k=2m-h$ である。
+さらに
+\[
+ \Omega=\mathrm{const}\cdot\sigma^{-2m}
+     d\log\sigma\wedge dy\wedge dz
+       =\mathrm{const}\cdot d\log\sigma\wedge dY_*\wedge dZ_*
+\]
+より二つの剰余が独立であり、留数の主張も従う。
+形式微分の等式は一般点近くで局所方程式を $\sigma$ に取り、
+対数微分を基底とした完備化で計算できる。必要な有限次数まで切断してもよい。
+
+$\sigma,y,z$ の有理函数はこの置換で $\sigma$ の Laurent 級数になり、
+係数は $Y_*,Z_*$ の有理函数である。
+非零の先頭係数は剰余の独立性により消えないから、剰余体はちょうど $\C(\eta,\zeta)$ である。
+$G$ の展開では係数は多項式であり、
+$w=\psi+\sigma^{k-\beta} Z_*$ の二次項が消え、
+$W+1=3(k-\beta)$ 次に三次項の非零定数係数が現れる。
+それ以前の係数は $\nu(f)=1$ により全て零となるので $H$ の形を得る。
+修正前の環の元も $G$ 上の正則函数なので、同じ展開の各係数は多項式である。
+従って $\C[S]$ は多項式環に写る。
+$H^m$ の正則性は修正前の座標環で $f$ を逆にすると両方の環が一致し、
+$a$ の極が $m$ 位であることによる。
+外積の上界は拡大体でも同じなので $\delta$ は完備化に連続に延びる。
+最後に $\delta\sigma=\delta Y_*=0,\ \delta Z_*=\sigma^{-k}$ なので、
+拡大した次数環で $\operatorname{in}(\sigma)^k\Delta$ は剰余体上の
+$\partial_\zeta$ である。これで最後の主張も従う。
+\end{proof}
+
+\begin{proposition}\label{prop:five-B-residue}
+$B_p$ で $L=3$ の場合、補題\ref{lem:degree-five-residue}の状況は起こらない。
+\end{proposition}
+\begin{proof}
+定理\ref{th:quadric-orbit-degree}の証明のように、
+$\Delta$ の次数零の有理不変量から
+$\pi:S\to\mathbb P^1$ を取り、一般軌道が射影されるアフィン直線をその一般ファイバーとする。
+この $\pi$ は次数零の有理不変量である。
+実際、同証明で用いた有理不変量は $\pi$ の非定数有理函数であり、標数零である。
+一方 $\Delta^3\operatorname{in}(f)\ne0$ かつ
+$\Delta^4\operatorname{in}(f)=0$ である。
+後者は $G$ の展開によっても、$W+1=3(k-\beta)<4(k-\beta)$ と
+$d(\delta^4 f)\le W+4\beta$ によっても分かる。
+よって $\pi$ の一般ファイバーは $\Gamma_p$ と高々三点で交わる。
+補題\ref{lem:quadric-horizontal}より $\pi$ は全射でなく、
+底の座標を取り直せば正則函数で $\deg(\pi|_{\Gamma_p})=3$ である。
+この正則函数は補題\ref{lem:quadric-immobile}と
+補題\ref{lem:quadric-horizontal}の証明の重みの議論から
+重み付き次数が三となる。実際、一般ファイバーが直線なので
+$\pi$ の Hamilton 導分は非零の局所冪零導分であり、
+$\pi$ の最高部は $\nu_p$ の先頭係数の点で消えない。
+$(X,Y,Z)$ の重みは $5,3,4$ なので、定数倍と平行移動により $\pi=Y$ となる。
+
+補題\ref{lem:degree-five-residue}により $Y=Y(\eta)$ は非定数多項式である。
+修正前の留数二形式は $d\log Y\wedge dZ$ の定数倍だから
+\[
+               Z=\kappa\,\frac{Y}{Y'}\zeta+B(\eta),
+       \qquad  \kappa\in\C^*,\quad B\in\C(\eta)
+\]
+となる。ここで $Y'=dY/d\eta$ である。
+$Y\ne0$ の上で $\Gamma_p$ の方程式は
+$Q=Y^3(p(Z/Y)-Y)$ であり、
+$(f^m a)|_S$ は $Q^m$ で割れる。これは
+定理\ref{th:quadric-moving-lnd}の証明の次数環の記述による。
+$H^m=(f^m a)|_S$ の $\zeta$ 次数は $3m$ なので、
+$\C(\eta)[\zeta]$ 上で $H$ は $Q$ の $\C(\eta)^*$ 倍である。
+三次係数を比べると
+\[
+               H=\mathrm{const}\cdot (Y'/Y)^3 Q .
+\]
+二次係数が零だから $B(\eta)=b_0Y$ で、$b_0$ は
+$p(v+b_0)$ の二次係数を零にする定数である。従って
+\[
+               C_0(\eta)=\mathrm{const}\cdot (Y')^3 (p(b_0)-Y)
+\]
+は多項式である。
+非定数多項式 $Y$ の零を一つ取り、$\C(\eta,Z)$ で
+$Z$ を固定する代わりに $X$ を独立変数として、
+$Z(Z+1)=XY$ の $Z=-1$ に近づく枝を取る。
+すなわち零の近くの $\C(X)$ 係数形式級数で $Z$ を一意に解く。
+ここで $Q$ は単元、$Y'/Y$ は単純極を持つ。
+これは $H^m$ が $X,Y,Z$ の多項式であることに反する。
+\end{proof}
+
+\begin{lemma}\label{lem:five-cone}
+$Y_h$ で補題\ref{lem:degree-five-residue}の設定を用いる。
+二次錐 $S$ の二重被覆の座標を $X,Y$ と書き、
+$F=X^5-Y^3-pX^2Y-qX^3$ とする。適当に符号を選ぶと
+\[
+ X=c_1\eta+c_2,\qquad Y=c_3\zeta,\qquad H=c_4 F(X,Y)
+ \quad(c_1c_3c_4\ne0).
+\]
+特に $H$ の定数項 $C_0(\eta)$ の次数は五である。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:cubic-graded}の環で $s=\operatorname{in}(f),\ sv=F$ とする。
+$\Delta$ は $v^2$ を殺し、$\Delta^4s=0,\ \Delta^3s\ne0$ である。
+$v^2=1$ に制限した平面の局所冪零導分を $\partial$ とする。
+定理\ref{th:cubic-degree}の証明により、重み $3,5$ に対する最高部は一方の座標を殺す。
+$\partial^4 F=0$ だからこの座標は $X$ である。
+
+実は $\partial X=0$ である。非定数の多項式不変量の一般ファイバーの既約成分を取る。
+一般軌道は閉じているのでこの成分に一致し、成分の既約方程式も不変である。
+従ってその最高部は $X^j$ の定数倍である。
+$F=0$ との交点数は $3j$ である。実際、二式の最高部は正則列なので
+商の長さは最高部で計算できる。これは最高部の関係が Koszul 関係で生成されることからも従う。
+一方、軌道は加法群に同型で、$F$ の制限は三次だから $j=1$ を得る。
+よってこの成分の方程式が $X$ の一次式となり、主張が従う。
+斉次元の $v^2=1$ への制限は単射だから $\Delta(X^2)=0$ である。
+
+補題\ref{lem:degree-five-residue}より
+$X^2=A(\eta)$ は非定数多項式で $XY,Y^2$ は $\eta,\zeta$ の多項式である。
+$X$ を添加した体で $Y=(XY)/X,\ V=F/H$ と置く。
+$V^2$ は $v^2\operatorname{in}(\sigma)^2$ の像なので $\zeta$ に依存しない。
+修正前の留数形式は二重被覆上で $dX\wedge dY$ の定数倍である
+（$x=X^2,\ T=XY$ を $dx\wedge dT/x$ に代入する）。
+従って $Y_\zeta$ は $1/X'$ の非零定数倍である。
+$H=F/V$ の二次係数は零で、三次係数は非零定数だから
+\[
+            Y=\mathrm{const}\cdot\zeta/X',\qquad
+            V=\mathrm{const}\cdot (X')^{-3}.
+\]
+$Y^2$ の多項式性より $A/(A')^2$ は多項式であるから、
+$A$ は一次式または一次式の平方となる。
+一方 $\operatorname{in}(a)=v^m U(X,Y)$ と書けば $U$ は多項式で
+$U=V^{-m}$ である。$A$ が一次式なら $X'$ が $X^{-1}$ の定数倍となり不可能である。
+従って $X$ は一次式である。
+\end{proof}
+
+\begin{lemma}\label{lem:five-count}
+$Y_h$ で $m\le10$ であり、補題\ref{lem:five-leading}の第一の場合に限る。
+$m,\alpha,\beta$ は全て偶数である。交換前の $R_2=R_*$ なら $m\le9$ である。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:five-cone}より $\operatorname{in}(a)$ は $v^m$ の非零定数倍である。
+符号不変性より $m$ は偶数で、両剰余が定数なら
+$\operatorname{in}(ay),\operatorname{in}(az)$ についても同様に $\alpha,\beta$ は偶数である。
+
+補題\ref{lem:degree-five-residue}の変数の順序を使い、
+$y=\phi(\sigma)+\sigma^h Y_*$ と書く。
+第一の場合、$\gamma\in\mu_m$ のうち
+$\phi(\gamma\sigma)=\phi(\sigma)$ かつ $\gamma^\beta=1$ となる部分群を $J$ とする。
+第二の場合は $J=\mu_m$ とする。
+$\gamma\in J$ のとき $\sigma$ を $\gamma\sigma$ に替えると、
+同じ行列に対応する新しい剰余は
+\[
+                 (\gamma^{-h}\eta,\gamma^{-k}\zeta)
+\]
+である。実際、$G_{ww}=0$ の局所解の一意性から
+$\psi(\gamma\sigma,\gamma^{-\alpha}x)=\gamma^{-\beta}\psi(\sigma,x)$ である。
+第二の場合も $\phi=0,\ h=\alpha,\ \beta=3\alpha$ なので同じである。
+従って $H$ は $\gamma^{-1}$ 倍され、$X^2$ は変わらない。
+これは $f/\sigma$ と、$X^2$ を持ち上げる正則函数の展開の先頭係数を
+それぞれ比較すれば分かる。三次係数と $X^2$ の二次係数から
+$\gamma^{3k-1}=\gamma^{2h}=1$ を得る。$h+k=2m$ より $|J|\le2$ である。
+第二の場合には $m=3\alpha+1\ge4$ なので矛盾する。
+
+十分小さい非零の $\sigma$ に対し $a=\sigma^{-m}$ の平面を固定する。
+各 $\gamma\in\mu_m$ について
+\[
+ y=\phi(\gamma\sigma)+(\gamma\sigma)^h\eta,\qquad
+ z=(\gamma\sigma)^\beta
+ \psi\big(\gamma\sigma,y/(\gamma\sigma)^\alpha\big)+(\gamma\sigma)^k\zeta
+\]
+と置く。ここで $\eta,\zeta$ は独立変数とする。
+有界領域では解析的陰函数定理により級数は収束する。
+異なる $J$ 剰余類に対する像は互いに交わらない。
+実際、$y$ の $h$ 次未満の項が異なるか、$z$ の $\beta$ 次の項が異なる。
+
+一般の定数 $u_0,u_1$ を取り、同一の二方程式
+\[
+             f=\sigma u_0,\qquad \partial_z f=\sigma^{1-k}u_1
+\]
+をこれらの座標で調べる。各式をそれぞれ $(\gamma\sigma),(\gamma\sigma)^{1-k}$ で
+割った極限は $H=\gamma^{-1}u_0,\ H_\zeta=\gamma^{k-1}u_1$ となる。
+各極限は相異なる十個の単純解を持つ。実際、$F,F_Y$ の最高重み部分は
+$X^5-Y^3,-3Y^2$ であり商の長さは十である。定数を引いても長さは変わらず、
+標数零の一般のファイバーは被約である。
+従って陰函数定理から少なくとも $10m/|J|\ge5m$ 個の孤立単純交点を得る。
+
+一方、元の $(b/a,c_0/a)$ でいずれの式も双次数は高々 $(5,5)$ である。
+$\mathbb P^1\times\mathbb P^1$ 上の交点数より孤立単純交点は高々五十個である。
+共通成分があればそれを除いて同じ上界を使える。
+交換前の $R_2=R_*$ なら初めからその方向を選べるので
+$\partial_z$ は $c_0/a$ での微分の定数倍となる。
+第二式の双次数は高々 $(5,4)$ であり、上界は四十五となる。
+\end{proof}
+
+\begin{proof}[定理\ref{th:quintic}の証明]
+命題\ref{prop:five-B-residue}により $Y_h$ だけを考えればよい。
+まず交換前の順序で計算し、定数倍して $Y_0=Z_0=1$ とする。
+補題\ref{lem:five-count}より $m\le10$ で $m,\alpha,\beta$ は正の偶数、
+$0<W\le5m$ は偶数で $W\equiv2\bmod 3$ である。
+$P(Y,Z,1)$ の三次 Taylor 項の可能な空間を
+$A=Y-1,\ B=Z-1$ で書くと、非零のものは次の表で尽くされる。
+$\langle A,B\rangle$ は一次式の空間を表し、一つの式だけならその定数倍全体を表す。
+\[
+\begin{array}{c|ccc|r|l}
+ &m&\alpha&\beta&W&\text{三次項}\\ \hline
+ \mathrm I&8&2&4&14&B^2(2A+B)\\
+ \mathrm I&8&2&4&20&(2A-B)B\langle A,B\rangle\\
+ \mathrm I&10&2&4&20&(A+2B)^2(3A+B)\\
+ \mathrm I&10&2&4&26&(2A-B)(A+2B)^2\\
+ \mathrm I&10&2&4&32&(2A-B)^2(A+2B)\\ \hline
+ \mathrm {II}&8&2&6&14&(A+B)\langle(A+B)^2,7A^2-6AB+3B^2\rangle\\
+ \mathrm {II}&8&2&6&20&(3A-B)^2\langle A,B\rangle\\
+ \mathrm {II}&10&2&6&26&(A-2B)(3A-B)^2\\
+ \mathrm {II}&10&2&6&32&(3A-B)^3\\
+ \mathrm {II}&10&2&8&20&(A+B)^3\\
+ \mathrm {II}&10&4&6&14&(4A-B)(A+B)^2\\
+ \mathrm {II}&10&4&6&20&(A+B)^3
+\end{array}
+\]
+表の計算方法を明記する。$0<\alpha<\beta<m$ で場合 I では $\alpha+\beta<m$、
+場合 II では $2\alpha<m,\ \beta\ne2\alpha$ とする。
+$W=2,8,14,\ldots\le5m$ ごとに
+$\alpha i+\beta j+mr=5m-W$ の非負整数解から、
+場合 I では $i+r,j+r\le5$、場合 II では $i+2j+2r\le10$ のものを取る。
+各解に対して
+\[
+             \left(\binom{i}{u}\binom{j}{v}\right)_{u+v\le3}
+\]
+を列に並べる。$u+v\le2$ の六行の核の基底に残り四行を掛けたものが表である。
+この操作は有理数上の行基本変形だけであり、
+$K\le3$ よりこの核から三次項への写像は単射である。
+
+$m=10$ の全ての行で $B^3$ の係数は非零なので $R_2=R_*$ となり、
+補題\ref{lem:five-count}の最後の上界に反する。
+$m=8$ の場合 I では $A^3$ の係数が零である。
+よって $R_1<R_*$ であり、三次項は $B^3$ の定数倍でなければならず、表に反する。
+残る場合 II では三次項は一次式の三乗である。
+実際、$R_1\ne R_2$ なら純冪となり、等しければ
+$k_1+k_2=2(W+1)/3+8>16$ なので定理\ref{th:pole-width}の証明による。
+表のこれら二行で三乗となる方向は一つずつである。
+従って単射性より、定数倍を除き
+\[
+\begin{array}{c|c|ccc}
+ W & P(Y,Z,1)&k=k_2& h=16-k &h-\alpha\\ \hline
+ 14 &Y(YZ-1)^3 &11&5&3\\
+ 20 &Y(Y^3-Z)^3&13&3&1
+\end{array}
+\]
+である。実際、各式は許される指数を持ち、指定の三次項を与える。
+以下では $h$ は展開の指数とし、変数の交換は不要である。
+
+補題\ref{lem:degree-five-residue}の展開で $\zeta=0$ とすれば
+\[
+ G(\sigma,x,\psi(\sigma,x))
+      =\sigma^{W+1} C_0(\eta)+O(\sigma^{W+2}),
+ \qquad x=\sigma^{-2}\phi(\sigma)+\sigma^{h-2}\eta .
+\]
+補題\ref{lem:five-cone}より右辺の $\sigma^{W+1}\eta^5$ の係数は非零である。
+$W=14$ なら $5(h-2)=15$ なので、この項は
+$G(0,x,\psi(0,x))$ に由来する。しかし $\psi(0,x)=1/x$ なのでこの函数は恒等的に零である。
+
+$W=20$ なら $x=1+\sigma\eta$ である。
+$G$ は $\sigma$ の偶数冪だけを含み、$\psi(0,x)=x^3$ である。
+$\psi$ を $\sigma^6$ 次までで切ったものを $\psi_*$ とすると、
+上の式の左辺で $\psi$ を $\psi_*$ に替えても $\sigma^{21}$ 次までの値は変わらない。
+実際、$G_w(\sigma,x,\psi)$ の位数は $\zeta$ の一次係数から少なくとも
+$21-(k-\beta)=14$ であり、$G_{ww}(\sigma,x,\psi)=0$ なので誤差は
+$\min(8+14,24)$ 次以上である。
+
+$G$ の $\sigma^{2j}$ の係数の単項式 $x^i w^l$ は、
+$a^t y^i z^l$ から来るので $i+3l=4t+j-10\le10+j$ を満たす。
+従って $\psi_*$ の $\sigma^{2j}$ の係数は $x$ の次数が $3+j$ 以下で、
+指数は $3+j$ に法四で合同な多項式である。
+実際、$j=1,2,3$ の順に $G_{ww}=0$ に代入すると、既知部分は次数が $4+j$ 以下で
+指数が $j$ に法四で合同なので、$x$ で割れる。
+未知係数の乗数は $G_{www}(0,x,x^3)$、すなわち $x$ の非零定数倍である。
+
+よって $G(\sigma,x,\psi_*)$ の $\sigma^{16}$ の係数は
+$x^2,x^6,x^{10},x^{14},x^{18}$ の線形結合である。
+$x=1+\sigma\eta$ を代入したときの $\sigma^{16+i}\eta^i$ の係数を $0\le i\le5$ で比べると、
+この多項式は $x=1$ でちょうど五位の零を持つ。
+これは $x^2$ と $x^4$ の四次以下の多項式との積の形に反する。
+以上で両模型において五次も排除された。
+\end{proof}
+
+
+\subsection{滑らかな二次曲面に沿う修正の一般の長さ}
+\begin{theorem}\label{th:next-quadric-bound}
+$M\ge4$ とする。$B_p\simeq G$ なら、例外面の方程式の標準次数はどの同型でも
+\[
+                   D\ge \left\lfloor\frac{3(M-1)}2\right\rfloor+2
+\]
+である。
+\end{theorem}
+\begin{proof}
+$L=M-1$ とする。$L=3$ は定理\ref{th:quintic}による。
+以下 $L\ge4$ で、定理\ref{th:pole-width}の直上の整数
+$D=\lfloor 3L/2\rfloor+1$ が実現したと仮定する。
+$D<2L,\ 3L<2D<3(L+1)$ である。
+
+\smallskip\noindent\textbf{最高重み部分。}
+補題\ref{lem:five-leading}と同様、最大次数は左上だけに集中でき、
+重複度 $K$ は $L$ 以上となる。
+二剰余がともに定数でなければ、関係式の重み斉次化の $L$ 乗が $P$ を割る。
+$D<2L$ により、初めの行列座標で関係式の上限は $i+r,j+r\le1$ のままである。
+従って場合 I では両剰余が定数である。
+場合 II では同じ行変換により $\beta=2\alpha$ かつ $Z_0/Y_0^2$ が定数の状況を除く。
+両剰余が定数なら幅の評価 $3K\le2D$ から $K=L$ を得る。
+
+一方、場合 II で少なくとも一つが非定数なら、
+関係式の上限は $i+2j+2r\le3$ である。
+$YZ$ と $T$ の一致を使う関係なら $\alpha+\beta=m$ で、
+$Y_0$ は超越的だから $k_2=2m-\alpha$ となる。
+従って $W+1\ge Lm$ が $W\le(D-L)m$ に反する。
+残りの関係式は定数倍を除き $Y^3-cT$ または $Z-cY^3$ である。
+いずれも上限三に達するので $K=L$ である。
+実際、生成点で消える既約斉次因子は一つしかなく、その $L+1$ 乗は入らない。
+従って全ての場合に $W+1=LR_*$ となる。
+
+$Y^3-cT$ なら $m=3\alpha$ で、$Z_0$ は超越的だから $k_1=2m-\beta$ である。
+純 $Y$ 微分が $L$ 階で非零なので $R_*=k_1-\alpha$ となり
+\[
+           (D-L)m+1\ge W+1=L(2m-\beta-\alpha)\ge L(2m/3+1).
+\]
+$Z-cY^3$ なら $\beta=3\alpha$ であり、同様に
+\[
+           Dm-3L\alpha+1\ge W+1=L(2m-4\alpha).
+\]
+$L\ge5$ では $D\le5L/3$ だから、前者は直ちに矛盾し、後者も
+$L(m-3\alpha)\le3$ となって矛盾する。
+
+$L=4,\ D=7$ のとき、関係式の四乗を除いた残りの重みは
+前者で $\alpha+1-4(m-\beta)<\alpha$、後者で $4\alpha+1-m\le\alpha$ である。
+従って残りは非零定数か、後者で $m=3\alpha+1$ のときの $Y$ の定数倍である。
+
+\smallskip\noindent\textbf{留数と曲面上の正則性。}
+両剰余が定数なら $R_i=R_*$ の一方向を選ぶ。
+関係式が $Y^3-cT$ のときは $y,z$ を交換し、$Z-cY^3$ のときは交換しない。
+以下、選んだ微分を $\partial_z$ とする。
+補題\ref{lem:degree-five-residue}の $G_{ww}=0$ を
+$\partial_w^{L-1}G=0$ に替える。
+実際、$\partial_w^{L-1}G$ の位数は
+$W+1-(L-1)(k-\beta)=k-\beta$ であり、$\partial_w^LG$ の剰余は非零である。
+定数の場合の解は同じく局所解析的である。
+ほかの場合は $x=\eta$ となり、初期解は定数または $c\eta^3$ である。
+逐次決定の分母は非零定数、ただし残りが $Y$ のときだけ $\eta$ の定数倍である。
+この最後の場合を $e=1$、ほかを $e=0$ と置く。
+同補題の外積と係数比較の証明はそのまま使え、
+\[
+ H=C\eta^e\zeta^L+\sum_{j=0}^{L-2} C_j(\eta)\zeta^j,\qquad
+ C_j\in\C[\eta,\eta^{-e}],\quad C\ne0
+\]
+となる。$\C[S]$ も $\C[\eta,\eta^{-e},\zeta]$ に写る。
+
+ここから $X,Y,Z$ は再び滑らかな二次曲面の座標である。
+$\Delta^L s\ne0,\ \Delta^{L+1}s=0$ なので命題\ref{prop:five-B-residue}と同じく
+補題\ref{lem:quadric-horizontal}で全射の場合を除ける。
+正則な底の函数の重みは $L$ で、重みが $L+2,L,L+1$ の三座標のうち
+$Y$ しか現れない。従って $Y=Y(\eta)$ は $\C[\eta,\eta^{-e}]$ の非定数元である。
+同じ留数の計算と $H^m$ の割り切れ方から
+\[
+ Z=\kappa (Y/Y')\zeta+b_0Y,\qquad
+ H=\mathrm{const}\cdot\eta^e (Y'/Y)^L Y^L\big(p(Z/Y)-Y\big)
+\]
+となる。ここでも $b_0$ は $p(v+b_0)$ の $L-1$ 次の係数を消す。
+有限点で $Y$ が零になれば、$Z=-1$ の枝で
+$\eta^e(Y'/Y)^L$ が極を持ち $H^m$ の正則性に反する。
+$\eta=0,\ e=1$ でも $L>1$ なので極は残る。
+従って $e=0$ の場合は不可能である。
+
+\smallskip\noindent\textbf{分母が現れる場合。}
+$e=1$ なら $Y$ は有限点に零のない非定数 Laurent 多項式なので
+$Y=c_*\eta^{-d_*},\ d_*>0$ である。
+$m=3\alpha+1$ で、$\sigma$ を $\gamma\sigma,\ \gamma\in\mu_m$ に替えると
+$\eta$ は $\gamma^{-\alpha}\eta$ となる。
+補題\ref{lem:five-count}の共変性はここでも成り立つ。
+実際、$\eta\ne0$ 上で初期解 $c\eta^3$ を持つ陰函数は一意である。
+従って $Y$ の不変性と $\gcd(m,\alpha)=1$ より $m\mid d_*$ である。
+ところが
+\[
+ C_0(\eta)=\mathrm{const}\cdot\eta (Y')^4(p(b_0)-Y)
+\]
+の $\eta=0$ における極の位数は $5d_*+3\ge5m+3$ となる。
+
+他方、$\partial_w^3G=0$ を解く級数 $\psi$ の $\sigma^j$ の係数は
+$\eta=0$ に高々 $j$ 位の極しか持たない。
+実際、$\sigma=0$ での方程式は $\eta(w-c\eta^3)$ の定数倍であり、
+残りの各項は $\sigma$ で割れる多項式である。
+従って帰納法で分子の極の位数は高々 $j-1$、分母は $\eta$ となる。
+$G(\sigma,\eta,\psi)$ の $\sigma^{W+1}$ の係数 $C_0$ の極の位数も高々
+$W+1=4(2m-4\alpha)=8\alpha+8$ である。
+これは $5m+3=15\alpha+8$ より小さい。矛盾である。
+\end{proof}

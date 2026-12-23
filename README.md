@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-24 / v0.50　研究草稿
+2026-12-24 / v0.51　研究草稿
 
 [研究方針](00_research_plan.md)から再開する。[主原稿](papers/sl2-logcy.tex)と[研究ノート](01_research_notes.md)をこのリポジトリの main で管理する。
 
@@ -34,10 +34,10 @@
 - [第48節](papers/sections/criterion.tex)で二列の厳密性を調べる。直線を除く場合は[定理48.7–8](papers/sections/removal.tex)で除去と両立する表示を選び、[定理48.9](papers/sections/nonaffine.tex)で三系列に絞る。[定理48.11、系48.12](papers/sections/nonaffine-iso.tex)で三系列を分離し各系列内の同型を決定した。後二系列の実現はそれぞれ $X_*\simeq G$ と $V_1\simeq G$ に同値であり、ともに実現しない。一般の二列のアフィン化の同型は系48.13で有限回の交換と係数比較に帰着する。
 - [定理48.17–20、命題48.23](papers/sections/affine-ends.tex)でアフィン二列を調べる。$(2,1,1)$ で有限端が非零値にある場合は (P) を証明した。$(1,1,2)$ の二つの非零値では各々で単独の単純零端にできる。三極の二次式に対する次の境界計算は、周囲による排除と独立な必要条件である。
 - $(1,1,2)$ の二値が非零で $M+N>2$ なら、[定理48.34・系48.36](papers/sections/two-value-extension.tex)で開埋め込みが周囲に一意に延びる。[定理48.114・系48.115](papers/sections/lens-sheaf.tex)により、[貼り合わせ](papers/sections/quadratic-rows.tex) $Z_k$ は $k=0$ のときに限り $G$ と双正則同型である。正の距離の $U_k$ と距離零の逆数を含む模型は $G$ に開埋め込みを持たない。$(+)$ は $U_{D,B}$ となる。残るのは [距離二の修正](papers/sections/two-values.tex) $B_\varphi$ の認識のみであり、長さは $(M,1)$、$M\ge4$（交換を許す）。$M=N=1$ は二項式で扱う。
-- $(2,1,1)$ の有限端が零の場合、[座標の変更](papers/sections/plane-reparam.tex)と[補題48.97・定理48.98](papers/sections/plane-gap.tex)に加え、[節点の排除](papers/sections/node.tex)と[定理48.101–104](papers/sections/special-intersection.tex)により、多項式グラフへの帰着が残る最小表示は $(M,N,R,S)=(2,4,2,3)$ だけである。$(2,3,4,5)$ では分岐指数二と三をともに排除した。分裂節点の付値多角形は正の格子点を含めず、指数三で滑らかな場合の交点数の行は整数基底にならない。[定理48.105–109](papers/sections/cubic-ambient.tex)で三次模型 $Y_h$ の例外面付き同型を決定。$h=z^3+pz+q$ では $(p,q)$ に対する重み $(2,3)$ の $\mu_8$ 作用で割る。周囲だけで $G$ と同型なら[定理48.110](papers/sections/pole-width.tex)で例外面の方程式の標準次数は五以上。同型の存否は未決定。
+- $(2,1,1)$ の有限端が零の場合、[座標の変更](papers/sections/plane-reparam.tex)と[補題48.97・定理48.98](papers/sections/plane-gap.tex)に加え、[節点の排除](papers/sections/node.tex)と[定理48.101–104](papers/sections/special-intersection.tex)により、多項式グラフへの帰着が残る最小表示は $(M,N,R,S)=(2,4,2,3)$ だけである。$(2,3,4,5)$ では分岐指数二と三をともに排除した。分裂節点の付値多角形は正の格子点を含めず、指数三で滑らかな場合の交点数の行は整数基底にならない。[定理48.105–109](papers/sections/cubic-ambient.tex)で三次模型 $Y_h$ の例外面付き同型を決定。$h=z^3+pz+q$ では $(p,q)$ に対する重み $(2,3)$ の $\mu_8$ 作用で割る。周囲だけで $G$ と同型なら[定理48.118](papers/sections/quintic.tex)で例外面の方程式の標準次数は六以上。同型の存否は未決定。
 - [命題48.26–30](papers/sections/three-quadratic.tex)では三極の二次式の候補間の同型を判定し、長さ三を排除した。[補題48.44–命題48.48](papers/sections/three-retraction.tex)では三極の高次の方向を離散化し、単調区間を与えた。[命題48.31](papers/sections/zero-weights.tex)で零上の衝突を根の位数により制限する。
 - [命題48.50–56](papers/sections/three-wall.tex)で三極の二重根による支持函数の降下を第三の極の重みの先まで延ばした。補正項の重みが追いつく最初の点でも降下できるが、無限反復は未証明。
-- [定理48.57–65](papers/sections/quadric-orbits.tex)で $B_\varphi$ の例外面を動かす加法群の一般軌道上での例外面の方程式の次数を $M-1$ 以上とした。[定理48.110・命題48.111](papers/sections/pole-width.tex)により、例外面の標準次数 $D$ は初項の超越次数によらず $3(M-1)/2$ を越える。$D<2(M-1)$ ならどの一行への制限付値の値群も $\mathbb Z$ である。曲線中心は直線か双次数 $(1,1)$ に限る。[定理48.66](papers/sections/quadric-matrix.tex)で $Z_k$、$k>0$ の四つの行列成分が円錐曲線について全て一次以下となる可能性を排除。
+- [定理48.57–65](papers/sections/quadric-orbits.tex)で $B_\varphi$ の例外面を動かす加法群の一般軌道上での例外面の方程式の次数を $M-1$ 以上とした。[定理48.124](papers/sections/quintic.tex)により、例外面の標準次数は $D\ge\lfloor3(M-1)/2\rfloor+2$。特に $M=4,5$ なら $D\ge 2(M-1)$。[命題48.111](papers/sections/pole-width.tex)により $D<2(M-1)$ ならどの一行への制限付値の値群も $\mathbb Z$ である。曲線中心は直線か双次数 $(1,1)$ に限る。[定理48.66](papers/sections/quadric-matrix.tex)で $Z_k$、$k>0$ の四つの行列成分が円錐曲線について全て一次以下となる可能性を排除。
 - [定理48.72–73](papers/sections/exchange-degrees.tex)と[定理48.74–75](papers/sections/exchange-cubic.tex)の次数制約は周囲のシンプレクティックな判定と独立である。$B_\varphi$ が実現すれば、どの行列座標でも除く因子の方程式 $t$ の標準次数は三以上となる。
 - [命題48.76](papers/sections/quadric-point.tex)で $B_\varphi$ の極の最大位数を最小にしたとき、中心が点で行列成分の初項が生成する環の超越次数が二なら、行・列の変換を経て三種類のいずれかの二項関係を得た。超越次数一も残る。
 - [第49節](papers/sections/involution.tex)で $V_1$ を $\A^3$ の二重被覆 $(t-m)^2=Y(1+uW)-W+\kappa$ と表し、分岐曲面の Picard 群が零（滑らかなアフィン二次曲面は $\Z$）であることを示した。対合による解釈と系48.78の非同型の証明を区別する。
@@ -92,6 +92,6 @@ python3 scripts/check_affine_ends.py
 
 [節点の検査](scripts/check_node.py)は Python 3 の標準ライブラリで有理数を厳密に扱う。補題48.100では左右の折れ線がつながる組がなく、命題48.102ではつながる三組が全て整数格子の条件に違反する。命題48.103では自己交点数の負が26にならないことを検査する。定理48.104では、分岐指数二と三でそれぞれ15組と10組の交点数の原始性を満たす道が全て閉多角形に $(1,1)$ を含むことを検査する。表と検査の上限・遷移は原稿に記した。
 
-[三次模型の検算](scripts/check_recognition.py)は SymPy で二次錐上の次数環の三生成元の持ち上げ、臨界集合の局所式、三次多項式の規格化の恒等式を確かめる。同じスクリプトで定理48.110の小さい重み九通りの表と二項式の一致を検算する。
+[三次模型の検算](scripts/check_recognition.py)は SymPy で二次錐上の次数環の三生成元の持ち上げ、臨界集合の局所式、三次多項式の規格化の恒等式を確かめる。同じスクリプトで定理48.110の小さい重み九通りの表と二項式の一致を検算する。定理48.118では二種類の指数条件で59組の重みを調べ、非零となる三次 Taylor 項の空間12個を有理数上の行列計算で表と照合する。
 
-v0.50 では15本の検算を実行した。LuaLaTeX と BibTeX で340頁の PDF と SyncTeX を生成し、未定義の参照・引用はなかった。検証環境では TeX Live の形式ファイルとキャッシュの場所を一時指定した。VS Code の画面操作、全証明の独立査読・形式検証、新規性の確定は未実施。
+v0.51 では15本の検算を実行した。LuaLaTeX と BibTeX で348頁の PDF と SyncTeX を生成し、未定義の参照・引用はなかった。検証環境では TeX Live の形式ファイルとキャッシュの場所を一時指定した。VS Code の画面操作、全証明の独立査読・形式検証、新規性の確定は未実施。

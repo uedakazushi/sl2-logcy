@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.50).
+"""Checks for the recognition section (sections 42 and 48, v0.51).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -12,6 +12,7 @@
 6. Cubic ambient model, the three lifts and the normalized changes of coordinates.
 7. Small weights, equality binomials and widths for the two modifications.
 8. Lattice triangles, ramification indices and transverse interpolation.
+9. Cubic Taylor terms for both supports in the quintic exclusion.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -573,7 +574,53 @@ def check_zero_interpolation():
     print("transverse interpolation:", triangles, "triangles; e=2..100; floor identity")
 
 
+def check_quintic_jets():
+    """Cubic terms at (1,1) in the finite table, over the rationals."""
+    from math import comb
+    from sympy import Matrix
+    expected = {
+        (1, 8, 2, 4, 14): [B**2*(2*A+B)],
+        (1, 8, 2, 4, 20): [(2*A-B)*B*v for v in (A,B)],
+        (1, 10, 2, 4, 20): [(A+2*B)**2*(3*A+B)],
+        (1, 10, 2, 4, 26): [(2*A-B)*(A+2*B)**2],
+        (1, 10, 2, 4, 32): [(2*A-B)**2*(A+2*B)],
+        (2, 8, 2, 6, 14): [(A+B)**3, (A+B)*(7*A**2-6*A*B+3*B**2)],
+        (2, 8, 2, 6, 20): [(3*A-B)**2*v for v in (A,B)],
+        (2, 10, 2, 6, 26): [(A-2*B)*(3*A-B)**2],
+        (2, 10, 2, 6, 32): [(3*A-B)**3],
+        (2, 10, 2, 8, 20): [(A+B)**3],
+        (2, 10, 4, 6, 14): [(4*A-B)*(A+B)**2],
+        (2, 10, 4, 6, 20): [(A+B)**3],
+    }
+    tests = 0
+    for case in (1, 2):
+        support = [(i, j, r) for i, j, r in product(range(11),range(6),range(6))
+                   if (max(i,j)+r <= 5 if case == 1 else i+2*j+2*r <= 10)]
+        for m in range(2, 11, 2):
+            for a, b in combinations(range(2, m, 2), 2):
+                if (a+b >= m if case == 1 else 2*a >= m or b == 2*a):
+                    continue
+                for weight in range(2, 5*m+1, 6):
+                    tests += 1
+                    pts = [(i,j) for i,j,r in support
+                           if i*a+j*b+r*m == 5*m-weight]
+                    jet = Matrix([[comb(i,total-v)*comb(j,v) for i,j in pts]
+                                  for total in range(4) for v in range(total+1)])
+                    ker = jet[:6,:].nullspace()
+                    if not ker:
+                        continue
+                    actual = jet[6:,:]*Matrix.hstack(*ker)
+                    forms = expected.pop((case, m, a, b, weight))
+                    pred = Matrix([[Poly(g, A, B).nth(3-v,v) for g in forms]
+                                   for v in range(4)])
+                    assert actual.rank() == len(ker) == pred.rank()
+                    assert actual.row_join(pred).rank() == len(ker)
+    assert not expected
+    print("quintic Taylor spaces:", tests, "weight tests; 12 nonzero spaces")
+
+
 if __name__ == "__main__":
+    check_quintic_jets()
     check_zero_interpolation()
     check_pole_width()
     check_cubic_ambient()
