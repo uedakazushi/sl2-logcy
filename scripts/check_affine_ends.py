@@ -125,3 +125,57 @@ for b in range(2, 18):
         assert r > s >= K and r*r-D*r*s+D*s*s == D
         r, s = D*s-r, (D-1)*s-r
 print("Three-pole primitive directions and recurrences: OK")
+
+# Section 48. A direction after the third pole, then reflection to the axis.
+for K in range(2, 17, 2):
+    for k in range(1, 14, 2):
+        if K+k == 3:
+            continue
+        slope = Fraction(1)
+        for _ in range(6 if K >= 4 else 1):
+            E, G = slope.numerator, slope.denominator
+            m, n = K*G, k*G
+            ray = Fraction(0)
+            for length in range(9):
+                cur = ray
+                for _ in range(length):
+                    assert m*cur > 1
+                    cur = n-cur/(m*cur-1)
+                assert cur == 0
+                for angle in (ray, n-ray):
+                    value = (E+angle)/G
+                    D = K+k
+                    assert (value**2-D*value+D < 0 or value in (1, D-1)
+                            or (k == 1 and value == Fraction(K,K-1)))
+                ray = (n-ray)/(m*(n-ray)-1)
+            if K >= 4:
+                slope = (K-slope)/(K-slope-1)
+print("Directions after the third pole and horizontal inequalities: OK")
+
+# Test the integer bounds for a minimum among long-row coordinates.
+for a in range(2, 24):
+    for r in range(1, 60):
+        for ell in range(1, r//2+1):
+            lower = (a*r-1+ell-1)//ell
+            upper = (a*r+1)//ell
+            for A0 in range(lower, upper+1):
+                for B0 in range(max(A0, 4*a-A0), upper+1):
+                    ellprime = (a*r+1)//A0
+                    if ell+ellprime < r:
+                        continue
+                    assert r == 2*ell and ellprime == ell
+                    assert A0 >= 2*a or (r == 2 and A0 == 2*a-1)
+                    if A0+B0 >= 5*a:
+                        assert a == 2 and ell == 1 and A0 == B0 == 5
+for i in range(1, 40):
+    for j in range(i):
+        e = 2*i-1 + 2*j
+        assert 2*e % 4 == 2
+print("Minimum long-row degrees and width bounds: OK")
+
+# The affine surface yz=1-v^2 and the graph of the involution.
+U, V, v = symbols("U V v")
+v1, y1, z1 = (U-V)/(U+V), 2*U*V/(U+V), 2/(U+V)
+assert cancel(y1*z1+v1**2-1) == 0
+assert cancel(y1/(1-v1)-U) == cancel(y1/(1+v1)-V) == 0
+print("Quadric projection identities: OK")
