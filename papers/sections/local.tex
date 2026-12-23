@@ -599,45 +599,52 @@ $\varphi'(0)=0$ なら $\delta=0$ で極限は $m_0^{(q)}$ となり、$y_i'$ �
 \end{remark}
 
 \subsection{射影性の役割：Moishezon なコンパクト化}
-(S) が射影性（あるいはスキームであること）の問題であることを、(III) の最も簡単な場合に確かめる。
+(S) が射影性（あるいはスキームであること）の問題であることを確かめる。
 
-\begin{proposition}[構成の概略、論理点検のみ]\label{prop:moishezon}
-定理\ref{th:polyrow-standard}の (III) で $n=2$（接触の位数 $k=1$）とする。滑らかで固有な代数空間 $Y^*$ と SNC 因子 $B^*$ で、
-$U=Y^*\setminus B^*$、$K_{Y^*}+B^*\sim0$ となるものがある。$Y^*$ は射影的でなく、スキームでもない。
+\begin{proposition}[論理点検のみ]\label{prop:moishezon}
+定理\ref{th:polyrow-standard}の (III) で、$\varphi$ の非零根は単純とし、一致する二つの端を除けば $\Gamma$ が (i)、(ii) を満たすとする。
+\begin{enumerate}
+\item 射影的な正規コンパクト化 $(Y_0,B_0)$ で、$U=Y_0\setminus B_0$、$K_{Y_0}+B_0\sim0$、ただ一点 $m_0$ の外で $B_0$ は SNC かつ $Y_0$ は滑らか、
+$m_0$ の近傍で $(Y_0,B_0)$ が第\ref{sec:local}節の $(M,D)$ に同型なものがある。$Y_0$ は分解的（局所的に階乗的）で、Gorenstein かつ端末的、$(Y_0,B_0)$ は dlt である。
+\item $m_0$ の近傍を $M$ の解析的な小解消で置き換えると、滑らかで固有な代数空間（Moishezon 多様体）$Y^*$ と SNC 因子 $B^*$ で
+$U=Y^*\setminus B^*$、$K_{Y^*}+B^*\sim0$ となるものを得る。$Y^*$ は射影的でなく、スキームでもない。
+\end{enumerate}
 \end{proposition}
-\begin{proof}[構成]
-(1) 定理\ref{th:polyrow-strict}の構成（$(A,p,t)$ のトーリック模型 $\bar X_0$ を $Z_2=\{p=0,t=\varphi(A)\}$ と $Z_1=\{A=0\}\times\Gamma''$ の閉包に沿って吹く）を
-一致する端の点 $m$ の外ではそのまま使う。$m$ は一次元の層 $\ell=D_A\cap D_\rho$ の点で、$(A,z,s)$ を $m$ での局所座標とすると $\bar Z_1$ は二本の枝 $\{A=0,\ s=b_i(z)\}$ を持ち、
-$k=1$ なので $b_1'(0)\ne b_2'(0)$ である。
+\begin{proof}
+第一項。定理\ref{th:polyrow-strict}の十分性の構成をそのまま行う。$A=0$ の面の中で $\Gamma^\circ$ の閉包は、条件 (i) 後半が破れる一点 $m$
+（一次元の層 $\ell=D_A\cap D_\rho$ の点）を除けば滑らかで境界に横断的であり、$m$ では二本の枝 $\{A=0,\ s=b_i(z)\}$ を持つ。この閉包（被約な曲線）を吹くと、
+$m$ の上のチャートは $\{AB'=\tilde g(z,w)\}=M$ そのものであり、$A=0$ の面の狭義変換は他方のチャートにあって $m_0$ を通らない。従って $m_0$ の近くの境界は $D$ だけである。
+他の点では定理\ref{th:polyrow-strict}の証明どおり SNC で、各段階で対数標準束は自明のままである。$\mathcal O_{Y_0,m_0}=\mathcal O_{M,m_0}$ の類群は $\operatorname{Cl}(M)=0$ の商なので零、
+$m_0$ は孤立した cDV 点なので Gorenstein 端末的、$(M,D)$ は plt（命題\ref{prop:local-model}）なので $(Y_0,B_0)$ は dlt である。
 
-(2) $m$ を吹く。$m$ は境界成分二枚の上の点なので、例外因子 $E_m\simeq\mathbb P^2[A:z:s]$ の対数的食い違いは一（内部の因子）である。
-$\lambda_A=E_m\cap D'_A=\{A=0\}$、$\lambda_\rho=E_m\cap D'_\rho=\{z=0\}$ は直線で、$Z'_1$ は $E_m$ と $\lambda_A\setminus\lambda_\rho$ 上の相異なる二点 $z_i=[0:1:b_i'(0)]$ で横断的に交わる。
+第二項。$M$ は解析的には $AB'=(s-b_1(z))(s-b_2(z))\cdot(\text{単元})$ で、一方の枝の平面 $\{A=0,\ s=b_1(z)\}$（解析的な Weil 因子）を吹くと滑らかな小解消 $\tilde M\to M$ を得る
+（チャート $A=(s-b_1)a$ では $aB'=(s-b_2)\cdot(\text{単元})$ で滑らか、他方のチャートはグラフ）。例外集合は $m_0$ 上の曲線 $\Xi\simeq\mathbb P^1$ である。
+$D=\{z=0\}$ は $A_1$ 型で、その狭義変換は $D$ の最小解消（$\Xi$ が $(-2)$ 曲線）であり滑らか、$\Xi$ の近くの境界はこれだけなので SNC である。
+小解消はクレパントなので $K_{Y^*}+B^*\sim0$、$\Xi\subset B^*$ なので $Y^*\setminus B^*=U$ である。$Y^*$ は射影的な $Y_0$ と双有理なコンパクト複素多様体なので Moishezon であり、固有な代数空間である。
 
-(3) $Z'_1$ を吹く（$Z'_1$ は $D'_A$ だけに載るので例外因子 $E_Z$ の食い違いは一）。$E'_m=\operatorname{Bl}_{z_1,z_2}\mathbb P^2$ で、$e_i$ を $z_i$ 上のファイバー、$h$ を直線の類とする。
-$\lambda'_A=h-e_1-e_2$ は $E'_m$ と $D''_A\simeq\operatorname{Bl}_mD_A$ の横断的な交わりで、どちらでも $(-1)$ 曲線なので、法束は $\mathcal O(-1)\oplus\mathcal O(-1)$ である。
-
-(4) $\lambda'_A$ を Atiyah フロップする。対数的にクレパントで、$U$ は変わらず、フロップ後の曲線 $\lambda^+$ は $D_\rho$ の狭義変換に含まれる（$D''_\rho$ は $\lambda'_A$ と一点 $\lambda_A\cap\lambda_\rho$ で横断的に交わる）。
-$E''_m$ は $E'_m$ の $\lambda'_A$ を縮めた $\mathbb P^1\times\mathbb P^1$ で、$f_1=h-e_1$、$f_2=h-e_2$ を二つの族とすると $e_2\in f_1$、$e_1\in f_2$、$\lambda_\rho\in f_1+f_2$ である。
-曲面の法束は $\sigma^*(\mathcal O(E''_m)|_{E''_m})=\mathcal O(E'_m)|_{E'_m}-\lambda'_A=-h-(h-e_1-e_2)=-\sigma^*(f_1+f_2)$ から $\mathcal O(-1,-1)$ である。
-$D_A$ の狭義変換は $\lambda^+$ と $E''_m$ の交点とは別の点で交わるので、$E''_m$ と交わらない。
-
-(5) $E''_m$ を族 $f_1$ に沿って曲線 $\Xi$ に縮める（Fujiki--Nakano の判定法）。$Y^*$ は滑らかな Moishezon 多様体、すなわち固有な代数空間である。
-$\Xi$ は $\lambda_\rho$ の像で、$D^*_\rho$ だけに含まれ、$D^*_\rho$ は $\Xi$ に沿って滑らかなので、$\Xi$ を吹いた因子の食い違いは一であり $(Y^*,B^*)$ はクレパントで $K+B^*\sim0$、
-$E''_m$ の全体が $\Xi\subset B^*$ に写るので $Y^*\setminus B^*=U$ である。
-
-(6) 非射影性。$E_Z\to Z'_1$ は既約な曲線上の $\mathbb P^1$ 束なので $e_1\equiv e_2$ であり、(4) のフロップで各 $e_i$ は $\lambda'_A$ と一点で横断的に交わるので、
-任意の因子との交点数の修正は等しく、$e''_1\equiv e''_2$ である。縮約 $\pi:Y''\to Y^*$ で $\pi_*e''_1=\Xi$、$\pi_*e''_2=0$ だから、$Y^*$ 上の任意の Cartier 因子 $H$ について
-$H\cdot\Xi=\pi^*H\cdot e''_1=\pi^*H\cdot e''_2=0$ であり、$Y^*$ は射影的でない。スキームでないことは次の注意による。
+非射影性。$Y^*$ 上の Cartier 因子 $H$ に対し、$f:Y^*\to Y_0$ の像 $f_*H$ は $m_0$ で Cartier（$\mathcal O_{Y_0,m_0}$ は分解的）であり、$f$ は小さいので $H=f^*f_*H$、従って $H\cdot\Xi=0$ である。
+スキームでないこと。定理\ref{th:open-chart}の証明は固有なスキームなら射影性を使わずに働く。$Y^*$ がスキームなら $Y^*_\rho\supset\Xi$ の上で $\psi$ は開埋め込みとなるが、$\psi$ は $\Xi$ を $m_0$ に潰すので矛盾する。
 \end{proof}
 
 \begin{remark}\label{rem:moishezon}
 \begin{enumerate}
-\item $Y^*$ では $y_1,y_2$ は $\Xi$ 上の $D^*_\rho$ だけに載る点であり、$\psi$ は $\Xi$ を $m_0$ に潰す。すなわち $Y^*$ は $m_0$ の近くで $M$ の解析的な小解消であり、
-$D^*_\rho$ は $D$ の最小特異点解消（$\Xi$ が $(-2)$ 曲線）を含む。定理\ref{th:open-chart}、定理\ref{th:endpoint-P0}、命題\ref{prop:endpoint-Q0}の結論は $Y^*$ では成り立たない。
-これらの証明は射影性を使わず、固有なスキームなら働く（$M$ の代数的な階乗性と \cite[Corollary 2.63]{KM}）。従って $Y^*$ はスキームでない。
-\item 従って (III)（$n=2$）の (S) は「$U$ は SNC な対数的 Calabi--Yau のコンパクト化を固有な代数空間としては持つが、スキームとしては持たない」という主張と同値であり、
+\item $Y^*$ では $\mu$ は $\Xi$ の近くで正則で（枝の平面は $\mu$ 安定）、$y_1,y_2$ は $\Xi$ 上の二つの固定点であり、$D^*_\rho$ だけに載る。
+定理\ref{th:open-chart}、定理\ref{th:endpoint-P0}、命題\ref{prop:endpoint-Q0}の結論は $Y^*$ では成り立たない。命題\ref{prop:gm-reduction}の矛盾も、線形化された豊富束がないので生じない。
+\item 従って (III) についての (S) は「$U$ は SNC な対数的 Calabi--Yau のコンパクト化を固有な代数空間としては持つが、スキームとしては持たない」という主張と同値であり、
 局所的・解析的な議論だけでは証明できない。$M$ の $m_0$ での解析的な局所類群は $\Z$ だが代数的には $\operatorname{Cl}(M)=0$ であり、この差を使う大域的な入力
-（$\Gamma$ の既約性からくる $e_1\equiv e_2$ のような数値的同値、あるいは定理\ref{th:open-chart}以下の代数的な階乗性）が本質的である。
-\item 一般の $n$（$k\ge2$）でも、$m$ の上の無限小近傍点を順に吹いて二本の枝を分離すれば同様の構成ができると見込まれる（未検証）。
+（$\Gamma$ の既約性、代数的な階乗性、射影性）が本質的である。定理\ref{th:open-chart}以下はこの種の入力を使っている。
+\item $k=1$（$n=2$）では $Y^*$ は代数的にも構成できる：$m$ を吹き（$E_m\simeq\mathbb P^2$、食い違い一）、$Z_1$ の狭義変換を吹き（$E'_m=\operatorname{Bl}_{z_1,z_2}\mathbb P^2$）、
+$\lambda'_A=E'_m\cap D''_A$（法束 $\mathcal O(-1)^{\oplus2}$）を Atiyah フロップし、$E''_m\simeq\mathbb P^1\times\mathbb P^1$（法束 $\mathcal O(-1,-1)$）を $z_2$ 上のファイバー $e_2$ を含む族に沿って
+$\lambda_\rho$ の像 $\Xi$ に縮める。ここで $e_1\equiv e_2$（既約な $Z'_1$ 上のファイバーで、フロップの修正は対称）なので $\Xi=\pi_*e''_1\equiv\pi_*e''_2=0$ である。
 \end{enumerate}
+\end{remark}
+
+\begin{remark}\label{rem:mmp-route}
+命題\ref{prop:moishezon}により、(III) が厳密かどうかは次の問題と同値である：射影的で分解的・Gorenstein 端末的な dlt 対数 Calabi--Yau 対 $(Y_0,B_0)$ で、
+ただ一つの非 SNC 点 $m_0$ が境界の一成分上の cA 点であるものが、内部 $U$ を変えずに滑らかな射影的 SNC 模型を持つか。
+厳密な $Y$ があるとき、$(Y_0,B_0)$ の lc place で $m_0$ を中心とするものは $D$ だけなので、両側のトロイダルな変更で境界成分を一致させ余次元一で同型にできれば（共通細分の射影性は未確認、研究ノート）、両者を結ぶ $(K+B)$ に関する対数的フロップの列が期待される
+（\cite{KawamataFlops} は klt の極小模型について、dlt の場合はクレパントな吹き上げも許すと述べる）。各段の端射線 $R$ では $(K+B)\cdot R=0$ なので $K\cdot R=-B\cdot R$ である。
+$B\cdot R>0$ なら $K$ 負の小さな収縮で、分解的 Gorenstein 端末的な模型には存在しない（\cite{Cutkosky}）。$B\cdot R=0$ なら $K$ フロップで、端末的な三次元多様体の特異点の解析型を保つ（\cite{KollarFlops}）。
+従って全ての段が $B\cdot R\ge0$ なら $Y_0$ の cA 点が $Y$ に残り矛盾する。(S) の残る障害は、境界の中の曲線で $B\cdot R<0$ となる段（$K$ 反フリップ）であり、
+これは (R) について研究ノートに記録した障害と同じ型である。
 \end{remark}
