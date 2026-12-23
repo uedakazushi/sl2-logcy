@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月23日\quad v0.40（研究草稿）}
+\date{2026年12月23日\quad v0.41（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -72,7 +72,8 @@ $D_r$ 型では開部分全体に対し各階数で有界な方程式と同型�
 同じ表示で各値の端を一つずつにできない場合の候補は、二次曲面に沿う修正と
 二次式の二つの表示を貼り合わせる族に尽きる。両族の厳密性と同型条件を示すが、
 周囲が $\mathrm{SL}_2$ になり得るかは未解決である。
-この二族と三極の二次式が実現した場合、除いた因子の方程式はどの行列座標でも三次以上となる。
+実現した場合、どの行列座標でも除いた因子の方程式は貼り合わせの族で四次以上、
+修正の族と三極の二次式で三次以上となる。
 また同一の開部分に付随する加法群作用が、表示の交換で線形化できなくなる例を与える。
 \end{abstract}
 
@@ -231,9 +232,13 @@ $x=u=0$ に一致し、両列が (E) を満たす（定理\ref{th:removal-presen
 さらに実現を仮定して行列成分を調べる。修正の例外面を動かす加法群の一般軌道は
 例外面と少なくとも $M-1$ 回交わり、貼り合わせでは一般の円錐曲線上で
 四成分を全て一次以下にできない（定理\ref{th:quadric-orbit-degree}、\ref{th:quad-matrix}）。
-正の距離の二族と三極の二次式では、どの行列座標でも $t$ の次数は三以上である。
-ここで三極の「二次式」は列の方程式の $t$ 次数を指す
+正の距離の二族と三極の二次式では、どの行列座標でも $t$ の次数は三以上である
 （定理\ref{th:quad-exclude-two}、\ref{th:long-exclude-two}）。
+ここで三極の「二次式」は列の方程式の $t$ 次数を指す。
+貼り合わせの族ではさらに三次も排除できる。無限遠での三形式から、
+相殺に必要な最高部の因子の重複度を求める。
+交換で許される指数の幅と比較すると距離二の場合だけが残り、
+最高部から二段下までの係数の比較で矛盾する（定理\ref{th:quad-no-cubic}）。
 
 第\ref{sec:involution}節では二項式の第一行の周囲 $V_1$ が $\A^3$ の二重被覆で、分岐曲面の Picard 群が零であることから、
 $V_1\simeq G$ なら $G$ に線形化できない対合があることを示す（定理\ref{th:V1-involution}）。
@@ -462,6 +467,8 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/quadric-orbits}
 \input{sections/quadric-matrix}
 \input{sections/exchange-degrees}
+\input{sections/exchange-cubic}
+\input{sections/quadric-point}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

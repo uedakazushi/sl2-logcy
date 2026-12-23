@@ -179,3 +179,75 @@ v1, y1, z1 = (U-V)/(U+V), 2*U*V/(U+V), 2/(U+V)
 assert cancel(y1*z1+v1**2-1) == 0
 assert cancel(y1/(1-v1)-U) == cancel(y1/(1+v1)-V) == 0
 print("Quadric projection identities: OK")
+
+# Cubic standard degree in the quadratic gluing family.
+# The two end corrections and the inequalities on the four cones.
+for k in range(1, 21):
+    n0 = 2*k+1
+    def sigma(i):
+        return n0 + 2*max(0, -2-i, i-2*k-1)
+    def constant_degree(i):
+        return sigma(i) + int(i in (-2, 2*k+1))
+    for i in range(-50, 2*k+51):
+        assert sigma(i-1)+sigma(i+1) == 2*constant_degree(i)
+        assert constant_degree(i) == constant_degree(2*k-1-i)
+    for i in range(-50, k):
+        N, B = constant_degree(i+1), constant_degree(i)
+        a, b = (3*sigma(i)-1)//2, (3*sigma(i+1)-1)//2
+        slack = 3-Fraction(a,N)-Fraction(b,B)
+        if i >= -3:
+            assert slack >= Fraction(1,N) and 3*N-a-b == 1
+            if i == -3:
+                assert slack > Fraction(1,N)
+        else:
+            h = -4-i
+            r = Fraction(a, N-h)
+            s = (b-r*(h+1))/B
+            assert (B, N) == (N+2, n0+2*h+2)
+            assert slack == Fraction(N-5, N*(N+2))
+            assert s >= 0 and 3-r-s > Fraction(1,N)
+            assert 3-r-s == (N-5+r*(N-2*h))/(N*(N+2))
+            assert (3*N-a-3*h, b-3*(h+1)) == ((3*n0+1)//2, (3*n0-1)//2)
+        assert min(3-Fraction(2,N)-Fraction(b,B),
+                   3-Fraction(a,N)-Fraction(2,B)) >= Fraction(1,2)
+print("Cubic weights, symmetry and four cones: OK")
+
+# k=1. Compute both ends from the recurrence, not from the coefficient table.
+z, e, m, lam, P0, P1 = symbols("z e m lam P0 P1")
+H = z+(1+e)/z
+y = {-1: 1, 0: z}
+for j in (1, 2, 3, 4, -2, -3):
+    step = 1 if j > 0 else -1
+    y[j] = expand(H*y[j-step]-y[j-2*step])
+    assert expand(y[j]*y[j-2*step]-y[j-step]**2-e) == 0
+def coeffs(j):
+    expr = expand(y[j]/z**(j+1))
+    assert expr.coeff(e, 0) == 1
+    return expr.coeff(e, 1), expr.coeff(e, 2)
+assert coeffs(-2) == (1,0) and coeffs(-3) == (2+z**2,1)
+R3, S3 = coeffs(3)
+R4, S4 = coeffs(4)
+assert R3 == 3/z**2+2/z**4+1/z**6 and S3 == 3/z**4+2/z**6
+assert R4 == 4/z**2+3/z**4+2/z**6+1/z**8 and S4 == 6/z**4+6/z**6+3/z**8
+D = 5*m-1
+P = [P0, P1, -D*lam*P1-D*(D+1)*lam**2*P0/2]
+def corrections(L):
+    q, t = [0]*3, [0]*3
+    for j, pj in enumerate(P):
+        u, v = m-L+j, L-j
+        first = expand(u*R3+v*R4)
+        second = expand(u*S3+v*S4+u*(u-1)*R3**2/2+v*(v-1)*R4**2/2+u*v*R3*R4)
+        for i in range(j, 3):
+            q[i] += first.coeff(z,j-i-2)*pj
+            t[i] += second.coeff(z,j-i-4)*pj
+    return q,t
+def condition(c, d):
+    return c[2]+d*lam*c[1]+d*(d+1)*lam**2*c[0]/2
+q, t = corrections(1)
+assert expand((q[1]+(5*m+1)*lam*q[0]).subs(P1, -(5*m+2)*lam*P0)
+              -(2*m+1)*lam*P0) == 0
+q, t = corrections(0)
+assert expand(condition(q,D-1)-2*m*((1+D*lam**2)*P0+lam*P1)) == 0
+assert cancel(condition(t,D-2).subs(P1,-(1/lam+D*lam)*P0)
+              -m*(2*m-1)*lam**2*P0) == 0
+print("Cubic k=1: exchange coefficients and two residual identities: OK")
