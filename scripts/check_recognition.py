@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.47).
+"""Checks for the recognition section (sections 42 and 48, v0.48).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -10,6 +10,7 @@
 4. Cover coordinates, jets, the binomial chart and the exchange inequalities.
 5. Local equations at zero, the subset obstruction and the lens model.
 6. Cubic ambient model, the three lifts and the normalized changes of coordinates.
+7. Small weights, equality binomials and widths for the two modifications.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -497,7 +498,55 @@ def check_cubic_ambient():
     print("cubic model: graded generators, critical chart and normalized parameters")
 
 
+def check_pole_width():
+    from math import gcd as int_gcd
+    from collections import defaultdict
+
+    # (A,B,H) : (N, lambda, predicted width). Includes every H <= 6.
+    rows = {
+        (1,3,4): ((0,1,1), Fraction(1,3), Fraction(1,3)),
+        (1,3,5): ((0,0,1), Fraction(1,5), Fraction(3,10)),
+        (1,4,5): ((0,1,1), Fraction(1,4), Fraction(1,4)),
+        (2,3,5): ((1,1,2), Fraction(1,2), Fraction(1,4)),
+        (1,3,6): ((0,0,1), Fraction(1,6), Fraction(1,4)),
+        (1,4,6): ((0,1,1), Fraction(1,4), Fraction(1,4)),
+        (1,5,6): ((0,1,1), Fraction(1,5), Fraction(1,5)),
+        (2,3,6): ((1,1,3), Fraction(1,2), Fraction(1,4)),
+        (2,5,6): ((1,2,3), Fraction(1,2), Fraction(1,4)),
+    }
+    small = set()
+    for h in range(2, 32):
+        for a in range(1, (h+1)//2):
+            for b in range(a+1, h):
+                if int_gcd(int_gcd(a,b),h) != 1 or b == 2*a:
+                    continue
+                key = (a,b,h)
+                if h <= 6:
+                    small.add(key)
+                    N, lam, width = rows[key]
+                    coeff = [0]+[(x-lam*y)/z for x,y,z in zip(N,key,(1,2,2))]
+                    assert max(coeff)-min(coeff) == width
+                    assert (width >= Fraction(1,3)) == (h == 4)
+                weights = defaultdict(list)
+                for i,j,r in product(range(4),range(2),range(2)):
+                    if i+2*j+2*r <= 3:
+                        weights[a*i+b*j+h*r].append((i,j,r))
+                pairs = {tuple(sorted(v)) for v in weights.values() if len(v)>1}
+                assert (len(pairs) > 1) == (h == 4)
+                assert pairs <= {((0,1,0),(3,0,0)), ((0,0,1),(3,0,0)),
+                                 ((0,0,1),(1,1,0))}
+    assert small == set(rows)
+    # Case I, H=4. Equality with bounds (1,2) forces Z^2 - T.
+    weights = defaultdict(list)
+    for i,j,r in product(range(2),range(3),range(2)):
+        if i+r<=1 and j+r<=2:
+            weights[i+2*j+4*r].append((i,j,r))
+    assert [v for v in weights.values() if len(v)>1] == [[(0,0,1),(0,2,0)]]
+    print("pole width: 9 small weights, restrictions and equality cases")
+
+
 if __name__ == "__main__":
+    check_pole_width()
     check_cubic_ambient()
     check_plane_and_lens()
     check_cover_charts()

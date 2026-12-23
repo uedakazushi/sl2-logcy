@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.47（研究草稿）}
+\date{2026年12月24日\quad v0.48（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -230,8 +230,8 @@ $x=u=0$ に一致し、両列が (E) を満たす（定理\ref{th:removal-presen
 
 残る $(2,4,2,3)$ では、三次多項式 $h$ による模型 $Y_h$ を得る。
 二次錐上の曲線を用いて例外面を指定した同型を分類し、
-例外面を指定しなくても、周囲が $G$ なら例外面の方程式の標準次数は四以上であることを示す
-（定理\ref{th:relative-cubic}、\ref{th:cubic-degree}）。
+例外面を指定しなくても、周囲が $G$ なら例外面の方程式の標準次数は五以上であることを示す
+（定理\ref{th:relative-cubic}、\ref{th:cubic-degree}、\ref{th:pole-width}）。
 
 二つの非零値の場合に戻る。単独表示の最短距離が正となり得る場合は二つある。
 一列の長さが一なら距離は二に限られ、二次曲面上のアフィン直線に沿う修正 $B_\varphi$ が現れる。
@@ -266,6 +266,11 @@ Ike \cite[(4.41)--(4.51)]{IkeClean} の清浄交叉の計算を用いる。
 修正で例外面の方程式の標準次数はさらに $M$ 以上となる。
 左右の冪単群の作用で最高次部分を比較すると、軌道上の次数の下界 $M-1$ では
 等号が標準次数に対しては成立しないためである（系\ref{cor:quadric-orbit-bound}）。
+さらに、この修正と三次模型とで共通の評価を得る。
+二つの加法群作用を同時に用いると、例外面の方程式の最高重み部分の重複度は
+軌道次数の下界以上になる。これに対し、重みを法として指数の幅が小さい
+一径数部分群を選ぶと、重複度を標準次数の三分の二で上から抑えられる。
+等号も排除され、$B_\varphi$ では標準次数が $3(M-1)/2$ を越える（定理\ref{th:pole-width}）。
 正の距離の二族と三極の二次式では、どの行列座標でも $t$ の次数は三以上である
 （定理\ref{th:quad-exclude-two}、\ref{th:long-exclude-two}）。
 ここで三極の「二次式」は列の方程式の $t$ 次数を指す。
@@ -530,6 +535,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/node}
 \input{sections/special-intersection}
 \input{sections/cubic-ambient}
+\input{sections/pole-width}
 \input{sections/lens-sheaf}
 \input{sections/involution}
 \input{sections/gaaction}
