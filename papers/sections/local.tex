@@ -642,7 +642,7 @@ $\lambda_\rho$ の像 $\Xi$ に縮める。ここで $e_1\equiv e_2$（既約な
 \begin{remark}\label{rem:mmp-route}
 命題\ref{prop:moishezon}により、(III) が厳密かどうかは次の問題と同値である：射影的で分解的・Gorenstein 端末的な dlt 対数 Calabi--Yau 対 $(Y_0,B_0)$ で、
 ただ一つの非 SNC 点 $m_0$ が境界の一成分上の cA 点であるものが、内部 $U$ を変えずに滑らかな射影的 SNC 模型を持つか。
-厳密な $Y$ があるとき、$(Y_0,B_0)$ の lc place で $m_0$ を中心とするものは $D$ だけなので、両側のトロイダルな変更で境界成分を一致させ余次元一で同型にできれば（共通細分の射影性は未確認、研究ノート）、両者を結ぶ $(K+B)$ に関する対数的フロップの列が期待される
+厳密な $Y$ があるとき、$(Y_0,B_0)$ の lc place で中心が $m_0$ を含むものは $D$ だけなので、両側のトロイダルな変更で境界成分を一致させると、両者は射影的な模型の間の $(K+B)$ に関する対数的フロップの列で結ばれる（命題\ref{prop:flop-sequence}）
 （\cite{KawamataFlops} は klt の極小模型について、dlt の場合はクレパントな吹き上げも許すと述べる）。各段の端射線 $R$ では $(K+B)\cdot R=0$ なので $K\cdot R=-B\cdot R$ である。
 $B\cdot R>0$ なら $K$ 負の小さな収縮で、分解的 Gorenstein 端末的な模型には存在しない（\cite{Cutkosky}）。$B\cdot R=0$ なら $K$ フロップで、端末的な三次元多様体の特異点の解析型を保つ（\cite{KollarFlops}）。
 従って全ての段が $B\cdot R\ge0$ なら $Y_0$ の cA 点が $Y$ に残り矛盾する。(S) の残る障害は、境界の中の曲線で $B\cdot R<0$ となる段（$K$ 反フリップ）であり、
@@ -764,8 +764,58 @@ $\epsilon=1$ は起こらず、$\epsilon=-1$ なら $C_x$ の $t=0$ の上の点
 \item (II) の群 $\mathcal G$ と違い、$p,q$ の交換に当たる逆数の場合（定理\ref{th:polyrow-II-iso}の (B)）は起こらない。$\tau$ についての次数が $p$ で一、$q$ で $n\ge2$ と非対称なためである。
 \item 定理\ref{th:polyrow-III-iso}と系\ref{cor:polyrow-III-distinct}は無条件である。(S) が偽で (III) の一部が厳密になる場合も、
 厳密なもの（$\varphi$ の非零根の単純性が必要、定理\ref{th:polyrow-strict}）の同型類はこの族の中で決まり、定理\ref{th:complete}の他の項目と同型でない。
-ただし (III) から直線を除いた開部分は調べていない。
+(III) から直線を除いた開部分は予想 (R) のもとでは現れない（系\ref{cor:four-conjectures}）が、無条件には調べていない。
 \item 計算による確認：\texttt{scripts/check\_local.py} で $Q=(S-\Theta)^2-\Delta$、十分性の二つの生成元の作用（$n=2,3,4$）、
 および定数の $(\mu,\lambda)$ についての第三段の方程式の解がちょうど $\{\pm1\}^2$ であること（乱数の $(\gamma,h)$、$n=2,3$）を確かめた。定数でない倍率の排除は手計算による。
+\end{enumerate}
+\end{remark}
+
+\subsection{射影的な模型を結ぶフリップの列}
+注意\ref{rem:mmp-route}の方針を、両側の模型の射影性を確保した命題にする。向きを $Y_0$ の側から始めるのが要点で、トーリック商特異点は終点の側にだけ現れる。
+
+\begin{proposition}[論理点検のみ]\label{prop:flop-sequence}
+(III) の $U$ が厳密であるとし、$(Y,B)$ を厳密なコンパクト化、$(Y_0,B_0)$ を命題\ref{prop:moishezon}の第一項の射影的 dlt コンパクト化とする。
+次を満たす射影多様体 $W_0$、$Y''$ と有限個のフリップの列 $W_0\dashrightarrow W_1\dashrightarrow\cdots\dashrightarrow W_N=Y''$ がある。
+\begin{enumerate}
+\item $W_0$ は $Y_0$ を $m_0$ を通らない境界の層で吹き上げたもので、$m_0$ の近傍で $Y_0$ と同型、$m_0$ の外で滑らかな分解的 Gorenstein 端末的多様体である。
+$Y''$ は $Y$ を境界の層に沿う重み付き吹き上げで修正したもので、$(Y'',B'')$ はトロイダル、$Y''$ は $\Q$ 分解的である。
+$B_j$ を $W_0$ の境界の狭義変換とすると $K_{W_j}+B_j\sim0$ であり、$W_j\setminus B_j$ は $U$ の開集合と同型である。
+\item 第 $j$ 段は端射線 $R_j$ のフリップで $(K+B_j)\cdot R_j=0$ である。$R_j$ の曲線 $C$ が $B_j$ に含まれなければ $B_j\cdot C>0$、従って $K\cdot C<0$ である。
+\item $B_j\cdot R_j<0$（$K$ について反フリップ）となる段がある。その最初の段を $j_1$ とすると、$j<j_1$ の段は全て $B_j\cdot R_j=0$ で、曲線が境界に含まれる $K$ フロップである。
+$W_{j_1}$ は分解的な Gorenstein 端末的多様体で、$m_0$ と解析的に同型な特異点を持つ。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+第一項。$(Y,B)$ と $(Y_0,B_0)$ の境界はいずれも $\Omega$ の極で、食い違いは $\Omega$ の位数で決まるので、全ての因子について一致する。
+$Y$ の因子で $Y_0$ にないものは $U$ と交わらないので $(Y_0,B_0)$ の lc place であり、その中心は lc 中心、すなわち $B_0$ の層である。
+$m_0$ は $D$ だけに載り、$(Y_0,B_0)$ は $m_0$ の近くで plt なので、余次元二以上の層は $m_0$ を通らず、そこでは $(Y_0,B_0)$ は SNC である。
+SNC 対の lc place はトロイダルな付値なので、$m_0$ を通らない層の吹き上げを繰り返すと全て因子として現れ、$m_0$ の外で滑らかで SNC な射影的 $W_0\to Y_0$ を得る。
+$W_0$ は $m_0$ で（代数的に）分解的で（命題\ref{prop:local-model}）、他で滑らかなので分解的である。
+逆に $W_0$ の因子で $Y$ にないものは $(Y,B)$ の lc place、従ってトロイダルな付値である。$Y$ の錐複体をその射線で順に星状細分すると（各段は層の重み付き吹き上げで射影的）、
+単体的な細分で新しい射線がちょうどそれらであるものを得る。これを $Y''$ とする。$W_0$ と $Y''$ の因子の集合は一致し、両者は余次元一で同型で、$K+B$ はクレパントに引き戻されるので $\sim0$ である。
+
+MMP。$Y''$ の豊富因子 $H''$ の $W_0$ での狭義変換を $H$ とし、小さい $c,\delta>0$、一般の $H_1\in|mH|$ で $\Delta=(1-c)B_0+(\delta/m)H_1$ と置く。
+$(W_0,\Delta)$ は $\Q$ 分解的 klt で $\Delta$ は巨大、$K+\Delta\equiv L:=\delta H-cB_0$ である。\cite[Corollary 1.4.2]{BCHM} により豊富因子でスケールした $(K+\Delta)$-MMP は停止する。
+$L$ は可動（余次元一で同型な $Y''$ 上で $\delta H''-cB''$ は $c\ll\delta$ なら豊富）なので因子収縮は起こらず、各段はフリップである。
+最後の模型では $L$ がネフで、$Y''$ 上では豊富だから、共通の解消の上で負性補題を両方向に使うと両者の引き戻しが一致し、最後の模型から $Y''$ への小さな双有理射を得る。
+$Y''$ は $\Q$ 分解的なのでこれは同型である。各模型は $W_0$ と余次元一で同型なので $K+B_j\sim0$、従って $(K+B_j)\cdot R_j=0$ である。
+
+第二項。$U$ の正則函数は $W_j\setminus B_j$ 上で余次元一で正則だから、正規性から射 $W_j\setminus B_j\to U$ が定まる。これは双有理で因子を潰さず、$U$ は滑らかなので例外集合は空であり、
+Zariski の主定理により開埋め込みである。$U$ はアフィンなので $W_j\setminus B_j$ は完備な曲線を含まない。従って $C\not\subset B_j$ なら $C$ は $B_j$ と交わり、
+$B_j$ は有効な $\Q$ Cartier 因子だから $B_j\cdot C>0$、$K\cdot C=-B_j\cdot C<0$ である。
+
+第三項。$j<j_1$ で $W_j$ が分解的 Gorenstein 端末的とする。$B_j\cdot R_j>0$ なら $K\cdot R_j<0$ の小さな端収縮となり、\cite{Cutkosky}に反する。
+従って $B_j\cdot R_j=0$ で、第二項から曲線は $B_j$ に含まれる。これは $K$ フロップで、$W_{j+1}$ は端末的で $W_j$ と解析的に同型な特異点を持つ（\cite[Theorem 2.4]{KollarFlops}）。
+フリップは $\Q$ 分解性を保ち（\cite[Proposition 3.37]{KM}）、Gorenstein 端末的な三次元の点では $\Q$ Cartier な Weil 因子は Cartier なので（\cite[Corollary 5.2]{KawamataCrepant}）、
+$W_{j+1}$ は分解的である。帰納法により $W_{j_1}$ は主張の通りである。反フリップが一つもなければ、同じ議論で $Y''$ が $m_0$ と解析的に同型な点を持つ。
+$cA_{2k-1}$ 型の点は枝の平面 $\{A=X-Z^k=0\}$ が $\Q$ Cartier でないので解析的に $\Q$ 分解的でないが、トロイダルで単体的な $Y''$ の点は有限可換群の商なので解析的に $\Q$ 分解的であり、矛盾する。
+\end{proof}
+
+\begin{remark}\label{rem:flop-sequence}
+\begin{enumerate}
+\item 研究ノートに記録した「共通細分を両側で射影的にできない」障害は、ここでは生じない。終点の $Y''$ は滑らかでなくてよく（単体的であればよい）、
+始点の $W_0$ は $m_0$ の外で滑らかなので、最初の反フリップまでは \cite{Cutkosky} と \cite{KollarFlops} がそのまま使える。
+\item 従って (III) が厳密でないこと（(S) の (III) の場合）は、命題の列の中で最初の $K$ 反フリップが起こり得ないこと、またはその後に $m_0$ 型の点が消えないことの証明に帰着する。
+反フリップの後では $W_j$ は境界の上に Gorenstein でない点を持ち得て（$K+B_j\sim0$ なので $B_j$ が Cartier でない点に限る）、上の議論は続かない。
 \end{enumerate}
 \end{remark}

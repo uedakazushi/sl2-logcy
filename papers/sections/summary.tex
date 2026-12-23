@@ -95,8 +95,18 @@ $V_1$ と二項式の (I)(II)、束型の長さ二以上も (L$_{\mathbb G_a}$) 
 (N) は第30--41節の評価の延長である。$V_1$ は (L$_{\mathbb G_a}$) と (L$_{\mu_2}$) の両方から除かれる。
 \item 無条件の結果のうち、第42–50節は第43節の Jung--van der Kulk の議論、
 第\ref{sec:necessity}節の巻き数、Bisi--Furter--Lamy の線形化定理、Kollár--森の双有理幾何の標準的な結果に依存する。
-\item (S) を仮定しない場合、定理\ref{th:complete}の一覧に加わり得るのは (III) の厳密なものと、それから直線を除いた開部分だけである。
-前者の同型類は定理\ref{th:polyrow-III-iso}の $n+d+2$ 次元の族を位数四の群で割ったものの中で決まり、他の項目のどれとも同型でない（系\ref{cor:polyrow-III-distinct}）。
-従って分類における (S) の役割は「この族が厳密なものを含むか」という一つの問題に帰着している（命題\ref{prop:moishezon}、注意\ref{rem:mmp-route}）。後者は調べていない。
+\item (S) を仮定しない場合の分類は系\ref{cor:four-conjectures}で述べる。分類における (S) の役割は「(III) の族が厳密なものを含むか」という一つの問題に帰着しており、
+それはさらに射影的な模型を結ぶフリップの列の中の $K$ 反フリップの問題に帰着している（命題\ref{prop:moishezon}、\ref{prop:flop-sequence}、注意\ref{rem:mmp-route}）。
 \end{enumerate}
 \end{remark}
+
+\begin{corollary}\label{cor:four-conjectures}
+(L$_{\Gm}$)、(L$_{\mathbb G_a}$)、(N)、(R) を仮定する。$G$ の厳密な log CY 開部分は、定理\ref{th:complete}の族と、定理\ref{th:polyrow-standard}の (III) のうち厳密なもので尽くされる。
+後者の同型類は定理\ref{th:polyrow-III-iso}の族の中で決まり、前者のどれとも同型でない。(S) は後者が空であることを主張する（定理\ref{th:conditional}の第四項）。
+\end{corollary}
+\begin{proof}
+定理\ref{th:complete}の証明で (S) を使うのは、(L$_{\mathbb G_a}$) で得た二列のアフィン化 (I)(II)(III)、一次の直線型のうち (III) を除く所だけである。
+(R) は直線を除いた開部分が $X^\circ$ で条件 (E) を満たすことを含むので、(E) の後半を破る (III) のアフィン化からは直線を除いた開部分は現れない（注意\ref{rem:criterion}の第四項）。
+従って加わるのは (III) 自身のうち厳密なものだけである。これは系\ref{cor:polyrow-III-distinct}により (I)(II) と直線型のどれとも同型でなく、
+式\eqref{eq:family}の $X^\circ$ とはアフィン性で区別される。他の項目とは定理\ref{th:complete}の証明と同じく単元の階数と一般ファイバーの型で区別される。
+\end{proof}
