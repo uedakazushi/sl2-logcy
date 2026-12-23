@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月23日\quad v0.37（研究草稿）}
+\date{2026年12月23日\quad v0.38（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -66,7 +66,9 @@ $D_r$ 型では開部分全体に対し各階数で有界な方程式と同型�
 二つの端が一致する系列では交換を繰り返して切断の極の位数を比較し、射影的な厳密模型を排除する。
 非アフィンな二列の場合は、適切な表示で除去集合を二座標の共通零点集合と特定し、
 両列の端の原始性と分離が厳密性を特徴付けることを示す。
-アフィンな場合には水平境界の節点で二列の座標を比較し、多項式グラフに帰着できる範囲を決定する。
+アフィンな場合には、水平境界の節点で二列の座標を比較する。
+各列に無限遠の端が一つずつあり有限の端が二つの非零値にある場合、
+両列の長さが二以上で積が五以上なら、一つの表示で両方の値の端を一つずつにできる。
 また同一の開部分に付随する加法群作用が、表示の交換で線形化できなくなる例を与える。
 \end{abstract}
 
@@ -201,8 +203,17 @@ $x=u=0$ に一致し、両列が (E) を満たす（定理\ref{th:removal-presen
 無限遠に計三端があって有限の端の値が非零なら、交換により一列を多項式グラフにできる。
 各列に無限遠の端が一つずつあって有限の端が二つの非零値にあるなら、
 各値について別々に単独の単純零端を持つ表示を取れる
-（定理\ref{th:jump-three}、\ref{th:jump-two}）。三端が一列に集中する場合は
+（定理\ref{th:jump-three}、\ref{th:jump-two}）。
+後者では二つの表示の間の交換列を、同一の豊富因子と水平境界の交点数で制限する。
+両列の長さが二以上で積が五以上なら同じ表示で二値とも端を一つずつにでき、
+一列が多項式グラフとなる（定理\ref{th:simultaneous}）。
+一列の長さが一のときには、二次曲面に含まれるアフィン直線に沿う修正が現れる。
+これは厳密な開部分を与え、周囲を $G$ と認識できれば多項式グラフへの帰着に反例を与える
+（命題\ref{prop:gap-two-quadric}）。
+三端が一列に集中する場合は
 直線型の一次式と一系列の二次式に絞られる（定理\ref{th:three-poles}）。
+二次式では、境界の留数を衝突点の双対化層と比較し、列の長さ三を排除する
+（補題\ref{lem:three-node-section}、命題\ref{prop:three-cubic-excluded}）。
 
 第\ref{sec:involution}節では二項式の第一行の周囲 $V_1$ が $\A^3$ の二重被覆で、分岐曲面の Picard 群が零であることから、
 $V_1\simeq G$ なら $G$ に線形化できない対合があることを示す（定理\ref{th:V1-involution}）。
@@ -413,6 +424,9 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/nonaffine}
 \input{sections/nonaffine-iso}
 \input{sections/affine-ends}
+\input{sections/two-values}
+\input{sections/three-quadratic}
+\input{sections/zero-weights}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}
