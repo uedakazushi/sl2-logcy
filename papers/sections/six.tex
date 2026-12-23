@@ -191,3 +191,18 @@ $A_{m-1}$ に対応し、$T$ はそこで $m$ 巡回置換となる。
 $r_\infty=1,2$ に限る。表は $l-1$ 頂点の鎖の第三頂点に一頂点を付けた図から、
 一頂点または二頂点を除き、三叉が残るものを捨てて得られる。
 \end{proof}
+
+\begin{remark}[計算]\label{rem:etype-lattice}
+系\ref{cor:parabolic-coxeter}の表は \texttt{scripts/check\_etype.py} で再計算して確かめた。
+同じスクリプトは、$E_6,E_7,E_8$ の表の全ての $T_\infty$ について、次を全て満たすモノドロミーのデータが存在することを示す。
+\begin{itemize}
+\item $T_0$ も $r_0\ge1$ の $A$ 型の放物的部分図形の Coxeter 元に共役である（定理\ref{th:trace}は両端に使え、系\ref{cor:parabolic-coxeter}の前半が成り立つ）。
+\item 有限の特異値のモノドロミーは全て鏡映（節点ファイバー）で、$T_0s_1\cdots s_kT_\infty=1$、$\sum_s\operatorname{rank}R_s=2l$ である。
+\item $\sum_sR_s=L$ が整数上で成り立ち、$\langle T_0,T_\infty\rangle$ は $L_{\Q}$ 上絶対既約である。従って定理\ref{th:parabolic}の部分局所系の条件も成り立つ。
+\item $r_\infty\in\{1,2\}$ である（定理\ref{th:charge}）。
+\end{itemize}
+例えば $E_6$ で $T_\infty$ が $A_5$ の Coxeter 元なら、$T_0$ を $A_2$（$r_0=4$）の Coxeter 元の共役に取り、五つの鏡映で関係が閉じる。
+従って、これまでに示した格子とモノドロミーの制約だけでは $E$ 型は排除できない。予想 (N) の $E$ 型の部分には、
+$t=0$ の端での欠損 $\epsilon_0+\delta_0+e_0=2-r_\infty$（節点ファイバーだけのとき、定理\ref{th:charge}）が課す因子 $\{t=0\}$ の位相や、
+周期の単項性（第\ref{sec:base}節）など、格子以外の幾何的な入力が必要である。
+\end{remark}
