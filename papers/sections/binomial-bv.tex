@@ -1,0 +1,103 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二項式で一つの特殊値を持つ場合}
+\begin{theorem}\label{th:single-jump-recognition}
+式\eqref{eq:single-jump}のアフィン化が $G$ の厳密な log CY 開部分の
+アフィン化として実現する必要十分条件は $j\equiv\pm1\pmod b$ である。
+\end{theorem}
+\begin{proof}
+十分性は第\ref{sec:binomial}節末尾の構成と定理\ref{th:binomial}による。
+$j\not\equiv\pm1\pmod b$ とし、命題\ref{prop:binomial-candidates}の
+(I), (II) の周囲が $G$ に同型となる可能性を調べる。
+このとき $n\equiv\pm j\pmod b$ であり、$\gcd(n,b)=1$ である。
+
+小さい $\epsilon>0$ に依存する座標を選び、開集合を
+\begin{equation}\label{eq:jump-bv-patch}
+ LR=v^b-z^m\qquad\text{または}\qquad LR=1-v^bz^m,\qquad
+ v\ne0,\quad m\ge2
+\end{equation}
+のいずれかと同定する。ここで $L,R,v$ は全体で正則で、
+さらに全体で正則な $Q_\epsilon$ がこの開集合上で $v^{-1}$ に
+コンパクト一様に収束するようにする。
+この状況で周囲が $G$ に双正則同型であることは不可能である。
+実際、$v=w^m$ として有限被覆を取り、第一式では
+$L=a,\ R=w^{bm}b',\ z=w^by$、第二式では $L=a,\ R=b',\ z=w^{-b}y$
+と置くと、いずれも $ab'=1-y^m$ となる。
+$|v|^2+|Q_\epsilon|^2+|L|^2+|R|^2$ の極限は
+\[
+ |w|^{2m}+|w|^{-2m}+|a|^2+|w|^{2d}|b'|^2
+ \qquad (d=bm\ \text{または}\ 0)
+\]
+である。一様収束は正則函数に関するものなので微分も収束する。
+被覆変換は各座標に複素絶対値一の定数を掛けるので、
+補題\ref{lem:bv-patch}が適用できる。
+
+\smallskip\noindent\textbf{(I) の場合。}
+$x\ne0$ のチャートを用いる。
+$n>0$ では $m=n\ge2$ として
+\[
+ x=\epsilon^m v,\quad t=\epsilon^b z,\quad
+ u=\epsilon L,\quad W=\epsilon^{bm-1}R
+\]
+とすれば第一式を得る。$n<0$ なら $m=-n\ge2$ として
+\[
+ x=\epsilon^m v,\quad t=\epsilon^{-b} z,\quad
+ u=\epsilon^{b+1}L,\quad W=-\epsilon^{-b-1}R
+\]
+とすれば第二式を得る。いずれも
+$Q_\epsilon=-\epsilon^m X=(1-(t-1)u)/v$ とすればよい。
+
+\smallskip\noindent\textbf{(II) で $n<b$ の場合。}
+$n,b-n\ge2$ である。$1-u\ne0$ に制限すると
+$t=-(xX+u)/(1-u)$ だから、
+\[
+ x^b-t^n=x^n(x^{b-n}-(-X)^n)+uS,\qquad
+ S\in\C[x,X,u,(1-u)^{-1}].
+\]
+従って $Y=(W-S)/x^n=(x^{b-n}-(-X)^n)/u$ は二つのチャートで正則であり、
+その和は超曲面
+\[
+ uY=x^{b-n}-(-X)^n,\qquad 1-u\ne0
+\]
+の $x=u=0$ を除いた部分と同型である。逆写像は上の $t$ と
+$W=x^nY+S$ で与えられる。
+超曲面は原点のみに特異点を持つので正規であり、
+その $x=u=0$ の部分は $X=0$ の直線で余次元二である。
+もとの周囲でも定理\ref{th:axes}によりこの補集合は余次元二以上である。
+両者とも $1-u\ne0$ の部分は正規アフィンなので、二つのチャートの和の
+正則函数環を取れば同型が全体に延びる。原点の特異性は $G$ の滑らかさに反する。
+
+\smallskip\noindent\textbf{(II) で $n>b$ の場合。}
+$m=n-b\ge2,\ e=(-1)^b$ と置き、
+\[
+       U=\frac{1-e X^b t^m}{u},\qquad
+       Z=\frac{tU-t+1}{X}
+\]
+とする。まず $U$ は周囲全体で正則である。実際、
+\[
+ X^b W=J_1+(-t)^b U,\qquad
+ J_1=\frac{((t-1)u-t)^b-(-t)^b}{u}\in\C[t,u]
+\]
+であり、$x\ne0,\ u=0$ では $t\ne0$ だから両チャートで正則である。
+残りは正規性で延びる。従って $uU=1-eX^b t^m$ から $X=u=0$ は起こらない。
+また $uZ=-x-e t^{m+1}X^{b-1}$ なので $Z$ も全体で正則である。
+
+$X\ne0$ の部分は
+\[
+                uU=1-eX^b t^m,\qquad X\ne0
+\]
+と同型である。実際 $x=((t-1)u-t)/X,\ W=(J_1+(-t)^b U)/X^b$ であり、
+$u\ne0$ では第一のチャートを、$u=0$ では $t\ne0$ かつ $x\ne0$ なので
+第二のチャートを復元する。後者の逆写像は $t\ne0$ での $U$ の式を使えば正則である。
+
+この開集合で次の座標を使う。
+\[
+    X=-\epsilon^{-m}v,\qquad t=\epsilon^b z,\qquad
+    U=\epsilon L,\qquad u=\epsilon^{-1}R .
+\]
+すると \eqref{eq:jump-bv-patch} の第二式となり、
+\[
+       Q_\epsilon=-\epsilon^{-m} Z
+                 =\frac{1-\epsilon^b z+\epsilon^{b+1}zL}{v}
+\]
+が求める正則函数である。以上で全ての場合が除かれた。
+\end{proof}

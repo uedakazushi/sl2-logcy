@@ -1,0 +1,84 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{穴あき平面上の加法群束の全空間の認識}
+\begin{theorem}\label{th:torsor-recognition}
+$\A^2_*$ 上の代数的な主 $\mathbb G_a$ 束 $X_\xi$ について
+\[
+ X_\xi\simeq G\quad\Longleftrightarrow\quad
+ X_\xi\text{ は }G\text{ と双正則同型}
+ \quad\Longleftrightarrow\quad \ell(\xi)=1 .
+\]
+より強く、$\ell(\xi)\ge2$ なら、全体で定義された任意の滑らかな狭義多重劣調和函数の
+原始形式に関して閉完全 Lagrange 三次元球面は存在しない。
+\end{theorem}
+\begin{proof}
+$\xi=0$ の全空間は $\A^2_*\times\A^1$ で Stein でない。
+正則函数は原点の上にも延びるので、単位球面と一点の積の正則凸包はコンパクトでない。
+長さ一は補題\ref{lem:bundle-length}による。
+$G$ は標準二次ノルムに関し零切断 $S^3$ を含むから、強い形の非存在を示せばよい。
+
+\smallskip\noindent\textbf{滑らかな曲線に含まれる有限スキーム。}
+$n=\ell(\xi)\ge2$ とする。$\operatorname{Ann}\xi$ に一次部分が非零の元があれば、
+商環の極大イデアルは一つの一次形式 $a$ の像で生成される。
+他方の座標から $a$ の多項式を引いて、$b\in\operatorname{Ann}\xi$ にできる。
+従って $\xi=h(a)/(a^n b)$, $h(0)\ne0$ で、全空間は $AB=a^n q-h(a)$ となる。
+$\log h$ の原点での局所的な枝の $n-1$ 次 Taylor 多項式を $g$ とし、
+$E=\exp(-g)$ と置く。$1-Eh$ は $a^n$ で割れるので
+\[
+ B'=EB,\qquad q'=Eq+(1-Eh)/a^n
+\]
+は $AB'=a^n q'-1$ への双正則同型を与える。
+これは複素線形変換で Casals--Murphy の $X^3_{1,n}$ である。
+その標準 Stein 構造は flexible であり
+\cite[Theorem 1.1(a), Corollary 4.4]{CasalsMurphy}、
+シンプレクティックコホモロジーは零である
+\cite[Theorem 3.2]{MurphySiegel}。
+標準二次ノルムの十分大きい部分レベルを使えるのは、臨界値の集合が
+半代数的かつ測度零で有限だからである。
+任意のポテンシャルに関する閉完全球面があれば、
+補題\ref{lem:psh-quadric}で二次ノルムについても存在する。
+定数倍は完全性を変えない。その Weinstein 近傍への Viterbo 制限は単位を
+$SH^*(T^*S^3)$ の非零の単位に送るので矛盾する
+\cite[Theorem 3.8]{MurphySiegel}\cite[(6.4), Example 6.4]{SeidelSolomon}。
+
+\smallskip\noindent\textbf{長さを固定した変形。}
+$R=\C[a,b]$, $D=R/\operatorname{Ann}\xi$, $e=1\in D$ と置く。
+$D$ 上の $a,b$ の乗法を表す可換な冪零行列の組 $(M_0,N_0)$ を取る。
+$\theta=\theta_\xi$ は $D$ の線形汎函数で、$\theta(uv)$ は非退化な双線形形式である。
+Baranovsky の定理\cite[Theorem 1]{BaranovskyPairs}より、
+可換な冪零行列の組の多様体は既約である。
+第一の行列が一つの Jordan ブロックになる条件は空でない開条件である。
+従って原点で与えた組に等しく、一般点でこの条件を満たす正則な一変数族
+$(M_z,N_z)$ が取れる。実際、閉補集合に含まれない曲線を与えた点を通して取り、
+正規化の局所パラメータを使えばよい。
+
+$g\mapsto g(M_z,N_z)e$ は有限個の単項式で全射となる条件が開なので、
+小さい $z$ について全射である。核を $I_z$ とする。
+$\theta_z(g)=\theta(g(M_z,N_z)e)$ と置く。固定した単項式基底で
+$\theta_z(gh)$ の行列式が零でないことも開条件である。
+両行列は同時に狭義上三角化できるから $\mathfrak m^n\subset I_z$ であり、
+\[
+ \xi_z=\sum_{i+j<n,\ i,j\ge0}\theta_z(a^i b^j)a^{-i-1}b^{-j-1}
+\]
+は $\xi_0=\xi$, $\operatorname{Ann}\xi_z=I_z$ を満たす。
+$z\ne0$ を十分小さくすれば $N_z$ は正則冪零行列 $M_z$ の多項式だから、
+$I_z$ は $b-P_z(a)$ を含む。従って直前の場合が使える。
+
+\smallskip\noindent\textbf{コンパクトな球面の移送。}
+全空間は二つの自明な束の座標差を $\xi_z$ として貼った滑らかな族になる。
+$g_z$ を $\theta_z(g_z h)=h(0)$ が全ての $h\in R$ について成り立つように選ぶ。
+上の可逆行列で解くから係数は $z$ に正則で、$g_z\xi_z=1/(ab)$ がコホモロジーで成り立つ。
+よってファイバー座標を $g_z$ 倍し、余境界を引けば長さ一の束 $G$ への射を得る。
+また $a^n,b^n$ は $I_z$ に入るから、同様にこの二つを傾きとする
+ファイバー一次の大域函数が二つある。余境界も Laurent 展開の項を
+二チャートに振り分ければ $z$ に正則に選べる。
+合わせて $X_{\xi_z}\to G\times\A^2$ は閉埋め込みである。
+実際、底の二チャートの各々では最後の二函数の一方でファイバー座標が戻り、
+残りはそのグラフとなる。$G$ は既に原点の上に点を持たない。
+
+中心ファイバーに閉完全球面があれば、補題\ref{lem:psh-quadric}の前半で
+この埋め込みの二次ノルムについても存在する。
+球面のコンパクト近傍でのみ族を滑らかに自明化し、二次ノルムから得た
+原始形式の族に同補題と同じ Moser の方程式を適用する。
+短時間はこの近傍で流れが存在し、小さい正の実数 $z$ のファイバーにも
+閉完全球面が存在して矛盾する。無限遠での一様性は仮定していない。
+\end{proof}

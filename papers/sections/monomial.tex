@@ -1,0 +1,84 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{判別曲線上で単元が零点を持たない場合}
+\label{subsec:monomial-ambient-test}
+一列の表示で $\Gamma^\circ=\Gamma$ の場合には、周囲の認識と開部分の実現とを
+分けて述べられる。$s\ge1$, $j\in\Z\setminus\{0\}$, $\gcd(j,s)=1$ に対し
+\begin{align*}
+ \Gamma_{j,s}&\colon\quad p=\tau^j,\qquad q=\tau^{-j}(1+\tau^s),\qquad \tau\in\Gm,\\
+ F_{j,s}&=
+ \begin{cases}
+ (pq-1)^j-p^s & (j>0),\\
+ p^s(pq-1)^{-j}-1 & (j<0),
+ \end{cases}\\
+ G_{j,s}&=\{AB=F_{j,s}\},\qquad
+ X_{j,s}=G_{j,s}\setminus\{pq=1\}.
+\end{align*}
+ここで $G_{j,s}\simeq G$ は仮定しない。
+$F_{j,s}=0$ 上では $p$ と $pq-1$ が単元であり、
+この二つの座標で原始的な二項式の定めるトーラスとなる。
+従って $F_{j,s}$ は既約で、その零点集合は上記の閉埋め込みの像である。
+また $\operatorname{Res}_0 p\,dq=-j$ である。
+
+\begin{theorem}\label{th:monomial-ambient-test}
+\begin{enumerate}
+\item 厳密な一列の表示で $\Gamma^\circ=\Gamma$ なら、
+座標の交換と定数倍を除いて $\Gamma=\Gamma_{j,s}$, $y=pq-1$ となる。
+逆に $G_{j,s}\simeq G$ なら $X_{j,s}$ は厳密なアフィン一列の例である。
+\item $X_{j,s}\simeq X_{j',s'}$ の必要十分条件は
+$s=s'$ かつ $j'\equiv\pm j\pmod s$ である。
+$X_{j,s}$ が $G$ の厳密な開部分と同型となる必要十分条件は
+\[
+  j'\equiv\pm j\pmod s,\quad G_{j',s}\simeq G
+\]
+となる $j'\ne0$ があることである。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+第一項。$y$ を定数倍して $c=-1$ とし、$\Gamma$ のパラメータを選んで
+$y=\tau^s$ とする。$\Gamma$ 上で $pq=1+\tau^s$ だから
+\[
+ p=\tau^j f(\tau),\quad q=\tau^{-j}g(\tau),\qquad
+ f,g\in\C[\tau],\quad fg=1+\tau^s .
+\]
+$d=\deg f$ とする。定理\ref{th:axis}の (i) により
+$j,j+d$ はともに $s$ と互いに素である。
+$s>1$ とし、一の原始 $s$ 乗根 $\zeta$ を取る。
+$f(\tau)-\zeta^j f(\zeta\tau)$ は次数 $d$ で定数項が零でない。
+その根では $p(\tau)=p(\zeta\tau)$ なので、埋め込みの単射性により両辺とも零である。
+各根は単純でもある。実際、重根なら微分も一致し、
+$pq=1+\tau^s$ の単純零点であることから $q(\tau)=q(\zeta\tau)$ となってしまう。
+従って $f$ の零点集合は $\zeta$ 倍で不変であり $d=0$ または $s$ である。
+$s=1$ なら初めからこの結論が成り立つ。
+よって必要なら座標を交換し定数倍すれば $p$ は単項式であり、
+定数にはなれないので主張の形になる。
+逆向きには両端のベクトルが $\pm(j,s)$ なので定理\ref{th:axis}を使える。
+
+第二項。定理\ref{th:one-row-iso}の同型判定は、
+今の $X_{j,s}$ では周囲の認識を仮定せずに成り立つ。
+実際 $G_{j,s}$ 上の単元は $A\ne0$ への制限と $A=0$ での位数から定数で、
+$y=0$ は被約既約だから $X_{j,s}$ の単元は定数を除いて $y$ で生成される。
+唯一の可約値は $-1$ であり、二成分の素方程式は $p,q$ である。
+実際、他の値では $pq$ が非零定数であり、$F_{j,s}$ の制限は恒等的には零でない。
+従って同型は $y'=y^\delta$、$\delta=\pm1$ を満たし、
+$p',q'$ は交換を除いて $p,q$ の単元倍になる。
+この底の同型が $\Gamma$ を対応させるのは、
+$(p,q)$ への射のファイバーの可約な点がちょうど $\Gamma$ 上だからである。
+
+$\Gamma$ 上で $p$ のみが単元なので交換はなく、
+$p'=\alpha y^m p$ と書ける。$\Gamma$ の同型は
+$\tau'=\rho\tau^\epsilon$、$\epsilon=\pm1$ であり、
+$y',p'$ の指数の比較から $s'=s,\ \epsilon=\delta,\ \delta j'=j+ms$ である。
+逆にこれを満たせば $p'=y^m p,\ q'=y^{(\delta-1)/2-m}q$
+は所要の底の同型を与え、$F$ の単元倍を $B$ に吸収すればよい。
+最後に $G$ の厳密な開部分との同型があれば、単元と可約値から
+定理\ref{th:reducible}の一列の場合に限られる。
+同じ底の比較で $\Gamma^\circ$ が $\Gm$ に同型となるから
+$\Gamma^\circ=\Gamma$ であり、第一項を適用できる。
+\end{proof}
+
+\begin{remark}\label{rem:monomial-recognition}
+定理\ref{th:full-monomial}と合わせると、開部分の実現は
+$j\equiv\pm1\pmod s$ と同値になる。例えば $X_{-1,s}\simeq X_{1,s}$ だが、
+$G_{-1,s}$ と $G_{1,s}$ は同型でない。
+$s=5$ は互いに素な剰余類の中に $\pm1$ 以外が現れる最初の値である。
+\end{remark}

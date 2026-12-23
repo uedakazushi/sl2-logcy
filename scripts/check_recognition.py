@@ -1,4 +1,4 @@
-"""Checks for the recognition section (section 42, v0.11).
+"""Checks for the recognition section (sections 42 and 48, v0.42).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -7,6 +7,7 @@
 2. Section 28 constraints (Theorem 28.2, Lemma 28.3) on all normalizations of
    the binomial affinizations in a finite window.
 3. The two one-row families with a removable line and a monomial q.
+4. Cover coordinates, jets, the binomial chart and the exchange inequalities.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -393,7 +394,39 @@ def check_families():
     print("families A_d and B_d: equations, y, residues, the disjoint line")
 
 
+def check_cover_charts():
+    w, Y, eps, v = symbols("w Y eps v", nonzero=True)
+    for m in range(2, 10):
+        assert expand((1-p**(m-1))*(1+p**(m-1))-1) == -p**(2*m-2)
+        assert 2*m-2 >= m
+        for k in range(1, 10):
+            if igcd(m, k) != 1:
+                continue
+            pp = w**m
+            assert cancel(((w**k*Y)**m-pp**k)/w**(k*m)) == Y**m-1
+            assert cancel(pp**k*(Y/w**k)**m-1) == Y**m-1
+    for b in range(2, 8):
+        for m in range(2, 9):
+            e = (-1)**b
+            xx = ((t-1)*u-t)/X
+            UU = (1-e*X**b*t**m)/u
+            ZZ = (t*UU-t+1)/X
+            assert cancel(u*ZZ+xx+e*t**(m+1)*X**(b-1)) == 0
+            assert cancel((e*X**b*t**m).subs({X:-eps**(-m)*v, t:eps**b*z})) == v**b*z**m
+    for a in [2,3]:
+        R, S = 2*a+1, 5*a+1
+        assert Fraction(a+1,R)+Fraction(R,S)>1
+        assert Fraction(a+1,R)+Fraction(R,5*R-S)<1
+    for R in range(1,15):
+        for S in range(1,15):
+            for a in (Fraction(1,2), Fraction(2,3), Fraction(4,5)):
+                b = Fraction(1,3)
+                assert R*(1-b/S)*S*(1-a/R)-a*b == R*S-a*S-b*R
+    print("cover charts, curvilinear jets, binomial (II), exchange and determinant")
+
+
 if __name__ == "__main__":
+    check_cover_charts()
     check_bundles()
     orbit_check()
     check_v1_and_row2()

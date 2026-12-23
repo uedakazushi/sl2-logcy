@@ -11,10 +11,9 @@ $G_F$ は穴あき平面上の主 $\mathbb G_a$ 束である。その Čech 類�
 同じ一つの多様体 $X_*$ が $G$ と同型かという問題に帰着する（系\ref{cor:xstar}）。
 定理\ref{th:binomial}の各表示について、第\ref{sec:axes}節の制約を満たす
 周囲の候補を全て書き出す（命題\ref{prop:binomial-candidates}）。
-\item $X_*\simeq G$ ならば、$G$ 上に線形化できない $\Gm$ 作用と、右からの
-冪単群の作用に共役でない自由な $\mathbb G_a$ 作用が存在する（定理\ref{th:linearization}）。
+\item $X_*$ を含む長さ二以上の全ての束を定理\ref{th:torsor-recognition}で排除する。
+一列の認識は随伴公式と有限被覆での判定により解決する（系\ref{cor:one-final}）。
 \end{itemize}
-いずれも $X_*$ と $G$ の同型の有無は決めていない。
 
 \subsection{穴あき平面上の \texorpdfstring{$\mathbb G_a$}{Ga} 束の類}
 $\A^2_*=\A^2\setminus\{0\}$ の座標を $a,b$ とする。主 $\mathbb G_a$ 束の同型類は
@@ -174,7 +173,7 @@ $w=pq$ を座標として $\C$ から $d$ 点を除いたものなので直線�
 
 \begin{remark}
 (A) の $d\ge2$ と (B) は、試験例と同じく定理\ref{th:axis}と命題\ref{prop:plane-period}の
-全条件を満たす無限系列である。これらの $G_F$ が $G$ や $X_*$ と同型かは分からない。
+全条件を満たす無限系列である。これらの $G_F$ は定理\ref{th:axis-bv}により $G$ に同型でない。
 一般の $q$ については研究ノートの差商の方法が残る。
 \end{remark}
 
@@ -234,7 +233,7 @@ $V_1$ は $x=1+uW$ を消去し $S=t-(c+d)/2$、$\kappa=(c-d)^2/4$ と置けば
 その上の円錐曲線 $X=-1$ を中心にアフィン修正したものである。
 $Y=(t-c)(t-d)-WX$ とすれば $X=uY-1$ で、$V_1\simeq\{Y(1+uW)-W=(t-c)(t-d)\}$ とも書ける。
 この表示で $\delta Y=\delta W=0$、$\delta u=2t-c-d$、$\delta t=YW$ は $u$ を動かす局所冪零導分である。
-$V_1$ が $G$ と同型かは分からない。
+系\ref{cor:line-bv}で $V_1$ を排除する。
 
 \subsection{線形化問題との関係}
 $G$ の自己同型群は $xb+rz$ を保つ一次変換の群 $O_4$ を含む。
@@ -285,7 +284,7 @@ $G$ ではコンパクト実形上の積分なので非退化である。$G_F$ �
 \end{remark}
 
 \subsection{実現問題の現状}
-以上をまとめると、現在の実現問題は次の具体的な多様体の認識問題である。
+以上をまとめると、周囲の認識による判定は次の通りである。
 \begin{center}
 \begin{tabular}{lll}
 \toprule
@@ -293,16 +292,16 @@ $G$ ではコンパクト実形上の積分なので非退化である。$G_F$ �
 \midrule
 一列・グラフ型 $m=1$ & $G$ & 実現\\
 一列・グラフ型 $h_{m-1}=0$ & $X(m,1,h)$ & 実現しない \cite{DF}\\
-一列・グラフ型 $m=2$、試験例、(A$'$) & $X_*$ & 未決定\\
-一列・グラフ型 $m\ge3$、$h_{m-1}\ne0$ & 長さ $m$ の束 & 未決定\\
-一列・命題\ref{prop:monomial-q}の (A) $d\ge2$、(B) & $G_F$（束ではない） & 未決定\\
+一列・グラフ型 $m=2$、試験例、(A$'$) & $X_*$ & 実現しない\\
+一列・グラフ型 $m\ge3$、$h_{m-1}\ne0$ & 長さ $m$ の束 & 実現しない\\
+一列・命題\ref{prop:monomial-q}の (A) $d\ge2$、(B) & $G_F$ & 実現しない\\
 二項式・第二行、$j\equiv\pm1$ & $G$ & 実現\\
-二項式・第三行 & $X_*$ & 未決定\\
-二項式・第一行 & $V_1$ & 未決定\\
-二項式・$j\not\equiv\pm1$ & 命題\ref{prop:binomial-candidates}の (I)、(II) & 未決定\\
+二項式・第三行 & $X_*$ & 実現しない\\
+二項式・第一行 & $V_1$ & 実現しない\\
+二項式・$j\not\equiv\pm1$ & 命題\ref{prop:binomial-candidates}の (I)、(II) & 実現しない\\
 \bottomrule
 \end{tabular}
 \end{center}
 ここで $X(m,1,h)$ は類 $h(a)/(a^mb)$ の全空間である。
-特に $X_*\not\simeq G$ が示されれば、一列の最小の場合と第三行がともに除かれる。
-第\ref{sec:standard}節の双曲線予想（予想\ref{conj:hyperbola}）はこれを含み、一列の場合の表の未決定欄を全て否定に決める（系\ref{cor:hyperbola}）。
+表は指定された周囲についてのものであり、開部分だけの実現については
+注意\ref{rem:monomial-recognition}と系\ref{cor:two-final}を参照する。

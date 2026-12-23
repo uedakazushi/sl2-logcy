@@ -17,39 +17,36 @@ $U\subset G$ を厳密な log CY 開部分とし、$\ell$ を定数を除いた�
 \begin{enumerate}
 \item 一般点上で $\Gm^2$：定理\ref{th:reducible}の第一項。不変量は二つの可約値の比。
 \item 一列：$G\simeq G_F$ で、厳密性は条件 (i)(ii)、同型は定理\ref{th:one-row-iso}。
-$\Gamma$ が標準双曲線と同値なら定理\ref{th:standard}の (I)(II) と命題\ref{prop:standard-iso}で分類される。
+系\ref{cor:one-final}により $\Gamma$ は標準双曲線と同値で、定理\ref{th:standard}の (I)(II) と命題\ref{prop:standard-iso}で分類される。
 \item 二列：$G\setminus E\simeq V_{P,Q}$ で、$P,Q$ は定理\ref{th:punctures}と補題\ref{lem:wt}を満たす（定理\ref{th:axes}）。
 アフィン化同士の同型は系\ref{cor:two-row-finite}により有限回の比較で判定できる。
 $U\ne X$ なら、交換により $X\setminus U=E(x,u)$ かつ両列が (E) を満たす表示が取れ、逆も成り立つ
 （定理\ref{th:removal-presentation}、\ref{th:removal-ends}）。
-この場合は定理\ref{th:nonaffine-two}の三系列に限られ、
-特に除去する直線は高々二本である。三系列は互いに交わらず、同型判定は
-定理\ref{th:nonaffine-iso}で与えられる。後二系列の実現はそれぞれ
-$X_*\simeq G$、$V_1\simeq G$ と同値である（系\ref{cor:nonaffine-realization}）。
-アフィンな場合、端の型 $(2,2,0)$ は束型（命題\ref{prop:two-pole-coordinate}）、
-$(3,1,0)$ は一次の直線型か周囲が $J_h$ となる候補（定理\ref{th:three-poles}）である。
-$(2,1,1)$ で有限の端の値が非零なら多項式グラフに帰着し（定理\ref{th:jump-three}）、
+系\ref{cor:two-final}により非アフィンな場合は式\eqref{eq:family}の
+$c\ne0$ の $X^\circ$ に限られ、除去する直線は一本である。
+アフィンな場合、同系により端の型 $(2,2,0)$ は存在せず、
+$(3,1,0)$ は一次の直線型に限られる。
+$(2,1,1)$ で有限の端の値が非零なら多項式グラフに帰着する（定理\ref{th:jump-three}）。
+値が零なら周囲の座標環の候補は有限個であり、$MN\le4$、
+単独端、一方の正の位数が他方を割り切る場合、両列の位数がそれぞれ一様な場合には
+同じ帰着が成り立つ（系\ref{cor:zero-bounded}、\ref{cor:zero-first}、
+\ref{cor:zero-four}、\ref{cor:zero-constant}）。
 $(1,1,2)$ で二値とも非零なら各値で個別に単独の単純零端にできる（定理\ref{th:jump-two}）。
 この二値の場合、$M+N>2$ なら同型は周囲に一意に延びる。
 候補は式\eqref{eq:two-graph-models}、距離二の修正 $B_\varphi$、
 距離 $2k>0$ の貼り合わせ $Z_k$ で尽くされ、各候補の厳密性と同型条件が決まる。
 実現は周囲の認識と同値である（定理\ref{th:two-value-extension}、系\ref{cor:two-value-list}）。
-三極の二次式は命題\ref{prop:three-quadratic}で比較され、最小次数は
-命題\ref{prop:three-cubic-excluded}で排除される。
-高次では境界の支持函数の狭義降下を第三の極の重みを越えて追跡できる
-（命題\ref{prop:three-real}、\ref{prop:wall-ray}、\ref{prop:wall-end}）。
-実現する場合、$t$ の標準次数は $B_\varphi$ と三極の二次式で三以上、
+実現する場合、$t$ の標準次数は $B_\varphi$ で三以上、
 $Z_k$（$k>0$）で四以上である（定理\ref{th:long-exclude-two}、\ref{th:quad-no-cubic}）。
-修正の付値 $\ord_S$ の無限遠での中心については
-第\ref{subsec:quadric-poles}小節および命題\ref{prop:quadric-point-center}を参照。
-端の分離を追加する場合は系\ref{cor:jump-zero}、命題\ref{prop:zero-directions}を参照。
-零の上の分離は二列の長さの積が四以下なら自動的である（命題\ref{prop:automatic-zero}）。
-一般の根の位数への制限は命題\ref{prop:trunc-weight}を参照。
-標準双曲線から来る多項式グラフの列の (III) は排除される（定理\ref{th:no-III}）。$G$ の中に実現して同型まで分類した族は、
+二値の一つが零で、その上で両列が (E) を満たす場合は、定理\ref{th:zero-two}で
+二列とも多項式グラフの開部分と同型になる。特に $MN\le4$ ならこの結論が成り立つ。
+アフィンな多項式グラフの場合は系\ref{cor:polyrow-restricted-recognition}、
+二項式の全アフィン化の実現は系\ref{cor:two-final}で決まる。
+$G$ の中に実現して同型まで分類した族は、
 $U_{D,B}$（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）、式\eqref{eq:family}の族（定理\ref{th:class}）、
 直線型の一次の場合（定理\ref{th:line-row}、命題\ref{prop:line-iso}）、
 多項式グラフの列で $\Gamma$ が標準の (I)(II)（定理\ref{th:polyrow-standard}、\ref{th:polyrow-II-iso}）、
-二項式の第二行（定理\ref{th:binomial}）である。
+二項式の実現可能な場合（系\ref{cor:two-final}）である。
 \end{enumerate}
 \item $\ell=1$、輪型で $D_r$（$r\ge5$）：実例は知られていない。実現すれば定理\ref{th:remaining}、\ref{th:logslope}の条件を満たし、
 衝突点は $s=0$ に限られる（定理\ref{prop:special-cost}）。
@@ -59,12 +56,10 @@ $U_{D,B}$（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）、式\eqref
 \end{theorem}
 
 \subsection{未解決の部分の帰着先}
-完全分類のための十分な仮定を次の三つに整理する。
+完全分類のための十分な仮定を次の二つに整理する。
 \begin{description}
-\item[(L)] $G_F\simeq G$ なら $\Gamma=(F=0)\simeq\Gm$ が標準双曲線と同値である
-（予想\ref{conj:hyperbola}）。商が $\A^2$ で固定点集合が曲線である $\Gm$ 作用の線形化に対応する。
-\item[(P)] 二列の場合、ある表示で多項式グラフの列を持つか、$\deg_t P=1$ の直線型となる。
-$U\ne X$ の場合はさらに同じ表示で $X\setminus U=E(x,u)$ かつ両列が (E) を満たす。
+\item[(P)] アフィンな二列の場合、ある表示で多項式グラフの列を持つか、$\deg_t P=1$ の直線型となる。
+ここでは実現する埋め込みの取り直しを許す。
 \item[(N)] $D_r$（$r\ge5$）と $E$ 型の開部分は存在しない。
 反例があれば、定理\ref{th:cubic-no-high}によりどの座標でも次数四以上で、
 定理\ref{th:infinity-degree}の閾値および射影ファイバーの特異点の条件を満たす。
@@ -72,35 +67,21 @@ $U\ne X$ の場合はさらに同じ表示で $X\setminus U=E(x,u)$ かつ両列
 
 \begin{theorem}\label{th:conditional}
 \begin{enumerate}
-\item (L) のもとで、一列の厳密な開部分は定理\ref{th:standard}の (I)(II) とその直線除去で尽くされる。
-\item 予想\ref{conj:ga-linear}ならば (P) である。アフィン化の分類に限れば
-この予想のもとで二列には (L) を要しない。
-\item (L) と (P) のもとで、二列の非アフィンな開部分は式\eqref{eq:family}の
-$c\ne0$ の $X^\circ$ に限られる。
+\item 一列の厳密な開部分は定理\ref{th:standard}の (I)(II) とその許される直線除去で尽くされる。
+\item 予想\ref{conj:ga-linear}ならば (P) である。
+\item 二列の非アフィンな開部分は式\eqref{eq:family}の $c\ne0$ の $X^\circ$ に限られる。
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-第一項は系\ref{cor:hyperbola}と定理\ref{th:axis}である。
+第一項は系\ref{cor:one-final}と定理\ref{th:axis}である。
 第二項は系\ref{cor:linear-lnd}、命題\ref{prop:line-lnd}による。
 ここで適用するのは一つの表示についての線形化である。全ての表示についての主張には
 命題\ref{prop:ga-mutation}の反例がある。
-
-第三項。除去と両立する表示を選ぶ。直線型では $E$ が空なので、定理\ref{th:polyrow}の
-$(p,A)$ の表示になり、(L) により $\Gamma$ は標準である。
-$E\cap X\ne\varnothing$ だから $\varphi_0\ne0$ である。
-$\Gamma$ 上の $p=0$ の各点は全て $t=\varphi_0$ にあり、ベクトルは $(\ord p,0)$ だから、
-(E) により $p$ は $\Gamma$ 上ただ一つの単純零点を持つ。
-定理\ref{th:polyrow-standard}では $p,q$ の交換を許したので、両方の向きを調べる。
-(III) は定理\ref{th:no-III}により生じない。(II) はどちらも $\tau=0,\infty$ に単純極を持ち、
-零点の総次数は二である。(I) の $P+\gamma$ なら $\gamma\ne0$ が必要である。
-もう一方の $Q+H(P)$ なら $\tau^{-1}+H(\tau)$ だから $H$ が非零定数の場合だけが残る。
-この場合は $P,Q$ も交換すれば初めの向きに戻る。従って除去されるのは
-(I) の $\gamma\ne0$ の表示での一本であり、定理\ref{th:polyrow-standard}第二項の座標変換で
-式\eqref{eq:family}の $X^\circ$ となる。
+第三項は系\ref{cor:two-final}である。
 \end{proof}
 
 \begin{theorem}[条件付きの完全分類]\label{th:complete}
-(L)、(P)、(N) を仮定する。$G$ の厳密な log CY 開部分は、同型を除いて次の族で尽くされ、
+(P)、(N) を仮定する。$G$ の厳密な log CY 開部分は、同型を除いて次の族で尽くされ、
 各族の中の同型は括弧内の結果で決まる。異なる項目の族は互いに同型でない。第六項の族の重なりは命題\ref{prop:ad-family}と命題\ref{prop:line-row-types}の各第三項に記した。
 \begin{enumerate}
 \item $\ell=3$：$\Gm^3$。$\ell=2$：定理\ref{th:conic}の $W_F$（判別曲線）。
@@ -114,7 +95,7 @@ $\Gamma$ 上の $p=0$ の各点は全て $t=\varphi_0$ にあり、ベクトル�
 \end{theorem}
 \begin{proof}
 定理\ref{th:summary}と定理\ref{th:conditional}により、二列のアフィンな場合だけを確かめればよい。
-(P) の表示で多項式グラフの列があれば、(L) と系\ref{cor:polyrow-reduction}により
+(P) の表示で多項式グラフの列があれば、系\ref{cor:polyrow-restricted-recognition}により
 定理\ref{th:polyrow-standard}の正規形を持つ。定理\ref{th:no-III}で (III) が除かれ、
 (I) の $\gamma=0$ は $U_{D,B}$、$\gamma\ne0$ は式\eqref{eq:family}の族となる。
 直線型で $i=0$ または $\deg\beta\le i+1$ のものは式\eqref{eq:family}に含まれる
@@ -123,16 +104,14 @@ $\Gamma$ 上の $p=0$ の各点は全て $t=\varphi_0$ にあり、ベクトル�
 \end{proof}
 
 \begin{remark}\label{rem:summary}
-(L) は $X_*\not\simeq G$ を含む（第\ref{sec:standard}節）。
-(P) は個々の入力については命題\ref{prop:finite-p}により有限判定できる。
-全ての開部分でこの表示が存在するかは未解決であり、特定の表示での作用の非線形性からは判定できない。
+命題\ref{prop:finite-p}は固定した周囲での表示の判定に使える。
+開部分の同型しか要しない場合は、例えば定理\ref{th:zero-two}のように周囲も取り替えられる。
 (N) の $E$ 型では格子とモノドロミーの既出の制約だけでは足りない（注意\ref{rem:etype-lattice}）。
-非アフィン部分には別の帰着もある。定理\ref{th:nonaffine-two}と系\ref{cor:hyperbola}から、
-(L) の下では $V_1\not\simeq G$ を示せば (P) をアフィンの場合だけに弱められる。
+(P) の未決定部分には、零の上で両列に端が残る場合と、二つの非零値で
+単独端を与える表示を同時に選べない場合がある。
 命題\ref{prop:gap-two-quadric}の $B_\varphi$ と定理\ref{th:gap-quadratic}の
 $Z_k$（$k\ge1$）は $G$ に同型なら (P) の反例を与える。
 例外面付きの同型（定理\ref{th:relative-quadric}）や
 円錐曲線の射を保つ同型（命題\ref{prop:quad-normal-degree}）の判定では周囲の認識は決まらない。
-三極の二次式でも、厳密かつ $J_h\simeq G$ なら同様である。
-これら三仮定の必要性や独立性は主張しない。
+これら二仮定の必要性や独立性は主張しない。
 \end{remark}

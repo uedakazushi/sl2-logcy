@@ -1,0 +1,121 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{体積形式による異なる重みの同時制約}
+
+命題\ref{prop:trunc-weight}と同じ仮定と記号を用いる。
+$a,b>0$ は有理数とし、
+\[
+ \mathcal T=\left\{(a,b): R_b,S_a>0,\quad
+                 \frac a{R_b}+\frac b{S_a}\le1\right\}
+\]
+と置く。個々の重みの分母を制限しないまま、二つ以上の点を比較できる。
+
+\begin{proposition}\label{prop:zero-jacobian}
+一次独立な整数ベクトル $v_1,v_2\in\Z^2$ が存在して、
+任意の $w=(a,b)\in\mathcal T$ に対し
+\[
+ \langle w,v_i\rangle\ge0,\qquad
+ \langle w,v_1+v_2\rangle\le1
+\]
+となる。$\mathcal T$ の定義で不等号が狭義なら、三つの不等号も全て狭義となる。
+特に任意の $w,w'\in\mathcal T$ について $|\det(w,w')|<1$ である。
+従って任意の $a,b>0$ で $R_b,S_a>0$ なら
+\begin{equation}\label{eq:trunc-area}
+ R_b S_a-a S_a-b R_b<1 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+$w=(a,b)\in\mathcal T$ に対して、$\C[G]$ の元を
+$\C[t,x^{\pm1},u^{\pm1}]$ で展開したときの全単項式 $t^n x^i u^j$ は、
+命題\ref{prop:trunc-weight}の証明により
+\[
+ n+\langle w,(i,j)\rangle\ge0
+\]
+を満たす。$\mathcal T$ の不等号が狭義なら重み零の項は定数だけである。
+
+$G$ は滑らかなアフィン多様体なので、$\Omega$ は
+$f_0\,df_1\wedge df_2\wedge df_3$、$f_i\in\C[G]$ の有限和に書ける。
+定理\ref{th:axes}の表示により、この和を
+$dt\wedge d\log x\wedge d\log u$ で割った Laurent 多項式の定数項は零でない。
+そこで四函数から一つずつ単項式を選び、定数項への寄与が非零となる組を取る。
+その指数を $(n_i,v_i)\in\Z_{\ge0}\times\Z^2$ とすると
+\[
+ \sum_{i=0}^3 n_i=1,\qquad
+ \sum_{i=0}^3 v_i=0,\qquad
+ \det\big((n_i,v_i)_{1\le i\le3}\big)\ne0 .
+\]
+従って微分される三項を並べ直して $n_3=1,\ n_0=n_1=n_2=0$ とでき、
+$v_1,v_2$ は独立である。任意の $w\in\mathcal T$ に対して
+四項の重みは非負で和が一であり、これで所望の同時制約を得る。
+
+二点 $w,w'$ を行とする行列に $v_1,v_2$ を列とする行列を右から掛けると、
+各行は非負で和が一以下だから、積の行列式の絶対値は高々一となる。
+後者の行列の行列式は非零整数であるから $|\det(w,w')|\le1$ となる。
+等号なら積は置換行列であり、後者の行列は整数上可逆だから $w,w'$ は整数点である。
+これは命題\ref{prop:trunc-weight}に反する。
+
+最後に式\eqref{eq:trunc-area}の左辺が正なら、
+$R_b,S_a$ の単調性により
+\[
+ w=\big(R_b(1-b/S_a),b\big),\qquad
+ w'=\big(a,S_a(1-a/R_b)\big)
+\]
+はともに $\mathcal T$ に属する。その行列式がちょうどこの左辺である。
+\end{proof}
+
+\begin{corollary}\label{cor:zero-jet}
+$w=(a,b)\in\mathcal T$ で $a/R_b+b/S_a<1$ とする。
+\[
+ \mu_r=\sum_{r_i>0}\max(0,b-r_i),\qquad
+ \mu_s=\sum_{s_j>0}\max(0,a-s_j)
+\]
+と置く。このとき
+\[
+ b\ge1\ \Longrightarrow\ \mu_r<1,\qquad
+ a\ge1\ \Longrightarrow\ \mu_s<1 .
+\]
+また $a,b\ge1/2$ なら $\min(\mu_r,\mu_s)<1/2$ である。
+\end{corollary}
+\begin{proof}
+任意の大域正則函数に現れる項 $t^n x^{-I}u^j$ で
+$I>0,\ n=0,1$ とすると、その重みは $(I-n)\mu_r$ 以上である。
+実際、$x^{-I}$ の係数は $P^I g$、$g\in\C[t,u^{\pm1}]$ と書ける。
+$t^n$ の係数を作るとき少なくとも $I-n$ 個の $P$ は $P(0,u)$ を使う。
+その最低重みは $P$ 自身の最低重みよりちょうど $\mu_r$ 大きい。
+これは正の位数を持つ根について $b-\min(b,r_i)$ を足した式だからである。
+残りの因子も各々の最低重み以上を寄与し、積 $x^{-I}P^I g$ の
+最低重みは非負なので主張を得る。$u$ の負冪についても同様である。
+
+$b\ge1,\ \mu_r\ge1$ とする。前命題の証明の四単項式のうち
+$v_1,v_2$ の二項は重みが零と一の間に狭義に入るから、
+どちらも $x$ の指数が正である。実際、負なら上の評価に反し、
+零なら $u$ の指数が正となり重みが一以上となる。
+$v_0$ の項も $x$ の指数が非負なので、$v_3$ の項では
+$x$ の指数が $-2$ 以下である。ところが $n_3=1$ だから
+この項の重みは少なくとも $\mu_r\ge1$ となり矛盾する。
+第二の含意も同様である。最後に $a,b,\mu_r,\mu_s$ が全て $1/2$ 以上なら
+$v_1,v_2$ の各項は負冪の有無によらず重みが $1/2$ 以上となり、
+やはり前命題に反する。
+\end{proof}
+
+\begin{corollary}\label{cor:zero-constant}
+$(k_x,k_u,m)=(2,1,1)$ とし、有限の端の値が零であるとする。
+零の上で各列ごとに根の位数が一様なら、
+有限回の交換により多項式グラフの列を持つ表示が取れる。
+ここでは同じ傾きの端の分離は仮定しない。
+\end{corollary}
+\begin{proof}
+一様性は交換で保たれる。系\ref{cor:zero-first}、\ref{cor:zero-four}より
+全表示で両列に零端があり、$MN>4$ で、$R,S$ はともに二以上で
+互いに割り切れないと仮定すればよい。
+命題\ref{prop:zero-bounded}の最小表示を取る。
+$a=S/N,\ b=R/M$ とすれば $R_b=R,\ S_a=S$ なので
+式\eqref{eq:trunc-area}と命題\ref{prop:zero-bounded}の証明の凸性により
+\[
+ 1> RS\left(1-\frac{S}{NR}-\frac{R}{MS}\right)
+   \ge RS\left(\frac12-\frac2{MN}\right) .
+\]
+$MN\ge6$ では $RS\ge6$ だから矛盾する。
+$MN=5$ なら一方の長さは一なので $2R\le S$ または $2S\le R$ となる。
+等号は割り切れないことに反し、従って $RS\ge10$ でやはり矛盾する。
+\end{proof}

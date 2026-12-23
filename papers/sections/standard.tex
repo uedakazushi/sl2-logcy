@@ -1,8 +1,8 @@
 % !TeX root = ../sl2-logcy.tex
 \section{標準双曲線を持つ一列の場合}\label{sec:standard}
 第\ref{sec:reducible}節の一列の場合（$r=1$）を、周囲の表示 $G_F$ の曲線 $\Gamma=(F=0)$ が
-標準双曲線と同値な場合に完全に分類する。第\ref{sec:ambient}節の認識問題を次の予想にまとめると、
-この分類は予想のもとで一列の場合の完全分類になる。
+標準双曲線と同値な場合に完全に分類する。系\ref{cor:one-final}により全ての厳密な一列に適用できる。
+端の条件を課さない一般の埋め込みについては次の問題も考えられる。
 
 \begin{definition}\label{def:standard}
 $\Gamma\subset\A^2_{p,q}$ が\emph{標準双曲線と同値}であるとは、$\sigma\in\operatorname{Aut}(\A^2)$ で
@@ -183,26 +183,14 @@ $r=\alpha(1+a)t$、$\alpha^2a(1+a)=1$ と置く。$\beta p$ の形から $\beta=
 例えば $\gamma=0$、$c=-1$ では $y(0)=0$ であり、定理\ref{th:one-row-iso}による個別の判定が要る。
 \end{remark}
 
-\subsection{双曲線予想のもとでの帰結}
+\subsection{一列の分類と周囲}
 \begin{corollary}\label{cor:hyperbola}
-予想\ref{conj:hyperbola}を仮定する。
-\begin{enumerate}
-\item 一列の厳密な log CY 開部分は、定理\ref{th:standard}の (I)、(II) で尽くされる。
-\item $X_*\not\simeq G$ である。従って研究ノートの試験例、命題\ref{prop:monomial-q}の (A)、(A$'$)、(B)、
-長さ二以上のグラフ型、定理\ref{th:binomial}の第三行はいずれも $G$ の開部分として実現しない。
-\end{enumerate}
+厳密な一列は定理\ref{th:standard}の (I)、(II) とその許される直線除去で尽くされる。
+命題\ref{prop:monomial-q}の (A)、(A$'$)、(B)、長さ二以上のグラフ型は
+その周囲では実現しない。
 \end{corollary}
 \begin{proof}
-第一項は定理\ref{th:standard}である。第二項の前半は $X_*\simeq G_F$、$F=pq^2+q-1$
-（系\ref{cor:xstar}）で、$\Gamma$ が標準双曲線と同値でないこと（命題\ref{prop:graph-type}）による。
-定理\ref{th:standard}の証明は与えられた $p,q$ を定数倍と交換だけで正規形に移すので、
-$\Gamma$ が標準双曲線と同値で (i)、(ii) が成り立てば、$\Gamma$ の各端で $p|_\Gamma,q|_\Gamma$ の一方は単純極を持つ。
-命題\ref{prop:monomial-q}の曲線は $t=\infty$ で $p$ が $d+1\ge2$ 位の極を持ち $q$ は極を持たないので、
-(i)、(ii) を満たすにもかかわらずこれに反する。グラフ型の $m\ge2$ は命題\ref{prop:graph-type}で既に標準でない。
-第三行は $V_3\simeq X_*$（系\ref{cor:xstar}）による。
+前半は系\ref{cor:one-final}である。後半は定理\ref{th:torsor-recognition}と
+定理\ref{th:axis-bv}による。実際、(A) の $d=1$ と (A$'$) は $X_*$、
+その他は $q$ の写像度が二以上である。
 \end{proof}
-
-従って予想\ref{conj:hyperbola}のもとで、輪型の $A$ 型のうち一列の場合の分類は完了する。
-無条件には、定理\ref{th:standard}は線形な $\Gm$ 作用を持つ一列の開部分を全て与える。
-二列の一般の中心曲線の配置と $V_1$ などの認識は別の問題である。
-直線の除去については定理\ref{th:nonaffine-two}と系\ref{cor:nonaffine-realization}を参照。

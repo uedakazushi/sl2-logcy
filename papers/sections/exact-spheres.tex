@@ -1,0 +1,27 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{コンパクトな領域とポテンシャル}
+複素構造を $J$ とし、狭義多重劣調和函数 $\Phi$ に対し
+$\lambda_\Phi=-d\Phi\circ J$ と書く。
+完全埋め込みとは原始形式を完全形式の差を除き保つシンプレクティック埋め込みをいう。
+\begin{lemma}\label{lem:psh-quadric}
+複素多様体上で $\Phi,\rho$ は滑らかな狭義多重劣調和函数で、$\rho$ は下に有界で固有とする。
+任意のコンパクト集合の近傍は $(X,\lambda_\Phi)$ から
+$(X,C\lambda_\rho)$ に、ある $C>0$ について完全に埋め込める。
+特に $X$ が $G$ に双正則同型なら、標的を標準の $T^*S^3$ に取れる。
+\end{lemma}
+\begin{proof}
+集合を内部に含むコンパクトな正則部分レベル $\rho\le R$ を取る。
+$\lambda_s=(1-s)\lambda_\Phi+sC\lambda_\rho$ とし、
+$\iota_{V_s}d\lambda_s=-\partial_s\lambda_s$ を解く。
+$g_s=d\lambda_s(\cdot,J\cdot)$ について $V_s$ は $\Phi-C\rho$ の勾配である。
+境界で $g_s/(1-s+sC)$ は二つの固定された計量の凸結合なので、
+$d\rho$ の双対ノルムは一様に正の下界を持ち、$d\Phi$ のそれは有界である。
+従って十分大きい $C$ で $d\rho(V_s)<0$ となる。
+流れは時刻一まで存在し、Cartan の公式から所望の完全埋め込みを得る。
+
+最後に $G$ を $\sum z_i^2=1$ とし、$\rho=|z|^2/4$ とする。
+$z=x+iy$ に対し $x\cdot y=0$, $|x|^2=1+|y|^2$ であり、
+$\lambda_\rho=-y\cdot dx$ である。写像
+$(x,y)\mapsto(x/|x|,-C|x|y)$ は余接束への微分同相で
+標準形式を $C\lambda_\rho$ に引き戻す。
+\end{proof}

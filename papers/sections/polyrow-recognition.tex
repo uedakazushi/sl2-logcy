@@ -1,0 +1,136 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{多項式グラフの列と双曲線の認識の範囲}
+\label{subsec:polyrow-restricted}
+定理\ref{th:polyrow}により周囲を
+\[
+ G_F=\{AB=F(p,q)\}\simeq G,\qquad t=pq+\varphi(A),\qquad c=\varphi(0)
+\]
+と書く。$\Gamma=(F=0)\simeq\Gm$ の上で $y=pq+c$ と置く。
+これは第二列の根の被覆の底への函数であり、非定数である。
+$\Gamma$ の二つの無限遠点での制約を、一列の場合と比較する。
+
+\begin{theorem}\label{th:polyrow-restricted}
+$U$ は多項式グラフの列を持つ厳密な二列の開部分とする。
+$U$ はアフィンであるか、または今の表示で
+$X\setminus U=E(x,u)$ かつ両列が条件 (E) を満たすと仮定する。
+ここで $X=G_F\setminus\{t=0\}$ である。
+\begin{enumerate}
+\item $\Gamma$ が両座標軸と交わるなら、標準双曲線と同値である。
+\item 一方の座標が $\Gamma$ 上で単元となり、その写像度が一なら、
+周囲は命題\ref{prop:graph-type}のグラフ型である。
+\item 一方の座標が $\Gamma$ 上で単元となり、その写像度が二以上なら、
+$c\ne0$ かつ $y|_\Gamma$ は単元である。
+従って交換と定数倍の後で $c=-1$,
+$\Gamma=\Gamma_{j,s}$, $|j|\ge2$ となる
+（定理\ref{th:monomial-ambient-test}の記号）。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\smallskip\noindent\textbf{有限の値を取る無限遠点。}
+最初の列は $t=\varphi(u)$, $u\in\Gm$ であり、$k_x=1$、
+有限の端は $u=0$ の一つだけで値は $c$ である。
+もう一方は $C_u=\Gamma\setminus\{p=0\}$, $x=p$, $t=y$ である。
+$\Gamma$ 内の $p=0$ の点は全て値 $c$ の零端になる。
+$\Gamma$ の無限遠点で $y$ が有限なら、一方の座標は極、他方は零点を持つ。
+そのような点は高々一つであり、あれば $k_u=1$ である。
+この点での値を $b_0$ とすると
+\[
+ b_0\ne c .
+\]
+実際、定理\ref{th:punctures}から有限の端に二つの異なる値が必要である。
+よって $pq$ はそこで単元であり、$p,q$ の位数は互いに反対である。
+$b_0\ne0$ ならば、$b_0$ の上の端は一つだから、アフィンの場合は
+補題\ref{lem:jump-at-c}、もう一方では (E) により、両位数の絶対値は一である。
+$b_0=0$ なら $c\ne0$ で、定理\ref{th:winding}より
+$(\ord p,\ord y)$ は原始的である。$y$ の極でも同じ原始性が成り立つ。
+以上と命題\ref{prop:plane-period}より補題\ref{lem:plane-toric}を適用でき、第一項が従う。
+
+\smallskip\noindent\textbf{一方の軸を避ける場合。}
+第二項は命題\ref{prop:graph-type}そのものである。
+第三項では、必要なら $p,q$ を交換して $\Gamma$ のパラメータ $\tau$ に対し
+$p=\tau^j$, $|j|\ge2$ と書く。
+上で得た $y$ の零点または極となる無限遠点での原始性は、
+この交換で変化しない。$y$ の極では $\ord y=\ord p+\ord q$ だからである。
+一の原始 $|j|$ 乗根 $\zeta$ に対し
+\[
+ y(\tau)-y(\zeta\tau)=p(\tau)\big(q(\tau)-q(\zeta\tau)\big)
+\]
+は埋め込みの単射性から $\Gm$ 上に零点を持たず、単項式である。
+両方の無限遠点で $y$ が極ならば、原始性より最高次と最低次の指数は
+ともに $j$ と互いに素である。従って差に異なる二項が残り、矛盾する。
+有限の値を取る無限遠点では $|j|\ge2$ から $b_0=0$ であり、$c\ne0$ となる。
+その点を $\tau=0$ と取ると $y$ は定数項が零の多項式で、最低次と最高次の
+指数はやはり $j$ と互いに素である。従って二指数は一致し、$y$ は単項式である。
+定数倍による規格化で結論を得る。
+\end{proof}
+
+\begin{proposition}\label{prop:polyrow-index-shift}
+$\varphi(0)=-1,\ M=\deg\varphi\ge1$ とし、
+$G_{j,s}$ の中で $t=pq+\varphi(A)$ を逆にした開部分を考える。
+$\varphi,s$ を固定して $j'\equiv\pm j\pmod s$ ならば、
+$j$ と $j'$ に対するこれらの開部分は $t$ を保って同型である。
+ただし両方の指数とも非零とし、周囲の認識は仮定しない。
+\end{proposition}
+\begin{proof}
+$R=\C[t,t^{-1}]$ 上で
+\[
+ xX=P(t,u)=t-\varphi(u),\qquad uW=Q(t,x)=x^s-t^j
+\]
+と書ける。実際、$p=x,\ q=X,\ u=A$ であり、$xX=t-\varphi(u)$ を用いると
+$Q$ と $F_{j,s}$ は $u$ を法として $R$ の単元倍を除いて一致するので、
+$B$ の単元倍に多項式を足して $W$ が得られる。
+$x$ を $t^l x$ に、$X$ を $t^{-l}X$ に、$W$ を $t^{ls}W$ に移せば
+$j$ を $j+ls$ に移せる。
+
+符号反転のため、$b=Q(t,0)=-t^j$ と置き、$u$ の代わりに $v=W$ を使う。
+第一式の多項式は
+\[
+ P_1(t,v)=v^M P(t,b/v),\qquad a=P_1(t,0)=-\varphi_M b^M\in R^*
+\]
+となる。ここで $\varphi_M$ は最高次係数である。
+実際、$P_1(t,v)-v^M P(t,u)$ は $uv=Q(t,x)$ のもとで $x$ で割れるので
+$X_1=P_1(t,v)/x$ は正則である。逆に同じ交換をもう一度行えば
+$u^M P_1(t,b/u)=b^M P(t,u)$ であり、単元倍を除いて戻る。
+次に $x$ を $X_1$ に交換する。同じ計算で第二式の多項式は
+$X_1^s Q(t,a/X_1)=a^s-t^j X_1^s$ となる。
+$x'=X_1/a$ とし、二式を単元倍して
+\[
+ x'\cdot (a x)=P_1(t,v),\qquad
+ v\cdot W_1=(x')^s-t^{-j}
+\]
+と書き直す。最後に $v$ を $W_1$ に交換し、$b'=-t^{-j}$ とすると
+第一式の多項式は $W_1^M P_1(t,b'/W_1)=(b')^M P(t,bW_1/b')$ となる。
+$u'=bW_1/b'$ とし再度単元倍すれば、$j$ を $-j$ とした式が得られる。
+\end{proof}
+
+\begin{corollary}\label{cor:polyrow-restricted-recognition}
+定理\ref{th:polyrow-restricted}の範囲で、開部分はすべて
+定理\ref{th:polyrow-standard}の (I), (II) とその許される直線除去で尽くされる。
+\end{corollary}
+\begin{proof}
+同定理の第一項、および一軸を避けるときの定理\ref{th:full-monomial}から
+もとの表示で $\Gamma$ が標準双曲線と同値である。
+あとは定理\ref{th:polyrow-standard}と定理\ref{th:no-III}による。
+命題\ref{prop:polyrow-index-shift}で得た開部分の同型は
+周囲の同型を意味しない。
+\end{proof}
+
+\begin{corollary}\label{cor:two-final}
+厳密な二列の開部分について、以下が成り立つ。
+\begin{enumerate}
+\item 非アフィンの場合は式\eqref{eq:family}の $c\ne0$ の $X^\circ$ に限られる。
+\item 型 $(2,2,0)$ は存在しない。型 $(3,1,0)$ は
+定理\ref{th:line-row}の一次の場合に限られる。
+\item 二項式のアフィン化は、特殊値が一つなら
+式\eqref{eq:single-jump}の $j\equiv\pm1\pmod b$、
+二つなら定理\ref{th:binomial}の表の第二行に限り実現する。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+$X_*$ は定理\ref{th:torsor-recognition}、$V_1$ は系\ref{cor:line-bv}により
+$G$ と同型でない。定理\ref{th:nonaffine-two}と系\ref{cor:nonaffine-realization}から第一項を得る。
+第二項で、型 $(2,2,0)$ は命題\ref{prop:two-pole-coordinate}と命題\ref{prop:bundle-rows}により
+束の長さが $e+f\ge2$ だから定理\ref{th:torsor-recognition}に反する。
+型 $(3,1,0)$ は定理\ref{th:three-poles}と系\ref{cor:line-bv}による。
+第三項は定理\ref{th:single-jump-recognition}と命題\ref{prop:binomial-candidates}を使う。
+\end{proof}

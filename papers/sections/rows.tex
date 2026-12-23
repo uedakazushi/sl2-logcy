@@ -80,7 +80,7 @@ $x^{-1}u^{-e}$ に移さない。$x^{-k}u^{-1}$ の項の $u$ の指数は $-1$ 
 定理\ref{th:punctures}から $r\ne0$ が従う。
 \item $\min(e,f)\le1$、$\ell\ge2$、$r\ne0$ なら、$V_{P,Q}$ は命題\ref{prop:graph-type}の $m=\ell$ の $G_F$ に同型であり、
 その $\Gamma$ は標準双曲線と同値でない。特に $\ell=2$ なら $V_{P,Q}\simeq X_*$ である。
-予想\ref{conj:hyperbola}のもとでは $V_{P,Q}\not\simeq G$ である。
+定理\ref{th:torsor-recognition}により $V_{P,Q}\not\simeq G$ である。
 \item $e,f\ge2$ なら $\ell=e+f\ge4$ かつ $\operatorname{Ann}\xi\subset\mathfrak m^2$ である。
 \end{enumerate}
 \end{theorem}
@@ -305,14 +305,13 @@ $U_{D,B}$ は長さ一の列を持つなら式\eqref{eq:family}に含まれ、�
 \begin{remark}\label{rem:line-row}
 \begin{enumerate}
 \item 命題\ref{prop:binomial-candidates}の $V_1$ は $P=(t-c)(t-d)u-1$ の直線型であり、$C_x$ は $t$ 上のグラフだが
-$u$ 上のグラフではない（$\deg_tP=2$）。直線型で $\deg_tP\ge2$ の場合の実現は未決定である。
+$u$ 上のグラフではない（$\deg_tP=2$）。直線型で $\deg_tP\ge2$ の場合の実現は実現しないである。
 \item 直線型で $\deg_t P=1$ の同型判定は命題\ref{prop:line-iso}、
 二列一般の直線除去と同型判定は第\ref{sec:criterion}節を参照。
 \item 定理\ref{th:punctures}の許す端の型は、列の交換を除いて $(1,1,2)$、$(2,1,1)$、$(3,1,0)$、$(2,2,0)$ である。
 $(1,1,2)$ と $(2,1,1)$ は両列の長さを任意にして（$U_{D,B}$ と式\eqref{eq:family}）、
 $(3,1,0)$ は長さ $(d,1)$、$d\ge3$ で（命題\ref{prop:line-row-types}）$G$ の中に実現する。
-$(2,2,0)$ の束型は $r=0$ なら実現せず、$r\ne0$ かつ $\min(e,f)\le1$ なら予想\ref{conj:hyperbola}のもとで実現しない。
-$e,f\ge2$、$r\ne0$ の束型の認識が残る。次に示すように $(2,2,0)$ は常に束型である。
+$(2,2,0)$ の束型は長さが二以上で、定理\ref{th:torsor-recognition}により実現しない。次に示すように $(2,2,0)$ は常に束型である。
 \end{enumerate}
 \end{remark}
 
@@ -340,10 +339,10 @@ $\C^*$ に零点を持つ。これは $(u,t)$ による埋め込みの単射性�
 \midrule
 二列・束型 $e=f=0$ & $G$ & 実現（$U_{D,B}$）\\
 二列・束型 $r=0$ & 留数零の束 & 実現しない \cite{DF}\\
-二列・束型 $\min(e,f)\le1$、$\ell\ge2$ & 長さ $\ell$ のグラフ型 $G_F$ & 予想のもとで実現しない\\
-二列・束型 $e,f\ge2$ & 長さ $e+f$ の非曲線的な類の束 & 未決定\\
+二列・束型 $\min(e,f)\le1$、$\ell\ge2$ & 長さ $\ell$ のグラフ型 $G_F$ & 実現しない\\
+二列・束型 $e,f\ge2$ & 長さ $e+f$ の非曲線的な類の束 & 実現しない\\
 二列・直線型 $\deg_tP=1$ & $G$ & 実現\\
-二列・直線型 $\deg_tP\ge2$（$V_1$ など） & $H_P$ & 未決定\\
+二列・直線型 $\deg_tP\ge2$（$V_1$ など） & $H_P$ & 実現しない\\
 \bottomrule
 \end{tabular}
 \end{center}
