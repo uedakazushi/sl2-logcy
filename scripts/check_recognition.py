@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.53).
+"""Checks for the recognition section (sections 42 and 48, v0.54).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -15,6 +15,7 @@
 9. Cubic Taylor terms for both supports in the quintic exclusion.
 10. Translation invariance and pairwise root differences.
 11. Surface changes, descent inequalities and the boundary pole.
+12. Orbit-linear slopes, interpolation at zero, split centers and the last change.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -683,7 +684,53 @@ def check_row_surfaces():
     print("row surfaces: 42 changes;", count, "descent inequalities; pole congruences")
 
 
+def check_orbit_linear():
+    """Finite checks for the slopes and the two-line intersection calculation."""
+    from math import gcd as igcd_int
+    from sympy import diff
+    tau, lam, alpha, beta, w, a0, b0, j0, T0 = symbols(
+        "tau lam alpha beta w a0 b0 j0 T0")
+    # Correct the last jet of the root c0 of P(c,D)=w.
+    for j in range(1, 11):
+        c0 = tau/alpha + d + d**2
+        P0 = alpha*(c-c0) + (c-c0)**2
+        cp = c0 + T0/tau*d**j
+        rem = expand(cp*P0.subs(c, cp) - T0*d**j)
+        assert all(rem.coeff(d, i) == 0 for i in range(j+1))
+    # F=x*y-alpha*beta and the two Cramer numerators.
+    F0 = c*d+alpha*c+beta*d
+    na, nb = c*w+c+beta, d*w-alpha
+    assert expand(d*na-c*nb-F0) == 0
+    assert expand(alpha*na+(c+beta)*nb-w*F0) == 0
+    # Terminal type II with A(d)=d*T0.  Use a*d=1+b*c.
+    yy = c+beta
+    w0 = yy*b0+d*T0+j0
+    H = c*(j0-w0)-yy
+    UU = -yy*a0-c*T0
+    assert expand(H-d*UU-yy*(d*a0-c*b0-1)) == 0
+    assert expand(c*diff(UU,a0)+c*yy) == 0
+    # Independent necessary bounds after reducing the row weights.
+    for l in range(1, 101):
+        for h in range(1, l+1):
+            if l % h:
+                assert l*h//igcd_int(l,h) > l+h
+    hits = set()
+    for ell in range(4, 61):
+        for r in range(1, 61):
+            for sign in (-1,1):
+                q0 = r*ell+sign
+                for t0 in range(max(1,r-1),r+2):
+                    n0, rem = divmod(q0*q0-1, ell*t0*(q0-t0))
+                    if rem == 0 and n0 >= 2:
+                        hits.add((r,sign,t0,n0))
+                        assert q0 == 2*ell-1
+    assert hits == {(2,-1,1,2)}
+    print("orbit-linear: 10 correction jets; Cramer and terminal identities;"
+          " split centers ell=4..60, r=1..60")
+
+
 if __name__ == "__main__":
+    check_orbit_linear()
     check_row_surfaces()
     check_translation_forms()
     check_quintic_jets()
