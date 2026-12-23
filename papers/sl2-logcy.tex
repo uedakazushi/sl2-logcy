@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.52（研究草稿）}
+\date{2026年12月24日\quad v0.53（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -295,6 +295,17 @@ Ike \cite[(4.41)--(4.51)]{IkeClean} の清浄交叉の計算を用いる。
 平行移動に不変な二次式を用いると、分母が現れない範囲が広がる。
 加法群の一般軌道の射影を三通りに絞り、曲面上の正則性と根の差の増大度を比べると、
 どの同型でも標準次数は $2(M-1)$ 以上となる（定理\ref{th:twice-row}）。
+等号の場合には無限遠の中心は一点であり、展開で最初に分母が現れる位置と、
+修正前の曲面に残る初項が決まる（命題\ref{prop:equal-row}）。
+
+一方、方程式の次数によらない制約として、両模型について
+$d_0^r b-P(c,d_0)$ は修正前の面で必ず極を持つ
+（命題\ref{prop:surface-row-positive}、系\ref{cor:surface-row-power}）。
+ここで $a,b,c,d_0$ は行列成分、$r$ は非負整数、$P$ は任意の多項式である。
+この函数の一般ファイバー上で座標の次数を降下させ、
+例外面上の函数体から得られる二つの表示を比較する。
+これにより無限遠の中心が直線のときの初項関係を制限できる
+（命題\ref{prop:curve-second}）。
 
 正の距離の二族と三極の二次式では、どの行列座標でも $t$ の次数は三以上である
 （定理\ref{th:quad-exclude-two}、\ref{th:long-exclude-two}）。
@@ -565,6 +576,8 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/zero-separation}
 \input{sections/quintic}
 \input{sections/translation}
+\input{sections/equal-row}
+\input{sections/row-surface}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

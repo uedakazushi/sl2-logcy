@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.52).
+"""Checks for the recognition section (sections 42 and 48, v0.53).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -14,6 +14,7 @@
 8. Lattice triangles, ramification indices and transverse interpolation.
 9. Cubic Taylor terms for both supports in the quintic exclusion.
 10. Translation invariance and pairwise root differences.
+11. Surface changes, descent inequalities and the boundary pole.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -641,7 +642,49 @@ def check_translation_forms():
     print("translation forms: r=1..17; differential, restriction, root pairs")
 
 
+def check_row_surfaces():
+    """Danielewski descent, the denominator exception and the terminal pole."""
+    from math import gcd as igcd_int
+    from sympy import diff
+    a, b, v, t0, w0 = symbols("a b v t0 w0")
+    # uv=H(x), x'=x-bv^r. Check the change, determinant and its inverse.
+    for degree in range(3, 10):
+        H = 1+x*(w0+x**(degree-1)+a*x)
+        for r in range(1, 7):
+            xp = x-b*v**r
+            du = cancel((H.subs(x,xp)-H)/v)
+            assert du.is_polynomial()
+            assert expand((u+du)*v-H.subs(x,xp)-(u*v-H)) == 0
+            assert diff(xp,x) == 1
+            assert expand(du+du.subs({b:-b,x:xp}, simultaneous=True)) == 0
+    count = 0
+    for Q in range(2, 21):
+        for j in range(1, 81):
+            for p0 in range(1, Q*j//2+1):
+                n = Q*j-p0
+                g = igcd_int(n,j)
+                if n*p0 < Q*j*g:
+                    assert g == p0 and j % p0 == 0
+                    count += 1
+    for q0 in range(2, 81):
+        for s0 in range(2, 81):
+            assert (q0+s0+1 > q0*s0) == (q0 == s0 == 2)
+    # The split relation and the congruence for the first pole.
+    for L in range(3, 31):
+        for m in range(3, 41):
+            for h in range(1,m):
+                k = 2*m-h
+                # If h>1 the exponent N=L is impossible.
+                assert (L*h+L*k-1) % m != 0
+                if h == 1:
+                    assert [d for d in range(L,L+2)
+                            if (d+k*L-1) % m == 0] == [L+1]
+                    assert [i for i in range(1,k) if (i+1)%m == 0] == [m-1]
+    print("row surfaces: 42 changes;", count, "descent inequalities; pole congruences")
+
+
 if __name__ == "__main__":
+    check_row_surfaces()
     check_translation_forms()
     check_quintic_jets()
     check_zero_interpolation()
