@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.51).
+"""Checks for the recognition section (sections 42 and 48, v0.52).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -13,6 +13,7 @@
 7. Small weights, equality binomials and widths for the two modifications.
 8. Lattice triangles, ramification indices and transverse interpolation.
 9. Cubic Taylor terms for both supports in the quintic exclusion.
+10. Translation invariance and pairwise root differences.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -619,7 +620,29 @@ def check_quintic_jets():
     print("quintic Taylor spaces:", tests, "weight tests; 12 nonzero spaces")
 
 
+def check_translation_forms():
+    """Infinitesimal cancellation for the binary quadratic invariants."""
+    from math import comb
+    from sympy import diff
+    for r in range(1, 18):
+        coeff = symbols('u0:'+str(2*r+1))
+        invariant = coeff[r]**2
+        for i in range(1, r+1):
+            weight = (-1)**i * Rational(comb(2*r,r),comb(2*r,r-i))
+            invariant += 2*weight*coeff[r-i]*coeff[r+i]
+        assert expand(sum((i+1)*coeff[i+1]*diff(invariant,coeff[i])
+                          for i in range(2*r))) == 0
+        assert invariant.subs(dict.fromkeys(coeff[r+1:],0)) == coeff[r]**2
+        roots_i = symbols("r0:"+str(r+1))
+        first = sum(roots_i)
+        second = sum(a*b for a,b in combinations(roots_i,2))
+        pairs = sum((a-b)**2 for a,b in combinations(roots_i,2))
+        assert expand(r*first**2-2*(r+1)*second-pairs) == 0
+    print("translation forms: r=1..17; differential, restriction, root pairs")
+
+
 if __name__ == "__main__":
+    check_translation_forms()
     check_quintic_jets()
     check_zero_interpolation()
     check_pole_width()

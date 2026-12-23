@@ -1,0 +1,204 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{平行移動に不変な二次式と軌道の射影}
+\label{subsec:translation}
+\begin{theorem}\label{th:twice-row}
+$L=M-1\ge3$ とする。$B_p\simeq G$ ならば、どの同型についても
+例外面の方程式 $f=h$ の標準次数は $D\ge2L$ である。
+\end{theorem}
+最高重み部分の重複度が $L$ を越えても、展開の各段階で次数に応じて
+別の二次式を使えば、平行移動の中心の分母を制御できる。
+そのための代数的な計算から始める。
+
+\begin{lemma}\label{lem:translation-form}
+次数 $2r$ 以下の一変数多項式 $P(z)=\sum p_i z^i$ について、
+\[
+ I_r(P)=p_r^2+2\sum_{i=1}^r c_i p_{r-i}p_{r+i},\quad
+ c_0=1,\quad c_i=-\frac{r+i}{r-i+1}c_{i-1}
+\]
+と置く。$I_r(\lambda P(b+tz))=\lambda^2t^{2r}I_r(P)$ であり、
+特に $\deg P=r$ なら $I_r(P)=p_r^2$ である。
+\end{lemma}
+\begin{proof}
+平行移動の微分は $p_j\mapsto (j+1)p_{j+1}$ で、$p_{2r+1}=0$ とする。
+隣り合う項の微分が漸化式で相殺する。倍率については各項の次数を見ればよい。
+\end{proof}
+
+行列を $\left(\begin{smallmatrix}a&b\\c&d_0\end{smallmatrix}\right)$ とし、
+$d(a)=m$ を最大とする。$y=b/a,\ z=c/a$ と置き、$\delta=\partial_z$、
+その増分を $k$ とする。この小節では $h$ を展開の指数に使い、例外面の方程式は常に $f$ と書く。
+$\nu=-d$ であり $m\ge2$ である。
+$f$ を $(a,y,z)$ で書いたとき、$a$ は Laurent 変数で最高指数は $D$ 以下、
+$y,z$ の各次数は $D$ 以下である。これは $d_0=ayz+1/a$ から従う。
+
+\begin{lemma}\label{lem:row-poly}
+$D<2L$ と仮定する。$\sigma^m=1/a$ を添加し、$\nu$ を延長する。
+$0<h<2m,\ h+k=2m$ で
+\[
+ y=\phi(\sigma)+\sigma^h\eta,\qquad
+ z=\sum_{j=0}^{k-1}\sigma^j\psi_j(\eta)+\sigma^k\zeta,\qquad
+ \deg\phi<h,\quad \phi\in\C[\sigma],\quad\psi_j\in\C[\eta]
+\]
+と書ける。$\eta,\zeta$ の剰余は代数独立であり、同じ文字で表す。
+$\C[S]$ の引き戻しは $\C[\eta,\zeta]$ に入り、留数形式は
+$d\eta\wedge d\zeta$ の非零定数倍となる。さらに
+\[
+ H=(f/\sigma)\bmod\sigma,\qquad N=\deg_\zeta H,\qquad C=[\zeta^N]H
+\]
+と置けば $L\le N\le D$ で
+\begin{equation}\label{eq:row-coefficient}
+ h\deg C\le Dm+1-Nk<Nh,\qquad
+ h\deg I_r(H)\le 2(Dm+1-rk)\quad(2r\ge D).
+\end{equation}
+零多項式の次数は $-\infty$ とする。元の剰余体は $\C(\eta,\zeta)$ に等しい。
+\end{lemma}
+\begin{proof}
+定理\ref{th:two-modification-bound}により $y$ の剰余は定数である。
+$\sigma$ の添加は不分岐である。補題\ref{lem:degree-five-residue}の外積の計算で
+$y$ の最初の非定数係数が現れる指数 $h$ が有限で $h+k=2m$ となる。
+実際、$d\log\sigma\wedge dy$ との外積で $\delta$ の増分を測ると、
+定数項を $h$ 次未満まで除いて $k\le2m-h$ を得る。
+非定数の係数と独立な剰余を持つ有理函数に適用すれば等号になる。
+
+命題\ref{prop:two-row-disk}により $z$ を、$\C(a,b)$ の中心と
+位数 $k$ の同体の元の倍の超越的な剰余を持つ変数との和に書ける。
+この中心を $\sigma$ で展開すれば、まず $\psi_j\in\C(\eta)$ として表示を得る。
+実際、$a,y$ は $\sigma,\eta$ の有理函数で、$\eta$ の剰余は超越的である。
+中心の位数は非負であり、剰余の独立性は有限拡大後も保たれる。
+従って $\sigma$ 展開における最低次項をそのまま読める。
+$\sigma^k\delta$ は $\partial_\zeta$ なので、定理\ref{th:quadric-orbit-degree}から
+$N\ge L$ を得る。
+
+$0\le j\le k$ とする。$z$ の表示を $j$ 次未満まで取り、その後に
+$\sigma^j v$ を加えた式を $f$ に代入し、先頭項を
+$\sigma^{b_j}P_j(\eta,v)$ と書く。$K_j=\deg_v P_j$ とする。
+$j=k$ では $b_k=1,\ P_k=H$ である。
+$j<k$ では
+\[
+ b_j\le1-N(k-j),\qquad (v-\psi_j)^N\mid P_j .
+\]
+実際、完全な中心のまわりで $f$ を展開してから
+$\zeta=\sigma^{j-k}(v-\psi_j-O(\sigma))$ を代入する。
+$\zeta^N$ の係数は位数一で、それより低い冪は最低位に寄与できない。
+それぞれの冪の先頭部は $v-\psi_j$ の異なる冪なので相殺しない。
+
+従って $2K_j\ge2N>D$ である。補題\ref{lem:translation-form}を使うと
+\[
+ [v^{K_j}]P_j\ \text{の平方}
+   =[\sigma^{2b_j-2jK_j}]I_{K_j}(f)
+\]
+となる。右辺は $z$ の平行移動を全く行わず、$a,y$ だけを代入して計算できる。
+$\sigma^{2Dm} I_r(f)$ の $\eta^i$ の係数は $\sigma^{hi}$ で割れるから、
+\[
+ h\deg_\eta([v^{K_j}]P_j)
+       \le Dm+b_j-jK_j\le Dm+1-Nk<Nh .
+\]
+最後は $m\ge2,\ D<2N$ による。ここで平方が多項式なので有理函数自身も多項式である。
+$\psi_i$ が $i<j$ で多項式なら $P_j$ は多項式である。
+$\psi_j$ が極を持つなら、分母を払った一次式の $N$ 乗が $P_j$ を割るので、
+最高係数は少なくとも $N$ 次となり矛盾する。帰納法で全ての分母が消える。
+$j=k$ の計算と $I_r$ の変換則から式\eqref{eq:row-coefficient}も従う。
+
+各行列成分の展開は多項式係数なので、修正前の正則函数についても同様である。
+$\Omega$ は $a\,da\wedge dy\wedge dz$ の定数倍なので留数の主張が従う。
+特に $\A^2_{\eta,\zeta}\to S$ の微分は原点を含めてどこでも可逆である。
+
+最後に $g=\gcd(m,\{i\mid[\sigma^i]\phi\ne0\})$ とする。
+$\gamma\in\mu_g$ に対して $\sigma$ を $\gamma\sigma$ に替えると、
+$\eta,\zeta$ はそれぞれ $\gamma^{-h},\gamma^{-k}$ 倍される。
+実際、中心は $a,b$ の有理函数なのでその $k$ 次未満の展開は不変である。
+従って $\C[S]$ の像も不変である。原点での微分から $\gamma^h=1$ となる。
+一方、$\C(a,b)^*$ の値は全て $\gcd(g,h)$ の倍数なので、
+命題\ref{prop:two-row-disk}により $\gcd(g,h)=1$ である。ゆえに $g=1$ となる。
+拡大後の剰余体は表示から $\C(\eta,\zeta)$ である。
+$\sigma\mapsto\gamma\sigma$ がこの付値を保てば $y$ の $h$ 次未満の係数から
+$\gamma\in\mu_g$ であり、分解群は自明である。
+従って元の剰余体に戻っても拡大はない。
+\end{proof}
+
+\begin{lemma}\label{lem:short-orbit}
+定理\ref{th:quadric-orbit-degree}の証明の射 $\pi$ と導分 $\Delta$ について、
+$s=\operatorname{in}(f)$ の一般軌道上の次数は $\deg(\pi|_{\Gamma_p})$ に等しい。
+これが $2L$ 未満なら、底の座標を取り替えて次の三通りに限られる。
+\[
+ \begin{array}{c|ccc}
+ \pi&Y& X &w=(Z+1)/Y\\ \hline
+ \deg(\pi|_{\Gamma_p})&L&L+2&L+1
+ \end{array}
+\]
+ここで $X$ の場合は必要なら $(X,Y,Z)$ を
+$(X+2bZ+b+b^2Y,Y,Z+bY)$ に替え、$p(v)$ を $p(v-b)$ に替える。
+\end{lemma}
+\begin{proof}
+一般の直線ファイバー $F$ 上で $\Gamma_p$ の被約方程式を $Q_F$ とする。
+正次数の斉次不変量 $A/s^i$ を取り、一般軌道上で非零とする。
+同定理の証明より $A|_F$ は $Q_F^i$ の非零定数倍である。
+実際、$A$ を中心の局所方程式の $i$ 乗で割った函数は $F$ 全体で消えない。
+よって軌道上で $s$ は $Q_F$ の定数倍であり、
+$s\ne0$ の部分では射影先と $s$ で点が決まる。
+射影は有限双有理なので同型であり、次数の等式が従う。
+
+$\pi$ が全射なら、補題\ref{lem:quadric-horizontal}の証明で
+$j>b$ の場合の下界は $M(M-1)/2\ge2L$ である。
+$j\le b$ の場合の下界は $Le_1$ であり、無限遠で会わなければ交点数は $Me_1+e_2$ である。
+従って $e_1>e_2$ より $(e_1,e_2)=(1,0)$ に限り、第二射影 $w$ を得る。
+全射でなければ同補題と定理\ref{th:quadric-moving-lnd}の重みの議論から
+$\pi$ は一次式である。一般ファイバーが直線なので無限遠の円錐曲線と一点だけで会い、
+一次部分は二次錐上で一次式の平方となる。従って上の変換で $Y$ または $X$ となる。
+各次数は $\nu_p(v)$ を代入すればよい。
+\end{proof}
+
+\begin{proof}[定理\ref{th:twice-row}の証明]
+$D<2L$ として補題\ref{lem:row-poly}を適用する。
+$\Delta=\operatorname{gr}_k\delta$ とすると、拡大した次数環の分数体上で
+$\operatorname{in}(\sigma)^k\Delta=\partial_\zeta$ である。
+従って $N$ は補題\ref{lem:short-orbit}の次数である。
+さらに $\pi$ は $\eta$ の一次分数式である。
+実際、$\C(S)=\C(\eta,\zeta)$ 上で $\pi$ は $\partial_\zeta$ の核に入り、
+その一般ファイバーは幾何的に既約なので $\C(\pi)$ は $\C(S)$ で相対代数閉である。
+
+一般ファイバーの座標で書いた $\Gamma_p$ の方程式を $Q$ とする。
+$H^m=(af^m)|_S$ は $S$ 上正則であり、補題\ref{lem:short-orbit}の
+$A$ に当たる。従って $H$ は $Q$ の $\C(\eta)^*$ 倍である。
+以下、留数形式を使ってこの倍率を決める。
+
+$\pi=P$ が $Y$ または $X$ のとき、$P$ は多項式だから $\eta$ の一次式である。
+留数が $d\log P\wedge dZ$ の定数倍なので
+\[
+ Z=\kappa (P/P')\zeta+B(\eta),\qquad
+ H=\mathrm{const}\cdot C(\eta)(P'/P)^N Q,\qquad \kappa\ne0 .
+\]
+ここで $Q$ は $Z$ について最高係数が定数となるように取り、第二式では
+$\zeta^N$ の係数を比較した。
+$P=Y$ なら $Q=Y^L(p(Z/Y)-Y)$ は $Y=0,\ Z=-1$ に沿って単元なので、
+$H^m$ の正則性から $\deg C\ge N$ となり式\eqref{eq:row-coefficient}に反する。
+$P=X$ なら $p(v)=\sum p_j v^j$ として
+\[
+ Q=Z(Z+1)^{L+1}-\sum_{j=0}^L p_j X^{j+1}(Z+1)^{L-j}
+\]
+と取れる。これは $X\ne0$ で $Z+1=0$ に余分な根を持たず、
+$X=0,\ Z=0$ に沿う位数は一である。実際 $Z/X$ はここで一般に $Y$ に等しい剰余を持つ。
+従って $\deg C\ge N-1$ であるが、
+$N=L+2$ と $h<2m$ より $Dm+1-Nk<(N-1)h$ であり矛盾する。
+
+最後に $\pi=w$ なら、留数は $dY\wedge dw$ の定数倍だから
+\[
+ Y=\kappa\zeta/w'+B(\eta),\qquad
+ Q=Y^{L+1}-Y^L p(w-1/Y),\qquad
+ H=\mathrm{const}\cdot C(\eta)(w')^{L+1} Q .
+\]
+$w\to\infty$ のとき $Q$ の根の一つは $p_L w^L$ に漸近し、残りは $o(w^L)$ である。
+実際 $Y=w^L V$ としてモニックに直すと極限は $V^L(V-p_L)$ となる。
+$H$ の $\zeta$ に関する根を $R_i$ とすると、
+\[
+ I_{N-1}(H)=\frac{C^2}{N-1}\sum_{i<j}(R_i-R_j)^2 .
+\]
+従って $w=\infty$ でこの式は $C^2(w')^2w^{2L}$ の非零定数倍に漸近する。
+大きい根とほかの根との対は全て同じ先頭係数を持つからである。
+$w$ が有限点で極を持てば $\deg C\ge L+2$ が必要であり不可能である。
+従って $w$ は一次多項式で、$\deg I_{N-1}(H)=2\deg C+2L$ となる。
+式\eqref{eq:row-coefficient}を $r=N-1=L$ に用いると
+\[
+ hL\le Dm+1-Lk=Lh+(D-2L)m+1<Lh
+\]
+となる。これで三つの場合が全て排除された。
+\end{proof}

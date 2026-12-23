@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.51（研究草稿）}
+\date{2026年12月24日\quad v0.52（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -291,7 +291,10 @@ Ike \cite[(4.41)--(4.51)]{IkeClean} の清浄交叉の計算を用いる。
 滑らかな二次曲面ではその正則性を、二次錐では二重被覆上の曲線と
 双次数の交点数を用いる（定理\ref{th:quintic}）。
 滑らかな二次曲面の場合はこの展開を一般の $M$ にも適用でき、
-標準次数は $\lfloor 3(M-1)/2\rfloor+2$ 以上となる（定理\ref{th:next-quadric-bound}）。
+定理\ref{th:next-quadric-bound}の評価を得る。さらに展開の各段階で
+平行移動に不変な二次式を用いると、分母が現れない範囲が広がる。
+加法群の一般軌道の射影を三通りに絞り、曲面上の正則性と根の差の増大度を比べると、
+どの同型でも標準次数は $2(M-1)$ 以上となる（定理\ref{th:twice-row}）。
 
 正の距離の二族と三極の二次式では、どの行列座標でも $t$ の次数は三以上である
 （定理\ref{th:quad-exclude-two}、\ref{th:long-exclude-two}）。
@@ -561,6 +564,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/lens-sheaf}
 \input{sections/zero-separation}
 \input{sections/quintic}
+\input{sections/translation}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}
