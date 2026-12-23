@@ -1,17 +1,18 @@
 % !TeX root = ../sl2-logcy.tex
 \subsection{横断面の交点数と零の上の端の分離}
-\begin{theorem}\label{th:zero-unramified-separation}
+\begin{theorem}\label{th:zero-separation}
 $U=G\setminus\{t=0\}$ がアフィンな厳密 log CY で、二列の端の型が
 $(2,1,1)$ または $(1,1,2)$、有限の端の値の一つが零であるとする。
-各列で零の上の不分岐な二端は、位数が同じなら先頭係数が異なる。
-特にどちらの列にも同じ原始ベクトル $(a,e)$、$e>1$ を持つ二端がなければ、
-零の上の両列について (E) が成り立つ。
+このとき両列は零の上で (E) を満たす。さらに、同じ列の相異なる二点で
+位数ベクトル $(a,e)$ が一致すれば $e=1$ である。
 \end{theorem}
 \begin{proof}
 定理\ref{th:winding}によりベクトル $(a,e)$ は原始的である。
 ここで第一列では $a=\ord u$、第二列では $a=\ord x$、両列で $e=\ord t$ であり、
 位数は根の曲線の正規化で測る。交換は同方向の端の値の一致を保つ。
-零の上に単独の端を持つ表示がある場合は命題\ref{prop:automatic-zero}の証明による。
+交換で $e$ は不変で、同じ列のベクトルが等しいという関係も保たれる。
+零の上に単独の端を持つ表示があれば、それ以外の点は全て $a=0$ である。
+これらは $e=1$ で値が相異なるので、命題\ref{prop:automatic-zero}の証明の通り結論を得る。
 以下、全表示で両列に零端があるとする。従って最高次係数は零で単元である。
 $a=0$ なら $e=1$ で、定理\ref{th:axes}の滑らかな曲線 $C_x,C_u$ 上の点なので
 分離は明らかである。以下、$a>0$ の端だけを数える。
@@ -19,7 +20,10 @@ $a=0$ なら $e=1$ で、定理\ref{th:axes}の滑らかな曲線 $C_x,C_u$ 上�
 \smallskip\noindent\textbf{端と曲線の二つの格子。}
 $D=(t=0)$、$E=D\cap\{x=u=0\}$ と置く。
 $D$ は既約被約で $xu\ne0$ に座標トーラスを持つ。
-$E$ の各既約成分 $C$ の一般点に横断する小さい複素二次元円板を選ぶ。
+$E$ の各既約成分 $C$ の一般点に横断する小さい複素二次元円板を一般に選ぶ。
+両軸との切り口は被約に取れ、各切り口と $D$ の交わりは孤立している。
+実際、横断面を動かせば被約性は各軸の一般点での滑らかさによる。
+孤立性は式\eqref{eq:row-charts}で $P(0,u),Q(0,x)$ が零多項式でないことによる。
 $x=0$ の枝から第一列の各零端の正規化への局所次数を足し、
 $u=0$ の枝から第二列でも同様にして行 $b_C$ を得る。
 定理\ref{th:zero-67}の証明の整数係数の議論により、これらの行は
@@ -175,6 +179,77 @@ $|a_1a_2|(s_2-s_1)$ に等しい。
  b_{C_+}-b_{C_-}=\mathbf e_i-\mathbf e_j .
 \end{equation}
 
+\smallskip\noindent\textbf{横断面上の補間。}
+$e>1$ と仮定し、$C=C_+$ の一行だけを見る。
+一般ファイバーの軸上の根を零端 $\nu$ ごとに $e_\nu$ 個ずつ数え、
+その一つ一つに添字 $\lambda$ を付ける。対応する $b_{C\nu}$ を $b_\lambda$ とも書く。
+式\eqref{eq:zero-twin-rows}と式\eqref{eq:zero-row-gram}の対角項から、
+$y_\lambda=b_\lambda/e$ と置くと
+\[
+ \sum_\lambda y_\lambda=p+q,\qquad
+ \sum_\lambda y_\lambda^2=pq+\frac1e .
+\]
+各根で課す重複度を $m_\lambda=\lfloor y_\lambda\rfloor$ とし、
+\[
+ h_\lambda=y_\lambda-m_\lambda,\qquad
+ W=\sum_\lambda y_\lambda m_\lambda,\quad
+ V=\sum_\lambda h_\lambda(1-h_\lambda),\quad
+ J=\sum_\lambda\frac{m_\lambda(m_\lambda+1)}2
+\]
+と置く。二行 $b_{C_\pm}$ の重み付きノルムは等しく、差は
+$\mathbf e_i-\mathbf e_j$ だから $b_{Ci}-b_{Cj}=1$ である。
+少なくとも片方は $e$ の倍数ではない。その端の $e$ 個の根だけで
+$\sum y_\lambda h_\lambda\ge e(1/e)^2=1/e$ を得る。従って $0\le W\le pq$ である。
+
+重み $p\alpha+q\beta<W$ の単項式 $x^\alpha u^\beta$
+（$\alpha,\beta\in\Z_{\ge0}$）の個数を $F(W)$ とする。次の不等式が鍵となる。
+\begin{equation}\label{eq:zero-interpolate}
+                            F(W)\le J .
+\end{equation}
+逆に $F(W)>J$ とする。十分小さい一般の $\epsilon\ne0$ に対し、
+これらの単項式の線形結合で、各根が定める平面の点 $(0,f(\epsilon))$ または
+$(g(\epsilon),0)$ において重複度 $m_\lambda$ 以上で消える非零多項式
+$H_\epsilon(x,u)$ がある。実際、全次数 $m_\lambda$ 未満の Taylor 係数を
+零と置く条件は合計 $J$ 本の線形方程式である。
+
+$C$ の一般点で横断面に座標 $t,\eta$ を取る。
+この面の $t=\epsilon$ 上で $H_\epsilon(x,u)$ は原点近くに重複度込みで
+少なくとも $\sum b_\lambda m_\lambda=eW$ 個の零点を持つか、恒等的に消える。
+実際、第一列の根 $f(\epsilon)$ の上では $u-f(\epsilon)$ が $x$ で割れるから、
+平面の点のイデアルは円板上で $(x)$ となる。そこでの $x$ の零点の重複度の和が
+$b_\lambda$ であり、第二列も同様である。異なる根に対応する零点は交わらない。
+
+係数のノルムを一にそろえ、$\epsilon\to0$ の部分列で係数が収束するようにする。
+極限の多項式 $H_0$ は非零である。$\gcd(p,q)=1$ により $pq$ 未満の
+単項式の重みは全て異なる。従って $x(0,\eta),u(0,\eta)$ の位数が $ep,eq$ であることから
+\[
+ \ord_{\eta=0}H_0(x(0,\eta),u(0,\eta))
+ =e\min_{[x^\alpha u^\beta]H_0\ne0}(p\alpha+q\beta)<eW .
+\]
+上に数えた零点は全て $\eta=0$ に近づくので、
+小さい閉円板上での一様収束と Rouché の定理に反する。
+これで式\eqref{eq:zero-interpolate}を得る。
+
+格子三角形の点を数えると $F(pq)=(pq+p+q-1)/2$ である。
+実際、長方形 $[0,q]\times[0,p]$ の格子点から斜辺の両端を除き二等分すればよい。
+$W$ 以上 $pq$ 未満の整数の各々は高々一度しか現れないので
+\[
+ F(W)\ge F(pq)+W-pq .
+\]
+他方、$m_\lambda=y_\lambda-h_\lambda$ を展開すれば
+\[
+ 2J=2W-pq+p+q-V-\frac1e .
+\]
+従って
+\begin{equation}\label{eq:zero-fraction}
+                         V\le 1-\frac1e .
+\end{equation}
+ところが $b_{Ci},b_{Cj}$ のうち $e$ で割り切れないものは、
+その $e$ 個の根だけで $V$ に少なくとも $e(1/e)(1-1/e)$ を寄与する。
+ゆえにそのような端はただ一つで、それ以外の全ての $b_{C\nu}$ は $e$ の倍数である。
+巻き数の等式を $e$ を法として見れば、その一つの成分に $a$ を掛けたものも
+$e$ の倍数でなければならず、$\gcd(a,e)=1$ に反する。従って $e=1$ である。
+
 \smallskip\noindent\textbf{先頭係数の比較。}
 どちらの横断面でも $t,y$ を座標に取り $A=ep,\ B=eq$ とする。
 固定した小さい $t\ne0$ に対し、重複度込みで
@@ -195,74 +270,19 @@ $\sigma$ の取り方による積の符号は両端で共通である。
 両中心は異なるから $e=1$ ならこの比は一でない。第二列も同様である。
 \end{proof}
 
-\begin{corollary}\label{cor:zero-prime-power}
-定理\ref{th:zero-unramified-separation}の二つの型で、同じ列の零上の二端が
-同じベクトル $(a,e)$ と同じ値を持つとする。このとき $e>1$ であり、次が必要である。
+\begin{corollary}\label{cor:zero-finished}
+前定理の仮定のもとで次が成り立つ。
 \begin{enumerate}
-\item $e$ の各素因子 $\ell$ について、両列を合わせてこの二端以外に
-$\ord_\ell e_\nu\ge\ord_\ell e$ となる零端 $\nu$ がある。
-$\ell=2$ では不等号を狭義にできる。
-\item 衝突する列を第一列とすると、式\eqref{eq:zero-twin-rows}で $p\ge2$ である。
+\item 型 $(1,1,2)$ ならば、開部分は式\eqref{eq:zero-two}の二つの多項式グラフの
+模型と $t$ 上で同型である。
+\item 型 $(2,1,1)$ で、多項式グラフの列を持つ開部分への帰着ができなければ、
+最小表示は $(M,N,R,S)=(2,4,2,3)$ であり、
+ある三次多項式 $h$ について $Y_h\simeq G$ である。
 \end{enumerate}
-特に $M+N\le11$ なら両列で零の上の (E) が成り立つ。
 \end{corollary}
 \begin{proof}
-前定理の記号を用いる。$C=C_+,C_-$ のいずれについても
-式\eqref{eq:zero-row-gram}の右辺は任意の $C'$ に対して $e$ の倍数である。
-従って
-\begin{equation}\label{eq:zero-divisible}
-                  e\mid e_\nu b_{C\nu}\qquad(\text{全ての }\nu).
-\end{equation}
-実際、$i$ と $\nu\ne i$ にだけ成分を持ち、その成分が
-$\pm a_\nu,a$ である巻き数の核の元と内積を取れば、$e_i=e$ と $\gcd(a,e)=1$ から従う。
-
-$\ell\mid e$ とする。第一項の弱い不等号が成り立つ零端がほかになければ、
-二行は $\ell$ を法として $i,j$ にしか台を持たず、巻き数の条件から一次従属になる。
-これは巻き数の核が飽和し、二行がその整数基底の一部であることに反する。
-次に $d=\ord_2 e>0$ とする。対角成分の式
-\[
- \sum_\nu (e_\nu b_{C\nu}/e)b_{C\nu}=epq+1
-\]
-を二で還元する。$\ord_2 e_\nu<d$ の項は $b_{C\nu}$ が偶数であり、
-$\ord_2 e_\nu>d$ の項は第一因子が偶数である。よって
-$\sum_{\ord_2 e_\nu=d} b_{C\nu}$ は奇数である。
-ところが $\ord_2 e_\nu\ge d$ なら $a_\nu$ は奇数なので、巻き数の等式により
-$\sum_{\ord_2 e_\nu\ge d} b_{C\nu}$ は偶数である。これで第一項を得る。
-
-$p=1$ なら $C_+$ の第一列の成分は $i$ だけが一である。
-第二列の各端について $b_{C_+\nu}\le e$ である。実際、横断面を小さい $t\ne0$ で切り、
-その端の根 $x=g(t)$ を一つ選ぶ。$u=0$ のうちこの根を与える部分は
-$x-g(t)=0$ の部分因子である。これは $uW=Q(t,x)$ と単根性による。
-一方 $x-g(t)$ の零点の総数は $t=0$ での位数 $ep=e$ である。
-よって $d_\nu=e_\nu b_{C_+\nu}/e$ は $0$ 以上 $e_\nu$ 以下の整数で、
-巻き数の等式は
-\[
-                  a/e=\sum_{\nu\in I_Q}d_\nu(a_\nu/e_\nu)
-\]
-となる。これは他列の根の位数の部分和なので補題\ref{lem:root-subsets}に反する。
-
-最後に $M+N\le11$ と仮定する。第一項から $e=2,3$ しかあり得ない。
-二行の重み付きノルムは等しいので、式\eqref{eq:zero-twin-rows}より
-$C_+$ の $i,j$ 成分は $m+1,m$ と書ける。以下 $b=b_{C_+}$ と略す。
-
-$e=3$ なら他に三の倍数の分岐指数を持つ端は一つで、指数は三である。
-その成分を $h$ とする。残りの成分は式\eqref{eq:zero-divisible}で三の倍数である。
-巻き数の等式と原始性から $3\mid h$ と $3\mid 2m+1$ は同値である。
-従って $(m+1)^2+m^2+h^2$ は三を法として常に二である。
-一方、対角成分を三で割った式からこれは一に合同であり矛盾する。
-
-$e=2$ なら第一項により指数四の端が一つ必要であり、
-$i,j$ とこの端のほかには指数二の端が高々一つと奇数指数の端しかない。
-指数四の成分 $h$ は奇数である。実際、先に示したように
-$\sum_{4\mid e_\nu} b_\nu$ は奇数である。また指数二の残りの成分は
-$\sum_{\ord_2 e_\nu=1} b_\nu$ が奇数なので偶数である。
-奇数指数の端で $b_\nu=2d_\nu$ とし、その $d_\nu$ の和を $D_*$ とする。
-二列の総和 $2p+2q=\sum e_\nu b_\nu$ を二で割り、二を法として読むと
-$p+q\equiv1+D_*$ である。原始性から $p,q$ の少なくとも一方は奇数なので
-$pq\equiv D_*\pmod 2$ となる。他方、対角成分を二で割り、四を法として読むと
-\[
- 1+2pq\equiv (m+1)^2+m^2+2h^2+2D_*
-       \equiv 3+2D_*\pmod4 ,
-\]
-となって矛盾する。
+定理\ref{th:zero-separation}で零の上の仮定が満たされたので、
+第一項は定理\ref{th:zero-two}による。第二項は
+定理\ref{th:zero-gap}、\ref{th:zero-67}、\ref{th:zero-45-exclude}と
+命題\ref{prop:zero-cubic-ambient}を順に適用すればよい。
 \end{proof}

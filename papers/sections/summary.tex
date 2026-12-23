@@ -27,13 +27,11 @@ $c\ne0$ の $X^\circ$ に限られ、除去する直線は一本である。
 アフィンな場合、同系により端の型 $(2,2,0)$ は存在せず、
 $(3,1,0)$ は一次の直線型に限られる。
 $(2,1,1)$ で有限の端の値が非零なら多項式グラフに帰着する（定理\ref{th:jump-three}）。
-値が零なら周囲の座標環の候補は有限個であり、$MN\le4$、
-単独端、一方の正の位数が他方を割り切る場合、両列の位数がそれぞれ一様な場合には
-同じ帰着が成り立つ（系\ref{cor:zero-bounded}、\ref{cor:zero-first}、
-\ref{cor:zero-four}、\ref{cor:zero-constant}）。
-零の上で両列が (E) を満たせば、さらに命題\ref{prop:zero-reparam}と
-補題\ref{lem:root-subsets}、定理\ref{th:zero-gap}、\ref{th:zero-67}、
-\ref{th:zero-45-exclude}により、残る $(M,N,R,S)$ は $(2,4,2,3)$ に限られる。
+有限の端に零を含む $(2,1,1)$ と $(1,1,2)$ では、定理\ref{th:zero-separation}により
+長さにかかわらず両列が零の上で (E) を満たす。
+$(2,1,1)$ で値が零なら周囲の座標環の候補は有限個である（系\ref{cor:zero-bounded}）。
+多項式グラフへの帰着が未決定の最小表示は
+$(M,N,R,S)=(2,4,2,3)$ だけである（系\ref{cor:zero-finished}）。
 この周囲には命題\ref{prop:zero-cubic-ambient}の三次多項式による表示がある。
 定理\ref{th:relative-cubic}で例外面を指定した同型を分類した。
 $G$ に同型なら例外面の方程式の標準次数は五以上であり、
@@ -48,13 +46,8 @@ $(1,1,2)$ で二値とも非零なら各値で個別に単独の単純零端に�
 $(+)$ はすべて実現する。未決定なのは $B_\varphi$ のみで、一列の長さは一、
 他列の長さ $M$ は四以上である。実現すれば例外面の方程式の標準次数は
 $3(M-1)/2$ を越え（定理\ref{th:pole-width}）、$t$ の標準次数は三以上となる（定理\ref{th:long-exclude-two}）。
-二値の一つが零で、その上で両列が (E) を満たす場合は、定理\ref{th:zero-two}で
-二列とも多項式グラフの開部分と同型になる。特に $MN\le4$ ならこの結論が成り立つ。
-両方の型で、零の上で条件 (E) が破れるとすれば、同じ列の相異なる二端で
-同じ原始ベクトル $(a,e)$、$e>1$ と同じ値を持つものに限る
-（定理\ref{th:zero-unramified-separation}）。
-系\ref{cor:zero-prime-power}により、零上で分岐する端が両列で高々二つの場合、
-または $M+N\le11$ の場合は自動的に分離する。
+二値の一つが零ならば、系\ref{cor:zero-finished}により必ず二列とも
+多項式グラフの開部分と同型になる。
 アフィンな多項式グラフの場合は系\ref{cor:polyrow-restricted-recognition}、
 二項式の全アフィン化の実現は系\ref{cor:two-final}で決まる。
 $G$ の中に実現して同型まで分類した族は、
@@ -122,8 +115,9 @@ $U_{D,B}$（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）、式\eqref
 命題\ref{prop:finite-p}は固定した周囲での表示の判定に使える。
 開部分の同型しか要しない場合は、例えば定理\ref{th:zero-two}のように周囲も取り替えられる。
 (N) の $E$ 型では格子とモノドロミーの既出の制約だけでは足りない（注意\ref{rem:etype-lattice}）。
-(P) の未決定部分は、零の上で両列に端が残り得る場合と、
-二つの非零値での命題\ref{prop:gap-two-quadric}の $B_\varphi$ の認識である。
+従って (P) を証明するには、系\ref{cor:zero-finished}の三次模型 $Y_h$ と
+二つの非零値での命題\ref{prop:gap-two-quadric}の $B_\varphi$ について
+$G$ との同型を排除すれば十分である。
 $B_\varphi\simeq G$ なら (P) の反例を与える。
 例外面付きの同型の判定（定理\ref{th:relative-quadric}）だけでは認識は決まらない。
 これら二仮定の必要性や独立性は主張しない。
