@@ -20,6 +20,13 @@ at two ends with the same vector and the same value, v0.16).
 6. Proposition 47.23: along the two ends of Gamma for type (III),
    F_q/p - F_p/q tends to -(n+1) and n+1 (n = 2, 3, 4), so
    (R_p - R_q)|_{A=0} = -phi'(0) (F_q/p - F_p/q) has order 0 when phi'(0) != 0.
+7. Theorem 47.29 (isomorphisms of (III)): Q3 = (S - Theta)^2 - Delta; the
+   generators (P,Q) -> (-P,-Q) and P <-> Q act on (gamma, h, phi) as stated;
+   and, for random (gamma, h) with n = 2, 3 and constant (mu, lam), the identity
+   Q3'(lam S, x) = lam^2 Q3(S, x/mu) has exactly the four solutions
+   (mu, lam) in {+-1}^2, with gamma' = mu gamma and
+   h'(x) = mu h(mu x) (lam = 1), h'(x) = -mu h(mu x) - x + gamma' (lam = -1).
+   (The hand proof also covers non-constant mu, lam; this checks its last step.)
 Requires SymPy (checked with 1.14.0).
 """
 import random
@@ -256,6 +263,50 @@ def check_delta():
     print("type (III): F_q/p - F_p/q -> -(n+1), n+1 at the two ends (n = 2, 3, 4)")
 
 
+def check_III_iso():
+    S, x = symbols("S x")
+    mu, lam, g2 = symbols("mu lam g2")
+    P, Q, A = symbols("P Q A")
+    for n in (2, 3, 4):
+        gam = rnz()
+        h = sum(rnz() * x**k for k in range(n + 1))
+        phi = sum(rnz() * A**k for k in range(3))
+        Theta = expand(x * h + x * (x - gam) / 2)
+        Delta = expand(x**2 * ((x - gam)**2 - 4) / 4)
+        Q3 = expand((S - x * h)**2 - x * (x - gam) * (S - x * h) + x**2)
+        assert expand(Q3 - ((S - Theta)**2 - Delta)) == 0
+        p = P + Q + gam
+        t = expand(p * (P + h.subs(x, p)) + phi)
+        # (P,Q) -> (-P,-Q): (gamma, h, phi) -> (-gamma, -h(-x), phi)
+        ph = P + Q - gam
+        h1 = expand(-h.subs(x, -x))
+        assert expand(t.subs({P: -P, Q: -Q}, simultaneous=True) - (ph * (P + h1.subs(x, ph)) + phi)) == 0
+        # P <-> Q: (gamma, h, phi) -> (gamma, -h(x) - x + gamma, -phi)
+        h2 = expand(-h - x + gam)
+        assert expand(t.subs({P: Q, Q: P}, simultaneous=True) + (p * (P + h2.subs(x, p)) - phi)) == 0
+    for n in (2, 3):
+        gam = rnz()
+        hc = [rnz() for _ in range(n + 1)]
+        h = sum(c * x**k for k, c in enumerate(hc))
+        H = expand(x * h)
+        G = x * (x - gam)
+        Hm, Gm = expand(H.subs(x, x / mu)), expand(G.subs(x, x / mu))
+        G2 = x * (x - g2)
+        H2 = expand((lam * (2 * Hm + Gm) - G2) / 2)  # from the S^1 coefficient
+        e = expand(H2**2 + G2 * H2 + x**2 - lam**2 * (Hm**2 + Gm * Hm + x**2 / mu**2))
+        eqs = Poly(expand(e * mu**(2 * n + 2)), x).coeffs() + [expand(H2.subs(x, 0))]
+        sols = [d for d in solve(eqs, [mu, lam, g2], dict=True) if d[mu] != 0 and d[lam] != 0]
+        assert sorted((d[mu], d[lam]) for d in sols) == [(-1, -1), (-1, 1), (1, -1), (1, 1)], (n, sols)
+        for d in sols:
+            m, l, gg = d[mu], d[lam], d[g2]
+            assert gg == m * gam
+            hh = expand(cancel(H2.subs(d) / x))
+            pred = expand(m * h.subs(x, m * x)) if l == 1 else expand(-m * h.subs(x, m * x) - x + gg)
+            assert expand(hh - pred) == 0
+    print("type (III): Q3 = (S-Theta)^2 - Delta, generator actions (n = 2, 3, 4); "
+          "case (A) with constant (mu, lam) gives exactly {+-1}^2 (n = 2, 3)")
+
+
 if __name__ == "__main__":
     check_line_type()
     check_open_part()
@@ -264,4 +315,5 @@ if __name__ == "__main__":
     check_boundary_surface()
     check_q_chart()
     check_delta()
+    check_III_iso()
     check_degeneration()

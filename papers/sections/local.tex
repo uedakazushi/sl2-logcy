@@ -648,3 +648,124 @@ $B\cdot R>0$ なら $K$ 負の小さな収縮で、分解的 Gorenstein 端末�
 従って全ての段が $B\cdot R\ge0$ なら $Y_0$ の cA 点が $Y$ に残り矛盾する。(S) の残る障害は、境界の中の曲線で $B\cdot R<0$ となる段（$K$ 反フリップ）であり、
 これは (R) について研究ノートに記録した障害と同じ型である。
 \end{remark}
+
+\subsection{(III) の同型}
+定理\ref{th:polyrow-standard}の (III) を $U^{\mathrm{III}}(\varphi;\gamma,h)$ と書く。$\varphi\in\C[u]$、$d=\deg\varphi\ge1$、$\gamma\in\C$、$h=\sum h_jx^j\in\C[x]$、$n=\deg h\ge2$ とし、$\varphi_0=0$ も許す。
+厳密性は仮定しない。定理\ref{th:polyrow}の第三項により $t=pq+\varphi(A)$ は $G_0$ の素元で、一般の $t$ のファイバーは
+$p=0$ の列（$\varphi(u)=t$ の $d$ 個の根）と $A=0$ の列 $C_u=\Gamma_0\setminus(p=0)$ を持つ二列の曲面である。
+$x=p$、$S=t-\varphi_0=pq$ と置くと $C_u$ 上で $\tau=P=S/x-h(x)$ であり、$\tau+\tau^{-1}=x-\gamma$ に代入すると第二列の根は
+\[
+ Q(S,x)=\bigl(S-\Theta(x)\bigr)^2-\Delta(x),\qquad \Theta(x)=xh(x)+\tfrac12x(x-\gamma),\qquad \Delta(x)=\tfrac14x^2\bigl((x-\gamma)^2-4\bigr)
+\]
+の $x$ についての根である（定理\ref{th:polyrow-II-iso}の証明の $Q_2$ に当たる）。$\C(t,x)=\C(\tau)$ は $\C(t)$ の $2n+2$ 次拡大なので $Q$ は $\C(t)$ 上既約で、
+$x$ について $2n+2$ 次、最高次係数 $h_n^2$、$Q(S,0)=S^2$ である。$\Theta=\sum_{j=1}^{n+1}\theta_jx^j$ と書くと $\theta_{n+1}=h_n$ で、
+$Q$ の $x^{n+1}$ の係数は $-2h_nS+e_{n+1}$（$e_{n+1}$ は $\Theta^2-\Delta$ の係数で $S$ によらない）である。
+$(\gamma',h')$ についての同じものに $'$ を付ける。$K_s=\overline{\C(s)}$ と書く。
+
+\begin{lemma}\label{lem:III-row}
+$s$ を変数とし、$\alpha,\beta\in\C[x]$ は $\deg\alpha\le n$、$\alpha(0)\ne0$、$\deg\beta=2n+2$ を満たすとし、$R(x)=\alpha(x)s-\beta(x)$ と置く。
+$S'\in\C(s)\setminus\C$、$c,\mu\in K_s^*$ について
+\[
+ \text{(a)}\ Q'(S',x)=c\,R(x/\mu),\qquad \text{(b)}\ Q'(S',x)=c\,x^{2n+2}R(\mu/x)
+\]
+はいずれも成り立たない。
+\end{lemma}
+\begin{proof}
+$R$ の $x^{n+1}$ の係数は $\deg\alpha<n+1$ より $-\beta_{n+1}$ で $s$ によらない。(a) の $x^0$、$x^{2n+2}$、$x^{n+1}$ の係数は
+\[
+ S'^2=c\,(\alpha(0)s-\beta_0),\qquad h_n'^2=-c\beta_{2n+2}\mu^{-2n-2},\qquad -2h'_nS'+e'_{n+1}=-c\beta_{n+1}\mu^{-n-1}
+\]
+である。$S'$ は定数でないので第三式の左辺は零でない。第三式を二乗して第二式で $\mu$ を消し、第一式で $c$ を消すと
+\[
+ (-2h'_nS'+e'_{n+1})^2\,(\alpha(0)s-\beta_0)=-\beta_{n+1}^2h_n'^2S'^2/\beta_{2n+2}
+\]
+となる。両辺は $\C(s)$ の零でない元で、$s=\beta_0/\alpha(0)$ での位数は左辺が奇数、右辺が偶数であり矛盾する。
+(b) では $x^{2n+2}$、$x^0$、$x^{n+1}$ の係数から $h_n'^2=c(\alpha(0)s-\beta_0)$、$S'^2=-c\beta_{2n+2}\mu^{2n+2}$、$-2h'_nS'+e'_{n+1}=-c\beta_{n+1}\mu^{n+1}$ であり、同様に
+$(-2h'_nS'+e'_{n+1})^2(\alpha(0)s-\beta_0)=-h_n'^2\beta_{n+1}^2S'^2/\beta_{2n+2}$ を得て矛盾する。
+\end{proof}
+
+\begin{theorem}\label{th:polyrow-III-iso}
+$U^{\mathrm{III}}(\varphi;\gamma,h)\simeq U^{\mathrm{III}}(\varphi';\gamma',h')$ であることと、$\lambda,\mu\in\{\pm1\}$ と $\nu\in\C^*$ があって
+\[
+ \gamma'=\mu\gamma,\qquad h'(x)=\lambda\mu\,h(\mu x)+\tfrac{\lambda-1}{2}(x-\mu\gamma),\qquad \varphi'(u)=\lambda\varphi(\nu u)
+\]
+となることは同値である。従って $\deg h=n$、$\deg\varphi=d$ の (III) の同型類は $n+d+2$ 次元の族を位数四の群 $\{\pm1\}^2$ で割ったものであり、
+これは (III) が厳密かどうか（予想 (S)）によらない。
+\end{theorem}
+\begin{proof}
+十分性。$G_0$ の自己同型 $(P,Q)\mapsto(-P,-Q)$ は $p,q$ を $-\hat p,-\hat q$ に移す。ここで $\hat p=P+Q-\gamma$、$\hat q=P-h(-\hat p)$ で、
+$t$ は $\hat p\hat q+\varphi(A)$ に移るので $(\lambda,\mu)=(1,-1)$ の場合を与える。$P\leftrightarrow Q$ は $p$ を保ち、$q$ を $Q+h(p)=-(P-h(p)-p+\gamma)$ に移すので
+$t$ は $-(p\hat q-\varphi(A))$、$\hat q=P-h(p)-p+\gamma$ に移り、$(\lambda,\mu)=(-1,1)$ の場合を与える。両者の合成が $(-1,-1)$ を与え、
+$(A,B)\mapsto(\nu A,\nu^{-1}B)$ が $\varphi$ を $\varphi(\nu\,\cdot)$ に替える。
+
+必要性。$G_0$ は分解的で $t$ は素元なので $\mathcal O(U)^*=\C^*t^{\Z}$ であり、同型は $t'=\lambda t^\epsilon$（$\lambda\in\C^*$、$\epsilon=\pm1$）として一般の $t$ のファイバーの同型を誘導する。
+補題\ref{lem:period}は一般のファイバーの位相と周期だけを使うので厳密性は要らず、長さ二以上の列は長さを保って対応し、根の集合は定数倍または逆数の定数倍で一致する。
+命題\ref{prop:ad-family-iso}の証明と同じく対応と逆数の有無は一般の $t$ で一定とし、倍率は $K_t$ の元とする。$S=t-\varphi_0$、$S'=\lambda t^\epsilon-\varphi'_0$ は $\C(t)$ の定数でない元である。
+
+第一段（列の対応）。第二列（長さ $2n+2\ge6$）が相手の第一列に対応するなら、必要なら同型の逆を取って、
+補題\ref{lem:III-row}の $\alpha=-1$、$\beta=-\varphi$ の場合に矛盾する。従って $n'=n$ で第二列同士、$d\ge2$ なら第一列同士が対応し $d'=d$ であり、$d=1$ なら $d'=1$ である。
+
+第二段（第二列の逆数の除外）。$Q'(S',x)=c\,x^{2n+2}Q(S,\mu/x)$ とする。$\zeta R=R$ となる $\zeta$ の群 $\operatorname{St}(R)$（$R$ は $Q(S,\cdot)$ の根の集合）を求める。
+$\zeta\in\operatorname{St}(R)$ なら $Q(S,\zeta x)=\zeta^{2n+2}Q(S,x)$ で、定数項から $\zeta^{2n+2}=1$、$S$ の係数から $\Theta(\zeta x)=\Theta(x)$、従って $\Delta(\zeta x)=\Delta(x)$ である。
+$\Delta$ の $x^4,x^3,x^2$ の係数から $\zeta=1$ か、$\gamma=0$ かつ $\zeta=-1$ であり、後者では $\Theta$ が偶、すなわち $h$ が奇である。$R'=\mu/R$ なので $\operatorname{St}(R')=\operatorname{St}(R)$ である。
+$\operatorname{Gal}(K_t/\C(t))$ は $R,R'$ を保つので $g(\mu)/\mu\in\operatorname{St}(R)$ である。
+\begin{itemize}
+\item $\operatorname{St}(R)=1$ なら $\mu\in\C(t)$ で、$t'\mapsto\lambda t^\epsilon$、$x'\mapsto\mu/x$ は函数体の同型 $\C(\tau')\to\C(\tau)$ を与える（$Q'(S',\mu/x)=c(\mu/x)^{2n+2}Q(S,x)=0$）。
+対応する同型 $\Psi:\mathbb P^1_\tau\to\mathbb P^1_{\tau'}$ は $t'\circ\Psi=\lambda t^\epsilon$、$p'\circ\Psi=\mu/p$ を満たす。$\operatorname{div}p=Z-[0]-[\infty]$（$Z$ は $\C^*$ 内の二次の零点）だから
+$\mu=p\cdot(p'\circ\Psi)$ の因子の正の部分は $Z+\Psi^*Z'$ 以下で次数 $4$ 以下である。$\mu$ が定数でなければ $\operatorname{div}\mu=t^*D$ の正の部分は次数 $2n+2\ge6$ 以上なので、$\mu\in\C^*$ である。
+$\epsilon=1$ なら $\Psi$ は $t$ の極 $\{0,\infty\}$ を $t'$ の極に移し、$\mu$ は $0,\infty$ に極を持って矛盾する。$\epsilon=-1$ なら $\Psi^{-1}\{0,\infty\}$ は $t$ の零点集合で、
+$p'\circ\Psi=\mu/p$ の極を比べると $\Psi^*([0]+[\infty])=Z$ である。$Z$ 上で $t=\varphi_0$ なので $\varphi_0=0$、$t=pq$ であり、$\Psi^*t'=\lambda/t$ から $\operatorname{div}_0t=(n+1)Z$、
+従って $\operatorname{div}_0q=nZ$ である。$q,p^n$ は $0,\infty$ で共に $n$ 位の極を持つので $q=cp^n$ となり、$\tau=q-h(p)\in\C[p]$ に矛盾する。
+\item $\operatorname{St}(R)=\{\pm1\}$ なら $\gamma=\gamma'=0$、$h,h'$ は奇で $n$ は奇数 ($\ge3$) である。$\tau\mapsto-\tau$ は $t$ を保ち $p$ を $-p$ に移すので、
+$w=\tau^2$、$y=p^2=(w+1)^2/w$ と置くと $\C(w)=\C(t,y)$（$w=(S/p-h(p))^2$）であり、$\nu=\mu^2\in\C(t)$ について同様の同型 $\bar\Psi:\mathbb P^1_w\to\mathbb P^1_{w'}$、
+$y'\circ\bar\Psi=\nu/y$ を得る。$t$ は $\mathbb P^1_w$ 上 $n+1$ 次である。$\nu$ が定数でなければ $\operatorname{div}\nu$ の正の部分 $\le2[-1]+2\bar\Psi^*[-1]$ が $t$ のファイバー全体を含むが、
+$w=-1$（$\tau=\pm i$、$p=0$）では $t=\varphi_0$ で $q(i)=i\ne0$ より $t-\varphi_0$ は単純零点なので、そのファイバーの次数は $3$ 以下で $n+1\ge4$ に反する。
+$\nu\in\C^*$ なら、$\epsilon=1$ では $\nu$ が $w=0,\infty$ に極を持ち、$\epsilon=-1$ では $\bar\Psi^{-1}\{0,\infty\}$（二点）が $\nu/y$ の極 $\{-1\}$ に一致して、いずれも矛盾する。
+\end{itemize}
+
+第三段（第二列の定数倍）。$Q'(S',x)=c\,Q(S,x/\mu)$ とし、$\Theta_\mu(x)=\Theta(x/\mu)$、$\Delta_\mu(x)=\Delta(x/\mu)$ と置く。定数項から $c=\rho^2$、$\rho=S'/S\in\C(t)^*$ で、
+$S'=\rho S$ を代入すると
+\[
+ \mathsf A\,\mathsf B=\Delta'-\rho^2\Delta_\mu,\qquad \mathsf A=\Theta'-\rho\Theta_\mu,\quad \mathsf B=\Theta'+\rho\Theta_\mu-2\rho S
+\]
+となる。右辺は $x^2$ で割り切れ次数 $4$ 以下、$\mathsf B(0)=-2\rho S\ne0$ なので $x^2\mid\mathsf A$ である。$\mathsf A\ne0$ とすると $\deg\mathsf B\le2$ で、
+$\mathsf A+\mathsf B=2\Theta'-2\rho S$ は $n+1\ge3$ 次なので $\deg\mathsf A=n+1$、$\deg\mathsf B\le3-n$ となり $n\le3$ である。
+$n=3$ なら $\Theta'=-\rho\Theta_\mu$、$\mathsf A=2\Theta'$、$\theta'_1=0$ で、$\theta'_j=-\rho\mu^{-j}\theta_j$ から $\kappa=\rho\mu^{-4}=-h'_3/h_3$ は定数、$x^4$ の係数から $16h'_3\rho S=\kappa\rho-1$ である。
+$\theta_3$ または $\theta_2$ が零でなければ $\rho\mu^{-3}$ または $\rho\mu^{-2}$ も定数となり $\mu$、$\rho$ が定数で、この式に反する。$\theta_2=\theta_3=0$ なら $\Delta'-\rho^2\Delta_\mu$ の $x^3,x^2$ の係数が消え、
+$\gamma'=\kappa^2\mu^5\gamma$、$\gamma'^2-4=\kappa^2\mu^6(\gamma^2-4)$ から $\gamma\ne0$ でも $\gamma=0$ でも $\mu$ は定数となり、同じく矛盾する。
+$n=2$ なら $\mathsf A=2(\theta'_2x^2+h'_2x^3)$、$\mathsf B=2\theta'_1x-2\rho S$、$\kappa=\rho\mu^{-3}=-h'_2/h_2$ であり、$x^4$ の係数 $16h'_2\theta'_1=1-\kappa^2\mu^2$ から $\mu$、$\rho$ は定数、
+$x^3$ の係数の左辺 $4(\theta'_2\theta'_1-h'_2\rho S)$ は定数でなく右辺は定数で矛盾する。
+
+従って $\mathsf A=0$ で、$\Theta'=\rho\Theta_\mu$、$\Delta'=\rho^2\Delta_\mu$ である。後者の $x^4,x^3,x^2$ の係数から $\rho^2=\mu^4$、$\gamma'=\mu\gamma$、$\mu^2=1$ であり、$\rho=\pm1$ は定数である。
+$S'=\rho S$ から $\epsilon=1$、$\lambda=\rho$、$\varphi'_0=\lambda\varphi_0$ を得る。$\Theta'(x)=\lambda\Theta(\mu x)$ を $h'$ について解くと主張の式になる。
+
+第四段（第一列）。$d=1$ なら $\varphi'_0=\lambda\varphi_0$ だけから $\varphi'(u)=\lambda\varphi(\nu u)$ となる $\nu$ がある。$d\ge2$ で倍率 $\nu$ の定数倍なら $\varphi'(\nu u)-\lambda t=c(\varphi(u)-t)$ で、
+定数項と $\varphi'_0=\lambda\varphi_0$ から $c=\lambda$、$\varphi'(\nu u)=\lambda\varphi(u)$、最高次係数から $\nu$ は定数である。逆数の場合 $u^d\varphi'(\nu/u)-\lambda tu^d=c(\varphi(u)-t)$ の $u^d$ と定数項から
+$c=-\lambda S/\varphi_d$、$\varphi'_d\nu^d=\lambda S^2/\varphi_d$ であり、$0<j<d$ で $\varphi_{d-j}\ne0$ なら $\nu^j$ は $S$ に比例して $d=2j$ である。
+従って $\varphi$ は $u^d$ と $u^{d/2}$ と定数の項だけを持つか二項式で、根の集合は $\mu_{d/2}$ または $\mu_d$ の剰余類の和であり、その逆数は根の集合の定数倍となって前の場合に帰着する。
+次元は $\varphi,\gamma,h$ の $(d+1)+1+(n+1)$ 個の係数から $\nu$ の一個を引いたものである。
+\end{proof}
+
+\begin{corollary}\label{cor:polyrow-III-distinct}
+(III) の開部分は定理\ref{th:polyrow-standard}の (I)、(II) のどれとも、厳密な直線型 $U_{i,\beta}$（命題\ref{prop:line-iso}）とも同型でない。
+従って $\Gamma$ が標準の多項式グラフの列の開部分は、厳密性が未決定の (III) も含めて同型まで分類された
+（(I) は命題\ref{prop:ad-family-iso}と定理\ref{th:class}、(II) は定理\ref{th:polyrow-II-iso}、(III) は定理\ref{th:polyrow-III-iso}）。
+\end{corollary}
+\begin{proof}
+(III) の第二列は長さ $2n+2\ge6$ なので相手の同じ長さの列に対応する。(II) の第二列は長さ四である。
+(I) の第一列は $\varphi(u)-t$、第二列は $p=\tau+\gamma$ により $\gamma\ne0$ なら $(x-\gamma)(t-\varphi_0)-x-x(x-\gamma)H(x-\gamma)$、$\gamma=0$ なら $t-\varphi_0-1-xH(x)$ の根であり、
+いずれも補題\ref{lem:III-row}の形（$\deg\alpha\le1$、$\alpha(0)\ne0$）なので対応しない。直線型では長さ二以上の列は $C_x$ だけで $t=\infty$ の上に三点を持つ（定理\ref{th:polyrow-standard}の証明）。
+(III) の第二列は $t=\infty$ の上に分岐指数 $n+1$ の二点を持つ。根の被覆は単元の対応 $t'=\lambda t^\epsilon$ による底の変換を除いて保たれるので（定理\ref{th:polyrow-standard}の証明の第三項）、
+$\epsilon=1$ は起こらず、$\epsilon=-1$ なら $C_x$ の $t=0$ の上の点（$\beta$ の単純根、分岐指数一）がこの二点に対応して矛盾する。
+\end{proof}
+
+\begin{remark}\label{rem:polyrow-III-iso}
+\begin{enumerate}
+\item (II) の群 $\mathcal G$ と違い、$p,q$ の交換に当たる逆数の場合（定理\ref{th:polyrow-II-iso}の (B)）は起こらない。$\tau$ についての次数が $p$ で一、$q$ で $n\ge2$ と非対称なためである。
+\item 定理\ref{th:polyrow-III-iso}と系\ref{cor:polyrow-III-distinct}は無条件である。(S) が偽で (III) の一部が厳密になる場合も、
+厳密なもの（$\varphi$ の非零根の単純性が必要、定理\ref{th:polyrow-strict}）の同型類はこの族の中で決まり、定理\ref{th:complete}の他の項目と同型でない。
+ただし (III) から直線を除いた開部分は調べていない。
+\item 計算による確認：\texttt{scripts/check\_local.py} で $Q=(S-\Theta)^2-\Delta$、十分性の二つの生成元の作用（$n=2,3,4$）、
+および定数の $(\mu,\lambda)$ についての第三段の方程式の解がちょうど $\{\pm1\}^2$ であること（乱数の $(\gamma,h)$、$n=2,3$）を確かめた。定数でない倍率の排除は手計算による。
+\end{enumerate}
+\end{remark}
