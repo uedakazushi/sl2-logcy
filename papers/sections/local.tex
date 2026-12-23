@@ -67,7 +67,8 @@ $(z,w)=(0,h_n)$ を二つの枝で通り、各枝は $z=0$ に横断的である
 \[
  M=\{(A,B',z,w)\in\A^3\times\Gm:\ AB'=\tilde g(z,w)\},\qquad D=M\cap\{z=0\},\qquad m_0=(0,0,0,h_n)
 \]
-と置く。$M\setminus D=W_F$ である。二つの枝の接触の位数を $k$ とする。
+と置く。ここでは $\tilde g=z^{2n}g$ とし、以後の $B'$ は
+$z^{2n}(B-R)$ に取り直す。$M\setminus D=W_F$ である。二つの枝の接触の位数を $k$ とする。
 
 \begin{proposition}\label{prop:local-model}
 \begin{enumerate}
@@ -83,7 +84,7 @@ $M\setminus D$ では正則で零点がない。対 $(M,D)$ は $m_0$ の近傍�
 差は $pq$ の差 $p(\tau-\tau^{-1})$ から来て $z^{n-1}$ の位数を持つ。
 
 第二項。$\Gamma'$ は滑らかである。$(p,t)$ から $q=(t-c)/p$ が決まるからである。
-従って $\tilde g=0$ の特異点は $m_0$ に来る節点だけで、$M$ の特異点は $A=B'=0$ のその点だけである。
+従って $\tilde g=0$ の特異点は $m_0$ に来る二枝の交点だけで、$M$ の特異点は $A=B'=0$ のその点だけである。
 $m_0$ で $\tilde g=(w-h_n-b_1(z))(w-h_n-b_2(z))\cdot(\text{単元})$、$b_1-b_2$ は $z^k$ の単元倍なので、
 $X=w-h_n-(b_1+b_2)/2$、$Z$ を $z$ の適当な単元倍として主張の形になる。孤立特異点を持つ超曲面なので正規である。
 
@@ -146,13 +147,12 @@ $N_0$ は階乗的なので \cite[Corollary 2.63]{KM} により例外集合は�
 しかしこの平面は二つの端が $\Gamma$ の同じ既約成分に属するため代数的な因子ではない（命題\ref{prop:local-model}の第三項）。
 \item 残る可能性は、$m_0$ の上に $Y$ の完備な曲線があり、$\psi$ がその上の点で不定な場合である。
 これは $M$ の側に曲線のないフロップ型の配置である。一列の場合には $\Gm$ 作用によりこれが起こらない（定理\ref{th:axis}）。
-\item (III) が厳密でないことを予想する。予想が正しければ、定理\ref{th:polyrow-standard}は $\Gamma$ が標準の場合の
-多項式グラフの列の完全な分類となり、(I)、(II) だけが残る。
+\item 定理\ref{th:no-III}では全ての交換を同時に使って (III) を排除する。
 \end{enumerate}
 \end{remark}
 
 \subsection{(II) の同型}
-定理\ref{th:polyrow-standard}の (II) を $U(\varphi;\gamma,a,\beta)$ と書き、$\varphi_0\ne0$ とする。
+定理\ref{th:polyrow-standard}の (II) の厳密なものを $U(\varphi;\gamma,a,\beta)$ と書き、$\varphi_0=0$ も許す。
 命題\ref{prop:standard-iso}の位数八以下の群を $\mathcal G$ とし、$g\in\mathcal G$ が $c$ を $\epsilon_gc$ ($\epsilon_g=\pm1$) に移すとする。
 $s^2=a(1+a)$、$\sigma=2a+1$、$\delta=\sigma\gamma-2\beta$ と置く。
 
@@ -172,27 +172,34 @@ $\Gamma$ が標準の多項式グラフの列の開部分は (III) を除いて�
 $t$ は $p,q$ について対称である。$(A,B)\mapsto(\mu A,\mu^{-1}B)$ は $\varphi(A)$ を $\varphi(\mu A)$ に替える。
 
 必要性。同型は単元を $t'=\lambda t^{\epsilon}$ に移し、一般点上の二列の曲面の同型を誘導する。
-第一列の被覆 $u\mapsto t=\varphi(u)$ は $t=\infty$ の上で一点、$t=0$ の上で $d$ 点（厳密性から不分岐）である。
-第二列の被覆は $\Gamma_0\setminus(p=0)\to\A^1$、$\tau\mapsto pq+\varphi_0$ で、$t=\infty$ の上に分岐指数二の二点、$t=0$ の上に四点を持つ。
-これらの比較から $\epsilon=1$ で、$d=4$ の場合も含め列は列に対応する。
+第一列の被覆 $u\mapsto t=\varphi(u)$ は $t=\infty$ の上で一点、$t=0$ の上で分岐点は高々一点である。
+第二列の被覆は $\tau\mapsto pq+\varphi_0$ で、$t=\infty$ の上の分岐型は $(2,2)$ である。
+$t=0$ の上で $\varphi_0\ne0$ なら不分岐であり、$\varphi_0=0$ でも分岐点は高々一点である。
+実際、$p,q$ の一方だけが消える点では単純零点で、両方が消える点は高々一点である。
+従って分岐型 $(2,2)$ は零の上にはなく、$\epsilon=1$ で、$d=4$ の場合も含め列は列に対応する。
 $d\ge2$ なら補題\ref{lem:period}により第一列の根の集合が定数倍または逆数の定数倍で対応し、
 命題\ref{prop:ad-family-iso}の証明と同じ議論で $\varphi'(u)=\lambda\varphi(\mu u)$、特に $\varphi'_0=\lambda\varphi_0$ を得る。$d=1$ でも後で得る $\lambda$ について同じ形に書ける。
 
 第二列の方程式は、$S=t-\varphi_0$ と置くと $x=p$ について
 \[
- Q_2(S,x)=(S-\beta x-ax(x-\gamma))\bigl((1+a)x(x-\gamma)-S+\beta x\bigr)-x^2
- =-s^2x^4+\tfrac{\sigma\delta-\gamma}{2}x^3+(\sigma S+C)x^2-\delta Sx-S^2
+ \begin{aligned}Q_2(S,x)&=(S-\beta x-ax(x-\gamma))\bigl((1+a)x(x-\gamma)-S+\beta x\bigr)-x^2
+ \\ &=-s^2x^4+\tfrac{\sigma\delta-\gamma}{2}x^3+(\sigma S+C)x^2-\delta Sx-S^2\end{aligned}
 \]
 である。ここで $C=-(\delta^2-\gamma^2)/4-1$ である。補題\ref{lem:period}から、ある $k,\mu\in\bar K^*$ について
 (A) $Q_2'(S',x)=k\mu^4Q_2(S,x/\mu)$ または (B) $Q_2'(S',x)=kx^4Q_2(S,\mu/x)$ が成り立つ。$S'=\lambda t-\varphi'_0$ である。
 
-(A) の場合、$x^4$ の係数から $k$ は定数で、定数項と一次または二次の係数の比から $S'/S$ は定数、従って $S'=\lambda S$、$\varphi'_0=\lambda\varphi_0$、$\mu$ は定数である。
+(A) の場合、$x^4$ の係数から $k$ は定数で、定数項から $\mu^2$ は $S'/S$ の非零定数倍である。
+三次または一次係数が非零ならその比較から $\mu$ は定数となる。
+両方零なら $\delta=\gamma=\delta'=\gamma'=0$ かつ $C=C'=-1$ であり、
+二次係数の比較を $S'$ で割ると $1/S'$ と $1/S$ の極が一致する。
+従っていずれも $S'=\lambda S$、$\varphi'_0=\lambda\varphi_0$、$\mu$ は定数である。
 定数項から $k\mu^4=\lambda^2$、二次の係数から $\sigma'\lambda=k\mu^2\sigma$、$C'=k\mu^2C$ である。$\sigma'^2=k\sigma^2$ と $\sigma^2-1=4s^2$ を
 $x^4$ の係数 $s'^2=ks^2$ に入れると $k=1$ を得る。$\eta=\mu^2/\lambda=\pm1$ と置くと $\sigma'=\eta\sigma$、一次の係数から $\delta'=\eta\mu\delta$、
 三次の係数から $\gamma'=\mu\gamma$ である。これを $C'=\mu^2C$ に入れると $\mu^2=1$ となる。従って $\lambda=\eta=\pm1$、$\mu=\pm1$ で、
 $(\gamma',a',\beta',\varphi'_0)$ は $\lambda=1$ なら $(\mu\gamma,a,\mu\beta,\varphi_0)$、$\lambda=-1$ なら $(\mu\gamma,-1-a,-\mu\beta,-\varphi_0)$ である。
 
-(B) の場合、$x^4$ の係数から $k=s'^2/S^2$、$x^3$ と定数項の係数から $\mu/S$ と $S'/S$ は定数で、$\mu=\nu S$、$S'=\lambda S$ と書ける。
+(B) の場合、$x^4$ の係数から $k=s'^2/S^2$、定数項から $\mu^2/S^2$ は $S'/S$ の非零定数倍である。
+三次または一次係数が非零ならその比較から、両方零なら (A) と同じ二次係数の比較から $\mu/S$ と $S'/S$ は定数で、$\mu=\nu S$、$S'=\lambda S$ と書ける。
 二次の係数から $\sigma'=\rho\sigma$、$\rho=s'^2\nu^2/\lambda$、定数項から $\rho^2=s'^2/s^2$ である。$\sigma'^2=4s'^2+1$ と比べて $s'^2=s^2$、$\rho=\pm1$ を得る。
 一次と三次の係数から $\delta'=-\rho\nu(\sigma\delta-\gamma)/2$、$\gamma'=\nu\beta$ であり、$\delta'^2-\gamma'^2=s^2\nu^2(\delta^2-\gamma^2)$ となる。
 これを $C'=s^2\nu^2C$ に入れると $s^2\nu^2=1$ で、$\lambda=\rho$、$\beta'=\rho s^2\nu\gamma$ を得る。これは $\mathcal G$ の第三の生成元とその合成である。
@@ -210,7 +217,7 @@ $P_0=U\cap\{p=0\}$、$D_u=U\cap\{A=0\}$ とし、$\bar P_0,\bar D_u$ を $Y$ で
 \[
  L=\{A=s=0\}\cap D,\qquad L'=\{B'=s=0\}\cap D
 \]
-とする。$D=\{AB'=\tilde g(0,w)\}$ で $\tilde g(0,w)$ は $s^2$ と $w$ の単項式の積の定数倍だから（\verb|check_local.py|）、
+とする。$D=\{AB'=\tilde g(0,w)\}$ で $\tilde g(0,w)$ は $s^2$ の単元倍なので、
 $D\cap\{w=h_n\}=L\cup L'$、$L\cap L'=\{m_0\}$ であり、$D\setminus L=D\cap\{A\ne0\}$ と $D\setminus L'=D\cap\{B'\ne0\}$ はそれぞれ座標 $(A,w)$、$(B',w)$ の二次元トーラスである。
 $\omega_D=\operatorname{Res}_D\Omega$ はそこで $\pm d\log A\wedge d\log w$、$\pm d\log B'\wedge d\log w$ である。
 
@@ -290,7 +297,7 @@ $(A,z,w)$、$(B',z,w)$ はいずれも $\Omega$ を $\pm d\log\wedge d\log\wedge
 \item 曲面の段階ではどちらの場合も実現する。$(A,w)$ のトーリック曲面で $(0,h_n)$ と、その上の境界の方向の無限小近傍点を順に吹くと、例外曲線は $E_1$（$-2$ 曲線）と $E_2$（$-1$ 曲線）である。
 境界の狭義変換の補集合は $D$ の最小特異点解消であり、$E_2$ と $E_1$ を順に縮めれば $\Delta=L$ の場合に戻る。
 $\{w=h_n\}$ の狭義変換（$-1$ 曲線）と $E_1$ を順に縮めれば $\Delta=L'$ の場合となり、境界の自己交点数は $(-2,0,2,0)$ である。
-後者では $E_2$ 上で $B'\to0$ となる極限点 $y_0$ が $\{A=\infty\}$ の境界上にあり、$p_Y(K)$ に属する（v0.24 の見込みと整合する）。従って (S) の証明には、$D_\rho$ 上の情報を超えた三次元の議論が要る。
+後者では $E_2$ 上で $B'\to0$ となる極限点 $y_0$ が $\{A=\infty\}$ の境界上にあり、$p_Y(K)$ に属する（v0.24 の見込みと整合する）。従って (III) の排除には、$D_\rho$ 上の情報を超えた三次元の議論が要る。
 \item 残る課題は、系\ref{prop:end-curves}第二項の $F$ と第三項の $C$ が載る $B''$ の成分の配置の排除である。一列の場合には定理\ref{th:axis}によりこの配置は起こらない（$\Gm$ 作用で $B'$ は重み $-1$ を持つ）。
 \end{enumerate}
 \end{remark}
@@ -441,7 +448,7 @@ $T_U$ は $U$ に作用するので $\C[X]=\C[U]$ に作用し、$X$ への作�
 二列の場合は $\mathfrak t_U$ が二つの列の曲線から読み取れる。
 
 \begin{corollary}\label{cor:log-vector-fields-rows}
-二列の場合（第\ref{sec:axes}節の記号、$\Omega_U=\Omega/t$）、$T=G_{xut\ne0}$ は $U$ に含まれ、$(x,u,t)$ 座標で $w=(a,b,c)$ と書くと
+二列の場合（第\ref{sec:axes}節の記号、$\Omega_U=\Omega/t$）、$T=G_{xut\ne0}$ は $X$ に含まれ、$\operatorname{codim}_T(T\setminus U)\ge2$ である。$(x,u,t)$ 座標で $w=(a,b,c)$ と書くと
 \[
  w\in\mathfrak t_U\iff c\,d\log u=b\,d\log t\ \text{が}\ C_x\ \text{上で、}\ a\,d\log t=c\,d\log x\ \text{が}\ C_u\ \text{上で成り立つ}.
 \]
@@ -449,7 +456,14 @@ $T_U$ は $U$ に作用するので $\C[X]=\C[U]$ に作用し、$X$ への作�
 $\operatorname{Aut}^0(Y,B)$ は自明であり、命題\ref{prop:log-vector-fields}は除去曲線に制約を与えない。
 \end{corollary}
 \begin{proof}
-$G\setminus U$ は $t=0$ と、正規化が $\A^1$ の有限個の曲線（定理\ref{th:lines}）の和である。後者は $\Gm^3$ に含まれ得ないので $T\subset U$ であり、
+定理\ref{th:lines}により $X\setminus U$ は余次元二以上である。
+ここでは $T$ の一部が除去され得る（命題\ref{prop:removal-charts}）。
+命題\ref{prop:log-vector-fields}の第一項の証明は $T\cap U$ 上の正則二形式を
+余次元二の外から $T$ に延ばせばそのまま成り立つ。第二項についてはまず
+$H=\operatorname{Aut}^0(Y,B)$ の作用をアフィン化 $X$ に延ばす。
+$x,u,t\in\C[X]$ は Lie 代数の同時固有函数だから、連結性によりそれぞれが張る直線は
+$H$ で安定である（各直線の固定部分群の Lie 代数が全体に等しい）。
+よって $H$ は $X$ の開部分 $T$ を平行移動で保ち、第三項も同様に従う。
 定理\ref{th:axes}により $\Omega_U|_T=\mathrm{const}\cdot d\log x\wedge d\log u\wedge d\log t$ である。
 $U\setminus T$ の因子は $D_x=\{x=0\}$ と $D_u=\{u=0\}$ で、$D_x\cap G_{u\ne0}=C_x\times\A^1_X$ の一般点で $x$ は局所方程式である。
 \[
@@ -464,8 +478,8 @@ $U\setminus T$ の因子は $D_x=\{x=0\}$ と $D_u=\{u=0\}$ で、$D_x\cap G_{u\
 \item 定理\ref{th:polyrow-standard}の (III) では $x=p$、$u=A$、$C_x=\{t=\varphi(u)\}$ である。$\varphi$ が単項式の定数倍でなければ $C_x$ の条件から $b=c=0$、
 $t$ は $C_u$ 上で定数でないので $a=0$ となり、$\mathfrak t_U=0$ である。従って (III) の厳密なコンパクト化があっても自己同型群の単位成分は自明で、
 $\mu$（$(x,u,t)$ 座標の $w=(0,1,0)$）は $\operatorname{Aut}^0(Y,B)$ に入らない。命題\ref{prop:gm-reduction}で $\mu$ の正則性を仮定として残したのはこのためで、
-対数ベクトル場の方法は (S) に届かない。
-\item (R) についても、命題\ref{prop:log-vector-fields}の第三項が与えるのは $T_X$ による不変性だけで、系\ref{cor:log-vector-fields-rows}の条件が
+対数ベクトル場だけではこの作用を延長できない。
+\item 直線の除去について、命題\ref{prop:log-vector-fields}の第三項が与えるのは $T_X$ による不変性だけで、系\ref{cor:log-vector-fields-rows}の条件が
 満たされない一般の二列の表示では制約にならない。一列の場合（定理\ref{th:axis}）に除去直線が決まったのは、$\mathfrak t_X\ne0$ だったためである。
 \end{enumerate}
 \end{remark}
@@ -545,7 +559,7 @@ $\bar P_0\cap D'$ 上で $G=0$ となる。従って $\bar P_0\cap D'\subset\bar
 
 \begin{remark}\label{rem:endpoint-P0}
 \begin{enumerate}
-\item 定理\ref{th:endpoint-P0}により、(S) の (III) についての部分は「固定曲線の端点 $y_i$ が $\bar P_0$ に載る配置」の排除と同値になった。
+\item 定理\ref{th:endpoint-P0}により、(III) の排除は「固定曲線の端点 $y_i$ が $\bar P_0$ に載る配置」の排除と同値になった。
 その配置では $\bar D_u$ と $\bar P_0$ が $y_i$ を通る境界の曲線を共有し（定理\ref{th:endpoint-P0}第三項）、$A$ は $y_i$ を通る境界成分に沿って $t^{1/\deg\varphi}$ より高い位数の極を持つ（同第二項）。
 トーリック模型では $P_0$ は $\{p=0\}$ の面の曲線 $\{t=\varphi(A)\}$ の上の例外因子、$E_i$ は $\rho$ の端の上にあり、両者は離れている。
 \item $p$ と $q$ の役割を入れ替えても同じ状況になる。(III) の二つの端は $(q,t)$ でも同じ原始ベクトル $(-n,-(n+1))$ と同じ値 $q^{n+1}/t^n\to h_n$ を持ち、
@@ -562,41 +576,173 @@ $\varphi$ が定数 $c$ のとき、すなわち一列の開部分 $X_c$（命�
 命題\ref{prop:local-model}の局所模型が成り立つなら、$X_c$ は厳密でない。
 \end{corollary}
 \begin{proof}
-定理\ref{th:endpoint-P0}の証明は $\varphi$ が定数でもそのまま通る（$B'=B$、固定曲線は $\{A=B=0\}$、$M$ の階乗性と命題\ref{prop:twisted-chart}だけを使う）。
+定理\ref{th:endpoint-P0}の証明は $\varphi$ が定数でもそのまま通る（$z\ne0$ で $B'=0\iff B=0$、固定曲線は $\{A=B=0\}$、$M$ の階乗性と命題\ref{prop:twisted-chart}だけを使う）。
 $c\ne0$ なら $r_i(\varphi(A))=r_i(c)=0>-(n+1)=r_i(t)$ で同第二項に反する。$c=0$ なら $P_0=\emptyset$ で同第一項に反する。
 \end{proof}
 
 これは定理\ref{th:axis}の条件 (i) 後半の必要性の、$\Gm$ 作用を使わない証明である。二列で $\varphi$ が定数でないときに残るのは、
 $A$ が大きな極を持つ方向から $\bar P_0$ が端点に届く配置だけである。
 
+\subsection{両方の座標での端点}
+(III) について、$F(p,q)=(q-h(p))(p-\gamma-q+h(p))-1$ とする。
+$p$ を固定する座標近傍と $q$ を固定する座標近傍をそれぞれ添字 $p,q$ で区別し、
+\[
+ (z_p,w_p)=(1/p,t/p^{n+1}),\qquad
+ (z_q,w_q)=(q/t,q^{n+1}/t^n)
+\]
+と置く。$A\ne0$ で
+\[
+ R_p=\frac{F(p,(t-\varphi(A))/p)-F(p,(t-c)/p)}{A},\qquad
+ R_q=\frac{F((t-\varphi(A))/q,q)-F((t-c)/q,q)}{A}
+\]
+と書く。これらはそれぞれ $p\ne0$、$q\ne0$ で $A=0$ にも延びる。
+二つの局所模型の $B'$ 座標を
+\[
+ B'_p=z_p^{2n}(B-R_p),\qquad B'_q=z_q^{2n}(B-R_q)
+\]
+とする。実際、$F$ に代入する $(p,q)$ は前者で
+$(z_p^{-1},w_pz_p^{-n}-cz_p)$、後者で
+$(z_q^{-1}-cz_q^n/w_q,w_qz_q^{-n})$ であり、
+いずれも $z_j^{2n}$ を掛けると方程式 $AB'_j=\tilde g_j(z_j,w_j)$ の右辺は
+$z_j=0$ に沿って正則となり、そこで $-(w_j-h_n)^2$ に等しい。
+以下の結論は、各 $B'_j$ と $\tilde g_j$ に同じ $w_j$ の可逆単項式を掛けても変わらない。
+
+$j=p,q$ に対し、$A=B'_j=0$ の二つの枝を $E_i^{(j)}$、その端点を $y_i^{(j)}$ と書く（$i=1,2$）。
+$E_i^{(p)}$ は定理\ref{th:endpoint-P0}の $E_i$ である。
+いずれの枝でも $t=pq+c$ で、$p,q,t$ の位数は順に $-1,-n,-(n+1)$ である。
 \begin{proposition}\label{prop:endpoint-Q0}
-定理\ref{th:polyrow-standard}の (III) で $U$ が厳密なら、任意の厳密なコンパクト化で $y_1,y_2$ は $\bar Q_0$（$Q_0=U\cap\{q=0\}$）にも属する。
+定理\ref{th:polyrow-standard}の (III) で $U$ が厳密なら、
+任意の厳密なコンパクト化で
+\[
+ y_i^{(p)}\in\bar P_0,\qquad y_i^{(q)}\in\bar Q_0\quad (i=1,2).
+\]
+さらに $j=p,q$ のいずれか一つを選んで、二つの端で同時に
+$y_i^{(j)}\in\bar P_0\cap\bar Q_0$ とできる。
+$\varphi'(0)=0$ なら二つの固定曲線は一致する。
 \end{proposition}
 \begin{proof}
-注意\ref{rem:endpoint-P0}第二項の $q$ の座標近傍を使う。$W'_F=U\setminus Q_0\simeq M^{(q)}\setminus D^{(q)}$、$M^{(q)}=\{AB'_q=\tilde g^{(q)}(z',w')\}$ は階乗的で、
-命題\ref{prop:twisted-chart}第一項の証明は $p,P_0$ を $q,Q_0$ に替えてそのまま通る。ここで $B'_q=B-R_q$、$R_q|_{A=0}=-\varphi'(0)F_p/q$ であり、
-$E_i$ 上では $B'=0$ から $B=R_p|_{A=0}=-\varphi'(0)F_q/p$ である。従って $E_i$ 上 $A=0$、
-\[
- B'_q=\delta:=-\varphi'(0)\Bigl(\frac{F_q}{p}-\frac{F_p}{q}\Bigr),
-\]
-$z'$ は一様化元、$w'\to h_n$ であり、(III) の二つの端で $F_q/p-F_p/q\to\mp(n+1)$ である（\verb|check_local.py|）。
+最初の包含は定理\ref{th:endpoint-P0}とその $q$ 側の証明による。
+実際、各側で $z_j,w_j$ はそれぞれのトーラスの座標であり、枝の上で
+$\ord z_j=1$、$w_j\to h_n$ となる。$q$ 側でも $\C[U][1/q]$ は一意分解整域なので、
+命題\ref{prop:local-model}と同じく局所模型は階乗的であり、命題\ref{prop:twisted-chart}の
+開埋め込みが使える。
 
-$y_i\notin\bar Q_0$ と仮定し、定理\ref{th:endpoint-P0}の証明と同じくトロイダルな変更で端点 $y_i'$ が一つの成分 $D'$ だけに載るようにする。
-$z',w'$ は $W'_F$ の単元なので $\ord_{D'}$ は $(A,z',w')$ で $(\alpha,1,0)$、$\alpha=r_i(A)$ であり、定理\ref{th:endpoint-P0}第二項から $\alpha<0$ である。
-$\psi^{(q)}_\alpha=(Az'^{-\alpha},B'_qz'^{\alpha},z',w')$ は $y_i'$ の近傍で開埋め込みで、$E_i$ 上 $Az'^{-\alpha}=0$、$B'_qz'^{\alpha}=\delta z'^{\alpha}$ である。
-$\varphi'(0)\ne0$ なら $\ord_{E_i}\delta=0$ なので $\delta z'^{\alpha}$ は発散し、$\psi^{(q)}_\alpha$ が $y_i'$ で正則であることに反する。
-$\varphi'(0)=0$ なら $\delta=0$ で極限は $m_0^{(q)}$ となり、$y_i'$ が滑らかな点であることに反する。
+$\Gamma$ 上で $P=\tau,\ Q=\tau^{-1}$ とすると、
+\[
+ R_p|_{A=0}=-\varphi'(0)F_q/p,\qquad
+ R_q|_{A=0}=-\varphi'(0)F_p/q,\qquad
+ F_q=Q-P,\quad F_p=P-h'(p)(Q-P).
+\]
+従って両端で $R_p,R_q$ はともに有限の極限を持ち、
+$F_q/p-F_p/q$ は二つの端でそれぞれ $\pm(n+1)$ に収束する。
+$\varphi'(0)=0$ なら $A=0$ で両方とも $B=0$ という条件になるから主張は従う。
+
+以下 $\varphi'(0)\ne0$ とする。ある $i$ で $y_i^{(p)}\notin\bar Q_0$、
+ある $i'$ で $y_{i'}^{(q)}\notin\bar P_0$ と仮定する。
+定理\ref{th:endpoint-P0}の証明と同じく両方の枝の熱帯化を射線にする層の吹き上げを行い、
+各端点が境界のただ一成分に載るようにする。上の非包含は狭義変換について保たれる。
+$y_i^{(p)}$ では $q$ 側の座標を使えるので、その境界成分の $(A,z_q,w_q)$ に関する付値は
+$(\alpha,1,0)$ である。実際、$z_q,w_q$ は $Q_0$ の外で単元であり、
+枝での位数は $1,0$ だからである。命題\ref{prop:twisted-chart}の開埋め込みの第二座標は
+\[
+ B'_q z_q^\alpha=z_q^{2n+\alpha}(R_p-R_q)
+ \quad\text{on } E_i^{(p)} .
+\]
+$R_p-R_q$ の極限は非零なので、$2n+\alpha<0$ なら正則性に反し、
+$2n+\alpha>0$ なら像が特異点 $m_0$ になって開埋め込みに反する。
+従って $\alpha=-2n$ であり、像は $A z_q^{2n}=z_q=w_q-h_n=0$ の直線の非零点を含む。
+同様に $y_{i'}^{(q)}$ から、$p$ 側の $\alpha=-2n$ の開埋め込みの像も
+対応する直線の非零点を含む。
+
+ここで $\Gamma$ の一方の端を固定し、$A=0,\ B=b$、$(p,q)\in\Gamma$ で
+その端に向かう曲線の芽を考える。$b\in\C$ は任意の定数とする。
+両方の捻った座標でその極限は
+\[
+ (A z_j^{2n}, B'_j z_j^{-2n},z_j,w_j)
+ \longrightarrow (0,b-\lim R_j,0,h_n),\qquad j=p,q .
+\]
+各開埋め込みの像は上の直線の空でない開集合を含むので、一般の $b$ について両方の極限が
+それぞれの像に入る。開埋め込みの逆を取ると同じ芽の二つの延長が得られ、
+分離性によりその端点は一致する。この点は両方の開集合にあり、境界のただ一成分に載る。
+その付値 $v$ について、$p$ 側から $v(p)=-1$、$q$ 側から $v(q)=-n$、
+両側から $v(A)=-2n$、$v(t)=-(n+1)$ となる。
+ところが $d=\deg\varphi\ge1$、$n\ge2$ なので
+\[
+ v(pq)=v(t-\varphi(A))=-2nd<-(n+1)
+\]
+となり矛盾する。よって二つの非包含は同時には起こらない。
 \end{proof}
 
 \begin{remark}\label{rem:endpoint-structure}
-定理\ref{th:endpoint-P0}第三項の状況で、$a=\ord_{D'}A$、$\tau=\ord_{D'}t$、$N=\tau-(\deg\varphi)a>0$、$G=\pi^N\varphi(A)/t$ とし、$r_i=m\ord_{D'}$ と書く。$y_i'$ の近くで次が成り立つ（論理点検のみ）。
+命題\ref{prop:endpoint-Q0}で選んだ共通の $j$ に対して $E_i=E_i^{(j)}$ と書き、
+その熱帯化を射線にするトロイダルな変更の後で命題を適用する。
+$E_i$ の端点を $y_i'$、そこを通るただ一つの境界成分を $D'$ とし、
+$a=\ord_{D'}A$、$\tau=\ord_{D'}t$、$N=\tau-(\deg\varphi)a>0$、
+$G=\pi^N\varphi(A)/t$、$r_i=m\ord_{D'}$ と書く。ここで $\pi$ は $D'$ の局所方程式である。
+$N>0$ は定理\ref{th:endpoint-P0}第二項の証明からいずれの側でも従う。$y_i'$ の近くでは次が成り立つ。
 \begin{enumerate}
 \item $G-\pi^N=-\pi^Npq/t$ の因子は $\bar P_0+\bar Q_0$ である。従って $\bar P_0\cup\bar Q_0=\{G=\pi^N\}$、$(\bar P_0\cup\bar Q_0)\cap D'=\bar D_u\cap D'$ である。
 \item $D_u$ 上 $\varphi(A)/t=c/t$ なので $(\bar P_0+\bar Q_0)|_{\bar D_u}=N\,D'|_{\bar D_u}$ であり、$(E_i\cdot(\bar P_0+\bar Q_0))_{y_i'}=mN=-(n+1)-(\deg\varphi)r_i(A)$ である。
-\item $r_i(p)=-1-(E_i\cdot\bar P_0)\le-2$、$r_i(q)=-n-(E_i\cdot\bar Q_0)\le-(n+1)$、$r_i(p)+r_i(q)=(\deg\varphi)\,r_i(A)$ である。
+\item $r_i(p)=-1-(E_i\cdot\bar P_0)_{y_i'}\le-2$、$r_i(q)=-n-(E_i\cdot\bar Q_0)_{y_i'}\le-(n+1)$、$r_i(p)+r_i(q)=(\deg\varphi)\,r_i(A)$ である。
 \end{enumerate}
-これらは互いに整合し、$y_i$ の近傍の情報だけからは矛盾が出ない。(S) の残りには大域的な入力（例えば $\bar P_0$ の $A\to\infty$ 側の構造、$P_0\simeq\{AB=F(0,q)\}\setminus\{\varphi(A)=0\}$）が要る。
+この議論だけでは $\varphi'(0)\ne0$ のときに $j=p$ と指定できるとは限らない。
 \end{remark}
+
+\begin{proposition}\label{prop:endpoint-balanced}
+注意\ref{rem:endpoint-structure}の状況では $r_i(q)\ne n r_i(p)$ である。
+\end{proposition}
+\begin{proof}
+$v=\ord_{D'}$ とし、$v(p)=-b,\ v(q)=-nb$、$b>0$ と仮定する。
+$d=\deg\varphi$ として $v(A)=-a$ と書くと $da=(n+1)b$、$v(t)>-da$ である。
+$v$ は $(A,p,t)$ の単項付値なので、$q=(t-\varphi(A))/p$ の初項は $-\varphi_d A^d/p$ で、
+$q-h(p)$ の二つの初項は打ち消し合わない。従って $v(B)=-2nb+a<0$ となる。
+
+$R=\C[U]$ とし、初項も同じ文字で書くと
+\[
+ \operatorname{gr}_v R=S[t,t^{-1}],\qquad
+ S=\C[A,B,p,q]/(pq+\varphi_d A^d,\ AB+(q-h_np^n)^2).
+\]
+実際、右辺は $A$ を逆にすれば整域で、$A=0$ では $p=q=0$ となるため、
+二式の完全交叉には $A$ に支えられる成分も埋め込み素イデアルもない。
+よって $A$ を逆にした環に単射であり、さらに初項の環への写像も
+$A,p,t$ の初項の代数的独立性から単射である。
+任意の $R$ の元は $AB$ を $F(p,q)$ に、$pq$ を $t-\varphi(A)$ に繰り返し置き換えて、
+$AB$ にも $pq$ にも割り切れない単項式の $\C[t,t^{-1}]$ 線形結合に書ける。
+これらは右辺でも基底である（$B,p,q,A$ の順の辞書式順序で先頭単項式 $AB,pq$ は互いに素）。
+従ってこの展開の最低付値部分に打ち消しはなく、上式が従う。
+
+$y=y_i'$ の近くで $D'$ の方程式を $\pi$ とする。$y$ を通る境界は $D'$ だけなので
+$\pi^{-v(f)}f$ は全ての非零 $f\in R$ について $y$ で正則である。
+$f=A,p,q$ ならこれは $y$ で消える。順に $\bar D_u,\bar P_0,\bar Q_0$ が $y$ を通るためである。
+$f=B$ でも、$B$ は $E_i$ 上の端で有限の極限を持ち $v(B)<0$ だから同様である。
+他方 $\pi^{-v(t)}t$ は単元である。
+
+$T=-v(t)>0$ と置く。零次部分 $R_0=(\operatorname{gr}_v R)_0$ は
+$t=1$ と置くことにより $S^{\mu_T}$ と同一視できる。作用の重みは各変数の付値を $T$ で割った剰余である。
+$R_0$ は留数により $\mathcal O_{D',y}$ に単射で入り、$y$ は $\operatorname{Spec} S$ の原点の像 $o$ に写る。
+ここで
+\[
+ (R_0)_o=\mathcal O_{D',y}
+\]
+が成り立つ。実際、非常に豊富な因子を $\operatorname{Pic}(U)=0$ により境界上に台を持つ形に書き、
+$D'$ の係数を $l$ とする。切断は $f\in R$ で表され、$v(f)\ge-l$ となる。
+$y$ で消えない切断 $f_0$ は $v(f_0)=-l$ で、その初項には $t$ の冪 $t^k$ が必要である。
+従って任意の切断の比 $f/f_0$ の $D'$ への制限は $v(f)>-l$ なら零であり、
+等号なら $ft^{-k}$ と $f_0t^{-k}$ の零次の初項の比である。分母は $o$ で消えない。
+これらの比が射影埋め込みのアフィン座標を与えるから局所環の等式を得る。
+
+しかし $\operatorname{Spec} S$ は $A=p=q=0$ の直線の一般の閉点で横断的に二枝を持つ。
+$B\ne0$ で $A$ を消去すると方程式は
+\[
+ pq+\varphi_d(-1/B)^d(q-h_np^n)^{2d}=0 .
+\]
+横断面の二次部は $d>1$ なら $pq$、$d=1$ なら $q(p-\varphi_1 q/B)$ である。
+その二つの接方向のうち $q=0$ は対角作用をする安定化群に保たれるので、もう一方も保たれる。
+従って有限群の商の正規化でもこの直線の一般の点の上には二点がある。
+実際、正規化に群作用が持ち上がり、その商は正規で元の商への有限双有理射を持つ。
+一般の点の上の二点は安定化群の異なる軌道を与える。
+非正規 locus は閉なので $o$ でも商は正規でなく、滑らかな $D'$ の局所環との等式に矛盾する。
+\end{proof}
 
 \subsection{射影性の役割：Moishezon なコンパクト化}
 (S) が射影性（あるいはスキームであること）の問題であることを確かめる。
@@ -645,8 +791,8 @@ $\lambda_\rho$ の像 $\Xi$ に縮める。ここで $e_1\equiv e_2$（既約な
 厳密な $Y$ があるとき、$(Y_0,B_0)$ の lc place で中心が $m_0$ を含むものは $D$ だけなので、両側のトロイダルな変更で境界成分を一致させると、両者は射影的な模型の間の $(K+B)$ に関する対数的フロップの列で結ばれる（命題\ref{prop:flop-sequence}）
 （\cite{KawamataFlops} は klt の極小模型について、dlt の場合はクレパントな吹き上げも許すと述べる）。各段の端射線 $R$ では $(K+B)\cdot R=0$ なので $K\cdot R=-B\cdot R$ である。
 $B\cdot R>0$ なら $K$ 負の小さな収縮で、分解的 Gorenstein 端末的な模型には存在しない（\cite{Cutkosky}）。$B\cdot R=0$ なら $K$ フロップで、端末的な三次元多様体の特異点の解析型を保つ（\cite{KollarFlops}）。
-従って全ての段が $B\cdot R\ge0$ なら $Y_0$ の cA 点が $Y$ に残り矛盾する。(S) の残る障害は、境界の中の曲線で $B\cdot R<0$ となる段（$K$ 反フリップ）であり、
-これは (R) について研究ノートに記録した障害と同じ型である。
+従って全ての段が $B\cdot R\ge0$ なら $Y_0$ の cA 点が $Y$ に残り矛盾する。従ってこの方法で問題となるのは $B\cdot R<0$ の段である。
+定理\ref{th:no-III}の証明ではこの分解を必要としない。
 \end{remark}
 
 \subsection{(III) の同型}
@@ -690,7 +836,7 @@ $U^{\mathrm{III}}(\varphi;\gamma,h)\simeq U^{\mathrm{III}}(\varphi';\gamma',h')$
  \gamma'=\mu\gamma,\qquad h'(x)=\lambda\mu\,h(\mu x)+\tfrac{\lambda-1}{2}(x-\mu\gamma),\qquad \varphi'(u)=\lambda\varphi(\nu u)
 \]
 となることは同値である。従って $\deg h=n$、$\deg\varphi=d$ の (III) の同型類は $n+d+2$ 次元の族を位数四の群 $\{\pm1\}^2$ で割ったものであり、
-これは (III) が厳密かどうか（予想 (S)）によらない。
+これは射影 SNC 模型を要求しない抽象開多様体の同型分類である。
 \end{theorem}
 \begin{proof}
 十分性。$G_0$ の自己同型 $(P,Q)\mapsto(-P,-Q)$ は $p,q$ を $-\hat p,-\hat q$ に移す。ここで $\hat p=P+Q-\gamma$、$\hat q=P-h(-\hat p)$ で、
@@ -748,7 +894,7 @@ $c=-\lambda S/\varphi_d$、$\varphi'_d\nu^d=\lambda S^2/\varphi_d$ であり、$
 
 \begin{corollary}\label{cor:polyrow-III-distinct}
 (III) の開部分は定理\ref{th:polyrow-standard}の (I)、(II) のどれとも、厳密な直線型 $U_{i,\beta}$（命題\ref{prop:line-iso}）とも同型でない。
-従って $\Gamma$ が標準の多項式グラフの列の開部分は、厳密性が未決定の (III) も含めて同型まで分類された
+従って $\Gamma$ が標準の多項式グラフの列の開部分は、厳密でない (III) も含めて同型まで分類された
 （(I) は命題\ref{prop:ad-family-iso}と定理\ref{th:class}、(II) は定理\ref{th:polyrow-II-iso}、(III) は定理\ref{th:polyrow-III-iso}）。
 \end{corollary}
 \begin{proof}
@@ -762,9 +908,8 @@ $\epsilon=1$ は起こらず、$\epsilon=-1$ なら $C_x$ の $t=0$ の上の点
 \begin{remark}\label{rem:polyrow-III-iso}
 \begin{enumerate}
 \item (II) の群 $\mathcal G$ と違い、$p,q$ の交換に当たる逆数の場合（定理\ref{th:polyrow-II-iso}の (B)）は起こらない。$\tau$ についての次数が $p$ で一、$q$ で $n\ge2$ と非対称なためである。
-\item 定理\ref{th:polyrow-III-iso}と系\ref{cor:polyrow-III-distinct}は無条件である。(S) が偽で (III) の一部が厳密になる場合も、
-厳密なもの（$\varphi$ の非零根の単純性が必要、定理\ref{th:polyrow-strict}）の同型類はこの族の中で決まり、定理\ref{th:complete}の他の項目と同型でない。
-(III) から直線を除いた開部分は予想 (R) のもとでは現れない（系\ref{cor:four-conjectures}）が、無条件には調べていない。
+\item 定理\ref{th:polyrow-III-iso}と系\ref{cor:polyrow-III-distinct}は無条件である。定理\ref{th:no-III}は
+(III) から有限個の単元値の上でさらに余次元二の集合を除いても適用される。
 \item 計算による確認：\texttt{scripts/check\_local.py} で $Q=(S-\Theta)^2-\Delta$、十分性の二つの生成元の作用（$n=2,3,4$）、
 および定数の $(\mu,\lambda)$ についての第三段の方程式の解がちょうど $\{\pm1\}^2$ であること（乱数の $(\gamma,h)$、$n=2,3$）を確かめた。定数でない倍率の排除は手計算による。
 \end{enumerate}

@@ -1,14 +1,14 @@
 % !TeX root = ../sl2-logcy.tex
 \section{二列の表示が定める \texorpdfstring{$\mathbb G_a$}{Ga} 作用}\label{sec:gaaction}
 第\ref{sec:bundle-rows}節の束型で用いた $\mathbb G_a$ 作用は、実は全ての二列の表示に付随する。
-これにより実現した族は $G$ の一次の局所冪零導分の共役類で区別され、残る二列の分類は
+これにより表示を固定して一次の局所冪零導分に共役となる場合が分かり、残る二列の分類は
 $G$ 上の局所冪零導分の問題として述べ直せる。記号は第\ref{sec:axes}節に従う。
 
 \begin{proposition}\label{prop:canonical-ga}
 \begin{enumerate}
 \item $V_{P,Q}$ 上に次の $\mathbb G_a$ 作用がある。
 \[
- s\cdot t=t+sxu,\qquad s\cdot X=X+\frac{P(t+sxu,u)-P(t,u)}{x},\qquad s\cdot W=W+\frac{Q(t+sxu,x)-Q(t,x)}{u}.
+ \begin{aligned}s\cdot t&=t+sxu,\qquad s\cdot X=X+\frac{P(t+sxu,u)-P(t,u)}{x},\\ s\cdot W&=W+\frac{Q(t+sxu,x)-Q(t,x)}{u}.\end{aligned}
 \]
 $U\subset G$ なら、その導分 $\delta_U$ は $G$ の局所冪零導分に延び、$\delta_U(x)=\delta_U(u)=0$、$\delta_U(t)=xu$ を満たす。
 \item $E$ の外での固定点は、$C_x\to\Gm$（$u$ による射影）と $C_u\to\Gm$（$x$ による射影）の分岐点の上の直線である。
@@ -55,9 +55,10 @@ $\delta_c$ の零点は $A=0$、$P=Q$ で、$PQ=1$ から主張を得る。
 
 \begin{theorem}\label{th:standard-lnd}
 $U\subset G$ を二列の $A$ 型の厳密な開部分とし、$u|_{C_x}$、$x|_{C_u}$ は定数でないとする。
-$\delta_U$ が $\operatorname{Aut}(G)$ の中で $\delta_0$ の定数倍に共役であることと、
-$U$ のアフィン化が命題\ref{prop:ad-family}の $U_{D,B}$、または定理\ref{th:polyrow-standard}の (I) で $\gamma\ne0$ のもの
-（すなわち式\eqref{eq:family}の族）に同型であることは同値である。
+$\delta_U$ が $\operatorname{Aut}(G)$ の中で $\delta_0$ の定数倍に共役ならば、
+$U$ のアフィン化は命題\ref{prop:ad-family}の $U_{D,B}$ または
+定理\ref{th:polyrow-standard}の (I) で $\gamma\ne0$ のものに同型である。
+逆にこれらの族の下記の標準表示では導分は $\delta_0$ 型である。
 \end{theorem}
 \begin{proof}
 逆向き。$U_{D,B}$ では $x=a$、$u=b$ で、$\delta(c)=a$、$\delta(d)=b$ が $\delta_0$ である。
@@ -85,7 +86,7 @@ $C_x$ がグラフなので定理\ref{th:polyrow-standard}の (I) で $\gamma\ne
 \end{proof}
 
 \begin{proposition}\label{prop:conjugation-lnd}
-定理\ref{th:polyrow-standard}の (II)、(III) の $\delta_U$ は $\delta_c$ である。従ってこれらは $\delta_0$ 型の (I) や $U_{D,B}$ とは
+定理\ref{th:polyrow-standard}の (II)、(III) の $\delta_U$ は $\delta_c$ である。従ってこれらの表示は $\delta_0$ 型の (I) や $U_{D,B}$ の標準表示とは
 $\delta_U$ の型で区別される。(II)(III) は $q=P+h(p)$、$p=P+Q+\gamma$ の形にまとめられ、(II) は $\deg h=1$、(III) は $\deg h\ge2$ である。
 \end{proposition}
 \begin{proof}
@@ -128,12 +129,13 @@ $\deg H\le1$ で $a\in\{0,-1\}$ または $H$ が定数なら、同定理の証�
 \end{proof}
 
 \begin{corollary}\label{cor:linear-lnd}
-定理\ref{th:standard-lnd}の仮定のもとで、$\delta_U$ が一次の局所冪零導分の定数倍に共役であることと、
-$U$ の二列の表示が、$\Gamma$ が標準双曲線と同値な多項式グラフの列の表示（定理\ref{th:polyrow-standard}）であることは同値である。
+定理\ref{th:standard-lnd}の仮定のもとで、$\delta_U$ が一次の導分に共役ならば、
+その表示は列の順序と定数倍を除き、標準双曲線から得た多項式グラフの列を持つ。
+逆に定理\ref{th:polyrow-standard}に掲げた向きの $(p,A)$ で導分は一次に共役である。
 \end{corollary}
 \begin{proof}
-定理\ref{th:standard-lnd}、\ref{th:conjugation-lnd}と命題\ref{prop:conjugation-lnd}、および定理\ref{th:polyrow-standard}の
-(I) の導分が $\delta_0$ 型であること（定理\ref{th:standard-lnd}の証明の逆向き）による。$U_{D,B}$ は (I) の $\gamma=0$ である。
+順向きは定理\ref{th:standard-lnd}の証明と定理\ref{th:conjugation-lnd}、
+逆向きは定理\ref{th:standard-lnd}と命題\ref{prop:conjugation-lnd}による。
 \end{proof}
 
 \subsection{直線型の作用}
@@ -167,15 +169,59 @@ $t/x$ と $X/\alpha$ の差は $\beta(u)/(x\alpha(u))$ である。$(x,u)=(1)$ �
 共役は核の同型、従って $\A^2$ の自己同型を通じてこれらの閉包を対応させるので矛盾する。
 \end{proof}
 
-\begin{conjecture}[二列の線形化予想]\label{conj:ga-linear}
-$G$ の二列の $A$ 型の厳密な開部分の表示について、$\delta_U^\flat$ は一次の局所冪零導分の定数倍に共役である。
+\subsection{表示を選ぶ必要性}
+\begin{proposition}[表示の交換と非線形な作用]\label{prop:ga-mutation}
+同一の二列の厳密なアフィン開部分で、一方の表示の導分が $\delta_0$ 型であり、
+他方の表示の原始導分が一次の導分のどの定数倍にも共役でない例がある。
+後者の固定直線の本数は任意の三以上の整数に取れる。
+\end{proposition}
+\begin{proof}
+$m\ge2$ とし、$G_0=\{AB=PQ-1\}$ 上で
+\[
+ t=P(Q+P^m)+1+A^2,\qquad U=\{t\ne0\}
+\]
+と置く。$(a,b,c,d)=(P,A,B,Q)$ とすれば命題\ref{prop:ad-family}が適用できる。
+実際 $1+A^2$ と $2+P^{m+1}$ は単根のみを持つ。表示 $(x,u)=(P,A)$
+の導分は $Q\mapsto A,\ B\mapsto P$ で、$\delta_0$ 型である。
+
+次に $p=Q+P^m,\ q=P$ と置くと
+\[
+ AB=q(p-q^m)-1,\qquad t=pq+1+A^2
+\]
+であり、定理\ref{th:polyrow}により $(x,u)=(p,A)$ も二列の表示となる。
+これは $P$ と $(t-1-A^2)/P$ の交換である。$\Gamma$ は標準双曲線と同値で、
+$A=0$ の列は $\tau=P\in\Gm$ を用いて
+$x=\tau^{-1}+\tau^m\ne0,\ t=2+\tau^{m+1}$ と書ける。両列の座標は定数でない。
+この表示の導分は
+\[
+ \delta A=0,\quad \delta P=A,\quad
+ \delta Q=-mAP^{m-1},\quad \delta B=Q-mP^m
+\]
+である。実際これは $AB-PQ+1$ を保つ三角導分であり、$\delta p=0$、
+$\delta t=pA$ を満たす。固定点集合は
+\[
+ A=0,\qquad Q=mP^m,\qquad mP^{m+1}=1
+\]
+で定まり、互いに交わらない $m+1$ 本の $B$ 直線からなる。従って固定因子はなく
+$\delta^\flat=\delta$ と取れる。補題\ref{lem:linear-lnd}の二つの型の固定直線の本数は
+零または二なので結論が従う。
+\end{proof}
+
+同じ例で $x=u=0$ の集合は最初の表示では空で、交換後には $P^{m+1}=-1$ の各根に対応する
+$m+1$ 本の直線である。従って定理\ref{th:polyrow-standard}で $p,q$ の交換を使うとき、
+$E$ の成分数も導分の共役類も、交換後の表示について改めて読む必要がある。
+
+
+\begin{conjecture}[二列の表示の存在]\label{conj:ga-linear}
+二列の $A$ 型の厳密な開部分には、原始導分 $\delta_U^\flat$ が一次の局所冪零導分に共役となる
+表示が少なくとも一つある。さらに $U\ne X$ のときには
+$X\setminus U=E(x,u)$ かつ両列が (E) を満たすようにこの表示を選べる。
 \end{conjecture}
-予想\ref{conj:ga-linear}のもとでは、系\ref{cor:linear-lnd}により、列が定数でない二列の開部分は全て $\Gamma$ が標準の
-多項式グラフの列の表示を持ち、定理\ref{th:polyrow-standard}の (I)(II)(III) で尽くされる。
-列が定数の場合は命題\ref{prop:line-lnd}により $\deg_tP=1$ の直線型（定理\ref{th:line-row}）に限られる。
-二つの列がともに定数になることはない（端の総数が四以上なので）。
-予想は、束型で長さ二以上の $X_*$ などの非実現も含む（それらの $\delta_U$ は自由で、$\delta_0$ に共役でない）。
-$\delta_U$ の固定点集合は直線の和（余次元二）であり、核の元の倍 $f\delta_0$ のような因子的な固定点集合を持つ導分は現れない。
+非アフィンの場合の二つの条件だけは定理\ref{th:removal-ends}で証明済みであり、
+線形化と同時に満たせるかが問題である。列の座標がともに非定数なら
+系\ref{cor:linear-lnd}、定数の列があれば命題\ref{prop:line-lnd}が使える。
+二つの列の座標がともに定数になることはない（端の総数による）。
+個々の表示で非線形な作用が見つかっても、その開部分の非実現は従わない。
 
 \begin{remark}\label{rem:gaaction}
 \begin{enumerate}
@@ -183,8 +229,8 @@ $\delta_U$ の固定点集合は直線の和（余次元二）であり、核の
 実際、逆にそのような組があれば $t/(xu)$ は $xu\ne0$ での切片なので $G_{xu\ne0}\simeq\Gm^2\times\A^1_t$ となり、定理\ref{th:axes}と同じ形の表示が得られる。
 従って二列の場合の分類は、この形の組の $\operatorname{Aut}(G)$ による分類に帰着する。
 \item 一次の導分の二つの類はそれぞれ定理\ref{th:polyrow-standard}の (I) と (II)(III) に対応する。
-束型で長さ二以上のもの（$X_*$ など）、$V_1$、二項式の (I)(II) は一次でない導分を与えるはずの候補である。
+束型で長さ二以上のもの（$X_*$ など）、$V_1$、二項式の (I)(II) は指定した表示では一次でない導分を与える候補である。
 $\C^3$ では一次に共役でない局所冪零導分（Bass の例）が知られており、$G$ でも核の元の倍 $f\delta_0$ などは一次でない。
-\item (III) の厳密性（第\ref{sec:local}節）は、$\delta_c$ 型の組のうち $\deg h\ge2$ のものが厳密かという問題である。
+\item $\delta_c$ 型の正規形で $\deg h\ge2$ のものは定理\ref{th:no-III}により非厳密である。
 \end{enumerate}
 \end{remark}

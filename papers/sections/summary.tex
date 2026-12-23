@@ -19,96 +19,94 @@ $U\subset G$ を厳密な log CY 開部分とし、$\ell$ を定数を除いた�
 \item 一列：$G\simeq G_F$ で、厳密性は条件 (i)(ii)、同型は定理\ref{th:one-row-iso}。
 $\Gamma$ が標準双曲線と同値なら定理\ref{th:standard}の (I)(II) と命題\ref{prop:standard-iso}で分類される。
 \item 二列：$G\setminus E\simeq V_{P,Q}$ で、$P,Q$ は定理\ref{th:punctures}と補題\ref{lem:wt}を満たす（定理\ref{th:axes}）。
-厳密性は定理\ref{th:criterion}の条件 (E) で十分である。$G$ の中に実現して同型まで分類した族は、
+$U\ne X$ なら、交換により $X\setminus U=E(x,u)$ かつ両列が (E) を満たす表示が取れ、逆も成り立つ
+（定理\ref{th:removal-presentation}、\ref{th:removal-ends}）。
+この場合は定理\ref{th:nonaffine-two}の三系列に限られ、
+特に除去する直線は高々二本である。三系列は互いに交わらず、同型判定は
+定理\ref{th:nonaffine-iso}で与えられる。後二系列の実現はそれぞれ
+$X_*\simeq G$、$V_1\simeq G$ と同値である（系\ref{cor:nonaffine-realization}）。
+標準双曲線から来る多項式グラフの列の (III) は排除される（定理\ref{th:no-III}）。$G$ の中に実現して同型まで分類した族は、
 $U_{D,B}$（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）、式\eqref{eq:family}の族（定理\ref{th:class}）、
 直線型の一次の場合（定理\ref{th:line-row}、命題\ref{prop:line-iso}）、
 多項式グラフの列で $\Gamma$ が標準の (I)(II)（定理\ref{th:polyrow-standard}、\ref{th:polyrow-II-iso}）、
 二項式の第二行（定理\ref{th:binomial}）である。
 \end{enumerate}
 \item $\ell=1$、輪型で $D_r$（$r\ge5$）：実例は知られていない。実現すれば定理\ref{th:remaining}、\ref{th:logslope}の条件を満たし、
-命題\ref{prop:bounded}の有界な表示を持つ。
+衝突点は $s=0$ に限られる（定理\ref{prop:special-cost}）。
+従って命題\ref{prop:bounded}の有界な表示が開部分全体に適用できる。
 \item $\ell=1$、輪型で $E$ 型：実例は知られていない。同型の候補は有限個である（定理\ref{th:finite-main}）。
 \end{enumerate}
 \end{theorem}
 
 \subsection{未解決の部分の帰着先}
-残る問題は次の三種類に整理される。
+完全分類のための十分な仮定を次の三つに整理する。
 \begin{description}
-\item[(L) 線形化] $G$ 上の簡約群の作用の線形化問題。
-\begin{itemize}
-\item (L$_{\Gm}$)：商が $\A^2$ で固定点集合が曲線の $\Gm$ 作用は線形化できる。これは予想\ref{conj:hyperbola}と同値である。
-特に $X_*\not\simeq G$ を含み、これは Dubouloz--Finston の異種球面の問題として文献上も未解決である。
-\item (L$_{\mu_2}$)：商が $\A^3$ の対合は $O_4$ の元に共役である（系\ref{cor:V1}）。
-\item (L$_{\mathbb G_a}$)：二列の表示の $\mathbb G_a$ 作用の原始部分 $\delta_U^\flat$ は一次である（予想\ref{conj:ga-linear}）。
-\end{itemize}
-\item[(S) 二列の厳密性] 条件 (E) の後半（同じベクトルの端の値が異なること）は必要か。
-\item[(N) 高階数] $D_r$（$r\ge5$）と $E$ 型の開部分は存在しないか。
-定理\ref{th:quadratic-no-high}により次数二以下は排除され、
-次数三以上では定理\ref{th:infinity-degree}の閾値および射影ファイバーの特異点の条件が必要となる。
-\item[(R) 直線の除去] 二列の場合に除ける曲線は $E$ の全体に限るか（予想\ref{conj:removal}）。
+\item[(L)] $G_F\simeq G$ なら $\Gamma=(F=0)\simeq\Gm$ が標準双曲線と同値である
+（予想\ref{conj:hyperbola}）。商が $\A^2$ で固定点集合が曲線である $\Gm$ 作用の線形化に対応する。
+\item[(P)] 二列の場合、ある表示で多項式グラフの列を持つか、$\deg_t P=1$ の直線型となる。
+$U\ne X$ の場合はさらに同じ表示で $X\setminus U=E(x,u)$ かつ両列が (E) を満たす。
+\item[(N)] $D_r$（$r\ge5$）と $E$ 型の開部分は存在しない。
+反例があれば、定理\ref{th:cubic-no-high}によりどの座標でも次数四以上で、
+定理\ref{th:infinity-degree}の閾値および射影ファイバーの特異点の条件を満たす。
 \end{description}
 
 \begin{theorem}\label{th:conditional}
 \begin{enumerate}
-\item (L$_{\Gm}$) のもとで、一列の厳密な開部分は定理\ref{th:standard}の (I)(II) で尽くされる（系\ref{cor:hyperbola}）。
-二列で一つの列の上の単元が座標の多項式なら、$U$ は定理\ref{th:polyrow-standard}の (I)(II)(III) のいずれかである。
-束型で $\min(e,f)\le1$、長さ二以上のものと、二項式の第三行は実現しない。
-\item (L$_{\mu_2}$) のもとで、二項式の第一行は実現しない。
-\item (L$_{\mathbb G_a}$) のもとで、二列の開部分のアフィン化は定理\ref{th:polyrow-standard}の (I)(II)(III) と $\deg_tP=1$ の直線型で尽くされる
-（系\ref{cor:linear-lnd}、命題\ref{prop:line-lnd}）。これらは (III) も含めて全て同型まで分類されている
-（命題\ref{prop:ad-family-iso}、定理\ref{th:class}、\ref{th:polyrow-II-iso}、\ref{th:polyrow-III-iso}、命題\ref{prop:line-iso}、系\ref{cor:polyrow-III-distinct}）。
-(L$_{\mathbb G_a}$) と (S) のもとでは (III) が除かれる。
-$V_1$ と二項式の (I)(II)、束型の長さ二以上も (L$_{\mathbb G_a}$) により除かれる。
-\item (S) のもとで、定理\ref{th:polyrow-standard}の (III) は厳密でない。
-\item (N) のもとで、輪型の分類は $A$ 型と $D_4$ 型で尽くされる。
+\item (L) のもとで、一列の厳密な開部分は定理\ref{th:standard}の (I)(II) とその直線除去で尽くされる。
+\item 予想\ref{conj:ga-linear}ならば (P) である。アフィン化の分類に限れば
+この予想のもとで二列には (L) を要しない。
+\item (L) と (P) のもとで、二列の非アフィンな開部分は式\eqref{eq:family}の
+$c\ne0$ の $X^\circ$ に限られる。
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-第一項は系\ref{cor:hyperbola}、系\ref{cor:polyrow-reduction}、定理\ref{th:bundle-rows}、系\ref{cor:xstar}による。
-第二項は系\ref{cor:V1}である。第三項は (III) の第二列の両端が同じベクトルと値を持つことによる（定理\ref{th:polyrow-standard}の証明）。
-第四項は定理\ref{th:recognition}の三分類による。
+第一項は系\ref{cor:hyperbola}と定理\ref{th:axis}である。
+第二項は系\ref{cor:linear-lnd}、命題\ref{prop:line-lnd}による。
+ここで適用するのは一つの表示についての線形化である。全ての表示についての主張には
+命題\ref{prop:ga-mutation}の反例がある。
+
+第三項。除去と両立する表示を選ぶ。直線型では $E$ が空なので、定理\ref{th:polyrow}の
+$(p,A)$ の表示になり、(L) により $\Gamma$ は標準である。
+$E\cap X\ne\varnothing$ だから $\varphi_0\ne0$ である。
+$\Gamma$ 上の $p=0$ の各点は全て $t=\varphi_0$ にあり、ベクトルは $(\ord p,0)$ だから、
+(E) により $p$ は $\Gamma$ 上ただ一つの単純零点を持つ。
+定理\ref{th:polyrow-standard}では $p,q$ の交換を許したので、両方の向きを調べる。
+(III) は定理\ref{th:no-III}により生じない。(II) はどちらも $\tau=0,\infty$ に単純極を持ち、
+零点の総次数は二である。(I) の $P+\gamma$ なら $\gamma\ne0$ が必要である。
+もう一方の $Q+H(P)$ なら $\tau^{-1}+H(\tau)$ だから $H$ が非零定数の場合だけが残る。
+この場合は $P,Q$ も交換すれば初めの向きに戻る。従って除去されるのは
+(I) の $\gamma\ne0$ の表示での一本であり、定理\ref{th:polyrow-standard}第二項の座標変換で
+式\eqref{eq:family}の $X^\circ$ となる。
 \end{proof}
 
 \begin{theorem}[条件付きの完全分類]\label{th:complete}
-(L$_{\Gm}$)、(L$_{\mathbb G_a}$)、(S)、(N)、(R) を仮定する。$G$ の厳密な log CY 開部分は、同型を除いて次の族で尽くされ、
+(L)、(P)、(N) を仮定する。$G$ の厳密な log CY 開部分は、同型を除いて次の族で尽くされ、
 各族の中の同型は括弧内の結果で決まる。異なる項目の族は互いに同型でない。第六項の族の重なりは命題\ref{prop:ad-family}と命題\ref{prop:line-row-types}の各第三項に記した。
 \begin{enumerate}
 \item $\ell=3$：$\Gm^3$。$\ell=2$：定理\ref{th:conic}の $W_F$（判別曲線）。
 \item $\ell=1$、楕円型：定理\ref{th:ell-main}の七次元族（直交変換）。
 \item $\ell=1$、$D_4$ 型：定理\ref{th:all-fricke}の五次元族（定理\ref{th:fricke}）。
 \item $\ell=1$、$A$ 型、一般点上で $\Gm^2$：定理\ref{th:reducible}の第一項（二つの可約値の比）。
-\item $\ell=1$、$A$ 型、一列：定理\ref{th:standard}の (I)(II) とその直線除去（命題\ref{prop:standard-iso}、定理\ref{th:axis}）。
+\item $\ell=1$、$A$ 型、一列：定理\ref{th:standard}の (I)(II) とその直線除去（定理\ref{th:one-row-iso}、命題\ref{prop:standard-iso}、定理\ref{th:axis}）。
 \item $\ell=1$、$A$ 型、二列：命題\ref{prop:ad-family}の $U_{D,B}$（命題\ref{prop:ad-family-iso}）、式\eqref{eq:family}の $X$ と $c\ne0$ の $X^\circ$（定理\ref{th:class}）、
 定理\ref{th:polyrow-standard}の (II)（定理\ref{th:polyrow-II-iso}）、$\deg_tP=1$ の直線型（命題\ref{prop:line-iso}、命題\ref{prop:line-row-types}）。
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-定理\ref{th:summary}と定理\ref{th:conditional}による。二列の場合、(L$_{\mathbb G_a}$) によりアフィン化は (I)(II)(III) と一次の直線型であり、
-(S) により (III) が除かれる。(I) は $\gamma=0$ が $U_{D,B}$、$\gamma\ne0$ が式\eqref{eq:family}の族である（定理\ref{th:polyrow-standard}の第二項）。
-直線型で $i=0$ または $\deg\beta\le i+1$ のものは式\eqref{eq:family}に含まれる（命題\ref{prop:line-row-types}の第三項）。
-(R) と注意\ref{rem:criterion}の第四項により、直線を除いた開部分は式\eqref{eq:family}の $c\ne0$ の $X^\circ$ に限る。
-異なる項目の間の同型は、単元の階数と一般ファイバーの型（定理\ref{th:structure}、\ref{th:recognition}）で排除される。
+定理\ref{th:summary}と定理\ref{th:conditional}により、二列のアフィンな場合だけを確かめればよい。
+(P) の表示で多項式グラフの列があれば、(L) と系\ref{cor:polyrow-reduction}により
+定理\ref{th:polyrow-standard}の正規形を持つ。定理\ref{th:no-III}で (III) が除かれ、
+(I) の $\gamma=0$ は $U_{D,B}$、$\gamma\ne0$ は式\eqref{eq:family}の族となる。
+直線型で $i=0$ または $\deg\beta\le i+1$ のものは式\eqref{eq:family}に含まれる
+（命題\ref{prop:line-row-types}の第三項）。異なる項目は単元階数、一般ファイバーの型および
+その幾何的単元階数で区別される（定理\ref{th:structure}、\ref{th:recognition}）。
 \end{proof}
 
 \begin{remark}\label{rem:summary}
-\begin{enumerate}
-\item 五つの仮定のうち (L$_{\Gm}$) は文献上も未解決の $X_*\not\simeq G$ を含む（第\ref{sec:standard}節）。
-(L$_{\Gm}$) と (L$_{\mathbb G_a}$) は $G$ 上の一次元群の作用の線形化問題であり、(S) と (R) は局所的な射影性の問題（定理\ref{th:local-flop}、命題\ref{prop:removal-flop}、\ref{prop:removal-discrepancy}）、
-(N) は第30--41節の評価の延長であり、$E$ 型については格子とモノドロミーの制約だけでは足りないことを計算で確かめた（注意\ref{rem:etype-lattice}）。$V_1$ は (L$_{\mathbb G_a}$) と (L$_{\mu_2}$) の両方から除かれる。
-\item 無条件の結果のうち、第42–50節は第43節の Jung--van der Kulk の議論、
-第\ref{sec:necessity}節の巻き数、Bisi--Furter--Lamy の線形化定理、Kollár--森の双有理幾何の標準的な結果に依存する。
-\item (S) を仮定しない場合の分類は系\ref{cor:four-conjectures}で述べる。分類における (S) の役割は「(III) の族が厳密なものを含むか」という一つの問題に帰着しており、
-それはさらに射影的な模型を結ぶフリップの列の中の $K$ 反フリップの問題に帰着している（命題\ref{prop:moishezon}、\ref{prop:flop-sequence}、注意\ref{rem:mmp-route}）。
-\end{enumerate}
+(L) は $X_*\not\simeq G$ を含む（第\ref{sec:standard}節）。
+(P) は表示を見つける問題であり、特定の表示での作用の非線形性からは判定できない。
+(N) の $E$ 型では格子とモノドロミーの既出の制約だけでは足りない（注意\ref{rem:etype-lattice}）。
+非アフィン部分には別の帰着もある。定理\ref{th:nonaffine-two}と系\ref{cor:hyperbola}から、
+(L) の下では $V_1\not\simeq G$ を示せば (P) をアフィンの場合だけに弱められる。
+これら三仮定の必要性や独立性は主張しない。
 \end{remark}
-
-\begin{corollary}\label{cor:four-conjectures}
-(L$_{\Gm}$)、(L$_{\mathbb G_a}$)、(N)、(R) を仮定する。$G$ の厳密な log CY 開部分は、定理\ref{th:complete}の族と、定理\ref{th:polyrow-standard}の (III) のうち厳密なもので尽くされる。
-後者の同型類は定理\ref{th:polyrow-III-iso}の族の中で決まり、前者のどれとも同型でない。(S) は後者が空であることを主張する（定理\ref{th:conditional}の第四項）。
-\end{corollary}
-\begin{proof}
-定理\ref{th:complete}の証明で (S) を使うのは、(L$_{\mathbb G_a}$) で得た二列のアフィン化 (I)(II)(III)、一次の直線型のうち (III) を除く所だけである。
-(R) は直線を除いた開部分が $X^\circ$ で条件 (E) を満たすことを含むので、(E) の後半を破る (III) のアフィン化からは直線を除いた開部分は現れない（注意\ref{rem:criterion}の第四項）。
-従って加わるのは (III) 自身のうち厳密なものだけである。これは系\ref{cor:polyrow-III-distinct}により (I)(II) と直線型のどれとも同型でなく、
-式\eqref{eq:family}の $X^\circ$ とはアフィン性で区別される。他の項目とは定理\ref{th:complete}の証明と同じく単元の階数と一般ファイバーの型で区別される。
-\end{proof}

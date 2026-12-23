@@ -7,7 +7,7 @@
 \item $t|_{C_x}$ が $u$ の多項式なら、周囲は第\ref{sec:reducible}節と同じ形の $G_F=\{AB=F(p,q)\}$ になり、
 単元は $pq+\varphi(A)$ となる（定理\ref{th:polyrow}）。従って実現問題は双曲線予想に帰着する。
 \item $\Gamma$ が標準双曲線なら、第\ref{sec:standard}節の Jung--van der Kulk の議論がそのまま使え、
-正規形 (I)、(II) と未決定の系列 (III) が得られる（定理\ref{th:polyrow-standard}）。
+正規形 (I)、(II) と、射影性で排除される系列 (III) が得られる（定理\ref{th:polyrow-standard}）。
 (II) は第二列がグラフでない新しい族で、$G$ の中に実現する。
 \end{itemize}
 
@@ -89,7 +89,7 @@ $p$、$A$ はそれぞれ $AB=F(0,q)$、$\Gamma\times\A^1_B$ を零点とする�
 
 \begin{corollary}\label{cor:polyrow-reduction}
 定理\ref{th:polyrow}の状況で $\Gamma$ が標準双曲線と同値でなければ、$G_F\simeq G$ は予想\ref{conj:hyperbola}の反例を与える。
-逆に予想のもとでは $\Gamma$ は標準双曲線と同値であり、$U$ は定理\ref{th:polyrow-standard}の正規形のいずれかである。
+逆に予想のもとでは $\Gamma$ は標準双曲線と同値であり、$U$ のアフィン化は定理\ref{th:polyrow-standard}の正規形のいずれかである。
 特に第二列 $C_u$ に値 $\varphi_0$ の零端がなく（$k=0$）、$C_u$ が $x$ 上の多項式グラフでなければ、$U$ は予想の反例を与える。
 \end{corollary}
 \begin{proof}
@@ -136,18 +136,20 @@ $C_u$ の $p$ が有限非零の点でも同じく $t$ の零点は単純であ�
 \subsection{\texorpdfstring{$\Gamma$}{Gamma} が標準の場合の分類}
 $G_0=\{AB=PQ-1\}$、$\Gamma_0=\{PQ=1\}$ とし、第\ref{sec:standard}節と同じく $\Gamma_0$ を $\tau=P$ で $\Gm$ と同一視する。
 \begin{theorem}\label{th:polyrow-standard}
-定理\ref{th:polyrow}の状況で $\Gamma$ が標準双曲線と同値とする。このとき $U$ は $G_0\setminus\{pq+\varphi(A)=0\}$ と同型で、
-$(p,q)$ は次のいずれかに取れる。
+定理\ref{th:polyrow}の状況で $\Gamma$ が標準双曲線と同値とする。このとき $U$ のアフィン化は $G_0\setminus\{pq+\varphi(A)=0\}$ と同型で、
+$(p,q)$ は次のいずれかに取れる。必要なら $p,q$ を交換するので、最初に指定した列の座標が $q$ となることもある。
 \begin{description}
 \item[(I)] $p=P+\gamma$、$q=Q+H(P)$。ただし $(\gamma,H)\ne(0,0)$。
 \item[(II)] $p=P+Q+\gamma$、$q=(1+a)P+aQ+\beta$。ただし $a\ne0,-1$。
 \item[(III)] $p=P+Q+\gamma$、$q=P+h(p)$。ただし $n=\deg h\ge2$。
 \end{description}
-$\varphi_0\ne0$ とする。(I)、(II) が厳密であることは、$\varphi$ の非零根が単純で、
+$\varphi_0\ne0$ のとき、(I)、(II) が厳密であることは、$\varphi$ の非零根が単純で、
 定理\ref{th:standard}の $Y_{\mathrm I}$、$Y_{\mathrm{II}}$ に $c=\varphi_0$ を代入した多項式が $\C^*$ に重根を持たないことと同値である。
-(III) は定理\ref{th:winding}の条件を満たすが条件 (i) の後半を満たさず、厳密かどうかは決まっていない。
+$\varphi_0=0$ のとき (I)、(II) では $\varphi$ の非零根の単純性に加え、
+$\Gamma_0$ 上の $pq=0$ の各点で $\gcd(\ord p,\ord q)=1$ となることが必要十分である。
+(III) は $\varphi_0$ の値によらず厳密にならない（定理\ref{th:no-III}）。
 \begin{enumerate}
-\item 定理\ref{th:polyrow}の $E$ の成分数 $\mu$ は、(I) で $\gamma=0$ なら $0$、$\gamma\ne0$ なら $1$、
+\item 上記の向きの $(p,A)$ に対する定理\ref{th:polyrow}の $E$ の成分数 $\mu$ は、(I) で $\gamma=0$ なら $0$、$\gamma\ne0$ なら $1$、
 (II)、(III) では $\gamma\ne\pm2$ なら $2$、$\gamma=\pm2$ なら $1$ である。
 \item (I) で $\gamma=0$ のものは命題\ref{prop:ad-family}の $U_{D,B}$、$\gamma\ne0$ のものは式\eqref{eq:family}の族である。
 \item (II) の第二列は長さ四で $x$ 上のグラフではない。(II) の開部分は (I) のどれとも、第\ref{sec:bundle-rows}節の直線型とも同型でない。
@@ -169,6 +171,15 @@ $\varphi_0\ne0$ なら $p=0$ の点で $t=\varphi_0\ne0$ なので、$t$ の零�
 (III) では両端で $p$ は単純極、$q$ は $n$ 位の極なので両端のベクトルは $(-1,-n-1)$ で原始的であり、
 $t/p^{n+1}$ の極限は両端とも $h$ の最高次係数となって (i) の後半を満たさない。
 
+$\varphi_0=0$ のとき (I)、(II) の $\tau=0,\infty$ での計算は同じである。
+実際 (I) の $\gamma=0$ なら $\tau=0$ で $pq\to1$、$\gamma\ne0$ なら単純極である。
+$\tau=\infty$ では $p$ が単純極で、$H=0$ なら $pq\to1$、それ以外は $pq$ も極を持つ。
+(II) の両端では $pq/p^2$ の値は $a,1+a$ で異なる。
+$\Gamma_0$ 上の零点のベクトルは $(i,i+j)$、$i=\ord p,\ j=\ord q$ であり、
+原始性は上の最大公約数の条件に等しい。$i=0$ または $j=0$ なら他方は一で、
+同じベクトルの端はそれぞれ $p$ または $1/q$ の値で区別される。
+$i,j>0$ となる点は座標変換の可逆性から高々一点である。これで条件 (i)、(ii) を確認した。
+
 第一項。$\mu$ は $\Gamma_0$ 上の $p$ の零点の数である。(I) では $p=\tau+\gamma$、(II)、(III) では $p=\tau+\tau^{-1}+\gamma$ である。
 第二項。$\gamma=0$ なら $p=P$ で、$t=PQ+PH(P)+\varphi(A)$ は $a=P,d=Q,b=A,c=B$ として $f_{D,B}$ の形である。
 $\gamma\ne0$ なら、$C_u$ 上で $\tau=p-\gamma$ により $t=1+\varphi_0+\gamma/(p-\gamma)+pH(p-\gamma)$ であり、
@@ -178,19 +189,20 @@ $p=\gamma$ だけに非零の極を持つグラフである。命題\ref{prop:tw
 $p$ は $\Gamma_0$ 上の二次の函数なのでグラフでない。開部分の同型は単元を $\lambda t^{\pm1}$ に移し、
 長さ二以上の列の根の被覆を底の変換と列の交換を除いて保つ（命題\ref{prop:ad-family}の第三項の証明）。
 (II) の第二列の被覆は $t=\infty$ の上に分岐指数 $2,2$ の二点を持ち、多項式の列は一点を持つ。
-(I) の第二列は $t=\infty$ の上に分岐指数一の点を持つか一点だけであり、$t=0$ の上では厳密性からすべて不分岐である。
+(I) の第二列は $t=\infty$ の上に分岐指数一の点を持つか一点だけであり、$t=0$ の上では高々一点しか分岐しない。実際、有限非零の $p$ の上では
+定理\ref{th:winding}が適用でき、$p=0$ は高々一点である。
 直線型では長さ二以上の列は第\ref{sec:bundle-rows}節の $C_x$ だけで、$t=\infty$ の上に $u=0,1,\infty$ の三点を持つ。
 いずれも (II) と一致しない。
 \end{proof}
 
 \begin{remark}\label{rem:polyrow}
 \begin{enumerate}
-\item (II) は二つの $E$ の直線を持ち、第二列がグラフでない二列の族として新しい。$\varphi$ を定数に替えると
+\item (II) は一般に二つの $E$ の直線を持ち、第二列がグラフでない二列の族として新しい。$\varphi$ を定数に替えると
 第\ref{sec:standard}節の (II) に戻る。(III) は一列の場合には定理\ref{th:axis}の条件 (i) の後半により厳密でない。
-二列では $\Gm$ 作用がないので同じ議論は使えず、厳密性は未決定である。
-\item $\varphi_0=0$ の場合も正規形は同じで、厳密性は条件 (i)、(ii) で $c=0$ としたものが十分、原始性が必要である。
+二列では第\ref{sec:local}節で切断の極の位数を使う。
+
 \item 正規形の間の同型判定は定理\ref{th:polyrow-II-iso}、\ref{th:polyrow-III-iso}と系\ref{cor:polyrow-III-distinct}で行う（(III) も厳密性によらず同型まで分類される）。
-直線を除いた非アフィンの開部分の判定は行っていない。
+非アフィンの場合には定理\ref{th:removal-ends}で表示を選ぶ。
 \item $C_x$ が $u$ 上のグラフであれば、定理\ref{th:punctures}から次のいずれかである：
 $t|_{C_x}$ が多項式（$u\mapsto W$ の座標交換の後も含む、本節）、$C_u\simeq\A^1$（第\ref{sec:bundle-rows}節の直線型）、
 $\alpha=\kappa u^e$ で $t|_{C_x}$ が $u=0,\infty$ の両方に極を持ち $C_u\simeq\Gm$、$E=\varnothing$ の場合（束型を含む）、
@@ -205,7 +217,7 @@ $\alpha=\kappa u^e$ で $t|_{C_x}$ が $u=0,\infty$ の両方に極を持ち $C_
 場合 & 周囲の候補 & 状態\\
 \midrule
 二列・多項式グラフの列、$\Gamma$ 標準 (I)、(II) & $G$ & 実現（(II) は新しい族）\\
-二列・多項式グラフの列、$\Gamma$ 標準 (III) & $G$ & 厳密性が未決定\\
+二列・多項式グラフの列、$\Gamma$ 標準 (III) & $G$ & 非厳密（定理\ref{th:no-III}）\\
 二列・多項式グラフの列、$\Gamma$ 非標準 & $G_F$ & 予想のもとで実現しない\\
 二列・両端に極を持つ Laurent 列、$C_u\simeq\Gm$ & $V_{P,Q}$ & 束型以外は未決定\\
 \bottomrule

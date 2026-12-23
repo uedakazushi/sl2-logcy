@@ -137,18 +137,6 @@ $K_{Y'}+B'\sim0$ より $K_{Y'}\cdot\bar Z=-B'\cdot\bar Z$ である。正規化
 $\dim_{[f]}\operatorname{Hom}(\mathbb P^1,Y')\ge-K_{Y'}\cdot\bar Z+3$（\cite[\S1.2]{KM}）であり、$\operatorname{Aut}\mathbb P^1$ で割れば像の族の次元は $B'\cdot\bar Z$ 以上である。
 $B'\cdot\bar Z=1$ なら$\bar Z$ は $B'$ の滑らかな点で横断的に交わり、近くの元も $B'$ に含まれず同じ交点数一を持つので一点で交わる。従って $X$ 内の部分の正規化は $\A^1$ であり、単元 $t$ はその上で定数である。
 \end{proof}
-第二項により、(R) が破れると $X$ と $U$ の滑らかな厳密模型は、$K$ に関する食い違いの異なる対数的フロップで結ばれる。
-滑らかな三次元多様体には $K$ 負の小収縮がない（森）ので、両者を余次元一で同型にした上で $\mathcal L$（$Y$ の豊富因子の狭義変換）に関する MMP を走らせると、
-フロップでない最初の段は境界内の曲線（$B\cdot R<0$）の反フリップであり、食い違いを増やす $K$ フリップの段では中間の模型が Gorenstein 端末的でない。
-この見通しを (R) の証明に使うには、二つの模型の lc place の共通の滑らかな細分と、その途中の特異点の制御が要る（研究ノート）。
-
-これは定理\ref{th:local-flop}と同じ型の制限である。一列の場合には定理\ref{th:axis}により除ける直線は $\Gamma\cap(p=0)$ の一点の上に限られ、
-二列の場合の類似は $E$ の成分である。
-
-\begin{conjecture}[直線の除去]\label{conj:removal}
-二列の場合、$U\ne X$ ならば $U=X^\circ=X\setminus E$ であり、$X^\circ$ は条件 (E) を満たす。
-\end{conjecture}
-予想\ref{conj:removal}は、一列の場合の定理\ref{th:axis}（除ける直線は $\Gamma\cap(p=0)$ が被約な一点のときに限る）の類似である。
-多項式グラフの列の場合には、注意\ref{rem:criterion}の第四項により、予想のもとで $U\ne X$ となるのは (I) で $\gamma\ne0$ の場合
-（式\eqref{eq:family}の $c\ne0$ の $X^\circ$）に限られる。
-
+第二項は $K$ に関するフロップだけでは除去を記述できないことを示す。
+以下では射影埋め込みを使って除去集合を特定する。
+\input{sections/removal}

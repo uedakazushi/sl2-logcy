@@ -1,0 +1,172 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{有限非零の衝突点の排除}
+\label{subsec:transverse-norm}
+
+ここでは $s\ne0$ とし、式\eqref{eq:collision-integral}の記号を使う。
+底座標 $X$ の零点を $G_s$ の上で調べる。
+その既約曲線成分 $\Gamma$ ごとに
+\[
+ a_\Gamma=\operatorname{length}_{\mathcal O_{G_s,\Gamma}}
+       \mathcal O_{G_s,\Gamma}/(X)
+\]
+とする。特殊ファイバーの正規性は仮定しない。
+
+\begin{lemma}\label{lem:special-cost}
+$s\ne0$ とする。$G_s\cap\{X=0\}$ には二つ以上の既約曲線成分がある。
+ある豊富因子 $\mathcal A$ と正数 $v$ について
+\[
+ \sum_\Gamma a_\Gamma(\mathcal A\cdot\bar\Gamma)\le2v,\qquad
+ \mathcal A\cdot\bar\Gamma>v/2
+\]
+となる。ここで $\bar\Gamma$ は定理\ref{th:structure}の射影模型での閉包である。
+一般点上の各幾何的特異円錐曲線の二つの成分の $\mathcal A$ 次数はいずれも $v$ である。
+\end{lemma}
+\begin{proof}
+式\eqref{eq:collision-euler}の $h$ は二以上である。
+実際、定理\ref{th:remaining}の $0<\ord_s X_i<e/2$ を満たす根の巡回では、
+二つの $\lambda_i$ の位数が異なるので巡回は正である。
+既約なアフィン曲線のコンパクト台 Euler 数は高々一である
+（規格化し、完備化で少なくとも一点を加える）。従って二成分以上が必要である。
+
+定理\ref{th:structure}の $Y^*=g^{-1}(\Gm)$ 上で、三次元多様体の座標 $Y$ と区別して
+水平成分を $B_j$ と書く。定理\ref{th:positive}より $U=G\setminus G_0$ であり、
+$X$ の極因子 $P_\infty$ は水平成分だけに台を持つ。
+一般点上では定理\ref{th:recognition}の二成分模型の $C$ の全変換である。
+二重切断 $H$ の狭義変換に対応する水平成分を $B_H$ と書く。
+$P_\infty$ の係数は $B_H$ でのみ零で、他では正である。
+
+$d=r-4$ とする。第\ref{sec:positive}節と同じく、豊富因子
+$\mathcal A=\sum_j A_j B_j$ の一般ファイバーでの押し出しを
+$uC+vH$ と書けば、$u,v>0$ で $4uv-dv^2>0$ となる。
+$A_H=v$ であり、他の全ての成分では
+\begin{equation}\label{eq:special-cost}
+ A_j>\frac{d}{2}v.
+\end{equation}
+この評価のため、幾何的一般ファイバーにおける境界の交叉行列を $I$、
+$C$ の全変換の係数列を $\mathbf p=(p_j)$ とする。
+$J=I^{-1}-(d/4)\mathbf p\mathbf p^{\mathsf t}$ と置く。
+$J$ は対角成分が零、非対角成分が非負で、隣接成分に対する値は $1/2$ である。
+実際、二成分模型では
+\[
+ I^{-1}=\begin{pmatrix}d/4&1/2\\1/2&0\end{pmatrix},\qquad
+ \mathbf p=(1,0)^{\mathsf t}.
+\]
+隣接成分 $i,k$ の交点を吹くとき、全変換と例外曲線の基底では
+交叉行列は旧行列と $(-1)$ の直和である。狭義変換と例外曲線の基底に戻せば、
+新しい逆行列の旧成分同士の部分は旧逆行列のままであり、
+例外成分との列は第 $i,k$ 列の和で、例外成分の対角項は
+$(I^{-1})_{ii}+(I^{-1})_{kk}+2(I^{-1})_{ik}-1$ となる。
+$p_{\mathrm{exc}}=p_i+p_k$ なので同じ漸化式が $J$ にも成り立ち、主張を得る。
+
+いま $\mathbf h=I(A_j)_j$ の各成分は豊富性により正で、
+$\mathbf p^{\mathsf t}\mathbf h=(uC+vH)\cdot C=2v$ である。従って
+\[
+ (A_j)_j=J\mathbf h+\frac{dv}{2}\mathbf p .
+\]
+右辺の第一項は各成分が正であり、$B_H$ 以外では $p_j\ge1$ なので
+式\eqref{eq:special-cost}が従う。
+
+$W_s=g^{-1}(s)$ は整である。実際、開部分 $G_s$ は整で、垂直境界はなく、
+ファイバーは被約である。$X$ を $\mathcal O(P_\infty)$ の切断として
+$W_s$ に制限すると、恒等的に零ではなく、その零因子 $P_{0,s}$ は
+$\Gamma$ の閉包 $\bar\Gamma$ を重複度 $a_\Gamma$ で含む。従って
+\begin{equation}\label{eq:special-sum}
+ \sum_\Gamma a_\Gamma(\mathcal A\cdot\bar\Gamma)
+ \le \mathcal A\cdot P_{0,s}
+ =\mathcal A\cdot P_\infty\cdot W_s
+ =(uC+vH)\cdot C=2v .
+\end{equation}
+$G_s$ はアフィンなので各 $\bar\Gamma$ は境界に交わる。
+境界成分との交点数は非負整数であるから、所望の下界が従う。
+また一般点上の特異円錐曲線の各成分は $C$ と交わらず、
+$H$ と交点数一で交わる。境界節点のブローアップはその交点に影響しないので、
+各成分での次数は $v$ である。
+\end{proof}
+
+\begin{theorem}\label{prop:special-cost}
+$D_r$ 型（$r\ge5$）の厳密な開部分が存在すれば、衝突点は $s=0$ に限る。
+\end{theorem}
+\begin{proof}
+$s\ne0$ と仮定し、$X_i\to0$ となる退化値を一つ選ぶ。
+有限分岐被覆 $\pi=w^l$ を取り、$X_i$ とその特異円錐曲線の二成分が
+ともに定義されるようにする。各成分を被覆上の固有な族で閉じると、
+整な閉包は離散付値環上平坦であり、各特殊化サイクルの $\mathcal A$ 次数は $v$ である。
+二成分の特殊化の和はアフィン部分で
+$\sum_\Gamma a_\Gamma\Gamma$ となる。実際、ここでは $X-X_i$ の零点が
+相対 Cartier 因子で特殊ファイバーを含まず、一般点上では二成分の和である。
+移した底の一様化元で切る操作はサイクルの和と可換である。
+
+補題\ref{lem:special-cost}より $\mathcal A\cdot\bar\Gamma>v/2$ なので、
+各特殊化は高々一つの $\Gamma$ しか含めず、含むときの重複度も一である。
+従って $\Gamma$ はちょうど二本あり、$a_\Gamma=1$ で、
+二成分は別々の $\Gamma$ に特殊化する。どの $X_i\to0$ についても同じ結論が成り立つ。
+特にこれらの根の負の巡回はない。一巡で二成分を交換するなら、
+被覆の変換が特殊ファイバー上で恒等的なので両特殊化は一致してしまう。
+一方、式\eqref{eq:collision-euler}で $h\le2$ だから $a_\infty=0$ で、
+零に向かう $N$ 根はただ一つの正の巡回をなす。
+従ってそれらの位数は共通の値 $0<\nu<e/2$ を取る。
+
+各 $\Gamma$ の一般点の近くでは $(\pi,X)$ は横断座標である。
+実際、$a_\Gamma=1$ より完全交叉 $(\pi,X)=0$ は一般点で被約である。
+一般の閉点で滑らかな横断面を切ればその完備局所環は $\C[[\pi,X]]$ である。
+\[
+ S=\C[[\pi,\lambda,\mu]]/(\lambda\mu-\pi^e),\qquad X=\lambda+\mu
+\]
+へ引き戻し、式\eqref{eq:collision-integral}の
+$h_\Gamma=Az=(\lambda-\mu)(AY+\lambda Z)+Ad-\lambda b$ を考える。
+$\iota$ が $\lambda,\mu$ を入れ替えるとき
+$h_\Gamma\iota(h_\Gamma)=\pi^p F(\pi+s,\lambda+\mu)$ である。
+$0<u<e$ として $\pi,\lambda,\mu$ に重み $1,u,e-u$ を付けた単項式付値での
+$h_\Gamma$ の値を $m_\Gamma(u)$ とする。
+$\pi=vw,\lambda=v^e,\mu=w^e$ とすれば重み $u/e,1-u/e$ を使うことになり、
+$m_\Gamma$ は連続な凹区分的一次函数である。
+$\pi=\mu=0$ で $h_\Gamma=\lambda^2Z$ は恒等的には零でない。
+実際、式\eqref{eq:deeper-model}で $YZ=-\bar H(\lambda)$ かつ $\bar F=X^3\bar H\ne0$ である。
+従って $m_\Gamma(0)=0$ で、初めの傾き $j_\Gamma$ は整数である。
+積の式により
+\[
+ m_\Gamma(u)+m_\Gamma(e-u)=p+N\min\{u,e-u,\nu\}.
+\]
+特に $m_\Gamma(e)=p$ である。
+
+傾きの落ちる位置は一方の $\Gamma$ で $\nu$ のみ、他方で $e-\nu$ のみであり、
+減少量はそれぞれ $N$ である。これを確かめるため、先の分岐被覆をさらに取り、
+$X_i=\lambda_i+\pi^e/\lambda_i$ として $\ord_s\lambda_i=\nu$ とする。
+$\lambda=\lambda_i$ と置いた $Az=0$ は、一般点上の $X=X_i$ の二直線の一方を選ぶ。
+実際、$\lambda_i$ は分岐点でないので、二つの一次式 $Az,A\iota(z)$ は独立である。
+他方の直線は $\lambda=\pi^e/\lambda_i$ に対応する。
+各 $\Gamma$ の一般点付近で、底変換後の $X=X_i$ の因子は正則な一枚の枝で、
+その枝は $\Gamma$ を含む方の直線の閉包に属する。
+横断面で両方の選択肢がともに $h_\Gamma$ を零にすることはない。
+実際、積の式の右辺は $F$ の根の単純性と $\lambda_i$ での不分岐性により
+$\lambda=\lambda_i$ で単純零点を持つ。従って二つの選択肢のうち
+$h_\Gamma$ を零にするものは各 $\Gamma$ につき一つで、両曲線で異なる。
+また $\ord_s\lambda_i=\nu$ という選択はモノドロミーで保たれ、
+$N$ 根は一巡回なので、この選択が与える $\Gamma$ は $i$ によらない。
+
+最後に、各零点の位数で傾きが落ちることを直接確認する。
+$u=\nu$ または $e-\nu$ とし、$\lambda=\pi^u L,\mu=\pi^{e-u}L^{-1}$ と置く。
+分数冪を許すと最低次係数は $L$ の非零 Laurent 多項式である。
+上の零点が位数 $u$ を持てば、その先頭係数はこの多項式の非零根である。
+逆に最低次係数に非零根があれば、その点での Weierstrass 準備定理と
+Puiseux 展開により、さらに有限被覆後にその位数の零点を得る。
+傾きの減少量はこの多項式の最高指数と最低指数の差だから、
+零点のある側でだけ正となる。これで位置と減少量の主張が従う。
+
+よって $\Gamma$ に応じて
+\[
+ p=e j_\Gamma-N(e-\nu)\quad\text{または}\quad
+ p=e j_\Gamma-N\nu
+\]
+となり、両式を加えて $2p\in e\Z$ を得る。
+$0<p<e$ なので $p=e/2$ であり、$N\nu\equiv e/2\pmod e$ である。
+定理\ref{th:remaining}の第二の場合は既に除かれた。
+第一の場合は $\ell=\ord_s b<e/2$ で
+$\ord_s d>\ell,\ \ord_s P(t,0)>\ell$ である。
+$X=\infty$ への逃げがないので $F$ の最高次係数は $s$ で単元であり、
+\[
+ N\nu=\ord_s F(t,0)
+ =\ord_s\bigl(-4\pi^e P(t,0)+\pi^{e/2}(b^2+d^2)\bigr)=e/2+2\ell.
+\]
+これは $0<2\ell<e$ に反する。
+\end{proof}

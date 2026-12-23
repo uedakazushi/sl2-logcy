@@ -1,0 +1,195 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二重平面の無限遠での付値比較}
+
+\begin{theorem}\label{th:no-normal-cubic}
+単元階数一の厳密な開部分で、次数三の素方程式の一般点上の射影閉包が
+幾何的に正規ならば、$D_r$ 型（$r\ge5$）および $E$ 型は生じない。
+\end{theorem}
+
+\begin{proof}
+これらの型が生じたと仮定し、命題\ref{prop:normal-cubic-reduction}を適用する。
+二重平面の座標を $(x,q,y)$ とし、
+\begin{equation}\label{eq:normal-double-plane}
+ y^2=R(x,q)+c_*tx,\qquad R=\sum_{j=0}^4 R_j
+\end{equation}
+と書く。$R_j$ は次数 $j$ の斉次部分であり、$x$ は $R_4$ の単純因子である。
+$t$ も座標に入れれば式\eqref{eq:normal-double-plane}は $G$ 自身の表示を与える。
+実際、式\eqref{eq:normal-cubic-form}で $\beta\ne0$ だから $b$ の消去に分母は生じず、
+$y$ は $w$ に $x,q$ の多項式を加えたものである。
+$s=1/t$ とし、$\eta=\Omega/t$ と置く。非零定数倍を除き
+\begin{equation}\label{eq:normal-double-log}
+ \eta=d\log s\wedge dx\wedge dq/y
+\end{equation}
+である。これは式\eqref{eq:normal-double-plane}の超曲面の留数三形式が
+$G$ 上で零点を持たず、$G$ の単元が定数に限ることから従う。
+
+\smallskip
+\noindent\textbf{射影二重平面の境界。}
+$\mathbb P^2_K$ 上の二重平面に完備化する。分岐曲線は
+$R(x,q)+c_*tx$ の四次斉次化である。
+無限遠の逆像 $D$ は $R_4$ が単純因子を持つので幾何的に整である。
+$x$ 方向の無限遠のチャートで
+$u=q/x,\ z=1/x,\ V=y/x^2$ と置くと
+\[
+ V^2=R_4(1,u)+zR_3(1,u)+z^2R_2(1,u)
+       +z^3(R_1(1,u)+c_*t)+z^4R_0 .
+\]
+$D=(z=0)$ であり、$x=0$ 方向には単純分岐点しかない。
+特異点は重根の上に限るからこの二重平面は正規である。
+式\eqref{eq:normal-double-log}の相対二形式は定数倍を除いて
+$d\log z\wedge du/V$ であり、$D$ に一位の極を持つ双対化層の有理切断を与える。
+厳密な模型の一般ファイバーからの引き戻しで全ての因子的付値で極が高々一位と分かるので、
+二重平面と $D$ の対は lc である。
+$R_4(1,u)$ に三重根 $\lambda$ があれば、随伴の逆
+\cite[Theorem]{KawakitaAdjunction}により lc となるべき
+三次元の滑らかなチャート上の二重平面と $(z=0)$ の和に対し、
+$(V,u-\lambda,z)$ の重み $(3,2,6)$ の付値の対数的食い違いが
+$3+2+6-6-6=-1$ となる。従って三重根はない。
+単純根だけなら $D$ は滑らかな楕円曲線であり、輪型に反する。
+よって二重根 $\lambda$ がただ一つある。
+
+$R_3(1,\lambda)=0$ の場合を除く。
+$v=q-\lambda x$ とするとアフィン方程式は
+\[
+ y^2=A(v)x^2+(B(v)+c_*t)x+C(v)
+\]
+となり、$A(v)$ は定数体上の二次多項式である。
+上の無限遠の局所方程式の右辺の二次部は
+$z^2 A((u-\lambda)/z)$ となる。
+$u$ について形式的に平方完成すると、二重平面は
+$ab=z^j$、境界は $z=0$ の局所形を持つ。
+実際、$A$ の判別式が非零なら $j=2$、零なら三次項の $c_*t$ によって $j=3$ であり、
+二次部の分裂と座標変換はいずれも $K$ 上で取れる。
+原点を一度吹くと滑らかになり、例外曲線は $j-1$ 本の $(-2)$ 曲線の鎖である。
+$z$ の各例外成分での位数は一である
+（$z$ チャートの式は $a'b'=z^{j-2}$ である）。
+従って解消後の境界は $D$ の狭義変換を含む $j$ 成分の分裂 SNC 輪で、
+$D$ の全変換として反標準である。全変換の平方は二であり、
+例外曲線との交点数が零なので、狭義変換の自己交叉数は零となる。
+$j=3$ なら定理\ref{th:recognition}の証明より $A$ 型である。
+$j=2$ なら $D_6$ 型で、$v$ は狭義変換だけに単純極を持つので
+この成分の定める鉛筆の底の座標である。
+しかも $v$ は $G$ 上の一次式だから、どの有限値 $t=t_0$ でも剰余は非定数である。
+実際、定理\ref{th:reducible}によりこの型では全ての $f-t_0$ が素元である。
+剰余が定数なら $v$ と定数の差が素元 $f-t_0$ で割れるが、
+$-\ord_H$ による次数の加法性に反する。
+一般の円錐曲線の無限遠の二点を定める二重被覆は $\sqrt{A(v)}$ で与えられる。
+従って第\ref{sec:ruling}節の規格化で分岐値の差の平方は非零定数となり、
+定理\ref{th:remaining}に反する。以上で
+\begin{equation}\label{eq:normal-double-node}
+ R_3(1,\lambda)\ne0
+\end{equation}
+を得た。
+
+\smallskip
+\noindent\textbf{無限遠上の一位の極。}
+$v$ を $v(s)=1,\ v(\eta)=-1$ を満たす正規化された因子的付値とする。
+$s=\tau^3$ により体を拡大し、延長付値を $\widetilde v$ と書く。
+全分岐だから $\widetilde v(\tau)=1$ で、元の体上では $\widetilde v=3v$、
+微分形式の分岐公式より $\widetilde v(\eta)=-1$ である。
+\[
+ X=\tau x,\qquad Q=\tau q,\qquad W=\tau^2 y,\qquad
+ W^2=R_4(X,Q)+c_*X+\sum_{j=0}^3\tau^{4-j}R_j(X,Q)
+\]
+と置くと $\eta$ は $d\log\tau\wedge dX\wedge dQ/W$ の定数倍である。
+$X,Q$ がともに非負の位数なら、$W$ も非負で、
+各位数は三を法として $1,1,2$ だから全て正となる。
+この原点では右辺の $X$ 微分が $c_*\ne0$ なので
+$\eta$ は $d\log\tau\wedge dQ\wedge dW$ の単元倍であり、極を持ち得ない。
+
+従って $X,Q$ の少なくとも一方に極がある。大きい方の極の位数を $H_*$ と書けば
+$H_*\ge2$ である。$X$ がその位数を持つとき
+\[
+ h=1/X,\quad u=Q/X,\quad V=W/X^2,\qquad \widetilde v(h)=H_*
+\]
+と置く。他方のチャートも同様である。式は
+\[
+ V^2=R_4(1,u)+c_* h^3+\sum_{j=0}^3(\tau h)^{4-j}R_j(1,u),
+ \qquad \eta=\mathrm{const.}\ d\log\tau\wedge d\log h\wedge du/V .
+\]
+$\tau=h=0$ の曲線は先の $D$ と同じ方程式を持つ。
+その滑らかな点の近くでは $du/V$ は相対的な局所座標の微分の単元倍である。
+従って中心がこの滑らかな部分にあれば、曲線の一般点に限る。
+実際、閉点ならその座標から定数を引くと正の位数となり、外積の極が消える。
+
+\smallskip
+\noindent\textbf{正則函数の重みの比較。}
+$0\ne g\in\C[G][t^{-1}]$ を、一意的に
+\[
+ g=\sum c_{ijkl}s^i x^j q^k y^l,\qquad
+ i\in\Z,\quad j,k\ge0,\quad l=0,1
+\]
+と書く。非零項について $d_{jkl}=j+k+2l$ とし、
+\[
+ m=\min(3i-d_{jkl}),\qquad
+ N=\max_{3i-d_{jkl}=m} d_{jkl},\qquad M=\max d_{jkl}
+\]
+とする。以下で $\widetilde v(g)\le m$ を示す。
+$h^M\tau^{-m}g$ の各項は
+$c_{ijkl}\tau^{3i-d_{jkl}-m}h^{M-d_{jkl}} u^k V^l$ となる。
+$\tau$ 次数零の部分の $h^{M-N}$ の係数を境界に制限すると、
+$D$ 上の $\mathcal O_D(N)$ の非零切断 $\sigma$ が得られる。
+ここで $\mathcal O_D(1)$ は底の直線の引き戻しである。
+非消滅は $V$ の次数が一以下で、$R_4(1,u)$ が平方でないことによる。
+他方のチャートでも同じ切断を得る。
+
+中心が曲線の一般点なら $\tau,h$ に関する単項式付値である。
+実際、対数形式の留数から $h/\tau^{H_*}$ の剰余と
+曲線の局所座標の剰余は代数独立であり、異なる冪の間に相殺は起こらない。
+従って上記の切断から
+$\widetilde v(h^M\tau^{-m}g)\le (M-N)H_*$ となる。
+
+残る中心は $X$ チャートの節点 $u=\lambda,\ V=0$ である。
+$u$ について平方完成して、完備局所環を
+\begin{equation}\label{eq:normal-double-completion}
+ A_1 A_2=T(\tau,h),\qquad T=c_*h^3+\tau h\,E(\tau h),\qquad E(0)\ne0
+\end{equation}
+と書ける。実際、右辺の $u$ 微分の単純零点を $\tau h$ の函数として持ち上げ、
+そこにおける値を引いた残りの二次の単元因子の平方根を取ればよい。
+式\eqref{eq:normal-double-node}より $E(0)=R_3(1,\lambda)$ である。
+この変換はエタール局所でも取れ、
+$\eta$ は $d\log\tau\wedge d\log h\wedge d\log A_1$ の単元倍となる。
+実際、$\tau,h$ を固定して $V^2-U^2=T$、$A_1=V+U$ と書けば
+$d\log A_1=dU/V$ である。
+$a_i=\widetilde v(A_i)$ とすれば $a_i>0$ かつ $a_1+a_2=H_*+1$ である。
+
+ここで形式級数の位数の計算を明記する。式\eqref{eq:normal-double-completion}により
+$A_1 A_2$ を消去し、$\tau^i h^j A_1^p$ ($p\ge0$) と
+$\tau^i h^j A_2^p$ ($p>0$)、$i,j\ge0$ の和にする。
+$T$ の通常の次数が二以上なのでこの操作は完備局所環で収束する。
+$h/\tau^{H_*}, A_1/\tau^{a_1}$ の剰余は、対数形式の極が一位であることから代数独立である。
+$A_2$ の初項は $E(0)\tau h/A_1$ なので、同じ位数にある上の相異なる単項式の
+初項は相異なる Laurent 単項式となる。従って最低位数での相殺はない。
+この議論は有限次数の打切りで足りる。中心が閉点で各変数の位数は正だからである。
+
+$\sigma$ の規格化上での二枝の消滅次数を $m_1,m_2$ とすると
+$m_1+m_2\le2N$ である。上の消去後にも
+$\tau^0h^{M-N}$ の係数は二枝上の $\sigma$ の展開となる。
+実際、$\tau=0$ で $h$ の次数は初めから $M-N$ 以上であり、
+$T$ は $h$ で割り切れる。従って
+\[
+ \begin{aligned}
+ \widetilde v(h^M\tau^{-m}g)
+ &\le (M-N)H_*+\min(a_1m_1,a_2m_2)\\
+ &\le (M-N)H_*+\frac{2N a_1a_2}{a_1+a_2}
+ \le (M-N)H_*+\frac{N(H_*+1)}2 \le M H_* .
+ \end{aligned}
+\]
+これで両方の中心について $\widetilde v(g)\le m$ が示された。
+
+\smallskip
+\noindent\textbf{射影性との矛盾。}
+$s=0$ における方程式 $c_*x=s(y^2-R(x,q))$ の平面の付値を $v_0$ とする。
+$s,q,y$ が一般点で局所座標で、$v_0(s)=v_0(x)=1$、
+式\eqref{eq:normal-double-log}より $v_0(\eta)=0$ となる。
+$v(g)\ge0$ なら $m\ge0$ だから、上の展開の各項で
+$3i\ge j+k+2l$ である。従って $v_0(g)\ge0$ で、その剰余は定数に限る。
+定理\ref{th:nodal}の証明の最後と同じ矛盾が得られる。
+すなわち、厳密な模型上の $v_0$ の中心を含む無限遠の垂直成分は
+$v_0(s)=1$ より唯一で、その付値を $v$ と取れる。
+境界に台を持つ非常に豊富な因子のこの成分での係数を零にすると、
+全ての切断は $v(g)\ge0$ を満たす。
+水平係数の正値性と中心で消えない切断から、中心は水平境界に含まれず、
+全切断の剰余が定数なので一点である。
+境界が一枚だけの点を中心とする付値では $v_0(\eta)\ge1$ となり矛盾する。
+\end{proof}
