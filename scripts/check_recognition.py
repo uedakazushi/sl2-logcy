@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.42).
+"""Checks for the recognition section (sections 42 and 48, v0.43).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -8,6 +8,7 @@
    the binomial affinizations in a finite window.
 3. The two one-row families with a removable line and a monomial q.
 4. Cover coordinates, jets, the binomial chart and the exchange inequalities.
+5. Local equations at zero, the four numerical candidates and the lens model.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -425,7 +426,47 @@ def check_cover_charts():
     print("cover charts, curvilinear jets, binomial (II), exchange and determinant")
 
 
+def check_plane_and_lens():
+    # S=R+1. Check both chart identities after t=xA+(t-xA).
+    D, L, H, y = symbols("D L H y")
+    for R in range(2, 7):
+        Q = t**(R+1)+sum((i+1)*x**i*t**(R+1-i) for i in range(1, R+2))+x**(R+2)
+        Z = cancel((Q-t**(R+1))/x)
+        Q0 = cancel(Q.subs(t, x*A)/x**(R+1))
+        assert Q0.is_polynomial(x, A)
+        T = t-x*A
+        J = cancel((t**R*A+Z-x**R*Q0)/T)
+        assert J.is_polynomial(t, x, A)
+        X0 = x**R*L-J
+        assert expand(T*X0+t**R*A+Z-x**R*(T*L+Q0)) == 0
+        assert expand(Q+(x*X0-t**R)*T-x**(R+1)*(T*L+Q0)) == 0
+    cases = set()
+    for ell in range(1, 32):
+        for N in range(3, 32):
+            R = 2*ell
+            for S in range(R+1, N*ell+1):
+                ceiling = (S+N-1)//N
+                if (ceiling*S+(ell+1)*R > R*S and
+                    (ell-1)*(2*S-R) < S*ceiling and
+                    (ell != 1 or N == 4)):
+                    cases.add((2, N, R, S))
+    assert cases == {(2,4,2,3), (2,3,4,5), (2,4,4,5), (2,3,6,7)}
+    for ell in [2, 3]:
+        assert Fraction(2*ell-1,4*ell)+Fraction(ell+1,2*ell+1) < 1
+    # The ordered cover and the two characters. Only arithmetic is tested.
+    assert expand((2*t-c-d)**2-H**2+(H**2-4*(t-c)*(t-d))-(d-c)**2) == 0
+    assert expand((x*(X+x+q)-u*(W+u+p)-(d-c)) -
+                  ((x*X-u**2-p*u-t+c)-(u*W-x**2-q*x-t+d))) == 0
+    for k in range(1, 101):
+        n = 2*k+3
+        assert all((i+j) % n for i, j in product([1, 2], repeat=2))
+        assert (2-1) % n
+    assert (1+2) % 3 == 0
+    print("local charts, four numerical cases, conic double cover and characters")
+
+
 if __name__ == "__main__":
+    check_plane_and_lens()
     check_cover_charts()
     check_bundles()
     orbit_check()
