@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.43).
+"""Checks for the recognition section (sections 42 and 48, v0.44).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -8,11 +8,11 @@
    the binomial affinizations in a finite window.
 3. The two one-row families with a removable line and a monomial q.
 4. Cover coordinates, jets, the binomial chart and the exchange inequalities.
-5. Local equations at zero, the four numerical candidates and the lens model.
+5. Local equations at zero, the subset obstruction and the lens model.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
-from itertools import product
+from itertools import product, combinations
 
 from sympy import (Poly, Rational, cancel, expand, factor_list, gcd, gcd_list,
                    igcd, roots, symbols, together)
@@ -451,6 +451,13 @@ def check_plane_and_lens():
                     (ell != 1 or N == 4)):
                     cases.add((2, N, R, S))
     assert cases == {(2,4,2,3), (2,3,4,5), (2,4,4,5), (2,3,6,7)}
+    def subsets(slopes, order):
+        return [set(indices) for n in range(len(slopes)+1)
+                for indices in combinations(range(len(slopes)), n)
+                if sum(slopes[i] for i in indices) == order]
+    slopes = (1, 1, 1, 2)
+    assert any(not (I <= J or J <= I)
+               for I in subsets(slopes, 1) for J in subsets(slopes, 3))
     for ell in [2, 3]:
         assert Fraction(2*ell-1,4*ell)+Fraction(ell+1,2*ell+1) < 1
     # The ordered cover and the two characters. Only arithmetic is tested.
@@ -462,7 +469,7 @@ def check_plane_and_lens():
         assert all((i+j) % n for i, j in product([1, 2], repeat=2))
         assert (2-1) % n
     assert (1+2) % 3 == 0
-    print("local charts, four numerical cases, conic double cover and characters")
+    print("local charts, integer bounds and subset obstruction, conic double cover and characters")
 
 
 if __name__ == "__main__":
