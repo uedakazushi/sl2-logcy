@@ -597,3 +597,47 @@ $\varphi'(0)=0$ なら $\delta=0$ で極限は $m_0^{(q)}$ となり、$y_i'$ �
 \end{enumerate}
 これらは互いに整合し、$y_i$ の近傍の情報だけからは矛盾が出ない。(S) の残りには大域的な入力（例えば $\bar P_0$ の $A\to\infty$ 側の構造、$P_0\simeq\{AB=F(0,q)\}\setminus\{\varphi(A)=0\}$）が要る。
 \end{remark}
+
+\subsection{射影性の役割：Moishezon なコンパクト化}
+(S) が射影性（あるいはスキームであること）の問題であることを、(III) の最も簡単な場合に確かめる。
+
+\begin{proposition}[構成の概略、論理点検のみ]\label{prop:moishezon}
+定理\ref{th:polyrow-standard}の (III) で $n=2$（接触の位数 $k=1$）とする。滑らかで固有な代数空間 $Y^*$ と SNC 因子 $B^*$ で、
+$U=Y^*\setminus B^*$、$K_{Y^*}+B^*\sim0$ となるものがある。$Y^*$ は射影的でなく、スキームでもない。
+\end{proposition}
+\begin{proof}[構成]
+(1) 定理\ref{th:polyrow-strict}の構成（$(A,p,t)$ のトーリック模型 $\bar X_0$ を $Z_2=\{p=0,t=\varphi(A)\}$ と $Z_1=\{A=0\}\times\Gamma''$ の閉包に沿って吹く）を
+一致する端の点 $m$ の外ではそのまま使う。$m$ は一次元の層 $\ell=D_A\cap D_\rho$ の点で、$(A,z,s)$ を $m$ での局所座標とすると $\bar Z_1$ は二本の枝 $\{A=0,\ s=b_i(z)\}$ を持ち、
+$k=1$ なので $b_1'(0)\ne b_2'(0)$ である。
+
+(2) $m$ を吹く。$m$ は境界成分二枚の上の点なので、例外因子 $E_m\simeq\mathbb P^2[A:z:s]$ の対数的食い違いは一（内部の因子）である。
+$\lambda_A=E_m\cap D'_A=\{A=0\}$、$\lambda_\rho=E_m\cap D'_\rho=\{z=0\}$ は直線で、$Z'_1$ は $E_m$ と $\lambda_A\setminus\lambda_\rho$ 上の相異なる二点 $z_i=[0:1:b_i'(0)]$ で横断的に交わる。
+
+(3) $Z'_1$ を吹く（$Z'_1$ は $D'_A$ だけに載るので例外因子 $E_Z$ の食い違いは一）。$E'_m=\operatorname{Bl}_{z_1,z_2}\mathbb P^2$ で、$e_i$ を $z_i$ 上のファイバー、$h$ を直線の類とする。
+$\lambda'_A=h-e_1-e_2$ は $E'_m$ と $D''_A\simeq\operatorname{Bl}_mD_A$ の横断的な交わりで、どちらでも $(-1)$ 曲線なので、法束は $\mathcal O(-1)\oplus\mathcal O(-1)$ である。
+
+(4) $\lambda'_A$ を Atiyah フロップする。対数的にクレパントで、$U$ は変わらず、フロップ後の曲線 $\lambda^+$ は $D_\rho$ の狭義変換に含まれる（$D''_\rho$ は $\lambda'_A$ と一点 $\lambda_A\cap\lambda_\rho$ で横断的に交わる）。
+$E''_m$ は $E'_m$ の $\lambda'_A$ を縮めた $\mathbb P^1\times\mathbb P^1$ で、$f_1=h-e_1$、$f_2=h-e_2$ を二つの族とすると $e_2\in f_1$、$e_1\in f_2$、$\lambda_\rho\in f_1+f_2$ である。
+曲面の法束は $\sigma^*(\mathcal O(E''_m)|_{E''_m})=\mathcal O(E'_m)|_{E'_m}-\lambda'_A=-h-(h-e_1-e_2)=-\sigma^*(f_1+f_2)$ から $\mathcal O(-1,-1)$ である。
+$D_A$ の狭義変換は $\lambda^+$ と $E''_m$ の交点とは別の点で交わるので、$E''_m$ と交わらない。
+
+(5) $E''_m$ を族 $f_1$ に沿って曲線 $\Xi$ に縮める（Fujiki--Nakano の判定法）。$Y^*$ は滑らかな Moishezon 多様体、すなわち固有な代数空間である。
+$\Xi$ は $\lambda_\rho$ の像で、$D^*_\rho$ だけに含まれ、$D^*_\rho$ は $\Xi$ に沿って滑らかなので、$\Xi$ を吹いた因子の食い違いは一であり $(Y^*,B^*)$ はクレパントで $K+B^*\sim0$、
+$E''_m$ の全体が $\Xi\subset B^*$ に写るので $Y^*\setminus B^*=U$ である。
+
+(6) 非射影性。$E_Z\to Z'_1$ は既約な曲線上の $\mathbb P^1$ 束なので $e_1\equiv e_2$ であり、(4) のフロップで各 $e_i$ は $\lambda'_A$ と一点で横断的に交わるので、
+任意の因子との交点数の修正は等しく、$e''_1\equiv e''_2$ である。縮約 $\pi:Y''\to Y^*$ で $\pi_*e''_1=\Xi$、$\pi_*e''_2=0$ だから、$Y^*$ 上の任意の Cartier 因子 $H$ について
+$H\cdot\Xi=\pi^*H\cdot e''_1=\pi^*H\cdot e''_2=0$ であり、$Y^*$ は射影的でない。スキームでないことは次の注意による。
+\end{proof}
+
+\begin{remark}\label{rem:moishezon}
+\begin{enumerate}
+\item $Y^*$ では $y_1,y_2$ は $\Xi$ 上の $D^*_\rho$ だけに載る点であり、$\psi$ は $\Xi$ を $m_0$ に潰す。すなわち $Y^*$ は $m_0$ の近くで $M$ の解析的な小解消であり、
+$D^*_\rho$ は $D$ の最小特異点解消（$\Xi$ が $(-2)$ 曲線）を含む。定理\ref{th:open-chart}、定理\ref{th:endpoint-P0}、命題\ref{prop:endpoint-Q0}の結論は $Y^*$ では成り立たない。
+これらの証明は射影性を使わず、固有なスキームなら働く（$M$ の代数的な階乗性と \cite[Corollary 2.63]{KM}）。従って $Y^*$ はスキームでない。
+\item 従って (III)（$n=2$）の (S) は「$U$ は SNC な対数的 Calabi--Yau のコンパクト化を固有な代数空間としては持つが、スキームとしては持たない」という主張と同値であり、
+局所的・解析的な議論だけでは証明できない。$M$ の $m_0$ での解析的な局所類群は $\Z$ だが代数的には $\operatorname{Cl}(M)=0$ であり、この差を使う大域的な入力
+（$\Gamma$ の既約性からくる $e_1\equiv e_2$ のような数値的同値、あるいは定理\ref{th:open-chart}以下の代数的な階乗性）が本質的である。
+\item 一般の $n$（$k\ge2$）でも、$m$ の上の無限小近傍点を順に吹いて二本の枝を分離すれば同様の構成ができると見込まれる（未検証）。
+\end{enumerate}
+\end{remark}
