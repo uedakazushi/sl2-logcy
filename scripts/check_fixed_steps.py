@@ -196,6 +196,37 @@ def terminal_tests():
     assert admissible > 0
     print("Laurent coefficient:", count, "cases,", admissible, "admissible")
 
+    # Denominator exception. Work with q times the fractional error.
+    cases = sharp = 0
+    charts = [(6, 3), (6, 4)]
+    for L in range(3, 61):
+        charts.extend([(L, 1), (2*L, 2), (2*L, 2*L-1)])
+    for q, u in charts:
+        for r in range(2, q+2):
+            cases += 1
+            e = (-r*u) % q
+            if (r-1)*e > (r-1)*(q+u)-q+1:
+                sharp += 1
+                assert u in (1, 2) and q % u == 0
+                assert e == q-r*u and (r*r-1)*u+1 < q
+    assert sharp
+    print("strict denominator bound:", cases, "cases,", sharp, "exceptions")
+
+    # Numerical consequences of the h-derivative and the quadratic shear.
+    cases = sharp = 0
+    for q in range(2, 61):
+        for l in range(q+1, 5*q+1):
+            for k in (2, 3, 4):
+                for e in range((k-1)*l//q+1, (k*l-1)//q+1):
+                    cases += 1
+                    w = k*l-e*q
+                    if k*(2*l-q) < 2*(w+l-1):
+                        sharp += 1
+                        assert k == 2 and e == (l-1)//q+1
+                        assert 2 <= l % q < q
+    assert sharp
+    print("equal off-diagonal degrees:", cases, "cases,", sharp, "quadratic")
+
 
 if __name__ == "__main__":
     diagonal()

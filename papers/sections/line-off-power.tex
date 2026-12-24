@@ -1,0 +1,965 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{非対角成分の純冪から一次の項を除く}
+\label{subsec:line-off-power}
+
+定理\ref{th:line-next-power}の記号を用い、もとの四初項の超越次数は二とする。
+従って $X_*,z_*$ は独立である。以下、直線次数を $x=\nu(X)$ で割り
+\[
+     s_0=s/x=H-1+t,\qquad 0<t<1,\qquad E=H-1-H/N
+\]
+とする。
+
+\begin{theorem}\label{th:line-off-linear}
+$v_*\sim X_*^H$ のとき
+\[
+             T=v-P(X)-\lambda z,\qquad P\in\C[X],\quad\lambda\in\C
+\]
+として $\epsilon=\nu(T)/x$ を最小にする。
+定理\ref{th:line-next-power}の $m=0$ の場合には $\lambda\ne0$ であり、
+次のいずれかが成り立つ。
+\begin{enumerate}
+\item $T_*X_*^m\sim z_* ,\ 1\le m<H/N+t$。
+\item $H=2,\ N=3,\ T_*X_*^2\sim z_*^2,\ t>2/3$。
+\item $H=2,\ N=3,\ z_*\sim X_* T_*^2,\ 2\epsilon=t>2/3$。
+\item $H=2,\ N=3,\ T_*^2\sim X_*,\ t>5/6$。
+この場合は $X'=T,\ T'=X-Q(X')$ とし $\nu(T')$ を多項式 $Q$ で最小にすると
+$T'_* (X'_*)^2\sim z_*$ となる。
+\end{enumerate}
+すなわち、一次の $z$ を引いた後にも同じ二項式の制限が使え、
+分母のない一次の比較は繰り返されない。
+\end{theorem}
+\begin{proof}
+$m=0$ では $T$ の最初の補正が $z$ の定数倍なので
+$\lambda\ne0,\ \epsilon<s_0$ である。
+従って $v=P(X)+\lambda z+T$ の最高部は変わらない。
+$\partial_z$ が $v$ を固定する座標ではなくなったため、
+定理\ref{th:line-next-power}の $\epsilon>E$ を仮定せずに議論する。
+
+$X,T,z,u$ に重み $1,\epsilon,s_0,Ns_0-H$ を付けると
+$uv=\Pi(X,z)$ の最高部は定数倍を除き $uX^H-\gamma z^N$、$\gamma\ne0$ であり、
+前と同じく素である。従って随伴次数環は
+$\C[X^{\pm1},z,T]$ の部分環として計算できる。
+非定数 $G\in\C[f,Y]$ のうち、この最大重みが正のものを取れる。
+実際、$\epsilon=0$ の場合にも重み零の部分は $\C[T]$ であり、
+$f,Y$ は独立である。最高部は初項において消え、
+$X_*,z_*$ は独立だから既約斉次関係式 $F$ が存在して $T$ を含む。
+体積形式が定数倍を除き $dX\wedge dT\wedge dz/v$ であることから、
+式\eqref{eq:line-next-power-width}の Euler 導分と第二の重みの評価が使える。
+すなわち $F$ の各項 $X^i z^j T^k$ で
+\[
+               j(E+t)+k\epsilon<\epsilon+t .
+\]
+$\epsilon=0$ なら $j=0$ であり、斉次性から $T_*$ が定数となるが、
+$T$ 自身が非定数で直線次数零だから矛盾する。
+
+$F$ が $z$ を含めば $\epsilon>E$ が従う。この場合は
+定理\ref{th:line-next-power}の同じ不等式以後の証明がそのまま使える。
+実際、$T_*$ について解ける場合の $p\ge2$ の表から
+$m>(p-1)s_0$ を満たすのは第二の場合だけである。
+$z_*$ について解けて $T$ の次数が二以上の場合は第三の場合となる。
+
+\smallskip\noindent\textbf{交換の反復。}
+$F$ が $z$ を含まないときは $T_*^a\sim X_*^b$、
+$a\ge2,\ 0<b=a\epsilon<\epsilon+t$ である。
+実際、$a=1$ は最小性に反する。よって $b=1$ となる。
+$X'=T$ とし、$T'=X-Q(X')$ の次数を最小にする。
+$\nu(X')=x/a$ であり、$X=Q(X')+T'$ の最高部は $X'$ の $a$ 乗の定数倍である。
+新しい単位 $x/a$ で $v$ の最高部は $(X')^{aH}$ の定数倍、
+$z$ の次数は $aH-1+t'$、$t'=1-a(1-t)>0$ となる。
+最後の不等式は $(a-1)/a<t$ による。また $\nu(T')/(x/a)<a$ である。
+
+この操作は $z$ を含まない関係が続く限り反復できる。
+実際、交換に現れた指数の積を $P_1$、直前の指数を $a$ とすれば、
+現在の次数の単位は $x/P_1$、
+$v$ の最高部は現在の第一変数の $P_1 H$ 乗の定数倍である。
+もとの $X$ は第一変数の $P_1$ 乗を最高部とするので、
+$Xz$ の重みは $z^N$ より小さく、第一変数の初項と $z_*$ は独立である。
+平面座標の Jacobian は定数であり、第二変数の次数は $a$ 未満なので
+上の証明がそのまま適用できる。第二変数の次数が零の場合も既に除いた。
+一方、第一変数の直線次数は正整数で真に減少するから、
+ある段で $z$ を含む関係が生じる。このとき
+\[
+                P_1H-1-P_1H/N<a\le P_1
+\]
+が必要となる。$P_1\ge2$ より $H=2,\ N=3,\ P_1=a=2$ に限られる。
+定理\ref{th:line-next-power}の最後と同じく、このときは
+$5/3<\nu(T')/(x/2)<2$ であり、第四の場合を得る。
+\end{proof}
+
+\subsection{有限根と無限遠での係数の比較}
+\label{subsec:line-off-root}
+
+\begin{theorem}\label{th:line-off-root}
+定理\ref{th:line-off-linear}の第一の場合では
+\[
+                   H-1-m<\frac{2H^2}{N(H+m)}
+\]
+である。従って $\lambda=0$ の場合と同じく、$H=2,\ m=1$ を除けば
+$(H,m,N)$ は
+\[
+      (3,1,3),\ (3,1,4),\ (4,1,3),\ (4,2,3),\ (5,2,3),\ (7,3,3)
+\]
+のいずれかである。
+\end{theorem}
+\begin{proof}
+$\lambda=0$ には定理\ref{th:line-next-negative}を使う。
+$\lambda\ne0$ では $v=0$ から $T=-P(X)-\lambda z$ となり、
+$z$ の補正の際に係数の分母が生じる。この分母に対応する有限点を使う。
+
+\smallskip\noindent\textbf{平面座標とその重み。}
+$X$ を固定し、$v,z$ の代わりに $\C[X]$ 上のアフィン座標 $T,Q$ を取り
+\[
+        v=P_1+D T+B Q,\qquad z=P_2+D_2 T+B_2 Q,\qquad
+        DB_2-D_2B\in\C^\times
+\]
+と書く。証明中は $m$ を更新し、ある整数 $0\le l<m$ に対し
+\[
+ \begin{gathered}
+    \deg P_1=H,\quad\deg P_2\le H-1,\quad
+    \deg D=\deg D_2=m,\quad\deg B,\deg B_2\le l,\\
+    \epsilon=\nu(T)/x=s_0-m>0,\qquad q=\nu(Q)/x<s_0-l
+ \end{gathered}
+\]
+を保つ。初段では $l=0$ とし、$Q=z-A(X)T$ で $A$ の最高項を
+$z_*$ が消えるように取る。各段で $Q$ から重み $s_0-l$ 未満の
+$X,T$ の単項式で $T$ に関し一次以下のものの一次結合を引き、$q$ を最小にする。
+$T$ の係数の次数は $m-l$ 未満だから条件は変わらない。
+体積形式は $dX\wedge dT\wedge dQ/v$ の定数倍であり、
+対数微分の係数の次数は
+\[
+                 S=q-\delta\ge 1/x,\qquad \delta=m-t>0
+\]
+となる。とくに $q>0$ である。
+
+\smallskip\noindent\textbf{極の次数の下界。}
+任意の非定数 $G\in\C[f,Y]$ について $C=v^M G\in\C[X,T,Q]$ とする
+最小の非負整数 $M$ を取る。重み $(1,\epsilon,q)$ による $C$ の最大重みを $W$ とする。
+次を示す。
+\begin{equation}\label{eq:line-off-root}
+                     W\ge N(H+m)\epsilon M/H .
+\end{equation}
+$M>0$ として、$v=0$ に制限し $C=\Pi(X,z)^M C_0(X,z)$、
+$C_0\ne0$ と書く。$r=\deg_z C_0,\ c_r(X)=[z^r]C_0$ と置く。
+$D$ の重複度 $a$ の根 $\alpha$ を一つ取り、$z=\eta (X-\alpha)^{-a}$
+（$\eta$ は不定元）とする。逆行列の式から $Q$ は正則、
+$T$ の極の位数は $a$ 以下なので $C$ の極は $aW/\epsilon$ 以下である。
+一方、$\Pi$ の極は $Na$ であり、$C_0$ の $\eta^r$ の係数を比較すると
+\[
+              \ord_\alpha c_r\ge a(NM+r-W/\epsilon).
+\]
+全ての根で足せば $\deg c_r\ge m(NM+r-W/\epsilon)$ を得る。
+
+今度は $v=0,\ Q=\eta X^q$ として無限遠の極を測る。
+$T=-(P_1+BQ)/D$ の極の次数は $H-m$、$z$ のそれは $H$ である。
+従って $\Pi$ の極の次数は $NH$ で、$z$ の $\eta$ の係数は
+$X^q/D$ の定数倍である。$C_0$ の $\eta^r$ の係数を取ると
+\[
+       \frac{H-m}{\epsilon}W
+         \ge NHM+\deg c_r+(q-m)r
+         \ge N(H+m)M-mW/\epsilon+qr .
+\]
+これで式\eqref{eq:line-off-root}を得た。
+
+\smallskip\noindent\textbf{二変数の交換。}
+$b=H^2/(N(H+m))$ と書き、初段で $H-1-m\ge2b$ と仮定する。
+各段で
+\[
+                 \epsilon>2b,\qquad S<2(\epsilon-b)
+\]
+が成り立つことを使う。初段は $\epsilon=H-1-m+t$ と
+$S<\epsilon+t$ による。式\eqref{eq:line-off-root}により $W>HM$ であり、
+$X_*,T_*$ は独立なので、定理\ref{th:line-next-negative}と同じく
+$X_*,T_*,Q_*$ の既約関係式 $J$ があり
+\[
+                  \mathrm{wt}(J)<\frac{\epsilon S}{\epsilon-b}
+                                   <\min(2\epsilon,2q)
+\]
+となる。従って $J$ は $T,Q$ の全次数が一である。
+$q>0$ と最小性から、$Q_*$ には $X_*^{-a}T_*$、$a\ge1$ の項が必要である。
+よって $q=\epsilon-a$ であり、これは整数でないから他の項はない。
+$\mathrm{wt}(J)\ge\epsilon$ より
+\[
+                         a+\delta<b .
+\]
+ここで新しい $T$ を $Q$ とし、新しい $Q$ を旧 $T$ から $X^a Q$ の
+定数倍を引いて最高部を消したものとする。
+新しい添字は $m'=m+a,\ l'=m$ となり、
+$q'<\epsilon=s_0-l'$、$\epsilon'=q=s_0-m'$ である。
+実際、逆変換で新しい $T$ の係数には旧 $D,D_2$ に $X^a$ の定数倍を掛けた
+項がそれぞれ現れ、最高部が消えることはない。
+
+$b'=H^2/(N(H+m'))$ とすれば、$m'-t<b$ だから
+\[
+            \epsilon'=H-1-(m'-t)>H-1-b>2b' .
+\]
+最後は初段の仮定から $H\ge3$ であり、
+\[
+         H-1-\frac{H^2}{3(H+1)}-\frac{2H^2}{3(H+2)}
+             =\frac{2H^2-3H-6}{3(H+1)(H+2)}>0
+\]
+となるからである。また $S'<\epsilon'+t-l'<\epsilon'$ となる。
+従って二不等式が保たれ、正の $\epsilon$ を整数ずつ際限なく下げることになり
+矛盾する。最後のリストは定理\ref{th:line-next-negative}の末尾と同じである。
+\end{proof}
+
+\subsection{二乗から一次の分母が出る場合}
+\label{subsec:line-off-two}
+
+\begin{theorem}\label{th:line-off-two}
+上の $T=v-P(X)-\lambda z$ に対し
+\[
+                   H=2,\qquad X_* T_*\sim z_*
+\]
+なら $N=3$ である。$\lambda=0$ の場合も含む。
+\end{theorem}
+\begin{proof}
+$N\ge4$ と仮定する。$\epsilon=t>1-2/N\ge1/2$ であり、
+$X_*,T_*$ は独立である。
+\[
+                   Q=z-A(X)T-B(X),\qquad \deg A=1,\quad\deg B\le1
+\]
+で $q=\nu(Q)/x$ を最小にする。$q<1+t$ であり、対数微分の係数の
+次数は $q+t-1$ だから $q>1-t$ である。
+前定理と同じく $C=v^M G$ の最大重みを $W$ とする。
+$\lambda\ne0$ なら式\eqref{eq:line-off-root}から
+$W\ge 3NtM/2$ となる。$\lambda=0$ でも $v=0,\ Q$ を不定元とすれば、
+$T=-P(X)$、$z$ の極の次数は三、$C_0(X,z)$ は非零多項式となり、
+$2W/t\ge3NM$ である。従って $W>2M$ であり、初項の既約関係式 $J$ に対し
+\[
+        \mathrm{wt}(J)<\Gamma(q+t-1),\qquad
+        \Gamma=\frac{3Nt}{3Nt-4}\le\frac{3t}{3t-1}.
+\]
+右辺は $2q$ 未満である。実際、$(q+t-1)/q$ は増加し、
+$q=1+t$ でも $3t^2<(3t-1)(1+t)$ である。
+よって $J$ は $Q$ に関し一次となる。
+
+\smallskip\noindent\textbf{$Q$ の係数。}
+$\mathrm{wt}(J)<2q<2+2t$ であり、
+$Q$ の係数の $T$ 次数は $q/t<1+1/t<3$ 未満である。
+$t,2t$ は整数ではないのでこれは単項式 $X^a T^b$ の定数倍である。
+$b\ge1$ なら、既約性から純粋な $X$ の冪の項がある。
+従って $q+bt$ は整数である。
+$b\ge1$ では $q+t<\Gamma(q+t-1)$ から
+\[
+                3Nt/4<q+t<1+2t
+\]
+を得る。$N\ge5$ なら $(3N/4-2)t>1$ であり不可能である。
+$N=4,\ b=2$ でも $q+2t<\Gamma(q+t-1)$ から
+$q>3t^2+t$、従って $t<1/\sqrt3$ となる。
+このとき $2<3t^2+3t<q+2t<1+3t<3$ となり矛盾する。
+
+$N=4,\ b=1$ なら $3t<q+t<1+2t$ より
+$q+t=2,\ 1/2<t<2/3$ である。
+このとき $\lambda\ne0$ なら、式\eqref{eq:line-off-root}の無限遠での評価で
+$q>1=m$ より $\deg c_r+(q-m)r\ge0$ となるので $W\ge2NtM$ である。
+この強い評価を使うと $\Gamma$ は $Nt/(Nt-1)$ に替わり、
+$q+t>Nt$ を要して矛盾する。従って $\lambda=0$ である。
+この場合、$J$ の重みは $\Gamma<3$ 未満なので $a=0$ である。
+重み二の項 $X^i T^j$ は $X^2$ のみである。
+実際、$1/2<t<2/3$ なので $jt$ が二以下の正整数になることはない。
+よって $T_*Q_*\sim X_*^2$ となる。この候補は後で除く。
+
+\smallskip\noindent\textbf{二次の補正。}
+$b=0$ とすると、$Q_*$ は $X_*^i T_*^j$ の一次結合となる。
+$j\le1$ なら $i\ge0$ であり最小性から $j\ge2$ の項が必要である。
+そのような項で $i=-a'$ とすると、$jt\le\mathrm{wt}(J)$ と
+$q=jt-a'<1+t$ より
+\[
+               (j-1)t-1<a'<4j/(3N)+t-1\le j/3+t-1 .
+\]
+$j\ge3$ なら $(j-2)t<j/3$ なので $j\le5$ である。
+$j=3$ なら $0<a'<1$、$j=4$ なら $a'\ge1$ から $t>2/3$ となり
+$1<a'<2$、$j=5$ でも $1<a'<2$ となる。
+よって $j=2,\ a'=0$ である。$2t,t$ は整数でないから他の項はない。
+
+今度は $Q$ を $Q-\alpha T^2$（$\alpha\ne0$）の形に替え、
+$A,B$ の下位係数も用いて $q$ を最小にする。$1-t<q<2t$ である。
+この表示における $C$ の最大重みを改めて $W$ とすれば
+\[
+                             W\ge2NtM
+\]
+となる。実際、$\lambda=0$ では再び $v=0,\ Q$ を不定元とすれば
+$T=-P(X)$、$z$ の極の次数は四である。
+$\lambda\ne0$ では $v=0$ で $T$ が満たす二次式
+\[
+       \lambda\alpha T^2+(1+\lambda A)T+P+\lambda(B+Q)=0
+\]
+の二根を取る。両根とも極の次数は一以下であり、$z=-(P+T)/\lambda$ の
+極の次数は二である。$M>0$ のとき $C_0(X,z)$ の二根での値の積は
+非零の $X,Q$ の多項式である。実際、根の対称式であることと、
+$Q$ が不定元なので各根も $\C(X)$ 上超越的であることによる。
+よって $2W/t\ge4NM$ を得る。
+
+従って新しい関係式について $\mathrm{wt}(J)<\frac{Nt}{Nt-1}(q+t-1)$ となる。
+$Nt>2,\ q+t<3t<Nt$ より右辺は $2q$ および $q+t$ 未満であり、
+また $N\ge4$ より $3t$ 未満である。
+よって $Q_*$ は $X_*^i T_*^j,\ 0\le j\le2$ の一次結合である。
+最小性から $j=2$ の項が必要だが、$q<2t$ より $q\le2t-1$ となり、
+$2t<\frac{Nt}{Nt-1}(q+t-1)$ と両立しない。
+
+\smallskip\noindent\textbf{残る $T_*Q_*\sim X_*^2$。}
+$N=4,\ \lambda=0,\ q=2-t,\ 1/2<t<2/3$ の場合に戻る。
+$TQ-\alpha X^2$ の最高部を消し、これに重み二未満の多項式を加えて
+\[
+        L=(T+c)Q-D(X,T),\qquad c\in\C,\qquad r=\nu(L)/x
+\]
+を最小に取る。$D$ の最高部は $\alpha X^2$、$\alpha\ne0$ である。
+体積形式から $r-1\ge1/x$ なので $1<r<2$ となる。
+$TQ$ を含まない $X,T,Q,L$ の標準形で測る $C$ の最大重みを $W$ とする。
+最高部では $Q=\alpha X^2/T$ によって標準単項式が相異なる単項式に移る。
+
+$M>0$ のとき $v=0$ で $T=-P(X)$ となり、
+$C=\Pi^M C_0(X,z)$ で $s_1=\deg_z C_0,\ c_{s_1}=[z^{s_1}]C_0$ と書く。
+$T+c$ の各根で、その重複度と同じ位数の極を $z$ に持たせると
+$Q$ も同じ位数の極を持ち、$L$ は正則である。
+式\eqref{eq:line-off-root}と同じく
+\[
+                     \deg c_{s_1}\ge2(4M+s_1-W/q)
+\]
+を得る。無限遠では $L$ を不定元とし $Q=(L+D)/(T+c)$ と置く。
+$D$ の極の次数は六以下だから $Q$ のそれは四以下である。
+また $z=Q+AT+B$ の極の次数は三以上である。実際、
+$D$ のうち $X^2$ 以外の項 $X^iT^j$ は $i+tj<2$ を満たすので
+$i+2j=5$ は起こらない。従って $AT$ の三次の極は消えない。
+$4/q<2/t$ より $C$ の極の次数の比較で
+\[
+          2W/t\ge12M+\deg c_{s_1}-2s_1\ge20M-2W/q .
+\]
+これで $W\ge5tqM$ を得る。
+
+補題\ref{lem:line-diagonal-opposite}と同じく Laurent 環の幅を
+\[
+ \mathcal D=\mathrm{wt}-\frac q2\min i-\frac t2\min(i+2j)
+          \qquad\bigl(X^iT^jL^k\bigr)
+\]
+とする。$5tq>15/4$ だから $W>2M$ であり、$L$ を含む
+初項の既約関係式 $J$ の重複度を $K$ とすると
+\[
+       \mathcal D(J)\le W/K<
+           \frac{5tq(r-1)}{5tq-2}
+            =r+\frac{2r-5tq}{5tq-2}<r+1/7 .
+\]
+最後は $r<2,\ 5tq>15/4$ による。従って $J$ は $L$ について一次であり、
+一項を $L$ に規格化すると、$q/2,t/2>1/7$ より両方の最小値が零である。
+よって $L$ の係数は定数で、全ての他の項は $X,T,Q$ の多項式で消せる。
+これは最小性に反する。
+\end{proof}
+
+\subsection{三乗以上に残る六組の排除}
+\label{subsec:line-off-six}
+
+\begin{theorem}\label{th:line-off-six}
+$H\ge2$、もとの四初項の超越次数を二とし、
+$T=v-P(X)-\lambda z,\ \deg P=H$ とする。
+$X_*^m T_*\sim z_*,\ 1\le m<H/N+t$ なら
+\[
+                          H=2,\qquad m=1,\qquad N=3
+\]
+である。従って定理\ref{th:line-next-power}の第一の場合で $p=1$ なら
+$m=0$ の場合も含めて $H=2,\ N=3$ である。
+\end{theorem}
+\begin{proof}
+定理\ref{th:line-next-negative}、\ref{th:line-off-root}、\ref{th:line-off-two}
+により、残る六組を考える。
+$\epsilon=H-1-m+t,\ \delta=m-t,\ b=H^2/(N(H+m))$ と書く。
+\[
+              Q=z-A(X)T-B(X),\qquad \deg A=m,\quad \deg B\le H-1
+\]
+で $q=\nu(Q)/x$ を最小にすると $\delta<q<\epsilon+m$ となる。
+定理\ref{th:line-off-root}の初段と同じく
+$C=v^M G$ の最大重み $W$ は $N(H+m)\epsilon M/H$ 以上である。
+$\lambda=0$ ならこれは式\eqref{eq:line-next-negative-ambient}の初段である。
+全六組で $\epsilon>b$ だから既約関係式 $J$ があり
+\begin{equation}\label{eq:line-off-six}
+          \mathrm{wt}(J)<\Gamma(q-\delta),\qquad
+                         \Gamma=\frac{\epsilon}{\epsilon-b}.
+\end{equation}
+
+\smallskip\noindent\textbf{関係式の次数。}
+$e_1=H-1-m$ とする。下表は $q=\epsilon+m$ での
+$2q-\Gamma(q-\delta),\ q+\epsilon-\Gamma(q-\delta)$ に
+$\epsilon-b$ を掛けた値を順に記す。$t$ の下界は $m<H/N+t$ による。
+\[
+\begin{array}{c|c|cc}
+ (H,m,N)&t>&2q&q+\epsilon\\ \hline
+ (3,1,3)&0&3t/2&(2t-1)/4\\
+ (3,1,4)&1/4&3(5t+2)/8&(14t+5)/16\\
+ (4,1,3)&0&4(7t+6)/15&(13t+10)/15\\
+ (4,2,3)&2/3&(29t-3)/9&(11t-5)/9\\
+ (5,2,3)&1/3&4(19t+13)/21&2(17t+9)/21\\
+ (7,3,3)&2/3&(86t+111)/15&(82t+99)/30
+\end{array}
+\]
+$(q-\delta)/q$ は増加し、$q+\epsilon-\Gamma(q-\delta)$ は減少する。
+従って $J$ は $Q$ に関し一次であり、第一行の $t<1/2$ を除けば
+$TQ$ の倍数を含まない。
+また $\mathrm{wt}(J)/\epsilon<(e_1+2t)/(\epsilon-b)$ は
+第一行の $t<1/4$ を除いて三以下、第一行でも四以下である。
+
+第一行で $TQ$ の倍数がある場合を調べる。
+$q+2\epsilon-\Gamma(q-\delta)$ は $q=\epsilon+1$ でも
+$t(4t+7)/(4(\epsilon-b))>0$ だから、$Q$ の係数は $T$ に関し一次で、
+$\epsilon$ が整数でないことから単項式である。
+既約性より $q+\epsilon$ は整数で、$2<q+\epsilon<3+2t<4$ だから
+$q+\epsilon=3$ となる。従って $q-\delta=1$、$3<\Gamma$ なので $t<1/8$ である。
+$\Gamma<4$ より $J$ の重みは三であり、この重みの $X^i T^j$ は $X^3$ のみである。
+よって $T_*Q_*\sim X_*^3$ となる。
+$\lambda\ne0$ なら $q>1=m$ より、式\eqref{eq:line-off-root}の無限遠だけで
+$W\ge9\epsilon M/2$ を得る。すると式\eqref{eq:line-off-six}の
+$\Gamma$ を $3\epsilon/(3\epsilon-2)<3$ に替えられるので矛盾する。
+
+$\lambda=0$ なら $L=TQ-\alpha X^3$ の最高部を消し $r=\nu(L)/x$ とする。
+前定理の最後と同じく $2<r<3$ である。
+$TQ$ を消した標準形での $C$ の最大重みを $W$ とする。
+$M>0$ なら $v=0$ で $T=-P(X)$ であり、
+$C=\Pi^M C_0(X,z)$、$s_1=\deg_z C_0,\ c_{s_1}=[z^{s_1}]C_0$ とする。
+$P$ の各根で $Q$ にその重複度と同じ極を持たせれば $L$ は正則だから
+$\deg c_{s_1}\ge3(3M+s_1-W/q)$ となる。
+無限遠で $L$ を不定元とすると $Q$ の極の次数は零、
+$z$ のそれは四である。従って
+\[
+           3W/\epsilon\ge12M+\deg c_{s_1}-3s_1
+                    \ge21M-3W/q,\qquad W\ge 7\epsilon q M/3 .
+\]
+$7\epsilon q/3>14/3$ だから $W>3M$ であり、初項の関係は $L$ を含む。
+最高部の重複度は $L$ 次数以下なので $W-3M<(r-2)W/r$ である。
+これは $r<3$ と矛盾する。
+
+\smallskip\noindent\textbf{一次の分母。}
+以上から $Q_*$ は $X_*^i T_*^j$ の一次結合である。
+$ j=3$ の項は第一行の $t<1/4$ でしか現れず、
+$q=3\epsilon-a$ なら $q<\epsilon+1$ と $3\epsilon<\Gamma(q-\delta)$ から
+$1+2t<a<5/4+t$ となり、やはり不可能である。
+
+$j=1,\ i=-a<0$ の項があれば式\eqref{eq:line-off-six}より $a+\delta<b$、
+従って六組のうち $(4,1,3),\ a=1$ のみであり $t>14/15$ となる。
+この場合ほかの項は斉次性からない。
+$\lambda\ne0$ には定理\ref{th:line-off-root}の証明の交換を適用する。
+同証明の $\epsilon'>2b',\ S'<\epsilon'$ は交換の直前に
+$a+\delta<b$、$H\ge3$ であれば成り立つので、以後は交換を無限に反復でき矛盾する。
+$\lambda=0$ には定理\ref{th:line-next-negative}の証明の後段を使う。
+実際、$T_1=X^{-1}T$ とし、この項を $T_1$ の定数倍として引けば
+同証明の $B=1,\ L=3>2+3\delta$、新しい次数 $q'<\epsilon-1$ である。
+後段の証明だけで矛盾する。
+
+\smallskip\noindent\textbf{二次項と分母の中心。}
+従って最小性により $j=2$ の項が必要である。
+$q=2\epsilon-a$ とすると、式\eqref{eq:line-off-six}から
+\[
+         H-1-2m+t<a<2b-m+t .
+\]
+全六組で $H-1-m<2b<H-m$ だから
+\[
+                a=H-2m,\qquad t>H-m-2b .
+\]
+表の $t$ の下界と合わせると $t>1/2$ なので $q$ は整数でなく、
+他の項はない。$\alpha\ne0$ により $Q_*\sim T_*^2/X_*^a$ の項を消す。
+
+$Y_1=X+\rho$、$\rho\in\C$ とし、
+\[
+           Q=z-A_1(Y_1)T-B_1(Y_1)-\alpha T^2/Y_1^a
+\]
+に替える。$A_1$ は最高次数 $m$、最低指数 $-\lfloor a/2\rfloor$ 以上の
+Laurent 多項式、$B_1$ は次数 $H-1$ 以下の多項式を許す。
+まず $\rho=0$ とし、これらの係数で $q=\nu(Q)/x$ を最小にする。
+$\sigma=\epsilon-a/2=H/2-1+t$ とすれば $\delta<q<2\sigma$ である。
+以下の評価は、$\rho$ を変えてもこの範囲にあれば成立する。
+
+$Y_1^{\pm1},T,Q$ に重み $1,\epsilon,q$ を付けて $C$ の最大重みを $W$ とすると
+\[
+                            W\ge 2N\sigma M .
+\]
+実際、各項 $Y_1^iT^jQ^k$ で $i+aj/2\ge0$ である。
+$\lambda=0$ では $v=0,\ Q$ を不定元とすれば $T$ の極の次数は $H$ で、
+$z$ の極の次数は $2H-a=H+2m$ である。従って
+$W(H-a/2)/\sigma\ge N(H+2m)M$ である。
+$\lambda\ne0$ では $v=0$ で $T$ が満たす二次式
+\[
+             \lambda\alpha T^2+Y_1^a(1+\lambda A_1)T
+                         +Y_1^a(P+\lambda(B_1+Q))=0
+\]
+の二根を取る。両根の極の次数は $H-m$ 以下であり、
+$z=-(P+T)/\lambda$ のそれは $H$ である。
+$M>0$ なら $C_0$ の値の積は前定理と同じく非零多項式なので
+$2W(H-m-a/2)/\sigma\ge2NHM$ を得る。
+
+したがって $W>HM$ であり、関係式の全項 $Y_1^iT^jQ^k$ に対し
+\[
+      j\sigma+kq< \frac{\sigma(q-\delta)}{\sigma-H/(2N)}
+\]
+となる。これは定理\ref{th:line-diagonal-special}の
+$\mathcal A$ と同じく、最大重みから $\min(i+aj/2)$ を引いた幅による。
+右辺は $2q,\ q+\sigma,\ 3\sigma$ のいずれよりも小さい。
+実際 $q<2\sigma$ と
+\[
+           2\sigma+\delta=H-2+m+t>2H/N,\qquad
+           \sigma+\delta=H/2-1+m\ge 3H/(2N)
+\]
+を用いればよい。従って $Q_*$ は $(Y_1)_*^i T_*^j$、$0\le j\le2$ の
+一次結合となる。
+$j=1$ なら $i>\delta-H/(2N)-a/2$ であるから、六組すべてで
+$i\ge-\lfloor a/2\rfloor$ である。
+最小性より $j=2$ の項が必要で、$q=2\sigma-c$、$c$ は正整数となる。
+上の幅の評価は $c<H/N-\delta$ を与えるから
+$(H,m,N)=(4,1,3),\ a=2,\ c=1$ だけが残る。
+
+この場合 $q=2\epsilon-3$ であり、他の項はない。
+$T_*^2/X_*^3$ の係数を $\gamma$ とする。
+$Y_1=X+\rho$ とし、$-2\alpha\rho=\gamma$ と取れば
+\[
+             \frac{\alpha}{(X+\rho)^2}
+                 =\frac{\alpha}{X^2}+\frac{\gamma}{X^3}+O(X^{-4})
+\]
+だから、この分母の変更で $Q$ の次数が真に下がる。
+$A_1$ の多項式部分と $B_1$ は新変数で書き直し、
+$X^{-1}$ の項だけ $(X+\rho)^{-1}$ に替えればよい。
+この誤差の次数は $\epsilon-2<2\epsilon-3$ 以下に抑えられる。
+新しい中心で再び最小化すれば、$c\ge2$ が必要となって矛盾する。
+\end{proof}
+
+\subsection{二次の比較での二根と分母}
+\label{subsec:line-off-square}
+
+\begin{theorem}\label{th:line-off-square}
+定理\ref{th:line-next-power}の第一の場合で $p=2,\ m=H-1$ なら
+$H=2,\ N\le4$ である。
+\end{theorem}
+\begin{proof}
+反対に
+\[
+       (H,N)=(4,3),(3,3)\quad\text{または}\quad H=2,\ 5\le N\le7
+\]
+とする。$s_0=m+t,\ \epsilon=m+2t,\ m-2H/N<t<1/2$ である。
+$v=P(X)+T$ とし、$Y_1=X+\rho$、$\rho\in\C$ と置く。二つの段階で
+\[
+      Q=z^2-A(Y_1)T-B(Y_1)z-C_1(Y_1)
+             -\gamma zT/Y_1-\lambda T^2/Y_1^2
+\]
+を使う。ここで $\deg A=m,\ \deg B\le m,\ \deg C_1\le2m$ とし、
+$A$ の最高項は $z_*^2$ を消すように選ぶ。
+第一段は $l=0,\ \gamma=\lambda=\rho=0$、第二段は $l=1,\ \gamma\ne0$
+とする。第二段は $H\ge3$ の場合にしか使わない。
+$q=\nu(Q)/x$ とし、両段で $q<2s_0$ とする。
+体積形式は
+\[
+       \frac{dY_1\wedge dT\wedge dQ}{v(2z-B-\gamma T/Y_1)}
+\]
+の定数倍である。分母の括弧の最高部は $2z_*$ であり、対数微分の係数の次数は
+$S=q-\delta,\ \delta=m-t$ となるので $q>\delta$ である。
+
+\smallskip\noindent\textbf{両段に共通する評価。}
+$C=v^M G$ を前と同様に取り、$Y_1^{\pm1},z,T,Q$ を用いて
+$z$ に関して一次以下の標準形にする。重み $(1,s_0,\epsilon,q)$ による最大重みを
+$W$ とする。最高部では $T=\kappa_1 z^2/Y_1^m$、$\kappa_1\ne0$ を代入すれば
+$z$ の指数の偶奇で標準単項式が区別される。
+標準形の各項 $Y_1^i z^j T^k Q^a$ について $i+lk\ge0$ である。
+実際 $z^2$ の置換において $Y_1$ の負冪は $T/Y_1$ としてしか生じない。
+\[
+             \sigma=\epsilon-l,\qquad
+             b_l=\frac{H(H-l)}{N(H-1/2)}
+\]
+と書くと
+\begin{equation}\label{eq:line-off-square}
+                         W\ge H\sigma M/b_l
+\end{equation}
+となる。実際、$v=0$ で $T=-P(X)$ とし、$Q$ を不定元として
+$z$ の二根を取る。$z$ の一次の係数は $X$ の極の次数が $m$ 以下、
+定数項は $AT$ の寄与によりちょうど $2m+1$ である。
+従って二根とも極の次数は $m+1/2$ であり、
+$\Pi$ の極の次数は $N(m+1/2)$ となる。
+$M>0$ なら $C_0(X,z)$ の二根での値の積は $Y_1$ の Laurent 多項式であるが、
+$Q$ の最高係数は $[z^{\deg_z C_0}]C_0$ の平方の定数倍であり、
+その極の次数は非負である。
+他方 $i+lk\ge0$ と
+\[
+          \frac{m+1/2}{s_0}\le \frac{H-l}{\sigma}
+\]
+により $C$ の各根での極の次数は $(H-l)W/\sigma$ 以下である。
+これで式\eqref{eq:line-off-square}を得る。
+
+両段で $\sigma>b_l$ である。$M=0$ でも $W>0$ だから $W>HM$ となる。
+$X_*,z_*$ は独立なので最高部を割る既約関係式 $J$ が
+$\C[Y_1^{\pm1},z,Q]$ にあり、$Q$ を含む。
+重複度評価には $Y_1,T,Q$ の Euler 導分を使える。
+実際 $z$ は二次式の根であり、$Y_1,T,Q$ を固定する各偏微分の
+$z$ への作用は陰函数微分で計算できる。分母 $2z-B-\gamma T/Y_1$ の最高部は
+$2z$ だから、最高部では $z^2=\kappa_1^{-1}Y_1^mT$ による延長になる。
+特に $Q\partial_Q$ は最高部の $z$ を殺すので、
+$J$ の重複度 $K$ 回の反復で非零の初項を得る。
+従って $W-HM<(q-\delta)K$ である。
+$T=\kappa_1 z^2/Y_1^m$ の代入後の第二の重みを
+$Y_1,z,Q$ に対して $1,(m+l)/2,0$ とすれば、標準単項式では非負となる。
+最大重みから第二の最小重みを引いて、$J$ の各項 $Y_1^i z^j Q^k$ に対し
+\begin{equation}\label{eq:line-off-square-width}
+             j\sigma/2+kq\le W/K<
+                 \frac{\sigma(q-\delta)}{\sigma-b_l}
+\end{equation}
+を得る。
+
+\smallskip\noindent\textbf{第一段。}
+$A,B,C_1$ を選び $q$ を最小にする。式\eqref{eq:line-off-square-width}の右辺は
+$2q,\ q+\sigma/2,\ n\sigma/2$ のいずれよりも小さい。
+ここで $H=3$ では $n=5$、他は $n=4$ とする。
+実際、$q=2s_0$ で調べれば十分で、$\sigma-b_0$ を掛けた差は次の通りである。
+$H=2$ では右辺が最大になる $N=5$ を記した。
+\[
+\begin{array}{c|ccc}
+ H& 2q & q+\sigma/2 & n\sigma/2\\ \hline
+ 2&(30t^2+73t+13)/15 &(42t+5)/30 &(2t+1)(15t-1)/15\\
+ 3&2(5t^2+23t+6)/5 &12t/5 &4t(t+1)\\
+ 4&(42t^2+313t+183)/21 &(62t+29)/14 &(2t+3)(21t-1)/21
+\end{array}
+\]
+従って $J$ は $Q$ に関し一次、その係数は $Y_1$ の単項式の定数倍である。
+$Q_*$ の表示に現れる各項 $z_*^j X_*^{-a}$ は $j<n$ で
+\begin{equation}\label{eq:line-off-square-range}
+        (j-2)s_0<a<j(m+l+b_l)/2-\delta
+\end{equation}
+を満たす。右の不等式は $q=js_0-a$ による。
+$j=0,1,2$ の項は $a\le m\lfloor j/2\rfloor$ だから
+$X,z,T$ の多項式で消せる。実際、$j=1$ での上界は一未満、
+$j=2$ では $b_0+t<m+1$ である。
+$j=4$ があり得る $H=3$ でも $4<a<4+2b_0-\delta<5$ となる。
+$j=3$ なら $m+t<a<(m+3b_0)/2+t$ より、
+$H=2$ では上界が二未満であり不可能、$H=3,4$ では
+$a=m+1$ のみである。従って $H=3,4$ が残り、$H=3$ なら $t>1/5$ である。
+消せる項を消した後
+\[
+                Q_*\sim z_* T_*/X_*,\qquad q=2m-1+3t
+\]
+を得る。
+
+\smallskip\noindent\textbf{第二段。}
+この項を $\gamma zT/X$ で消し、$\rho=0$ で $\lambda,A,B,C_1$ を調整して
+$q$ を最小にすると $q<2m-1+3t$ である。
+$H=4$ では式\eqref{eq:line-off-square-width}の右辺が $q$ 未満になる。
+実際 $q=2m-1+3t$ での差に $\sigma-b_1$ を掛けた値は
+$-2(7t^2-2t-1)/7>0$ である。
+
+$H=3$ では右辺が $2q,\ q+\sigma/2,\ 3\sigma$ のいずれよりも小さい。
+同じ端点での差に $\sigma-b_1$ を掛けるとそれぞれ
+\[
+           (20t^2+36t+1)/5,\quad 3(6t-1)/10,\quad
+                      2(2t+1)(5t-1)/5
+\]
+となる。よって再び $Q_*$ は $z_*^j X_*^{-a}$ の一次結合であり、
+$j\le5$ である。式\eqref{eq:line-off-square-range}の下界は今度は
+$js_0-(3+3t)$ に強まる。$b_1=4/5$ なので
+\[
+                j(2+t)-3-3t<a<19j/10-2+t .
+\]
+$j=0,1$ の項は $a\le0$ であり、$j=2$ の項は $a\le2$ なので消せる。
+$j=5$ では $7<a<8$ であり不可能である。
+$j=4$ では $a=6$ しかなく、これは $T^2/X^2$ で消せる。
+$j=3$ では $a=4$ しかない。従って消せる項を除けば $Q_*\sim z_*T_*/X_*^2$ である。
+
+ここで $Y_1=X+\rho$ とし、
+$\gamma zT/Y_1$ の $zT/X^2$ に対応する係数 $-\gamma\rho$ をこの項に合わせる。
+$\lambda T^2/X^2$ を $\lambda T^2/Y_1^2$ に替える誤差の重みは
+$2\epsilon-3=1+4t<2+3t$ 以下である。
+従って新しい中心で $q<2+3t$ を達成できる。
+同じ評価で最小にすれば $j=3$ の項も現れず、矛盾する。
+\end{proof}
+
+\begin{theorem}\label{th:line-off-four}
+第一型で、もとの四初項の超越次数を二とする。
+定理\ref{th:line-next-cyclic}の $h\ge2$ で
+$R_*^h$ が非対角成分の初項に比例すれば
+\[
+                            h=2,\qquad N=3 .
+\]
+\end{theorem}
+\begin{proof}
+定理\ref{th:line-next-power}、\ref{th:line-off-six}、\ref{th:line-off-square}
+より $H=2,\ N=4,\ p=2,\ m=1$ を排除すればよい。
+$s_0=1+t,\ \epsilon=1+2t,\ 0<t<1/2$ である。
+前定理の第一段の $Q$ を用いると、$1-t<q<2+2t$ で
+式\eqref{eq:line-off-square-width}の右辺は
+\[
+                 \frac{\epsilon(q-1+t)}{\epsilon-2/3}
+\]
+である。これは $2q,\ q+\epsilon,\ 3\epsilon$ より小さい。
+実際、$q=2+2t$ での差に $\epsilon-2/3$ を掛けると
+$(6t^2+13t+1)/3,\ t(6t+7)/3,\ 3t(2t+1)$ となる。
+従って関係式 $J$ は $Q$ に関し一次で、その係数は $z$ について一次以下、
+他の項の $z$ 次数は五以下である。$s_0$ は整数でないので
+$Q$ の係数は単項式である。
+この係数が $z$ を含まなければ、式\eqref{eq:line-off-square-range}で
+\[
+                    (j-2)(1+t)<a<5j/6-1+t
+\]
+となる。$j=3,4,5$ なら上界はそれぞれ $2,3,4$ 未満なので整数はない。
+$j\le2$ の項は前定理と同じく多項式で消せるから矛盾する。
+
+よって $zQ$ の倍数が必要であり、既約性から $q+s_0$ が整数である。
+$q+\epsilon/2$ と幅の上界との比較は、$q=2+2t$ の端での差に
+$\epsilon-2/3$ を掛けると $(6t-1)/6$ なので $t<1/6$ を要する。
+従って $2<q+s_0<3+3t$ より $q+s_0=3$ である。
+$1\le j\le5$ では $jt$ は整数でないので
+\[
+               z_*Q_*=\alpha X_*^3,\qquad q=2-t,\qquad \alpha\ne0
+\]
+を得る。さらに $5/2=q+\epsilon/2<\epsilon/(\epsilon-2/3)$ なので
+$t<1/18$ である。
+
+\smallskip\noindent\textbf{無限遠での補正。}
+$X$ を定数だけ平行移動し、前定理の $A(X)$ の定数項を零にする。
+$z$ も定数だけ平行移動して $B(X)$ の定数項を零にする。
+さらに $C_1(X)$ の定数項は $Q$ に移してよく、一次の項は $T$ の
+定数の平行移動で吸収する。いずれの初項も変わらず、
+\[
+       Q=z^2-bXz-cX^2-aXT,\quad a\ne0,\qquad v=P(X)+T,\quad\deg P=2
+\]
+としてよい。$\Pi$ も変数変換後の多項式を表し、
+$z$ の極の次数が $3/2$ のとき $\Pi$ のそれは六である。
+\[
+    U=z/X,\qquad p=zQ/X^3-F(1/U),\qquad
+    \phi=-\nu(p)/x>0
+\]
+とし、定数項が $\alpha$ の多項式 $F$ を取る。ここで $p$ は新しい変数である。
+体積形式は $dX\wedge dz\wedge dQ/(avX)$ の定数倍だから、
+$X,U,p$ の対数微分の係数の正規化次数は $1-\phi\ge1/x$ となる。
+従って $\phi$ が最大となる $F$ を取れる。
+
+非定数 $G\in\C[f,Y]$ に対し前定理の $C=v^M G$ を用い、$X,z,T$ での
+通常次数を $D$ とする。
+\[
+      z=XU,\qquad T=\frac X a\left(U^2-bU-c-\frac{p+F(1/U)}{U}\right)
+\]
+と置き、$X,U,p$ の重み $(1,t,0)$ と $(1,t,-\phi)$ での
+最大重みを順に $W_0,W$ とする。
+$W_0$ は前定理の第一段と同じ最大重みである。
+実際、標準形で $T$ の最高部に $XU^2/a$、
+$Q$ の最高部に $X^2(p+\alpha)/U$ が対応し、$z$ の指数の偶奇と
+$p+\alpha$ の指数で項が区別される。
+第一段の最高部の $zQ-\alpha X^3$ に沿う重複度を $K_0$ とすると、
+これは $W_0$ の最高部の最小 $p$ 指数であるから
+\begin{equation}\label{eq:line-off-four-loss}
+       0\le W_0-W\le\phi K_0,\qquad
+       \deg_p\operatorname{in}_{W} C\le K_0\le 2W_0/5 .
+\end{equation}
+最後は $q+\epsilon/2=5/2$ と式\eqref{eq:line-off-square-width}の
+重複度の評価による。ここで $\operatorname{in}_{W} C$ は第二の重みの最高部である。
+
+さらに
+\[
+                         W_0\ge(1-t/2)D
+\]
+となる。実際、通常次数 $D$ の部分を $X^D L(U,T/X)$ と書く。
+$L(U,V)$ を $aV-U^2+bU+c$ で最大限に割り、その指数を $r$ とすると
+$r\le D/2$ である。$(p+F(1/U))/U$ の代入後、
+$p$ の代わりに $p+F(1/U)$ を変数と見てその $r$ 乗の係数を取れば、
+$U^{-r}$ と非零多項式の積となる。重み $(1,t,0)$ は
+$p$ を $p+F(1/U)$ に替えても変わらないから主張を得る。
+
+\smallskip\noindent\textbf{二根での評価。}
+上の表示で $C$ の全ての項 $X^dU^j p^k$ は
+\[
+             d\le D,\qquad j+3k\le2d,\qquad
+             d+tj-\phi k\le W
+\]
+を満たす。二番目は $X,z,T$ の各項で確認できる。
+従って $\epsilon j+(3-2\phi)k\le2W$、特に $j\le2W/\epsilon$ となる。
+
+$M>0$ とし、$v=0,\ p=\eta X^{-\phi}$ となる二つの根で評価する。
+$\eta$ は不定元である。$T=-P(X)$ として
+\[
+        z^2-bXz-cX^2+aXP(X)
+                 =\frac{X^3}{z}\bigl(F(X/z)+\eta X^{-\phi}\bigr)
+\]
+の両辺を $X^3$ で割り $z=X^{3/2}y$ と置けば、無限遠で
+$y^2+a\lc(P)=0$ の二つの単根を得る。
+対応する根 $z_+,z_-$ の差の極の次数は $3/2$ である。
+それぞれ $\eta=0$ の根との差は、$\eta$ の非零定数倍を
+最高係数として極の次数が $-\phi$ となる。実際、割った式で
+$\eta$ の項は $\eta X^{-3/2-\phi}/y$ で、$y$ 微分は単元である。
+
+$C|_{v=0}=\Pi^M C_0(X,z)$ とする。$C_0$ を $\C((1/X))$ の代数閉包上で
+$z$ の一次式に分解する。各因子 $z-\beta_1$ について
+$z_\pm-\beta_1$ の少なくとも一方は極の次数が $3/2$ 以上であり、
+他方も $\beta_1$ は $\eta$ に依存しないから $-\phi$ 以上である。
+$C_0$ の最高係数は $X$ の多項式なので、
+二根における $C_0$ の値の積の極の次数は非負である。
+一方 $U$ の極の次数は $1/2$ だから、各根での $C$ の極の次数は
+\[
+                  W+(1/2-t)2W/\epsilon=2W/\epsilon
+\]
+以下となる。従って $4W/\epsilon\ge12M$、すなわち
+$W\ge3\epsilon M$ である。$M=0$ のときにも
+式\eqref{eq:line-off-four-loss}から $W>0$ である。
+
+\smallskip\noindent\textbf{$X$ 指数の幅。}
+$W>2M$ なので、$X_*,U_*,p_*$ の既約関係式
+$J\in\C[X^{\pm1},U^{\pm1},p]$ があり、これは $p$ を含む。
+最高部での重複度 $K$ は
+\[
+          W/3\le W-2M<(1-\phi)K
+\]
+を満たす。式\eqref{eq:line-off-four-loss}から
+\[
+      K\deg_p J\le 2W_0/5\le 2W/(5-2\phi)<2K
+\]
+なので $J$ は $p$ に関し一次である。
+また最高部の全項で
+\[
+               W=d+tj-\phi k\le\epsilon d,\qquad d\le D .
+\]
+$X$ 指数の最大値と最小値の差は積について加法的で、$J^K$ は最高部を割る。
+ところが $t<1/18$ より
+\[
+ \frac{D-W/\epsilon}{K}
+     <3(1-\phi)\left(\frac{36}{35(1-2\phi/5)}-\frac9{10}\right)<1 .
+\]
+実際、最後の右辺で括弧内の分母を揃えれば、
+$(1-\phi)/(1-2\phi/5)\le1$、$\phi(1-\phi)\le1/4$ と
+$1-2\phi/5\ge3/5$ から $3(9/70+3/20)<1$ が上界となる。
+よって $J$ の全項で $X$ の指数は同じである。
+斉次性から $p_*$ は $U_*^{-1}$ の正整数冪の定数倍となる。
+対応する項を $F$ に加えれば定数項を変えずに $\phi$ が増えるので矛盾する。
+\end{proof}
+
+\subsection{逆向きの二乗と重みの変更}
+\label{subsec:line-off-inverse}
+
+\begin{theorem}\label{th:line-off-inverse}
+第一型で、もとの四初項の超越次数を二とする。
+$H=2,\ N=3,\ v_*\sim X_*^2$ とし、$T=v-P(X)-\lambda z$ とする。
+このとき
+\[
+              z_*\sim X_*T_*^2,\qquad 2\nu(T)/x=t>2/3
+\]
+は不可能である。ここで $\lambda=0$ も許す。
+\end{theorem}
+\begin{proof}
+$r=\nu(T)/x$ とすれば $1/3<r<1/2$ であり、$X_*,T_*$ は独立である。
+$Q=z-A(X,T)$ とし、初項が $X_*,T_*$ の多項式で表される限り
+その多項式を引いて $q=\nu(Q)/x$ を下げる。体積形式は
+$dX\wedge dT\wedge dQ/v$ の定数倍だから
+\[
+                S=q-1+r\ge 1/x,\qquad 1-r<q<1+2r
+\]
+となり、この操作は止まる。$A$ の重み $(1,r)$ の最高項は
+$XT^2$ の定数倍で、他の項の重みは $1+2r$ 未満である。
+従って $T$ の次数 $n$ は二、三、四のいずれかであり、二次の係数は一次式、
+三次と四次の係数は定数である。$n=3$ のときは $q<3r$ である。
+
+前と同じく $C=v^M G$ の $X,T,Q$ に関する重み $w=(1,r,q)$ での
+最大重みを $W$ とする。$M>0$ なら $v=0$ 上で
+$C=\Pi^M C_0(X,z),\ C_0\ne0$ と書ける。
+$W\ge cM,\ c>2$ が分かれば、$M=0$ のときも $W>0$ なので
+初項の既約関係式 $J$ があり、$Q$ を含む。最高部における重複度を $K$ とすると
+\begin{equation}\label{eq:line-off-inverse}
+           W-2M< SK,\qquad
+           \mathrm{wt}(J)\le W/K< \frac{cS}{c-2}.
+\end{equation}
+
+\smallskip\noindent\textbf{$\lambda\ne0$ の場合。}
+$v=0,\ Q=\eta X^q$ とし、$\eta$ は不定元とする。
+\[
+             P(X)+T+\lambda\bigl(A(X,T)+Q\bigr)=0
+\]
+の根を取る。$n=2,4$ のとき $T$ の極の次数は全て $1/2$ 以下であり、
+$n=3$ では一根で一、他の二根で $1/2$ 以下である。
+実際、$n=3$ で $T=Xy$ と置き $X^3$ で割ると無限遠の非零根は単根一つで、
+$1/2$ より大きく一未満の次数では $XT^2$ の項が単独で最大となる。
+どの根でも $z=-(P+T)/\lambda$ の極の次数は二で、$\Pi$ のそれは六である。
+
+$n=3,4$ では $C_0$ の値の積は非零で、$X,Q$ の多項式に
+$Q=\eta X^q$ を代入したものだから極の次数は非負である。
+よって $n=3$ では $2W/r\ge18M$、$n=4$ では $2W/r\ge24M$ を得る。
+$n=2$ では $b=\deg_z C_0,\ c_b=[z^b]C_0$ とし、
+$C_0$ の二つの値の積の $\eta^b$ の係数を取る。
+これは $c_b^2(X^q/[T^2]A)^b$ の非零定数倍なので
+\[
+                W/r\ge12M+2\deg c_b+(q-1)b
+\]
+となる。$q\ge1$ なら $W\ge12rM$ を得る。
+$q<1$ なら $[T^2]A$ の根 $\alpha$ で $v=0,\ T=\eta/(X-\alpha)$ とする。
+$z$ は単純極を持ち、$Q$ の極は高々単純である。
+$q>1-r>r$ より $W/q\ge3M+b-\ord_\alpha c_b$ を得る。
+従って $W(1/r+2/q)\ge18M$ となる。ところが
+$7r-9r^2>1>q$ より $c=18rq/(q+2r)$ は $2q/(1-r)$ より大きく、
+式\eqref{eq:line-off-inverse}の右辺が $q$ 未満となるので矛盾する。
+
+残る $n=2,4$ では $c=12r$ とする。$6r>2$ と
+$q+r<1+3r<6r$ より式\eqref{eq:line-off-inverse}の右辺は
+$2q,\ q+r,\ 6r$ のいずれよりも小さい。
+$n=3$ では $c=9r$ として同じ結論を得る。
+実際、$q=3r$ の端で $9r(4r-1)/(9r-2)<4r$ である。
+従って $J$ は $Q$ に関し一次でその係数は $X$ の単項式の定数倍、
+他の項の $T$ 次数は五以下である。
+$Q_*$ の表示に $X_*^{-a} T_*^j,\ a\ge1$ の項があれば、
+$q=jr-a,\ jr<cS/(c-2)$ なので $a<2jr/c-1+r$ となる。
+$n=2,4$ なら $j\le5$、$n=3$ なら $j<4$ だからいずれも上界は一未満である。
+従って $Q_*$ は $X_*,T_*$ の多項式となり、矛盾する。
+
+\smallskip\noindent\textbf{$\lambda=0$ での二つの重み。}
+$v=P(X)+T$ とし、
+\[
+                 d=\deg_X A(X,-P(X))
+                   =\begin{cases}5&n=2,\\2n&n=3,4\end{cases}
+\]
+とする。$v=0$ で $Q$ を不定元とすれば $z$ の極の次数は $d$ となり、
+$2W/r\ge3dM$ である。式\eqref{eq:line-off-inverse}で $c=3dr/2>2$ とし、
+$\mathrm{wt}(J)\ge q$ を使うと
+\[
+                  q>3dr(1-r)/4>d/6\ge5/6
+\]
+を得る。次の重みを取る。
+\[
+ \ell=\max\left(1-r/2,\frac{d-q}{d-2/3}\right),\qquad
+ \alpha=2-\frac{2-r}{\ell},\qquad
+ w'=w-\ell e,\qquad e=(1,\alpha,2/3).
+\]
+ここで $0<\ell<1,\ 0\le\alpha<r$ であり、
+$w'=(1-\ell,2(1-\ell),q-2\ell/3)$、$q-2\ell/3\ge d(1-\ell)$ である。
+
+$w$ による $C$ の最高部の全項について
+\begin{equation}\label{eq:line-off-inverse-min}
+                 i+\alpha j+2k/3\ge2M\qquad (X^iT^jQ^k)
+\end{equation}
+となることを示す。$w'$ による最高部で $e$ の最大重みが $2M$ 以上なら十分である。
+実際、その項より $e$ の重みが小さい項は $w=w'+\ell e$ で最高になれない。
+$w'$ による $v$ の最高部を $v'=T+\lc(P)X^2$ とし、
+$z=Q+A$ の最高部を $z'$ とする。$A$ の各項 $X^iT^j$ で $i+2j\le d$ なので
+$z'$ は $Q$ に関しモニックな一次式で、$\Pi$ の最高部は $\kappa(z')^3$ である。
+$v'=0$ でも $X,z'$ は独立である。
+
+$G$ の $v$ に関する Laurent 展開から
+\[
+       C=\sum_{a=0}^{M-1}v^a\Pi^{M-a}B_a(X,z)+v^M B_M(X,T,Q)
+\]
+と書ける。各非零 $B_a(X,z)$、$a<M$ の $w'$ での最高部は
+$X,z'$ の非零多項式なので $v'$ で割れない。
+従って表示の各項のうち $w'$ で最大となるものの最小添字を $a$ とすると、
+その最高部は他の項で消えない。実際、$(v')^a$ で割って $v'=0$ とすれば、
+$a<M$ なら $Q$ の次数が $3(M-a)$ 以上の非零式が残る。
+従って $(v')^a$ を除いた部分の $e$ での最大重みは $2(M-a)$ 以上である。
+$a=M$ でもこの下界は明らかであり、$v'$ の $e$ での最大重みは二なので
+式\eqref{eq:line-off-inverse-min}が従う。
+
+\smallskip\noindent\textbf{分母の排除。}
+最大重み $w$ から最低重み $e$ を引くと、式\eqref{eq:line-off-inverse-min}と
+式\eqref{eq:line-off-inverse}から $J$ の各項 $X^iT^jQ^k$ について
+\[
+                  j(r-\alpha)+k(q-2/3)<q-1+r
+\]
+を得る。$q>5/6>1/3+r$ だから $k\le1$ である。
+$TQ$ の倍数があれば式\eqref{eq:line-off-inverse}より
+$q>(3d/4-1)r$ が必要である。このとき
+\[
+       (3d/4-1)r-\left(d-\tfrac35(d-2/3)(2-r)\right)
+                   =(d-4)(3r+4)/20>0
+\]
+だから $\ell<3(2-r)/5$、すなわち $\alpha<1/3$ となり上の不等式に反する。
+
+従って $Q_*$ は $X_*^{-a}T_*^j$ の一次結合である。
+$\alpha=0$ なら $jr<q-1+r<3r$ であり、$\alpha>0$ なら
+\[
+ j<\frac{q-1+r}{r-\alpha}
+   =\frac{d-q}{2-r}\left(1+\frac{r-1/3}{q-2/3}\right)
+   <\frac{5d}{9}\left(1+\frac1{d-4}\right)<6 .
+\]
+最後は $d=5,6,8$ を用いた。従って式\eqref{eq:line-off-inverse}より
+$a<4j/(3d)-1+r<1$ となる。再び $Q_*$ は多項式となり矛盾する。
+\end{proof}

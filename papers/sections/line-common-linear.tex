@@ -1,0 +1,771 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二つの非対角成分の重みが等しい場合の共通核}
+\label{subsec:line-common-linear}
+
+第二型の $i=0,\ j=1$ では、例外の形式的な最高部に三つの方向がある。
+二重被覆上でそれぞれの方向に沿う消滅位数を使う。
+特に、剪断の後も二つの方向の増分を合わせて評価する。
+
+\begin{theorem}\label{th:line-common-linear}
+四初項の超越次数が一で第二型の $i=0,\ j=1$ のとき、
+両模型で定理\ref{th:line-mixed-pairs}の共通核の結論が成り立つ。
+\end{theorem}
+\begin{proof}
+\smallskip\noindent\textbf{例外の三方向。}
+横断的な導分の共通核と異なる核を持つ階数二の線形導分 $\xi$ があるとする。
+定数倍を調整して非対角の二成分の初項を一致させ、
+その二成分を $h+z,h-z$、対角の二成分を $x,y$ と書く。
+\[
+  xy=h^2-z^2+1,\qquad
+  \nu(h)=s=n=l,\quad \nu(y)=q,\quad \nu(x)=m=2s-q,\quad
+  0<\nu(z)<s .
+\]
+$z$ の正値性は補題\ref{lem:line-positive}による。
+$q<s$ かつ $q\nmid s$ である。以下
+\[
+       A=m/2,\qquad B=q/2,\qquad b=L_\xi,\qquad e=s-1-b
+\]
+とする。$A+B=s,\ A>B$ であり、式\eqref{eq:line-common-bound}より $e\ge0$ である。
+
+定理\ref{th:line-common-one}の証明の表で、$z$ の形式的な重みは $s$ である。
+$\widehat\xi z$ は初項の点で消えるから、
+正の重みの二方向の一次結合なら $\widehat\xi$ は $x,z$ を固定し、
+負の重みなら $y,z$ を固定する。
+重み零なら階数二だから $h,z$ を固定する場合だけが残る。
+$\xi$ 自身の固定平面の形式的最高部は $\widehat\xi$ の固定平面なので、
+低い重みの項を調整すると、非零定数倍を除き次の表になる。
+\[
+\begin{array}{c|r|c|ccc}
+ &\lambda_\xi&\text{固定する二元}& \xi x&\xi h&\xi y\\\hline
+ -&q-s& y,z &2h&y&0\\
+ 0&0& h,z &-x&0&y\\
+ +&s-q& x+\mu y,z &-2\mu h&x-\mu y&2h
+\end{array}
+\]
+実際、正の重みでは固定平面を
+$\langle x+\alpha h+\beta y,z+\gamma y\rangle$ と書ける。
+$h,z$ にそれぞれ $\alpha y/2,\gamma y$ を加え、
+$x$ に $\alpha h-2\gamma z+(\alpha^2/4-\gamma^2)y$ を加えればよい。
+重み零でも $h,z$ に $y$ の定数倍を加える同じ操作が使え、
+負の重みでは補正が要らない。
+いずれも行列式と各成分の初項を保つ。
+
+\smallskip\noindent\textbf{増分の範囲。}
+まず
+\begin{equation}\label{eq:line-common-linear-range}
+                b>B,\qquad \text{負の重みでは } b>A
+\end{equation}
+を示す。
+重み零では定理\ref{th:line-common-one}の証明の固有方向の評価により
+$b>mq/(m+q)>B$ である。
+正の重みで $\mu\ne0$ のときは
+$x-\mu y$ と $h$ の張る平面に相異なる反対の固有値を持ち、
+両固有ベクトルの直線次数は $m$ である。
+その積は固定する二元の多項式なので同じ評価で $s_\xi>m/2$、
+従って $b>B$ である。
+
+残る二つの冪零の場合には、$v=y$ または $x$ を固定する対角成分とする。
+$v,z$ を固定した $h$ 微分の増分は $b-s$ である。
+実際、$v$ を掛けると $\xi$ になる。
+一方、この増分は $-\nu(v)/2$ より大きい。
+以下でも用いるので理由を記す。底の任意の非定数多項式
+$H\in\C[f,Y_{\mathrm{base}}]$ を $\C[v^{\pm1},z][h]$ に書き、
+$h$ 次数を $M$、最高係数を $C_M$ とする。
+各 $v^{-i}$ の係数は $i>0$ なら $(h^2-z^2+1)^i$ で割れるから、
+$v^{\lfloor M/2\rfloor}C_M\in\C[v,z]$ である。
+微分の増分を $d_v$ として
+\[
+        -\nu(v)\lfloor M/2\rfloor\le\nu(C_M)\le Md_v .
+\]
+$d_v\le-\nu(v)/2$ なら補題\ref{lem:line-positive}より
+$v^{\lfloor M/2\rfloor}C_M$ が定数になる。
+すると $h$ 次数の各次数商の次元は高々一となり、
+底の二変数の単項式の二次増加に反する。
+これで式\eqref{eq:line-common-linear-range}を得た。
+
+$h,y$ を固定する $z$ 微分の増分は、三つの場合とも $e$ である。
+実際、$\partial_{h,y}$ は横断的で、$\lambda_{\partial_{h,y}}=q-s$ だから、
+系\ref{cor:line-common-residue}より増分は $q+e$ である。
+これは $y$ に上の微分を掛けたものの定数倍である。
+さらに
+\begin{equation}\label{eq:line-common-linear-w}
+       b<A\quad\Longrightarrow\quad w:=\nu(z)>b+1-B
+\end{equation}
+を示す。重み零のとき $v_0=h$、正のとき $v_0=x+\mu y$ とする。
+負のときは既に $b>A$ である。$v_0,y$ の組も横断的なので、
+$u_0=\nu(v_0)$ として
+\[
+  \nu(dv_0\wedge dy)=u_0+q-b,\qquad
+  \nu(dv_0\wedge dz)=1+b+u_0-s .
+\]
+後者では $\xi$ が $\partial_{v_0,z}$ の定数倍であることを使った。
+$dv_0$ の $d\log Z$ 成分は次数 $u_0$ を持つので、
+これにより二つの微分からその成分を消去すると
+\[
+ \nu(dz\wedge dy)\le\max(w+q-b,q-e),\qquad
+               d_y\le\max(w-b,-e)-1 .
+\]
+ここで体積形式は $dz\wedge dh\wedge dy/y$ の定数倍である。
+先の $d_y>-B$ と $b<A$ から式\eqref{eq:line-common-linear-w}が従う。
+
+\smallskip\noindent\textbf{二重被覆上の二方向。}
+$x=X^2,\ y=Y^2,\ h=XY$ とする次数環の被覆を取る。
+重みは $(A,B,w)$、被覆変換は $(X,Y,z)\mapsto(-X,-Y,z)$ である。
+形式的な重みをここでは $z$ のみ $w$ に下げている。
+定理\ref{th:line-next-cyclic}の証明の「共通因子」により、
+初項の点 $p$ で単純に消える半不変式 $F$ を取れる。
+実際、$xy=h^2-z^2+1$ の最高部は $xy-h^2$ であり、
+同証明で射影共通零点を排除するための $m>s,\ q\nmid s$ が成立する。
+各 $H$ の最高部は、$p$ での重複度を $K$ とすると $F^K$ で割れる。
+$F$ は一つの既約因子の被覆群軌道の相異なる因子の積であり、
+座標因子を持たない。
+
+表の順に、$\xi$ のこの重みでの最高導分を定数倍を除いて
+\[
+             E=Y\partial_X,\qquad X\partial_X-Y\partial_Y,\qquad
+                   X\partial_Y
+\]
+と書ける。いずれも $z$ を固定し、形式的な増分は表の $\lambda_\xi$ である。
+$p$ から $z$ のみを変える方向と $E$ の流れに沿う
+$F$ の消滅位数をそれぞれ $a,c$ とし、$\omega=\mathrm{wt}(F)$ とする。
+有限のものについて
+\begin{equation}\label{eq:line-common-linear-cost}
+                    \omega\le a(w+e),\qquad
+                    \omega\le cb,\qquad b+e=s-1 .
+\end{equation}
+実際、$z$ 微分と $\xi$ でそれぞれ $aK,cK$ 回微分して
+式\eqref{eq:line-common-two-directions}と同じ比較を行う。
+$p$ で二方向と重みの Euler ベクトルは独立だから、$a,c$ の一方は一である。
+
+\smallskip\noindent\textbf{小さい $e$ で可能な因子。}
+$0\le e<B$ とする。この段落では式\eqref{eq:line-common-linear-cost}と
+$0<w<s$ だけを増分と重みに関する追加条件として使い、
+\begin{equation}\label{eq:line-common-linear-monomial}
+                   F\sim z-\lambda y^k\qquad(k\ge1,\ \lambda\ne0)
+\end{equation}
+を示す。$a=1$ なら $\omega\le w+e$ より $z$ を含む項は純冪一項である。
+その指数が二以上なら $\omega\le2e<q$ であり、
+同じ指標の $z$ を含まない項はない。従って指数は一で、
+$w<s$ より式\eqref{eq:line-common-linear-monomial}を得る。
+
+$a\ne1$ なら $c=1,\ \omega\le b<s$ である。
+$X$ が現れなければ、斉次性と $F_z(p)=0$ より $F_Y(p)=0$ となり矛盾する。
+従って $2A>s,\ A+B=s$ と指標から項は
+\begin{equation}\label{eq:line-common-linear-support}
+       Xz^\rho,\qquad Y^{2j-1}z^{p_j},\qquad
+                       s+\rho w=jq+p_j w
+\end{equation}
+の形である。後者の項数を $k$ とする。
+各 $p_j$ は相異なり、$q\nmid s$ から $\rho$ とも異なるため、
+Vandermonde 行列により $2\le a\le k$ となる。
+$\rho\ge1$ なら $\omega=A+\rho w\le b=s-1-e$ より $w+e<B$。
+すると $\omega<kB$ だが、最大の $j$ は $k$ 以上なので
+$\omega\ge(2k-1)B$ となり矛盾する。
+
+$\rho=0$ のときは
+\begin{equation}\label{eq:line-common-linear-k}
+                         A\ge k(w+B)
+\end{equation}
+である。実際、$p_j$ は全て正であり、$w$ は $q$ の倍数でないから
+相異なる指数の差は $q/\gcd(w,q)\ge2$ の倍数である。
+よって $s\ge kq+w$ かつ $s\ge q+(2k-1)w$ である。
+$w\le B$ なら前者、$w\ge B$ なら後者から
+式\eqref{eq:line-common-linear-k}が従う。
+これは $A=\omega\le k(w+e)$ と両立しない。
+
+\smallskip\noindent\textbf{残る増分での接触。}
+$e\ge B$ なら $b<A$ であり、重み零と正の二つを考えればよい。
+式\eqref{eq:line-common-linear-w}も成立する。
+$c=1$ なら $\omega\le b<A$ だから $X$ は現れない。
+座標因子がないので純冪 $z^{d_1},Y^{2k}$ がともに現れ、
+$d_1w=kq\le b$ となる。特に $b\ge q=2B$ だから $w>b+1-B>b/2$ であり、
+$d_1=1$、従って式\eqref{eq:line-common-linear-monomial}を得る。
+
+以下 $c\ne1,\ a=1$ とする。式\eqref{eq:line-common-linear-range}から
+\[
+                         \omega\le w+e,\qquad e<A .
+\]
+$z$ の指数を固定した項のうち、二項の $X$ 指数の差の絶対値は
+$q/\gcd(q,s)\ge2$ の倍数である。
+実際、指数の差 $(i,j)$ は $Ai+Bj=0,\ 2\mid i-j$ を満たすからである。
+また角方向の流れに制限すると、重み零の場合は $X,Y$ 指数の差ごとに、
+正の場合は $Y$ 指数ごとにまとめればよい。
+後者では $X$ を固定して $Y$ を動かすからである。
+いずれも零にならない組が $k$ 個あれば $c\le k-1$ となる。
+これは零でない点における相異なる冪の和の消滅位数の評価である。
+
+$\omega\ge2A$ なら $w>A>e$、従って $F$ の $z$ 次数は一である。
+$z$ の係数は重み $e$ 以下なので一項だけである。
+定数項の項数を $k$ とすると $\omega\ge2(k-1)A$ となる。
+$k\ge2$ なら定数項の各項は角方向で異なる組に属し、
+少なくとも一組は消えないから $c\le k$ である。
+よって $\omega\le kb<kA$ に反する。
+$k=1$ なら二項が同じ組に属さなければ $c=1$ であり、
+同じ組に属するならその比は、定数倍と逆数を除き
+$z/h^j$ または $z/X^{2j}$（$j\ge1$）でなければならない。
+いずれも $w<s$ に反する。
+
+従って $\omega<2A$ であり、$z$ の指数ごとに高々一項である。
+$c$ が有限なら $c\le\deg_z F$ となり、$\omega\le cb$ から $w\le b$ となる。
+よって $\omega\le s-1$ である。
+$X$ が現れなければ $EF(p)=0$ と斉次性から $F_z(p)=0$ となるので、
+式\eqref{eq:line-common-linear-support}を得る。
+$A+\rho w\le w+e$ と $e<A$ より $\rho=0$ である。
+角方向の組は全て異なるから $2\le c\le k$ となる。
+すると式\eqref{eq:line-common-linear-k}により
+\[
+                  A=\omega\le kb<k(w+B)\le A
+\]
+となり矛盾する。
+
+$c$ が無限なら、角方向の各組に二項以上ある。
+正の重みの場合は、同じ組の二項の $X$ 指数の差が偶数なので
+$\omega\ge2A$ となり矛盾する。
+重み零の場合の同じ組の二項の比は $h,z$ の Laurent 単項式である。
+$\omega<2s$ より $h$ 指数の差は一に限られ、
+各組は初項で消える共通の二項式 $z^d-\lambda h$ で割れる。
+これは既約で被覆群に不変なので、$F$ 自身がその定数倍となる。
+従って残る可能性は
+\[
+             \lambda_\xi=0,\qquad
+             F\sim z^d-\lambda h,\qquad d\ge2,\quad
+             w=s/d>b .
+\]
+最後の不等式は $s=\omega\le w+e$ による。
+
+\smallskip\noindent\textbf{二元の交換。}
+この最後の場合は系\ref{cor:line-common-swap}の交換を一回行うと
+定理\ref{th:line-common-off-final}の証明が適用できる。
+初段の違いを確認する。固定する平面の二元を $g'=h,\ h'=z$ とし、
+$xy=(g')^2-(h')^2+1$ である。
+$R'=g'-P(h')$ の直線次数を最小にすると、$P$ は次数 $d$、
+$0<\nu(R')<s$ である。正値性は補題\ref{lem:line-positive}による。
+右辺は $R',h'$ で書けば $h'$ に関して次数 $N'=2d$ で、
+最高係数は定数、最高項は $(h')^{N'}$ の定数倍である。
+$s'=w$ とすれば $N's'=2s$、$q\nmid s'$ である。
+また $w>b$ だから $dh$ の $d\log Z$ 成分を使った先の消去で
+$\nu(dz\wedge dy)=w+q-b$ となる。
+実際、$dv_0=dh$ であり、二つの上界 $w+q-b,\ q-e$ が異なり、
+前者を与える $dz$ の $d\log Z$ 成分の次数は $w$ である。
+従って $h',y$ を固定した $g'$ 微分の増分は $s'-1-b$ である。
+
+ここからは系\ref{cor:line-common-swap}の「交換と反復」と同じである。
+実際、$h^2-z^2+1=0$ は双曲線であり、その平面の多項式座標を交換している。
+固定二元の全ての非定数多項式の直線次数は正であり、
+固有方向の評価 $b>mq/(m+q)$ も定理\ref{th:line-common-one}の証明から従う。
+$s'<q$ なら同系の証明により $N'=3$ を要して矛盾する。
+$s'>q$ なら $N'\ge4$ なので以後の二択が適用でき、
+同系の最後の段を定理\ref{th:line-common-off-final}の証明が排除する。
+
+\smallskip\noindent\textbf{剪断前後の二つの増分。}
+残る式\eqref{eq:line-common-linear-monomial}で
+$w=kq$、$z_*\sim y_*^k$ である。
+$z'=z-Q(y)$ の直線次数 $w'$ を次数 $k$ の多項式 $Q$ で最小化する。
+補題\ref{lem:line-positive}より $0<w'<w$ なので定数項は零に取る。
+$x'=x+(z^2-(z')^2)/y$ とすれば、$x'y=h^2-(z')^2+1$ であり、
+$x'$ の初項は $x$ と同じである。再び二重被覆の共通因子 $F'$ を取る。
+
+負の重みでは $\xi y=0$ であり、$\xi z'=0$ も成り立つ。
+従って二つの増分は変わらず、式\eqref{eq:line-common-linear-range}から $e<B$ である。
+他の二方向では $c=1$、従って $w\le b$ である。
+また $h,y$ を固定した $z$ 微分を $\partial_z$ として
+\[
+             \xi'=\xi+(\xi Q(y))\partial_z
+\]
+と置くと、$\xi'$ は $z'$ を殺す。
+$h,y$ への作用は変わらず、$x$ と $x'$ の差の形式的重みが $m$ 未満であるから
+新しい被覆上の最高導分は同じ $E$ となる。
+$\nu(\xi Q(y))=w+\lambda_\xi$ なので、角方向には
+$\max(b,w+e)$ の上界が使える。
+
+一方、元の $\xi$ は $z'$ を $-\xi Q(y)$ に移す。
+形式的増分は $\lambda_\xi+w-w'>\lambda_\xi$ であり、
+$h,y,z'$ の Laurent 表示で最高導分は
+$y^k\partial_{z'}$ または $hy^{k-1}\partial_{z'}$ の非零定数倍となる。
+従って $z'$ 方向の反復微分では、$h,y$ を固定する元の偏微分からの
+上界 $w'+e$ に加え、$w'+b-w$ も使える。
+以上により式\eqref{eq:line-common-linear-cost}は、$b,e$ を
+\[
+             b'=\max(b,w+e),\qquad e'=\min(e,b-w)
+\]
+に替えて成立する。特に $b'+e'=s-1$ であり、
+$b\ge A$ なら $e'\le e<B$、$b<A$ なら式\eqref{eq:line-common-linear-w}で
+$e'\le b-w<B$ である。
+従ってどの方向でも「小さい $e$ で可能な因子」の議論により
+$z'_*$ が $y_*$ の正の冪の定数倍となる。
+$w'<w$ なので指数は $k$ 未満であり、$Q$ の選択に反する。
+\end{proof}
+
+\subsection{同じ指数の第二型における偏微分と平面座標の交換}
+\label{subsec:line-common-equal}
+
+残る $i=j\ge2$ では、定理\ref{th:line-mixed-descent}の次数環を使う。
+二つの初項が従属なので、次の変数を取り出すたびに、
+角方向の導分と新しい変数に関する偏微分の増分を比較する。
+以下では $t$ は補題\ref{lem:line-mixed-plane}の被覆変数とする。
+
+\begin{theorem}\label{th:line-common-equal}
+第二型の $i=j\ge2$ で四初項の超越次数が一なら、
+両模型で定理\ref{th:line-mixed-pairs}の共通核の結論が成り立つ。
+\end{theorem}
+\begin{proof}
+横断的な導分の共通核と異なる核を持つ階数二の導分 $\xi$ があるとする。
+定理\ref{th:line-common-one}と系\ref{cor:line-common-residue}より
+\[
+ \begin{gathered}
+     r=l-q,\qquad n=ir,\qquad m=(i+1)r,\qquad r>(i-1)q,\\
+     \lambda=\lambda_\xi=n-q,\qquad L=L_\xi\le r-(i-1)q-1 .
+ \end{gathered}
+\]
+最後の不等式は式\eqref{eq:line-common-bound}による。
+四初項は $t$ の冪の定数倍であるから、$\mathrm dc,\mathrm dd$ の最高部は比例する。
+従って横断的な $\zeta=\partial_{c,d}$ に対し
+$s_\zeta\le l+q-2=\lambda_\zeta+T-2$ であり、
+系\ref{cor:line-common-residue}によって $L\ge1$ である。
+$u_0=q/\gcd(q,r)$ とすると $u_0\ge i+1$ である。
+実際、$i\ge u_0$ なら
+$b_*\sim(c_*/d_*)^i$ は $c_*^{i-u_0}d_*^{u_0l/q-i}$ の定数倍になる。
+$u_0\ge2$ は $q\nmid l$ により、$l>iq$ から $d_*$ の指数は正である。
+そこで第一行から第二行の多項式倍を引けば最大次数を下げられて矛盾する。
+
+\smallskip\noindent\textbf{交換の帰納条件。}
+$U_{-1}=b,\ U_0=c/d,\ n_{-1}=1,\ n_0=i,\ k_0=i$ から始める。
+第 $j$ 段で $n_j=k_j n_{j-1}$、$r_j=n/n_j$、
+$N=n_j,\ R=r_j,\ X=d,\ Y=U_j$ と書く。
+初段の $r_0$ は $r$ である。各段で
+\begin{equation}\label{eq:line-equal-induction}
+ \begin{gathered}
+ k_j\ge2,\qquad R\in\Z,\quad R>(N-1)q,\quad
+ L\le R-(N-1)q-1,\\
+ Y_*\sim t^R,\qquad (U_{j-1})_*\sim t^{k_jR},\qquad
+       \nu(dX\wedge dY)=1+e,\qquad e:=R+q-1-L
+ \end{gathered}
+\end{equation}
+を仮定する。特に $e\ge Nq$ である。$X$ の文字を使うときの $d$ は微分を表す。
+初段の外積の等式は、$\partial_{c,d}$ が横断的で増分が
+$l+q-1-L$ であることと $dX\wedge dc=X\,dX\wedge dY$ による。
+また各段で $u=q/\gcd(q,R)\ge u_0\ge3$、
+$v=R/\gcd(q,R)>u$ となる。実際、$R$ は $r$ の約数である。
+
+次の変数を
+\[
+             Z'=U_{j+1}=U_{j-1}-W_j(X,Y),\qquad \gamma=\nu(Z')
+\]
+とする。$W_j$ の最高項は初項を消す $Y^{k_j}$ の定数倍であり、
+$X$ を含む低い項は下で指定する。$Y$ だけの低い項で $\gamma$ を最小にする。
+体積形式 $\Omega$ は $dX\wedge dY\wedge dZ'$ の定数倍であるから
+$q+R+\gamma\ge1$ であり、最小値は存在する。
+特に $\gamma<k_j R$ で、$Z'_*$ が $Y_*$ の非負整数冪の定数倍になることはない。
+模型の底の二元は $f,Y_{\mathrm{base}}$ と書く。
+
+\smallskip\noindent\textbf{二つの次数環と偏微分の下界。}
+$X,Y,Z'$ の Laurent 表示で重み $q,R,\gamma$ を取る。
+定理\ref{th:line-mixed-descent}の証明の「指数の表示」から
+「持ち上げが全空間を張ること」までが適用できる。
+ここで必要なのは、各交換で $W_j$ の最高項が上記の純冪であること、
+それまでの $r_j$ と $q$ が正であること、$q+R+\gamma\ge1$ だけである。
+従って次数環を張る単項式は式\eqref{eq:line-mixed-digits}の
+$X^\alpha Y^B(Z')^k$ であり、とくに
+\begin{equation}\label{eq:line-equal-cone}
+         \alpha,B,k\ge0,\qquad
+         \Delta=\alpha+B/N-Nk\ge0
+\end{equation}
+を満たす。$w=Nq+\gamma$ と置く。$X^N Z'$ は正則だから $w\ge0$ である。
+
+さらに、同じ持ち上げの基底で重みを $0,1,0$ に替えても
+最高単項式は変わらない。実際、$U_h$（$h\le j$）の重みを $n_j/n_h$ とすれば
+各 $W_h$ の最高項は同じである。各因子の分母を $d,b$ に配る際の誤差は、
+同証明で $q=0,\ r_h=n_j/n_h$ とした評価のままで、
+最後の $Z'$ でも誤差は重み $-1$ 以下である。
+ここでは既に得ている線形基底の最高部を調べるだけであり、
+新しい重みによる降下で基底を構成する必要はない。
+従って正則函数を $Y$ の多項式として見たとき、$Y$ 次数を $B$ として、
+その最高係数に $X^{\lfloor B/N\rfloor}$ を掛ければ正則になる。
+実際、最高係数の各項 $X^\alpha(Z')^k$ は
+$\alpha+\lfloor B/N\rfloor\ge Nk$ を満たし、$X^N Z'$ は正則である。
+
+$X,Z'$ を固定する $Y$ 微分の直線次数の増分を $d_Y$ とする。
+$f,Y_{\mathrm{base}}$ の一方は正の $Y$ 次数を持つ。
+実際、ともに $Y$ 微分で消えれば、この微分は模型の一般直線上での微分の
+有理函数倍になり、$\nu(X)=q>0$ と $X$ を固定することが矛盾する。
+正の $Y$ 次数 $B$ の回数だけ微分すると、上の最高係数の定数倍になる。
+従って $Bd_Y\ge -q\lfloor B/N\rfloor$ であり、
+\begin{equation}\label{eq:line-equal-partial}
+                 d_Y=\nu(dX\wedge dZ')-1\ \ge -q/N .
+\end{equation}
+また $X,Y$ を固定する $Z'$ 微分の増分はちょうど $e$ である。
+
+\smallskip\noindent\textbf{低い項の選択。}
+$\mathrm{wt}$ は重み $q,R,\gamma$ に戻す。
+$\xi$ を規格化すると定理\ref{th:line-mixed-small}の証明と同じく
+\[
+ \begin{aligned}
+ \xi d&=b+\sigma d U_0+\mu d,\\
+ \xi b&=(\sigma U_0+\eta)b+\theta d+\sigma/d,\\
+ \xi U_0&=d^{-2}+\rho+\tau U_0-\sigma U_0^2 .
+ \end{aligned}
+\]
+ここで $\sigma,\mu,\eta,\theta,\rho,\tau$ は定数である。
+各段で $\xi X$ の最高部は $Y^N$ の定数倍、重みは $n=\lambda+q$ で、
+$\mathrm{wt}(\xi Y)<\lambda+R$ とする。初段では上の式で成立する。
+$Q_0=(1+1/N)q$ と置く。
+さらに $\xi Z'$ の重みを $\lambda+\gamma$ 未満または
+$\lambda-Q_0$ 以下に抑える。ただし例外として、その最高部が
+\begin{equation}\label{eq:line-equal-exception}
+ \begin{gathered}
+    X^{h-1}Y^{N-J},\qquad g=hq-JR>-Q_0,\\
+    \begin{cases}
+        J=1,\quad (N,h)\in\{(2,1),(2,3),(3,1),(3,2),(4,3)\},\\
+        J=2,\quad N=2,\ h\in\{1,2\}
+    \end{cases}
+ \end{gathered}
+\end{equation}
+の定数倍一項だけになることを許す。その重みは $\lambda+g$ である。
+この条件を後の段で使えるよう、選択と評価を詳しく示す。
+
+初段では
+\[
+ \begin{gathered}
+ W_0=P(U_0)+d(\alpha U_0+\beta)+\chi d^2,\qquad
+ \operatorname{lc}(P)=\kappa,\\
+ \alpha=(i+1)\sigma,\qquad
+ \chi=
+ \begin{cases}
+    (\sigma-\alpha)\alpha/(2\kappa)&i=2,\\
+    0&i>2 .
+ \end{cases}
+ \end{gathered}
+\]
+$\beta$ は $\xi U_1$ の $U_0^i$ 項を消すように取る。
+実際、$U=U_0$ と略記すると
+\[
+ \begin{aligned}
+ \xi U_1&=\big((\sigma-\alpha)U+\eta-\beta-2\chi d\big)U_1+G,\\
+ G&=\big(\sigma U+\eta-\partial_d W_0\big)W_0+\theta d+\sigma/d\\
+       &\qquad -(\partial_U W_0)\xi U-(\partial_d W_0)(\sigma dU+\mu d).
+ \end{aligned}
+\]
+$G$ の $U^{i+1}$ 項は消え、$U^i$ の係数のうち $\beta$ を含む部分は
+$-\kappa\beta$ である。$i=2$ なら $dU^2$ 項も消える。
+$\beta$ は $P$ の $U^{i-1}$ 係数に依存するが、
+$d$ の重みは $(i-1)r$ 未満なので、この係数を先に決めてから
+$\beta$ を決め、残りの $P$ の係数を選べばよい。
+すなわち、純冪を順次引き、該当する重みでの打消しができなければ
+それより低い係数は任意に選んでよい。
+
+$i=2,\ \sigma\ne0$ なら $G$ の最高項は
+$(-\sigma-3\alpha)\chi d^2U$ である。他の項は重みが
+$\max(r+q,3q)$ 以下である。
+$i=2,\ \sigma=0$ なら $G$ の重みは $r$ 以下であり、
+$r>q$ だから $\lambda-Q_0$ を超え得るのは $U,d,1$ の三項だけで、
+重みは相異なる。実際、$d^{-2}$ を含む項の重みは $r-2q$ 以下である。
+$i\ge3$ なら重みは $\max((i-1)r,2r+q)$ 以下である。
+$i=3$ では $dU^2,U^2$ 以外の項は重みが $\max(r+q,2r-2q)$ 以下で、
+$i\ge4$ では全ての項が $\lambda-Q_0$ 以下である。
+$U_1$ の係数の重みは高々 $r<\lambda$ なので、以上で初段の評価を得る。
+
+次の段が必要になるのは、下で示すように
+$r_1=r/k_1,\ k_1\ge2,\ r_1>(n_1-1)q$ の場合だけである。
+$i=2$ のとき $W_1=P_1(U_1)+\zeta d$ とし、$\zeta$ は
+\[
+                    -\sigma-\zeta\kappa-k_1(\sigma-\alpha)=0
+\]
+で定める。実際、$\xi U_2=\xi U_0-P_1'(U_1)\xi U_1-\zeta\xi d$ で、
+$U_0=P_1(U_1)+\zeta d+U_2$ を使うと
+$U_0^2$ と $U_0 U_1 P_1'(U_1)$ から来る重み $2r$ の項が消える。
+その残りの重みは $r+\max(r-r_1,\gamma)$ 以下である。
+$P_1'G$ の重みは $\lambda+3q-r_1$ 以下であり、
+$\sigma\ne0$ なら最高部は $d^2 U_1^{n_1-1}$ の定数倍である。
+$\sigma=0$ なら $G$ の上界 $r$ から $P_1'G$ は $\lambda+q-r_1$ 以下になる。
+上の二つの評価に含めなかった項の重みは $r+q$ 以下である。
+従って $r_1>(n_1-1)q\ge3q$ より式\eqref{eq:line-equal-exception}の
+$J=1,\ (N,h)=(4,3)$ だけが残り得る。
+$i\ge3$ では $W_1=P_1(U_1)$ とする。
+$\xi U_0$ の重みは $2r$ 以下で、$P_1'\xi U_1$ の重みは
+$\max(\lambda+2q-r_1,2r)$ 以下であるから、例外の項はない。
+
+$j\ge2$ では $W_j=P_j(U_j)$ とする。
+直前の交換が成立した段で
+$\mathrm{wt}(\xi U_j)\le\lambda+3q-r_{j-1}$ である。
+$j=2$ では上の評価に $\gamma=r_2\le r_1/2$ を入れればよく、
+$j>2$ では帰納法による。なお $\xi U_1$ も初段の評価に
+$\gamma=r_1\le r/2$ を入れれば、重みは $\lambda+3q-r_2$ 以下である。
+これらの評価は次の座標で展開しても、以前の各変数の重みが同じなので保たれる。
+従って $\xi U_{j+1}=\xi U_{j-1}-P_j'(U_j)\xi U_j$ の重みは
+$\lambda+3q-r_j$ 以下であり、$r_j>(n_j-1)q\ge7q$ なので例外はない。
+以上の各交換で次の段の $\mathrm{wt}(\xi Y)<\lambda+R$ も保たれる。
+
+\smallskip\noindent\textbf{外積の比較。}
+$\mathrm{wt}(\xi Z')\le\lambda+M$ とする。
+体積形式の $\xi$ による縮約を取り、さらに $Z\partial_Z$ で縮約する。
+ここで $Z$ は模型の一般直線の変数であり、$\dot H=Z\partial_ZH$ と書く。
+$\dot X,\dot Y$ の次数は正の $q,R$ であり、
+\[
+   \left(\xi X\frac{\dot Y}{\dot X}-\xi Y\right)
+       \iota_{Z\partial_Z}(dX\wedge dZ')
+   -
+   \left(\xi X\frac{\dot Z'}{\dot X}-\xi Z'\right)
+       \iota_{Z\partial_Z}(dX\wedge dY)
+\]
+の次数は高々 $\lambda+L+1$ である。
+この式は全体の符号と定数倍を除いて二回の縮約そのものである。
+$dX$ の $d\log Z$ 成分が次数 $q$ を持つので、
+$dX$ を一方の因子とする二形式はここでの縮約で次数を変えない。
+実際、他方の因子から $dX$ の倍数を引いてその $d\log Z$ 成分を消せばよい。
+第一の括弧の次数は $\lambda+R$ で、第二の括弧の次数は
+$\lambda+\max(\gamma,M)$ 以下だから
+\begin{equation}\label{eq:line-equal-differential}
+      1-q/N\le\nu(dX\wedge dZ')
+           \le\max\{L+1-R,\ \max(\gamma,M)+q-L\}.
+\end{equation}
+左端は式\eqref{eq:line-equal-partial}による。
+$L+1-R\le -(N-1)q<1-q/N$ なので右端では第二項が最大である。
+$\gamma>0$ かつ $M<\gamma$ なら第二の括弧の次数が
+$\lambda+\gamma$ になり、右側も等号である。
+
+\smallskip\noindent\textbf{被覆と次数の評価。}
+正の重み $W$ を持つ底の多項式 $H$ を一つ取る。
+実際、式\eqref{eq:line-equal-cone}から重み零の部分は定数か、
+$w=0$ のときの $\C[X^N Z']$ だから、二つの独立な函数の少なくとも一方が使える。
+$H$ の最高部を $P$ とし、初項の点 $p=(X_*,Y_*,Z'_*)$ での重複度を $K$ とする。
+体積形式と三つの Euler 導分による命題\ref{prop:line-next-cost}の議論から
+\begin{equation}\label{eq:line-equal-cost}
+           W\le(S-1)K,\qquad
+        S=R+q+\gamma,\qquad C=R-q/N,\qquad C+w>S .
+\end{equation}
+$P$ の各項は $BC+kw\le W$ を満たす。
+これは重みから $q\Delta$ を引いたもので、三変数の多項式の各項での
+この量の最大値は非負かつ積に関して加法的である。
+従って $F^K\mid P$ なら $F$ の各項にも $BC+kw\le W/K$ が成り立つ。
+$\gamma>0$ なら通常の重みについても $\mathrm{wt}(F)\le W/K$ である。
+
+十分大きい $a$ に対し $(fY_{\mathrm{base}})^a\partial_Z$ のこの重みの最高導分を取る。
+式\eqref{eq:line-mixed-digits}の環は有限生成である。
+実際、$B$ を法 $N$ で固定し $B=H'N+j'$、$0\le j'<N$ と書けば、
+$\alpha+H'\ge\rho_j(j')+Nk$ だから、$k$ 個の $Z'$ に対して
+$X,Y^N$ を合計 $N$ 個ずつ配り、残りも有限個の型の積で書ける。
+前述の持ち上げの基底の構成ではこの配分で各因子を独立に持ち上げて積を取れる。
+また $X^{\pm1},Y,Z'$ の Laurent 表示により導分の増分は有界である。
+従って非零の斉次局所冪零導分が得られ、$P$ を殺す。
+式\eqref{eq:line-equal-cone}は指数錐そのものである。
+実際、$X,Y^N,X^N Z',Y^{N^2}Z'$ がその四射線を与える。
+$X$ を逆にすれば $\C[X^{\pm1},Y,Z']$ である。
+面 $\Delta=0$ に対応する高さ一の点は特異である。
+原始付値 $N\Delta$ の正の値は、$N\mid B$ なら $N$ 以上で、
+$N\nmid B$ なら式\eqref{eq:line-mixed-digits}の $\rho_j(B)\ge1$ より
+やはり $N$ 以上である。従って補題\ref{lem:line-next-charts}と同じく
+補題\ref{lem:line-next-lift}を適用でき、
+導分は $\C[X,Y,Z']$ に持ち上がる。
+
+$P$ に $Y^u-\lambda' X^v$ が因子として現れた場合は、
+$u,v\ge2$ より定理\ref{th:line-next-cyclic}の二変数の議論から
+導分は $X,Y$ を固定し、$P$ は $Z'$ に依存しない。
+このとき $p$ での重複度は対応する因子の指数であり、
+$W\ge KuR$ となる。
+特に、$P(X_*,Y_*,Z')$ が $Z'$ の多項式として零ならこの場合である。
+実際、$X_*,Y_*$ は同じ $t$ の冪の定数倍である。
+
+\smallskip\noindent\textbf{新しい変数の微分が最高になる場合。}
+式\eqref{eq:line-equal-exception}の項がなく、または $g<\gamma$ なら、
+まず $\gamma\le-Q_0$ は式\eqref{eq:line-equal-differential}に反する。
+従ってこの場合は $\mathrm{wt}(\xi Z')<\lambda+\gamma$ である。
+
+例外の項があり $g>\gamma$ なら、$\xi$ の形式的最高導分は
+$X^{h-1}Y^{N-J}\partial_{Z'}$ の定数倍である。
+式\eqref{eq:line-equal-differential}で $M=g$ とすれば $L-g<Q_0<Nq$ である。
+$P(X_*,Y_*,Z')$ が零でなければ $Z'_*$ における零点の位数を $b'$ として
+\[
+         w b'\le W\le b'(\gamma+L-g)<b'w .
+\]
+実際、$b'\le\deg_{Z'}P$ で、右側は $\xi$ の $b'$ 回の微分による。
+零なら $W\ge KuR$ だが、
+$uR=vq\ge4q$、$S<R+q+g\le(h+1)q\le4q$ に反する。
+
+\smallskip\noindent\textbf{角方向の導分。}
+残る場合には $\gamma>-Q_0,\ w>Nq-Q_0\ge q/2$ であり、
+式\eqref{eq:line-equal-differential}より
+\begin{equation}\label{eq:line-equal-L}
+                L\le\gamma+Q_0-1<w,\qquad L<C .
+\end{equation}
+$\xi$ の形式的増分は $\lambda$ で、その最高導分は定数倍を除き
+\[
+ E=Y^N\partial_X,\qquad
+ \text{または}\qquad
+ E=Y^N\partial_X+\lambda' X^{h-1}Y^{N-J}\partial_{Z'}
+ \quad(\lambda'\ne0,\ \gamma=g)
+\]
+である。第二の形は式\eqref{eq:line-equal-exception}のときだけである。
+$p$ からの流れで $X$ を変数に取ると、第一の場合 $Y,Z'$ は固定され、
+第二の場合 $Y$ は固定され $Z'$ は
+\begin{equation}\label{eq:line-equal-flow}
+                 C_0+C_1 X^h,\qquad C_1\ne0
+\end{equation}
+の形になる。いずれも流れに沿う $P$ の消滅位数を $m'$ とすると、
+有限なら $\xi$ の反復微分から
+\begin{equation}\label{eq:line-equal-angular}
+                        W\le m'L
+\end{equation}
+である。特に先の $Y^u-\lambda' X^v$ の因子は現れない。
+その場合 $P$ が二変数のみの式だから $m'=K$ となり $uR>L$ に反する。
+また $\gamma=0$ なら $Z'_*$ は定数でないので $t$ 上超越的である。
+従って $P(X_*,Y_*,Z')=0$ となってやはり矛盾する。
+
+\smallskip\noindent\textbf{射影共通零点の排除。}
+持ち上げた導分に補題\ref{lem:line-next-orbits}を適用する。
+その第二の場合には $\gamma>0$ で、補題\ref{lem:line-next-unit}と
+$q\nmid R,\ R>q$ により $\gamma\mid\gcd(q,R)$ となる。
+従って $\gamma\le q/3$ である。
+$\Delta\ge0$ により $P$ は $Z'$ 軸で消えるから、
+補題\ref{lem:line-next-small-factor}の証明の座標点での議論により
+\[
+          P=G^a Q,\qquad a\ge1,\qquad Q(0,0,1)\ne0
+\]
+と書ける。ここで $G$ は $(0,0,1)$ を通る唯一の既約斉次不変式で、
+その点で滑らかである。$\Delta$ の最小値の加法性から、
+$G$ の各項でも $\Delta\ge0$ である。
+$N>1$ なので一次の項には $Z'$ が掛からず、$X$ か $Y$ 自身が現れる。
+$X$ なら $R>q$ から単項式となり、$p$ を通れない。
+従って
+\[
+          G=Y-P_0(X,Z'),\qquad
+          X^\alpha (Z')^k\text{ が }P_0\text{ の項なら }
+          \alpha\ge Nk,\quad 1\le k\le R/w
+\]
+とできる。$k>0$ は $q\nmid R$ による。
+式\eqref{eq:line-equal-flow}の場合、$\gamma=g>0$ なので
+$(N,h)=(2,3)$ に限られる。すると $R<3q,\ w>2q$ より $k=1$ だが、
+$R=\alpha q+\gamma$ と $\gamma=3q-R$ から $q\mid2R$ となり $u\ge3$ に反する。
+
+従って流れで $Y,Z'$ は固定される。
+$G$ の消滅位数は、$P_0$ の異なる項の $X$ 指数が異なるため、
+Vandermonde 行列により高々 $R/w$ である。
+また $Q(X,Y_*,Z'_*)$ は $X$ の多項式として零でない。
+実際、$[p]$ は唯一の射影共通零点なので $\C$ 上の点であり、
+零なら $Q$ は $Y-\mu(Z')^{R/\gamma}$ で割れる（$\mu\ne0$）。
+この不変式から $G$ を引けば、$Z'$ で割れる非零不変式を得る。
+因子閉性により $Z'$ も不変となり、$p$ で消えないことに反する。
+
+$\mathrm{wt}(Q)=b_0\gamma$ とすると、$Q$ の流れでの消滅位数は
+高々 $b_0\gamma/q$ である。$X=0$ とすれば $P$ には
+$Y^a(Z')^{b_0}$ の項があるから $b_0\le a/N^2$ である。
+式\eqref{eq:line-equal-angular}から
+\[
+       aR+b_0\gamma\le L\left(\frac{aR}{w}+\frac{b_0\gamma}q\right)
+                     <\frac{11aR}{14}+\frac{11aR}{72}
+                     <aR
+\]
+となり矛盾する。ここで $N\ge2,\ \gamma\le q/3<R/3$ より
+$L/q<11/6$ と $L/w<(\gamma+3q/2)/(\gamma+2q)\le11/14$ を使った。
+
+\smallskip\noindent\textbf{単一の不変因子への制限。}
+従って補題\ref{lem:line-next-orbits}の第一の場合である。
+$p$ を通る唯一の既約斉次不変式を $F$ とする。
+$p$ で滑らかだから $P=F^K Q,\ Q(p)\ne0$ と書ける。
+$M_0=W/K$ とすると、式\eqref{eq:line-equal-cost}により
+$F$ の各項で $BC+kw\le M_0<S$ である。
+特に $C+w>S$ から $Y,Z'$ を同時に含む項はない。
+流れに沿う $F$ の消滅位数が有限の $b_1$ なら
+\begin{equation}\label{eq:line-equal-contact}
+                    M_0\le b_1 L
+\end{equation}
+である。$F$ は $Z'$ に依存する。
+実際、二変数 $X,Y$ だけなら、既に除外した $Y^u-\lambda' X^v$ の場合である。
+
+まず式\eqref{eq:line-equal-flow}の場合は
+$S=(h+1)q-(J-1)R\le4q$ となる。
+$Z'$ を含まない項は高々一項である。
+実際、二項あれば $Y$ の指数の差は $u$ の倍数である。
+$\gamma>0$ なら $uR=vq\ge4q$ が $\mathrm{wt}(F)<S$ に反する。
+$\gamma<0,\ J=1$ なら $R>hq$ なので
+\[
+             uC=(v-u/N)q\ge\big(u(h-1/N)+1\big)q>S
+\]
+となり、$J=2$ なら $uC\ge(u/2+1)q>2q>S$ なので、やはり不可能である。
+
+$Z'$ を含む項が一項なら
+\[
+        F=X^{b_2}Y^{p'}-\mu X^{a_2}(Z')^k,\qquad
+        (a_2-b_2+hk)q=(p'+Jk)R,\qquad \mu\ne0
+\]
+とできる。$p'+Jk$ は $u$ の正の倍数である。
+$k=1,\ p'=1$ なら $J=2,\ u=3$ の場合が残るので、先にこれを扱う。
+$J=2$ では $N=2,\ h=1,2,\ \gamma=hq-2R>-3q/2$ より
+$R<7q/4$ である。従って $u=3$ なら
+$R=4q/3$ または $5q/3$ であり、$h=2$ となる。
+このとき $L\le R-q-1$ と $L\le\gamma+3q/2-1$ を合わせると
+$2L< R-q/2=C$ である。
+それ以外では $p',k$ の少なくとも一方が二以上である。
+従ってどの場合も $M_0>2L$ である。
+ところが流れで $X^{b_2}$ を除けば、
+$X^{a_2-b_2}(C_0+C_1X^h)^k$ と非零定数との差である。
+その微分は $p$ での単元倍を除き
+\[
+        (a_2-b_2)C_0+(a_2-b_2+hk)C_1 X^h
+\]
+であり、$X_*\ne0$ で高々単純にしか消えない。
+従って $b_1\le2$ となり式\eqref{eq:line-equal-contact}に反する。
+
+$Z'$ を含む項が二項以上なら、その指数 $k$ の差は
+$u/\gcd(u,J)$ の倍数である。最大の指数を $k_*$ とする。
+$J=1$ なら差は三以上で、$4\le k_*\le7$ である。
+$J=2$ なら差は二以上で、$S<2q$ から $k_*=3$ である。
+いずれも $k_*w<S$ より $w<q$、従って $L<w-q/2<w/2$ となる。
+流れでの $X^\alpha(Z')^k$ の最高次数は
+$\alpha+hk=(\mathrm{wt}(F)+JkR)/q$ で、各項で異なり、
+$Z'$ を含まない項の $X$ 次数より大きい。
+従って流れで $F$ は恒等的に消えず、Vandermonde 行列から
+$b_1\le\sum_{k>0}(k+1)$ となる。和は実際に現れる指数だけで取る。
+二項なら右辺は $2k_*$ 以下なので $b_1L<k_*w\le M_0$ に反する。
+三項以上なら指数は $1,4,7$ に限られ、$w<4q/7$ より $L<w/8$ となる。
+従って $b_1L\le15L<7w$ で、やはり矛盾する。
+
+次に $Y,Z'$ が固定される場合、$F(X,Y_*,Z'_*)$ が零であることを示す。
+零でなければ、消滅位数は異なる $X$ 指数の個数より小さい。
+$w\ge C$ なら $2w>S$ から $Z'$ を含む項は一次の一項だけである。
+残りの項数を $a_3$ とすると $1\le b_1\le a_3$ である。
+$a_3\ge2$ なら $Y$ 指数の差が $u$ の倍数だから
+$M_0\ge (a_3-1)uC>a_3L$ となり、
+$a_3=1$ なら $M_0\ge w>L$ で、いずれも矛盾する。
+$w<C$ なら同じく $Y$ を含む項は高々一項で、あれば一次である。
+$Z'$ を含む項数を $a_4$ とする。$Y$ の項があれば $q\nmid R$ により
+$X$ だけの項はなく、なければ $X$ だけの項は高々一項である。
+従って $b_1\le a_4$ だが、異なる $Z'$ 指数が $a_4$ 個あるので
+$M_0\ge a_4 w>a_4 L$ となる。
+
+\smallskip\noindent\textbf{次の交換。}
+$F(X,Y_*,Z'_*)=0$ で、同じ $X$ 指数を持つ項は
+$Y$ の項と $Z'$ の項が各一項までである。
+上で見たようにどちらかは全体で高々一項しかない。
+従って既約性から
+\[
+        F=Y^{p'}-\mu(Z')^k,\qquad p',k\ge1,\qquad p'R=k\gamma .
+\]
+特に $\gamma>0$ である。$w\ge C$ の場合には $k=1$ であるが、
+これは $Z'_*$ が $Y_*$ の冪の定数倍になり、$\gamma$ の最小性に反する。
+従って $w<C,\ p'=1,\ k\ge2$ である。
+$F$ は $Z'$ 方向に単純に消えるから、$H$ を $Z'$ で $K$ 回微分して
+\[
+          k(\gamma+Nq)\le M_0\le\gamma+e,\qquad
+          L\le\gamma-(kN-1)q-1
+\]
+を得る。ここで $R=k\gamma$ を使った。
+さらに $Z'_*\sim t^\gamma$ であり、
+式\eqref{eq:line-equal-differential}の等号から
+$\nu(dX\wedge dZ')=\gamma+q-L$ である。
+従って $k_{j+1}=k,\ n_{j+1}=kN,\ r_{j+1}=\gamma$ として
+式\eqref{eq:line-equal-induction}の全条件を再び得た。
+正整数 $r_j$ が毎回真に減少し続けることはできない。これで矛盾を得た。
+\end{proof}
+
+\begin{corollary}\label{cor:line-common-all}
+両模型で、定理\ref{th:line-fixed-initial}の剪断を済ませた座標を用いる。
+独立な $g,h\in V$ に対する $\partial_{g,h}$ の最高導分の核は
+全て共通である。特に定理\ref{th:line-mixed-pairs}の結論は
+四初項の超越次数に関する仮定なしに成り立つ。
+\end{corollary}
+\begin{proof}
+超越次数二なら定理\ref{th:line-mixed-pairs}である。
+一なら定理\ref{th:line-common-one}の残る場合に順に
+定理\ref{th:line-common-first}、\ref{th:line-common-off-final}、
+\ref{th:line-common-linear}、\ref{th:line-common-equal}を適用する。
+\end{proof}

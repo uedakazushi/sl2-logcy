@@ -1,0 +1,482 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{平面の最初の関係に沿う微分と四次の場合の分母の増加}
+\label{subsec:line-third-small-jump}
+
+第三型の四初項の超越次数を二とする。
+平面の列が何段あっても、最初の関係 $c_*^u=\kappa d_*^v$ に沿って
+定理\ref{th:line-third-odd}の消滅位数の比較を行うことができる。
+以下、$l,q$ を用いた $c,d$ の重みを、実次数 $\nu$ と区別して
+単項式重みと呼ぶ。
+
+\begin{lemma}\label{lem:line-third-many-points}
+$Q'=d^{J'}\xi-A'$、$J'\ge1$、$A'\in\C[c,d]$、
+$e'=\nu(Q')$、$L'=e'+\rho-J'q>C$ とする。
+$g_1=\gcd(l,q)$ とし、$c=T^v x,\ d=T^u$ と置いたとき
+$A'$ の $T$ に関する最高項が
+\[
+ T^{(m+J'q)/g_1}\Phi(x),\qquad
+ \Phi(x)=\lambda x^{j-uh}(x^u-\kappa)^h,\qquad
+ j\ge uh,\quad h\ge1,\quad\lambda\ne0
+\]
+であるとする。$m>0$ とし、
+\[
+      s=\frac{m+\rho-L'}{l-D},\qquad T_0=m+l+q
+\]
+と置く。次の四条件が成り立てば $Q'_*\in\C[t_*^{\pm1},R_*]$ である。
+\begin{equation}\label{eq:line-third-many-points}
+ s\ge h,\qquad jl>T_0,\qquad
+ (1+s)m>h T_0,\qquad uhl+\frac{um}{j}>T_0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$V_{i+1}-V_i$ は標準単項式の指数の繰り上がりによって
+ある $D_k=w_k-\tau_k$ に等しい。従って $il-V_i$ は非減少である。
+$C_i$ の単項式重みは $il$、その最高部は
+\[
+             c^{i-u\lfloor i/u\rfloor}
+             (c^u-\kappa d^v)^{\lfloor i/u\rfloor}
+\]
+である。実際、$P_1$ では定義通りで、
+$P_{k+1}=P_k^{a_k}-\lambda' d^n C_i$（$k\ge1$）では
+$i<U_k$、$nq+V_i=a_k w_k$ であり、
+\[
+     il-V_i\le (U_k-1)l-\tau_k
+              =U_k l-w_k-(l-D_k)<a_k(U_k l-w_k)
+\]
+だから補正項は最高部に残らない。
+
+結論に反するとする。$L'>C$ だから補題\ref{lem:line-third-two-poles}の
+証明と同じく、$Q'_*$ は有理式で非整である。
+非定数の $H\in\C[f,Y]$ の $Q'$ 展開での最高重みを $W'$、
+最高部の根 $Q'_*$ の重複度を $K$ とすると、
+$0<W'\le(L'+C)K$ であり、最高部に $R,Q'$ の指数がともに
+$K$ 以上の項がある。
+上の $c,d$ と $\xi=T^{m/g_1}y$ を代入し、$H$ の最高項を
+$T^{I/g_1}F(x,y)$ とする。定理\ref{th:line-third-odd}と同じ標準単項式で
+$F$ は重み $(l,m)$ の次数が $I$ 以下である。
+
+$A=l-D,\ E=Ul-w,\ b=m+\rho-L'$ と書くと $E\ge A>0$ である。
+実際、$E-A=(U-1)l-\tau\ge0$ である。
+$H$ を $d^n C_i Q'^k$（$n\in\Z$）の線形結合で書くと、
+その各項の $T$ 最高指数の $g_1$ 倍は
+\[
+     nq+il+k(m+J'q)
+      =nq+V_i+ke'+(il-V_i)+kb .
+\]
+この指数の等しい項は相殺しない。実際、$y-\Phi(x)$ の冪を固定して
+$x$ 次数 $i$ を比較すればよい。$il-V_i\ge\lfloor i/U\rfloor E$ だから
+\[
+                       I\ge W'+(E+b)K .
+\]
+
+$\gamma^u=\kappa$ の各点で、$x-\gamma,\ V=y-\Phi(x)$ の
+重み $1,s$ による $F$ の最低重みを $n_\gamma$ とする。このとき
+\[
+                     W'\ge I-A n_\gamma .
+\]
+実際、$F$ の局所展開で $(x-\gamma)^iV^k$ の係数が零でないとする。
+$H=\sum B_k(c,d)Q'^k$ と書くと、$B_k$ の単項式重みは
+$I-k(m+J'q)$ で、最高部を $d=1,\ c=x$ としたものは
+$F(x,V+\Phi(x))$ の $V^k$ 係数である。
+従って $\partial_c^i B_k$ の最高部は $c_*,d_*$ を代入しても消えない。
+ここでは $d_*$ の $u$ 乗根を選んで $c_*/d_*^{v/u}=\gamma$ とできることを使った。
+一方、平面の標準単項式を微分すれば
+$\nu(\partial_c^i B_k)\le\nu(B_k)-iD$ であるから
+\[
+         W'\ge \nu(B_k)+ke'\ge I-iA-kb
+\]
+となる。これが列の長さに依存しない評価である。
+
+以上より $n_0=\min_\gamma n_\gamma$ とすると
+\[
+  \frac{n_0}{I}\ge
+   \frac{E+b}{A(E+b+L'+C)}
+   \ge\frac{1+s}{A+b+L'+C}=\frac{1+s}{T_0-1}.
+\]
+他方、$F=y^a V^k F_0$ とし $F_0$ は $y,V$ のどちらでも割れないとする。
+$F_0$ の重み $(l,m)$ の次数は $I_0=I-am-kjl$ 以下で、
+各点での最低重みは $n'=n_0-ah-ks$ 以上である。
+$F_0(x,0)$ は各点で $hn'/s$ 以上の位数で消え、
+次数は $I_0/l$ 以下である。$F_0(x,\Phi(x))$ は各点で
+$n'$ 以上の位数で消え、次数は $j I_0/m$ 以下である。従って
+\[
+   \frac{n_0}{I}\le\max\left\{\frac hm,\frac s{jl},
+                   \min\left(\frac{s}{uhl},\frac j{um}\right)\right\}.
+\]
+最後の最小値を $1+s$ で割ると $s=jhl/m$ で最大となる。
+よって式\eqref{eq:line-third-many-points}により右辺は
+$(1+s)/T_0$ 未満となり、矛盾する。
+\end{proof}
+
+\begin{theorem}\label{th:line-third-small-jump}
+定理\ref{th:line-third-constant-jump}の直前の設定で $U=4$ とする。
+最初に分母の指数を増やした後、同じ指数のままの補正を含めて、
+$L'>C$ ならば $Q'_*\in\C[t_*^{\pm1},R_*]$ である。
+\end{theorem}
+\begin{proof}
+定理\ref{th:line-third-constant-jump}により、分母の最大を取る項は
+$a\ge1$ としてよい。その項に対応する標準単項式を $C_b$ とすると
+$b=4a+i$、$0\le i<4$ である。
+$Q'_*$ が非整と仮定し、以下の無次元量を使う。
+\[
+ \begin{gathered}
+ y=q/\alpha,\quad z=D/\alpha,\quad d_0=l/\alpha,\quad
+ Q_1=\min(y,1),\quad H_1=\max(y,1),\\
+ x=Jy,\quad t=J'y,\quad p=L/\alpha,\quad n=L'/\alpha,\\
+ c_0=C/\alpha,\quad B_0=B/\alpha=4-Q_1-c_0,\quad V(j)=V_j/\alpha .
+ \end{gathered}
+\]
+$u=2,4$、$ud_0=vy$、$d_0>1$ である。平面の列から
+\[
+ \begin{aligned}
+ V(4k+i)&=4k+(0,d_0,4-z-d_0,4-z)_i,\\
+ (4-z)/3&\le d_0\le2-z,\qquad
+           d_0=(4-z)/3\quad(u=4)
+ \end{aligned}
+\]
+を得る。実際、$u=2$ のとき $V(2)-V(1)$ は途中の $D_k/\alpha$ であり、
+$z$ と $d_0$ の間にある。
+定理\ref{th:line-next-adjacent}と定理\ref{th:line-third-positive-jump}の証明から
+\[
+  0<y<\frac{u(u-1)}{u(u-1)-1},\qquad
+  -\frac y{u(u-1)}<z<1,\qquad
+  0\le c_0<z+y-Q_1,\qquad c_0<1-y/2\quad(y\ge1)
+\]
+である。特に $c_0<1$ である。停止段の条件と補正の定義から
+\[
+ \begin{gathered}
+ x<\min(4+y,V(r)-4+y+z),\qquad x\le4d_0\quad(u=4),\\
+ t\ge x+y,\qquad c_0<n<p=V(b)+Q_1-t<V(r)+Q_1-x .
+ \end{gathered}
+\]
+$u=4$ の場合 $(J-1)y<4<4d_0=vy$ なので $J\le v$ を使った。
+
+以下の必要条件を組み合わせる。$f(j,X,P)$ を
+\[
+       j-X+\min\left(1,\frac{y\min(j,X-y+P)}{X-y}\right)
+\]
+とし、$X=y$ では最後の最小値を一とする。
+補題\ref{lem:line-third-pole}の $\beta/\alpha$ の下界として
+$\max(f(r,x,p),4-H_1)$ が取れる。
+実際、$r-x>3-y$、$e/\alpha=x+p-Q_1\ge x-y+p$ である。
+この下界で $x$ を割ったものを $k$、$s=4/(1+k)$ と置く。
+定理\ref{th:line-third-positive-jump}のグラフの次数の議論で
+$p+c_0\ge as$ である。補題\ref{lem:line-third-two-poles}より
+\begin{equation}\label{eq:line-third-small-box}
+ \begin{gathered}
+  p+c_0\ge as,\qquad p>as/2,\qquad
+  B_0 n\le t c_0,\qquad t>B_0,\\
+  (B_0+x-kp)n\le(t-x+kp)c_0 .
+ \end{gathered}
+\end{equation}
+$G$ の標準表示に $C_b$ があるので $\deg_c A'(c,0)\ge b$ である。
+$b-t+Q_1>0$ なら $b y/(t-y)\ge Q_1$ であり、
+新しい $\beta'/\alpha$ の下界として $f(b,t,n)\ge b-t+Q_1$ を使える。
+よって補題\ref{lem:line-third-pole}から
+\begin{equation}\label{eq:line-third-small-second}
+ \begin{aligned}
+  B_0(b-t+Q_1)&\le t c_0,\\
+  (B_0+t) f(b,t,n)&\le t(n+c_0)\qquad(b-t+Q_1>0).
+ \end{aligned}
+\end{equation}
+第一式は $b-t+Q_1\le0$ でも自明である。特に
+\[
+ p\le \frac{tc_0}{B_0}+\min(1-z,V(b)-b)
+\]
+となる。$y\ge1$ なら $2J'>b+1$ である。実際、逆なら
+$b-t+1\ge J'(2-y)>2J'c_0$ となり、第一式に反する。
+
+まず $b$ に一様な上界を与える。
+$b-t+Q_1>p+c_0-H_1$、$t<4a+4+y-(p+c_0)$ だから
+\[
+        (4-Q_1)(as-H_1)<(4a+4+y-H_1)c_0 .
+\]
+$y\le1$ では $s>3/2$ なので $3(3a/2-1)<4a+4$、
+$y\ge1$ では $s>1$ なので $3(a-2)<(4a+4)/2$ である。
+従って $4\le b\le55$ で十分である。
+
+次に補題\ref{lem:line-third-many-points}を使う条件を記す。
+$A=\lambda C_r+P$ の単項式重みによる最高部は、
+$C_j$ の最高部の定数倍である。ここで $j=r$、
+または $z\le0$ かつ $r\equiv-1\bmod u$ の場合には $j=r+1$ も許す。
+実際、$d^\ell C_i$ が $P$ に現れ $i\le r$ なら、
+$il-V_i$ の単調性から $\ell q+il<rl$ である。
+$i>r$ なら $V(i)\le V(r)\le r+1-z<r+2$ なので $i=r+1$ に限られる。
+このとき $V(i)-V(r)\ge z>-y$ より $\ell=0$ であり、
+繰り上がりがなければ $V(i)-V(r)=d_0>0$ なので上の条件が必要である。
+同様に $G$ の単項式重みは $b_1l$ 以下である。
+ここで $z\le0$ かつ $b\equiv-1\bmod u$ の場合だけ $b_1=b+1$、
+他は $b_1=b$ とする。$G$ については重みが $V_b$ に等しい項もあるので
+ここでは非狭義不等式を用いた。
+
+従って $m_1=jd_0-x>\max(0,b_1d_0-t)$ なら
+$A'=d^{J'-J}A+G$ の最高部は補題の形で、
+$m=\alpha m_1$、$h=\lfloor j/u\rfloor$ となる。
+$s_1=(m_1+Q_1-n)/(d_0-z)$、$T_1=m_1+d_0+y$ とすると
+\[
+ x>d_0+y,\qquad s_1\ge h,\qquad
+ (1+s_1)m_1>h T_1,\qquad uhd_0+um_1/j>T_1
+\]
+が全て成り立てば式\eqref{eq:line-third-many-points}により矛盾する。
+
+\smallskip\noindent\textbf{有理区間による残りの不等式の検証。}
+変数 $(y,z,d_0,x,t)$ の直方体を二分する。以下に検証の全コードを記す。
+各区間の下端と上端を小文字と大文字で表す。
+コード中の \texttt{R} は $b$、\texttt{q,Q} は $Q_1$ の両端、
+\texttt{B} は $B_0$ の下界、\texttt{c} は $c_0$ の上界である。
+\texttt{cut} は $y$ の整数倍であることから両端を狭める。
+$r\ge8$ は $r=8$ にまとめ、この場合 $V(r)$ による $x,p$ の制限を
+使わない（\texttt{M=100} とすれば $x\le6,\ p\le V(b)+1<60$ より
+両方とも自明になる）。またこの場合には多点の評価を使わない。
+
+式\eqref{eq:line-third-small-box}で区間を狭める操作を四回行う。
+\texttt{k,n,H} は順に $k,n,c_0$ の上界で、最後には $c_0<n$ も使う。
+式\eqref{eq:line-third-small-second}の第二式に対する \texttt{test} では
+$n$ の上界を $N$、$c_0$ の上界を $H\le N$ として、$n$ の代わりに
+$0,H,N$ の三点を調べればよい。実際、左辺を下から評価するため
+$f$ の中の $t$ を上端、$y$ を下端に替えると $n$ の凹関数である。
+右辺の上界には $c_0\le\min(n,H)$ を使うので $[0,H],[H,N]$ ごとに
+一次式となる。零での比較は \texttt{R-T+q>0} で既に済んでいる。
+\texttt{graph} は $j$ の全候補について上の四条件を下端と上端で確認する。
+\texttt{check} は捨てられた直方体の個数を返す。
+Python~3 の有理数演算で $u=4,2$ の順に $17777,62924$ となり、
+いずれも深さ $48$ までで全て捨てられる。これで非整性が否定された。
+\begingroup\small
+\begin{verbatim}
+from fractions import Fraction as F
+from math import ceil, floor
+def cut(a,b,y,Y):
+ if y==0: return a,b
+ return max(a,ceil(a/Y)*y),min(b,floor(b/y)*Y)
+
+def done(u,r,R,L):
+ (y,Y),(z,Z),(d,D),(x,X),(t,T)=L
+ d=max(d,(4-Z)/3,y*(u+1)/u)
+ D=min(D,(4-z)/3 if u==4 else 2-z)
+ d,D=cut(u*d,u*D,y,Y)
+ d/=u
+ D/=u
+ z=max(z,4-3*D,-Y/(u*(u-1)))
+ Z=min(Z,4-3*d if u==4 else 2-d)
+ if d>D or D<=1 or z>Z or z>=1: return True
+ q,Q=min(y,1),min(Y,1)
+ c=min(Z+Y-Q,1-y/2 if y>=1 else F(1))
+ B=4-Y-Z
+ if c<=0: return True
+ low=[0,d,4-Z-D,4-Z]
+ top=[0,D,4-z-d,4-z]
+ M=100 if r==8 else 4+top[r%4]
+ a=R//4
+ g,G=4*a+low[R%4],4*a+top[R%4]
+ X=min(X,4+Y,M-B,4*D if u==4 else 6)
+ x,X=cut(max(x,y),X,y,Y)
+ t,T=cut(max(t,x+y,B),min(T,G+Q),y,Y)
+ p,P=max(0,g+q-T),min(M+Q-x,G+Q-t)
+ for _ in range(4):
+  if x>X or t>T or p>P or P<=0: return True
+  if y>=1 and (R+2)*y>2*T: return True
+  h=min(1,y*min(r,X-y+p)/(X-y)) if X>y else 1
+  k=X/max(r-X+h,4-max(1,Y))
+  s=4/(1+k)
+  p=max(p,a*s-c,a*s/2)
+  t,T=cut(max(t,g+q-P),min(T,G+Q-p),y,Y)
+  p=max(p,g+q-T)
+  x,X=cut(x,min(X,T-y,M+Q-p),y,Y)
+  if x>X or t>T: return True
+  P=min(P,M+Q-x,G+Q-t)
+  n=min(P,c*T/B)
+  A=B+x-k*P
+  if A>0: n=min(n,c*(T-x+k*P)/A)
+  if n<=0: return True
+  H=min(c,n)
+  p=max(p,a*s-H)
+  P=min(P,T*H/B+min(1-z,G-R))
+  def test(f):
+   h=min(1,y*min(R,T-y+f)/(T-y))
+   return (B+t)*(R-T+h)>T*(f+H)
+  if R-T+q>0 and T>y and test(n) and test(H): return True
+ def extra(j):
+  return z<=0 and j%u==u-1
+ def graph(j):
+  m=j*d-X
+  A=j*D-x+D+Y
+  h=j//u
+  s=(m+q-n)/(D-z)
+  return (m>(R+extra(R))*D-t and m>0 and s>=h
+          and (1+s)*m>h*A and u*h*d+u*m/j>A)
+ return (r<8 and x>D+Y and graph(r)
+         and (not extra(r) or graph(r+1)))
+
+def check(u,r,R,L,i=0):
+ if done(u,r,R,L): return 1
+ assert i<48,(u,r,R,L)
+ j=max([0,1,3,4]+([2] if u==2 else []),
+       key=lambda k:L[k][1]-L[k][0])
+ a,b=L[j]
+ m=(a+b)/2
+ return sum(check(u,r,R,L[:j]+[I]+L[j+1:],i+1)
+            for I in [(a,m),(m,b)])
+
+for u in [4,2]:
+ count=0
+ for r in range(4,9):
+  for R in range(4,56):
+   for y in [0,1]:
+    L=[(0,1) if y==0 else (1,2 if u==2 else F(12,11)),
+       (-y,1),(1,3),(0,6),(0,R+4)]
+    count+=check(u,r,R,[tuple(map(F,I)) for I in L])
+ print(u,count)
+\end{verbatim}
+\endgroup
+\end{proof}
+
+\subsection{純冪に限らない係数上界と分母の反復}
+\label{subsec:line-third-all-coefficients}
+
+次の比較は $c,d$ の最初の関係の指数に条件を課さない。
+定理\ref{th:line-third-even}の基底変換で、第二の重みでは
+$c,d$ に関する単項式のうち $c$ 次数最大の項だけを用いる。
+
+\begin{lemma}\label{lem:line-third-all-coefficients}
+$Q=d^J\xi-A(c,d)$、$J\ge1$ とし、$A\in\C[c,d]$ は $c$ 次数 $r\ge1$ で、
+$c^r$ の係数が非零定数であるとする。$e=\nu(Q)$ とし、
+$\sigma,\gamma>0$ を次の条件を満たすように取る。
+\[
+ \sigma\le\alpha-\frac{Jq}{r},\qquad
+ \gamma\le\min(e,r\sigma),\qquad
+ i\sigma\le\gamma\quad
+ \big([c^i d^j]A\ne0,\ i+j<\min(r,J-1)\big).
+\]
+任意の正則函数 $H$ を $H=\sum B_k(c,d)Q^k$、
+$B_k\in\C[c,d^{\pm1}]$ と書くと、全ての $B_k\ne0$ について
+\[
+       \sigma\deg_c B_k+\gamma k
+               \le W:=\max_j\big(\nu(B_j)+ej\big)
+\]
+が成り立つ。
+\end{lemma}
+\begin{proof}
+$\gamma=r\sigma$ の場合は $\gamma$ を少し下げて最後に極限を取ればよい。
+最後の条件で $i<r$ なのでこれは可能である。
+以下 $\gamma<r\sigma$ とする。
+$m_0=\min(r,J-1)$ とし、$A$ の全次数 $m_0$ 未満の部分を $P$ として
+$\widetilde Q=Q+P$ と置く。
+
+まず補助重み $(c,d,\xi)=(1,0,r)$ では正則函数の最高部の基底は
+\[
+             d^s c^j\xi^i,\qquad s,j,i\ge0,\quad i\le s+j
+\]
+である。行列成分 $a=c\xi+1/d,\ b=d\xi$ により $c,d$ の各因子に
+$\xi$ を一つずつ配ればよい。さらに $\xi^i\widetilde Q$ も $0\le i\le m_0$
+なら正則に持ち上がる。実際、$d^J\xi^{i+1}$ は正則であり、
+$A-P$ の単項式は全次数 $m_0$ 以上なので同じ分配ができる。
+
+$j=rh+\epsilon,\ 0\le\epsilon<r$ とし、$A_0=s+Jh,\ B_0=i+h$ と
+$\epsilon$ を固定すると $h$ は次の整数区間 $[h_0,h_1]$ を動く。
+\[
+ h\ge0,\quad Jh\le A_0,\quad h\le B_0,\qquad
+ B_0\le A_0+\epsilon+(r+1-J)h .
+\]
+$c^r$ の係数を $\lambda$ とし、$X=\lambda c^r/(d^J\xi)$ と書く。
+定理\ref{th:line-third-even}と同じく $X^h$ の基底を
+$X^{h_0}(1-X)^k$（$0\le k\le h_1-h_0$）に取り替える。
+これに対応する正則函数には
+\[
+ d^{A_0-J(h_0+k)}c^{rh_0+\epsilon}
+        \xi^{B_0-h_0-k}\widetilde Q^k
+\]
+の持ち上げを取れる。実際、$\widetilde Q$ の各因子にも $m_0$ 個まで
+$\xi$ を配れば、必要な個数の不等式は $h_0,h_0+k$ の範囲から従う。
+これらの最高部は各補助重みで基底となるから、持ち上げは正則函数の基底である。
+
+次に独立変数 $c,d,Q$ に重み $\sigma,0,\gamma$ を付ける。
+$\xi$ の最高部は $\lambda d^{-J}c^r$ となり、
+$\widetilde Q$ の最高部は $Q+P_0$ となる。
+ここで $P_0$ は $P$ の重み $\gamma$ の部分である。
+正則に持ち上げる際の誤差はこれらの最高部に影響しない。
+特に $\xi^i\widetilde Q$ の誤差は $\xi$ 次数 $i-1$ 以下かつ
+$c$ 次数 $r-1$ 以下で、重みは $(ir-1)\sigma<ir\sigma+\gamma$ 以下である。
+従って基底元のこの重みでの最高部は
+\[
+           d^{A_0-JB_0}c^{r(B_0-k)+\epsilon}(Q+P_0)^k
+\]
+の非零定数倍である。三つの指数から $k,B_0,\epsilon,A_0$ を復元できるので
+これらは一次独立である。
+
+$H$ に現れる基底元のうち、この重みが最大で、さらに $k$ が最大のものを取る。
+$I=r(B_0-k)+\epsilon,\ n=A_0-JB_0$ とすると、
+$B_k$ は $c$ 次数 $I$ で $c^I d^n$ の係数が非零である。
+従って標準表示に $C_I d^n$ が現れる。
+$A_0\ge Jk$ から $n\ge-JI/r$ なので
+\[
+          W\ge V_I+nq+ek\ge \sigma I+\gamma k .
+\]
+右辺がこの重みによる最大値であるから結論を得る。
+\end{proof}
+
+\begin{theorem}\label{th:line-third-mixed-many}
+前補題の $Q,A$ について $r\ge U$ とし、
+\[
+ \begin{gathered}
+        0<L=e+\rho-Jq\le w-\frac{UJq}r ,\\
+ [c^i d^j]A\ne0,\quad i+j<\min(r,J-1)
+                              \quad\Longrightarrow\quad i\le U
+ \end{gathered}
+\]
+と仮定する。
+$Q'=d^{J'-J}Q-G$、$J'\ge J$、$G\in\C[c,d]$、
+$C<L'=\nu(Q')+\rho-J'q\le L$ とする。$b=\max(U,\deg_c G)$ と置く。
+\[
+ L'>\frac bU C\quad\Longrightarrow\quad
+ Q'_*\in\C[t_*^{\pm1},R_*],\qquad
+ \deg_{R_*}Q'_*\le\frac bU\left(1+\frac C{L'}\right).
+\]
+特に $\deg_c G\le U$ なら $L'>C$ だけでよく、右辺は二未満である。
+\end{theorem}
+\begin{proof}
+$\sigma=L/U,\ \gamma=L$ は前補題の仮定を満たす。
+非定数 $H\in\C[f,Y]$ の $\xi$ 次数を $N$、$Q,Q'$ での最高重みを
+$W,W'$、後者における根 $Q'_*$ の重複度を $K$ とする。
+補題\ref{lem:line-third-two-poles}の証明により、
+$Q'_*$ は有理式であり $N\le N_0=(1+C/L')K$ である。
+$\nu(G)\le e+(J'-J)q$ なので、同じ証明で
+$W\le W'+(L-L')N\le LN_0$ も成り立つ。
+$H=\sum B_j Q^j=\sum B'_k Q'^k$ に前補題を使うと
+\[
+       \deg_c B'_k\le\max_{j\ge k}\{\deg_c B_j+b(j-k)\}
+       \le\max_{N\ge j\ge k}\{U(N_0-j)+b(j-k)\}
+       \le b(N_0-k).
+\]
+もし $Q'_*$ が非整なら、ある $k\ge K$ で $B'_k$ の初項の
+$R_*$ 次数が $K$ 以上である。すると
+$UK\le b(N_0-K)=bCK/L'$ となり仮定に反する。
+グラフの方程式の $K$ 乗による整除性から
+$UK\deg_{R_*} Q'_*\le bN_0$ も得る。
+\end{proof}
+
+\begin{corollary}\label{cor:line-third-mixed-many}
+定理\ref{th:line-third-repeat}で $J\le U+2$ または $r\le U+1$ とする。
+分母の指数を何度増しても、各回の最大を取る項の一つが
+$a=0$ または $(a,i)=(1,0)$ であり、最初の増加では $a=0$ であれば、
+$L'>C$ の間は $Q'_*\in\C[t_*^{\pm1},R_*]$ で $R_*$ 次数は高々一である。
+\end{corollary}
+\begin{proof}
+最初の増加直前の $Q$ に対し $e\le\chi$ なので、
+\[
+            L\le\chi+\rho-Jq=w-C-1-Jq<w-UJq/r .
+\]
+$A=\lambda C_r+P$ は $D>0$ なら $V_i$ の単調性から $c$ 次数 $r$ で、
+最高係数は定数である。$D\le0$ なら $C\ge0$ より $\alpha<q$、
+従って $(J-1)q<w$ より $J\le U$ である。
+また $D>-q/2>-\alpha$ なので、$V(i)=V_i/\alpha$ と書くと
+$V(r)<r+2$ であり、$V_{r+1}\ge V_r+D>V_r-q$ である。
+よって $c$ 次数は高々一だけ増し、この場合も最高係数は定数である。
+従って実際の $c$ 次数を用いて前定理の二つの仮定がともに満たされる。
+
+各回に引く多項式の重みは $a=0$ なら $V_i<w+q$ であるが、
+$D\le0$ の場合を含めて $V_i\le (U-1)\alpha+\alpha-D<(U+1)\alpha$ である。
+$(a,i)=(1,0)$ なら重みは $w$ である。
+従って同じ分母のまま引く低い項も含めて $c$ 次数は $U$ 以下であり、
+$d$ の冪を掛けて合計してもこの上界は保たれる。
+これで前定理を適用できる。
+\end{proof}

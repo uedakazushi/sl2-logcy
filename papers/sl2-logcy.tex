@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.93（研究草稿）}
+\date{2026年12月25日\quad v0.94（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -591,6 +591,12 @@ $R$ の純冪が非対角成分の初項に比例すれば、負冪の係数の�
 再び二項式を得る（定理\ref{th:line-next-power}）。
 非対角成分の補正が負冪を含む一次式となる場合には
 分母を反復して取り直すと、定理\ref{th:line-next-negative}の指数制限を得る。
+四初項の超越次数が二なら、非対角成分の純冪 $v_*\sim R_*^h,\ h\ge2$ は
+$h=2,\ N=3$ に限られる。分母のない一次項を取り除いた後、
+$v=0$ 上の有限の根と無限遠での二根の値を用いて、許される指数の幅を抑える
+（定理\ref{th:line-off-linear}から定理\ref{th:line-off-four}）。
+この最後の指数でも $z_*\sim X_*T_*^2,\ 2\nu(T)/x=t>2/3$ は起こらない
+（定理\ref{th:line-off-inverse}）。
 対角成分の純冪 $z_*\sim X_*^H$ は四初項の超越次数が二なら排除できる。まず
 $N=3,\ H=2$ かつ補正後に非対角成分の一方が $X_*^2T_*$ に比例する場合に帰着する。
 両端の固有成分と極の先頭係数を使い、一次式の基底を簡約して
@@ -626,13 +632,21 @@ $v=u+1$ では一方の面が正則になり得る。
 系\ref{cor:line-next-after-steps}は一次式を取り替える有限降下を与える。
 分母の指数を変えない限り同じ整性が続く（定理\ref{th:line-third-repeat}）。
 指数が初めて増す場合には、増加の前後で最大の極を比較する。
-必要な増加量を決める項の一つが $R_*$ を含まないか $U\ge5$ なら、
+必要な増加量を決める項の一つが $R_*$ を含まないか $U\ge4$ なら、
 増加後も $L'>C$ の下で初項はこの環に入る
-（定理\ref{th:line-third-constant-jump}、\ref{th:line-third-positive-jump}）。
+（定理\ref{th:line-third-constant-jump}、\ref{th:line-third-positive-jump}、
+\ref{th:line-third-small-jump}）。$U=4$ では多点での微分による制約と
+有理数の区間演算を用いる。
 純冪の場合の複数回の増加を扱う条件は定理\ref{th:line-third-many-jumps}に与える。
+また全係数の $c$ 次数を抑えると、低次項の条件の下で混合項があっても
+複数回の増加を一度に扱える（定理\ref{th:line-third-mixed-many}、系\ref{cor:line-third-mixed-many}）。
 
-三型に共通する制約として、正規化した座標で四初項の超越次数が二なら、
-どの独立な二つの一次形式で生成した環でも、全ての初項が同じ最高導分の核に入る
+両模型の三型に共通する結論がある。最大直線次数を最小にし、
+定理\ref{th:line-fixed-initial}の剪断を施した座標では、四初項の超越次数によらず、
+独立な一次形式の組 $g,h$ が定める $\partial_{g,h}$ の最高導分の核が共通となる
+（系\ref{cor:line-common-all}）。特に
+どの二元環 $\C[g,h]$ でも全ての初項がこの核に入る。
+まず超越次数二の場合を考える
 （定理\ref{th:line-mixed-pairs}）。二つの異なる核を仮定すると、
 行列式から第二型の二つの場合が残る。一方を平面座標の反復交換で、
 他方を一次形式の核と二次式による除法で処理する。
@@ -642,6 +656,9 @@ $v=u+1$ では一方の面が正則になり得る。
 第二型の $i=0,\ n>l$ では、異なる核があると仮定して二変数の交換を繰り返し、
 最後の剪断の前後で同じ導分を比較して矛盾を得る
 （定理\ref{th:line-common-first}から定理\ref{th:line-common-off-final}）。
+残る第二型では $i=0,\ j=1$ のとき二つの非対角成分の差を補正し、
+$i=j\ge2$ のときは偏微分の次数と導分の流れに沿う消滅位数を比較する
+（定理\ref{th:line-common-linear}、\ref{th:line-common-equal}）。
 
 さらに三型のいずれでも、係数体を $\C(c,d)$ として $\xi$ のモニック多項式を補正すれば、
 初項が係数体の次数環上超越的になるまでの操作は高々 $n+D-1$ 回である。
@@ -656,6 +673,11 @@ $v=u+1$ では一方の面が正則になり得る。
 $c_*,d_*$ が独立なら、さらに $d=0$ での正則性と直線次数を比較して
 補正多項式の最高係数を制限できる。特に補正多項式の $c$ 次数は二以上である
 （定理\ref{th:line-field-laurent}から系\ref{cor:line-field-rank}）。
+最高係数の近似に必要な分母の次数は、$B_p$ の二つの剰余類を除いて一つ下がる
+（定理\ref{th:line-field-denominator}）。さらに $b_*=\kappa c_*$ ならば、
+剪断後の $b-\kappa c$ の初項は $c_*^2/d_*^{K+1}$ に比例する。
+一次の場合を行列式を保つ変換で排除し、三次以上を微分の評価で排除する
+（補題\ref{lem:line-field-double}、定理\ref{th:line-field-square}）。
 この補正では一般に $c,d$ の分母を許し、もとの行列の次数を下げる
 正則な剪断が得られるかは未解決である。
 
@@ -1149,6 +1171,10 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/line-common-rest}
 \input{sections/line-third-increase}
 \input{sections/line-field-laurent}
+\input{sections/line-field-bounds}
+\input{sections/line-common-linear}
+\input{sections/line-off-power}
+\input{sections/line-third-small-jump}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

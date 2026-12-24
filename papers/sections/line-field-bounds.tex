@@ -1,0 +1,188 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{最高係数の分母を一つ下げる条件}
+\label{subsec:line-field-bounds}
+定理\ref{th:line-field-coefficient}と同じく $s=0$ とし、
+$d$ の冪だけを分母として一次の補正が完了すると仮定する。
+同定理の記号を使い、$u=l-q$ と置く。この小節では二つの次数上界
+$\deg_y g_a\le a,\ D_0-ra$ を同じ一次因子の余因子に適用する。
+
+\begin{theorem}\label{th:line-field-denominator}
+次のいずれかが成り立つ。
+\begin{enumerate}
+\item 非零多項式 $A(d)$ と多項式 $D(d)$ を
+\begin{equation}\label{eq:line-field-regular}
+    \deg A\le K,\qquad
+    \nu\big(c^r(A(d) C_r(1/d)-D(d))\big)\le0
+\end{equation}
+となるように取れる。零の次数は $-\infty$ とする。
+\item $B_p$ の模型で、$q=L_p,\ u=1$ または $q=2L_p,\ u=2$ であり、
+\[
+             (r^2-1)u+1<q .
+\]
+さらに $\deg C_r\le r+1$ で、次のいずれかである。
+\begin{itemize}
+\item $r>j$ で $p=r$。
+\item $r=j,\ i=0$ で、ある $\lambda,\gamma\in\C^*$ について
+$\ord_0((1+\lambda y)C_r-\gamma)=r+1$。
+\end{itemize}
+\end{enumerate}
+特に三次模型では常に第一の場合である。
+\end{theorem}
+\begin{proof}
+系\ref{cor:line-field-rank}より $r\ge2$ である。
+$t=t_0,\ k=k_0,\ \beta=rt+k$ と略記する。
+定理\ref{th:line-field-coefficient}の証明で得た一次式を
+$U=A'v-B'v_0$ とし、$\alpha=\mu(U)=rt+\epsilon,\ \epsilon\ge0$ とする。
+$A',B'$ は $y$ の Laurent 多項式で、
+$\deg_y A'\le1,\ \deg_y B'\le0,\ \ord_y A'\ge-k$ を満たす。
+$\deg_y A'\le0$ ならそのまま、$\epsilon\ge1$ なら両係数に $d$ を掛ければ
+式\eqref{eq:line-field-regular}を得る。そこで
+$\deg_y A'=1,\ 0\le\epsilon<1$ と仮定する。
+
+\smallskip\noindent\textbf{余因子の一点での値。}
+任意の非定数 $H\in\C[f,Y]$ から得る斉次化した $F$ を
+$F=U^m G$ とし、$G$ は $v,v_0$ について次数 $n=N-m$、
+$U$ で割れないとする。$U$ は Laurent 多項式環での基底の一元だから、
+$G$ も Laurent 多項式係数で $R=G(B',A')\ne0$ となる。
+$\lambda_j$ を $y,v,v_0$ の重み $(1,j,0)$ で測る最大重みとする。
+$\lambda_{-1}(F)\le0,\ \lambda_r(F)\le D_0$ で、
+$\lambda_{-1}(U)=0,\ \lambda_r(U)=r+1$ である。
+従って $G$ の $v^a v_0^{n-a}$ の係数の次数は
+$\min(a,D_0-(r+1)m-ra)$ 以下であり
+\[
+           \deg_y R\le n-\max(0,(r+1)m-D_0)
+\]
+となる。一方、$G$ を $v-C_r v_0,v_0$ で展開すると、
+$\ord_y(B'-C_r A')\ge\alpha,\ \ord_y A'\ge\alpha-\beta$ より
+\[
+       \ord_y R\ge\mu(G)+n(\alpha-\beta)
+               \ge D_0t-m\alpha+n(\alpha-\beta).
+\]
+$D_0=r(m+n)+b,\ b\ge0,\ h=rt-k-1>0$ と置くと、
+この二つの評価から
+\begin{equation}\label{eq:line-field-multiplicity}
+      n(h+\epsilon)+bt+\max(0,m-rn-b)\le m\epsilon
+\end{equation}
+を得る。特に $n=0$ なら $b=m=0$ となり不可能である。
+$b$ の二項の和は $\max(0,m-rn)$ 以上で、$b>0$ なら真に大きい。
+従って $m\le rn$ と $m\ge rn$ のいずれでも $h\le(r-1)\epsilon$ である。
+
+等号なら $\epsilon>0$ であり、全ての $H$ で $b=0,\ m=rn$ となる。
+$D_0$ を固定すれば $m,n$ は決まり、$R$ は次数と位数が等しいので
+$y^n$ の定数倍である。同じ $D_0$ の二元の一次結合でこの定数を消すと、
+最高部が残れば $U$ の重複度が増して矛盾する。
+したがって $D_0$ による濾過の各次数商は高々一次元である。
+ところが $f^aY^b,\ a+b\le N'$ は一次独立で、最大重みは $N'$ の定数倍以下である。
+以上により
+\begin{equation}\label{eq:line-field-strict}
+               \epsilon>\frac h{r-1}=t-\frac{1-1/q}{r-1}
+\end{equation}
+となる。
+
+\smallskip\noindent\textbf{整数条件。}
+式\eqref{eq:line-field-strict}と $\epsilon<1$ より $(r-1)u<q-1$、
+従って $K=1$ である。$\ord_y A'=-1$ なら
+$\epsilon\le k-1=(u-1)/q$ となり式\eqref{eq:line-field-strict}に反する。
+よって $A'=a+b'y,\ b'\ne0$ であり、$C_r$ が多項式であることから $B'$ は定数である。
+$\beta+\ord_y A'\ge rt+1$ なので $\alpha=\ord_y(A'C_r-B')$ は整数である。
+$0<\epsilon<1$ より $rt$ は整数でなく $\alpha=\lceil rt\rceil$ となる。
+
+定理\ref{th:line-field-laurent}から $q=I$ で、$c_*=t_{\mathrm{cov}}^l(\lambda X+\mu)$
+の $X$ の係数は非零である。ここで $t_{\mathrm{cov}}$ は被覆変数を表す。
+定理\ref{th:line-field-plane}の表と $0<u<q-1$ より、三次模型では
+$(q,u)=(6,3),(6,4)$、$B_p$ では $(L_p,1),(2L_p,2)$ に限られる。
+三次模型では $(r-1)u<5$ より $r=2$ だが、$u=3$ なら $rt$ が整数となり、
+$u=4$ なら $\epsilon=2/3\le h$ である。従って $B_p$ であり、
+$u\mid q$ と $(r-1)u<q-1$ より $ru\le q$、等号は不可能である。
+ゆえに $\alpha=r+1$ で、式\eqref{eq:line-field-strict}は
+$(r^2-1)u+1<q$ となる。$P$ の切り詰めから $\deg C_r<\beta<r+2$ を得る。
+
+$a=0$ なら $B'=0$、$p=r$ であり、$r=j$ なら $p=i\le K=1$ に反する。
+$a\ne0$ なら $B'\ne0$ である。実際、$a+b'y$ は Laurent 多項式環の単元でなく、
+基底の一元の両係数の共通因子にはなれない。
+従って $p=0$、最大直線次数の項から $r=j,\ i=0$ となる。
+\end{proof}
+
+\subsection{第二型で二つの非対角成分の次数が等しい場合}
+\label{subsec:line-field-square}
+
+第二型で $i=0,\ j=1$ とし、$b_*=\kappa c_*$ と書く。
+\[
+    z=b-\kappa c,\qquad h=c/d,\qquad w=\nu(z),\qquad u=l-q
+\]
+と置く。補題\ref{lem:line-positive}より $0<w<l$ である。
+
+\begin{lemma}\label{lem:line-field-double}
+$d_*,z_*$ が代数的に独立なら、$h_*$ は $\C(d_*,z_*)$ 上代数的であり、
+その次数 $k$ は
+\[
+           k(u+q/2)< w+l-1,\qquad k\le3
+\]
+を満たす。ここでは一次の補正が完了するという仮定を要しない。
+\end{lemma}
+\begin{proof}
+$\kappa c^2+zc+1=ad$ より $\mathcal A$ は $\C[d,z,a]$ 上で $1,c$ を基底に持つ。
+非定数 $H\in\C[f,Y]$ をこの基底で表し、
+\[
+             c=dh,\qquad a=d^{-1}+zh+\kappa dh^2
+\]
+を代入する。$N=\deg_h H$ は正である。実際、$c^\delta a^j$（$\delta=0,1$）
+の最高次数 $2j+\delta$ は互いに異なるから、$N=0$ なら
+$H\in\C[d,z]$ となり補題\ref{lem:line-positive}に反する。
+同じ理由で最高係数は $d^{\lceil N/2\rceil}\C[d,z]$ に属する。
+$d,z,h$ の重み $q,w,u$ による最大重みを $W$、最高部を $H^+$ とすると
+\[
+              W\ge N(u+q/2)>0 .
+\]
+$\nu(H)=0$ より $H^+(d_*,z_*,h_*)=0$ となり、代数性を得る。
+
+$H^+(d_*,z_*,T)$ の根 $h_*$ の重複度を $m$ とすれば $km\le N$ である。
+一方、$d,z$ を固定する $h$ 微分は直線次数を高々 $q+w-1$ 増やす。
+実際、体積形式は $\mathrm d d\wedge\mathrm dz\wedge\mathrm dh$ の定数倍であり、
+$\mathrm d d\wedge\mathrm dz$ の次数は高々 $q+w$ である。
+$m$ 回の微分では最高部の代入値が消えないので
+\[
+          N(u+q/2)\le W=\nu(\partial_h^m H)+mu
+                          \le m(w+l-1).
+\]
+これで弱い不等式を得る。等号なら任意の $H$ で全てが等号となり、
+$N$ は偶数、$h^N$ の係数は $d^{N/2}$ の定数倍である。
+従って $\C[f,Y]$ を $h$ 次数で濾過した各商は高々一次元となる。
+これは $f^iY^j,\ i+j\le D$ の張る空間の次元が二次で増えることに反する。
+最後に $w+l-1<2l<4(u+q/2)$ である。
+\end{proof}
+
+\begin{theorem}\label{th:line-field-square}
+同じ $i=0,\ j=1$ で、定理\ref{th:line-field-coefficient}の仮定を置く。
+このとき
+\[
+        l=Kq+v,\quad 2\le v<q,\qquad
+        z_*\sim c_*^2/d_*^{K+1}.
+\]
+特に $r=2$ なら $B_p$ の模型で $q=2L_p\ge8,\ l=q+2$ に限られる。
+\end{theorem}
+\begin{proof}
+前小節までと同じく $P$ から $d$ の正冪を含む項を剪断で除いた後の $b$ を使う。
+$w>0$ だから $z_*$ は $P-\kappa c$ の最高部に $c_*,d_*^{-1}$ を代入したもので、
+$c_*$ に関して正次数である。$c_*,d_*$ は独立なので前補題が適用でき、
+この正次数はちょうど $k$ である。実際、係数体 $\C(d_*)$ 上、
+一変数多項式の定める函数体の拡大次数はその次数に等しい。
+
+$k=1$ なら $z_*\sim c_*/d_*^e$、$e\ge1$ である。
+$Q$ を $zd^{e-1}$ の適当な定数倍に取って
+\[
+   c'=c+dQ,\qquad b'=b+\kappa dQ,\qquad
+   a'=a+(b+\kappa c)Q+\kappa dQ^2,\qquad d'=d
+\]
+とすれば $c'$ の次数を $l$ 未満にできる。この変換は行列式と $d,z$ を保ち、
+$-Q$ で逆になる。$b'=z+\kappa c'$ の次数も $l$ 未満となり、
+$a'd=1+b'c'$ より最大次数が下がって矛盾する。
+
+$k=3$ なら $2u+q/2+1<w<q+u$、従って $u<q/2$ である。
+しかし $w=3l-eq<l$ より $e\ge3$、ゆえに $w\le3u$ となって矛盾する。
+$k=2$ では $u+1<w=2l-eq<l$、すなわち $l<eq<l+q-1$ となる。
+従って $e=K+1$ かつ $2\le l-Kq<q$ で、同じ重みの一次項は存在しない。
+$r=2$ なら $p=K+1$ であるから、式\eqref{eq:line-field-regular}で
+$A(d)C_2(1/d)$ は負冪だけを持ち、その最高項に $c^2$ を掛けた次数は正になる。
+従って同式は不可能であり、定理\ref{th:line-field-denominator}の第二の場合から結論を得る。
+\end{proof}
