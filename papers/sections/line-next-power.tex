@@ -1,0 +1,458 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{第一型で純冪を取り除いた後の二項式}
+\label{subsec:line-next-power}
+
+定理\ref{th:line-next-cyclic}の第一型で $h\ge2$ とする。
+$R_*^h$ が行列成分の初項に比例するとき、次の補正にも二項式が使えることを示す。
+$P_0$ を次数 $N-1$、最高係数 $\kappa$ の多項式とし、
+\[
+                 uv=\Pi(R,z)=zP_0(z)+zR-1,\qquad N\ge3
+\]
+と書く。$s=\nu(z),\ U=\nu(u),\ V=\nu(v)$ とすると
+$U,V>s,\ U+V=Ns$ である。以下 $\sim$ は非零定数倍を表す。
+まず非対角成分の場合を扱い、ここだけ $u,v$ の大小を問わず該当する方を $v$ と呼ぶ。
+
+\begin{theorem}\label{th:line-next-power}
+$v_*\sim R_*^h,\ (h-1)\nu(R)<s$ とする。
+$X=R,\ H=h$ とし、$T=v-P(X)$ の次数を多項式 $P$ で最小にする。
+\[
+ x=\nu(X),\quad t=s/x-(H-1),\quad E=H-1-H/N,\quad
+ \epsilon=\nu(T)/x
+\]
+と置くと $0<t<1,\ E<\epsilon<H$ であり、次のいずれかが成立する。
+\begin{enumerate}
+\item $T_* X_*^m\sim z_*^p$、$p\ge1,\ m\ge0$。
+$p=1$ なら $m<H/N+t$。$p\ge2$ なら
+\[
+\begin{array}{c|c|c|c}
+ p&H&N&m\\\hline
+ 2&2&3\le N\le7&1\\
+ 2&2&3&2\\
+ 2&3,4&3&H-1\\
+ 3&2&3&2
+\end{array}
+\]
+の範囲に限る。
+\item $z_*\sim X_* T_*^2$。このとき $H=2,\ N=3,\ 2\epsilon=t>2/3$。
+\item $z_*^p\sim X_*^b$。このときもとの四初項の超越次数は一であり、
+$p=2,\ t=1/2$ または $p=3,\ t=1/3$ と取れる。
+\item $T_*^2\sim X_*$。このとき $H=2,\ N=3,\ t>5/6$ で、
+$X'=T,\ T'=X-Q(X')$ として $\nu(T')$ を最小にすれば
+$T'_* (X'_*)^2\sim z_*$ となる。
+\end{enumerate}
+これらは必要条件であり、各数値の実現は主張しない。
+\end{theorem}
+\begin{proof}
+\smallskip\noindent\textbf{負冪の係数と次数の下界。}
+最後の交換も考慮して $\C[R,v]=\C[X,T]$ を多項式座標で表し、
+重み $x,\epsilon x$ で $v$ の最高部が $\gamma X^H$、$V=Hx$、
+$R$ の重みが $s$ 未満とする。最初は $s<V$ と仮定から $0<t<1$ で、
+$P$ の最高項で $v_*$ を消せるから $\epsilon<H$ である。
+$R,v$ を固定した $z$ 微分を取る。$X,T$ による座標変換の Jacobian は定数なので、
+体積形式は定数倍を除き $v^{-1}dX\wedge dT\wedge dz$ であり、
+この微分の直線次数の増分は高々 $(1+\epsilon-H)x-1$ である。
+
+$\C[f,Y]$ にこの微分で消えない元 $G$ がある。さもなくばこの微分は函数体上で
+$\partial_Z$ の非零倍となり、$v$ を殺すことが $V>0$ に反する。
+$G$ を $\C[R,v^{\pm1},z]$ で書き、$L=\deg_z G>0$ とする。
+$v^{-a}$ の係数は $a>0$ なら $\Pi(R,z)^a$ で割れるから、
+$v$ の極の位数は $L/N$ 以下である。従って $\partial_z^L G$ は
+$v$ のこの極を払うと非零の正則函数になる。$\nu(G)=0$ より
+\[
+                 -LV/N\le \nu(\partial_z^L G)
+                   \le L\bigl((1+\epsilon-H)x-1\bigr).
+\]
+ゆえに $\epsilon\ge E+1/x>0$ を得る。
+
+\smallskip\noindent\textbf{局所化後の二つの重み。}
+$u,z,X,T$ の重みをそれぞれ $U,s,x,\epsilon x$ とする。関係式は一つで、
+その最高部が素だから次数環は
+\[
+      B=\C[u,z,X,T]/(\gamma uX^H-\kappa z^N)
+          \subset \C[X^{\pm1},z,T]
+\]
+である。実際、$u$ を消去したときも $v$ の最高部が単項式なので、
+右辺への埋め込みで最高部を計算できる。
+任意の非定数 $G\in\C[f,Y]$ の最高部を $P_G$、重みを $W$ とする。
+$W>0$ だから $P_G$ は初項で消える。トーラス上での重複度を $K$ とすれば
+\[
+              W\le\bigl((\epsilon+t)x-1\bigr)K .
+\]
+実際、対数微分の外積の係数 $XTz/v$ の次数が $(\epsilon+t)x$ なので、
+命題\ref{prop:line-next-cost}と同じく三つの Euler 導分を使える。
+
+十分大きい $a$ で $(fY)^a\partial_Z$ の最高導分を取る。
+これは $B$ 上の非零斉次局所冪零導分で、全ての $P_G$ を殺す。
+$H,N\ge2$ より $X=0$ の台はちょうど特異集合である。
+従って一般軌道で $X$ は零点を持たず定数であり、導分は $X$ を殺す。
+$X$ を逆にし、補題\ref{lem:line-next-orbits}の一変数を固定する場合の証明を
+$\C[X^{\pm1},z,T]$ に適用する。すなわち $X$ の根を付加し
+重みに従って $z,T$ を割れば、$X=1$ の平面上で不変な既約曲線は滑らかで
+対ごとに交わらない。従って初項を通る既約斉次不変因子 $F$ は単元倍を除き
+ただ一つで、$F^K\mid P_G$ となる。
+
+ここで別の重みを $(X,z,T)$ に対し $(0,\beta,\epsilon)$、
+$\beta=s/x-H/N=E+t$ とする。この重みは $u$ で $N\beta=U/x$ となり、
+$B$ の全生成元で元の重みを $x$ で割ったもの以下である。
+Laurent 環でも非零元で非負かつ積に関し加法的なので、
+$F$ の各項 $X^i z^j T^k$ に対し
+\begin{equation}\label{eq:line-next-power-width}
+                  j\beta+k\epsilon\le W/(xK)<\epsilon+t
+\end{equation}
+を得る。$\beta>t$ だから混合項はない。さらに $\epsilon\ge t$ なら
+$T$ は高々一次、$\epsilon<t$ なら $2\beta>\epsilon+t$ より $z$ は高々一次である。
+
+\smallskip\noindent\textbf{$T$ について解ける場合。}
+$T_*$ は $X_*^i z_*^p$ の一次結合で表される。各項について
+\[
+          \epsilon=i+p(H-1+t),\qquad pE+(p-1)t< H .
+\]
+相異なる正の指数 $p>p'$ があれば $(p-p')t$ は正整数なので $p\ge3$、
+$pE<H-1$ となり $3E\ge H-1$ に反する。定数項と正指数 $p$ が共存すれば
+$\epsilon\le H-1,\ pt\in\Z_{>0},\ p\ge2$ となり、
+$pE< H-3/2$ となるが $2E\ge H-3/2$ である。
+定数項だけなら $T$ の最小性に反する。従って一項で、$i=-m\le0$ である。
+
+$p=1$ なら $\epsilon>E$ を使う。$p\ge2$ なら
+$m=(p-1)(H-1)+r$ と書き、$\epsilon<H$ と
+\eqref{eq:line-next-power-width}から
+\[
+             r\ge0,\qquad m-pH/N<t<(1+r)/p .
+\]
+ゆえに $(p-1)(H-1)+(1-1/p)r<pH/N+1/p$。
+$p\ge4$ では $H=2,\ N=3,\ r=0$ でも成立せず、$p=3$ なら
+$H=2,\ N=3,\ r=0$ のみ、$p=2$ なら $H(1-2/N)<(3-r)/2$
+となり表を得る。
+
+\smallskip\noindent\textbf{残る関係と交換。}
+両変数が現れ $T$ の次数が $p\ge2$ なら $z$ について解け、
+$(p-1)\epsilon<t$ だから $H=2,\ \epsilon<1$ である。
+$1+t-p\epsilon$ は $0$ と $2$ の間の整数なので $p\epsilon=t$。
+低次項は重みの差が整数にならず、$\epsilon>1-2/N$ から第二の場合を得る。
+
+$F$ が $T$ を含まなければ二変数の既約斉次式だから
+$z_*^p\sim X_*^b$、$pt$ は正整数で $p\ge2$ である。
+$pE+(p-1)t<H$ に $E\ge 2H/3-1,\ t\ge1/p$ を入れると
+$p\ge4$ は不可能で、$p=3$ なら $H=2,\ t=1/3$ となる。
+$u_*v_*=\kappa z_*^N$ と $v_*\sim X_*^H$ より超越次数は一である。
+
+最後に $F$ が $z$ を含まなければ $T_*^a\sim X_*^b$、
+$a\ge2,\ (a-1)\epsilon<t$ である。従って $H=2$、
+$0<b=a\epsilon<2$、$1/a>1-2/N$ なので $a=2,\ N=3,\ t>1/2$。
+定理の交換を行うと $x'=x/2,\ H'=4,\ t'=2t-1\in(0,1)$ であり、
+$R=T'+Q(X')$ の重みは $2x'<s$、$v=X'+P(R)$ の最高部は
+$(X')^4$ の定数倍である。同じ証明から $5/3<\epsilon'<2$ となる。
+$\beta'=5/3+t'$ ゆえに二変数とも二次以上の項はなく、
+$\epsilon',3+t'$ はともに非整数なので両変数が現れる。
+$\epsilon'=3+t'-m$ から $m=2,\ t'>2/3$ を得る。
+\end{proof}
+
+次に対角成分の場合を扱う。$U\ge V$ に戻す。
+
+\begin{theorem}\label{th:line-next-diagonal}
+$z_*\sim R_*^h$ とする。$X=R,\ x=\nu(X)=s/h$ とし、
+$T=z-P(X)$ の次数 $e$ を最小にすると
+\[
+                \frac{UV}{Ns}+1\le x+e,\qquad 0<e<hx
+\]
+であり、次のいずれかが成立する。
+\begin{enumerate}
+\item $g=\gcd(U,x)$ として $u_*^{V/g}\sim v_*^{U/g}$ であり、
+$UV/(hNg)<x+e$。もとの四初項の超越次数は一である。
+\item $X_* T_*\sim v_*$。
+\item $X_*^2 T_*\sim u_*$。このとき $N=3,\ h=2,3$ である。
+\item $T_*^2\sim X_*$。このとき $N=3,\ h=2$、
+$x'=x/2$ として $(U,V)=(7,5)x',\ x'\ge24$ であり、
+もとの四初項の超越次数は一である。
+\end{enumerate}
+特に超越次数二かつ $N\ge4$ または超越次数二かつ $h\ge4$ なら
+第二の場合に限られる。
+\end{theorem}
+\begin{proof}
+交換を許すため $\C[R,z]=\C[X,T]$ で $z$ の最高部が $X^H$ の定数倍、
+$Hx=s$、$R$ の重みが $s$ 未満とする。最初は $H=h$ である。
+体積形式は $d\log u\wedge dX\wedge dT$ の定数倍だから、
+$X,T$ を固定する $D=u\partial_u$ の増分は高々 $x+e-1$ である。
+非定数 $G\in\C[f,Y]$ を
+\[
+                 \sum_{i=1}^a v^i A_i(X,T)+A_0(X,T)
+                    +\sum_{i=1}^b u^i B_i(X,T)
+\]
+と書く。$\C[X,T]=\C[a_{\mathrm{mat}},d]$（$a_{\mathrm{mat}}$ は左上の行列成分）
+だから補題\ref{lem:line-positive}より $a+b>0$ である。
+$D$ の固有値は $-a$ から $b$ に含まれる。端の固有値以外の各整数 $j$ に
+$D-j$ を一回ずつ施すと、その端の項だけを取り出せる。
+従って、存在する端に対する評価から
+\[
+           (a+b)(x+e-1)\ge\max(aV,bU)\ge (a+b)\frac{UV}{Ns}
+\]
+となる。$UV/(Ns)>(1-1/N)Hx$ なので $e>0$ でもある。
+
+次数環は $uv=\gamma X^{HN}$ と自由変数 $T$ で与えられる。
+ここで $\gamma\ne0$ であり、前定理と同じく一つの関係の最高部が素である。
+定理\ref{th:line-next-cyclic}の証明で
+$(N,z,R,s,w)$ を $(HN,X,T,x,e)$ に替える。
+実際、最高導分と巡回被覆への持ち上げはこの次数環だけで決まり、
+対数微分の係数の次数は $x+e$ である。$U,V>x$ より同じ原始重みの議論で
+射影共通零点の場合はなく、共通因子 $F$ は重み $x+e$ 未満である。
+一次の係数を整理するときも、$e<Hx<V$ より取り除く多項式は
+$X$ だけの式なので $e$ の最小性が使える。
+
+$F$ が $T$ に依存しない場合には
+同定理の二項式を $HN$ 乗して第一の場合を得る。
+$T$ について一次なら
+\[
+       X_*T_*\sim v_*^p,\qquad\text{または}\qquad
+       X_*^kT_*\sim u_*^p,\quad 1\le k<Ns/V<N .
+\]
+前者は $x+e<(H+1)x<2V$ から、後者は
+$kx+e<(N+H)x\le NHx\le 2U$ から $p=1$ である。
+後者では $k>H(N-2)/2$ となる。$N\ge4$ なら $H=2,\ k=N-1$
+しかないが、このとき $U<(N+1)x$ より $V>(N-1)x$、
+従って $k<2N/(N-1)<3$ に反する。$N=3$ なら $k=2,\ H=2,3$ を得る。
+
+$T$ について次数 $p\ge2$ なら $(p-1)e<x$ だから
+$pe<2x<V$ である。$HN\ge6$ なので残るのは
+$T_*^p\sim X_*$ または $X_* T_*^p\sim v_*$ である。
+後者では同定理の証明で被覆上の第一変数が $T^p$ の係数だから
+$(p-1)e<V/(HN)$、従って $V-x=pe<2V/(HN)$ となり $V>Hx$ に反する。
+前者では $1+1/p>(1-1/N)H$ より $N=3,\ H=p=2$ となる。
+
+この場合 $X'=T,\ T'=X-Q(X')$ として $e'=\nu(T')$ を最小にする。
+$x'=x/2,\ H'=4,\ e'<2x'$ であり、$R$ の重みは $2x'$、
+$z$ の最高部は $(X')^4$ の定数倍である。
+同じ議論で高次は不可能で、一次も $x'+e'<3x'<V$ と $H'=4$ から不可能である。
+ゆえに $g'=\gcd(U,x')$ とすると
+\[
+                32(x')^2<UV<12g'(x'+e')<36g'x' .
+\]
+従って $g'=x'$、和が $12x'$ で両方とも $4x'$ より大きく、
+積の上界から等号 $U=V$ はないので $(U,V)=(7,5)x'$ となる。
+最初の評価で $23x'/12+1\le e'\le2x'-1$ より $x'\ge24$ を得る。
+\end{proof}
+
+\subsection{負冪を含む一次式の反復と第一型の指数の排除}
+\label{subsec:line-next-negative}
+定理\ref{th:line-next-power}で $p=1$ となる場合には、$H$ によらず
+$m$ が大きくなり得る。このうち四初項の超越次数が二のときには
+負冪を含む場合の指数を次のように制限できる。
+
+\begin{theorem}\label{th:line-next-negative}
+定理\ref{th:line-next-power}の最初の座標で
+$T_* X_*^m\sim z_*$、$m\ge1$ とし、もとの四初項の超越次数が二とする。
+このとき
+\[
+                    H-1-m<\frac{2H^2}{N(H+m)} .
+\]
+従って $H=2,\ m=1$ を除けば、$(H,m,N)$ は
+\[
+          (3,1,3),\ (3,1,4),\ (4,1,3),\
+          (4,2,3),\ (5,2,3),\ (7,3,3)
+\]
+のいずれかである。
+\end{theorem}
+\begin{proof}
+次数を $x=\nu(X)$ で割り、$\delta=m-t>0,\ c=H/(N(H+m))<1/3$ と置く。
+$\epsilon=H-1-\delta$ である。$v_*\sim X_*^H,\ z_*\sim X_*^mT_*$
+なので $X_*,T_*$ は代数的に独立である。
+\[
+                    H-1-m\ge 2cH
+\]
+と仮定して矛盾を導く。
+
+\smallskip\noindent\textbf{分母の取り方。}
+整数 $B\ge0$ に対し函数体の座標を
+\[
+  X,\quad T_B=X^{-B}T,\quad Q=z-A(X,T_B),\qquad
+  L=H-B,\quad \sigma=\epsilon-B=L-1-\delta,\quad q=\nu(Q)/x
+\]
+とする。$A$ は $T_B$ について一次以下の多項式で、重み $(1,\sigma)$ に関し
+最高部が $\lambda X^{m+B}T_B$ であり、
+$z_*\sim X_*^m T_*$ の係数を合わせる。
+最初は $B=0$ で $q<H-1+t=\epsilon+m$ となる。
+後の段では $L>2+3\delta$ かつ $q<\sigma$ を保つ。
+特に常に $\sigma>0$ である。各段で $A$ を最高部を保つ $T_B$ について一次以下の多項式の中で補正し、 $q$ を最小にしておく。
+
+対数微分の外積に対する体積形式の係数は定数倍を除き
+$X^{B+1}T_B Q/v$ である。その正規化次数は $S=q-\delta$。
+従って $S\ge1/x$ である（例えば $Q\partial_Q$ を $Q$ に施す）。
+これで最小値の存在と $q>0$ も従う。
+\[
+        D=\sigma-cL>0,\qquad
+        \begin{cases}
+          2D\ge\sigma+t & (B=0),\\
+          2D\ge\sigma-\delta & (B>0)
+        \end{cases}
+\]
+に注意する。初段は反証の仮定から、後段は $L(1-2c)>1$ および
+$\sigma>\delta$ から従う。
+
+\smallskip\noindent\textbf{$v=0$ での比較。}
+非定数 $G\in\C[f,Y]$ に対し $C=v^M G\in\C[X,T,z]$ となる
+最小の非負整数 $M$ を取る。$T=X^B T_B,\ z=Q+A$ を代入すると
+$C$ は $X,T_B,Q$ の多項式である。重み $(1,\sigma,q)$ での
+$C$ の重みを $W$ とすると
+\begin{equation}\label{eq:line-next-negative-ambient}
+                     W\ge \frac{H\sigma}{cL}M .
+\end{equation}
+実際、$M>0$ なら、元の座標での $C$ の $v=0$ への制限は
+$\Pi(X,z)^M C_0(X,z)$ で、$C_0$ は非零多項式である。
+$T_B=-X^{-B}P(X)$ を代入して $Q$ を固定し $X=\infty$ での極を測る。
+$T_B$ の極は $L>\sigma$ であり、$A$ の極はちょうど $H+m$ である。
+実際、$A$ の一次の係数は次数 $m+B$、定数項は次数 $H-1+t$ 未満である。
+$C_0$ は $Q$ の最高係数が非零の $X$ の多項式だから極の次数は非負である。
+従って $C$ の極の次数は下から $N(H+m)M$、上から $LW/\sigma$ で抑えられる。
+これで式\eqref{eq:line-next-negative-ambient}を得る。
+
+$W>HM$ は $D>0$ と上式による（$M=0$ のときは正の重みを使う）。
+一方 $\nu(C)=xHM$ だから最高部は初項で消える。重複度 $K$ と
+三つの Euler 導分による評価は
+\[
+                W-HM\le (S-1/x)K,\qquad
+                W/K<\sigma(q-\delta)/D
+\]
+を与える。$X_*,(T_B)_*$ が独立なので、三初項の関係イデアルは
+$Q$ を含む既約斉次式 $F$ で生成される。一般点で滑らかであるから
+$C$ の最高部は $F^K$ で割れ、
+\[
+           \mathrm{wt}(F)<\sigma(q-\delta)/D .
+\]
+
+\smallskip\noindent\textbf{分母を増やすときの上界。}
+右辺は $2\sigma$ 以下かつ $2q$ 以下である。実際、初段は
+$q-\delta<\sigma+t\le2D$ かつ $2D>\sigma$ であり、
+後段は $q<\sigma$ だから
+$q-\delta<\sigma-\delta\le2D$ および
+$\sigma(q-\delta)\le q(\sigma-\delta)$ が成立する。
+従って $F$ は $Q$ について一次で、$T_B$ について高々一次であり、
+両者の積も含まない。斉次性から $Q$ の係数は $X$ の単項式となる。
+$Q_*$ について解いたとき、$(T_B)_*$ に依存しない項は
+$q>0$ により $X_*$ の正の整数冪である。
+最小性から、分母のある項
+\[
+                    \lambda' X_*^{-b}(T_B)_*,\qquad b\ge1
+\]
+が必ず現れる。すると $q=\sigma-b$ であり、
+$\sigma\le\mathrm{wt}(F)$ より
+\[
+                   b+\delta<cL .
+\]
+ここで $B'=B+b$ とする。$L'=L-b$ は
+\[
+          L'>(1-c)L+\delta>
+                 (1-c)(1+\delta)/c+\delta>2+3\delta
+\]
+を満たす。$T_B=X^b T_{B'}$ とし、上の項を $\lambda'T_{B'}$ として、
+定数項もあれば合わせて $A$ に加える。最高部の条件と一次性は保たれ、
+新しい $q'$ は $\sigma-b=\epsilon-B'$ より小さい。従って後段の条件が保たれる。
+これは正整数 $L$ を際限なく減少させるので矛盾である。
+
+最後に $m<H/N+t$ より $m\le\lceil H/N\rceil$ である。
+$N\ge3,\ 1\le m\le(H+2)/3$ の範囲で、
+$(H-1-m)(H+m)=H^2-H-m(m+1)$ は $m$ とともに減少する。
+$H\ge9$ なら $m=(H+2)/3$ でも $2H^2/3$ 以上である。
+$2\le H\le8$ を代入して記載のリストを得る。
+\end{proof}
+
+\subsection{対角成分の補正と割り切りの条件}
+\label{subsec:line-next-diagonal-pole}
+
+\begin{theorem}\label{th:line-next-diagonal-pole}
+定理\ref{th:line-next-diagonal}の第二の場合で、もとの四初項の超越次数を二とする。
+$H=h,\ \epsilon=e/x$、従って $H-1<\epsilon<H$ とし、
+\[
+      \rho=\min\left(3,\frac{2\epsilon}{\epsilon-1}\right)(1+\epsilon)
+              \le NH
+\]
+と仮定する。この不等式は例えば $N\ge5$ または $H\ge5$ なら成立する。
+このとき最高部が $\lambda XT$ である $A\in\C[X^{\pm1},T]$ で
+\[
+                          0<\nu(v-A)<x
+\]
+となるものがある。さらに次数 $H$ 未満の一つの多項式 $P_{\mathrm{pol}}(X)$ があり、
+全ての非定数 $G\in\C[f,Y]$ について以下が成立する。
+$C=v^M G\in\C[X,T,v]$ とする最小の非負整数 $M$ は正であり、
+\[
+ C|_{v=0}=\Pi(X,T+P(X))^M C_0(X,T),\qquad
+      \operatorname{ord}_{T=P_{\mathrm{pol}}(X)} C_0>(NH-\rho)M .
+\]
+ここで $z=T+P(X)$、$C_0$ は非零多項式である。
+\end{theorem}
+\begin{proof}
+$V/x=1+\epsilon$ で、$X_*,T_*$ は独立である。
+$N\ge5$ なら $3(1+\epsilon)<3(1+H)\le5H$ であり、
+$H\ge5$ なら $2\epsilon+4+4/(\epsilon-1)\le3H$ である。
+
+\smallskip\noindent\textbf{二つの重みによる補正。}
+$B\in\tfrac12\Z_{\ge0}$ とし $\sigma=\epsilon-B>0$ とする。
+$Q=v-A(X,T),\ q=\nu(Q)/x$ と置き、各項 $X^iT^j Q^k$
+（$i\in\Z,\ j,k\ge0$）に二つの重み
+\[
+                   i+\epsilon j+qk,\qquad i+Bj
+\]
+を与える。$A$ は第二の重みが全項で非負の Laurent 多項式とし、
+第一の最高部を $v_*$ に合う $\lambda XT$ に固定する。
+最初は $B=0$ で $q<1+\epsilon$ となる。体積形式は
+$v^{-1}dX\wedge dT\wedge dQ$ の定数倍で、対数微分の係数の
+正規化次数は $q$ である。従って $Q\partial_Q$ の増分から $q\ge1/x$。
+各段で上の範囲で $A$ を補正して $q$ を最小にする。
+
+$C$ に $v=Q+A$ を代入したときの第一の最大重みを $W$ とする。
+ある非定数 $G$ で
+\begin{equation}\label{eq:line-next-diagonal-threshold}
+                         W\ge\rho M
+\end{equation}
+が成立すれば、次の段に進めることを示す。
+$W>(1+\epsilon)M$ は $M=0$ でも成立する。
+実際、第二の重みが非負なら第一の重みは定数項以外で正である。
+従って最高部が初項で消え、重複度 $K$ と Euler 導分による評価から
+\[
+              W-(1+\epsilon)M\le(q-1/x)K,\qquad
+              W/K< \frac{\rho q}{\rho-1-\epsilon}
+\]
+となる。三初項の関係を生成する Laurent 環の既約斉次式を $F$ とすると、
+$X_*,T_*$ の独立性から $F$ は $Q$ を含み、前定理と同様に
+$F^K$ が最高部を割る。
+第一の最大重みから第二の最小重みを引いた量は非零元で非負かつ積に関して加法的で、
+最高部では $W$ 以下である。従って $F$ の全ての項について
+\[
+            j\sigma+kq\le W/K<\beta q,\qquad
+                \beta=\max(3/2,2\epsilon/(1+\epsilon)).
+\]
+
+$\epsilon\ge3$ なら初段では $\beta q<2\sigma$ であり、後段は
+$q<\sigma$ を保つので $\beta q<2\sigma$ が続く。
+$\epsilon<3$ なら初段から $q<2\sigma$ で、これを保つと
+$\beta q<3\sigma$ かつ $(\beta-1)q<\sigma$ である。
+いずれも $F$ は $Q$ について一次で、$TQ$ の倍数は現れず、
+$T$ の次数は順に一以下、二以下である。従って $Q_*$ は
+$X_*^i T_*^j$ の一次結合となる。
+最小性から $i+Bj<0$ の項があり、$q>0$ ゆえ $j>0$ である。
+これらの項で $-i/j$ の最大値を $B'$ とすれば $B'>B$ は半整数で、
+最大を与える項で $q=j(\epsilon-B')$ だから $\epsilon-B'>0$。
+全ての項を $A$ に加えれば $q$ は下がり、後段の条件が保たれる。
+従って式\eqref{eq:line-next-diagonal-threshold}を満たす $G$ がある限り
+補正は進むが、$B<\epsilon$ により必ず停止する。
+
+\smallskip\noindent\textbf{停止段の共通因子。}
+停止段では全ての非定数 $G$ に対し $W<\rho M$、特に $M>0$ である。
+$v=0$ への制限では $Q=-A$ であり、この代入が第一の重みを増すことに注意する。
+そこで $X=\infty$ で $A$ の正冪を消すように、次数 $H$ 未満の多項式
+$P_{\mathrm{pol}}(X)$ を取る。実際、$A$ の $X^H$ の係数を $a$ とすると、
+$\lambda XT$ と $aX^H$ 以外の項は $T$ に重み $H-1$ を付ければ
+重み $H-1$ 以下で、$T$ 微分後には零以下となる。
+従って $T$ の $X^{H-1}$ の係数を $-a/\lambda$ とし、次の係数から定数項まで
+順に選べば、$A(X,P_{\mathrm{pol}}(X))$ の正冪を全て消せる。
+
+不定元 $\eta$ を用い $T=P_{\mathrm{pol}}(X)+\eta$ とすれば
+$Q=-A$ の極の次数は一である。もし $q\ge1$ なら、
+$C|_{v=0}$ の極の次数は上から $W$、下から $NHM$ で抑えられる。
+後者は $\Pi$ の極の次数が $NH$ で $C_0$ はこの代入で非零多項式となることによる。
+従って $q<1$ である。
+
+次に $T=P_{\mathrm{pol}}(X)+\eta/X$ とすれば $Q$ は無限遠で極を持たない。
+$r=\operatorname{ord}_{T=P_{\mathrm{pol}}(X)} C_0$ とすると、
+$C|_{v=0}$ の $\eta^r$ の係数は
+$\Pi(X,P_{\mathrm{pol}}(X)+P(X))^M$ に $X^{-r}$ と非零多項式を掛けたものである。
+従って $NHM-r\le W<\rho M$ となり、主張を得る。
+\end{proof}

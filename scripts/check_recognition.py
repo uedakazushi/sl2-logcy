@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.88).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.89).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -45,6 +45,7 @@
 39. Lifts after the first relation, toric faces, exponent bounds and shears.
 40. Successive plane relations, a polynomial arc and orders at the origin.
 41. The adjacent exponents, conjugate graphs, exceptional pole and integrality.
+42. The D4 plane cover, pure powers, exchanges and denominator bounds.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -2916,7 +2917,93 @@ def check_adjacent_tower():
     print("Adjacent plane: two graphs, integrality, exceptional poles OK", seen)
 
 
+def check_first_power():
+    """Polynomial identities and finite necessary-condition tests, not existence."""
+    from sympy import I
+    p, q = symbols("p q")
+
+    def cover(a, b):
+        return (a*a+b*b)**2, (a*a-b*b)**2, 2*a*b*(a**4-b**4)
+
+    X, Y, R = cover(p, q)
+    assert expand(X*Y*(X-Y)-R**2) == 0
+    assert expand(X.diff(p)*Y.diff(q)-X.diff(q)*Y.diff(p)+16*R) == 0
+    for a, b in [(I*p, -I*q), (q, -p)]:
+        assert all(expand(a0-b0) == 0 for a0, b0 in zip(cover(a,b), (X,Y,R)))
+
+    graphs, pure_z, swapped, linear_u = set(), set(), set(), set()
+    for H, N, j in product(range(2, 13), range(3, 16), range(2, 17)):
+        # r, t as in the proof. The open interval must be nonempty.
+        for r in range(0, 6):
+            m = (j-1)*(H-1)+r
+            if max(0, m-Fraction(j*H,N)) < min(1, Fraction(1+r,j)):
+                graphs.add((j,H,N,m))
+        for i in range(1, j):
+            if j*((H-1)*N-H)*j+(j-1)*i*N < H*N*j:
+                pure_z.add((j,i))
+        if N*(j+1) > j*(N-1)*H:
+            assert (H,N,j) == (2,3,2)
+    assert graphs == ({(2,2,n,1) for n in range(3,8)}
+                      | {(2,2,3,2),(2,3,3,2),(2,4,3,3),(3,2,3,2)})
+    assert pure_z == {(2,1),(3,1)}
+    for N,H,x in product(range(3,11),range(2,10),range(1,41)):
+        s = H*x
+        for V in range(s+1,N*s//2+1):
+            U = N*s-V
+            for k in range(1,N):
+                e = U-k*x
+                if k*V < N*s and 0 < e < s:
+                    linear_u.add((N,H,k))
+            if N == 3 and H == 4 and U*V < 36*int(igcd(U,x))*x:
+                assert U == 7*x and V == 5*x
+                if U*V+N*s <= N*s*(3*x-1):
+                    swapped.add(x)
+    assert linear_u == {(3,2,2), (3,3,2)}
+    assert swapped == set(range(24,41))
+    remaining = set()
+    for H, N in product(range(3, 121), range(3, 81)):
+        for m in range(1, (H+N-1)//N+1):
+            if (H-1-m)*N*(H+m) < 2*H**2:
+                remaining.add((H,m,N))
+    assert remaining == {(3,1,3),(3,1,4),(4,1,3),(4,2,3),(5,2,3),(7,3,3)}
+    for H,N,t in product(range(3,17),range(3,10),range(1,12)):
+        for m in range(1, (H+N-1)//N+1):
+            delta = m-Fraction(t,12)
+            c = Fraction(H,N*(H+m))
+            if H-1-m < 2*c*H:
+                continue
+            for L in range(1,H+1):
+                if L < H and L <= 2+3*delta:
+                    continue
+                sigma = L-1-delta
+                D = sigma-c*L
+                assert D > 0
+                assert 2*D >= sigma+(m-delta if L == H else -delta)
+                for b in range(1,L):
+                    if b+delta < c*L:
+                        assert L-b > 2+3*delta
+
+    for H,i in product(range(2,18),range(1,24)):
+        eps = H-1 + Fraction(i,24)
+        rho = (1+eps)*min(3, 2*eps/(eps-1))
+        assert rho <= H*(5 if H < 5 else 3)
+        beta = rho/(rho-1-eps)
+        assert beta == max(Fraction(3,2), 2*eps/(eps+1))
+        if eps >= 3:
+            assert beta*(eps+1) == 2*eps
+
+    # A Laurent correction with both a pure X^H and a nonlinear term.
+    # epsilon = 5/2, H = 3. At infinity first cancel X^3, then X^2 and X.
+    x, T, eta = symbols("x T eta")
+    A = 2*x*T + 4*x**3 + T**2/x**2 + 3*T + x
+    P = -2*x**2 + x
+    assert expand(A.subs(T, P+eta)) == 2*x*eta + 1-eta + 2*eta/x + eta**2/x**2
+    assert expand(A.subs(T, P+eta/x)) == 2*eta + 1-eta/x + 2*eta/x**2 + eta**2/x**4
+    print("D4 cover, pure power graphs, exchanges and denominators: OK")
+
+
 if __name__ == "__main__":
+    check_first_power()
     check_adjacent_tower()
     check_next_tower()
     check_next_rings()
