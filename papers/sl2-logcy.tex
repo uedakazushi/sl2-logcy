@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.87（研究草稿）}
+\date{2026年12月25日\quad v0.88（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -589,6 +589,16 @@ $R=1$ 上の不変式の持ち上げと $R=0$ 上の巡回被覆により、
 $\nu(R)-\nu(\partial_cR)$ の下界二と真の減少から、高々 $l-2$ 段で
 $\xi=b/d$ の初項を単項式で表示する。下界は $\xi$ に関する最高係数の
 原点での位数と、直線次数の微分による増分を比較して示す。
+$v=u+1$ では一方の面が正則になり得る。
+この場合も、二つの局所座標を比較して最高部から負冪を除き、
+共役点を通る二曲線に制限すると同じ停止規則を得る
+（定理\ref{th:line-next-adjacent}）。
+四初項の超越次数が二なら、分母を払って得た $b$ の一次式の初項は
+なお二変数の体上代数的である。最大の極の係数から拡大次数と分母を評価する
+（定理\ref{th:line-next-after}、系\ref{cor:line-next-integral}）。
+特に $P_s$ の $c$ 次数が四以上なら、$t_*$ を逆にした環上の整性も従う。
+さらに系\ref{cor:line-next-after-steps}で $b$ に関する一次式を補正する
+二つ目の有限降下を与える。
 三次模型の有限自由射では、二つの軸でのノルムを計算すると一方で巻き数の絶対値が一となる。
 最大次数三十の配置では、重み $(5,3,4)$ の射影平面上の節曲線に続いて、
 斉次局所冪零導分の不変曲線の滑らかさと、重みを変えたときに現れる
@@ -1057,6 +1067,8 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/line-next-cyclic}
 \input{sections/line-next-charts}
 \input{sections/line-next-tower}
+\input{sections/line-next-adjacent}
+\input{sections/line-next-after}
 \input{sections/line-cusp-next}
 \input{sections/involution}
 \input{sections/gaaction}

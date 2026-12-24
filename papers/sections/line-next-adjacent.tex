@@ -1,0 +1,254 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{第三型の全指数に対する停止規則}
+\label{subsec:line-next-adjacent}
+
+$v=u+1$ の場合、定理\ref{th:line-next-tower}の $E_1$ は $-g_1$ であり、
+補正単項式の原点での位数に同じ下界を課すことはできない。
+ここでは $b/d$ と $a/c$ の二つの表示によって分母の影響を抑える。
+停止段の判定には二つの曲線への制限を用いる。
+
+\begin{theorem}\label{th:line-next-adjacent}
+第三型で $v=u+1$ とする。定理\ref{th:line-next-tower}の記号により、
+まず $c,d$ だけを用いて $t_*,(P_s)_*$ が独立になるまで列を作れる。
+$D_k=w_k-\tau_k$ とすれば
+\[
+          l=D_0>D_1>\cdots>D_s>\frac{u-g_1}{u-1}.
+\]
+列のうち、$k=s$ または $k<s,\ \tau_{k+1}\ge n$ となる最初の $k$ を取る。
+第一行から第二行の多項式倍を引けば
+\[
+ (b/d)_*=\lambda t_*^B (P_k)_*^p,\qquad
+ p\ge1,\qquad \chi-w<Bg\le\chi,\qquad Bg\notin\Gamma_k ,
+\]
+ただし $g=g_k,\ w=w_k,\ \chi=\tau_k-q$ である。
+$k<s$ なら $p<a_k$、$g_k\nmid M$ で四初項の超越次数は一、
+$k=s$ なら二である。特に全ての第三型で系\ref{cor:line-next-stop}と同じ
+\[
+ d_*^{J-1}b_*=\lambda'\Big(\prod_{h<k}(P_h)_*^{i_h}\Big)(P_k)_*^p,
+ \qquad 0\le i_h<a_h,\qquad 0\le(J-1)q<w
+\]
+を得る。ここで $J$ は分母から定まる正整数である。
+\end{theorem}
+
+\begin{proof}
+\smallskip\noindent\textbf{平面の列と下界。}
+定理\ref{th:line-next-tower}の証明のうち $c,d$ だけを使う構成は、
+$\chi_1=(u^2-u-1)g_1>0$ なのでそのまま使える。
+実際、$D_h\ge2-q$ は $\partial_\xi$ の増分から従い、
+$w_h>\tau_h-q$ により各補正単項式の $d$ 指数は非負である。
+$D_h$ の真の減少も原点での位数に依存しない。
+
+$g_1\ge2$ を確認する。$g_1=1$ なら $t_*=c_*/(\gamma_0d_*)$ は
+$d_*$ の $u$ 乗根で、定理\ref{th:line-semigroup}の正規な次数環に属し、
+次数一である。補題\ref{lem:line-finite}の $\partial_\xi$ の最高導分は
+$c_*,d_*$ を殺すので $t_*$ も殺す。しかし次数一の元は全て
+$Z\cdot\C[f,Y]$ に属する。従って因子閉性からこの導分は $Z$ を殺す。
+補題\ref{lem:line-lift}で $Z$ は全被覆変数の積であり、
+持ち上げも局所冪零なので零導分となり矛盾する。
+
+以下 $1\le k\le s$ に対し
+\[
+  U=U_k,\qquad D=D_k,\qquad
+  \alpha=w_k/U,\qquad \rho=\min(q,\alpha)
+\]
+と置く。$w_h/U_h$ は真に減少し、
+\[
+ \alpha=l-\sum_{i=1}^k\frac{D_{i-1}-D_i}{U_i}
+      \ \ge\ q+\frac{D-g_1}{u}.
+\]
+標準単項式のうち $d$ を含まず $c$ 次数が $j$ のものを $C_j$ と書く。
+すなわち $P_k$ の任意の非負冪と $P_h^{i_h}$（$h<k,\ i_h<a_h$）の積である。
+その重み $V_j$ は
+\begin{equation}\label{eq:line-adjacent-envelope}
+    j\alpha\le V_j\le j\alpha+\alpha-D .
+\end{equation}
+実際、上側の差は高々
+$\sum_{h<k}(a_h-1)(w_h-U_h\alpha)=\tau_k-(U-1)\alpha$ となる。
+
+非定数 $H\in\C[f,Y]$ の $\xi=b/d$ 次数を $N>0$ とし、
+その最高係数を $A_N\in(c,d)^N$ とする。
+$j=\deg_c A_N$ とすればその最高係数は $d^{\max(0,N-j)}$ で割れるから、
+$A_N$ の標準表示の重みは $j\alpha+q\max(0,N-j)$ 以上である。
+$k=s$ ではこの重みが実次数で、$\partial_\xi$ の増分から
+\[
+              N\rho\le\nu(A_N)\le N(q+D_s-1).
+\]
+もし $(u-1)D_s\le u-g_1$ なら $D_s<1$ かつ
+$\alpha\ge q+(D_s-g_1)/u\ge q+D_s-1$ だから等号が必要で、
+$\alpha=\rho<q$ となる。よって $j=N$ であり $c^N$ の係数は定数となる。
+同じ $N$ の二元からこの係数を消せば $\xi$ 次数が下がる。
+従って各次数商の次元は高々一となり、定理\ref{th:line-next-tower}と同じ
+$f,Y$ の単項式の個数の比較に反する。これで下界を得る。
+
+\smallskip\noindent\textbf{最高部に分母が残らないこと。}
+ここからは中間の段も含め $R=P_k,\ w=w_k,\ g=g_k,\ \chi=\tau_k-q$ とする。
+$d,P_h,R,\xi$ に重み $q,w_h,w,M$ を付ける。標準表示と形式的な重みの
+積に関する加法性には、$c$ に関するモニック性と書き換えによる重みの比較だけが
+必要である。従って $d$ を逆にした環で定理\ref{th:line-next-tower}と同じく
+$t,\xi,R$ による表示を使える。$H$ のこの重みを $W$、最高部を $P$ とすると
+\begin{equation}\label{eq:line-adjacent-polynomial}
+       P\in\C[t,\xi,R],\qquad W\ge (M+\rho)N .
+\end{equation}
+第二の評価は上の $A_N$ の評価による。第一の主張を示すため
+\[
+ H=\sum_{i=0}^N A_i(c,d)\xi^i,\qquad A_i\in\C[c,d^{\pm1}]
+\]
+と書く。$a/c=\xi+1/(cd)$ で展開したときの係数は
+$\C[c^{\pm1},d]$ に属する。従って $A_i$ の $c^j d^{-e}$（$e>0$）の項は、
+ある $i'>i$ の $A_{i'}$ に $c^{j+i'-i}d^{-e+i'-i}$ の項を要求する。
+
+$i$ を固定し、$A_i$ に $d$ の負冪があるとする。
+$i'>i$ の係数の最大 $c$ 次数を $j'$ とし、それを実現する一つを $A_{i'}$ とする。
+その $c^{j'}$ の係数には上の理由で $d$ の負冪がない。従って
+$W\ge i'M+V_{j'}$ である。一方 $A_i$ の負冪から標準表示に移したとき、
+現れる $C_j$ は全て $j<j'$ を満たす。元の多項式部分から負冪は生じない。
+式\eqref{eq:line-adjacent-envelope}から負冪の項の重みは高々
+\[
+          iM+V_j-q\le iM+V_{j'}-D-q<i'M+V_{j'}
+\]
+である。よって最高部にそのような項は現れない。
+
+$P$ の初項での重複度を $K$ とすると
+\begin{equation}\label{eq:line-adjacent-cost}
+       0<W\le(S-1)K,\qquad S=M+q+D=M+w-\chi .
+\end{equation}
+実際、定理\ref{th:line-next-tower}の三つの Euler 導分の計算では
+$D_i$ の真の減少だけを使うので、局所化した環で同じ証明が通る。
+また $S<2(M+\rho)$ である。$\alpha\ge q$ なら $D<l\le n$ を使い、
+$\alpha<q$ なら $D<g_1$ と
+$2\rho\ge 2q+2(D-g_1)/u>q+D$ を使えばよい。
+
+\smallskip\noindent\textbf{独立な段で止まるとき。}
+定理の指定した段では $\chi<M$ である。実際、初段では $ul<T$ であり、
+その後は最初の停止段の選び方による。
+$k=s$ なら $t_*,R_*$ が独立なので、初項の関係の素イデアルは
+一つの既約斉次式 $F$ で生成される。標数零なのでその一般点で滑らかで、
+$F^K\mid P$ である。
+式\eqref{eq:line-adjacent-polynomial}、\eqref{eq:line-adjacent-cost}から
+$\deg_\xi F\le N/K<2$、かつ $\mathrm{wt}(F)<M+w$ となる。
+従って $F$ は $\xi$ について一次で、その係数は $t$ の単項式である。
+$\xi_*$ は $t_*^B R_*^p$ の定数倍の和となり、$pw<S$ より $Bg>\chi-w$ である。
+$Bg\in\Gamma_k$ の項を剪断で除けば、定理\ref{th:line-next-tower}と同じく
+$Bg\le\chi$ によりただ一項が残り、$p\ge1$ である。
+
+\smallskip\noindent\textbf{従属な段での共役点。}
+以下 $k<s$、$A=a_k$ と書く。$\chi<M\le\chi+(A-1)w$ なので
+$A\ge2$、$S\le Aw$ である。特に $g\nmid w$。
+次を示せば十分である。
+\begin{equation}\label{eq:line-adjacent-residue}
+  g_{k+1}\mid M,\qquad
+  (1\le p<A,\ M\equiv pw\bmod g)\ \Longrightarrow\ pw<S .
+\end{equation}
+ここで左端の整除性自体も結論に含める。
+実際、まず $\xi_*$ が $t_*$ と従属である。そうでなければ初項の関係は
+$R^A-\lambda t^{Aw/g}$ のみで、その $K$ 乗が $P$ を割り $W\ge AwK$ となる。
+従って $g\mid M$ なら $M>\chi$ により $\xi_*$ 全体を剪断で引けて矛盾する。
+整除性が分かれば $p$ は一意で、$Bg=M-pw$ とすると
+$\xi_*=\lambda t_*^B R_*^p$ である。最小性から $Bg\notin\Gamma_k$、
+従って $Bg\le\chi$ で、$pw<S$ が残る狭義不等式を与える。
+
+\smallskip\noindent\textbf{初段と同じ次数環を使える場合。}
+$1\le h<k$ で全て $a_h=1$ かつ $D>0$ とする。このとき
+$g=g_1$ で $R$ は $c^u-\kappa d^v$ に低い項を加えた式である。
+各 $D_h$（$1\le h<k$）は正の $g_1$ の倍数なので $w_h\ge uq$ である。
+補正単項式 $c^i d^j$ は $i<u$ で、もし $i+j<u$ なら
+$il+jq\le(u-1)l<uq$ なので、必ず $i+j\ge u$ となる。
+従って定理\ref{th:line-next-tower}の $\xi$ の配分と持ち上げの証明が通り、
+以前の $P_h$ の最高部は補正単項式で置き換えられるので、
+次数環は定理\ref{th:line-next-rings}の第三の場合と同じである。
+補題\ref{lem:line-next-small-factor}の (C) の証明はこの環と
+$w<ul,\ M>\chi$ および式\eqref{eq:line-adjacent-cost}だけで適用できる。
+その半不変式が $b$ を含まなければ $R$ の次数が $A$ 以上で
+$Aw<S$ となり矛盾する。従って定理\ref{th:line-next-lau}と同じ剪断で
+$b_*=\lambda t_*^{B+u}R_*^p$、$p\ge1$、$pw<S$ を得る。
+$S\le Aw$ より $p<A$ であり、所望の結論が従う。
+
+\smallskip\noindent\textbf{二つの重みの比較。}
+残る場合に限り
+\[
+ \mu=M/w,\quad \theta=(q+D)/w,\quad z=S/w=\mu+\theta,\quad
+ \epsilon=\frac{q+D-\rho}{M+\rho}
+\]
+と置く。次の範囲になる。
+\begin{equation}\label{eq:line-adjacent-theta}
+      0<\theta\le2/3,\qquad \epsilon<1-\theta .
+\end{equation}
+実際、以前に $a_h>1$ となる $1\le h<k$ があれば
+$\chi\ge\chi_1+w_h>2\chi_1+q+D$ なので $\theta<1/2$。
+$\rho=q$ のとき $\epsilon=D/(M+q)<1/2$ である。
+これは $M>\chi>q+D$、$D<l<2q$ による。
+$\rho<q$ なら $2\rho>q+D$ であり $M>q+D$ から $\epsilon<1/3$ となる。
+一方 $D\le0$ なら $\chi\ge\chi_1\ge g_1$ かつ $q\le2\chi_1$ なので
+$\theta\le2/3$ となる。さらに
+\[
+ \epsilon\le\frac{g_1/u+(1-1/u)D}{M+q+(D-g_1)/u}
+       \le\frac{g_1/u}{M+q-g_1/u}<1/3 .
+\]
+中央の比較は分数が $D$ について増加することによる。
+
+トーラスの初項の点を重みに従って $t=1$ に移す。
+$P(1,\xi,R)$ は非零で、斉次性によりこの制限で重複度は変わらない。
+変数を定数倍して点を $(1,1)$ とする。
+その $\mu_g$ 軌道の全点で重複度は $K$ であり、
+$P(1,\xi,R)$ の重み $(\mu,1)$ に関する次数は $zK$ 未満である。
+また $\xi$ 次数を $(1+x)K$ と書けば
+\[
+                     x\le N/K-1<\epsilon .
+\]
+以下、取り出した因子の重み付き次数を引く際は、この二変数の次数の
+積に関する加法性を使う。
+
+$g_{k+1}\nmid M$ と仮定すると、$A$ 個の相異なる $R$ 座標の各々に対し
+少なくとも二つの異なる $\xi$ 座標が現れる。
+最大限 $(R^A-1)^{jK}$ を取り出す。ここで $jK$ は非負整数で、$A\ge z$ より
+$j<1$ である。残りを、制限が非零となる一つの $R$ 座標に制限すれば
+\[
+  2(1-j)\le1+x,\qquad z>Aj+2\mu(1-j) .
+\]
+従って $j>(1-\epsilon)/2>\theta/2$ である。
+$\mu\ge\theta$ なら $A,2\mu\ge z$ なので矛盾する。
+$\mu<\theta$ でも $A\ge2$ だから右辺は
+$2\mu+(1-\mu)\theta>\mu+\theta$ となり矛盾する。
+よって $g_{k+1}\mid M$ である。
+
+\smallskip\noindent\textbf{二つの曲線への制限。}
+法 $g$ で定まる $1\le p<A$ に対して、共役点は
+$R^A=1,\ \xi=R^p$ の $A$ 点である。$pw\ge S$ と仮定すると
+$p\ge z>1$ である。$d'=A-p\ge1,\ b'=p-\mu\ge\theta$ と置く。
+
+$b'\ge d'$ なら $\xi R^{d'}-1$ を最大限 $jK$ 回取り出す。
+この因子の重みは $\mu+d'\ge z$ なので $j<1$ である。
+残りを $\xi=R^{-d'}$ に制限すると零でない Laurent 多項式になる。
+その指数幅は重み付き次数と $\xi$ 次数の $d'$ 倍の和以下だから、
+$A$ 点での零点を数えると
+\[
+ A(1-j)<z-(\mu+d')j+d'(1+x-j).
+\]
+これは $d'(1-x)+(b'-d')(1-j)<\theta$ を意味し、
+式\eqref{eq:line-adjacent-theta}に反する。
+
+$b'<d'$ なら $\xi-R^p$ を最大限 $jK$ 回取り出す。
+重みは $p\ge z$ なのでやはり $j<1$ である。
+残りを $\xi=R^p$ に制限した次数は、重み付き次数と $\xi$ 次数の $b'$ 倍の和以下である。
+また残りの重み付き次数は $\xi$ 次数の $\mu$ 倍以上である。従って
+\[
+ A(1-j)<z-pj+b'(1+x-j),\qquad
+                  \mu(1+x-j)<z-pj .
+\]
+すなわち
+\[
+     d'<\theta+b'x+(d'-b')j,\qquad \mu x+b'j<\theta .
+\]
+第一式と $b'\ge\theta$ より $x>0$ である。$j$ を消去すると
+\[
+          d'(b'-\theta)<x\big((p+d')b'-d'p\big).
+\]
+従って $b'>d'p/(p+d')\ge2/3$ である。しかし $b'$ の一次式として
+両辺を比較すれば、$b'=d'p/(p+d')$ では左辺は非負で右辺は零、
+$b'=d'$ では $x<1-\theta$ より左辺の方が大きい。
+これで両方の場合が排除され、式\eqref{eq:line-adjacent-residue}を得る。
+
+最後の分母の評価と四初項の超越次数は系\ref{cor:line-next-stop}の末尾と同様である。
+具体的に、$Bg=\sum i_h w_h-Jq$ とすれば
+$Bg\notin\Gamma_k$ と $Bg>\tau_k-q-w$ から $J\ge1$ と $(J-1)q<w$ が従う。
+\end{proof}

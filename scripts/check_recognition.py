@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.87).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.88).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -44,6 +44,7 @@
 38. Axis quotients, the two boundary charts and the cyclic-cover shears.
 39. Lifts after the first relation, toric faces, exponent bounds and shears.
 40. Successive plane relations, a polynomial arc and orders at the origin.
+41. The adjacent exponents, conjugate graphs, exceptional pole and integrality.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -2843,7 +2844,80 @@ def check_next_tower():
     print("Successive plane relations: arc, residues and capacities OK", counts)
 
 
+def check_adjacent_tower():
+    """Numerical windows for successive plane corrections and two graphs."""
+    from math import gcd as integer_gcd
+    seen = [0,0,0,0]
+    for u0 in range(2,9):
+        for g1 in range(2,10):
+            q0,ell = u0*g1,(u0+1)*g1
+            tau1 = (u0-1)*ell
+            for D1 in range((u0-g1)//(u0-1)+1,ell):
+                w1 = tau1+D1
+                gp = integer_gcd(w1,g1)
+                a1 = g1//gp
+                j = a1*w1//g1
+                i0 = j % u0
+                d0 = (j-i0*(u0+1))//u0
+                assert d0 >= 0 and d0*q0+i0*ell == a1*w1
+                if a1 == 1 and D1 > 0:
+                    assert i0+d0 >= u0
+                for depth,D in [(1,D1)]+[(2,d) for d in
+                        range((u0-g1)//(u0-1)+1,D1)]:
+                    k = 1 if depth == 1 else a1
+                    U = k*u0
+                    tau = tau1+(k-1)*w1
+                    chi = tau-q0
+                    w = tau+D
+                    alpha = Fraction(w,U)
+                    rho = min(q0,alpha)
+                    assert alpha > Fraction(q0,2)
+                    assert alpha >= q0+Fraction(D-g1,u0)
+                    # Largest excess V_j-j*alpha in the residue rectangle.
+                    assert (u0-1)*(ell-alpha)+(k-1)*(w1-u0*alpha) == alpha-D
+                    if D <= 0 or k > 1:
+                        theta = Fraction(q0+D,w)
+                        assert 0 < theta <= Fraction(2,3)
+                        assert (q0+D-rho)/(chi+1+rho) < 1-theta
+                        seen[0] += 1
+                    if U == 2 and 3*alpha <= 2*q0:
+                        assert D < 0 and q0+1-D > alpha
+                        assert 2*alpha > q0
+                        seen[1] += 1
+                    if U >= 4 or (U == 3 and alpha <= q0):
+                        # The two simultaneous upper bounds on the pole order.
+                        assert chi*((U-1)*alpha-q0) >= (U*alpha+q0)*(D+q0-rho)
+                        seen[2] += 1
+    for p0,d0 in product(range(2,26),range(1,26)):
+        # Endpoints of the affine comparison after the graph factors.
+        left = Fraction(p0*d0,p0+d0)
+        assert left >= Fraction(2,3)
+        for t0 in [Fraction(1,5),Fraction(1,2),Fraction(2,3)]:
+            for b0 in [left,d0]:
+                assert d0*(b0-t0) >= (1-t0)*((p0+d0)*b0-d0*p0)
+                seen[3] += 1
+    assert min(seen) > 0
+    # Include non-adjacent v and the exceptional r=3,J=2 endpoints.
+    for U in range(3,21):
+        for u0 in range(2,U+1):
+            if U % u0:
+                continue
+            for den in range(1,41):
+                for num in range(1,2*den):
+                    if U == 3 and num < den:
+                        continue
+                    y = Fraction(num,den)
+                    h = min(1,u0-(u0-Fraction(1,u0))*y)
+                    assert (U-h-y)*(U-1-y) >= (U+y)*(h+max(0,y-1))
+    for pole in range(1,41):
+        for k in range((pole+1)//2,2*pole+1):
+            for T in [1,2,3]:
+                assert (3-T)*pole+2*T*k+2*max(0,pole-k) >= 4*pole
+    print("Adjacent plane: two graphs, integrality, exceptional poles OK", seen)
+
+
 if __name__ == "__main__":
+    check_adjacent_tower()
     check_next_tower()
     check_next_rings()
     check_fixed_kernel()

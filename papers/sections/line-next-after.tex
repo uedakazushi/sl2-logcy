@@ -1,0 +1,239 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{独立な段の直後に現れる関係式}
+\label{subsec:line-next-after}
+
+第三型の四初項の超越次数が二の場合を考える。
+系\ref{cor:line-next-stop}、定理\ref{th:line-next-adjacent}によって
+$k=s$ である。$R=P_s$ とし、$t_*,R_*$ は独立である。
+以下では $U=U_s,\ D=D_s,\ g=g_s,\ w=w_s,\ \tau=\tau_s,\ \chi=\tau-q$、
+$\alpha=w/U,\ \rho=\min(q,\alpha)$ とする。
+
+\begin{theorem}\label{th:line-next-after}
+停止段の剪断の後、
+\[
+ A=\lambda'\Big(\prod_{h<s}P_h^{i_h}\Big)R^p,\qquad
+ Q=d^J\xi-A=d^{J-1}b-A,\qquad e=\nu(Q)
+\]
+と置く。すると $Q_*$ は $\C(t_*,R_*)$ 上代数的である。
+さらに
+\[
+       L=e+\rho-Jq,\qquad C=D+q-\rho-1\ge0
+\]
+と置けば $L+C>0$ である。$L>0$ のとき拡大次数は $1+C/L$ 以下である。
+特に
+\begin{equation}\label{eq:line-after-large}
+                L>\max\left(C,\frac{Jq C}{\chi+1}\right)
+\end{equation}
+ならば $Q_*$ は $R_*$ の多項式で、係数は $t_*$ の Laurent 単項式である。
+各項の重みは $e$ である。
+より一般に $J\ge1,\ A\in\C[c,d]$ を任意に取り直しても、
+$r=\deg_c A(c,0)$ が $r\alpha>Jq$ を満たせば同じ結論が成り立つ。
+\end{theorem}
+\begin{proof}
+$\C[c,d]$ 上では標準単項式の重みが実次数であり、$c$ に関するモニック性から
+$0\ne B\in\C[c,d]$ に対し $\nu(B)\ge\alpha\deg_c B$ である。
+また $B\in(c,d)^N$ なら $\nu(B)\ge\rho N$ である。
+これは定理\ref{th:line-next-adjacent}の最高係数の評価で、$v\ge u+2$ のときも
+同じく成り立つ。$\partial_\xi$ の増分は $q+D-1$ 以下であるから、
+非定数 $H\in\C[f,Y]$ の $\xi$ 次数 $N$ とその最高係数を使えば $C\ge0$ となる。
+また $\partial_\xi Q=d^J$ なので $L+C\ge0$ である。
+
+$d$ を逆にして $H=\sum B_j(c,d)Q^j$ とし、
+$W=\max_j(\nu(B_j)+je)$ とする。$B_N$ に $d^{JN}$ を
+掛ければ $\xi$ の最高係数に戻るので $W\ge LN$ である。
+
+\smallskip\noindent\textbf{最大の極。}
+まず $r\alpha>Jq$ なら $H\notin\C[Q]$ に対して $W>0$ となる。
+極がないときは明らかである。最大の極を $d^{-m}$（$m>0$）とし、
+その係数を $B(c,Q)$ とする。これは
+\[
+              \big(Q+A(c,0)+\mathbf 1_{J=1}/c\big)^{\lceil m/J\rceil}
+\]
+で $\C[c^{\pm1},Q]$ において割れる。実際 $c\ne0$ で
+$Q=d^J a/c-d^{J-1}/c-A$ と書くと、$Q$ 微分は $c,d$ を固定する
+$a$ 微分の $c/d^J$ 倍であり、$Jj<m$ なら $d^m\partial_Q^jH$ は
+$d=0$ 上で消える。$J=1$ なら分母を払った原始式
+$cQ+cA(c,0)+1$ の $m$ 乗で多項式として割れる。
+従って $B$ の最低の $Q$ 冪の係数は $c$ 次数が $r\lceil m/J\rceil$ 以上である。
+$d^m B_j$ の $c$ 次数はその $d=0$ での次数以上だから
+\[
+             W\ge r\alpha\lceil m/J\rceil-mq>0 .
+\]
+
+\smallskip\noindent\textbf{停止段で必要な境界の評価。}
+定理冒頭の $A$ に戻す。各 $P_h$ はモニックなので
+$i=\sum_{h<s}i_hU_h,\ \mu=\sum_{h<s}i_hw_h$ とすると
+$r=i+pU$ である。$\mu-i\alpha\le\alpha-D$ だから
+\[
+       r\alpha-Jq=M-(\mu-i\alpha)
+           \ \ge\ M-\alpha+D>(U-1)\alpha-q .
+\]
+最後には $M>\chi$ を使った。$v\ge u+2$ なら $\alpha>q$ である。
+$v=u+1$ でも $\alpha\ge q+(D-g_1)/u>q/2$ であり、
+$U\ge3$ なら上の評価で十分である。
+
+従って $r\alpha\le Jq$ の可能性は $u=U=2,\ v=3,\ \alpha<q$ に限られる。
+ここで $(J-1)q<w=2\alpha$ より $J\le2$、$r\ge2$ なので $J=2$ である。
+$i=0$ なら $r\alpha-Jq=M>0$ となるので $i=1$、さらに $r=3$ である。
+$q=2g_1,\ \tau=3g_1$ だから $3\alpha\le2q$ より $D=2\alpha-\tau<0$ で、
+$e\ge q+1-D>\alpha$ である。
+
+この場合 $B(c,Q)$ を $Z'=Q+A(c,0)$ で書けば、その各項 $c^v(Z')^h$ は
+\[
+                      h\ge m/2,\qquad v+h\ge m
+\]
+を満たす。実際、$ad=1+bc$ により $H$ を $a^k b^j c^i$（$k>0$）、
+$b^j c^i d^\ell$（$\ell\ge0$）の線形結合に書く。
+各単項式の極の指数は $2k+j$ と $j-\ell$ であり、
+係数は $c^{i+k}(Z')^{k+j}$ と $c^i(Z')^j$ となる。
+極の指数と $Z'$ 指数の差から $k$ または $-\ell$ が復元でき、最大の極は相殺しない。
+
+$c,Z'$ の重み $1,r$ で $B$ の最高部の重みを $I$、
+そこでの $Z'$ 指数の両端を $h_0,h_1$ とする。
+$Z'=Q+A(c,0)$ を代入すれば、重み $1,r$ の最高部に現れる最低の $Q$ 指数は
+$h_1-h_0$ 以下である。実際、非零点における一変数式の重複度だからである。
+$e'=\min(e,r\alpha)$ と置くと
+\[
+ \begin{aligned}
+ W+mq
+ &\ge \alpha I-(r\alpha-e')(h_1-h_0)\\
+ &\ge (r\alpha-e')m/2+e'h_1+\alpha\max(0,m-h_1)\\
+ &\ge (r+1)\alpha m/2>mq .
+ \end{aligned}
+\]
+最後は $e'\ge\alpha$ と $r=3$ による。これで全ての場合に
+$H\notin\C[Q]$ なら $W>0$ が従う。
+
+\smallskip\noindent\textbf{拡大次数と分母。}
+独立な二つの $f,Y$ の少なくとも一つをこのような $H$ に取れる。
+$W>0=\nu(H)$ より、最高部は $Q_*$ を根に持つ
+$\C[t_*^{\pm1},R_*]$ 係数の非零多項式となる。
+その根の重複度を $K$ とする。$\partial_Q=d^{-J}\partial_\xi$ の増分は
+$D-1-(J-1)q$ 以下なので、$K$ 回微分して
+\[
+                 LN\le W\le(L+C)K
+\]
+を得る。従って $L+C>0$ であり、最小多項式の次数と $K$ の積は $N$ 以下だから
+拡大次数の評価を得る。
+
+最後に $L>C$ なら $Q_*$ は有理式である。
+$d^{JN}B_j\in\C[c,d]$ に注意する。実際、上で用いた標準単項式は
+$\xi$ 次数が $N$ 以下のものだけで足りる。
+同じ $\xi$ 次数の最高係数は $c^{i+k}d^j$ と $c^i d^{j+\ell}$ で、
+前者の $d$ 指数はその次数未満、後者はその次数以上であり、相殺はない。
+従って $a=(cQ+cA+d^{J-1})/d^J,\ b=d(Q+A)/d^J$ を代入してよい。
+
+$Q_*$ の既約表示の分母が $R_*$ を含むと仮定する。
+最高部の最大の $Q$ 指数を $j$ とすれば $j\ge K$ で、その係数は
+分母の $K$ 乗で割れる。$d_*^{JN}$ を掛けた係数は
+$t_*,R_*$ の多項式なので $R_*$ 次数は $K$ 以上、重みも $wK$ 以上である。
+従って
+\[
+        (e+w)K\le W+JqN,\qquad
+        (\chi+1)K\le Jq(N-K)\le Jq CK/L .
+\]
+これは式\eqref{eq:line-after-large}に反する。残る表示は斉次性から所望の形である。
+\end{proof}
+
+\begin{corollary}\label{cor:line-next-integral}
+定理\ref{th:line-next-after}の停止段から得た $Q$ について
+\[
+       U\ge4\qquad\text{または}\qquad U=3,\quad \alpha\le q
+\]
+なら、$Q_*$ は $\C[t_*^{\pm1},R_*]$ 上整である。
+このとき $L>C$ だけで $Q_*$ 自身がこの環に属する。
+\end{corollary}
+\begin{proof}
+$\delta=r\alpha-Jq>(U-1)\alpha-q>0$ である。
+前証明では $W\ge\delta m/J$ を得ている（極がなければ $m=0$）。
+最小多項式の分母を払い原始式を取り、その最高係数が $R_*$ を含むとする。
+最高部に $d_*^m$ を掛けたものは $t_*,R_*,Q$ の多項式であり、
+原始式の $K$ 乗で割れるので $(e+w)K\le W+mq$ となる。
+従って $B=\chi+1$ とすれば
+\[
+     (B+Jq)K\le mq,\qquad
+     (B+Jq)\delta\le Jq(L+C),\qquad BL\le Jq C .
+\]
+最後の式は $m\le JN$、$LN\le(L+C)K$ による（$L\le0$ なら自明）。
+後二式を合わせると
+\begin{equation}\label{eq:line-after-nonmonic}
+                       B\delta\le Jq C .
+\end{equation}
+この必要条件は一般の補正でも $\delta>0$ なら有効である。
+
+ここで $y=q/\alpha,\ h=D/\alpha$ とする。
+$\tau\ge(u-1)l+(U-u)\alpha$、$l\ge(1+1/u)q$、$l>\alpha$ より
+\[
+                  h<1,\qquad h\le u-(u-1/u)y.
+\]
+$\chi=(U-h-y)\alpha,\ \delta>(U-1-y)\alpha,\ Jq<(U+y)\alpha$
+を式\eqref{eq:line-after-nonmonic}に用いる。
+
+$y\le1$ のとき $C/\alpha<h$ なので
+$(U-y)(U-1-y)<(2U-1)h$ を要する。
+$U\ge5$ なら $(U-1)(U-2)>2U-1$ で矛盾する。
+$U=4,\ y\le4/5$ でも左辺が七を超える。
+$U=4,\ 4/5<y\le1$ なら $u=2,4$ のいずれに対しても
+$(4-y)(3-y)-7(u-(u-1/u)y)$ は $y=4/5$ で正で、その後増加する。
+
+$1\le y<2$ なら $h\le2-3y/2$ なので $C/\alpha<1-y/2$ である。
+$U\ge4$ では
+\[
+       (U-2+y/2)(U-1-y)<(U+y)(1-y/2)
+\]
+を要するが、左辺と右辺の差は $U=4$ で $2+y/2$ となり、$U$ とともに増加する。
+$U=3$ なら $u=3,\ h\le3-8y/3$ を使って
+$(5y/3)(2-y)<(3+y)(2-5y/3)$ を得るが、差は $19y/3-6>0$ である。
+従って原始式の最高係数は $t_*$ の単項式に取れる。実際、最高部は斉次で、
+その因子は斉次に取れる。最後は拡大次数の評価による。
+\end{proof}
+
+\begin{corollary}\label{cor:line-next-after-steps}
+同じ独立な段から始め、$c,d$ を固定して $Q=d^J\xi-A$ を取り替える。
+以下の不等式が成り立つ限り、$L$ を真に下げられる。
+\[
+       L>\max\left(C,\frac{Jq C}{\chi+1},\alpha+\rho-D\right).
+\]
+各段で $Q_*$ はなお $\C(t_*,R_*)$ 上代数的である。
+初段と停止段を含めて高々 $n+D-2$ 段で上の不等式が破れる。
+\end{corollary}
+\begin{proof}
+定理\ref{th:line-next-after}によって
+$Q_*=\sum\lambda_{Bp}t_*^B R_*^p$ と書く。
+各項について $Bg=\sum_{h<s}i_hw_h-jq$ と剰余を合わせる。
+$j$ は負でもよい。$m$ を零とこれらの $j$ の最大値とし、
+\[
+ \begin{aligned}
+ B_0&=\sum\lambda'_{Bp}\,d^{m-j}
+                \Big(\prod_{h<s}P_h^{i_h}\Big)R^p,\\
+ Q'&=d^m Q-B_0,\qquad
+ J'=J+m,\qquad A'=d^m A+B_0
+ \end{aligned}
+\]
+とする。係数は $(B_0)_*=d_*^m Q_*$ となるように選ぶ。
+すると $e'=\nu(Q')<e+mq$ なので $L'<L$ である。
+
+ここで $r'=\deg_c A'(c,0)$ を確認する。$d$ の指数が零の新しい項は
+標準単項式 $C_h$ の定数倍であり、その $c$ 次数 $h$ は
+式\eqref{eq:line-adjacent-envelope}から
+\[
+       h\alpha\ge e+mq-\alpha+D
+                    =J'q+L-\rho-\alpha+D>J'q
+\]
+を満たす。同じ段で加わるこれらの $h$ は相異なる。
+また $m=0$ で以前の項が残るとき、その重みは新しい補正項よりも高い。
+実際、$A$ の各標準単項式の重みは $e$ より大きいという性質が
+初段で成り立ち、更新後も保たれる。従って $d$ の指数が零なら
+同じ $h$ は二度現れず、モニック性から最大の $c$ 次数は相殺しない。
+$m>0$ なら $d$ の指数が零の新しい項が少なくとも一つある。
+新しい項が全て $d$ で割れるときは $m=0$ で $r'=r$ となる。
+初段でも更新を行うなら $M+\rho>L>\alpha+\rho-D$ から
+$r\alpha-Jq\ge M-\alpha+D>0$ である。
+よって更新後は常に $r'\alpha>J'q$ で、同定理を繰り返せる。
+式\eqref{eq:line-adjacent-envelope}は標準単項式の指数の比較だけによるので
+$v\ge u+2$ でも同じである。
+
+各段で $L+C$ は正整数であり、初段では
+$L+C<M+\rho+C=n+D-1$ である。これが真に減少するので結論を得る。
+なお分母の指数 $J$ は増加し得る。停止条件はその段の $J$ で判定する。
+\end{proof}
