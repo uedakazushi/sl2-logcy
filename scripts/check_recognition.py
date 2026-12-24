@@ -2296,7 +2296,67 @@ def check_line_wall():
     print("Torus weights, two derivative costs, and the exceptional weight 18 OK")
 
 
+def check_line_poles():
+    """Finite checks of the Laurent bounds and of the power exchanges."""
+    from fractions import Fraction as F
+    for q in range(2, 65):
+        rows = [(1, q+1, j+1, 1) for j in range(1, q)]
+        rows += [(q, (q+1)*l, 1, l) for l in range(2, 33)]
+        for c, A, B, d in rows:
+            D = c*B*(A-c)-A
+            assert A > d*c*B and D >= c
+            assert D >= (A-c-d)*(c*B-1)
+            assert 2*A*c*B-A-c*c*B < 2*c*(A*B-1)
+            if D < 2*c:
+                assert D == c and q == c*B == 2
+                t = F(3, 2)
+                assert B*c-t == 1-t*d/A
+        for s in range(2, 49):
+            bound = (s+q)//(q+1)
+            assert 2*bound <= s
+            for r in range(1, bound+1):
+                b = s-r
+                for r0 in range(1, r+1):
+                    rho = F(s*(b+r0), (q+1)*(s+r0)*b)
+                    assert rho <= F(4, 9) and rho*b <= F(s, q+1)
+                    assert rho*b/(1-rho)+1-r <= b
+            for j in range(1, s):
+                assert (q+1)*j-2*s*q < -q
+                if (q+1)*j-s*q >= -q:
+                    assert 1 <= s-j <= bound
+            for h in range((q+2)//2):
+                if s*q <= q+1+h:
+                    assert (s, q, h) == (2, 2, 1)
+                assert 3*q > q+1+h
+    for i in range(1, 200):
+        tau = 2+F(i, 100)
+        assert 4*(42-3*tau)/(62-5*tau) <= F(20, 7)
+        assert F(20, 7)*(tau-2) < 2*tau
+    # The four lifts in the third ruling relation.  Work after clearing d^2.
+    import sympy as sy
+    L, U, r, la, mu, eta, xi = sy.symbols("L U r la mu eta xi")
+    c = L*U
+    d = L**2+L*r/U**2
+    a = (c**3+la*c*U+mu*c+eta*U+xi)/d
+    lifts = [c*U**2-a, d*U**2-c**2, d*U**4-2*c**2*U**2+c*a-la*U**3,
+             d*U**6-3*c**2*U**4+3*a*c*U**2-a**2-la*U**5-mu*U**4]
+    for g, lead in zip(lifts, [U*r, L*r, r**2, r**3/L]):
+        terms = sy.cancel(g*d**2).expand().as_ordered_terms()
+        for h in [F(3, 2), F(2), F(3)]:
+            def weight(term):
+                e = term.as_powers_dict()
+                return e[L]+e[U]+h*e[r]
+            w = weight(lead)+4
+            assert all(weight(t) <= w for t in terms)
+            if h < 3:
+                top = sum(t for t in terms if weight(t) == w)
+                correction = la*U**3*r/L if h == F(3, 2) and lead == r**3/L else 0
+                assert (top-L**4*(lead+correction)).expand() == 0
+    print("two poles, exchanges, square-root bounds and four lifts: OK")
+
+
 if __name__ == "__main__":
+    check_line_poles()
     check_line_descent()
     check_line_wall()
     check_line_pencils()

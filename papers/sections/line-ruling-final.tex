@@ -1,0 +1,94 @@
+% !TeX root = ../sl2-logcy.tex
+\begin{theorem}\label{th:line-ruling-integral}
+両模型で命題\ref{prop:line-ruling-second}の仮定の下、
+$e$ は $n$ の倍数にならない。従って同命題の第二の場合に限られる。
+\end{theorem}
+\begin{proof}
+$d=d_0,\ C=c_*,\ D=d_*$ と略記する。
+$e=jn,\ 1\le j<q$ と仮定する。分母は $C$ または $D$ の定数倍である。
+実際、同命題で用いた $f$ の重み $W$ の最高部を $U$ の多項式とし、
+$U_*$ の重複度を $K$、最高指数を $h$ とすると
+\[
+                 h\ge K,\qquad W\le ((1+j)n-1)K .
+\]
+$U^h$ の係数は $\C[C,D,C^{q+1}/D]$ に属する。
+これを $D^{-m}A(C,D)$ と既約表示すれば $m\ge0$、
+$C^{(q+1)m}\mid A$ である。分母の一次式が $C,D$ と互いに素なら
+その $K$ 乗も $A$ を割るから、$W-he\ge n(K+qm)$ となって矛盾する。
+
+分子を分母で割った商を $P$ に加え、非零定数を $\alpha$ と書けば、
+次のいずれかの $g$ に対して $p=\nu(g)<(j+1)n$ となる。
+\[
+          g=dU-\alpha c^{j+1}\quad\text{または}\quad
+          g=cU-\alpha d^{j+1}.
+\]
+いずれも $c,d$ を固定する $\partial_g$ の直線次数の増分は $-1$ 以下である。
+実際、$g=L U-\cdots$ として
+$\Omega\doteq (dL)^{-1}\,dc\wedge dd\wedge dg$ である
+（分母の $dL$ は函数 $d$ と $L$ の積）。
+$\nu(dc\wedge dd)$ は対数微分の基底で $2n$ 以下であり、
+$\Omega$ の係数の次数は一だからである。特に $p\ge1$ を得る。
+
+$t=p/n$ と置き、$f$ を $\C[c^{\pm1},d^{\pm1},g]$ で表示する。
+単項式 $d^u c^v g^i$ の重みを $u+v+ti$ とし、最大値を $W_0$ とする。
+$W_0>0$ なら最高部は $D,C,g_*$ で消える。
+$D,C$ は独立である。従って $g_*$ の根の重複度を $k$ として
+$\partial_g^k$ を適用すれば $nW_0-pk\le-k$ となり、最高重みの項で
+$u+v<0$ となるものが必要である。
+
+\smallskip\noindent\textbf{$g=dU-\alpha c^{j+1}$ の場合。}
+$b=P+(g+\alpha c^{j+1})/d,\ a=(1+cb)/d$ である。
+従って $r>0$ について $[d^{-r}]f$ は
+$(g+\alpha c^{j+1})^{\lceil r/2\rceil}$ で割れる。
+$t<j+1$ だから、この係数の最高重み部分は
+$c^{(j+1)\lceil r/2\rceil}$ で割れる。
+全ての最高重みの項で $u+v\ge0$ となる。
+$W_0=0$ なら最高部は $C,D$ だけの非零 Laurent 多項式であり、
+$f$ はその値に等しくなる。ここで $C,D$ の比だけの式が残る可能性を
+除くには、$f$ の代わりに $f$ または $Y$ のうち
+$\C(C/D)$ に入らない方を使えばよい。
+実際、$f,Y$ は次数零の独立な元であり、ここまでの議論はどちらにも適用できる。
+よってその選択で $W_0>0$ であり、最高重みの項に関する必要条件に反する。
+
+\smallskip\noindent\textbf{$g=cU-\alpha d^{j+1}$ の場合。}
+このとき
+\[
+ b=P+\frac{g+\alpha d^{j+1}}{c},\qquad
+ a=\frac{1+cP+g+\alpha d^{j+1}}{d}.
+\]
+従って $[d^{-r}]f$ は $(g+1+cP(c,0))^r$ で、
+$[c^{-l}]f$ は $(g+\alpha d^{j+1})^l$ で割れる（$r,l>0$）。
+他方の変数の負冪を許している。$P(c,0)$ は $q$ 次なので、
+補題\ref{lem:line-two-poles}の第一行を変数 $(d,c,g)$ に適用でき、
+$\nu(f)=0$ に反する。
+\end{proof}
+
+\begin{theorem}\label{th:line-conic-nondegenerate}
+両模型で直線の無限遠点が双次数 $(1,1)$ の曲線を動くとき、
+定理\ref{th:line-conic-second}の第一の場合は起こらない。
+特に $(L'_*)^q$ を表す一次式に対応する二次形式の階数は一である。
+\end{theorem}
+\begin{proof}
+第一の場合とし、$x=L',\ g=a-xU/\kappa$ とする。
+$x_*,a_*$ は代数独立であり $\nu(g)<qn$ である。
+$a,x$ を固定した $g$ 微分の増分は高々 $-1$ である。
+実際 $\Omega\doteq (ax)^{-1} da\wedge dx\wedge dg$ であり、
+$d\log a\wedge d\log x$ の係数の直線次数は零以下だからである。
+特に $g$ 自身を微分すれば $\nu(g)\ge1$ を得る。
+行列式から
+\[
+      B=p(x)+\kappa(a-g)/x,\qquad
+      d_0=\frac{(xp(x)+\kappa(a-g))^2+x^2(1-x^2/4)}{a x^2}.
+\]
+よって $f$ を $a,x,g$ で書けば $[x^{-l}]f$ は $(g-a)^l$ で割れる。
+実際、$a$ を可逆にすれば $B$ を一度使うごとに
+$x^{-1}$ には因子 $a-g$ が伴う。
+他方、$x$ を可逆にすれば $a^{-1}$ は
+\[
+                P(x,g)=(xp(x)-\kappa g)^2+x^2(1-x^2/4)
+\]
+を伴ってしか現れない。従って $[a^{-r}]f$ は $P^r$ で割れる。
+$p(x)$ は次数 $q\ge2$ だから、重み $(1,q+1)$ で $P$ の最高部は
+$(g-\alpha x^{q+1})^2$ の非零定数倍である（$\alpha\ne0$）。
+補題\ref{lem:line-two-poles}の第二行を $(a,x,g)$ に適用すると矛盾する。
+\end{proof}

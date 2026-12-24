@@ -1,0 +1,123 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二つの極の比較による曲線中心の制限}
+\label{subsec:line-two-poles}
+母線の整数型と双次数 $(1,1)$ の第一の場合とを一緒に扱う。
+初項の関係で分母を払った新しい変数 $g$ による微分は直線次数を下げる。
+一方、残りの二変数の極での正則性は Laurent 多項式の各行と各列に
+別々の整除性を課す。この二つを同じ重みで比較する。
+
+\begin{lemma}\label{lem:line-two-poles}
+$u,v,g$ は函数体の独立変数で、$\nu(u)=cn,\ \nu(v)=n,\ \nu(g)=nt$、
+$n>0$、$u_*,v_*$ は代数独立とする。$u,v$ を固定した微分に対し
+$\nu(\partial_g H)\le\nu(H)-1$ が成り立つとする。
+整数 $q\ge2,\ 1\le j<q,\ l_0\ge3$ に対し、次のいずれかの行の定数を使う。
+\[
+\begin{array}{c|rrrr|c}
+ & c&A&B&d &t\\ \hline
+ \mathrm{I}&1&q+1&j+1&1&0<t<j+1\\
+ \mathrm{II}&q&2q+2&1&2&0<t<q\\
+ \mathrm{III}&q&(q+1)l_0&1&l_0&0<t<q
+\end{array}
+\]
+非定数 $H\in\C[u^{\pm1},v^{\pm1},g]$ が、他方の変数の負冪を許して
+次の二条件を満たすとする。
+\begin{enumerate}
+\item $[u^{-r}]H$ は $P(v,g)^r$ で割れる $(r>0)$。
+多項式 $P$ の重み $(1,A/d)$ に対する最高部は
+$(g-\alpha v^{A/d})^d$ の定数倍である。
+\item $[v^{-l}]H$ は $(g-\beta u^B)^l$ で割れる $(l>0)$。
+\end{enumerate}
+ここで $\alpha,\beta$ と最高部の定数倍は非零とする。このとき $\nu(H)>0$ である。
+\end{lemma}
+\begin{proof}
+$u^a v^b g^i$ の重み $ca+b+ti$ の最大値を $W$ とし、
+$R,S$ をそれぞれ $u,v$ の分母の指数とする（負冪がなければ零）。
+$t<A/d,\ t<cB$ なので、行と列の中で最高重みを取る項はそれぞれ
+\[
+          a<0\ \Longrightarrow\ b\ge -Aa-S,\qquad
+          b<0\ \Longrightarrow\ a\ge -Bb-R
+\]
+を満たす。実際、各整除因子の最高部は $v^A,u^B$ の定数倍になり、
+因子で割っても他方の変数の分母の指数は増えない。
+特に $W\ge(A-c)R-S,\ W\ge(cB-1)S-cR$ である。
+一方の分母がなければ対応する式は各項の重みから従う。従って
+\[
+           D=cB(A-c)-A,\qquad DR\le cBW,\quad DS\le AW .
+\]
+$D$ は順に $qj-1,\ q^2-2,\ (q^2-1)l_0-q^2$ なので $D\ge c$ であり、$W>0$ を得る。
+
+$\nu(H)\le0$ とすれば最高部は $u_*,v_*,g_*$ で消える。
+最初の二つは独立だから、$g_*$ の根の重複度を $k$ として
+$\partial_g^k$ を施せば最高部の相殺はなくなる。
+従って $n(W-tk)\le-k$ である。
+$t$ の既約分母を $s$ とすると、最高部の $g$ の指数は法 $s$ で一致し、
+根が非零なので指数の幅は $sk$ 以上である。ゆえに最高重みのある項について
+\begin{equation}\label{eq:two-pole-negative}
+                     ca+b=W-ti<-(s-1)W
+\end{equation}
+となる。この項を以下では指定項と呼ぶ。
+
+\smallskip\noindent\textbf{整数を含む範囲。}
+$t\le cB-1$ のとき、補助重み
+\[
+      m=(t/B)a+(td/A)b+ti,\qquad
+      \mu=c-t/B,\qquad \lambda=1-td/A
+\]
+を用いる。元の重みは $m+\mu a+\lambda b$ となる。
+$0<\mu<c\lambda$ であり、さらに
+\[
+                  (B\mu-\lambda)(A-c)\ge c\lambda .
+\]
+実際、これは $D\ge(A-c-d)t$ で、順に
+$qj-1\ge(q-1)t,\ q^2-2\ge qt,\ (q^2-1)l_0-q^2\ge q(l_0-1)t$ である。
+$a=-r<0$ の行で $m$ 最大の項の $b$ の幅は $Ar$ 以上である。
+最高部の因子の両端は積で消えないからである。
+また $b=-l<0$ の列では、任意の $m$ ごとに項があれば
+$a$ の幅は $Bl$ 以上である。列の整除因子自体が補助重みで斉次だからである。
+
+指定項の $a$ が負ならそれ以下の $a$ に限り、そうでなければ全体で、
+$m$ の最大値 $M$ を取る。そこで最小の $a$ を $-r$ とする。
+これは $m=M$ の全項でも最小である。
+$r\le0$ なら $W\ge M$ である。実際、$m=M$ に $b\ge0$ の項がなければ、
+$b=-l$ の列に $a\ge Bl$ の項があり、$B\mu>\lambda$ を使える。
+一方、指定項では $a\ge0,\ ca+b<0$ より $\mu a+\lambda b<0$ となり矛盾する。
+
+$r>0$ なら指定項で $a\ge-r,\ ca+b<0$ より
+$W<M+(c\lambda-\mu)r$ となる。
+従って $m=M,\ a=-r$ の行では $b<cr$ である。
+行の幅から $b=-l,\ l>(A-c)r$ の項を得る。
+その列の幅から同じ $m=M$ で $a\ge Bl-r$ の項があるので
+\[
+             W\ge M+(B\mu-\lambda)l-\mu r
+                  >M+(c\lambda-\mu)r
+\]
+となり矛盾する。
+
+\smallskip\noindent\textbf{$cB-1<t<cB$ の場合。}
+このとき $s\ge2$ である。
+指定項の $a,b$ の一方が非負なら行と列の最初の評価より
+\[
+             ca+b\ge-\max(cS/A,R/B)\ge-cW/D
+\]
+となり式\eqref{eq:two-pole-negative}に反する。
+実際、$a=-x<0$ なら $b\ge\max(0,Ax-S)$ であり、
+$b=-y<0$ なら $a\ge\max(0,By-R)$ である。
+従って $a=-x,\ b=-y,\ x,y>0$ としてよい。
+$Ax+y\le S,\ x+By\le R$ から
+\[
+    (s-1)W<cx+y\le\frac{(cB-1)S+(A-c)R}{AB-1}
+     \le\frac{2AcB-A-c^2B}{AB-1}\frac{W}{D}<\frac{2cW}{D}.
+\]
+第三行では $D\ge2c$ なので、残るのは第一行と第二行の $q=2,\ s=2,\ t=3/2$ の場合だけである。
+
+再び同じ補助重みを使うと $B\mu=\lambda$ となる。
+$a\le-x$ に限って最大値 $M$ を取り、$m=M$ となる最小の $a$ を $-r$ とする。
+$W\le M-\mu x-\lambda y$ である。
+$a=-r,\ m=M$ の行では $b\le(r-x)/B-y$ で、行の幅から
+\[
+                 b=-l,\qquad l\ge (A-1/B)r+x/B+y
+\]
+の項がある。この列の幅から $a\ge Bl-r$ の項があり $W\ge M-\mu r$ となる。
+従って $r\ge x+By$ である。ゆえに $S\ge l\ge A(x+By)>AW/c$ は
+$DS\le AW,\ D=c$ に反する。
+\end{proof}

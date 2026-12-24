@@ -1,0 +1,165 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{三次模型の一般二次曲面上の最高部と有理根}
+\label{subsec:line-binary}
+三次模型では $f$ だけを固定しても、すべての一次形式に共通する制約がある。
+$h(z)=z^3+pz+q$ とし、補題\ref{lem:cubic-graded}の記号で
+$(f,Y,Z)=(u,x,T)$ とする。
+$0\ne g\in R_h$ に対し
+\[
+ N(g)=\deg_{X,Y,Z} g\quad\text{in}\quad
+ \C(f)[X,Y,Z]/(XY-Z^2+f(f+4))
+\]
+を代表の最小全次数とする。$Z$ について一次以下の標準形を取り、
+その最高部で $(Y,Z,X)=(\alpha^2,\alpha\beta,\beta^2)$ と置くと
+次数 $n_g=2N(g)$ の二元形式 $G_g(\alpha,\beta)$ を得る。
+実際、標準形への除算は全次数を増やさず、置換後の各単項式も相異なる。
+係数は $\C[f^{\pm1}]$ に入る。
+
+\begin{lemma}\label{lem:line-binary-cone}
+最高部の写像により
+\[
+ \operatorname{gr}_N R_h=
+ \C[\alpha^A\beta^B f^i\mid
+ A,B\ge0,\quad A+B\in 2\Z,\quad A+5i\ge0,\quad (A,B,i)\in\Z^3].
+\]
+特に次数零の部分は $\C[f]$ である。
+この記述は
+\[
+ \binom{\alpha'}{\beta'}=
+ \begin{pmatrix}r&s\\u_1&v\end{pmatrix}
+ \binom{\alpha}{\beta},\qquad
+ \begin{pmatrix}r&s\\u_1&v\end{pmatrix}\in\mathrm{SL}_2(\C[f]),
+ \qquad s(0)=0
+\]
+で変数を取り替えても変わらない。
+\end{lemma}
+\begin{proof}
+$R$ の最高部は $f,\alpha^2,\alpha\beta,\beta^2$ で生成される。
+補題\ref{lem:cubic-graded}の $P_1/f,P_2/f,K/f^2$ の最高部は順に
+$\alpha^6/f,\alpha^5\beta/f,\alpha^{10}/f^2$ である。
+これらで右辺の全ての単項式が得られる。
+実際 $i=-m<0$ のとき $A\ge5m$ であり、
+$m$ が奇数なら $(A-5m)+B$ は正の奇数である。
+
+逆に $m>0$ を $P=f^mg\in R$ となる最小の指数とする。
+同補題より $P\bmod f=F^m H$ である。ただし
+\[
+ F=\alpha^5-\beta^3-p\alpha^2\beta-q\alpha^3,\qquad
+ H\in\C[\alpha,\beta].
+\]
+標準形を還元して $5m+\deg H\le 2N(g)$ を得る。
+$H$ の各単項式について、$m$ が偶数なら $F^m$ を $K^{m/2}$ で、
+奇数なら一つの $\alpha$ または $\beta$ と $F$ の積を $P_1$ または $P_2$ で、
+残りの $F^{m-1}$ を $K^{(m-1)/2}$ で持ち上げる。
+余った偶次数の単項式には $Y,Z,X$ を使う。
+この持ち上げを $f^m$ で割った元は $R_h$ に入り、$N$ は $N(g)$ 以下である。
+その和を $g$ から引けば分母の指数が下がるので、帰納法で逆の包含を得る。
+最後の変換で $\alpha$ を $\beta'$ の項に置き換えると必ず $f$ が一つ以上付く。
+従って不等式は保たれ、逆変換も同じ条件を満たす。
+\end{proof}
+
+以下 $Y_h\simeq G$ を仮定する。$\mathcal W$ は次のいずれかとする。
+\[
+ V\setminus\{0\},\qquad
+ \C[g_1,g_2]\setminus\C\quad(g_1,g_2\in V\text{ は独立}).
+\]
+補題\ref{lem:line-positive}により $g\in\mathcal W$ なら $N(g)>0$ である。
+
+\begin{lemma}\label{lem:line-binary-facet}
+前補題の任意の変数で、各 $G_g$ の単項式の指数を $\Z^3$ 上の
+加法と両立する全順序で比較する。任意の $g_3,g_4\in\mathcal W$ に対して、
+二つの最大単項式は次の三つの面の少なくとも一つに共に属する。
+\[
+                  A=0,\qquad B=0,\qquad A+5i=0 .
+\]
+\end{lemma}
+\begin{proof}
+$g_3,g_4$ をともに殺す補題\ref{lem:line-finite}の線形導分
+$\partial=\partial_{g_1,g_2}$ を取る。第一の場合は $g_3,g_4$ を含む
+$V$ 内の二次元部分空間の基底を $g_1,g_2$ とすればよい。
+補題\ref{lem:line-positive}の証明より $\partial f\ne0$ である。
+実際、冪零の場合は定理\ref{th:unipotent-linear}による。
+それ以外では核は $\C[g_1,g_2]$ である。
+もし $\partial f\in\C[f]$ なら、局所有限性からその次数は一次以下である。
+従って指数写像は底のアフィン変換を誘導し、命題\ref{prop:cubic-constraints}の
+証明で求めた二つの臨界値 $0,-4$ を連結性からそれぞれ固定する。
+これは $\partial f\ne0$ に反する。
+
+従って $\partial$ の $N$ の最大増分は正である。
+最大値は前補題の有限個の生成元の持ち上げで測れる。
+実際、最高部をこれらの多項式で表して引く操作を繰り返せば、
+任意の元を $N$ を増やさずに表示できる。
+局所有限性から、最高部は半群環上の非零の局所冪零導分である。
+さらにこの導分を単項式の指数差で分解し、指定された順序で最大の成分を取る。
+成分は有限個であり、反復においても最大の増分を続けて取る項を比較できるので、
+これも非零の局所冪零導分である。従ってこの成分は
+$G_{g_3},G_{g_4}$ のそれぞれの最大単項式を殺す。
+
+補題\ref{lem:line-lift}の証明と同様、トーラス上でこの成分は
+$\chi^e\partial_\ell$ と書ける。ここで $\partial_\ell(\chi^m)=\ell(m)\chi^m$
+である。$e$ が半群に属すれば各単項式の像は自身で割れ、局所冪零性から
+零になってしまう。$e$ は指数の格子に入るので、三つの不等式の一つを破る。
+その面の全単項式を殺す必要があり、$\ell$ は面の法線の非零定数倍となる。
+従って殺される単項式はちょうどこの面上にある。
+\end{proof}
+
+\begin{theorem}\label{th:line-binary-roots}
+$g\in\mathcal W$ を動かしたときの $G_g$ の $\C(f)$ 有理根の和集合は
+$\mathbb P^1(\C(f))$ の高々二点である。
+$f=0$ において $\alpha=0$ に特殊化する根と、それ以外に特殊化する根が
+それぞれ高々一点である。
+
+この和集合の元を $\eta$ とし、前者なら $\eta=(\alpha'=0)$、
+後者なら $\eta=(\beta'=0)$ とする補題\ref{lem:line-binary-cone}の変数を取る。
+任意の $g\in\mathcal W$ について $\eta$ での重複度を $j$ とし、
+$0\le j<n_g$ とする。$\gamma\in\C^*$ を元ごとに選べば
+\[
+ \begin{array}{lll}
+ \eta=(\alpha'=0): &5\mid j,&
+ [(\alpha')^j(\beta')^{n_g-j}]G_g=\gamma f^{-j/5},\\
+ \eta=(\beta'=0): &5\mid n_g-j,&
+ [(\alpha')^{n_g-j}(\beta')^j]G_g=\gamma f^{-(n_g-j)/5}.
+ \end{array}
+\]
+二点あるときは、同じ変数で両方を上の形にでき、その変数において
+\[
+             G_g\in\C[(\alpha')^5/f,\beta']\qquad(g\in\mathcal W).
+\]
+\end{theorem}
+\begin{proof}
+根の方程式の係数を互いに素な $\C[f]$ の二元に取れば、Bézout 等式で
+指定された行を持つ行列が得られる。第二行を指定した場合は
+$v(0)\ne0$ なので、第一行に第二行の定数倍を加えて $s(0)=0$ とできる。
+以下ダッシュを省く。
+
+$\eta=(\alpha=0)$ のとき $(B,i)$ または $(B,-i)$ の辞書式順序を使い、
+最後に $A$ を添える。$\eta$ を根に持つ元の最大単項式は $A>0$ で、
+比較したい $G_g$ の最大単項式は $A=j,\ B=n_g-j>0$ である。
+補題\ref{lem:line-binary-facet}より共通の面は $A+5i=0$ に限る。
+$i$ の最大と最小でこの等式が成立するので係数の式を得る。
+$\eta=(\beta=0)$ なら $A,B$ を交換して順序を取り、同じ議論を行う。
+
+まず $\eta=(\alpha=0)$ とする。別の有理根が同じ点に特殊化すれば、
+ある $G_g$ が $(\alpha,\beta)=(t,1)$ で消え、
+$e=\ord_{f=0}t\ge1$ である。$j=n_g$ なら別の根はないので $j<n_g$。
+上で求めた $j$ 次の項の位数は $j(e-1/5)$ であり、$k>j$ 次の項の位数は
+補題\ref{lem:line-binary-cone}から $k(e-1/5)$ 以上である。従って消えない。
+次に $\eta=(\beta=0)$ とする。$j<n_g$ のとき
+\[
+        f^{(n_g-j)/5}G_g/\beta^j\bmod f=\gamma\alpha^{n_g-j}.
+\]
+実際、$\alpha$ の次数が $n_g-j$ より低い項では $f$ の位数が真に増す。
+別の根は全て $\alpha=0$ に特殊化する。これで二点の上界が従う。
+
+二点あるとき、$\eta=(\alpha=0)$ の変数でもう一方の根を持つ $G_g$ を取る。
+$G_g/\alpha^j$ はもう一方の根の原始一次式で $\C[f^{\pm1}]$ 上割れる。
+ところが $\alpha=0,\ \beta=1$ での値は $\gamma f^{-j/5}$ である。
+従って二点は $f\ne0$ のどの有限値でも重ならず、$f=0$ でも異なる。
+二つの原始一次式の行列式は非零定数なので、定数倍で同時に二軸に取れる。
+
+この変数で $(A+5i,A,B)$ の辞書式順序を使う。
+ある最大単項式で $A+5i>0$ なら、補題\ref{lem:line-binary-facet}から
+$A=0$ または $B=0$ でなければならず、$n_g>0$ なので一方だけが成り立つ。
+しかし対応する変数で割れる二元形式を持つ元と比較すれば共通の面がない。
+よって全ての項で $A+5i=0$ となり、最後の主張を得る。
+\end{proof}

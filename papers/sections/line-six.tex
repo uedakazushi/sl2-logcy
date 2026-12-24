@@ -1,0 +1,198 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{反復微分の係数の消滅と重み十八の排除}
+\label{subsec:line-six-exclusion}
+系\ref{cor:line-six-wall}の第二の場合には、重みの不等式だけでは
+一回の微分につき $1/2$ の余裕がある。微分の最高部を決める変数に沿って
+各係数の消滅位数も測ることで、この場合を排除する。
+
+\begin{theorem}\label{th:line-six-exclusion}
+系\ref{cor:line-minimal}の等号配置で $j=6$ ならば、
+系\ref{cor:line-six-wall}の第一の場合に限る。
+$b_6,e_6$ はともに $Y$ の非定数多項式であり、
+$\alpha b_6/b_0+\beta e_6/e_0$ が定数なら $2\alpha+\beta=0$ である。
+さらに $G_0\in\C[f,Y]\setminus\C$ について、重み二十四の二重被覆上で
+最高部の重みを $W$（$x,y,z$ に重み $15,9,12$ を与える）、
+$xz-\lambda y^3$ の重複度を $m$ とすれば
+\[
+                    27m\le W\le28m-2\ord_Y G_0 .
+\]
+\end{theorem}
+\begin{proof}
+\noindent\textbf{二つの軸の一方での評価。}
+$A=P_0,\ d=3$ または $A=Q_0,\ d=2$ とし、
+$A$ の零での位数を $\sigma$ とする。もう一つの変数は係数体に入れる。
+$\nu(g)\le r$ の正則函数 $g$ の $R_0^{r-i}$ の係数は
+$\sigma\ge-i$ を満たす。実際、$Z=R_0P_0Q_0$ とし、
+定理\ref{th:line-semigroup}で $A^d$ の分母の指数が $r/d$ 以下であることを使う。
+さらに $r>0,\ d\mid r$ で $R_0^r$ の係数の位数が $d$ 以上なら、
+全ての係数で $\sigma\ge d-i$ となる。
+実際、$(A^d)^{-r/d}$ の係数は $Z$ 次数が $r$ 未満となり、
+軸での整除条件により次数 $r$ のモニックな式で割れるので消える。
+
+これらの下界は $R_0$ の代わりに $u$ で展開しても成立する。
+実際、$l$ について最初の下界を使えば
+$u/R_0=(l/(\gamma_l R_0^{12}))^{1/12}$ の $R_0^{-i}$ の係数は
+$\sigma\ge-i$ である。形式展開の積、先頭が一の級数の逆数および冪で
+添字の和が保たれるので、$R_0/u$ を $u^{-1}$ で展開したときも
+同じ下界となる。最後の主張は $u=R_0(u/R_0)$ に代入し
+添字の小さい方から決めればよい。
+従って $R_0^{r-i}$ の置換で添字が $k$ 増すと位数の減少は高々 $k$ であり、
+また $\partial R_0/\partial u$ の $u^{-i}$ の係数も $\sigma\ge-i$ である。
+
+次の規格化を用いる。
+\[
+   b=\frac{B}{b_0 u^{24}}=1+u^{-6}M,\qquad
+   e=\frac{D'}{e_0 u^{18}}=1+u^{-6}L,\qquad
+   S=\frac{(D')^2}{e_0^2}-(l/\gamma_l)^3 .
+\]
+$M$ は正則函数 $B/b_0-(l/\gamma_l)^2$ を $u^{18}$ で割ったもの、
+$2L+u^{-6}L^2=S/u^{30}$ で、分子の次数はそれぞれ十八以下、三十以下である。
+よって最初の下界により、$M,L$ の添字 $i$ の係数はともに $\sigma\ge-i$
+となる。$L$ については小さい添字から帰納的に従う。
+$aD'=B^2-l^2/4+1$ より $\widetilde a=e_0 a/(b_0^2u^{30})$ と置けば、
+$\widetilde a-1$ の添字 $i$ の係数も $\sigma\ge6-i$ を満たす。
+実際、$\widetilde a e=b^2+O(u^{-24})$ で、誤差は定数係数である。
+
+ここで $N=\alpha M+\beta L$ の添字零の係数が
+$N_0=\alpha b_6/b_0+\beta e_6/e_0\in\C[A^d]$ と仮定する。
+$N_0$ の定数項を $c_0$ とする。
+二つの項の分母を $u^{30}$ に揃えて
+\[
+ \frac{1}{u^{30}}\left[
+       \alpha(l/\gamma_l)\big(B/b_0-(l/\gamma_l)^2\big)
+           +\tfrac{\beta}{2}S-c_0 e_0 a/b_0^2\right]
+       =N-c_0+\tfrac{\beta}{2}u^{-6}L^2-c_0(\widetilde a-1)
+\]
+を考える。分子は正則函数で、その次数三十の係数は $N_0-c_0$ である。
+第二の下界を使うと $N-c_0$ の各係数は
+\[
+                   \sigma([u^{-i}](N-c_0))\ge d-i
+\]
+を満たす。実際、残り二項の位数は $6-i$ 以上である。
+
+\smallskip\noindent\textbf{反復微分。}
+$u$ を固定する導分 $\Delta=\alpha\partial_e-\beta\partial_b$ を用いる。
+$u,b,e$ を独立変数とし、体積形式を
+$d\log D'\wedge dB\wedge dl$ と $dP_0\wedge dQ_0\wedge dR_0$ の二通りで書く。
+$e\Delta$ は $\alpha b+\beta e$ と $u$ を固定するので、
+非零定数倍を除き
+\[
+     \Delta=u^{29}e^{-1}(\partial R_0/\partial u)^{-1}
+          \left(N_{P_0}\partial_{Q_0}-N_{Q_0}\partial_{P_0}\right)
+             =u^{29}\sum_{i\ge0}u^{-i}\Delta_i .
+\]
+実際、$d\log D'\wedge dB\wedge dl$ から $u^{35}/e$ が現れ、
+$d(\alpha b+\beta e)$ から $u^{-6}$ を得る。
+ここで $\Delta_i$ は係数体 $\C(P_0,Q_0)$ 上の導分である。
+二つの単元の逆数の添字 $i$ の係数は $\sigma\ge-i$ を満たす。
+括弧内で $A$ による微分は各項に一度だけ現れるので、任意の非零係数 $g$ に対し
+$\sigma(\Delta_i g)\ge\sigma(g)+d-1-i$ である。
+$G_0$ は $u$ によらず、$\Delta^mG_0$ の $u^{29m-h}$ の係数には
+添字の和が $h$ の $m$ 回の微分だけが現れる。従って
+\begin{equation}\label{eq:line-six-order}
+       \sigma\big([u^{29m-h}]\Delta^mG_0\big)
+                   \ge \sigma(G_0)+(d-1)m-h .
+\end{equation}
+ただし零の位数は $+\infty$ とする。
+
+\smallskip\noindent\textbf{重み十八での矛盾。}
+系\ref{cor:line-six-wall}の第二の場合とし、同系の変換後の $B$ を使う。
+このとき $e_6$ は非定数なので、定理\ref{th:line-ten}により
+$e_6\in\C[A^d]$ となる $A$ を選び、$\alpha=0,\ \beta=-1$ とする。
+$q=18$ の四重被覆で
+\[
+     J=x^3+yv,\qquad v=cT-\kappa y^4,\qquad c\ne0
+\]
+と書き、$G_0$ の最高部 $H_{18}$ を
+$J^m H'$、$J\nmid H'$ とする。$m\ge1$ である。
+$P=(x_0,y_0,0)$ で $H'(P)\ne0$ を示す。
+
+実際、定理\ref{th:line-four}の原始導分 $\partial$ は $J$ を殺す。
+$x$ も殺すなら $yv$ の両因子を殺すため矛盾する。
+同定理の三乗根による回転の議論から、$x=0$ の一般点を通る軌道では
+$x$ は一次の座標であり、$y,v$ はともに $x^3$ の多項式である。
+積が $J-x^3$ なので一方は定数であり、軌道の合併が稠密なので
+$(\partial y)(\partial v)=0$ である。
+固定される方を $s$、他方を $w$ と書く。すると
+$s\partial w=-3x^2\partial x$ より、原始性から定数倍を除き
+$\partial x=s,\ \partial w=-3x^2$ となる。
+核は $\C[s,J]$ である。実際、$s$ を可逆にすれば核は
+$\C[s,s^{-1},J]$ で、$s=0$ では $J=x^3$ が超越的だから分母を要しない。
+従って $H'$ も $\C[s,J]$ に属し、$J=0$ での制限は斉次性により
+$s$ の冪の非零定数倍である。$y_0\ne0$、$v(P)=-\kappa y_0^4\ne0$ だから
+所要の非消滅を得る。
+
+$W=W(18)$ と置く。$J$ の重みは $45/2$、$T$ 微分は $P$ で $cy_0\ne0$ である。
+$\Delta=\partial_b=b_0 u^{24}\partial_T$ なので
+\[
+             45m/2\le W\le23m,\qquad
+             \Delta^m G_0=C_0 u^{W+6m}
+                      +\text{それより低い次数の項},\qquad C_0\in\C^* .
+\]
+実際、式\eqref{eq:line-wall-cost}の $(i,h)=(0,m)$ を使う。
+$l,D'$ の最高係数が定数で $\nu(T)<18$ なので、
+最高係数は $b_0^m m!(cy_0)^m H'(P)$ となる。
+ところが $h=23m-W\le m/2$ を式\eqref{eq:line-six-order}に代入すると、
+この定数の位数は正となり矛盾する。
+
+\smallskip\noindent\textbf{重み九の因子。}
+残る第一の場合には、重み二十四の表示で
+$xz-\lambda y^3$ の重複度を $m$ とする。
+補題\ref{lem:line-smooth-orbit}より、他の既約因子は指定した点で消えない。
+$y(xz-\lambda y^3)=Bl-\lambda(D')^2$ は規格化すると $b-e^2$ の
+定数倍に $u^{36}$ を掛けたものだから、
+$2\alpha+\beta\ne0$ なら $\Delta^m G_0$ の最高部は $u^W$ の非零定数倍である。
+実際、$u$ を固定し $b=e=1$ で微分すると
+$\Delta(b-e^2)=-\beta-2\alpha$ である。
+$D'$ を可逆にした Laurent 表示では重みを $u$ の指数で読めるので、
+低い重みの項はこの係数に寄与しない。
+式\eqref{eq:line-six-order}で $h=29m-W$ とすると
+\[
+                27m\le W\le(30-d)m-\sigma(G_0).
+\]
+$d=3$ が使えるときは $G_0=f$ により矛盾する。
+従って $2\alpha+\beta\ne0$ なら $N_0\notin\C[f]$ でなければならず、
+定理\ref{th:line-ten}より主張の非定数性と $d=2$ での上界を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:line-jet-line}
+定理\ref{th:line-four}の四つの添字のいずれでも、
+係数対 $(b_j/b_0,e_j/e_0)$ の像の閉包は直線である。
+$j<6$ ならこの直線は原点を通り、$j=6$ なら
+\[
+                   b_6/b_0-2e_6/e_0\in\C .
+\]
+\end{corollary}
+\begin{proof}
+$M=u^j(b-1),\ L=u^j(e-1)$ とする。$b,e$ は前定理の規格化である。
+$G_0\in\C[f,Y]\setminus\C$ を取り、重み $24$ の二重被覆での
+最高部の重みを $W$、指定した点での重複度を $m$ とする。
+定理\ref{th:line-ten}の証明から $W\ge24m$ である。
+$l=\gamma_l u^{12}$ とし、$D'$ を可逆にして $a$ を消去すれば、
+$G_0$ は $u$ の有限 Laurent 和で、各係数は $b,e,e^{-1}$ の多項式である。
+このときの最高指数は $W$ であり、その係数の $b=e=1$ での重複度は
+$m$ である。実際、$l$ を固定した切断は重み付き軌道と横断する。
+
+ここで $M,L$ を独立変数とし、$b=1+u^{-j}M,\ e=1+u^{-j}L$ として
+$u^{-1}$ で展開する。最高指数を $N$、その係数を $\Psi(M,L)$ とすれば
+\[
+                  N\ge W-jm,\qquad j\deg\Psi\le W-N .
+\]
+実際、$u^{W-jm}$ の係数に含まれる全次数 $m$ の部分は非零で、
+より低い重みの項からはこれに寄与しない。第二式も同じ展開から従う。
+
+係数対の像の閉包は定理\ref{th:line-ten}より既約曲線である。
+その既約方程式 $R(M,L)$ の $\Psi$ における重複度を $r$ とする。
+$M,L$ のいずれか一方について $r$ 回微分すれば、
+$\Psi$ の微分は曲線の一般点で消えなくなる。
+よって元の $M,L$ の展開に戻すと、微分後の $G_0$ の $\nu$ は $N$ である。
+一方、定理\ref{th:line-ten}の二つの Euler 導分の評価により
+$u$ を固定した $\partial_M,\partial_L$ の $\nu$ 増分は
+$35-2j$ 以下である。従って
+\[
+               (24-j)m\le N\le(35-2j)r,\qquad r\deg R\le m .
+\]
+$2r>m$ だから $\deg R=1$ である。
+$j<6$ では根の取り方を変えると係数対は同時に一でない定数倍を受け得るので、
+直線は原点を通る。$j=6$ では定理\ref{th:line-six-exclusion}を使う。
+\end{proof}
