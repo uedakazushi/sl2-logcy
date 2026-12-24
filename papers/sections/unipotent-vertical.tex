@@ -1,0 +1,194 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{垂直成分を持つ一次表示と零の上の二枝}
+\begin{proposition}\label{prop:unipotent-vertical}
+$U=c-b,\ B=(b+c)/2,\ ad=B^2-U^2/4+1$ とする。
+$H\in R$ の $S$ への制限が定理\ref{th:minimal-quadric-normal}の第一の形であるとする。
+中心上の次数を命題\ref{prop:centre-sections}のように $N$ と書き、
+一般切断の二次コホモロジーの無限遠モノドロミーは原始 $N$ 乗根を
+固有値に持つと仮定する。また
+\[
+          \partial B=d,\qquad \partial a=2B,\qquad \partial d=\partial U=0
+\]
+の定める加法群作用に関して $\deg_\partial f\ge3$ とする。
+このとき任意の $0\ne L\in\C[d]$、$P\in\C[U,d]$ に対し
+\[
+                         H=B L(d)+P(U,d)
+\]
+とは書けない。
+\end{proposition}
+\begin{proof}
+$k=\C(H)$、$\mathcal A=\C[G]\otimes_{\C[H]}k$、$\delta=-\ord_S$、
+$q=\delta(d)$ と置く。補題\ref{lem:orbit-invariant}より $q>0$ である。
+$H|_S=P_0(Y')$ として $b_0=\deg P_0$ とすれば $N\ge3b_0$ であり、
+$\C(S)$ 内での $k$ の相対代数閉包は $\C(Y')$ である。
+$\mathcal A$ の元で $\delta$ が負のものは $f$ で割れる。
+実際、$H$ の多項式を掛けて分母を払っても $\delta$ は変わらず、
+修正前に $S$ に沿って消える正則函数は $fR$ に入る。
+
+\smallskip\noindent\textbf{垂直な直線と分母。}
+$r=\deg L$ とし、$d L(d)$ の各根 $\beta$ に対して
+$m_\beta=\ord_\beta L$ とする。$m_\beta>0$ なら
+$k_\beta=\deg_U P(U,\beta)\ge1$ である。
+実際、定数なら $H$ とその定数との差を $d-\beta$ で割った元は
+$\delta$ が負なので、$H$ は例外面上で定数となってしまう。
+$m_0=0$ なら、双曲線
+\[
+                 U=v+v^{-1},\qquad B=(v-v^{-1})/2
+\]
+上での $H_*=B L(0)+P(U,0)$ の写像次数を $k_0$ とする。
+この函数は少なくとも一端に極を持つ。
+$k_0\ge2$ なら両端に極があり、$k_0=1$ なら
+$H_*=\eta+L(0)v$ または $\eta-L(0)/v$ である。
+これは $P(U,0)$ の次数が二以上なら両端の極の位数がその次数に等しく、
+一次以下なら $v,v^{-1}$ の係数の差が $L(0)$ であることから従う。
+
+幾何的一般切断で $d=\beta\ne0$ の上には $P(U,\beta)=H$ の
+相異なる $k_\beta$ 根に対応する $B$ 直線がある。
+$d=0$ の上では、$m_0>0$ なら $P(U,0)=H$ の各根で
+$B^2=U^2/4-1$ の二つの値に対応する $a$ 直線がある。
+$m_0=0$ なら $H_*=H$ の $k_0$ 個の点に対応する $a$ 直線があり、
+$B$ は $U$ から復元できるのでその $U$ の値は相異なる。
+これらの直線を除くと穴あき直線と $\A^1_U$ の積である。
+従って Gysin 列により二次コホモロジーは直線の類で生成され、
+モノドロミーはこれらの直線の置換表現の商である。
+
+$H,d$ を固定する偏微分について
+\[
+ \Omega\doteq\frac{\mathrm d H\wedge\mathrm d\log d\wedge\mathrm dU}{L(d)},
+ \qquad
+       \delta(\partial_U g)\le\delta(g)-rq
+\]
+である。実際、$\mathrm d H\wedge\mathrm d\log d\wedge\mathrm dg$ の
+$S$ での位数は $-\delta(g)-1$ 以上である。
+$d L(d)\ne0$ の上で $B,a$ を消去して
+\[
+              f=\frac{M(d,U)}{\prod_\beta(d-\beta)^{l_\beta}},
+      \qquad M\in k[d,U],\quad n=\deg_U M
+\]
+と書き、各 $l_\beta\ge0$ を最小に取る。
+$n$ 回偏微分すると $\partial_U^n M$ は $d$ の非零多項式なので
+\begin{equation}\label{eq:vertical-denominator}
+                 q\sum_\beta l_\beta-1=\delta(M)\ge rqn .
+\end{equation}
+
+各 $l_\beta>0$ について $M(\beta,U)\ne0$ である。
+$\beta\ne0$ では上の各直線の近くで $d-\beta,B$ を局所座標に取れる。
+$d$ を固定して $\partial_B U=-L(d)/P_U$ なので
+$\partial_U$ による直線に沿う位数の低下は高々 $m_\beta$ である。
+従って $M(\beta,U)$ は各根で $\lceil l_\beta/m_\beta\rceil$ 重以上である。
+$\beta=0$ では $d,a$ が局所座標で、
+\[
+               (2B P_U+U L(d)/2)\partial_a U=-d L(d).
+\]
+括弧内は $m_0>0$ なら $B P_U\ne0$ により、
+$m_0=0$ なら $(H-P(U,0))^2-L(0)^2(U^2/4-1)$ の各根が単純であることにより単元である。
+従って
+\begin{equation}\label{eq:vertical-multiplicity}
+ k_\beta l_\beta\le m_\beta n\quad(\beta\ne0),\qquad
+                 k_0l_0\le(m_0+1)n .
+\end{equation}
+特に $n>0$ である。
+
+\smallskip\noindent\textbf{零の上の二本の枝。}
+$m_0=m>0$ とする。$k_0\ge2$ なら
+$(m+1)/k_0\le m$ なので式\eqref{eq:vertical-denominator}と
+\eqref{eq:vertical-multiplicity}に反する。$k_0=1$ ではさらに
+\[
+                           l_0\le(m+1/2)n
+\]
+となる。実際、$l_0>0$ とし、$P(U,0)=H$ の唯一の根の
+$P(U,d)=H$ への持ち上げを $d^m$ を法として $p(d)$ と書く。
+$X=(U-p(d))/d^m$ は二直線の一般点で正則であり、両者での剰余は異なる。
+これは $P(U,d)=H-BL(d)$ の $d^m$ の係数に $B$ の二つの値が
+非零係数で現れるからである。
+\[
+                  M(d,p(d)+d^m X)=d^j M_1(d,X),\qquad M_1(0,X)\ne0
+\]
+とする。$M(0,U)\ne0$ だから、$M$ の $U-p(d)$ による展開には
+係数が $d=0$ で消えない項があって $j\le mn$ である。
+また $\partial_X=d^m\partial_U$ による位数の低下は高々一なので、
+$M_1(0,X)$ は二つの剰余でいずれも $l_0-j$ 重以上に消える。
+よって $2(l_0-j)\le n$ である。
+
+この評価と式\eqref{eq:vertical-denominator}より
+$\sum_{\beta\ne0}m_\beta(1-1/k_\beta)<1/2$ となり、
+全ての非零根で $k_\beta=1$ となる。
+零の上の二直線も無限遠でそれぞれ固定される。
+実際 $U$ は $H$ の一次式なので $U^2/4-1$ の平方根は無限遠で二つの一価な枝を持つ。
+これは原始 $N$ 乗根の存在に反する。
+
+\smallskip\noindent\textbf{一本の直線を持つ根の補間。}
+以下 $m_0=0$ とする。二つの不等式から
+\[
+              \sum_{\beta\ne0}m_\beta(1-1/k_\beta)<1/k_0 .
+\]
+従って $k_\beta>1$ となる根は零も含めて高々一つであり、
+非零の根なら $m_\beta=1$ である。
+そのような根がなければ直線の置換は自明なので、その一つを $\lambda$ とする。
+$T_1(d)=dL(d)/(d-\lambda)$ と置く。
+$\beta\ne\lambda$ の非零根では $P(U,d)=H$ の根を
+$(d-\beta)^{m_\beta}$ を法として持ち上げる。
+これは $P(U,\beta)$ が一次式だから係数が $H$ の多項式になる。
+$\lambda\ne0$ のときはさらに $d=0$ での唯一の $U$ の値も指定する。
+これらを同時に満たし、$p(\lambda)=0$ とする $p(d)\in k[d]$ を取り
+\[
+                    u=d-\lambda,\qquad x=(U-p(d))/T_1(d)
+\]
+と置く。命題\ref{prop:orbit-one-var}の「直線が一本の根の除去」と同じく
+\[
+            \mathcal A=k[u,x,v]/(uv-F(x)),\qquad
+            \Omega\doteq \mathrm dH\wedge\mathrm d\log u\wedge\mathrm dx
+\]
+となる。ここで $F$ は $U=T_1(\lambda)x$ を代入し、
+$\lambda\ne0$ では $H-P(U,\lambda)$、
+$\lambda=0$ では $(H-P(U,0))^2-L(0)^2(U^2/4-1)$ をモニックにした式である。
+実際、非零根で $B=(H-P)/L$ を使い、零では
+\[
+              d L(d)^2 a=(H-P(U,d))^2-L(d)^2(U^2/4-1)
+\]
+を使えば、補間した根では $x$ から $B,a$ が正則に復元され、
+残した単根では $v=F(x)/u$ が直線の座標の単元倍と正則函数の和になる。
+$F$ は分離既約である。非零根では $H$ について一次であり、
+零では上の双曲線が整で $U,H$ から $B$ を復元できる。
+
+\smallskip\noindent\textbf{二つの表示と特殊値。}
+命題\ref{prop:surface-row-positive}の「一般ファイバー上の座標の降下」を適用する。
+同証明は $\deg F\ge2$ で、$uv=F(x)$、相対二形式の単純極、
+$\delta(f)=-1$ のみを用いている。
+従って積の片側の次数が負になるか、零で剰余が $k$ 上代数的になる。
+後者で剰余の最小多項式を $M_0$ とすれば $\deg M_0\le b_0$ であり、
+その座標に $M_0$ を代入したものは $f$ で割れる。
+しかし $M_0(0)\ne0$ なので、その零集合は幾何的に高々 $b_0$ 本の直線である。
+これは $f=0$ が $N\ge3b_0$ 本の直線であることに反する。
+負の次数の座標は $F$ の既約性より素元であり、従って $f$ の $k^*$ 倍である。
+実際、この曲面の単元は $u$ を可逆にした環で見れば定数だけである。
+よって同じ $F$ で
+\[
+     fv'=F(x'),\qquad d\log u\wedge dx=\pm d\log f\wedge dx'
+                   \quad\text{（$k$ 上）}
+\]
+という第二の表示がある。特に $\deg F=N\ge3$ である。
+$\lambda=0$ なら $F$ の根の無限遠モノドロミーは $H_*$ の両端の極から来る
+二つの巡回置換であり、$f=0$ の $N$ 本の直線の一つの巡回置換に反する。
+
+$\lambda\ne0$ なら $k_0=1$ である。$\tau=H-\eta$ とすると、零で補間する値は
+$\pm(\tau/L(0)+L(0)/\tau)$ となる。
+従って $p$ は $\tau$ に高々単純極を持ち、その $\tau^{-1}$ の係数を
+$\kappa'(d-\lambda)T_1(d)/d$（$\kappa'\ne0$）に取れる。
+$F$ は $\tau$ に関して整である。$\tau=0$ の切断の $dL(d)\ne0$ 上で
+\[
+                X=\tau x=\kappa u/(u+\lambda),\qquad\kappa\ne0
+\]
+を得る。これは命題\ref{prop:orbit-one-var}の式\eqref{eq:orbit-graph}である。
+
+同命題の「特殊値での次数」および「円錐への移行」の議論が
+$(w,c,D)=(H,U,d)$ として適用できる。適用条件を確認する。
+$H_*=\eta$ は双曲線上に解を持たず、$\tau=0$ の切断で $d$ は単元である。
+$d$ の全ての非零値の上に点があり、$L$ の非零根上で残るのは有限本の直線だけだから、
+この切断は整である。また $\deg_\partial H=1<\deg_\partial f$ なので、
+$t\ne0$ に対して $f-t$ は $H$ と定数の差を割れない。
+$H$ は例外面で中心の正規化の非定数多項式を通じて全ての値を取る。
+従って同証明の通り $\tau=0$ での $f$ は $d$ の次数二の有理函数であり、
+さらに $\tau$ 進の円錐上での剰余は $u$ の相異なる二根を持つ二次多項式となる。
+これは補題\ref{lem:orbit-cones}に矛盾する。
+\end{proof}

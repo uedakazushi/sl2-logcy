@@ -1,0 +1,64 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{直線型の標準三次と無限遠での中心}
+以下、定理\ref{th:cubic-line-only}の標準三次 $H$ が存在すると仮定する。
+特に $H|_S$ は標準形 $P_0(Y)$ を持つ。行列成分と $U,B$ の記号は
+第\ref{subsec:cubic-line-linear}小節と同じとする。
+\begin{proposition}\label{prop:cubic-line-centre}
+標準三次 $H$ が存在するなら、$\ord_S$ の $\overline G$ 上の中心は一点である。
+この点が無限遠切断の三重点なら、命題\ref{prop:cubic-triple-monodromy}の
+証明中の表示で $\sigma\ne0$ であり、無限遠切断は重複を許した三本の
+双次数 $(1,1)$ の曲線の和である。
+\end{proposition}
+\begin{proof}
+\smallskip\noindent\textbf{曲線中心の排除。}
+中心が曲線であるとする。補題\ref{lem:cubic-curve-place}の冒頭と同じく、
+これは双次数 $(1,1)$ で、$b=c$ をその式とできる。
+\[
+      r=1/a,\qquad y=b/a,\qquad z=(c-b)/a,\qquad
+      \nu=\ord_S,\quad m=\nu r,\quad \beta=\nu z=m-n
+\]
+とする。$m\ge3$、$n$ は $m$ の真の正約数であり、
+$y$ の剰余は非定数である。ここでは $H|_S$ との独立性は仮定しない。
+
+一般の $\tau$ について $\Phi=r^3(H-\tau)$ とすれば
+$\nu\Phi=3m$ で、$d\Phi\wedge dr\wedge dy$ の位数から
+$\nu\Phi_z\ge m$ である。
+従って $\Phi|_{r=0}$ は $z$ で三回以上割れる。
+実際、一重または二重なら $\Phi_z$ の位数は零または $\beta<m$ である。
+双次数が $(3,3)$ なので、定数倍を除き最高部は $(c-b)^3$ である。
+従って
+\[
+            \Phi=z^3+r F_2(y,z)+r^2 F_1(y,z)+O(r^3)
+\]
+と書ける。ここで $F_2,F_1$ は二次および一次の部分の無限遠への制限である。
+$\beta\ge m/2$ より $r$ に比例する項が単独で最低位数にならないためには
+$F_2(y,0)=0$ が必要である。
+
+$n=m/2$ なら $z^3$ の初項は $r z$ の項と相殺するしかない。
+従って $\Phi_z$ の初項は $2z^2$ の初項に等しく $\nu\Phi_z=m$ である。
+$d\Phi\wedge dr\wedge dy=r^3dH\wedge dr\wedge dy$ で
+$\nu(dH\wedge dr\wedge dy)=m-1$ を得るから、
+$H|_S$ と $y$ の剰余は独立となる。
+このとき一般の $H|_S=\tau$ の少なくとも一成分は中心曲線を支配する。
+$r$ の位数はそこで $m$ なので、補題\ref{lem:cubic-curve-place}と同じ射影公式から
+最高部の重複度が $m$ 以上となる。ところが $m$ は偶数で $m\ge4$ だから矛盾する。
+
+従って $n<m/2$ である。$\nu(rz)=m+\beta<\min(3\beta,2m)$ より
+$F_2$ は $z^2$ で割れる。双次数 $(2,2)$ から二次部は
+$(c-b)^2$ の定数倍でよい。$z^3$ と相殺できるのは $r^2F_1(y,0)$ だけであるから
+$3\beta=2m$ となり、$H=P_3(U)+\ell(a,B,d)$ で $\ell$ は非零一次形式である。
+対称部分への $\mathrm{SL}_2$ の合同変換は $U$ を保ち、
+二元二次形式の階数により $\ell$ を $B$ または $d$ の非零定数倍にできる。
+いずれも定理\ref{th:unipotent-linear}に反する。
+
+\smallskip\noindent\textbf{三重点の制限。}
+点中心が三重点なら、命題\ref{prop:cubic-triple-monodromy}の証明のうち
+モノドロミーを用いる前の表示
+\[
+             H=\sigma a+B(\kappa d^2+\lambda U+\mu d+\xi)+P(U,d)
+\]
+は直線型でも成り立つ。実際、そこまでは命題\ref{prop:cubic-at-point}と
+無限遠での微分評価しか使っていない。
+定理\ref{th:unipotent-linear}により $\sigma\ne0$ であり、同じ微分評価から
+$m\ge3\alpha$、$\kappa=0$ で、三本の $(1,1)$ 曲線の場合に限られる。
+\end{proof}

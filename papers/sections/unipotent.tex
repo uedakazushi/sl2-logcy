@@ -1,0 +1,124 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{両側から作用する加法群とその不変函数}
+\label{subsec:unipotent}
+行と列の操作を同時に行う次の作用を考える。
+前小節の記号で
+\[
+ \begin{pmatrix}1&t\\0&1\end{pmatrix}
+ \begin{pmatrix}a&b\\c&d\end{pmatrix}
+ \begin{pmatrix}1&0\\t&1\end{pmatrix},
+ \qquad
+ \partial B=d,\quad \partial a=2B,\quad \partial U=\partial d=0
+\]
+とする。これは右から定数行列を掛ける座標変換でユニポテント部分群の共役作用になる。
+その軌道上で一次以下の函数はちょうど
+\begin{equation}\label{eq:unipotent-linear}
+                   H=B L(U,d)+P(U,d),\qquad L,P\in\C[U,d]
+\end{equation}
+である。実際、$d$ を可逆にすれば $B$ が軌道の座標である。
+分母に $d$ が残れば、分子は $d=0$ で $B^2=U^2/4-1$ の両方の枝で消える。
+これは $B$ に関して一次以下の分子が $d$ で割れることを意味する。
+特に核は $\C[U,d]$ である。
+
+\begin{proposition}\label{prop:unipotent-invariant}
+非定数の $P\in\C[U,d]$ に対して $\delta(P)>0$ である。
+\end{proposition}
+\begin{proof}
+まず $\partial f\ne0$ である。実際、そうでなければ定理\ref{th:relative-quadric}および
+定理\ref{th:relative-cubic}の証明の $\partial(R)\subset fR$ により
+$E$ から中心への一般の直線が保たれる。
+その上で $d$ は補題\ref{lem:orbit-invariant}により非定数なので、
+作用は各点を固定することになる。これは $\partial B=d$ に反する。
+従って定理\ref{th:quadric-moving-lnd}、\ref{th:cubic-degree}から
+$\deg_\partial f\ge3$ である。
+$\delta(g)<0$ なる正則函数は $f$ で割れるから、
+非零の $g\in\ker\partial^3$ は $\delta(g)\ge0$ を満たす。
+またこのような $g$ が非定数なら $E$ への制限も非定数である。
+
+$\delta(P)=0$ となる非定数の $P$ を全次数最小に選び $H=P$ と置く。
+すると $H\in R$ で、$A=H|_S$ も中心上で非定数である。
+全ての $H-\tau$ は $\C[U,d]$ で既約である。
+実際、因子は全て $\delta\ge0$ で総和は零だから $R$ に属する。
+従って非自明な分解はより小次数の反例を与える。
+一般の平面曲線 $P(U,d)=\tau$ は整で、一般滑らか性から滑らかである。
+しかも $E$ から中心への直線上で $H$ は一定、$d$ は非定数なので、
+この曲線は $\A^1$ から支配される。従って滑らかな完備化は種数零で
+無限遠の点は一つである。
+
+$k=\C(H)$ 上でもこの曲線はアフィン直線である。実際、幾何的一般ファイバーにも
+同じ議論が使え（可約なら因子を有限拡大上から特殊化できる）、
+完備化の無限遠の唯一の点は $k$ 有理である。座標を $z$ とし
+$d=D(z),\ U=U(z)$ と書く。$d$ は非定数であり
+$r=\deg D=\deg_U P$ は $d$ への射影の次数である。
+$P(U,0)$ が定数なら $D$ に根がないので、$P(U,0)$ は非定数である。
+従って $D$ の根は単純で、そこでは $U\ne\pm2$ である。
+平面の体積形式を $dH$ で割った相対一形式は滑らかな一般ファイバー上で
+消えない正則形式だから $k^*dz$ に属する。ゆえに
+\[
+   \mathcal A=k[z,B,a]/(D(z)a-B^2+U(z)^2/4-1),\qquad
+   \Omega\doteq dH\wedge dz\wedge dB/D(z).
+\]
+$r\ge2$ なら $\delta(d)>0$ なので補題\ref{lem:cubic-line-three}に反する。
+$r=1$ なら $P=p(d)U+q(d)$ で、$p$ の根は $d$ の像に入らないから $p$ は非零定数である。
+第二列の $(q(d)-q(0))/(p d)$ 倍を第一列に加える自己同型で
+$P$ は新しい $U$ の一次式になる。これは定理\ref{th:orbit-two-constant}に反する。
+\end{proof}
+
+\begin{lemma}\label{lem:unipotent-slope}
+式\eqref{eq:unipotent-linear}の $H$ が $R\setminus\C$ に属すると仮定する。
+$H-\tau$ は全ての $\tau\in\C$ に対して $\C[G]$ の素元である。
+$A=H|_S$ には定理\ref{th:minimal-quadric-normal}、一般の切断には
+系\ref{cor:minimal-open}と命題\ref{prop:centre-sections}の結論が成り立つ。
+さらに次の二つの可能性しかない。
+\begin{enumerate}
+\item $0\ne L\in\C[d]$ で、$A$ は直線型である。
+\item $L=\lambda(U-Q(d))$、$\lambda\in\C^*,\ Q\in\C[d]$ で、$A$ は乗法群型である。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+前命題から $L\ne0$ であり、同証明から $H$ の $E$ への制限は非定数である。
+$\deg_\partial(H-\tau)=1$ なので、非自明に分解すれば非定数の不変因子があり、
+その $\delta$ は正である。残りの因子の $\delta$ も非負なので矛盾する。
+$\C[G]$ は一意分解整域なので素元性が従う。
+
+\smallskip\noindent\textbf{最小次数の議論の適用。}
+$\nu=\deg_\partial$ として $c_\nu=\mu_\nu=1$ と取れる。
+実際、前命題より最小次数は一であり、$d\ne0$ 上で
+$\Omega\doteq (\mathrm d d/d)\wedge dU\wedge dB$ だから、
+標数 $\ell$ での Cartier 作用素の出力は
+$\ell\deg_B F'\le\deg_B F-(\ell-1)$ を満たす。
+ここで $B$ に関する次数は $\C[d^{\pm1},U,B]$ で測る。
+標準次数が有界な出力で $\deg_B F'=0$ を課す条件も、$a$ を行列式から消去し
+$d$ の冪を掛けて有限行列で書ける。
+従って命題\ref{prop:cone-cartier}の冒頭の還元と同じく、
+標準次数が $O(\ell)$、軌道次数が $\ell+O(1)$ 以下の入力の出力は、
+修正の両側で正則な係数なら定数である。
+これが定理\ref{th:minimal-quadric-normal}と補題\ref{lem:affine-count}の
+次数に関する唯一の評価である。$A$ の非定数性は既に分かっている。
+従って定理\ref{th:minimal-fibres}、系\ref{cor:minimal-open}と
+命題\ref{prop:centre-sections}の証明も適用できる。
+特に中心との交点数 $N$ に対し、$H^2(V)$ に原始 $N$ 乗根の固有値が現れる。
+実際、補題\ref{lem:cubic-infty-cycle}の証明で、直線型でも
+$A=P_0(Y)$ なら除く成分数は $\deg P_0<N$ であり、
+これらの置換表現にはその固有値が現れない。
+
+\smallskip\noindent\textbf{係数の微分。}
+$H,d$ を固定して微分すると
+\[
+ \Omega\doteq dH\wedge\frac{\mathrm d d}{d}\wedge\frac{dU}{L},\qquad
+                 \delta(\partial_U g)\le\delta(g)-\delta(L)
+\]
+である。実際、$dH\wedge(\mathrm d d/d)\wedge dg$ の位数は
+$-\delta(g)-1$ 以上である。従って $L_U\ne0$ なら
+$\delta(L_U)\le0$ で、前命題より $L_U$ は定数となる。
+
+一般の切断 $V$ で $dL\ne0$ の部分は、$L\in\C[d]$ のとき
+有限個の点を除いた直線とアフィン直線の積、
+$L_U\ne0$ のとき $d,L$ を座標とする二次元トーラスである。
+補集合は交わらない有限本の閉じたアフィン直線である。
+実際、$d=0$ 上では双曲線 $B^2-U^2/4=-1$ 上の $H$ の一般値の逆像ごとに
+$a$ が自由である。$d\ne0,\ L=0$ 上では $P(U,d)=\tau$ の各解ごとに $B$ が自由である。
+$L$ の各成分で $P$ が定数となることは $H-\tau$ の素元性から除かれる。
+ゆえに Gysin 列で $H^2(V)$ から開部分の $H^2$ への写像は全射で、
+核は因子類で生成される。系\ref{cor:minimal-open}により主張が従う。
+\end{proof}

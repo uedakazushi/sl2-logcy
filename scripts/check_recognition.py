@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.69).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.70).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -30,6 +30,7 @@
 24. Cone weights, edge exponents, reversed polynomials and the last two rank-six cases.
 25. Rank five: endpoint weights, two scaling exponents, slope bounds and Gram identity.
 26. Two Cartier coefficients for minimal sections and point counts of cubics.
+27. Two-sided action, cubic double point and unequal exchange degrees.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -1894,7 +1895,49 @@ def check_minimal_log():
     print("Minimal sections: Cartier coefficients and cubic point counts", count)
 
 
+def check_unipotent_and_cubic():
+    """Symbolic identities and finite samples, not the geometric arguments."""
+    a, b, c, d, t, h, delta, lam, kappa, p = symbols("a b c d t h delta lam kappa p")
+    u, z = c-b, (b+c)/2
+    assert expand((a+2*t*z+d*t**2)*d-(b+t*d)*(c+t*d)-(a*d-b*c)) == 0
+    T = u+delta
+    J = z*T-kappa*d**2+lam*d/2
+    H = a*T**2-2*kappa*z*T*d+kappa**2*d**3+lam*(z*T-kappa*d**2)+p+lam**2*d/4
+    assert expand(d*(H-p)-J**2-T**2*(1-u**2/4)-(a*d-b*c-1)*T**2) == 0
+    x, y, q = symbols("x y q")
+    for sign in (-1, 1):
+        # The degree-two case has a second distinguished finite value.
+        F = ((h+sign*lam*(x+q)*x/2)**2-lam**2*x**2*((x+q)**2/4-1))
+        assert Poly(F, x).degree() == 2
+        assert expand(Poly(F, x).LC()-sign*lam*(h+sign*lam)) == 0
+    for degree, s, r in product(range(2, 19), range(1, 15), range(1, 9)):
+        for e in range(1, degree*s):
+            if e*e*r > degree*s*(e*r-1):
+                assert r == 1 and e in (1, degree*s-1)
+    for m, n in product(range(1, 10), range(1, 70)):
+        for j in range(m*n+1):
+            # Two different residues after dividing by d^m.
+            assert 2*(j+n//2) <= (2*m+1)*n
+    for r, ell in product(range(4, 13), range(2, 13)):
+        for direction in (1, -1):
+            poles = (0, -1, 0, 1) if ell == 2 and direction == -1 else (1, 2, -1, -2)
+            i, prev, cur = (1, 0, 0) if direction == 1 else (0, 0, 0)
+            for _ in range(22):
+                nxt = max(0, (ell if i % 2 else r)*cur+poles[i % 4])-prev
+                prev, cur, i = cur, nxt, i+direction
+                if abs(i) >= 3 and i % 2:
+                    assert ell*cur > 4
+    for L, m in product(range(3, 150), range(3, 30)):
+        minimum = Fraction(6*L*(L+1), 2*L+1)-Fraction(1, m)
+        assert minimum > 3*L
+        if L >= 5 or m >= 4:
+            assert minimum > 3*L+1
+        assert Fraction(7*L*(L+1), 2*L+1) > 3*L+1+Fraction(1, m)
+    print("Unipotent and cubic identities, exchange and degree samples OK")
+
+
 if __name__ == "__main__":
+    check_unipotent_and_cubic()
     check_minimal_log()
     check_five()
     check_minimal_and_rank()

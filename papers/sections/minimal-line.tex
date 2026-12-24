@@ -1,0 +1,130 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{一般切断上での分母と極の降下}
+\label{subsec:cubic-line-linear}
+定理\ref{th:two-modification-bound}の両模型のいずれかと $G$ の同型を仮定する。
+標準三次の最後の場合を扱う前に、次数を固定せずに使える二つの補題を示す。
+行列を
+$\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ と書き、
+\[
+           U=c-b,\qquad B=(b+c)/2,\qquad
+           ad=B^2-U^2/4+1
+\]
+と置く。この小節では行列成分 $d$ と区別するため、極の位数を
+$\delta(g)=-\ord_S(g)$ と書く。
+$H\in R$ で $H|_S$ が非定数のものを取り、$k=\C(H)$、
+$\mathcal A=\C[G]\otimes_{\C[H]}k$ とする。
+$H|_S$ は非定数なので $k^*$ 上で $\delta=0$ である。
+また $g\in\mathcal A$ が $\delta(g)<0$ を満たせば、命題\ref{prop:six-exchange}の
+証明と同じく $f$ が $g$ を $\mathcal A$ で割る。
+
+\begin{lemma}\label{lem:cubic-line-six}
+$H|_S=P_0(Y)$、$b_0=\deg P_0\ge1$ であり、$f=0$ は一般切断上で
+$N>b_0$ 本の直線の非交和で、無限遠モノドロミーは長さ $N$ の巡回置換とする。
+$F\in k[z]$ を次数 $a_0\ge2$ の分離多項式とし、その根の無限遠モノドロミーが
+長さ $a_0$ の巡回置換ではないとする。
+次の表示は存在しない。
+\[
+ \mathcal A=k[x,y,z]/(xy-F(z)),\qquad
+ \Omega\doteq dH\wedge d\log x\wedge dz,\qquad
+ \max(\delta(x),\delta(y))>0 .
+\]
+体積形式の等式では $k^*$ 倍を許す。
+\end{lemma}
+\begin{proof}
+\smallskip\noindent\textbf{三変数の極。}
+$x,y$ は交換できる。体積形式の表示は符号を除き保たれるからである。
+$q=\delta(x)>0$ として、まず $\delta(y)>0$ を示す。
+実際、$\delta(y)<0$ なら $f$ が $y$ を割る。
+$y$ は既約元である。$y$ を可逆にした環は $k[y^{\pm1},z]$ なので、
+$y$ の因子は全て $k^*$ 倍を除き $y$ の非負整数冪だからである。
+従って零点集合は $f$ と同じになるが、根で標識される直線の置換が
+一つの巡回置換ではないことに反する。
+
+$\delta(y)=0$ で $y$ の剰余が $k$ 上代数的なら、最小多項式 $M$ の次数は
+$b_0$ 以下であり、$f$ が $M(y)$ を割る。
+実際、$\C(S)=\C(Y)(w)$ 内での $k$ の相対代数閉包は $\C(Y)$ である。
+しかし $M(0)\ne0$ より、$M(y)=0$ は幾何的に高々 $b_0$ 本の直線である。
+これは $N>b_0$ に反する。
+剰余が超越的なら $h=\delta(z)>0,\ a_0h=q$ で $x,z$ の初項は $k$ 上代数独立である。
+すると標準形
+\[
+         x^i z^j,\quad y^l z^j\qquad(i,j\ge0,\ l>0)
+\]
+の初項は、$y$ の初項に $z^{a_0}/x$ の初項の定数倍を代入すれば
+相異なる Laurent 単項式となる。どの非零元も $\delta$ が非負となり、
+$\delta(f)=-1$ に矛盾する。
+これで $h>0,\ 0<q<a_0h$ であり、同じ標準形の議論により
+$x,z$ の初項は $k$ 上代数従属である。
+
+\smallskip\noindent\textbf{極を下げる交換。}
+同じ $F$ で上の表示を与える生成元のうち $h$ が最小のものを取る。
+$g=\gcd(q,h),\ e=q/g,\ s=h/g$ とし、$z^e/x^s$ の剰余を $c_0$ と書く。
+これは $k$ 上代数的である。実際、初項の斉次関係式の各項の比は
+$c_0$ の整数冪である。$c_0$ の最小多項式を $M$、その次数を $r$ とする。
+$x,z$ の初項の関係式のイデアルは
+\[
+                       x^{sr} M(z^e/x^s)
+\]
+で生成される。実際、トーラス上で $z^e/x^s$ は原始単項式なので
+もう一つの単項式と合わせて座標に取れる。
+従ってこの式は既約であり、両初項の生成する体の超越次数は一である。
+
+$x^n f=D(x,z)\in k[x,z]$ となる最小の $n\ge0$ を取る。
+$n>0$ なら $D(0,z)$ は非零で $F(z)^n$ で割れる。
+実際、$f$ の標準形に $y=F(z)/x$ を代入し、$x^{-n}$ の係数を取ればよい。
+$D$ の重み $(q,h)$ の最高次数を $W$ とすれば $W\ge a_0nh$ である。
+最高部での上記の関係式の重複度を $K$ とする。
+$H,x$ を固定する偏微分は $\delta(\partial_z D)\le\delta(D)$ を満たす。
+これは $dH\wedge d\log x\wedge dD$ と $\Omega$ を比較すればよい。
+関係式の $z$ 偏微分は初項で消えないから、$K$ 回微分すると
+最高部の評価は零でなくなる。従って
+\[
+ nq>nq-1=\delta(D)\ge W-Kh
+       \ge W(1-1/(er))\ge a_0nh(1-1/(er)).
+\]
+特に $n>0$ である。
+$r\ge2$ なら
+$e<a_0s<e+e/(er-1)\le e+1$ となり矛盾する。よって $c_0\in k^*$ である。
+
+$e=1$ なら $z'=z-c_0x^s,\ y'=F(z')/x$ と置ける。
+$y'-y$ は $x,z$ の多項式であり、この変換は可逆である。
+$H$ に依存する係数の微分は $dH$ との外積で消えるので体積形式の表示も保たれる。
+従って $\delta(z')<h$ となり矛盾する。
+$e\ge2$ なら
+\[
+              e<a_0s<e+1+1/(e-1)\le e+2 .
+\]
+よって $a_0s=e+1$ であり $\delta(y)=a_0h-q=g$ となる。
+$xy=F(z)$ と $z^e/x^s$ の剰余から $z/y^s$ の剰余は $k^*$ に属する。
+そこで $x,y$ を交換すれば $e=1$ の場合と同様に $h$ を下げられる。
+これも矛盾である。
+\end{proof}
+
+\begin{lemma}\label{lem:cubic-line-three}
+$D\in k[z]$ を次数 $r\ge2$ の分離多項式とし、$R(z,v)\in k[z,v]$ は $D$ の各根 $\beta$ で
+$R(\beta,v)$ が相異なる二根を持つ二次式になるとする。
+次の表示は存在しない。
+\[
+    \mathcal A=k[z,v,w]/(D(z)w-R(z,v)),\qquad
+    \Omega\doteq \frac{dH\wedge dz\wedge dv}{D(z)},\qquad
+    \delta(D(z))>0 .
+\]
+ここでも $k^*$ 倍を許す。
+\end{lemma}
+\begin{proof}
+$h=\delta(z)>0$ とすれば $\delta(D(z))=rh$ である。
+$H,z$ を固定し、$dH\wedge dz\wedge dg$ と $\Omega$ を比較すると
+$\delta(\partial_v g)\le\delta(g)-(r-1)h$ を得る。
+$f=N(z,v)/D(z)^l$、$N\in k[z,v]$ と最小の $l\ge0$ で書く。
+$l>0$ なら分離性より、ある根 $\beta$ で $N(\beta,v)$ が零多項式でない。
+$w=R/D$ を代入して $D^l f$ を $z=\beta$ で見ると
+$N(\beta,v)$ は $R(\beta,v)^l$ の倍数となる。
+実際、$f$ を $w$ の多項式に書き、$D^l$ を掛けて $z-\beta$ の零次係数を取る。
+$w$ の指数 $i\ge l$ の項から来る係数には $R^i$ の
+$z-\beta$ に関する $i-l$ 次以下の係数だけが現れ、
+そのそれぞれは $R(\beta,v)^l$ で割れる。
+従って $n=\deg_v N\ge2l$ である。
+$v$ に関して $n$ 回微分して得る非零の $z$ の多項式は $\delta$ が非負であり、
+$rhl-1=\delta(N)\ge(r-1)hn\ge 2(r-1)hl$ に矛盾する。
+\end{proof}
+

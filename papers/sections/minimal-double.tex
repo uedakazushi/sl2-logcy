@@ -1,0 +1,164 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{直線型の四次二重平面と重み付きの微分}
+\label{subsec:line-double}
+直線型では定理\ref{th:minimal-log}の非消滅が使えない。
+ここでは $S$ の留数に現れる有理微分の極を調べ、さらに尖点の近くでは
+楕円曲線または有理三次曲線上の零点の重複度で微分の回数を抑える。
+
+\begin{lemma}\label{lem:line-weierstrass}
+$k=\C(H)$ とし、$G$ の一般切断の環が
+\[
+ k[d,U,J]/(J^2-F(U,d;H)),\qquad
+ \Omega\doteq dH\wedge\frac{\mathrm d d\wedge dU}{J}
+\]
+で与えられるとする。$F$ の全次数は四で、四次部は $c dU^3$（$c\ne0$）とする。
+$\nu=\ord_S$ とし、$H|_S$ は非定数、$q=-\nu d>0,\ \nu(U/d)>0$ とする。
+このとき $F$ における $d^3$ と $d^2U$ の係数はともに零である。
+\end{lemma}
+\begin{proof}
+$x=U/d,\ t=1/d,\ j=J/d^2,\ b=\nu x$ と置き、
+\[
+ j^2=G_0(x,t):=t^4 F(x/t,1/t;H)
+     =c x^3+t(A+B x+O(x^2))+O(t^2)
+\]
+と書く。$A,B$ が同時には消えないと仮定する。
+$H,t$ を固定する導分
+\[
+             D x=j,\qquad D j=\tfrac12 (G_0)_x
+\]
+を取る。$\Omega\doteq dH\wedge dt\wedge dx/(tj)$ より
+$dH\wedge(dt/t)\wedge dg\doteq(Dg)\Omega$ である。
+左辺は $S$ で位数 $\nu g-1$ 以上、$\Omega$ は単純極なので
+\begin{equation}\label{eq:line-derivative}
+                            \nu(Dg)\ge\nu g
+\end{equation}
+を得る。
+
+$A\ne0$ なら $a=6$、$A=0,\ B\ne0$ なら $a=4$ とし、
+\[
+             \lambda=\min(b/2,q/a),\qquad s=q/\lambda\ge a
+\]
+と置く。$x,j,t$ に重み $2,3,s$ を付ける。$G_0$ の最低重みは六であり、
+$\nu x\ge2\lambda,\ \nu j\ge3\lambda$ である。
+その重み六の部分で $t=1$ とした式を $G_6(X)$ と書くと、順に
+\[
+  cX^3\quad(s>a),\qquad
+  cX^3+A\quad(s=a=6),\qquad cX^3+BX\quad(s=a=4)
+\]
+となる。$t^{1/(12q)}$ を添加して付値を延長し、
+$x/t^{2/s},j/t^{3/s}$ の剰余を $X_0,Y_0$ とすると、これは
+$Y^2=G_6(X)$ の滑らかな点である。実際、最初の場合は $b=2\lambda$ なので
+$X_0\ne0$ であり、他の場合は三次式が重根を持たない。
+
+一方、$\nu f=1$ なる例外面の方程式を $J$ について一次以下に書く。
+$d,U,J$ に重み $1,1,2$ を付けたときの最高次数を $M$ とする。
+$g=t^M f$ は $x,j,t$ の多項式であり、$t=0$ で恒等的に零ではない。
+重み $(2,3,s)$ での最低重みを $W$ とすれば、$t$ を含まない項により
+$W\le2M$ である。最低部を $t=1$ として三次曲線に制限すると
+零でない函数 $\phi$ となる。同重みで $x,j$ の指数を指定すれば $t$ の指数が決まり、
+$Y$ について一次以下だからである。無限遠の一点で $X,Y$ はそれぞれ二位、
+三位の極を持つので、正規化上で $\phi$ の極の次数は高々 $W$ である。
+
+従って $(X_0,Y_0)$ での消滅位数 $l$ は $W$ 以下である。
+$D$ は重みを少なくとも一上げ、重みをちょうど一上げる部分は $t=1$ で
+\[
+                 Y\partial_X+\tfrac12 G_6'(X)\partial_Y
+\]
+を与える。これは当該点で消えない。従って $D^l g$ の重み $W+l$ の項は
+剰余で消えず、式\eqref{eq:line-derivative}より
+\[
+          Mq+1=\nu g\le \nu(D^l g)=\lambda(W+l)
+                   \le4M\lambda\le Mq .
+\]
+これは矛盾である。
+\end{proof}
+
+\begin{proposition}\label{prop:line-double}
+直線型の標準三次で、命題\ref{prop:cubic-triple-monodromy}の第二の表示
+$H=\sigma a+B(\lambda U+\mu d+\xi)+P(U,d)$、
+$\sigma\ne0$ が三重点の計算から生じることはない。
+\end{proposition}
+\begin{proof}
+命題\ref{prop:cubic-triple-monodromy}の証明で $\sigma\ne0$ のとき
+$\nu(U/d)\ge0$ を得るところまでと、命題\ref{prop:cubic-double-norm}冒頭の
+$J^2=F$ への変換は直線型でも成り立つ。$F_4$ は $d$ をちょうど一重に含む。
+同じ記号で $x=U/d$ とし、その剰余が定数なら $U$ からその定数倍の $d$ を引き、
+$F$ を書き替えておく。$F(U,0;H)=U^2/4-1$ は保たれる。
+$h=-\nu U,\ q=-\nu d,\ b=\nu x=q-h$ とする。
+一次形式の極の条件から $0<h\le q$ である。
+
+\smallskip\noindent\textbf{重根の型。}
+$b=0$ なら $x$ の剰余は非定数で、命題\ref{prop:cubic-double-norm}の
+外積とノルムの議論がそのまま矛盾を与える。従って $b>0$ である。
+同命題と同様に $j=J/d^2,\ t=1/d$ とすれば、
+$\nu j\ge b$ かつ $\nu(\partial_x(t^4F(x/t,1/t;H)))\ge\nu j$ である。
+後者は補題\ref{lem:line-weierstrass}の導分による
+$\nu(Dj)\ge\nu j$ の計算でも分かる。従って $F_4(x,1)$ は原点で二重以上の根を持つ。
+
+二重根なら $b<q$ なので $\nu j=b$、同じノルムの議論から $q>2h$ である。
+$j^2=t^4 F$ の右辺に $t$ の定数倍の項があれば $q<2b$ に反するので、
+$j/x$ は剰余が非零定数である。ゆえに
+\[
+              \Omega\doteq (x/j)\,dH\wedge d\log t\wedge d\log x
+\]
+の $S$ 上の留数は、$A=H|_S$ と $R_0=(x^q/t^b)|_S$ を用いて
+$dA\wedge d\log R_0$ の非零定数倍となる。
+ところが $A=P_0(Y)$ で、留数は $dY\wedge dw$ の非零定数倍である。
+従って $Y$ を固定すると有理函数 $R_0$ の対数微分が $dw$ の非零定数倍になる。
+前者は高々単純極、後者は無限遠で二重極を持つから不可能である。
+
+\smallskip\noindent\textbf{三重根。}
+残る $F_4=c d U^3$ では補題\ref{lem:line-weierstrass}より
+\[
+        J^2=Dd^2+L(U)d+U^2/4-1,\qquad
+        D\in\C,\quad L(U)=H+L_0(U),\quad\deg L_0=3
+\]
+である。$D=0$ なら $L(U)$ の三根では $U^2/4-1\ne0$ なので
+補題\ref{lem:cubic-line-three}を $z=U,\ v=J,\ w=d$ に適用できる。
+実際、体積形式は $dH\wedge dU\wedge dJ/L(U)$ の非零定数倍である。
+$D\ne0$ なら $X_\pm=J\pm(\sqrt D\,d+L(U)/(2\sqrt D))$ により
+\[
+       X_+ X_-=U^2/4-1-L(U)^2/(4D),\qquad
+       \Omega\doteq dH\wedge d\log X_+\wedge dU .
+\]
+右辺は $U$ の六次式なので少なくとも一方の因子が極を持つ。
+六根は双曲線 $v^2=U^2/4-1$ 上の函数
+$-L_0(U)+2\sqrt D\,v$ の一般ファイバーに対応し、
+両端で三位の極を持つから無限遠で三根ずつ置換される。
+従って補題\ref{lem:cubic-line-six}に反する。
+\end{proof}
+
+\begin{theorem}\label{th:no-cubic}
+定理\ref{th:two-modification-bound}の両模型で、周囲が $G$ と同型であれば、
+どの同型のもとでも修正前の環 $R$ の全ての非定数元は標準次数四以上である。
+\end{theorem}
+\begin{proof}
+定理\ref{th:orbit-two-constant}より標準次数は三以上である。
+三次なら定理\ref{th:cubic-line-only}から直線型に限られる。
+命題\ref{prop:cubic-line-centre}から無限遠での中心は点であり、
+命題\ref{prop:cubic-at-point}よりそこでの重複度は二か三である。
+二重点は命題\ref{prop:cubic-line-a8}に反する。
+三重点では命題\ref{prop:cubic-line-centre}で $\sigma\ne0$ となり、
+命題\ref{prop:line-double}に反する。
+\end{proof}
+
+\begin{corollary}\label{cor:no-cubic-degree}
+例外面の素方程式の標準次数を $D$、行列成分の極の最大位数を $m$ とする。
+$B_p\simeq G$ の場合、$L=M-1$ として
+\[
+             D+1/m\ge\frac{6L(L+1)}{2L+1},\qquad D\ge3L+1.
+\]
+$L\ge5$ または $m\ge4$ なら $D\ge3L+2$ である。
+$B_p$ で $D=3L+1$ のときも、$Y_h$ で $D=7$ のときも、
+修正前の環の最小標準次数 $\mu$ はちょうど四である。
+\end{corollary}
+\begin{proof}
+両模型で $m\ge3$ である。中心が曲線なら系\ref{cor:conic-three}の証明と
+定理\ref{th:cone-curve}を使う。一点なら $a$ だけが最大の極を持つようにでき、
+$ad=bc+1$ と全成分の極の正値性から $m+1\le2(m-1)$ となる。
+$B_p$ では式\eqref{eq:cartier-bound}に $\mu\ge4$ を代入する。
+右辺は $3L+3/2-3/(2(2L+1))$ 以上なので丸めればよい。
+さらに $\mu\ge5$ なら $7L(L+1)/(2L+1)>3L+1+1/3$ となる。
+$Y_h$ では命題\ref{prop:cone-cartier}より
+$D=7$ なら $\mu+2\le(14/15)(7+1/3)<7$ である。
+\end{proof}

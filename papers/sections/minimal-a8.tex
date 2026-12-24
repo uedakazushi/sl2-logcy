@@ -1,0 +1,100 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{直線型三次の二重点と反復微分}
+\label{subsec:cubic-a8-differentiation}
+\begin{proposition}\label{prop:cubic-line-a8}
+命題\ref{prop:cubic-at-point}の仮定で $H|_S$ が
+定理\ref{th:minimal-quadric-normal}の第一の場合なら、
+無限遠の中心 $p$ は二重点ではない。
+\end{proposition}
+\begin{proof}
+二重点と仮定する。命題\ref{prop:cubic-a8-monodromy}の証明のうち
+$H$ の表示と $J$ の方程式までは、第二の場合という仮定を使わない。
+同じ記号で
+\[
+ \begin{gathered}
+ T=U+\delta,\quad K(d)=-\kappa d^2+\lambda d/2,\quad J=BT+K(d),\\
+ J^2+\xi d^2+(P(T)-H)d+R(T)=0,\qquad
+ R(T)=T^2(1-(T-\delta)^2/4),\qquad \deg P=3,\quad\kappa\ne0
+ \end{gathered}
+\]
+を得る。$T\ne0$ では $H,T,d,J$ とこの一関係で $G$ が記述される。
+実際、$B=(J-K(d))/T$ であり、$H$ の式の $a$ の係数は $T^2$ である。
+
+$\xi\ne0$ なら、一般の $V=(H=\tau)$ で $T\ne0$ の部分は
+\[
+ X_1X_2=(P(T)-\tau)^2-4\xi R(T)
+\]
+の形となる。右辺は相異なる六つの非零の根を持つ。
+実際、無限遠における二枝 $P(T)\pm2\sqrt{\xi R(T)}$ はともに三位の極を持ち、
+一般の大きな値の逆像は二枝で相異なる。
+さらに $X_1\ne0$ とした開部分は二次元トーラスであり、
+$T\ne0$ 内での補集合は六本の交わらないアフィン直線である。
+$V$ 内の $T=0$ も同命題の証明の通り三本の交わらないアフィン直線である。
+Gysin 列を二度使うと $H^2(V,\Q)$ はトーラスの二次コホモロジー
+$\Q(-2)$ に全射し、系\ref{cor:minimal-open}に反する。
+
+\smallskip\noindent\textbf{函数体での微分。}
+以下 $\xi=0$ とする。$\nu=\ord_S$ と置くと、
+$H|_S$ は非定数であり、一次形式 $T-\delta$ は極を持つので $h=-\nu T>0$ である。
+函数体は $H,T,J$ を独立変数とする有理函数体で、
+\[
+ d=\frac{J^2+R(T)}{H-P(T)},\qquad
+ \Omega\doteq \frac{\mathrm d d\wedge\mathrm d B\wedge\mathrm d T}{d}
+      \doteq\frac{\mathrm d H\wedge\mathrm d T\wedge\mathrm d J}{T(H-P(T))}.
+\]
+$H,T$ を固定する偏微分を $\partial_J$ と書く。
+任意の有理函数 $g$ について
+\[
+             \nu(\partial_J g)\ \ge\ \nu g+3h
+\]
+である。実際、$\mathrm d H\wedge\mathrm d T\wedge\mathrm d g$ の位数は
+$\nu g-h-1$ 以上である。一方、この外積は
+$\partial_J g\cdot T(H-P(T))\Omega$ の非零定数倍であり、
+$\nu\Omega=-1,\ \nu(H-P(T))=-3h$ だからである。
+
+\smallskip\noindent\textbf{分母と $d$ の次数。}
+例外面の方程式 $f$ は $G$ で正則かつ $\nu f=1$ である。
+$T\ne0$ 上の表示を使い
+\[
+        T^n f=A(T,d,H)+J C(T,d,H),\qquad A,C\in\C[T,d,H]
+\]
+となる最小の非負整数 $n$ を取る。
+右辺を $\C(T,H)[J]$ の元としての次数
+\[
+                 l=\max\{2\deg_d A,\ 2\deg_d C+1\}
+\]
+で測る。実際、$d$ は $J$ の二次式で偶奇が異なるから相殺はない。
+$e=\lfloor l/2\rfloor$ とすれば、$J^l$ の係数は
+非零の多項式 $a(T,H)$ を $(H-P(T))^e$ で割ったものである。
+$H|_S$ が非定数だから $\nu a(T,H)=-h\deg_T a\le0$ である。
+従って $l$ 回微分すると
+\[
+        1-nh+3hl\ \le\ \nu(\partial_J^l(T^n f))\ \le\ 3he,
+        \qquad n>3\lceil l/2\rceil .
+\]
+
+\smallskip\noindent\textbf{零ファイバーでのノルム。}
+特に $n>0$ で、$A,C$ は同時には $T$ で割れない。
+\[
+          M=A^2-\big((H-P(T))d-R(T)\big)C^2
+\]
+とすると、$M(0,d,H)\ne0$ である。
+実際、$(H-P(0))d$ は $\C(d,H)$ で平方ではない。
+一方、$G$ 上では $M=T^n f(A-JC)$ なので $T^n$ で割れる。
+$d\ne0$ での座標 $T,d,B$ を使うと
+\[
+ \begin{aligned}
+ Q(d)&=P(0)+K(d)^2/d,\\
+ H-Q(d)&=T\big(P'(0)+2K(d)B/d\big)+O(T^2).
+ \end{aligned}
+\]
+括弧内は $\C(d)$ 上超越的だから、$M$ を $T,H-Q(d)$ の多項式として
+$\C(d)$ 上で展開するとき、最低全次数は代入後の $T$ の位数に等しい。
+従って $M(0,d,H)$ は $(H-Q(d))^n$ で割れる。
+この整除は $H$ についてモニックな式によるので $\C[d,H]$ で成り立つ。
+$\deg Q=3$ により
+\[
+              3n\le \deg_d M(0,d,H)\le l
+\]
+となり、反復微分による不等式と矛盾する。
+\end{proof}

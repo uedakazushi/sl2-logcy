@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-24 / v0.69　研究草稿
+2026-12-24 / v0.70　研究草稿
 
 [研究方針](00_research_plan.md)から再開する。[主原稿](papers/sl2-logcy.tex)と[研究ノート](01_research_notes.md)をこのリポジトリの main で管理する。
 
@@ -10,8 +10,9 @@
 
 - **[定理31.17で $E_6,E_7,E_8$ 型を排除した](papers/sections/exceptional-exclusion.tex)。** [両端での対数変形](papers/sections/exceptional-deformation.tex)と[有限非零値での接触次数](papers/sections/exceptional-contact.tex)により、根の周期の零と極の比較から良い還元に帰着する。零ファイバーの付値と体積形式から矛盾を得る。従って一般点上に分裂二次元トーラスが入らない輪型は $D_4$ 型だけである（定理1.6）。
 - **[系40.15で $D$ 型を全て分類した](papers/sections/collision-five.tex)。** [定理40.10](papers/sections/collision-gram.tex)で階数六以上、定理40.14で階数五を除き、[定理27.1](papers/sections/quartic.tex)の $D_4$ 型の五次元族に帰着した。同型は周囲に延長する。
-- **[定理48.288](papers/sections/minimal-exchange.tex)** で (P) の両模型について、周囲が $G$ と同型なら修正前の環の標準三次の函数は値のアフィン変換を除き高々一つで、二次曲面への制限は $P(Y)$ 型に限る。残るのは直線型の三次と最小次数四以上であり、(P) は未解決。
-- 証明の入口は[中心との交点と負指数](papers/sections/minimal-centre.tex)、[巡回被覆と三次の一意性](papers/sections/minimal-cyclic.tex)、[極の不等式](papers/sections/minimal-log.tex)、[無限遠の点とモノドロミー](papers/sections/minimal-point.tex)。三次は行列成分の標準次数を指す。
+- **[定理48.300・系48.301](papers/sections/minimal-double.tex)** により、$B_p$ または $Y_h$ が $G$ と同型なら、どの同型でも修正前の環の非定数元は標準次数四以上である。$B_p$ の例外面の標準次数は $D\ge3L+1$（$L=M-1$）。$L\ge5$ または最大極 $m\ge4$ なら $D\ge3L+2$。$B_p$ で $D=3L+1$、または $Y_h$ で $D=7$ なら最小標準次数はちょうど四。(P) は未解決。
+- **[定理48.295](papers/sections/unipotent-horizontal.tex)** で、非自明な線形加法群作用とその自己同型による共役の一般軌道上で一次以下の函数は、修正前の環では定数に限る。標準次数に制限はない。[両側からの作用の不変函数と係数の微分](papers/sections/unipotent.tex)、[零の上の二枝と補間](papers/sections/unipotent-vertical.tex)、異なる次数の交換を使う。行・列の作用にはさらに二次までの排除がある。
+- 証明の入口は[中心との交点と負指数](papers/sections/minimal-centre.tex)、[巡回被覆と三次の一意性](papers/sections/minimal-cyclic.tex)、[極の不等式](papers/sections/minimal-log.tex)、[無限遠の点とモノドロミー](papers/sections/minimal-point.tex)。[定理48.288](papers/sections/minimal-exchange.tex)の後、[一般切断の二表示](papers/sections/minimal-line.tex)、[曲線中心](papers/sections/minimal-line-centre.tex)、[二重点](papers/sections/minimal-a8.tex)、三重点の順に調べる。
 - **[定理48.265](papers/sections/minimal-sections.tex)・[定理48.268](papers/sections/minimal-fibres.tex)** は (P) の未決二模型に共通する。周囲が $G$ と同型なら、修正前の最小標準次数とその一つ上、または最小軌道次数の函数の二次曲面への制限は三形に限られ、修正前の滑らかな切断の二次コホモロジーは因子類で生成される。無条件の非同型判定は未了である。
 - [第15節](papers/sections/positive.tex)・[第16節](papers/sections/holes.tex)で、アフィン化との差は互いに交わらない滑らかなアフィン直線に限られ、差を持ち得るのは $A$ 型だけと示す。
 - [第17節](papers/sections/reducible.tex)で可約ファイバーがある全ての場合を扱う。二つなら可約値の比を反転で割ったものが完全不変量。一つなら平面内の $\mathbb C^*$ の埋め込みを用いて厳密性・同型・追加で除ける直線を判定する。抽象データからの実現には周囲の三次元多様体 $G_F$ が $G$ と同型という条件が残る。
@@ -54,7 +55,7 @@
 - [補題48.191・定理48.192](papers/sections/contact-bound.tex)で、共変な一円板の展開から最高次の曲線への接触が移らない場合に、最後の最高係数の無限遠での零を評価。$h=1,\ m\ge5$ で接触が移れば、$D$ によらず接触の大きな成分が一意に決まり、双次数の和は三以下。$D\le2L+1$ なら母線は除かれる。
 - $B_p$ の $D=2L+1$ では、[定理48.200](papers/sections/odd-exclusion.tex)で二円板を、[定理48.229](papers/sections/odd-projection.tex)で先行する非零の定数項を排除。[定理48.221](papers/sections/odd-leading.tex)の最高係数と[系48.223](papers/sections/short-polar.tex)による $h>1$ の四候補を、[切断の種数と終結式](papers/sections/odd-four.tex)、[二つの行比の差](papers/sections/odd-tangent.tex)、[重根と極の引き下げ](papers/sections/odd-simple.tex)で全て排除した。定理48.239–241により $h=1,\ N=L,\ 4\le m\le\min(8,L+2)$ で、もう一方の比は一次または二次から始まる。
 - **[定理48.244](papers/sections/odd-exact.tex)で $D=2L+1$ も排除した。** $B_p\simeq G$ なら全ての同型で $D\ge 2L+2=2M$ となる。命題48.242では第二行を固定して $c$ の負冪を使わずに $b$ の極を下げる。残る二次のグラフでは補題48.243の補助重みで矛盾を得る。
-- **[定理48.262](papers/sections/cartier-degree.tex)** で、$B_p\simeq G$ なら全ての同型で $D\ge2M+1$。一行または一列を固定する一般軌道上でも例外面の方程式の次数は $2M-1$ 以上。留数への Cartier 作用素と[定理48.179](papers/sections/cubic-orbit.tex)を使う。円板の数・先行する定数項によらず、[系48.258](papers/sections/even-disc.tex)の九通りも全て除かれる。
+- **[定理48.262](papers/sections/cartier-degree.tex)** で、$B_p\simeq G$ なら全ての同型で $D\ge2M+1$（標準次数は系48.301で強化）。一行または一列を固定する一般軌道上でも例外面の方程式の次数は $2M-1$ 以上。留数への Cartier 作用素と[定理48.179](papers/sections/cubic-orbit.tex)を使う。円板の数・先行する定数項によらず、[系48.258](papers/sections/even-disc.tex)の九通りも全て除かれる。
 - **[定理48.263](papers/sections/cartier-degree.tex)** でさらに $D$ は $M^{4/3}$ の正定数倍以上。$L=M-1$、行列成分の最大の極を $m$、修正前の環の非定数元の最小標準次数を $\mu$ とすると $D+1/m\ge(\mu+2)LM/(2L+1)$。最小次数の一般切断の負定値部分から $L-1\le b_2^-(2,\mu)$ を得る。右辺は射影完全交叉の負指数。いずれも草稿での必要条件で、全次数での非同型は未証明。
 - $Y_h\simeq G$ のとき、各行列成分の極の位数 $m$ は [切断の種数](papers/sections/cone-genus.tex)と[定理48.213の分岐計算](papers/sections/cone-polar.tex)から $2m\le(D-1)^2,\ 5m\le2D(D-1)$。さらに[定理48.218・系48.219](papers/sections/cone-curve.tex)より、無限遠の中心が曲線なら、最大位数を $m$ として $D\ge\max(13,3m+1)$。
 - 七次で最大位数が十三以上なら[命題48.214–217](papers/sections/cone-monomial.tex)から $m=14,16$ のみ。行列成分の非零一次結合は全て正の偶数位の極を持ち、初項は $v$ の冪の定数倍。十六位で分岐が一つのグラフに集中する五配置と、[研究ノート](01_research_notes.md)で接線が異なる三配置を除外。十三未満も含め七次全体の排除は未了。
@@ -132,4 +133,4 @@ check_five は第40節の階数五の数値候補、二種類の重みの式、$
 
 [例外型の付値の検算](scripts/check_etype_width.py)は Python 3 と SymPy を用い、系31.3の放物部分図形、各鎖の判別群の生成元と基本重みの整数係数を走査する。命題31.7の下界表と第一列の等号、注意31.14で使う三つの最大位数と逆行列の行ごとの評価を確認する。さらに単純鏡映で全根を列挙し、次数の比較に使う正根数・二次形式の恒等式・最小重みの寄与を照合する。対数変形・正規性・周期の接触次数はこの計算では検証していない。
 
-v0.69 では16本の検算を実行した。LuaLaTeX と BibTeX で562頁の PDF と SyncTeX を生成した。最終ログに未定義の参照・引用はなく、SyncTeX の圧縮データを検査した。検証環境では TeX Live の形式ファイルとキャッシュの場所を一時指定した。VS Code の画面操作、全証明の独立査読・形式検証、新規性の確定は未実施。
+v0.70 では16本の検算を実行した。両側からの作用、二重点の恒等式、交換の漸化式と次数評価の有限例を check_recognition.py に含めた。LuaLaTeX と BibTeX で576頁の PDF と SyncTeX を生成した。最終ログに未定義の参照・引用はなく、SyncTeX の圧縮データを検査した。検証環境では TeX Live の形式ファイルとキャッシュの場所を一時指定した。VS Code の画面操作、全証明の独立査読・形式検証、新規性の確定は未実施。
