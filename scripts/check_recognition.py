@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.60).
+"""Checks for the recognition section (sections 42 and 48, v0.61).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -20,6 +20,9 @@
 14. Equal row weights, five leading relations and the polarized discriminant.
 15. Curve centers, critical slice of the cone, contact and conjugate disks.
 16. Genus estimates, sextic Taylor matrices, jet supports and the two edges for beta=9.
+17. Three finite tables for nonconstant leading coefficients of large poles in degree seven.
+18. Graph components, mixed tangents and local ramification for pole order sixteen.
+19. Scaling identities for short orbits and the small pole pairs.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -1301,7 +1304,183 @@ def check_section_genera():
     print("Genus bounds and the complete list for D=7, m>=13:",large)
 
 
+from collections import defaultdict
+from itertools import product
+from math import comb
+from sympy import Matrix, Poly, symbols
+
+def monomial_candidates():
+    for m, values in [(13, [1,3,5,7,9]), (14, [2,6]), (15, [5])]:
+        for J in values:
+            def choices(limit):
+                for a, l in product(range(1,m), range(J+1)):
+                    t = m*l - J*(m-a)
+                    if (m-a-l)%2 == 0 and abs(t) <= limit:
+                        yield a, l, t
+            for a, l, t in choices(4):
+                for b, k, u in choices(4):
+                    if a < b and a+b < m and l+k >= J:
+                        yield 1,m,J,a,b,t,u
+                if 2*a < m and 2*l >= J:
+                    for b, k, u in choices(8):
+                        if a < b and (b,u) != (2*a,2*t):
+                            yield 2,m,J,a,b,t,u
+
+def monomial_support(case,m,a,b,t,u):
+    P = defaultdict(list)
+    for i,j,k in product(range(15),range(8),range(8)):
+        if (max(i,j)+k <= 7 if case == 1 else i+2*j+2*k <= 14):
+            P[7*m-a*i-b*j-m*k,t*i+u*j].append((i,j))
+    return P
+
+def check_large_poles():
+    x,w = symbols("x w")
+    A, B = x**3-w, x**2*w-1
+    block = {
+        (1,3,6,W):[w**((72-W)//6)*(x**2-w)**3*(x*w**2-1)] for W in (66,72)
+    }
+    block.update({
+        (2,3,9,57):[A**2*B**2,A**2*(x**5-3*x**2*w+x*w**3+1)],
+        (2,3,9,60):[(x-w**2)*A**3,w*A**4],
+        (2,3,9,63):[A**3*B,x**2*A**4],
+        (2,3,9,66):[x*A**4],
+        (2,3,12,48):[(x**4-w)*(x*w-1)**3],
+        (2,3,12,51):[(x**4-w)**2*(x*w-1)**2],
+    })
+    slopes = set()
+    for case,m,J,a,b,t,u in monomial_candidates():
+        T = 2*m-a-b
+        seen = set()
+        for (W,L), P in monomial_support(case,m,a,b,t,u).items():
+            if m == 15:
+                assert t == u == 0
+                if not 3*T+4 <= W+1 < 4*(T-1):
+                    continue
+                M = Matrix([[comb(i,p)*comb(j,q) for i,j in P]
+                            for p in range(4) for q in range(4-p)])
+                base = block.pop((case,a,b,W), [])
+                assert len(P)-M.rank() == len(base)
+                if base:
+                    V = [Poly(v,x,w) for v in base]
+                    assert all(set(v.monoms()) <= set(P) for v in V)
+                    R = Matrix([[v.coeff_monomial(z) for v in V] for z in P])
+                    assert (M*R).is_zero_matrix and R.rank() == len(base)
+                continue
+            assert t
+            expected = J+3*(t+u-m)
+            h = W+1-3*T
+            if h == 0 and L == expected:
+                assert len(P) < 4
+            if h <= 0 or len(P) < 5:
+                continue
+            assert len(P) == 5 and W not in seen and case == 2
+            seen.add(W)
+            if t == -u:
+                assert a+b == m and W == 3*m and P == [(j,j) for j in range(5)]
+                continue
+            assert m == 13 and (t,u) == (2,6) and b == 3*a
+            assert (a,J) in [(2,1),(3,5),(4,7)]
+            N = L//2
+            assert N in range(12,16) and W in ([91-a*N,78-a*N] if N == 12 else [91-a*N])
+            assert sorted(P) == sorted((N-3*j,j) for j in (range(1,6) if N == 15 else range(5)))
+            for d,g in product(range(1,h),range(1,N-8)):
+                if (d+a*g)%13 == 0 and 2*g*h >= (2*N-expected)*d:
+                    slopes.add((a,N,h,g,d))
+    assert not block
+    assert slopes == {(2,15,8,6,1),(3,15,5,4,1),(3,14,8,4,1),(3,13,11,4,1),
+                      (4,14,6,3,1),(4,13,10,3,1),(4,12,14,3,1)}
+    print("七次の非定数初項の三表を確認")
+
+def check_graph_faces():
+    from sympy import Matrix
+    from math import comb
+    pairs = [(1,2,12),(2,2,6),(2,2,12),(2,2,14),(2,6,10)]
+    expected = [
+        ([26,38,50],[]), ([],[72,82,84,86,88]), ([],[]),
+        ([32,44],[32,34,44,46,48]), ([32,38,44],[32,36,38,42,48])]
+    for (case,a,b),table in zip(pairs,expected):
+        T=32-a-b
+        e=3 if b==6 else (-2 if b==12 else -1)
+        found=[]
+        for W in range(7*min(16-b,16-a-(a if case==2 else b)),4*T,2):
+            if 2*(W+1)<3*T:continue
+            P=[(i,j) for i,j,k in product(range(15),range(8),range(8))
+               if a*i+b*j+16*k==112-W and
+               (max(i,j)+k<=7 if case==1 else i+2*j+2*k<=14)]
+            if len(P)<4:continue
+            for K in [3,4]:
+                if K==3 and ((W+1)%3 or W+1>=3*T):continue
+                M=Matrix([[comb(i,p)*comb(j,q) for i,j in P] for p in range(K) for q in range(K-p)])
+                N=M.nullspace()
+                if not N:continue
+                def on_graph(z,u):
+                    return [sum(c*comb(j,u) for c,(i,j) in zip(z,P) if i+e*j==d) for d in set(i+e*j for i,j in P)]
+                J=Matrix([[comb(i,3-q)*comb(j,q) for i,j in P] for q in range(4)])
+                if K==3:
+                    assert all(not any(on_graph(v,0)) for v in N)
+                    if 2*(W+1)>3*T:
+                        V=Matrix([comb(3,q)*(-e)**(3-q) for q in range(4)])
+                        N=M.col_join(Matrix.hstack(*V.T.nullspace()).T*J).nullspace()
+                        if not N:continue
+                assert all(not any(on_graph(v,u)) for v in N for u in range(K)),(case,a,b,W,K)
+                if K==4 or any(any(J*v) for v in N):found.append((W,K))
+        assert tuple([W for W,j in found if j==k] for k in [3,4]) == table
+    print("十六位の極の五通りでグラフの重複度を確認")
+
+def check_short_polar():
+    """Scaled equations for the critical values on the two nonvertical charts."""
+    t, V, u = symbols('t V u')
+    for L in range(3, 11):
+        c = symbols('c0:'+str(L+1))
+        Q = V*(V+1)**(L+1)-sum(c[j]*t**(j+1)*(V+1)**(L-j) for j in range(L+1))
+        H = Poly(Q.diff(V).subs(V,t*u),t)
+        assert H.degree()==L+1 and expand(H.LC()-(L+2)*u**(L+1))==0
+        # Subtract the derivative term, which vanishes at a critical point.
+        F = Poly((Q-V*Q.diff(V)/(L+2)).subs(V,t*u),t)
+        assert F.degree()==L+1 and F.LC().subs(u,0)==-c[L]
+        Q = V**(L+1)-sum(c[j]*V**(L-j)*(t*V-1)**j for j in range(L+1))
+        H = Poly(Q.subs(V,t**L*u),t)
+        assert H.degree()==L*(L+1) and expand(H.LC()-u**L*(u-c[L]))==0
+    cases={(h,m) for m in range(3,11) for h in range(2,m) if 2*h<m and (m+1)%h==0}
+    assert cases=={(2,5),(2,7),(2,9),(3,8)}
+    assert [L for L in range(3,201) if (9*L+14)*(L-1)<=4*L*(2*L+1)]==[3]
+    print('Critical-value scalings for 3 <= L <= 10 and four small pole pairs verified')
+
+
+def check_mixed_faces():
+    from sympy import Matrix
+    from math import comb
+    x,w=symbols('x w')
+    faces={}
+    for case,a,b in [(1,2,4),(1,2,10),(2,4,14)]:
+        T=32-a-b
+        for W in range(7*min(16-b,16-a-(a if case==2 else b)),4*T,2):
+            if 2*(W+1)<3*T:continue
+            P=[(i,j) for i,j,k in product(range(15),range(8),range(8))
+               if a*i+b*j+16*k==112-W and
+               (max(i,j)+k<=7 if case==1 else i+2*j+2*k<=14)]
+            if len(P)<4:continue
+            K=3 if (W+1)%3==0 and W+1<3*T else 4
+            M=Matrix([[comb(i,p)*comb(j,q) for i,j in P] for p in range(K) for q in range(K-p)])
+            V=M.nullspace()
+            if not V:continue
+            assert len(V)==1 and 2*(W+1)>3*T
+            faces[case,a,b,W,K]=Poly(sum(v*x**i*w**j for v,(i,j) in zip(V[0],P)),x,w).monic()
+    targets={(1,2,4,74,3): x*(x**2-w)*(x**2*w**3-1)**2,
+             (1,2,4,84,4): (x**2-w)**3*(w**4-1),
+             (1,2,10,32,3): (w*x**3-1)*(x*w**3-1)**2,
+             (2,4,14,32,3): (x**4-1)*(x*w**2-1)**2}
+    assert faces=={k: Poly(v,x,w).monic() for k,v in targets.items()}
+    for s in range(22,26):
+        assert 26-s < 85-3*s < s
+    print('Mixed tangents for three additional pole configurations checked')
+
+
 if __name__ == "__main__":
+    check_mixed_faces()
+    check_short_polar()
+    check_graph_faces()
+    check_large_poles()
     check_section_genera()
     check_six_faces()
     check_cubic_supports()

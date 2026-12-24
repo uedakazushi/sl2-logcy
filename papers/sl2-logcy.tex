@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.60（研究草稿）}
+\date{2026年12月24日\quad v0.61（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -350,12 +350,22 @@ Ike \cite[(4.41)--(4.51)]{IkeClean} の清浄交叉の計算を用いる。
 係数の三重根条件により排除できる（定理\ref{th:odd-split-exclusion}）。
 共変な一円板での接触条件と最高次部の小さい成分については
 補題\ref{lem:contact-growth}と定理\ref{th:contact-component}で述べる。
+特に行比 $y$ の最初の非零係数が非定数となる一円板では、
+最高係数が多項式となり、例外面での曲線の方向と留数から底の座標の負の冪を排除できる
+（命題\ref{prop:odd-leading}、定理\ref{th:odd-sign}）。
+また、一般切断の分岐を数える方法は $B_p$ にも適用できる。
+最高部の加法群の一般軌道上で初項の次数が $2L$ 未満ならば、
+$D=2L+1$ で固定する行の両成分の極は十位以下になる（定理\ref{th:short-polar}）。
 
 $Y_h$ では任意の標準次数 $D$ に対し、行列の一成分を固定した平面で
 例外面の方程式の等位曲線の種数を調べる。修正前の二次錐とその重み付き極限への
 二段階の特殊化により、各成分の極の位数 $m$ は $2m\le(D-1)^2$ を満たし、
 初項に非定数の因子があるときはさらに強い制限がある（定理\ref{th:cone-section-genus}）。
-特に七次で $m\ge13$ なら、初項は二重被覆上の単項式に限られる（系\ref{cor:seven-large-pole}）。
+さらに一般切断の射影の分岐を数えると $5m\le2D(D-1)$ となる（定理\ref{th:cone-polar}）。
+七次で最大の極が十三位以上なら、全ての非零一次形式の初項は $v$ の偶数乗の定数倍であり、
+最大位数は十四または十六に限る（系\ref{cor:seven-even}）。
+また、無限遠の中心が曲線なら $D\ge\max(13,3m+1)$ である。
+ここで $m$ は最大位数とする（定理\ref{th:cone-curve}、系\ref{cor:cone-curve-twelve}）。
 六次なら、行比の展開から二次錐の二重被覆が多項式座標で復元できる。
 臨界直線を通る切断上で単元のノルムを調べると、二位の極の特定の初項を除ける。
 その結果、行列成分の極の位数は七つの表に限られる（定理\ref{th:cone-six-table}）。
@@ -666,6 +676,11 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/cone-six-four}
 \input{sections/cone-nine}
 \input{sections/cone-fourth}
+\input{sections/cone-polar}
+\input{sections/cone-monomial}
+\input{sections/cone-curve}
+\input{sections/odd-leading}
+\input{sections/short-polar}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

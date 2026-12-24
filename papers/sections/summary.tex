@@ -37,6 +37,12 @@ $(M,N,R,S)=(2,4,2,3)$ だけである（系\ref{cor:zero-finished}）。
 $G$ に同型なら例外面の方程式の標準次数は七以上であり、
 どの行列成分も修正前の二次錐に沿って極を持つ
 （定理\ref{th:cone-seventh}、命題\ref{prop:cubic-constraints}）。
+無限遠での中心が曲線なら、極の最大位数を $m$ として
+$D\ge\max(13,3m+1)$ が必要である（定理\ref{th:cone-curve}、系\ref{cor:cone-curve-twelve}）。
+一般に $5m\le 2D(D-1)$ であり、七次で $m\ge13$ なら $m=14,16$ に限られ、
+四成分の非零一次結合は全て偶数位の極を持つ
+（定理\ref{th:cone-polar}、系\ref{cor:seven-even}）。十六位の五つの配置は
+命題\ref{prop:sixteen-graph}で除かれる。
 六次は定理\ref{th:cone-six-table}の七つの極の配置を全て除くことで排除した。
 $(1,1,2)$ で二値とも非零なら各値で個別に単独の単純零端にできる（定理\ref{th:jump-two}）。
 この二値の場合、$M+N>2$ なら同型は周囲に一意に延びる。
@@ -51,6 +57,11 @@ $L=M-1$ とすると、無限遠の中心が曲線なら標準次数は $3L+1$ �
 直線なら $4L+1$ 以上である（系\ref{cor:conic-three}）。
 標準次数 $2L+1$ では中心が点となり、命題\ref{prop:odd-disk}の順序で共役な二円板に分かれることはない
 （定理\ref{th:odd-split-exclusion}）。
+同じ順序で $\phi=0$ の一円板では最高係数が多項式であり、
+$Y$ は $\eta^m$ の非零定数倍である（命題\ref{prop:odd-leading}、定理\ref{th:odd-sign}）。
+実際、この場合 $h$ 次未満の $z$ の係数は定数で共変性から零となる。
+この一円板では $m\le10$ であり、$h>1$ なら $(h,m)$ は四通りに限られる
+（定理\ref{th:short-polar}、系\ref{cor:odd-small}）。
 両模型とも、一行を固定する加法群または一列を固定する加法群の一般軌道に沿って
 二次以下となる非定数正則函数は、修正前の面で必ず極を持つ。
 実際、定理\ref{th:orbit-linear}の一次の排除と定理\ref{cor:orbit-two-dimension}の
