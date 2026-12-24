@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.67（研究草稿）}
+\date{2026年12月24日\quad v0.68（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -43,8 +43,9 @@ Fricke 三次曲面の五次元族で分類し、同型が周囲に延長する�
 さらに零ファイバーの横断面の交点数、根の周期と判別曲線の対数 Chern 数を比較し、
 最後に境界の付値の傾きの幅を評価して $D_r$ 型の $r\ge5$ を全て排除する。
 従ってこの五次元族で $D$ 型の全てが得られる。
-$E$ 型では単元の素方程式の次数がどの座標でも四以上であり、
-最高次部の対数標準閾値は $2/d$ 未満となる。
+両端での対数変形、有限値での根の周期の接触次数、零ファイバーの因子的付値を用いて
+$E_6,E_7,E_8$ 型を全て排除する。従って輪型で一般点上の曲面に
+分裂二次元トーラスが入らないものは $D_4$ 型に限られる。
 可約ファイバーを持つ場合の表示と同型判定、二列の中心曲線からの復元も与える。
 二列のアフィン化の同型を有限回の交換と係数比較で判定し、非アフィンな候補を三系列に分類する。
 具体族では厳密性を判定し、
@@ -446,7 +447,7 @@ $V_1\simeq G$ なら $G$ に線形化できない対合があることを示す�
 直線型では作用は $u\delta'$ の形で、$\delta'$ が一次に共役であることは $\deg_tP=1$ と同値である（命題\ref{prop:line-lnd}）。
 同じ開部分で原始導分が一次に共役な表示と、任意に多くの固定直線を持つ表示が共存する（命題\ref{prop:ga-mutation}）。
 第\ref{sec:summary}節では無条件の分類（定理\ref{th:summary}）をまとめ、
-アフィン二列の表示の存在と $E$ 型の非存在の二仮定で完全分類を得る（定理\ref{th:complete}）。
+アフィン二列の表示に関する仮定 (P) の下で完全分類を得る（定理\ref{th:complete}）。
 
 \begin{theorem}\label{th:contrast}
 $G$ 上の二次式 $f$ で、無限遠の二次曲面上の最高次部の零因子 $C$ が節点のみを持ち、
@@ -543,9 +544,41 @@ Langer の対数 Bogomolov--Miyaoka--Yau 不等式\cite[Theorem~0.1]{LangerOrbif
 この幅を一以下に抑え、等号では一次関係の係数が両端に必要な条件を満たせない。
 従って $D_5$ 型も存在せず、$D$ 型全体が Fricke 三次曲面の族に帰着する
 （定理\ref{th:five-none}、系\ref{cor:D-complete}）。
-$E$ 型の実現は未解決である。
+
+\begin{theorem}\label{th:cycle-division}
+単元階数一の輪型で、一般点上の開曲面に分裂二次元トーラスが開部分として
+入らなければ、その開三次元多様体は定理\ref{th:all-fricke}の $D_4$ 型の族に属する。
+\end{theorem}
+これは定理\ref{th:recognition}、系\ref{cor:D-complete}と定理\ref{th:etype-none}による。
+例外型については第\ref{sec:primitive-moving}節で、
+根の周期 $\varphi(\alpha)$ に対する $\prod_\alpha(1-\varphi(\alpha))$ の
+零と極の総次数を比較する。両端では半安定模型の対数変形により
+付値零の根の周期が一に特殊化することを排除する。
+有限非零値では水平境界の分裂と射影ファイバーの正規性を調べ、
+内部の有理二重点が与える接触次数を Milnor 数で計算する。
+最後に残るのは零で有限底変換後に良い還元を持つ場合である。
+このとき境界の交叉行列の逆行列の正値性と $G$ の体積形式が、
+良い還元の特殊面と $G$ の零ファイバーとの比較を可能にする。
 
 \subsection{先行研究との関係}
+根の周期には Gross--Hacking--Keel \cite[Definition 1.5]{GHK} の境界への制限を使う。
+Friedman \cite[Proposition 3.12, Theorems 3.14, 3.16]{FriedmanPairs} は
+滑らかな有理曲面と反標準の輪の対で、この周期を積分と同定し微分を記述する。
+定理\ref{th:etype-no-end-contact}では、滑らかなファイバー上の微分を
+半安定模型の対数導分で実現し、豊富類を境界に保つ二変数変形で
+特殊化を制限する。
+関連する退化の周期について、Engel--Friedman
+\href{https://arxiv.org/abs/1609.08031}{\textit{Smoothings and Rational Double Point
+Adjacencies for Cusp Singularities}}（§2, Corollary 7.9, Proposition 8.7）は
+Hirzebruch--Inoue 曲面を含む III 型の反標準対で周期の微分と平滑化に沿う延長を扱う。
+ここでは特殊面の全成分が有理的で水平境界も退化し得るので、
+射影的な半安定模型上で必要な変形を構成する。
+有限非零値では Brieskorn \cite{Brieskorn68} の
+有理二重点の同時解消とモノドロミーを使う。ここで必要なのは
+内部と境界で異なる接触の寄与、およびそれらの大域的な次数の等式
+\eqref{eq:etype-balance}である。
+
+
 Poloni \cite[Theorem 1.1(2), §3]{Poloni} は $\A^n$ ($n\ge3$) で
 滑らかな超曲面と特異な超曲面の補空間が同型になる例を与えた。
 同論文の具体例では積に現れる変数を可逆化し、超曲面の方程式の値を座標にして
@@ -652,6 +685,12 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/binomial}
 \input{sections/constant}
 \input{sections/six}
+\input{sections/exceptional-ends}
+\input{sections/exceptional-deformation}
+\input{sections/exceptional-split}
+\input{sections/exceptional-normal}
+\input{sections/exceptional-contact}
+\input{sections/exceptional-exclusion}
 \input{sections/vertex}
 \input{sections/collision}
 \input{sections/deeper}

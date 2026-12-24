@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-24 / v0.67　研究草稿
+2026-12-24 / v0.68　研究草稿
 
 [研究方針](00_research_plan.md)から再開する。[主原稿](papers/sl2-logcy.tex)と[研究ノート](01_research_notes.md)をこのリポジトリの main で管理する。
 
@@ -8,7 +8,8 @@
 
 **完全分類に向けた到達点。** 単元階数二以上と階数一の楕円型は分類できた。階数一の輪型では、一般点上の曲面の境界直交格子を $A,D,E$ 型に分け、次の範囲で全空間を決定した。いずれも草稿での証明である。
 
-- **[系40.15で $D$ 型を全て分類した](papers/sections/collision-five.tex)。** [定理40.10](papers/sections/collision-gram.tex)で階数六以上、定理40.14で階数五を除き、[定理27.1](papers/sections/quartic.tex)の $D_4$ 型の五次元族に帰着した。同型は周囲に延長する。条件 (N) に残るのは $E$ 型だけである。[研究ノート](01_research_notes.md)に悪い値の位置を固定した場合の根の周期の有限性を収めた。
+- **[定理31.17で $E_6,E_7,E_8$ 型を排除した](papers/sections/exceptional-exclusion.tex)。** [両端での対数変形](papers/sections/exceptional-deformation.tex)と[有限非零値での接触次数](papers/sections/exceptional-contact.tex)により、根の周期の零と極の比較から良い還元に帰着する。零ファイバーの付値と体積形式から矛盾を得る。従って一般点上に分裂二次元トーラスが入らない輪型は $D_4$ 型だけである（定理1.6）。
+- **[系40.15で $D$ 型を全て分類した](papers/sections/collision-five.tex)。** [定理40.10](papers/sections/collision-gram.tex)で階数六以上、定理40.14で階数五を除き、[定理27.1](papers/sections/quartic.tex)の $D_4$ 型の五次元族に帰着した。同型は周囲に延長する。
 - **[定理48.265](papers/sections/minimal-sections.tex)・[定理48.268](papers/sections/minimal-fibres.tex)** は (P) の未決二模型に共通する。周囲が $G$ と同型なら、修正前の最小標準次数とその一つ上、または最小軌道次数の函数の二次曲面への制限は三形に限られ、修正前の滑らかな切断の二次コホモロジーは因子類で生成される。無条件の非同型判定は未了である。
 - [第15節](papers/sections/positive.tex)・[第16節](papers/sections/holes.tex)で、アフィン化との差は互いに交わらない滑らかなアフィン直線に限られ、差を持ち得るのは $A$ 型だけと示す。
 - [第17節](papers/sections/reducible.tex)で可約ファイバーがある全ての場合を扱う。二つなら可約値の比を反転で割ったものが完全不変量。一つなら平面内の $\mathbb C^*$ の埋め込みを用いて厳密性・同型・追加で除ける直線を判定する。抽象データからの実現には周囲の三次元多様体 $G_F$ が $G$ と同型という条件が残る。
@@ -60,7 +61,7 @@
 - [命題48.76](papers/sections/quadric-point.tex)で $B_\varphi$ の極の最大位数を最小にしたとき、中心が点で行列成分の初項が生成する環の超越次数が二なら、行・列の変換を経て三種類のいずれかの二項関係を得た。超越次数一も残る。
 - [第49節](papers/sections/involution.tex)で $V_1$ を $\A^3$ の二重被覆 $(t-m)^2=Y(1+uW)-W+\kappa$ と表し、分岐曲面の Picard 群が零（滑らかなアフィン二次曲面は $\Z$）であることを示した。対合による解釈と系48.78の非同型の証明を区別する。
 - [第50節](papers/sections/gaaction.tex)で二列の表示から $\delta t=xu$ を満たす加法群作用を得る。同じ開部分でも表示を交換すると固定直線の本数が変わり、一次の作用に共役でなくなる（命題50.8）。
-- [定理51.3](papers/sections/summary.tex)は **アフィン二列に適切な表示が存在すること (P) と $E$ 型の非存在 (N) の二仮定による完全分類** である。抽象同型を問題とするので (P) では埋め込みの取り直しを許す。命題48.14は固定した周囲での検査に使う。
+- [定理51.3](papers/sections/summary.tex)は **アフィン二列の表示に関する仮定 (P) だけを残した条件付き完全分類** である。抽象同型を問題とするので (P) では埋め込みの取り直しを許す。命題48.14は固定した周囲での検査に使う。
 
 **定理1.2の楕円型の分類。** 単元階数一のとき、一般ファイバーの交叉形式の根基の階数が二なら、適切な座標で次の形に限られる。
 
@@ -77,7 +78,7 @@ $$
 - [第7節](papers/sections/structure.tex)で単元階数一を楕円型と輪型に分ける。輪型では[第8節](papers/sections/trace.tex)が整数モノドロミーを制限し、[第9節](papers/sections/recognition.tex)が一般点上の境界直交格子から分裂トーラスの存在を判定する。分裂トーラスを含まない $D_4$ の例もある。
 - [定理10.3](papers/sections/necessity.tex)では、二列の族の厳密 log CY 性を二つの多項式の非零根の単純性で判定する。原点での重根は許される。
 
-単元階数一の輪型について全空間の分類は未完成。各結果は草稿での証明であり、先取性の判断は保留している。[toric4-mirror](https://github.com/uedakazushi/toric4-mirror) の研究モノグラフの代数幾何の部分と関係するが、この研究では wrapped HMS を前提としない。
+単元階数一の輪型のうち、アフィン二列での実現問題が未完成。各結果は草稿での証明であり、先取性の判断は保留している。[toric4-mirror](https://github.com/uedakazushi/toric4-mirror) の研究モノグラフの代数幾何の部分と関係するが、この研究では wrapped HMS を前提としない。
 
 ## 組版と検算
 
@@ -97,6 +98,7 @@ python3 scripts/check_local.py
 python3 scripts/check_involution.py
 python3 scripts/check_ga.py
 python3 scripts/check_etype.py
+python3 scripts/check_etype_width.py
 python3 scripts/check_cubic.py
 python3 scripts/check_exchange.py
 python3 scripts/check_affine_ends.py
@@ -126,4 +128,6 @@ python3 scripts/check_affine_ends.py
 
 check_five は第40節の階数五の数値候補、二種類の重みの式、$e=7,9,11$ で分母100以下の傾き、および四つの方向での Gram 行列の平方完成を検査する。一般の不等式と等号の排除の証明は[本文](papers/sections/collision-five.tex)にある。
 
-v0.67 では15本の検算を実行した。LuaLaTeX と BibTeX で531頁の PDF と SyncTeX を生成し、最終ログに未定義の参照・引用はなく、SyncTeX の圧縮データも検査した。検証環境では TeX Live の形式ファイルとキャッシュの場所を一時指定した。VS Code の画面操作、全証明の独立査読・形式検証、新規性の確定は未実施。
+[例外型の付値の検算](scripts/check_etype_width.py)は Python 3 と SymPy を用い、系31.3の放物部分図形、各鎖の判別群の生成元と基本重みの整数係数を走査する。命題31.7の下界表と第一列の等号、注意31.14で使う三つの最大位数と逆行列の行ごとの評価を確認する。さらに単純鏡映で全根を列挙し、次数の比較に使う正根数・二次形式の恒等式・最小重みの寄与を照合する。対数変形・正規性・周期の接触次数はこの計算では検証していない。
+
+v0.68 では16本の検算を実行した。LuaLaTeX と BibTeX で546頁の PDF と SyncTeX を生成し、最終ログに未定義の参照・引用はなく、SyncTeX の圧縮データも検査した。検証環境では TeX Live の形式ファイルとキャッシュの場所を一時指定した。VS Code の画面操作、全証明の独立査読・形式検証、新規性の確定は未実施。

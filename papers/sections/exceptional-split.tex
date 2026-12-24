@@ -1,0 +1,115 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二つに分かれる水平境界と例外型の格子}
+$L=E_{5+d}$、$1\le d\le3$ とし、$\Delta=4-d$ と置く。
+第\ref{sec:charge}節の $q_H$ は系\ref{cor:few-negative}により高々一である。
+
+\begin{theorem}\label{th:etype-split-matrix}
+$E_8$ 型では $q_H=0$ である。$E_6,E_7$ 型で $q_H=1$ とする。
+定理\ref{th:recognition}の二成分 $(-1,-d)$ への節点の収縮列を一つ固定する。
+$\Gm$ 上でファイバーが二つに分かれる水平成分は、
+$E_6$ 型ではこの二成分のいずれか、$E_7$ 型では自己交叉数 $-2$ の方の狭義変換に限る。
+特殊値の射影ファイバーの正規性は仮定しない。
+\end{theorem}
+\begin{proof}
+一般ファイバーの境界の交叉行列を $M$、$N=M^{-1}$ と書く。
+各成分 $i$ とその左隣 $x$ に対して
+\[
+ U=\Delta N_{ii},\qquad V=\Delta N_{xx},\qquad W=2\Delta N_{xi}-\Delta
+\]
+は正整数で、
+\begin{equation}\label{eq:etype-neighbor}
+ 4UV-W^2=d\Delta,\qquad W\equiv d\pmod 2
+\end{equation}
+を満たす。実際、二成分では $U,V$ は順序を除いて $d,1$ で $W=d$ である。
+隣接対の間の一つの節点を吹くと、逆行列の旧成分同士の部分は変わらず、
+新成分の対角値に $\Delta$ を掛けた数は $U+V+W$、
+二つの新しい辺の $W$ は $W+2U,W+2V$ となる。
+これは旧成分の全変換と例外成分を基底にすると交叉行列が
+$M\oplus(-1)$ になることから従い、帰納法を適用できる。
+特に $d\le2$ で $\Delta N_{ii}=1$ ならば $i$ は定理に挙げた成分の一つである。
+
+$q_H=1$ とし、水平面 $H_i$ の $s\in\Gm$ 上のファイバーを
+$C'+C''$ とする。各枝は $H_i$ 上の $(-1)$ 曲線であり、
+$H_i$ への随伴により二本の水平切断との交点数の和は各枝で一である。
+従って左隣 $x$ との切断に $C'$、右隣 $y$ との切断に $C''$ が会うとしてよい。
+二成分の場合は $x=y$ で二つの切断を区別する。
+\[
+ H_i\cdot C'=-a,\qquad H_i\cdot C''=-b,\qquad a+b=-M_{ii}
+\]
+と書く。定理\ref{th:positive}の証明により $Y^*$ の豊富因子を
+$\sum_j A_jH_j$、$A_j>0$ と取れる。$A=(A_j)$ を列ベクトルとすると
+$MA$ の各成分は正であり、さらに
+\[
+ A_x>aA_i,\qquad A_y>bA_i .
+\]
+
+ここで $i$ 行と $i$ 列を除いた主小行列 $M'$ は負定値である。
+実際、$M$ の正の指数は一で、$i$ 番目の双対ベクトルの平方 $N_{ii}$ が正である。
+また $(M')^{-1}$ の全成分は負である。十分大きな $\lambda>0$ について
+$I+M'/\lambda$ は成分が非負でスペクトル半径が一未満であり、
+その冪の和は残った鎖の連結性により全成分が正となるからである。
+$N$ の第 $i$ 列を $N_i$ として $A-(A_i/N_{ii})N_i$ を考えると、
+その第 $i$ 成分は零で、$M$ を掛けた列は $i$ 以外で正である。従って
+\[
+ a<\frac{A_x}{A_i}<\frac{N_{xi}}{N_{ii}},\qquad
+ b<\frac{A_y}{A_i}<\frac{N_{yi}}{N_{ii}} .
+\]
+$MN=I$ より $(N_{xi}-aN_{ii})+(N_{yi}-bN_{ii})=1$ である。
+ゆえに $k=W-2aU$ について
+\[
+ |k|<\Delta,\qquad k\equiv d\pmod2,\qquad
+ 4U(V-aW+a^2U)=d\Delta+k^2 .
+\]
+最後の等式には式\eqref{eq:etype-neighbor}を用いた。
+$d=3$ では該当する $k$ がない。$d=1,2$ では順に $k=\pm1,0$ に限られ、
+いずれも
+\begin{equation}\label{eq:etype-split-square}
+ U=V-aW+a^2U=1
+\end{equation}
+となる。これで結論を得た。
+\end{proof}
+
+\begin{lemma}\label{lem:etype-split-weights}
+定理\ref{th:etype-split-matrix}の分裂が生じ、射影ファイバー $Y_s$ の
+特異点が全て有理二重点であるとする。第\ref{sec:holes}節の境界節点の
+局所方程式を $uv=h^m$ ($m\ge1$) とし、極小解消で $C'$ から $C''$ への
+例外曲線の鎖を $E_1,\ldots,E_{m-1}$ と書く。狭義変換も同じ文字で表す。
+有限底変換後の同時解消で一般ファイバーと格子を同一視し、
+水平境界類の直交補への射影を $\operatorname{pr}_L$ とする。このとき
+\[
+ \mu_j=\operatorname{pr}_L(C'+E_1+\cdots+E_{j-1})\qquad(1\le j\le m)
+\]
+は $L^\vee$ の最小非零ノルムを持つ。交叉形式の負を
+$\langle\, ,\,\rangle$ として
+\begin{equation}\label{eq:etype-minuscule}
+ \langle\mu_i,\mu_j\rangle=\delta_{ij}+1/\Delta,\qquad
+ \left\|\frac1m\sum_j\mu_j\right\|^2=\frac1m+\frac1\Delta .
+\end{equation}
+特に $m\le\operatorname{rank} L$ である。根 $\alpha$ に対し
+$\langle\alpha,\mu_j\rangle\in\{0,\pm1\}$ であり、
+正負がともに現れることは $\alpha=\mu_i-\mu_j$ となる $i\ne j$ の存在と同値である。
+\end{lemma}
+\begin{proof}
+水平境界類は解消上で Cartier 因子の全変換で表される。
+$H_i$ の制限の全変換は $C'+E_1+\cdots+E_{m-1}+C''$ である。
+実際、$h$ は両端で一位で消え、例外鎖との交点数が各々零である。
+従って $(C')^2=-a-1$、水平境界類との交点列は $p=e_x-ae_i$ である。
+ここで $e_i$ は成分の添字に対応する単位列とした。
+式\eqref{eq:etype-split-square}により
+\[
+ \|\mu_1\|^2=1+a+p^tNp
+ =1+(V-aW+a^2U)/\Delta=1+1/\Delta .
+\]
+鎖を順に付け加えても平方と交点列は同じであり、
+$\mu_i-\mu_j$ は $i\ne j$ なら符号を除き鎖の連続部分の和で、$L$ の根である。
+これより式\eqref{eq:etype-minuscule}を得る。Gram 行列が正定値なので
+$\mu_j$ は一次独立である。
+
+整数類の射影なので $\mu_j\in L^\vee$ であり、その平方から $\mu_j\notin L$ である。
+$L^\vee/L$ は位数 $\Delta=2,3$ で、非零の類は $\pm\mu_1$ で代表される。
+$L$ は偶格子なので、各剰余類でノルムの平方は $2\Z$ を法として一定である。
+これで最小性を得る。根との内積は整数で、絶対値は
+$\sqrt{2(1+1/\Delta)}<2$ 以下である。
+$\langle\alpha,\mu_i-\mu_j\rangle=2$ なら二根は等しく、
+逆は式\eqref{eq:etype-minuscule}から直ちに従う。
+\end{proof}

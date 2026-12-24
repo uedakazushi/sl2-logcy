@@ -1,0 +1,156 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{例外型での整数モノドロミーと周期の付値}\label{sec:etype-ends}
+
+$L=E_l$ とし、交叉形式の負を内積に使う。
+$L^\vee=\operatorname{Hom}(L,\Z)$、$A_L=L^\vee/L$ と書く。
+近接する開曲面で $H_2(S,\Z)=\Z\tau\oplus L$ という加群の分裂を
+一つ選び、ループ $\gamma$ の作用を
+\[
+ (a,x)\longmapsto (a+c_\gamma(x),T_\gamma x),\qquad c_\gamma\in L^\vee
+\]
+と書く。ここで分裂の第一成分は整数である。不変量 $[c_\gamma]\in A_L$ は分裂や基点への道によらず、
+ループの積に対して加法的である。実際、第\ref{sec:parabolic}節の
+ユニモジュラー格子 $P$ 内で $L$ は原始的なので、$L^\vee$ の任意の元は
+$P$ の元の制限である。$T_\gamma$ は境界類を固定するから、$P$ の元と
+その移動との差は $L$ に属する。ゆえに $A_L$ 上の作用は自明であり、
+分裂の変更による $c_\gamma$ の変化も $L$ に属する。
+とくに各点の正の一周について $[c_s]$ と書けば $\sum_s[c_s]=0$ となる。
+
+\smallskip\noindent\textbf{指数化と平均。}
+向きを一つ選んで第\ref{sec:base}節の周期を $\varphi$ とする。
+任意の $x\in L$ とその持ち上げ $\widetilde x$ に対し、第\ref{sec:trace}節の規格化で
+\begin{equation}\label{eq:etype-period-integral}
+ I(\widetilde x)=(2\pi\sqrt{-1})^{-2}\int_{\widetilde x}\omega,\qquad
+ \exp(2\pi\sqrt{-1}\,I(\widetilde x))=\varphi(x)
+\end{equation}
+となるように向きを取れる（Friedman \cite[Proposition 3.12]{FriedmanPairs}）。実際、射影曲面上で $x$ を十分豊富な二つの
+一般の因子の差として表し、境界の節点を避けて横断的に交わらせる。
+各辺で正負同数の交点ができるので、第\ref{sec:signed}節と同じく、
+交点の近くの円板を取り除き、対応する二点を結ぶ弧に沿う法円の管で閉じる。
+各辺の二節点を輪の順に $0,\infty$ とする座標を $w$ とすれば、
+留数は輪全体で符号を揃えて $d\log w$ である。指数化した積分は各対での
+$w$ の値の比の積かその逆数になる。一方、辺に制限した差の因子は各対
+$p,q$ に対する $(w-w(p))/(w-w(q))$ の積で与えられる。
+両端の値の比を掛ければ同じ式を得る。
+
+局所座標 $z$ の位数を一とする Puiseux 付値で
+$u_s(x)=\ord_s\varphi(x)$ とする。$N$ を $T_s$ の位数とすると
+\begin{equation}\label{eq:etype-translation}
+ u_s(x)=\frac1N\sum_{j=0}^{N-1} c_s(T_s^j x).
+\end{equation}
+実際、$N$ 周したときの $I$ の増分は右辺の $N$ 倍で、同時に
+$\varphi(x)$ の原点のまわりの回転数でもある。
+従って $u_s$ は $c_s$ の固定空間への直交射影であり、
+$u_s=0$ は $\epsilon_s=0$ と同値である。
+
+\smallskip\noindent\textbf{各因子の判別群。}
+以下 $s=0,\infty$ の一方とする。系\ref{cor:parabolic-coxeter}に従い
+$R_s=\bigoplus_i A_{m_i-1}$ と書く。添字は $m_i>1$ の因子を重複を込めて走る。
+
+\begin{lemma}\label{lem:etype-generator}
+$c_s$ の各 $A=A_{m-1}$ への制限は $A^\vee/A\simeq\Z/m$ の生成元を表す。
+また $R_s$ に属する根の周期の極限は一にならない。
+\end{lemma}
+\begin{proof}
+$A$ 上で $T_s$ は $m$ 巡回置換であり、
+$(1-T_s^*)A^\vee=A$ である。実際、$A^\vee$ は $\Z^m$ の
+対角部分群による商であり、座標の巡回差は座標和零の格子全体を与える。
+$k c_s|_A=(1-T_s^*)b$、$b\in A^\vee$ とすると
+$(a,x)\mapsto ka+b(x)$ は $\Z\tau\oplus A$ 上の不変な整数値線形形式となる。
+式\eqref{eq:primitive-trace}の巡回和にこれを適用すれば $m\mid k$ が従う。
+
+同じ式の根は第\ref{sec:trace}節の被覆上で隣り合う二点の差である。
+第\ref{sec:signed}節の対数の議論を上の指数化公式に適用すると、
+その極限は $\exp(\pm2\pi\sqrt{-1}/m)$ であり、巡回で移した全ての
+隣接差でも同じ値である。ここでは辺の上で幾何的に隣り合う順を使い、モノドロミーはこの順を保つ。因子内の根はこの順で一個以上 $m-1$ 個以下の
+隣接差の和なので、一は現れない。直交和の根は一因子に属する。
+\end{proof}
+
+\begin{proposition}\label{prop:etype-finite}
+$\epsilon_s=0$ なら、次の表のいずれかである。
+\[
+\begin{array}{c|c|c|c}
+ L&R_s&r_s &[c_s]\\\hline
+ E_l&0&l&0\\
+ E_6&A_2\oplus A_2&2&\ne0\\
+ E_7&A_1^{\oplus3}&4&\ne0
+\end{array}
+\]
+特に $\epsilon_\infty=0$ なら第二行に限る。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:etype-translation}より $c_s\in R_s\otimes\Q$ である。
+$R_s$ は $L$ で原始的なので、補題\ref{lem:etype-generator}より
+$[c_s]$ の位数は $m_i$ の最小公倍数である。
+$|A_L|=9-l$ だから非自明なら $E_6$ で全て $m_i=3$、
+または $E_7$ で全て $m_i=2$ となる。
+$E_6,E_7$ で非零の判別群の元の平方はそれぞれ $4/3,3/2$ を法 $2\Z$ で取った値である。
+これは系\ref{cor:parabolic-coxeter}の鎖を $1,\ldots,l-1$ とし、
+頂点 $3$ に頂点 $l$ を付けた Cartan 行列の逆行列で、
+$E_6$ の $1$ 番、$E_7$ の $6$ 番の対角成分から分かる。
+それらの基本重みは非零の判別類を与え、符号を除けばこれで尽きる。
+因子数を $k$ とすると、$A_2,A_1$ での同じ計算から
+それぞれ $2k/3\equiv4/3$、$k/2\equiv3/2\pmod{2\Z}$ となる。
+$r_s\ge1$ より順に $k=2,3$ を得る。最後は $r_\infty\le2$ による。
+\end{proof}
+
+\smallskip\noindent\textbf{付値の絶対値の和。}
+正根系を任意に取り、$D_s^{\mathrm{per}}=\sum_{\alpha>0}|u_s(\alpha)|$ と置く。
+根全体にわたる $\prod_\alpha(1-\varphi(\alpha))$ の位数は、
+周期が一に近づく根の接触次数の総和から $D_s^{\mathrm{per}}$ を引いたものである。
+特に $\epsilon_s=1$ かつ $r_s=1$ のときは $\ker u_s\cap L=R_s$ なので、
+補題\ref{lem:etype-generator}によってこの位数は $-D_s^{\mathrm{per}}$ となる。
+
+\begin{proposition}[有限計算]\label{prop:etype-width}
+$\epsilon_s=1$ のとき $D_s^{\mathrm{per}}$ は整数で、次の表の値以上である。
+\[
+\begin{array}{cc|rrrrrrrr}
+ L &[c_s]\backslash r_s&1&2&3&4&5&6&7&8\\ \hline
+ E_6&0&7&10&11&16&21&22&&\\
+ E_6&\ne0&3&4&7&8&15&16&&\\
+ E_7&0&8&11&16&17&26&33&34&\\
+ E_7&\ne0&5&8&9&16&17&26&27&\\
+ E_8&0&9&14&19&28&29&46&57&58
+\end{array}
+\]
+$r_s=1$、$[c_s]=0$ で等号なら、支配的に取った $u_s$ は
+三叉点の基本重みを順に $6,12,30$ で割ったものである。
+\end{proposition}
+\begin{proof}
+$T_s$ による根の一軌道上で付値は一定で、軌道上の周期の積は
+一価の有理型函数である。正の付値を持つ全ての根で付値を足せば
+$D_s^{\mathrm{per}}$ なので整数である。
+
+系\ref{cor:parabolic-coxeter}の共役を $u_s$ が支配的になるように選ぶ。
+実際、同系の証明の $v$ を $u_s$ の固定空間内での微小な一般の摂動に取れば、
+$u_s$ で非零だった根の値の符号は変わらない。
+$C$ を上と同じ番号の Cartan 行列、$\varpi_j$ を基本重みとする。
+$R_s$ の単純根の添字を $I$、その補集合を $J$ とし、$|J|=r_s$ である。
+各鎖 $A_{m-1}$ で判別群の生成元の代表を、鎖の一端から
+$p$ 番目の基本重み（$1\le p<m$, $\gcd(p,m)=1$）から選ぶ。
+単純根係数は $a$ 番目で $\min(a,p)(m-\max(a,p))/m$ である。
+各鎖で一つずつ選んだ代表の和の単純根係数ベクトルを $w$ とする。
+補題\ref{lem:etype-generator}より $c_s$ から $R_s$ の元を引けば、
+その動く空間への射影を $w$ にできる。固定部分と $[c_s]$ は変わらない。
+
+従って $u_s=\sum_{j\in J}x_j\varpi_j$ の係数は
+\[
+ x_j=\{-(Cw)_j\}+n_j,\qquad n_j\in\Z_{\ge0}
+\]
+である。ここで括弧は $[0,1)$ に取った小数部分で、$x_i=0$ ($i\in I$) とする。
+$[c_s]=0$ は $w+C^{-1}x$ が整数ベクトルであることと同値である。
+正根の和は全ての単純根と内積二を持つので
+\[
+ D_s^{\mathrm{per}}=2\sum_{a,j}(C^{-1})_{aj}x_j .
+\]
+各 $x_j$ の係数は正である。最小値の計算では $\sum n_j\le9-l$ でよい。
+実際、これを超える場合、追加した基本重みを順に並べ、最初の $9-l$ 個までの
+判別群での部分和を空和から取れば重複する。その間を除けば付値は非零のまま、
+判別類を変えずに上式を小さくできる。
+
+以上から、$J$ の全ての選択のうち残りが鎖の和になるものを取り、
+鎖ごとの $p$ と総和 $9-l$ 以下の $n_j$ を列挙し、$x=0$ を捨てて
+判別類の零・非零別に最小値を取る。
+\texttt{scripts/check\_etype\_width.py} でこの有理数計算と
+第一列の判別類零での等号条件を確認した。
+\end{proof}
