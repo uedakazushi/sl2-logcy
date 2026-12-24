@@ -388,6 +388,8 @@ $r\le L$ を使った。従って $h=r-1,\ r\ge m-1$ で、$e_i>h/2$。この位
 
 **文献。** 平面直線の次数の整除性と座標化は Abhyankar–Moh の[原論文](https://doi.org/10.1515/crll.1975.276.148)に帰属する。書誌は出版社、証明は García Barroso–Płoski の[別証](https://gasiull.webs.ull.es/2018-GB-Ploski-RACC.pdf)の定理6.7・系6.8で確認した。複素数体上で用いるので正標数の次数制限は不要である。
 
+**斉次導分の文献と検証範囲。** [Daigle 2000, 1.7(1) と冒頭の系](https://doi.org/10.18910/10628)で三変数の核の多項式性（代数閉体の場合は Miyanishi に帰属）と、二生成元の次数が互いに素になる仮定を確認した。[補題48.351の直後](papers/sections/line-smooth.tex)では各射影曲線が座標点を高々一つしか含まないことと両立しないため、重みの逆数和によらず議論できる。幾何的には [Daigle–Russell, §2.22](https://ir.library.osaka-u.ac.jp/repo/ouka/all/12703/1395ojm.pdf) の affine ruling の解消で可約ファイバーが高々二本という記述とも関連する。既存分類からの直接の帰結かどうかは未確定。母線の補題48.376では [Dubouloz–Poloni, 定理3.2](https://arxiv.org/abs/math/0602549) の分解仮定は一般ファイバーの係数体の代数閉包上で満たされる。錐に戻す際の $d=0$ での正則性は別に示す。
+
 **曲線中心の二つの極。** [補題48.354](papers/sections/line-two-poles.tex)では、一方の軸での整除因子は補助重みでの最高部だけを使い、他方は全体が斉次であることを使う。行で最大値を取ってから列へ移るので、両方の最高部だけを比べても足りない。[定理48.360](papers/sections/line-ruling-exclusion.tex)は最大直線次数を全同型で最小化して母線の冪型を排除する。整数型の分母 $d_*$ は残る。
 
 **母線の整数型と分母の注意。** $g=dU-\alpha c^{j+1}$ とすると
