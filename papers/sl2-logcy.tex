@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.55（研究草稿）}
+\date{2026年12月24日\quad v0.56（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -298,8 +298,9 @@ Ike \cite[(4.41)--(4.51)]{IkeClean} の清浄交叉の計算を用いる。
 等号の場合には無限遠の中心は一点であり、展開で最初に分母が現れる位置と、
 修正前の曲面に残る初項が決まる（命題\ref{prop:equal-row}）。
 例外面の各直線上で行と列の終結式を比較すると、等号には $p$ の重根が必要となり、
-最大の極は $\lceil(M-1)/2\rceil+2$ 位以上である
-（命題\ref{prop:equal-row-squarefree}、系\ref{cor:equal-row-large-pole}）。
+最大の極は $\max\{5,\lceil(M-1)/2\rceil+2\}$ 位以上である
+（命題\ref{prop:equal-row-squarefree}、系\ref{cor:equal-row-large-pole}、命題\ref{prop:equal-row-four}）。
+二つの行比の一次の項をそろえ二次の項を消すと、差は必ず三次から始まる。
 
 方程式の次数によらない制約として、両模型で
 一行を固定する加法群の軌道上一次以下の非定数函数は全て修正前の面で極を持つ
@@ -321,11 +322,21 @@ Ike \cite[(4.41)--(4.51)]{IkeClean} の清浄交叉の計算を用いる。
 一般ファイバーの二重被覆の式 $h^2=H+2\xi F$ が一方の行座標について二次以下になる場合に、
 直線の中心を分離する降下、二次形式の簡約、分裂体上での Laurent 多項式の次数を使う。
 その結果、行を簡約して極の位数を $l\ge q$ としたとき、修正前の環の中で
-軌道上二次以下となる函数の空間は、定数を除いて高々一次元である。非零なら $q<l\le2q$ である
+軌道上二次以下となる函数の空間は、定数を除いて高々一次元である。非零なら $q<l\le2q$ に限る
 （定理\ref{th:orbit-two-bound}、\ref{cor:orbit-two-dimension}）。
 等しい極の場合は、行の射影平面に階数二の束を作り、一次の場合の定理から
 切断の零点の長さを評価する。極曲線との交点数と非被約曲線に沿う局所計算で
 四次式と三次式を絞り、直線上の極の個数と初項の重複度を使って排除する。
+残る三次の鉛筆では、境界 $l=2q$ で重み付き射影平面を用い
+（命題\ref{prop:orbit-weighted-cubic}）、$q<l<2q$ で三次式による剰余空間を
+無限遠の三根で評価する（補題\ref{lem:strict-cubic-injection}、命題\ref{prop:strict-cubic-reduced}）。
+重因子が残る場合には、一般ファイバーの無限遠での交点数や、中心に制限した横断座標を用いる。
+さらに行と列の双方で極の小さい方を最小化すると、結局、二模型がそれぞれ $G$ と同型なら
+任意の行列座標で
+\[
+                       R\cap\ker\delta^3=\C
+\]
+となる（定理\ref{th:orbit-two-constant}）。これは同型に対する必要条件である。
 
 正の距離の二族と三極の二次式では、どの行列座標でも $t$ の次数は三以上である
 （定理\ref{th:quad-exclude-two}、\ref{th:long-exclude-two}）。
@@ -609,6 +620,12 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/quadratic-square}
 \input{sections/quadratic-bound}
 \input{sections/equal-resultant}
+\input{sections/cubic-weighted}
+\input{sections/cubic-evaluation}
+\input{sections/cubic-surfaces}
+\input{sections/cubic-centers}
+\input{sections/cubic-orbit}
+\input{sections/equal-cubic}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

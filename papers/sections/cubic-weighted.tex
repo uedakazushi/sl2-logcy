@@ -1,0 +1,292 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{三次の判別式の鉛筆の扱い}
+定理\ref{cor:orbit-two-dimension}の残る場合を排除する。
+定理\ref{th:orbit-linear}の二模型で同型を仮定し、
+固定した行を $(c,D)$、導分を $\delta$ とする。
+$g\in R$ は軌道上二次とし、$h=\delta g,\ F=\delta^2g,\ H=h^2-2Fg$ と置く。
+簡約した行について $q=d(D)<l=d(c)\le 2q$ である。
+$F,H$ の少なくとも一方には $c^3$ の項があり、係数は定数である。
+以下では、二つの多項式のうちどちらが三次かを区別する。
+
+$F$ が三次の場合、境界 $l=2q$ では重み付き射影平面を用い、
+開区間 $q<l<2q$ では無限遠での三根での評価を使う。
+後者の重因子を持つ場合には、三次曲面と平面の二次曲線上の修正が現れる。
+$H$ だけが三次の場合は、$F$ の最高係数の根をまず局所的に調べ、
+定数係数が残るときは第二列を固定する作用と比較する。
+最後の定理\ref{th:orbit-two-constant}で初めて、全ての座標を通じて $q$ が最小のものを選ぶ。
+
+\subsection{境界の重み付き射影平面と三次式}
+\begin{proposition}\label{prop:orbit-weighted-cubic}
+定理\ref{cor:orbit-two-dimension}の設定で $(l,q)=(2,1)$ とする。
+$F=\delta^2g$ が $c$ の三次式になる場合はない。
+\end{proposition}
+\begin{proof}
+$c^3$ の係数を一に規格化する。$h=\delta g,\ H=h^2-2Fg$ とする。
+$F,H$ の重み $(2,1)$ での次数は六以下、$d(h)=3$ であり、
+$c,D$ の初項は代数独立である。
+
+\smallskip\noindent\textbf{重み付き射影平面上の零点。}
+$P=\mathbb P(2,1,1)$ の座標を $[C_0:D_0:X]$ とし、
+$c=C_0/X^2,\ D=D_0/X$、$\Phi=X^6 F$ と書く。
+命題\ref{prop:orbit-quartic-bundle}と同じく、
+有限平面では $a,b$ を基底とする束を取る。
+$\Phi\ne0$ では $\mathcal O\oplus\mathcal O(3)$ の切断を
+\[
+                    (U,V)\longmapsto U+\frac V{X^3}\frac hF
+\]
+により行の函数体上の空間 $\langle a,b\rangle$ に入れる。
+実際、$1\wedge (h/F)=a\wedge b$ なので共通部分では基底変換となる。
+ここで $1=Da-cb$ である。$\mathcal O(3)$ は頂点では反射的層として使う。
+頂点 $[1:0:0]$ は $\Phi\ne0$ に入り、残る有限個の点は滑らかだから、
+反射的に延長すれば、頂点を除いて局所自由な層 $\mathcal W$ を得る。
+無限遠の一般点で $d(V/X^3)\le3$、$d(h/F)=-3$ なので、
+定理\ref{th:orbit-linear}より大域切断は $1$ の定数倍のみである。
+
+$1$ との外積によって
+\[
+   0\longrightarrow\mathcal O\longrightarrow\mathcal W
+        \longrightarrow\mathcal I_Z(3)\longrightarrow0
+\]
+となる。ここで $Z$ は滑らかな部分にある零次元の局所完全交叉で、
+有限平面では被約な原点のみである。頂点の近くでは上の直和表示を用いればよい。
+$H^1(P,\mathcal O)=0$ である。実際、$C_0$ の平方根を取る
+$\mathbb P^2$ からの有限被覆の不変部分を取ればよい。
+従って $H^0(P,\mathcal I_Z(3))=0$、特に $\operatorname{length}Z\ge6$ である。
+さらに $\Phi\in H^0(P,\mathcal I_Z^2(6))$ である。
+実際、有限平面では同命題の二次式の表示を使い、無限遠の一般点では
+\[
+                  2g=F(h/F)^2-H/F
+\]
+より $\operatorname{Sym}^2\mathcal W$ の切断となる。
+滑らかな部分に延長し、外積の対称二乗を取ると主張を得る。
+
+\smallskip\noindent\textbf{三つの根の差。}
+$P$ の頂点を除いた部分は $[D_0:X]$ を底とする $\mathcal O_{\mathbb P^1}(2)$
+の全空間で、$\Phi$ は各ファイバー座標 $y$ に関するモニックな三次式となる。
+$Z$ の無限遠部分の台は一点である。実際、そこでは三次式が重根を持つ。
+無限遠での底の座標を $x$、その点での $Z$ の長さを $k\ge5$ とすると、
+完備局所イデアルは
+\[
+                   I=(y-\psi(x),x^k)
+\]
+と書ける。実際、$x=0$ で $I$ の像の平方が三次式を含むので、
+像は一次の項を持つ。陰函数定理でその元を用いて $y$ を消去すればよい。
+有限平面の原点でも $k=1$ として同じ表示が使える。
+
+$\Phi$ が被約とする。二点のそれぞれで $y-\psi(x)$ を改めて $y$ とすれば、
+$\Phi\in I^2$ より局所表示は
+\[
+                  y^3+A y^2+x^k B y+x^{2k} C_1
+\]
+となる。判別式は根の差の平方三つの積なので底の $\mathcal O(12)$ の非零切断であり、
+この点での位数は $2k$ 以上、$x^{2k}$ の係数は
+$A^2(B^2-4AC_1)|_{x=0}$ である。
+二点での下界の和は十二以上なのでいずれも等号であり、他には判別式の零点がない。
+従って局所的に三つの根は全て冪級数となる。
+実際、一つは単根で、他の二つは $y=x^k w$ と代入して $x^{2k}$ を除けば単根になる。
+ゆえに正規化は射影直線の不分岐被覆であり、三つの切断に分かれる。
+有限平面でこれらを $c=A_i(D)$ とすると、$\deg A_i\le2$ である。
+無限遠での判別式の位数は十だから、そこで重なる二切断の差は五位で消える。
+これは相異なる二つの $\mathcal O(2)$ の切断では不可能である。
+
+従って $\Phi=L^2 N$ で $L,N$ は二次の重み付き斉次式、いずれも $C_0$ について
+モニックな一次式である。原点は特異点なので $L$ は原点を通る。
+無限遠で $u=y-\psi(x)$ と置き、$L,N$ の $u$ を法とした位数を
+$\alpha,\beta$ とする。$XL$ は $Z$ を通れないので $\alpha\le k-2$ である。
+$2\alpha+\beta\ge2k$ より $\beta\ge4$ となる。
+$L\ne N$ なら差は $\mathcal O(2)$ の非零切断なので $\alpha\le2$ である。
+すると $\partial_u(L^2N)$ は $u$ を法としてちょうど $2\alpha<k$ 位となり、
+この微分が $I$ に属することに反する。
+ゆえに $F=(c-A(D))^3$ で $A(0)=0,\ \deg A\le2$ である。
+$c$ から $A(D)$ を引く列操作を行うと、初項の独立性と重みを保って $F=c^3$ にできる。
+
+\smallskip\noindent\textbf{例外面の一般の直線。}
+$aD=1+bc$ と第一行への第二行の多項式倍の加算により
+\[
+ \begin{aligned}
+     2g&=ca^2+2bE(D)+2aG(c,D)+Q(c,D),\qquad G=G_0(D)+cJ(D),\\
+     h&=c^2a+DE+cG,\qquad H=(DE+cG)^2+2c^2 E-c^3 Q
+ \end{aligned}
+\]
+とできる。実際、第一行の取り替えで $G$ から $c^2$ の倍数を引ける。
+$U=a+J,\ W=cU+G_0$ と置く。
+$H(0,D)$ の次数より $\deg E\le2$ である。
+$h=c^2U+cG_0+DE$ で $d(U)>0$ だから $\deg G_0\ge3$ となる。
+$E=0$ なら $[c^2]H=G_0^2$ の次数が二を越える。
+$[c]H=2DEG_0$ の次数は四以下なので、$E=e\in\C^*$、$\deg G_0=3$ を得る。
+従って $d(U)=1$、また $h=cW+eD$ より $d(W)=1$ である。
+$K=[c^2]H,\ L_0=[c^3]H$ とすれば
+\[
+    K=G_0^2+2eDJ+2e,\quad \deg K\le2,\quad L_0\in\C,\qquad
+    2eDU+W^2-K=c(2g+L_0).
+\]
+以下 $G_0=\gamma(D^3+tD^2+uD+v)$ と書き、
+\[
+     P(D)=\frac{G_0^2-K}{\gamma^2 D}
+            =D^5+2tD^4+(t^2+2u)D^3+(2tu+2v)D^2+mD+n+s/D,
+                \qquad s=-2e/\gamma^2\ne0
+\]
+と置く。従って $J+1/D=P/s$ である。
+
+補題\ref{lem:orbit-weight-two}より $E$ の一般の直線で $D$ が座標になり、
+$c=r(D^2-SD+T)$、$U,W$ は一次式となる。ここで $r,S,T\in\C(z)$、
+$rT\ne0$ である。$P(D)$ を $D^2-SD+T$ を法として $A D+B_0$ と書く。
+$D$ はこの剰余環で可逆であり、$Da=1+cb$ から $sU=AD+B_0$ である。
+$W=cU+G_0$ の三次と二次の係数が消えるので
+\[
+                    rA=-s\gamma,\qquad B_0=(S+t)A .
+\]
+$W$ の一次の係数は $\gamma(S^2-T+tS+u)$ である。
+$2eDU+W^2-K=c(2B(z)+L_0)$ の二次の係数を比べれば
+\[
+ \begin{aligned}
+    2B(z)+L_0
+       &=-\frac{\gamma}{s} A
+            \left(T(S+t)^2-2v(S+t)+s/T\right),\\
+    A&=S^4+2tS^3+(t^2+2u)S^2+(2tu+2v)S+m\\
+      &\hspace{8mm}-(3S^2+4tS+t^2+2u)T+T^2-s/T .
+ \end{aligned}
+\]
+これらは $D^2=SD-T$ と $1/D=(S-D)/T$ による計算であり、二根が一致しても使える。
+
+\smallskip\noindent\textbf{二つ以上の極。}
+$T((S+t)A-B_0)=0$ は
+\[
+ -(S+t)T^3+(-2S^3+\cdots)T^2+(S^5+\cdots)T-s(2S+t)=0
+\]
+の形であり、省略項はそれぞれ $S$ のより低次の多項式である。
+$S$ が非定数なら、この三次式は $\C(S)$ 上既約である。
+実際、$S=\infty$ では $T/S^2$ の方程式の還元が
+$Y(1-2Y-Y^2)=0$ となり、三つの単根を持つ。
+二枝では $T\sim kS^2$、$k=-1\pm\sqrt2$ で、残る枝では
+$T\sim 2sS^{-4}$ である。ところが有理根があれば、既約分数の分子は $2S+t$、
+分母は $S+t$ を割るので、この三つの増大度はいずれも不可能である。
+従って前二枝はともに $\C(S,T)$ の場所であり、
+各枝で $A/S^4$ は $1-3k+k^2=2-5k\ne0$ に、
+括弧内を $S^4$ で割ったものは $k\ne0$ に近づく。
+従って $B$ は少なくとも二極を持つ。
+
+$S$ が定数なら $B$ が非定数なので $T$ が非定数である。
+三次と定数の係数から $S+t=2S+t=0$、従って $S=t=0$ である。
+このとき括弧内は $s/T$ となり、$A$ の $T^2$ と $-s/T$ の項により
+$T=0,\infty$ の双方で $B$ に極がある。
+いずれの場合も $\C(z)$ への引き戻しで二極以上となり、$B(z)$ が多項式であることに反する。
+\end{proof}
+
+\subsection{判別式が三次で最高係数が二次式のとき}
+\begin{proposition}\label{prop:orbit-lambda}
+定理\ref{cor:orbit-two-dimension}の設定で $q<l\le2q$ とし、
+$g\in R$ が $\delta$ に関して二次で $\deg_c F\le2$ とする。
+このとき
+\[
+       M=F/2=Ac^2+2BDc+CD^2,\quad A,B,C\in\C[D],\qquad A(0)\ne0 .
+\]
+$A$ は非零定数である。
+\end{proposition}
+\begin{proof}
+$F\in(c,D)^2$ より表示を得る。$t=\delta g/2$ とし、
+$K=H/4=t^2-Mg$ と置く。$[c^3]K=\rho\in\C^*$ であり、$\deg A\le2$ である。
+$D=\lambda$ で $M$ が恒等的に消えることはない。
+実際、その上で $K(c,\lambda)$ が平方となり、三次であることに反する。
+$\lambda=0$ でも $c$ の Laurent 多項式の平方で三次にはならない。
+従って $A(0)\ne0$ である。
+
+$A$ の根 $\lambda$ で $x=D-\lambda$ と置く。$M$ の根 $y$ を
+$\C((x))$ の代数閉包で取れば $K(y,D)$ は $\C((x))(y)$ の平方である。
+実際 $P=t-Mb/D\in\C[D^{\pm1},c]$ に対し $K(y,D)=P(y,D)^2$ である。
+$\lambda$ が単根なら、$B(\lambda)\ne0$ のときは
+$\C((x))$ の中に単純極を持つ根がある。
+$B(\lambda)=0$ のときは $C(\lambda)\ne0$ で、$x=u^2$ と置くと
+$\C((u))$ で根は単純極を持つ。いずれも $K(y,D)$ の極が三位になり不可能である。
+
+従って $A$ が非定数なら規格化して $A=x^2$ とできる。
+以下この場合に矛盾を導く。
+$\C(D)[c]$ で $P=MJ+Uc+V$ と割り算し、$s=b/D+J$ とする。
+命題\ref{prop:orbit-normal}と同様に
+\[
+        t=Ms+Uc+V,\qquad
+        g=Ms^2+2(Uc+V)s-\rho c/A+R_0,\qquad R_0\in\C(D)
+\]
+を得る。$D=0$ では $P-Ac/D=t-Aca-(2Bc+CD)b$ が行の多項式であるから、
+$J, U-A/D,V$ は正則である。他の有限点で極の候補は $\lambda$ だけである。
+
+\smallskip\noindent\textbf{$B(\lambda)=0$ の場合。}
+$B=x\beta$ とし、$L=C-\beta^2$ と置く。$C(\lambda)\ne0$ であり、$M$ の根は
+\[
+              y_\pm=(-D\beta\pm D\sqrt{-L})/x
+\]
+である。$L=0$ または $L$ の $x$ に関する位数が偶数なら、
+両根が $\C((x))$ で単純極を持ち、$K(y_\pm,D)$ が平方になることに反する。
+よって $m=\ord_\lambda L$ は正の奇数で $\beta(\lambda)\ne0$ である。
+$Uy_\pm+V$ の平方は $K(y_\pm,D)$ なので、$x$ に関する両者の位数は $-3/2$ である。
+差と平均を取ると
+\[
+             \ord_\lambda U\ge-(m+1)/2,\qquad
+             W=V-D\beta U/x,\qquad \ord_\lambda W\ge-1
+\]
+を得る。最後の不等式では $W$ の位数が整数であることを用いた。
+
+$T=(Ac+BD)s+U$ は $G$ 上で正則であり、$D=\lambda$ では定数となる。
+実際、$D=0$ での正則性は $aD=1+bc$ と $J,U-A/D$ の正則性から従う。
+$D=\lambda$ では
+\[
+        MT=(Ac+BD)t+D^2 L U-Dx\beta W-cx^2 W
+\]
+を用いればよい。右辺は正則で $x=0$ では定数、左辺の $M$ はそこで非零定数となる。
+$T$ の他の極の候補はない。$D$ の任意の多項式 $U_1$ に対し、
+$T-U_1$ から $x=0$ での定数値を引いて $x$ で割ると、
+正則で $\delta$ に関して一次となる。よって定理\ref{th:orbit-linear}から
+$d(T-U_1)>q$ である。特に $d(T)>q$ であり、$U_1$ を $U$ の無限遠での
+多項式部分とすれば $d(T-U)>q$ も成り立つ。
+
+$M$ の重みの上界から $d(Ac+BD)\le l+2q$ である。従って
+\[
+       d(s)=d(T-U)-d(Ac+BD)>-l-q\ge-3q,\qquad d(sT)>-2q .
+\]
+ところが体積形式は $dc\wedge dD\wedge ds$ の定数倍であるから、
+$dg\wedge dD\wedge ds$ の係数は
+\[
+          d(2sT-\rho/A)\le q+d(s)
+\]
+を満たす。$d(\rho/A)=-2q$ より $d(T)\le q$ となり矛盾する。
+
+\smallskip\noindent\textbf{$B(\lambda)\ne0$ の場合。}
+$D=\lambda$ では $M$ の二根の一つは正則で、他は二位の極を持つ。
+従って $Uy+V$ は前者で正則、後者で三位の極を持つから、$U,V$ は高々単純極を持つ。
+$MJ=P-Uc-V$ より $J$ も高々単純極を持ち、$M(c,\lambda)$ が一次式なので
+$xJ$ の $x=0$ での値は定数 $j$ である。
+第一行に第二行の $J-j/x$ 倍を加えた座標で $s=b/D+j/x$ と書ける。
+$U$ の留数は $-2\lambda B(\lambda)j$ である。従って
+\[
+       T=(Ac+BD)s+U,\qquad
+       T_0=T+\lambda B(\lambda)j/x=Aa+B b+jxc+U_0(D),\qquad U_0\in\C[D]
+\]
+となる。$\delta T_0=Ac+BD$ より $e=d(T_0)>0$ であり $d(T)=e$ である。
+
+$n=d(b)>0$ とすると $d(s)=n-q$ である。
+第二列を固定し $\delta'a=b,\ \delta'c=D$ とする作用の増分の最大値を $k'$ とすると
+\[
+       \delta'g=D(2sT-\rho/A),\qquad n+e=d(\delta'g)\le k'\le n+q
+\]
+より $e\le q$ である。$n\le q$ なら $(T_0-B(\lambda)b-U_0(\lambda))/x$
+が正則で $\delta$ に関して一次、かつ $d$ は零以下となり定理\ref{th:orbit-linear}に反する。
+
+そこで $n>q$ として
+\[
+  Q=Ag-T^2+\rho c
+     =D^2(AC-B^2)s^2+2(AV-BDU)s+AR_0-U^2\in\C(D)[b]
+\]
+と置く。$l\le2q$ より $d(Q)\le2q$ である。
+各係数の $D=\infty$ での多項式部分を取ったものを $Q_0\in\C[b,D]$ とする。
+$[b^2]Q_0=AC-B^2$ は $D=\lambda$ で非零であり、
+取り除いた部分は $b$ の一次以下で係数の $d$ は $-q$ 以下だから
+$d(Q_0)\le\max(2q,n-q)$ である。
+重み $(n,q)$ での $Q_0$ の最高重みを $J_0$、最高部の初項の対での重複度を $N$ とすると、
+命題\ref{prop:orbit-normal}冒頭の Euler 導分の評価で
+\[
+    2n\le J_0\le\max(2q,n-q)+N(q-e),\qquad
+    1\le N\le J_0/\operatorname{lcm}(n,q).
+\]
+$J_0-N(q-e)\ge J_0(1-(q-e)/n)\ge2(n-q+e)>n-q$ より
+$J_0\le2q+N(q-e)$ となり、同命題冒頭と同じ矛盾を得る。
+\end{proof}

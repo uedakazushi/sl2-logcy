@@ -1,6 +1,6 @@
 # SL₂ の厳密 log CY 開部分の分類
 
-2026-12-24 / v0.55
+2026-12-24 / v0.56
 
 ## 研究固有の方針
 
@@ -28,7 +28,9 @@
 - [定理48.57–65](papers/sections/quadric-orbits.tex)で $B_\varphi$ の例外面を動かす加法群の一般軌道上での例外面の方程式の次数を $M-1$ 以上とした。[定理48.125](papers/sections/translation.tex)で全ての長さについて $D\ge2(M-1)$ を得た。各段階で平行移動に不変な二次式を用いて展開係数の分母を除き、一般軌道の射影を三通りに絞る。曲線中心は直線か双次数 $(1,1)$ に限る。[定理48.66](papers/sections/quadric-matrix.tex)で $Z_k$、$k>0$ の四つの行列成分が円錐曲線について全て一次以下となる可能性を排除。
 - [命題48.129](papers/sections/equal-row.tex)で $B_p$ の等号 $D=2L$（$L=M-1$）には、無限遠の中心が点、最大の極の位数 $m\ge4$、行比の展開の $m-1$ 次で最初の単純極、修正前の面で $(af^m)|_S$ が $YQ^m$ の定数倍、という条件を得た。[命題48.164–系48.166](papers/sections/equal-resultant.tex)で行・列の終結式の相反性と根の展開から、さらに $\beta=1$、$p$ に重根があり、$(2L-1)m\ge L^2+3L-1$ が必要となる。重根がある場合の等号の実現は未決定。
 - [定理48.138・系48.139–140](papers/sections/orbit-product.tex)で、両模型の任意の同型について、一行を固定する標準加法群の軌道上で一次以下の非定数函数は全て修正前の面で極を持つと示した。列でも成立し、係数と例外面の方程式に次数制限はない。[命題48.130・系48.131・命題48.132](papers/sections/row-surface.tex)の一般ファイバーの降下を、[補題48.134–命題48.136](papers/sections/orbit-linear.tex)の傾きの簡約、二つの円錐の比較と、命題48.137の平面曲線の重複度の比較で拡張した。修正前の非定数函数の軌道次数は二以上で、最高係数の重みにも上界がある。軌道次数二なら全てのファイバーが整となり、判別式の鉛筆の有限の各元は行の函数体で非平方である。
-- [定理48.153・48.163](papers/sections/quadratic-bound.tex)で、修正前の函数 $g$ が軌道上二次なら、$F=\delta^2g$ と $H=(\delta g)^2-2Fg$ の一方は簡約した行の大きい側の座標について三次以上となる。固定した標準作用で $(R\cap\ker\delta^3)/\mathbb C$ は高々一次元であり、非零なら $q<l\le2q$、境界の $l=2q$ では $(l,q)=(2,1)$ である。等しい極は[射影平面上の束と四次式](papers/sections/quadratic-plane.tex)、[三次式と二次式の重複度](papers/sections/quadratic-low.tex)で排除し、最後に判別式の偏極で一意性を得る。[補題48.141–143](papers/sections/quadratic-orbit.tex)の重みと直線の分離、[判別式の一次の場合](papers/sections/quadratic-pencil.tex)、[二つの座標の積](papers/sections/quadratic-split.tex)、[モニックな場合](papers/sections/quadratic-monic.tex)、[行と列の併用](papers/sections/quadratic-normal.tex)、[二次形式と分岐](papers/sections/quadratic-form.tex)、[平方の場合](papers/sections/quadratic-square.tex)に証明を分けた。
+- [定理48.153・48.163](papers/sections/quadratic-bound.tex)で、修正前の函数 $g$ が軌道上二次なら、$F=\delta^2g$ と $H=(\delta g)^2-2Fg$ の一方は簡約した行の大きい側の座標について三次以上となる。等しい極は[射影平面上の束](papers/sections/quadratic-plane.tex)と[初項の重複度](papers/sections/quadratic-low.tex)で除かれる。[補題48.141–143](papers/sections/quadratic-orbit.tex)の重みと直線の分離、[判別式の一次の場合](papers/sections/quadratic-pencil.tex)、[二つの座標の積](papers/sections/quadratic-split.tex)、[モニックな場合](papers/sections/quadratic-monic.tex)、[行と列の併用](papers/sections/quadratic-normal.tex)、[二次形式と分岐](papers/sections/quadratic-form.tex)、[平方の場合](papers/sections/quadratic-square.tex)に証明を分けた。
+- [定理48.179](papers/sections/cubic-orbit.tex)で、両模型のいずれかが $G$ と同型なら、任意の行列座標で一行または一列を固定する標準加法群作用について $R\cap\ker\delta^3=\mathbb C$ と示した。[重み付き射影平面と最高係数の根](papers/sections/cubic-weighted.tex)、[三根での評価の次元](papers/sections/cubic-evaluation.tex)、[三次曲面と二重被覆](papers/sections/cubic-surfaces.tex)、[二次曲線上の中心と四次被覆](papers/sections/cubic-centers.tex)を用いる。系48.180で $R$ の標準次数三以下の部分は定数を除いて三次元以下、軌道次数三から五の函数のファイバーは例外面全体を含む値を除き整である。同型の存在自体は未決定。
+- [命題48.181](papers/sections/equal-cubic.tex)で、$B_p$ の等号 $D=2L$ なら $m\ge5$ であり、行比を規格化して二次の項を除くと必ず三次の項が残る。二つの展開で係数の指数の両端を評価し、一次の排除を使う。
 - [定理48.72–73](papers/sections/exchange-degrees.tex)と[定理48.74–75](papers/sections/exchange-cubic.tex)の次数制約は周囲のシンプレクティックな判定と独立である。$B_\varphi$ が実現すれば、どの行列座標でも除く因子の方程式 $t$ の標準次数は三以上となる。
 - [命題48.76](papers/sections/quadric-point.tex)で $B_\varphi$ の極の最大位数を最小にしたとき、中心が点で行列成分の初項が生成する環の超越次数が二なら、行・列の変換を経て三種類のいずれかの二項関係を得た。超越次数一も残る。
 - $D_r$（$r\ge5$）、$E$ の実現例はないというのが予想 (N)。[第19節](papers/sections/normal-cubic.tex)で次数三以下を排除した。第20–24節で底の変換、モノドロミー、Euler 数を制限する。第30–40節では $D_r$ の唯一の衝突点を [定理40.5](papers/sections/special-cost.tex)で $s=0$ に限定し、第41節で各階数で有界な表示と同型判定を得た。$E$ 型には格子制約だけでは足りない（注意31.4）。
@@ -36,7 +38,7 @@
 ## 優先課題
 
 1. (P) はアフィン二列が多項式グラフまたは一次の直線型の開部分と同型であること。二値とも非零では $B_\varphi$ の例外面上で行列成分の初項を調べる。$M=4$ の単項式の例では、順序付き被覆上に埋め込み Lagrange 球面がないため、$Z_k$ の議論を直接適用できない。実現するものは (P) の反例となるので分類表を拡張する。
-2. アフィン二列で (P) を得るには $B_\varphi$ と $Y_h$ を $G$ から区別すれば十分である。零上の分離が無条件となったため、分岐指数の列挙は不要である。二つの修正で $L=3$ の次の次数は $D=6$ となる。最優先は次数の上限を仮定せず、行を固定する加法群の最高部の軌道次数と、修正前の面の函数が剰余体の二座標で持ち得る極を比較すること。定理48.163で軌道上二次の函数は定数倍と平行移動を除いて一意となる。残る $q<l\le2q$ では判別式の鉛筆は $c$ について三次であり、まず境界 $(l,q)=(2,1)$ を扱う。最初に両多項式の共通平方因子を調べ、一般の二重被覆の正規化が種数一となる場合と有理的な場合に分ける。$B_\varphi$ の等号では、$p$ の重根上で系48.166の Puiseux 根の極とその差の位数を、二つの方向に同時に評価する。無限遠の中心が直線なら、命題48.132の一次式の分母を払った後も正の極が残る。次の初項が行の多項式で消せる限り次数を下げ、最初に消せない関係を求める。
+2. アフィン二列で (P) を得るには $B_\varphi$ と $Y_h$ を $G$ から区別すれば十分である。零上の分離が無条件となったため、分岐指数の列挙は不要である。二つの修正で $L=3$ の次の次数は $D=6$ となる。最優先は次数の上限を仮定せず、行を固定する加法群の最高部の軌道次数と、修正前の面の函数が剰余体の二座標で持ち得る極を比較すること。定理48.179により軌道次数二以下は尽くした。次は $B_p$ の等号で、命題48.181の三次の項に従って標準最高部の双次数 $(2L,2L)$ の曲線と行比の形式グラフの接触を測る。最初の $2m-1$ 点での重複度和を求め、低双次数の成分を種数と交点数で限定する。併せて、系48.166の Puiseux 根の極とその差を二方向に評価する。次数に依らない方針としては、三次の軌道係数に系48.180のファイバーの整性を合わせる。無限遠の中心が直線なら、命題48.132の一次式の分母を払った後も正の極が残る。次の初項が行の多項式で消せる限り次数を下げ、最初に消せない関係を求める。
 3. (N) は $s=0$ に残る固定直線の退化値の方程式（第37–41節）を規格化した上で、$t=0$ の端の条件と比較する。別方向として次数四以上での無限遠の非 lc 中心を分類し、座標の取り替えによる次数降下を調べる。$E$ 型では端の欠損と周期が追加の入力になる。
 4. 組版と計算の再現手順は [README](README.md) を参照。公表前の重点点検は以下の通り。
 

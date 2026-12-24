@@ -1,0 +1,213 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{三次式の剰余空間と無限遠での評価}
+定理\ref{th:orbit-linear}の設定で $D=d_0$ とし、$g\in R$ は軌道上二次、
+$h=\delta g,\ F=\delta h,\ H=h^2-2Fg$ とする。
+行を簡約して $q<l<2q$ とし、以下の記号を使う。
+\[
+ L=l/q,\qquad \epsilon=d(h)/q,\quad \kappa=k/q,\quad
+ m=\deg_{(L,1)}F,\quad b_0=d(F)/q .
+\]
+$F$ が $c$ について三次なら、補題\ref{lem:orbit-weight-two}により
+$g$ を定数倍して次の形にできる。
+\[
+ F=c^3+A(D)c^2+B(D)c+C(D),\qquad
+ \deg A\le2,\quad\deg B\le3,\quad\deg C\le5 .
+\]
+$H$ も同じ次数の上界を満たし、$[c^3]H$ は定数である。
+同補題の証明で最高部の重複度が一以下だったことと
+補題\ref{lem:orbit-slope}の Euler 導分の評価から
+\[
+ m\le b_0+L+1-\kappa,\qquad m-L-1\le\epsilon\le\kappa\le L+1 .
+\]
+従って
+\begin{equation}\label{eq:strict-cubic-weights}
+ b_0-\epsilon\ge m-L-1,\qquad b_0\ge 2m-2L-2 .
+\end{equation}
+最高部が単項式なら $b_0=m$ である。$b_0<m$ なら初項が従属するため
+$\kappa<L+1$ であり、$F,H$ ともに $c^2D^2$ の項を持たない。
+
+\begin{lemma}\label{lem:strict-cubic-injection}
+$F$ が上のモニック三次式であるとし、
+\[
+ P=h-Fb/D,\qquad \mathcal A=\C[c,D]/(F)
+\]
+と置く。$P\in\C[c,D,D^{-1}]$ であり、$\mathcal A[1/D]$ で $P^2=H$ である。
+$c$ の次数が二以下の多項式 $M,N\in\C[c,D]$ に対し、
+\[
+ M(0,0)=0,\qquad \deg_{(L,1)}M\le b_0-\epsilon,\qquad
+ \deg_{(L,1)}N\le b_0
+\]
+ならば $MP+N$ の剰余類は $\mathcal A$ に属し、
+$(M,N)\mapsto MP+N\bmod F$ はこの空間上で単射である。
+\end{lemma}
+\begin{proof}
+$F_0=F(c,0)$ とすると $F\in(c,D)^2$ より
+$h-(F_0/c)a-((F-F_0)/D)b$ は正則な不変量であり、
+$aD-bc=1$ により $P=F_0/(cD)+P_0$、$P_0\in\C[c,D]$ となる。
+$D$ を可逆にして $b=0$ と置けば $P^2-H$ は $F$ の倍数である。
+$M_0=M(c,0)$ とすれば $c\mid M_0$ だから
+\[
+                    T=MP+N-\frac{M_0 F}{cD}\in\C[c,D].
+\]
+$\mathcal A$ は $\C[D]$ 上自由であり、$T$ が所望の剰余類を与える。
+この類が零なら
+\[
+        \frac{Mh+N}{F}=\frac{M-M_0}{D}b+\frac{M_0}{c}a+\frac{T}{F}
+\]
+は $G$ 上正則で、その $\delta$ による微分は $M$ である。
+重みの条件から左辺の $d$ は零以下なので、定理\ref{th:orbit-linear}より
+$M=0$ である。従って $F\mid N$ となり、次数から $N=0$ を得る。
+\end{proof}
+
+\begin{proposition}\label{prop:strict-cubic-reduced}
+$q<l<2q$ で $F$ が $c$ について三次なら、$F$ は重因子を持つ。
+\end{proposition}
+\begin{proof}
+重因子がないと仮定し、$\Delta=\operatorname{disc}_c F\ne0$ と置く。
+まず次を示す。
+\begin{equation}\label{eq:strict-cubic-disc}
+       \deg\Delta\ge3,\qquad \deg A=2\ \Longrightarrow\ \deg\Delta\ge4 .
+\end{equation}
+$D\mid B,\ D^2\mid C$ より $D^2\mid\Delta$ である。
+$c=z-A/3$ と書き $F=z^3+pz+r$ とすると
+\[
+ \Delta=-4p^3-27r^2,\qquad
+ p\Delta'-3p'\Delta=-27rS,\quad S=2pr'-3p'r .
+\]
+$r(0)\ne0$ ならこの等式から、$r(0)=0$ なら $p(0)=0$ から、$D\mid S$ となる。
+$\deg\Delta<\max(3\deg p,2\deg r)$ なら
+$\deg p=2j,\ \deg r=3j$、$j\ge1$ である。
+このとき $S=0$ なら $r^2/p^3$ が定数となり、最高項の相殺から
+$\Delta=0$ となってしまう。従って
+$1\le\deg S\le\deg\Delta-j-1$ である。
+他方 $\max(3\deg p,2\deg r)\le2$ なら $p$ は定数、$r$ は一次以下である。
+$D^2\mid\Delta\ne0$ から $r(0)=p(0)=0$ を要するが、
+$A(0)=0$ のとき $r=C-AB/3+2A^3/27$ は $D^2$ で割れるため矛盾する。
+これで第一の評価を得た。$\deg A=2$ なら
+$\deg p=4,\ \deg r=6$ であり、相殺があっても $j=2$ なので第二の評価も従う。
+
+$D=\infty$ で $F$ の三根を Puiseux 級数 $x_i$ とし、
+$D$ の極の位数を一とした有理数値の極の位数を $\rho$ と書く。$\rho(0)=-\infty$ とする。
+$\rho(P(x_i,D))=\rho(H(x_i,D))/2$ である。
+$n_i\ge\max(0,2\rho(x_i))$ に対し、$U\in\mathcal A$ で
+$\rho(U(x_i,D))\le n_i$ を満たすものの空間 $W$ は
+\begin{equation}\label{eq:strict-cubic-dim}
+           \dim_\C W\le 3+\left\lfloor\sum_i n_i-\frac{\deg\Delta}{2}\right\rfloor
+\end{equation}
+を満たす。実際、基底 $1,c,c^2$ の評価行列は Vandermonde 行列で、
+逆行列により $U$ の三係数の次数が有界だから $W$ は有限次元である。
+$D^j c^a$ を $(j,a)$ の辞書式順序で並べ、各 $a=0,1,2$ ごとに
+$W$ の元の最高項として現れる $D^j c^a$ の最大の $j$ を $j_a$ とする。
+$1,c,c^2\in W$ だから全て存在する。消去により $\dim W\le\sum_a(1+j_a)$ である。
+この三つの最高項を実現する元の係数行列は、各列の $D^{j_a}$ の係数を取ると
+対角成分の非零な三角行列になる。その行列式の次数は $\sum_a j_a$ で、
+評価行列を掛けると極の位数はさらに $\deg\Delta/2$ 増える。
+結果の各行の極の位数は高々 $n_i$ だから評価を得る。
+
+補題\ref{lem:strict-cubic-injection}で $M$ の空間として
+\[
+ \mathcal M_0=\langle c,D\rangle,\qquad
+ \mathcal M_1=\langle c,D,D^2\rangle,\qquad
+ \mathcal M_2=\langle c,D,D^2,cD\rangle
+\]
+の一つを使う。$N$ の空間 $\mathcal N(i,j,t)$ は
+$1,c,c^2$ の各係数が順に $D$ の次数 $i,j,t$ 以下のものとする。
+次の表に、各場合で使う $\mathcal M_s,\mathcal N(i,j,t)$ と
+像に対する極の上界 $(n_1,n_2,n_3)$ を示す。
+最後の二列は定義域の次元と式\eqref{eq:strict-cubic-dim}による上界である。
+\[
+\begin{array}{c|cc|c|c|rr}
+ &s&(i,j,t)& (n_1,n_2,n_3)&\deg\Delta\text{ の下界}&
+ \dim(\mathcal M_s\oplus\mathcal N)&\dim W\text{ の上界}\\ \hline
+ 1a&2&(4,3,2)&(6,4,4)&4&16&15\\
+ 1b&2&(5,3,2)&(6,5,5)&5&17&16\\
+ 2 &1&(4,3,1)&(14/3,14/3,14/3)&10&14&12\\
+ 3 &1&(4,2,1)&(9/2,9/2,9/2)&9&13&12\\
+ 4a&0&(4,2,1)&(4,4,4)&8&12&11\\
+ 4b&0&(3,2,0)&(7/2,7/2,7/2)&8&10&9\\
+ 5 &0&(3,2,1)&(3,3,3)&3&11&10
+\end{array}
+\]
+以下で表を確認する。各根の極の上界を $u$ としたとき、
+$H$ の各単項式の重み $(u,1)$ の最大値の半分が $P$ の極の上界を与える。
+それに $\mathcal M_s$ の同じ重みの上界を足した値と、
+$\mathcal N(i,j,t)$ の上界 $\max(i,j+u,t+2u)$ の大きい方を使える。
+
+\smallskip\noindent\textbf{1. $\deg A=2$。}
+$m=b_0=2L+2$ である。$F,H$ ともに $D^5$ の項を持たなければ 1a、
+それ以外を 1b とする。1b なら $L\ge3/2$ であり、いずれも表の重みが許される。
+$c=D^2 y$ とすれば最高部は $y^2(y+[D^2]A)$ で、
+ただ一つの根 $x_1$ は極の位数二の Laurent 級数である。
+残り二根の和は $(B-x_2x_3)/x_1$、積は $-C/x_1$ で、
+和の極は一以下である。$\deg C\le4$ なら両根の極は一以下で、
+$\deg C=5$ ならともに $3/2$ で最高係数は互いに逆符号、$\deg\Delta=11$ となる。
+従って $P$ の極は第一根で三以下、残りでは 1a で二以下、1b で $5/2$ 以下である。
+1b で $\deg C\le4$ のとき、仮に $\deg\Delta=4$ なら
+$(x_2-x_3)^2$ は極の位数 $4-8=-4$ の Laurent 級数なので
+平方根も Laurent 級数である。従って $x_2,x_3$ ともに Laurent 級数だが、
+$H(x_2,D)$ は $D^5$ の項によって極の位数が五であり、平方にならない。
+式\eqref{eq:strict-cubic-disc}と併せて表の評価を得る。
+
+\smallskip\noindent\textbf{2. $\deg A\le1,\ \deg C=5$。}
+$m=\max(3L,5)$ であり、$L=5/3$ 以外では $b_0=m$、
+$L=5/3$ でも式\eqref{eq:strict-cubic-weights}より $b_0\ge14/3$ である。
+また $m-L-1\ge2$ なので表の重みが許される。
+$c=D^{5/3}y$ で最高部は $y^3+[D^5]C$ となり、
+三根の極は $5/3$、最高係数は相異なる。従って $\deg\Delta=10$ であり、
+$P$ の極は $8/3$ 以下である。
+
+\smallskip\noindent\textbf{3. $\deg A\le1,\ \deg C\le4,\ \deg B=3$。}
+$m=\max(3L,L+3)$ で、$L=3/2$ 以外では $b_0=m$、
+$L=3/2$ でも $b_0\ge4$ である。$m-L-1\ge2$ であり、表の重みが許される。
+$c=D^{3/2}y$ で最高部は $y^3+([D^3]B)y$ で三単根を持つ。
+従って $\deg\Delta=9$、三根の極は $3/2$ 以下、$P$ の極は $5/2$ 以下である。
+
+\smallskip\noindent\textbf{4. $\deg A\le1,\ \deg B\le2,\ \deg C=4$。}
+$m=\max(3L,4)$ であり $m-L-1\ge L$ である。
+$b_0=m$ なら 4a とする。$b_0<m$ なら 4b とし、このとき $L=4/3$、
+$b_0\ge10/3$ である。従って表の重みが許される。
+$c=D^{4/3}y$ で最高部は $y^3+[D^4]C$ となり、
+三根の極は $4/3$、$\deg\Delta=8$ である。
+$H$ に $D^5$ の項があれば $\prod_i H(x_i,D)$ は極の位数十五であるが、
+これは $\C(D)$ の元 $\prod_i P(x_i,D)$ の平方なので不可能である。
+従って $P$ の極は $7/3$ 以下であり、
+4b ではさらに $H$ に $c^2D^2$ の項がないから $13/6$ 以下となる。
+
+\smallskip\noindent\textbf{5. $\deg A\le1,\ \deg B\le2,\ \deg C\le3$。}
+$m=b_0=3L$ かつ $m-L-1\ge L$ であり、表の重みが許される。
+三根の極は一以下である。4 と同じ平方の議論により $H$ に $D^5$ の項はなく、
+$P$ の極は二以下である。
+
+以上どの場合も $\dim W$ が定義域の次元に達せず、単射に反する。
+\end{proof}
+
+\begin{corollary}\label{cor:strict-cubic-repeated}
+$q<l<2q$ で $F$ が $c$ について三次なら、定数倍と定数係数の列操作により
+$F=c^2(c-r)$、$r\in\C$ と書ける。このときも $d(c)=l$ は変わらない。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:strict-cubic-reduced}より $F=(c-p(D))^2(c-r(D))$ と書ける。
+実際、モニックな三次式の重因子は $c$ に関して一次である。
+前証明の根の極の評価より、極が一より大きい根は全て単根であり、
+極は二以下だから $\deg p\le1,\ \deg r\le2$ である。
+$F\in(c,D)^2$ より $p(0)=0$ であり、$c$ から $p$ を引いて $p=0$ とできる。
+ここで $r$ も取り替えた。
+
+$\deg r=j=1,2$ と仮定する。前証明の三つの評価を
+\[
+                 U(0,D),\quad (\partial_c U)(0,D),\quad U(r(D),D)
+\]
+に替える。これは $\mathcal A$ 上で定義され、基底 $1,c,c^2$ に関する行列式は $r^2$ である。
+従って三つの極の上界を $n_i$ とすれば、それらの条件を満たす空間が $1,c,c^2$ を含むとき、
+式\eqref{eq:strict-cubic-dim}と同じ証明で次元は $3+\lfloor\sum_i n_i-2j\rfloor$ 以下である。
+$P(0,D)$ の極は $H(0,D)$ の次数が五以下で平方となるため二以下である。
+同じく $P(r(D),D)$ の極は $j=1$ で二以下、$j=2$ で三以下となる。
+
+$j=1$ なら $m=b_0=3L$ で、補題\ref{lem:strict-cubic-injection}で
+$M\in\langle c\rangle,\ N\in\mathcal N(3,2,1)$ とできる。
+像の極の上界は $(3,2,3)$ であり、十次元から九次元以下への単射となり矛盾する。
+$j=2$ なら $m=b_0=2L+2$ で、
+$M\in\langle c,cD\rangle,\ N\in\mathcal N(4,3,2)$ とできる。
+像の極の上界は $(4,3,6)$ なので、十四次元から十二次元以下への単射となり、やはり矛盾する。
+いずれも $c\mid M$ だから第二の評価に $P$ の微分は現れない。
+\end{proof}

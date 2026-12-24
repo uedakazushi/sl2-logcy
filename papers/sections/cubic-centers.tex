@@ -1,0 +1,315 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{四つの直線の座標と修正前の面}
+\begin{lemma}\label{lem:strict-quartic-inverse}
+定理\ref{th:orbit-linear}の設定で、$g\in R$ は軌道上二次とする。
+$K=\C(\xi)$ 上の一般ファイバー $g=\xi$ が
+\[
+                 vv'=H(Y),\qquad H(Y)=Y^4\big(A(-2p\xi/Y)-\xi\big),
+                  \qquad A\in\C[t],\quad\deg A=4,\quad p\in\C^*
+\]
+と同型になることはない。$H$ の $K^*$ 倍も許す。
+\end{lemma}
+\begin{proof}
+$K[Y]/(H)=\C(t)$、$t=-2p\xi/Y,\ \xi=A(t)$ であり、$H$ は既約である。
+実際 $\C(t)/\C(A(t))$ は四次で、$A(t)/t$ は $A(t)$ と合わせて $t$ を生成する。
+この曲面の単元は $K^*$ である。$v$ を可逆にすれば単元は $K^*v^\Z$ であり、
+$v=0$ の上でも可逆でなければならないからである。
+従って相対二形式は $d\log v\wedge dY$ の $K^*$ 倍である。
+これは $\nu=-d$ に沿い単純極を持つ。
+
+補題\ref{lem:orbit-lines}の降下により、同じ $H$ を用いた表示
+\[
+                   fv_1=H(Y_1),\qquad
+                d\log f\wedge dY_1=\pm d\log v\wedge dY
+\]
+がある。実際、$d(v),d(v')$ の一方が正ならその座標を使えばよく、
+いずれも非正なら $d(Y)\le0$ で、両方零では単純極に反する。
+負の座標は命題\ref{prop:surface-row-positive}の証明の通り $f$ の $K^*$ 倍である。
+$f=0$ の函数体で定数体を比べると $\ell=\deg B=4$ であり、
+$Y_1|_E$ は $\C(z)$ の元で、
+\begin{equation}\label{eq:strict-quartic-parameter}
+      t=\frac{-2p\xi}{Y_1|_E},\qquad \C(t)=\C(z),\qquad
+                     \xi=A(t)=B(z)
+\end{equation}
+となる。この $t$ は $z$ の一次式である。実際、一次分数変換であり、
+二つの多項式の極はそれぞれ無限遠だけである。
+
+\smallskip\noindent\textbf{修正前の面上の直線座標。}
+命題\ref{prop:surface-row-positive}の証明と同じく、
+$f$ の相対二形式に関する Hamilton 導分は局所冪零である。
+実際、上の表示で $Y_1$ を $f$ に、$v_1$ を $H'(Y_1)$ に写す導分の $K^*$ 倍となる。
+同証明の $R$ への制限により、$W=g|_S$ は $S$ 上の非零の局所冪零導分で不変で、
+その多項式代表の最小全次数 $b_0$ について $4=\ell\ge3b_0$ を得る。
+ゆえに $W$ は定数項を許す一次式である。
+
+$Y_h$ の場合、第\ref{subsec:marked-cubic}小節の座標 $x,T,X$ は
+中心で順に次数三、四、五である。よって $W$ は定数倍と平行移動を除き
+$T+\lambda x$ となる。しかし一般ファイバーは $xX=T^2$ より $\Gm$ であり、
+非零の局所冪零導分の不変量にはなれない。実際、局所冪零導分は単元を殺す。
+$B_\varphi$ の場合、第\ref{subsec:relative-quadric}小節の座標と多項式を
+混同を避けて $X_0,Y_0,Z_0,p_1$ と書くと
+\[
+       X_0Y_0=Z_0(Z_0+1),\qquad
+       (X_0,Y_0,Z_0)|_\Gamma=(z(1+zp_1(z)),p_1(z),zp_1(z)),\quad \deg p_1\ge3 .
+\]
+$\deg p_1=3$ では $W$ は定数倍と平行移動を除き $Z_0+\lambda Y_0$ となり、
+やはり一般ファイバーが $\Gm$ だから不可能である。
+従って $\deg p_1=4,\ W=\alpha Y_0+\beta,\ \alpha\ne0$ であり、
+$W=\xi$ のファイバーは $K$ 上 $Z_0$ を座標とする直線である。
+
+ここで $d(Y_1)=0$ を示す。負なら相対二形式の単純極に反する。
+$m=d(Y_1)>0$ なら、$N=f^mY_1$ は $g$ の非零多項式で分母を払えば $R$ に属する。
+実際、$Y_1$ は一般ファイバーの正則函数であり、$d(N)=0$ だからである。
+\[
+          d\log f\wedge dN=f^m\,d\log f\wedge dY_1
+\]
+の留数は零なので、$N|_S$ は $W=\xi$ の直線上で微分が零となり、$K^*$ の元である。
+ところが $N|_E=0$ なので $N|_S$ は中心で消え、矛盾する。
+
+ゆえに $Y_1$ 自身も $g$ の非零多項式で分母を払えば $R$ に属する。
+$d\log f\wedge dY_1$ の留数は $W=\xi$ の直線上で零点のない正則一形式である。
+実際、修正前の零点のない三形式を $f$ で割ったものに対し、
+$S$ での留数をさらに $dW$ で割ったものの $K^*$ 倍である。
+従って $Y_1|_S$ は $Z_0$ の一次式であり、$Z_0|_\Gamma=zp_1(z)$ より
+\[
+                  Y_1|_E=Y_1|_\Gamma\in K+Kz=K+Kt
+\]
+となる。これは式\eqref{eq:strict-quartic-parameter}の $Y_1|_E=-2p\xi/t$ に反する。
+実際、$t$ は $K$ 上四次である。
+\end{proof}
+
+以下 $q<l<2q$ で、系\ref{cor:strict-cubic-repeated}と
+補題\ref{lem:strict-triple-surface}の後に残った
+\[
+                         F=c^2(c+L),\qquad L\in\C^*
+\]
+を扱う。この小節の $L$ は定数項を表す。補題\ref{lem:orbit-slope}の表示を
+$2g-(c+L)a^2$ に使い、$bc=aD-1$ を代入し、さらに第一行に第二行の
+多項式倍を加えて $a$ の係数から $c(c+L)$ の倍数を除く。すると
+\[
+   2g=(c+L)U^2+2PU+2bE_0+Q(c,D),\qquad
+   U=a+J,\quad P=G_0-LJ,\qquad E_0,G_0,J\in\C[D]
+\]
+と書ける。実際、平方完成前の $a$ の係数を $2(G_0+cJ)$ とすればよい。
+このとき
+\[
+ \begin{aligned}
+    h&=c(c+L)U+cP+DE_0,\\
+    H&=(DE_0+cP)^2+2c(c+L)E_0(1+DJ)-c^2(c+L)Q .
+ \end{aligned}
+\]
+$[c^3]H$ は定数で、それ以上の項はないから $Q$ は定数である。
+$g$ を平行移動して $Q=0$ とする。係数の次数の制限は
+\[
+  \deg E_0\le1,\qquad \deg\big(E_0(DG_0+L)\big)\le3,\qquad
+  K=P^2+2E_0(1+DJ),\quad\deg K\le2
+\]
+となる。$d(h)\le l+q<2l,\ d(U)>0$ だから $c(c+L)U$ と $cP$ の初項が相殺し、
+$\deg P\ge2$ である。従って $E_0\ne0$、$\deg G_0\le 2-\deg E_0$、
+$\deg J\le\deg P$ である。$K$ の最高項の相殺から
+$2\deg P\le1+\deg E_0+\deg P$ なので $\deg P=\deg J=2,\ \deg E_0=1$ となる。
+$E_0=eD+e_0,\ p=[D^2]P$ とすれば $[D^2]J=-p/L$ と $p^2-2ep/L=0$ より
+$p=2e/L$ である。以下の等式を使う。
+\[
+ \begin{gathered}
+    d(U)=2q-l,\qquad W=(c+L)U+P,\quad h=cW+DE_0,\quad d(W)\le q,\\
+    S_1=2E_0D-LP,\qquad 2cg=W^2-K+S_1U-LUW .
+ \end{gathered}
+\]
+
+\begin{proposition}\label{prop:orbit-strict-L}
+上の記号で $L\ne0$ とする。$[D^2]K\ne0$ となる場合はない。
+\end{proposition}
+\begin{proof}
+以下
+\[
+ P=pD^2+p_1D+p_0,\quad G_0=P+LJ=g_1D+g_0,\quad
+ \alpha=e_0/e,\qquad k_0=p(p_0+g_0)
+\]
+と書く。$p=2e/L$ および $[D^3]K=0$ から
+\[
+          p\alpha=p_1+g_1,\qquad S_1=L(g_1D-p_0),\qquad
+          [D^2]K=g_1^2+k_0
+\]
+である。$a_0=l-q,\ u=2q-l$ と置く。
+$2cg=W^2-K+S_1U-LUW$ と $d(U)=u<q$ より、
+$[D^2]K\ne0$ なら $w^2=g_1^2+k_0$ なる $w\in\C^*$ があって
+$Z=W-wD$ は $d(Z)<q$ を満たす。
+
+\smallskip\noindent\textbf{新しい二つの平面座標。}
+\[
+      X=W-g_1D+p_0,\qquad Y=2e(b+DU/L),\qquad
+      r=w-g_1,\qquad x=U,\qquad y=Y+rU
+\]
+と置く。次の恒等式がある。
+\begin{align*}
+  2g&=UX+(D+\alpha)Y=U(Z+p_0-r\alpha)+(D+\alpha)y,\\
+  cU&=X-LU-P+g_1D-p_0,\qquad
+  cY=pD(X-p_0-g_0)-2e .
+\end{align*}
+$\delta y=2eD+pDc+rc$ より定理\ref{th:orbit-linear}で $d(y)>0$ である。
+従って第一式から $d(Z)>q-u=a_0$ となる。
+さらに
+\[
+      2cg=2wDZ+Z^2-(K-w^2D^2)-LrDU-LU(Z+p_0)
+\]
+で $2wDZ$ の $d$ は左辺の $l$ より大きい。
+従って $r\ne0$ であり、初項に星を付けて
+\[
+      Z_*=\frac{Lr}{2w}U_*,\qquad
+      x_*=-pD_*^2/c_*,\qquad y_*=-\frac{Lr}{2w}x_*^2/D_*,
+      \qquad v=d(y)=2u-q=u-a_0>0
+\]
+を得る。ここで $x_*$ の式には $cU=W-LU-P$ を使った。
+
+$h=cW+DE_0$ より $h_*=w c_*D_*$、従って $d(h)=l+q$ である。
+最大増分は $l+q$ なので補題\ref{lem:orbit-slope}の証明により
+$c_*,D_*$ は代数独立である。最高部の導分は両者を殺して $g_*$ を $h_*$ に写す。
+ゆえに $g_*,c_*,D_*$ は代数独立で、同じことが $g_*,x_*,y_*$ にも成り立つ。
+
+\smallskip\noindent\textbf{二次曲線上の中心。}
+$\C(\xi)$ 上で $g=\xi$ の一般ファイバーを考える。
+上の $cU,cY$ の式の外積を取り、$UX=2\xi-(D+\alpha)Y$ を使うと、
+このファイバーは $U,Y,X,D$ による次の二式で表される。
+\begin{align*}
+     UX+DY &= 2\xi-\alpha Y,\\
+     YX+(2g_1Y+k_0U-2p\xi)D &= LUY+2p_0Y-2eU .
+\end{align*}
+実際、$U,Y$ は同時には消えず、$cU,cY$ の式から $c$ を復元できる。
+$a=U-J,\ b=Y/(2e)-DU/L$ とすれば $cY$ の式が行列式一を与え、
+$X,Y$ の定義と $g=\xi$ も復元される。
+
+$(x,y)$、同じことだが $(U,Y)$ への射影は
+\[
+       \Psi=k_0U^2+2g_1UY-Y^2-2p\xi U=2wxy-y^2-2p\xi x
+\]
+が零でない所で同型である。$\Psi=0$ は滑らかな既約二次曲線である。
+実際、無限遠に相異なる二点があり、有限部分では $U=0$ のとき原点が滑らかで、
+$U\ne0$ では $t=Y/U$ とすると
+\[
+          T(t)=k_0+2g_1t-t^2,\qquad U=2p\xi/T(t)
+\]
+と表示できる。原点の上にファイバーはない。他の点で上の二式が両立するのは
+\begin{equation}\label{eq:orbit-L-center}
+         \xi=A(t)=\frac{T(t)\big(t T(t)-p(\alpha t^2+2p_0t-2e)\big)}
+                                {2Lp^2 t}
+\end{equation}
+のときに限る。実際、第二式から第一式の $t$ 倍を引けばよい。
+$t=0$ なら $2eU\ne0$ より両立しない。
+$k_0\ne0$ では $A$ は零と無限遠にそれぞれ一位と四位の極を持ち、
+$k_0=0$ では四次多項式である。一般の $\xi$ では全ての解で $tT(t)\ne0$ であり、
+中心は相異なる。この近くでは $X$ を消去すると $\Psi D$ が平面の函数に等しく、
+その函数の $\Psi=0$ への制限は単純零点を持つ。
+従ってこの射影は各中心での一点の吹き上げから二次曲線の真の変換を除いたものである。
+
+\smallskip\noindent\textbf{中心の被覆の比較。}
+命題\ref{prop:orbit-product}の議論を適用するために必要な点を確認する。
+$\xi$ を $g$ に戻せば、全ての正則函数は $x,y,g$ の多項式を $\Psi$ の冪で割って書ける。
+実際、$X,D$ は上の連立方程式で求まり、$a,b$ も復元できる。
+$c$ については $\Psi$ が $(U,Y)$ に属するので $cU,cY$ の式を使えばよい。
+$\Psi$ の初項は $2wx_* y_*$ であるから $d(f)=-1$ より $\gcd(u,v)=1$ で、
+\[
+     R_1=x_*^v/y_*^u,\qquad \C[S]\subset\C[g_*,R_1,R_1^{-1}] .
+\]
+$R_1$ は定数倍を除き $c_*^q/D_*^l$ である。
+体積形式 $dc\wedge dD\wedge dg/h$ の留数は $h_*=w c_*D_*$ より
+$dg_*\wedge d\log R_1$ の非零定数倍になる。
+従って同命題の修正前の面の議論から
+\[
+  \ell\ge3,\quad H_-(g_*)R_1,\ H_+(g_*)/R_1\in\C[S],
+                      \qquad\deg(H_-H_+)=2
+\]
+が成り立つ。
+
+$E_z$ の $(x,y)$ 平面像の方程式を $P_z$ とする。
+$x,y$ は $\delta$ に関して一次なので、
+補題\ref{lem:orbit-weight-two}より $E_z$ 上での次数は $u,v$ である。
+$\Psi$ の次数は $u+v$ であり、各直線は像に有限双有理である。
+命題\ref{prop:orbit-product}と同じく $P_z$ の最高部は定数倍を除き
+$x^v-R_1|_\Gamma(z)y^u$ である。中心の重複度ベクトルを $M_z$ とすると、
+同じ議論で
+\[
+    \sum_j M_{z,j}=u+v,\qquad
+    f=\mathrm{const}\cdot\frac{\prod_z P_z}{\Psi^i},\qquad
+    \sum_z M_{z,j}=i,\qquad i(u+v)=\ell uv+1 .
+\]
+ここでは $\Psi$ の既約性と $d(\Psi)=u+v$ を用いた。
+ゆえに $M_z\cdot\sum_{z'}M_{z'}=\ell uv+1$ で、同命題での Bézout の上界
+$M_z\cdot M_{z'}\le uv+\mathbf 1_{z=z'}$ は全て等号となる。
+従ってある整数ベクトル $M_0$、符号 $\epsilon=\pm1$ に対し
+$M_z=M_0+\epsilon e_{\sigma(z)}$ となり、
+$\sigma$ は $B(z)=\xi$ の根と中心との Galois 作用と可換な全単射である。
+実際、各列の和は $i$ で、変化する列から $i\equiv\epsilon\bmod\ell$ なので一定の列はない。
+$\ell\ge3$ より各行に対応する列はその行だけが他の行と異なる列として一意である。
+特に式\eqref{eq:orbit-L-center}の被覆には極が一つしかない。
+よって $k_0=0,\ \ell=4$ であり、対応する $t$ は $z$ の一次式となる。
+
+\smallskip\noindent\textbf{二次曲線の二つの無限遠点。}
+列和が $i$ だから $M_0$ の全ての成分は同じ整数 $j$ である。
+$4i=4(u+v)$ と $i(u+v)=4uv+1$ より $u-v=1$、
+また $4j+\epsilon=u+v\ge3$ より $j\ge1$ となる。
+$t_0=2g_1\ne0$ とすると $r(r+t_0)=0$ と $r\ne0$ より $r=-t_0$ である。
+従って二次曲線上でパラメータを $s$ と書けば
+\[
+        x=\frac{2p\xi}{s(t_0-s)},\qquad y=-\frac{2p\xi}{s}.
+\]
+$P_z$ のここへの制限は、$s=0,t_0$ でそれぞれ $u,v$ 位の極を持つ。
+実際、前者での最高項は $-R_1|_\Gamma(z)y^u$、後者では $x^v$ から来る。
+零点は各中心における重複度で尽くされるので、制限は定数倍を除き
+\[
+           \frac{(A(s)-\xi)^j(s-t)^\epsilon}{s^u(s-t_0)^v}
+\]
+である。両極の最高係数の比を取り、$u-v=1$ を使えば
+\[
+     R_1|_\Gamma(z)=\mathrm{const}\cdot
+        \xi^{-1}\left(\frac{\xi-A(0)}{\xi}\right)^j
+                    \left(\frac{t}{t-t_0}\right)^\epsilon,
+           \qquad \xi=A(t)=B(z)
+\]
+を得る。定数は $z$ に依存しない。ここで式\eqref{eq:orbit-L-center}より
+$A(t_0)=0,\ A(0)=e t_0/(Lp)\ne0$ である。
+$H_-(\xi)R_1|_\Gamma$ と $H_+(\xi)/R_1|_\Gamma$ はともに $z$ の多項式である。
+最後の一次分数の因子を除いても、$\xi$ の有理函数として有限極を持たない。
+実際、一つでも極があれば $t$ への引き戻しの極の総位数は四以上となり、
+この因子では消せない。従って $\deg H_-\ge j+1,\ \deg H_+\ge j$ となり、
+$\deg(H_-H_+)=2$ に反する。
+\end{proof}
+
+\begin{proposition}\label{prop:orbit-strict-Lzero}
+命題\ref{prop:orbit-strict-L}と同じく $L\ne0$ とする。$[D^2]K=0$ となる場合もない。
+\end{proposition}
+\begin{proof}
+同命題で $[D^2]K=0$ としても $w=0,\ r=-g_1$ と置けば、
+$X,Y,x,y$ の定義と $g=\xi$ の一般ファイバーを与える二式は変わらない。
+$K'=\C(\xi)$ とする。今度は $\Psi=-y^2-2p\xi x$ であり、
+$v=-\Psi,y$ は $K'$ 上の平面の座標となる。
+この放物線上の中心も式\eqref{eq:orbit-L-center}に従う。
+実際、有限部分での消去は同じであり、$T(t)=-(t-g_1)^2$ の零点は一般の $\xi$ では現れない。
+各中心で一点の吹き上げから放物線の真の変換を除いた表示となる。
+
+従って一般ファイバーは
+\[
+                         vv'=H_1(y)
+\]
+と同型になる。ここで $H_1$ は中心の $y$ 座標を根とするモニック多項式である。
+実際、$v'=H_1(y)/v$ は正則で、各中心の近くでは例外直線上の座標となる。
+これは放物線のイデアルが $(v)$、その上の中心全体のイデアルが $(v,H_1(y))$ だからである。
+$H_1$ は $K'$ 上既約であり、$K'[y]/(H_1)$ は
+$\xi=A(t)$ による $\C(t)$ である。
+この曲面上では $v$ を可逆にした環が $K'[v^{\pm1},y]$ で、
+$v=0$ の直線があるから単元は $(K')^*$ だけである。
+$d\log v\wedge dy$ は $v=0$ の近くで $dv\wedge dv'/H_1'(y)$ に等しく、
+零点のない正則二形式である。従って相対体積形式はこの二形式の $(K')^*$ 倍である。
+$\delta y=2eD+pDc+rc$ より $d(y)>0$ だから、
+$d(v)+d(v')=(\deg H_1)d(y)>0$ となる。
+
+必要なら $v,v'$ を交換して補題\ref{lem:orbit-lines}を適用する。
+$A(t)$ の極が一つであることから $k_0=0$、従って $g_1=0$、
+$\ell=4$ となる。式\eqref{eq:orbit-L-center}で $T(t)=-t^2$ だから
+$A(t)$ は $A(0)=0$ なる四次多項式である。さらに中心では
+\[
+                   y=Y=tU=-2p\xi/t=-2p A(t)/t .
+\]
+従って $H_1(y)$ は四根を比べれば $y^4(A(-2p\xi/y)-\xi)$ の $(K')^*$ 倍であり、
+補題\ref{lem:strict-quartic-inverse}に反する。
+\end{proof}

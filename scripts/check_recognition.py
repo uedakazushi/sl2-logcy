@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.55).
+"""Checks for the recognition section (sections 42 and 48, v0.56).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -816,7 +816,89 @@ def check_equal_orbit():
           " cubic coordinates, quartic branch, polarization")
 
 
+def check_weighted_cubic():
+    from sympy import symbols, expand, cancel, Poly
+    D,S,T,t,u,v,m,n,s = symbols("D S T t u v m n s")
+    # Compute the remainder A*D+B under D^2=S*D−T.
+    A,B = 0,1
+    for coeff in (2*t, t**2+2*u, 2*t*u+2*v, m, n):
+        A,B = expand(S*A+B), expand(coeff-T*A)
+    A,B = A-s/T,B+s*S/T
+    assert cancel(A - (S**4+2*t*S**3+(t**2+2*u)*S**2+(2*t*u+2*v)*S+m
+                       -(3*S**2+4*t*S+t**2+2*u)*T+T**2-s/T)) == 0
+    assert cancel((S**2-T+t*S+u)**2-A-(u**2+2*t*v-m)
+                  - (T*(S+t)**2-2*v*(S+t)+s/T)) == 0
+    F = Poly(expand(T*((S+t)*A-B)), T)
+    assert F.degree() == 3 and F.nth(3) == -S-t and F.nth(0) == -2*s*S-s*t
+    assert Poly(F.nth(2)+2*S**3,S).degree() <= 2
+    assert Poly(F.nth(1)-S**5,S).degree() <= 4
+    print("weight (2,1): cubic remainder, leading and constant coefficients")
+
+
+def check_strict_double():
+    from sympy import symbols, cancel, poly
+    p,L,a,g1,g0,p0,b,c,D,U,X,Y,t,xi = symbols('p L alpha g1 g0 p0 b c D U X Y t xi')
+    p1,e = p*a-g1,p*L/2
+    P = p*D**2+p1*D+p0
+    G0,E = g1*D+g0,e*(D+a)
+    J,k0 = (G0-P)/L,p*(p0+g0)
+    K = poly(cancel(P**2+2*E*(D*J+1)),D)
+    assert K.degree()==2 and cancel(K.nth(2)-(g1**2+k0))==0
+    W = (c+L)*U+P
+    X0,Y0 = W-g1*D+p0,2*e*b+p*D*U
+    b0 = ((U-J)*D-1)/c
+    M = (c+L)*U**2+2*P*U+2*E*b
+    assert cancel(M-U*X0-(D+a)*Y0)==0
+    assert cancel((c*M-W**2+K.as_expr()-L*U*(g1*D-p0-W)).subs(b,b0))==0
+    assert cancel((c*Y0-p*D*(X0-p0-g0)+2*e).subs(b,b0))==0
+    B = Y*X+(2*g1*Y+k0*U-2*p*xi)*D-L*U*Y-2*p0*Y+2*e*U
+    assert cancel(B.subs({X:X0,Y:Y0,xi:M/2}).subs(b,b0))==0
+    A = U*X+(D+a)*Y-2*xi
+    T = k0+2*g1*t-t**2
+    C = T*(t*T-p*(a*t**2+2*p0*t-2*e))/(2*L*p**2*t)
+    assert cancel((B-t*A).subs(Y,t*U).subs(U,2*p*xi/T)-4*L*t*p**2*xi*(C-xi)/T**2)==0
+    # Nodal discriminant and the reciprocal quartic (g1=k0=0).
+    y = symbols('y')
+    H = -L*y**4+2*e*y**3+4*p*p0*xi*y**2-4*p**2*xi**2*a*y+8*p**2*xi**3
+    quartic = C.subs({g1:0, g0:-p0, t:-2*p*xi/y})
+    assert cancel(y**4*(quartic-xi)-xi*H/L)==0
+    k,la,be,T1 = symbols("k la be T1")
+    assert cancel((T1**2-2*k*la*D**2)**2-4*k**2*la**2*D**4
+                  - T1**2*(T1**2-4*k*la*D**2))==0
+    print('strict double: two quadrics and centre map')
+
+
+def check_cubic_evaluation():
+    from fractions import Fraction as f
+    from math import floor
+    def check(case,L,b,m,s,i,j,t,roots,Ps,ns,dis,n_in,n_out):
+        assert max(i,j+L,t+2*L)<=b,(case,L,b,m,s,i,j,t)
+        assert [L,2,L+1][s]<=m-L-1,(case,L,b,m,s,i,j,t)
+        assert n_in == i+j+t+3+2+s
+        for r,p,n in zip(roots,Ps,ns):
+            assert max(i,j+r,t+2*r,[max(r,1),max(r,2),max(r+1,2)][s]+p)<=n,(case,r,p,n)
+        assert n_out==3+floor(sum(ns)-f(dis,2)) and n_in>n_out
+    # Piecewise affine bounds, including each breakpoint and its limiting values.
+    for L in [f(1),f(4,3),f(3,2),f(5,3),f(2)]:
+        check("1a",L,2*L+2,2*L+2,2,4,3,2,(2,1,1),(3,2,2),(6,4,4),4,16,15)
+        if L>=f(3,2):
+            check("1b",L,2*L+2,2*L+2,2,5,3,2,(2,f(3,2),f(3,2)),(3,f(5,2),f(5,2)),(6,5,5),5,17,16)
+        m=max(3*L,5)
+        check("2",L,m if L!=f(5,3) else f(14,3),m,1,4,3,1,[f(5,3)]*3,[f(8,3)]*3,[f(14,3)]*3,10,14,12)
+        m=max(3*L,L+3)
+        check("3",L,m if L!=f(3,2) else 4,m,1,4,2,1,[f(3,2)]*3,[f(5,2)]*3,[f(9,2)]*3,9,13,12)
+        m=max(3*L,4)
+        check("4a",L,m,m,0,4,2,1,[f(4,3)]*3,[f(7,3)]*3,[4]*3,8,12,11)
+        if L==f(4,3):
+            check("4b",L,f(10,3),m,0,3,2,0,[f(4,3)]*3,[f(13,6)]*3,[f(7,2)]*3,8,10,9)
+        check("5",L,3*L,3*L,0,3,2,1,[1]*3,[2]*3,[3]*3,3,11,10)
+    print("cubic evaluation: weighted bounds and all dimension deficits")
+
+
 if __name__ == "__main__":
+    check_weighted_cubic()
+    check_strict_double()
+    check_cubic_evaluation()
     check_equal_orbit()
     check_orbit_quadratics()
     check_orbit_linear()

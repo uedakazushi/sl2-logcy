@@ -1,0 +1,119 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二つの展開と行比の三次の項}
+\begin{proposition}\label{prop:equal-row-four}
+命題\ref{prop:equal-row}の仮定と記号の下で $m\ge5$ である。
+さらに、定数行列による操作で $z=y+O(\sigma^3)$ と規格化すれば
+\[
+                  z=y+\alpha y^3+O(\sigma^4),\qquad \alpha\ne0 .
+\]
+この段階で $z=y+\sigma^3 w$ としたときの $f$ の最低次係数は
+$w$ について $L+1$ 次以上である。
+\end{proposition}
+\begin{proof}
+ここでは $D=2L$ は $f$ の標準次数とし、行列の右下の成分を $d_0$ とする。
+命題\ref{prop:equal-row-beta}より $\beta=1$ である。
+定数の対角行列により $y=b/a,\ z=c/a$ の初項をそろえる。
+さらに $z=y+\lambda y^2+O(\sigma^3)$ なら、第一列から第二列の $\lambda$ 倍を引く。
+新しい比は
+\[
+          y'=\frac{y}{1-\lambda y},\qquad
+          z'=z-\frac{\lambda}{a^2(1-\lambda y)}
+\]
+なので $z'-y'$ の位数は三以上である。この操作は標準次数と四成分の極の位数を保つ。
+新しい記号を改めて $a,b,c,d_0,\sigma,\eta$ と書く。
+命題\ref{prop:equal-row}の展開では $y$ の冪級数による変更をしただけで、
+$\sigma^{m-1}$ で初めて現れる単純極は残る。
+
+\smallskip\noindent\textbf{最初の項の位置。}
+$x=c-b$ とし、$z-y$ の最初の非零項の指数を $j$ とする。
+$3\le j\le m-1$ である。まず
+\[
+ a=\sigma^{-m},\quad b=\sigma^{1-m}\eta,\quad
+ x=\sigma^{j-m}w,\quad d_0=\sigma^{2-m}\eta^2+\sigma^{j+1-m}\eta w+\sigma^m
+\]
+と代入し、独立な $\eta,w$ に対して $f=\sigma^{-W}(P_j(\eta,w)+O(\sigma))$、
+$K_j=\deg_w P_j$ と書く。各成分の単項式 $\sigma^{-i}\eta^r w^s$ は
+$i+r+js\le m$ を満たすので、$P_j$ の各単項式に $W+r+js\le2Lm$ が成り立つ。
+次に
+\[
+ \begin{gathered}
+ b=\tau^{1-m}\theta,\qquad d_0=\tau^{2-m}\theta^2,\qquad x=\tau^{j-m}w',\\
+ a=\tau^{-m}A,\qquad A=1+\tau^{j-1}w'/\theta+\tau^{2m-2}/\theta^2
+ \end{gathered}
+\]
+とする。二つの表示は
+\[
+  \sigma=\tau A^{-1/m},\qquad \eta=\theta A^{-(m-1)/m},\qquad
+  w=w'A^{-(m-j)/m}
+\]
+で結ばれるので、最低次係数は同じである。ここでは各成分について
+$\tau^{-i}\theta^r(w')^s$ の指数が $(m-2)r\le2i$ を満たすので
+\begin{equation}\label{eq:equal-cubic-range}
+       (m-2)\deg_\eta P_j\le2W,\qquad W+jK_j\le2Lm .
+\end{equation}
+
+$j<m-1$ なら $P_j$ は $(w-\alpha\eta^j)^L$ で割れ、$\alpha\ne0$ である。
+実際、命題\ref{prop:equal-row}の証明の円板には $L$ 個の根がある。
+従って $\deg_\eta P_j\ge jL$、$K_j\ge L$ で、式\eqref{eq:equal-cubic-range}から
+$j\le4$ となる。$j=4$ では等号を要し $K_j=L$ である。
+ところが $K_j=L$ ならその後の各段階で $w^L$ の係数が変わらず、
+同命題の証明より $\eta^{L+1}$ の非零定数倍である。
+従って $\deg_\eta P_j=jL+L+1$、$W\le2Lm-jL-L-1$ となり、
+式\eqref{eq:equal-cubic-range}は $j\ge3$ で成立しない。
+よって $j<m-1$ なら $j=3,\ K_j>L$ である。
+
+\smallskip\noindent\textbf{単純極まで項がない場合。}
+$j=m-1$ と仮定する。このとき $x=\sigma^{-1}w$ である。
+命題\ref{prop:equal-row}の証明より $K_j=L$、
+$P_j=C\eta^{L+1}(w-r_0)^L$、$r_0=\alpha\eta^{m-1}+\kappa/\eta$、
+$C\kappa\ne0$ である。上の次数の議論は $\alpha\ne0$ ならそのまま成り立つので、
+$\alpha=0$ である。元の付値の中心を
+$w=\sum_{i=0}^{m-2}\sigma^i r_i(\eta)+O(\sigma^{m-1})$ と書く。
+$r_i$ は Laurent 多項式で、その指数は $\mu_m$ による共変性から
+$i-1$ に法 $m$ で合同である。各段階で同じ $L$ 個の根が次の円板に入り、
+最低指数が $L$ ずつ増えて $z$ の指数 $2m-1$ で一になる。
+従って $W=mL-1$ で、
+$w=\sum_{h<i}\sigma^h r_h+\sigma^i v$ と置けば $1\le i\le m-2$ に対し
+\[
+       \sigma^{(m-i)L-1}f=C\eta^{L+1}(v-r_i)^L+O(\sigma)
+\]
+となる。$v$ は独立変数で、非負の位数の級数を代入してもよい。
+
+第一の表示で $w=\kappa/\eta$ または $w=\kappa/\eta+\sigma\lambda_1$、
+$\lambda_1\in\C$ としたとき、各成分の $\eta$ の指数は $-1$ 以上なので
+$f$ では $-2L$ 以上である。第二の表示で
+$w'=\kappa/\theta$ または $w'=\kappa/\theta+\tau\lambda_1$ とすれば、
+$\tau^{-b}$ の係数の $\theta$ の指数は $2b/(m-2)$ 以下である。
+実際、代入される二項もこの不等式を満たす。
+
+$i=1$ では $\lambda_1=0$ として両表示を使う。
+後者でも $w-\kappa/\eta=O(\tau^{m-2})$ なので、両方で比較する係数は
+$C\eta^{L+1}(-r_1)^L$（後者では変数 $\theta$）である。
+よって $r_1$ の各指数 $s$ は
+\[
+       -2L\le L+1+Ls\le 2((m-1)L-1)/(m-2),\qquad s\equiv0\pmod m
+\]
+を満たし、$r_1=\lambda_1$ は定数である。
+以後この定数を用いると、第二の表示で
+\[
+       w-\kappa/\eta-\sigma\lambda_1
+               =-\frac{\kappa(A-1)A^{-1/m}}{\theta}
+               =-\tau^{m-2}\kappa^2/\theta^3+O(\tau^{m-1})
+\]
+となる。従って $2\le i\le m-2$ で、それ以前の $r_2,\ldots,r_{i-1}$ が零なら、
+第一の表示から $r_i$ の指数は $-3$ 以上、第二の表示から正の指数はない。
+実際、正の指数があれば $2L+1\le2((m-i)L-1)/(m-2)$ を要する。
+最後の $i=m-2$ で比較するのは $r_i(\theta)+\kappa^2/\theta^3$ だが、
+正の指数には影響しない。合同条件から帰納的に
+$r_i=0$（$2\le i<m-2$）、$r_{m-2}=\lambda_2/\eta^3$ となる。
+
+第一の表示で積を取ると
+\[
+          d_0(x-\lambda_1)-\kappa b
+              =\sigma^{-1}(\lambda_2+\kappa^2)/\eta+O(1).
+\]
+従って $d_0(x-\lambda_1)-\kappa b-(\lambda_2+\kappa^2)x/\kappa$ は
+$d$ が非正である。一方、$\delta a=c,\ \delta b=d_0$ に関して
+この函数の微分は $-d_0^2+(\lambda_2/\kappa+\kappa)d_0$ である。
+これは定理\ref{th:orbit-linear}に反する。以上から $3=j<m-1$ を得る。
+\end{proof}

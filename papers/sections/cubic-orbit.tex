@@ -1,0 +1,112 @@
+% !TeX root = ../sl2-logcy.tex
+\begin{theorem}\label{th:orbit-two-constant}
+定理\ref{th:two-modification-bound}の $B_p$（$M\ge4$）と $Y_h$ のいずれかが
+$G$ と同型であると仮定する。任意の同型による行列座標で、一行または一列を
+固定する標準加法群の導分を $\delta$ とする。修正前の環 $R$ について
+\[
+                         R\cap\ker\delta^3=\C
+\]
+である。従って $G$ 上の軌道次数二以下の非定数正則函数は全て $S$ で極を持つ。
+\end{theorem}
+\begin{proof}
+反例があれば定理\ref{th:orbit-linear}から軌道上二次である。
+そのような函数を持つ全ての行列座標と作用を考え、
+固定する行または列の二成分の $d$ の小さい方 $q$ を最小に取る。
+転置と行列式一の線形変換により固定する行を $(c,D)$ としてよい。
+補題\ref{lem:orbit-slope}の簡約では小さい方は増えず、
+作用は変わらないので、簡約後も最小値 $q$ は保たれる。
+$d(c)=l$ とすれば定理\ref{cor:orbit-two-dimension}より $q<l\le2q$ である。
+
+$F$ が三次のとき、$l=2q$ は命題\ref{prop:orbit-weighted-cubic}で除かれる。
+$q<l<2q$ でも系\ref{cor:strict-cubic-repeated}により
+$c^2(c+L)$ まで帰着し、補題\ref{lem:strict-triple-surface}、
+命題\ref{prop:orbit-strict-L}と\ref{prop:orbit-strict-Lzero}で全て除かれる。
+従って命題\ref{prop:orbit-lambda}により、定数倍して
+\[
+           F=2(c^2+2BDc+CD^2),\qquad B,C\in\C[D]
+\]
+とできる。ここで $[c^3]H$ は非零定数である。
+
+\smallskip\noindent\textbf{他方の作用の極。}
+定理\ref{th:orbit-monic}と同じく、第一行に第二行の多項式倍を加えて
+\[
+ \begin{gathered}
+    T=a+B b+U(D),\qquad g=T^2+\kappa c+Q(b,D),\\
+    Q=(C-B^2)b^2+V(D)b+Q_0(D),\qquad \kappa\in\C^*
+ \end{gathered}
+\]
+とできる。実際、$g-a^2-2Bab-Cb^2$ の $\delta$ による像を $F$ で割り、
+商を行操作に使う。剰余を $2cU+D(2BU+V)$ とすれば、
+残る行の多項式は $b=0,\ a=1/D$ で $H$ を比較して
+$\kappa c+Q_0(D)$ の形になる。
+
+$n=d(b),\ e=d(T)$ は定理\ref{th:orbit-linear}から正である。
+第二列を固定し $\delta'a=b,\ \delta'c=D$ とする作用に対しても
+$(\delta')^2g=2b^2$ だから $n\ge q$ である。
+この列を簡約しても小さい方は $q$ でなければならず、
+等しい極は定理\ref{cor:orbit-two-dimension}で除かれる。
+従って $n>q$、簡約では $b$ から $D$ の多項式倍を引くだけでよく、
+簡約後の $b'$ は $q<n'=d(b')\le2q$ を満たす。
+最大増分を $k'$ とすれば $\delta'g=2bT+\kappa D$ より
+\[
+               n+e\le k'\le n'+q\le3q .
+\]
+従って $e\le q$ であり、$n>2q$ なら簡約で最初に $q\mid n$ が必要なので不可能である。
+ゆえに $q<n\le2q$ で、$n=2q$ でも初項が従属する可能性は一旦残しておく。
+
+$d(Q)\le2q$ なので命題\ref{prop:orbit-normal}冒頭の Euler 導分による評価から
+$C=B^2$ である。さらに
+\[
+    (\delta'g)^2-4b^2g
+           =\kappa^2 D^2+4\kappa b(1+BDb+DU)-4b^2Q
+\]
+の $b'$ に関する三次の係数は $-4V$ である。
+定理\ref{cor:orbit-two-dimension}を簡約後の列に適用すれば
+$V=\beta\in\C^*$ である。従って $\deg Q_0\le2$ で、
+$h=2(c+BD)T+\beta D$ と $d(h)\le l+q$ から $\deg B\le1$ となる。
+定数係数の列操作で $B$ の定数項は除ける。これは $d(c)$ を変えず、
+$Q_0$ の次数は二以下に保たれる。
+
+\smallskip\noindent\textbf{開区間の場合。}
+$q<l<2q$ とする。$B$ が一次なら命題\ref{prop:strict-linear-B}に反する。
+$B=0$ なら $d(a)=n+l-q>q$ と $e\le q$ から
+$(\deg U)q=n+l-q$ であり、右辺は $q$ より大きく $3q$ 未満である。
+従って $\deg U=2,\ n=3q-l<2q$ となり、補題\ref{lem:orbit-monic-surface}に反する。
+
+\smallskip\noindent\textbf{境界の比の場合。}
+$l=2q$ なら $q=1$、従って $n=2,\ e=1$ である。
+$c'=c+BD$ とすると $c,D$ の初項の独立性より $d(c')=2$ で、
+$bc'=DT-DU-1$ から $\deg U=3$ である。
+$u=[D^3]U,\ Q_1=Q_0-\kappa BD,\ \eta=[D^2]Q_1$ と置く。
+$K=\C(\xi)$ 上の一般ファイバー $g=\xi$ は $a,b$ を消去して
+\[
+           \kappa c'^2+(T^2+Q_1-\xi)c'+\beta(DT-DU-1)=0
+\]
+で表される。重み $(2,1,1)$ の変数 $c',T,D$ について最高部は既約である。
+実際、判別式 $(T^2+\eta D^2)^2+4\kappa\beta uD^4$ は平方でない。
+
+$d(h)=3$ より $\delta$ の増分三の導分は $g$ の初項を $h$ の初項に写し、
+$c',D$ の初項を殺す。従って $g,c',D$ の初項は代数独立であり、
+$\xi$ を $g$ の初項に写して $K$ を係数体とすれば、$c',T,D$ の初項の関係式は
+上記の既約な最高部だけで生成される。従って一般ファイバーの任意の非零正則函数は
+$d\ge0$ である。実際、重みが最小の多項式表示で最高部が消えれば、
+方程式の倍を引いてさらに重みを下げられる。これは $d(f)=-1$ に反する。
+\end{proof}
+
+\begin{corollary}\label{cor:orbit-jet-three}
+同じ仮定の下で、標準次数三以下の $R$ の元の空間は定数を除いて次元三以下である。
+また、$g\in R$ の一行または一列を固定する作用についての軌道次数が三以上五以下なら、
+$g$ の全てのファイバーは、$g|_E$ が定数のときのその値を除き整である。
+\end{corollary}
+\begin{proof}
+標準次数三以下なら、最高次の三次部分を階数一の行列 $uv^{\mathsf t}$ に制限して
+双次数 $(3,3)$ の形式を得る。これは代表の選び方によらない。
+任意の $u\ne0$ を固定した評価は、定数で割った空間から $v$ の二元三次式の空間への単射である。
+実際、その核では像が $\C u$ に等しい平方零の行列による左作用の軌道上で三次の項が消え、
+定理\ref{th:orbit-two-constant}が使える。四次元なら評価の行列式が $u$ の十二次斉次式となり、
+射影直線上の零点で単射に反する。
+
+後半で $g-\xi$ が二つの非単元の積なら、一方は軌道次数二以下なので $d$ が正である。
+他方は $d$ が負なので $f$ で割れ、$g|_E=\xi$ となる。
+$\C[G]$ が一意分解整域であることから結論を得る。
+\end{proof}

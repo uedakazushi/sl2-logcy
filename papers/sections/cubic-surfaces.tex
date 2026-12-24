@@ -1,0 +1,289 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{一般ファイバーが三次曲面になる場合}
+\begin{lemma}\label{lem:orbit-monic-surface}
+定理\ref{th:orbit-linear}の設定で
+\[
+    T=a+U(D),\qquad g=T^2+\kappa c+\beta b+Q(D),\qquad
+    \kappa\beta\ne0,\quad \deg U=2,\quad\deg Q\le2
+\]
+とする。$q=d(D)$ に対し $q<d(c),d(b)<2q$ なら $g\notin R$ である。
+\end{lemma}
+\begin{proof}
+$g\in R$ とし、$l=d(c),\ n=d(b)$ と置く。
+$d(g)=0$ より $d(T)\le q$ で、$\eta=[D^2]Q$ とすれば
+\[
+                d(T^2+\eta D^2)<2q.
+\]
+従って $d(T-\gamma D)<q$ となる $\gamma^2=-\eta$ がある。
+$K=\C(\xi)$ 上の一般ファイバー $g=\xi$ で $a,b$ を消去すると
+\[
+       \kappa c^2+(T^2+Q-\xi)c+\beta(DT-DU-1)=0
+\]
+となる。$\nu=-d$ は $K$ 上の因子的付値で、相対二形式はこれに沿って単純極を持つ
+（命題\ref{prop:surface-row-positive}の冒頭）。
+三次曲面の方程式を $J$ とすれば、相対二形式は
+$dT\wedge dD/J_c$ の定数倍である。実際、$b$ を消去する前の行列式の関係は
+$DT-DU-bc-1=0$ であり、$g$ は $b$ の一次式なので留数を取ればよい。
+
+$[c:T:D:X]$ による通常の射影閉包を取る。$u=[D^2]U$ とすると
+無限遠切断 $C_\infty$ は
+\[
+                   (T^2+\eta D^2)c-\beta u D^3=0
+\]
+という幾何的既約三次曲線である。
+$\nu$ の中心は $P=[1:0:0:0]$ であり、$\kappa\ne0$ より曲面はここで滑らかである。
+$y=T/c,\ z=D/c,\ x=X/c$ とすると $y,z$ が局所座標で、
+相対二形式は単元を除いて $dy\wedge dz/x$ である。
+これは三次式の斉次化を $c=1$ で書いたとき $x$ 微分が単元であり、
+三形式を方程式で割って留数を取ると $x^{-1}$ が残ることによる。
+ゆえに
+\[
+               1+\ord_\nu(dy\wedge dz)=\nu(x)=l.
+\]
+$C_\infty$ は $P$ で重複度二である。$P$ を吹き上げた後の $\nu$ の中心は
+$z=0,\ y/z=\gamma$ という閉点 $P'$ で、$C_\infty$ の固有変換上にある。
+この事実は $\eta=0$ で尖点となる場合にも成り立つ。
+
+滑らかな閉点を中心とするこの付値に対し、局所座標を $Y,Z$、
+$A_\nu=1+\ord_\nu(dY\wedge dZ)$ とする。
+重複度 $r$ の局所正則函数 $L$ には
+\[
+                       \nu(L)\le r A_\nu
+\]
+が成り立つ。実際 $dL\wedge dZ=L_Y\,dY\wedge dZ$ の位数は
+$\nu(L)+\nu(Z)-1$ 以上だから、偏微分で付値が下がる幅は $A_\nu$ 以下である。
+$r$ 回の適当な偏微分で単元を得るのでよい。
+
+一般ファイバー上の $f$ を全次数が最小の多項式で表し、次数を $m$、
+斉次化が切り出す因子を $L$ とする。$L$ は $C_\infty$ を含まない。
+含めば最高部が無限遠の三次式の倍数となり $J$ の倍を引いて次数を下げられる。
+$P$ での $L$ の重複度を $r$、固有変換 $L'$ の $P'$ での重複度を $s$ とする。
+$\nu(f)=1$ より $\nu(L)>m l$ なので上の評価から $r>m$ である。
+吹き上げ後は $A'_\nu=l-\nu(z)$ であり、
+\[
+ m A'_\nu<\nu(L')+(r-m)\nu(z)\le (s+r-m) A'_\nu
+\]
+となる。従って $r+s>2m$ である。しかし局所交点数を二点で評価すれば
+\[
+            3m=L\cdot C_\infty\ge 2r+s>3m
+\]
+となり矛盾する。
+\end{proof}
+
+\subsection{三重直線と三次曲面}
+\begin{lemma}\label{lem:strict-triple-surface}
+定理\ref{cor:orbit-two-dimension}の設定で $q<l<2q$ とする。
+$F=c^3$ となることはない。
+\end{lemma}
+\begin{proof}
+命題\ref{prop:orbit-weighted-cubic}の三重直線の場合と同じ行操作により
+\[
+ \begin{aligned}
+  2g&=ca^2+2bE_0(D)+2aG+Q,\qquad G=G_0(D)+cJ(D),\\
+  h&=c^2U+cG_0+DE_0,\qquad U=a+J,\\
+  H&=(DE_0+cG)^2+2c^2E_0-c^3 Q
+ \end{aligned}
+\]
+とする。$H(0,D)$ の次数は五以下なので $\deg E_0\le1$ である。
+$d(h)\le l+q$、$d(U)>0$ より $c^2U$ と $cG_0$ の初項は打ち消し合い、
+$\deg G_0\ge2$ となる。$E_0=0$ なら $[c^2]H=G_0^2$ が次数の上界に反する。
+$[c]H=2DE_0G_0$ の次数は三以下だから、$E_0=e\in\C^*$、
+$\deg G_0=2$、$d(U)=2q-l<q$ を得る。
+$W=cU+G_0,\ K_0=[c^2]H,\ L_0=[c^3]H$ と置くと
+\[
+ \begin{aligned}
+    &d(W)\le q,\qquad K_0=G_0^2+2eDJ+2e,\qquad
+       \deg K_0\le2,\quad L_0\in\C,\\
+    &2g+L_0=cU^2+2UG_0+2eb,\qquad
+      W^2+2eDU-K_0=c(2g+L_0).
+ \end{aligned}
+\]
+
+$K=\C(\xi)$ 上で $2g+L_0=\xi$ の一般ファイバーは三次曲面
+\[
+      U(W^2+2eDU-K_0)-\xi W+\xi G_0=0
+\]
+に同型である。実際、まず $b$ を消去すると、行列式の方程式は
+$W^2+2eDU-K_0=\xi c$ となる。$W=cU+G_0$ を追加して $c$ を消去すればよい。
+いずれも消去の係数が定数なので、相対二形式はこの三次式で
+$dU\wedge dW\wedge dD$ を割った留数の定数倍である。
+
+$[U:W:D:X]$ による射影閉包を取り、$\eta=[D^2]K_0$ とする。
+無限遠切断は直線 $L=(U=0)$ と滑らかな二次曲線
+$C=(W^2+2eDU-\eta D^2=0)$ の和である。
+$d(c)=l<2q$、$d(U)<q$ より $d(W^2-\eta D^2)<2q$ である。
+従って $\nu=-d$ の中心は $L\cap C$ の一点 $P=[0:\gamma:1:0]$、
+$\gamma^2=\eta$ である。交点で斉次化の $X$ 微分は $\xi[D^2]G_0\ne0$ なので、
+射影閉包は無限遠でも滑らかである。補題\ref{lem:orbit-monic-surface}と同様に、
+局所座標 $Y,Z$ について
+\[
+            A_\nu=1+\ord_\nu(dY\wedge dZ)=\nu(L)+\nu(C)
+\]
+となる。$L,C$ の自己交叉はそれぞれ $-1,0$ である。
+実際、両者の交点数は二で、和は超平面切断である。
+
+同補題と同じく $f$ の次数最小の表示の斉次化が定める因子を $B$、
+その次数を $m$（従って $B\sim m(L+C)$）とする。
+$B$ は $L,C$ の双方を同時には含まず、$\nu(B)>m A_\nu$ より
+$\operatorname{mult}_P B>m$ となる。$B\cdot L=m$ だから $L$ は $B$ の成分である。
+そこで $B=rL+B_0$ とし、$B_0$ は $L,C$ のいずれも含まないように取ると
+\[
+ B_0\cdot L=m+r,\qquad B_0\cdot C=2m-2r,\qquad
+          \nu(B_0)>(m-r)\nu(L)+m\nu(C)
+\]
+であり、特に $0<r\le m$ である。
+
+\smallskip\noindent\textbf{$L,C$ が横断的な場合。}
+局所座標を $L=(Y=0),\ C=(Z=0)$ と取る。
+$A_\nu=\nu(Y)+\nu(Z)$ なので、付値はこの二変数に関して単項式的である。
+実際、均一化元を $\pi$ とし $Y=\pi^a u,\ Z=\pi^b v$ とすると、
+$dY\wedge dZ$ の位数が $a+b-1$ であることから
+$u^b/v^a$ の剰余の $K$ 上の微分は零でない。
+よって同じ重みの異なる単項式の初項は打ち消し合わない。
+局所展開は両重みが正なので十分高い次数で打ち切ればよい。
+
+$t=\nu(C)/\nu(L)>0$ とする。$B_0$ の局所方程式で $Z=0$ および $Y=0$ としたときの
+消滅位数を各交点数で上から抑えると
+\[
+           2m-2r>(m-r)+mt,\qquad
+           m+r>m+(m-r)/t
+\]
+となる。従って $1/(1+t)<r/m<1-t$ となり矛盾する。
+
+\smallskip\noindent\textbf{$L,C$ が接する場合。}
+$P$ を吹き上げ、例外曲線を $E_1$、固有変換をダッシュで表す。
+$s=\operatorname{mult}_P B_0$ とすれば $s\le2m-2r$ である。
+$\nu$ の中心が $E_1$ の一般点なら $r+s>2m$ が必要となり不可能である。
+従って中心は閉点である。吹き上げ後は
+\[
+      A'_\nu=A_\nu-\nu(E_1)=\nu(E_1)+\nu(L')+\nu(C')
+\]
+である。閉点の局所座標で一方を $E_1$ の方程式に取れば
+$A'_\nu>\nu(E_1)$ なので、中心は $L',C'$ が $E_1$ に会う共通の点 $P'$ に限る。
+$t=\operatorname{mult}_{P'} B'_0$ とすると、補題\ref{lem:orbit-monic-surface}と同じく
+\[
+  m A'_\nu < \nu(B')+(r+s-m)\nu(E_1)\le (2r+s+t-m)A'_\nu
+\]
+である。しかし $2m-2r=B_0\cdot C\ge s+t$ であり、矛盾する。
+\end{proof}
+
+\subsection{無限遠で二枝を持つ四次式の二重被覆}
+\begin{lemma}\label{lem:strict-nodal-valuation}
+$K=\C(\xi)$ とし、$\Phi(T,D)\in K[T,D]$ は全次数四で、
+$Y^2=\Phi(T,D)$ は整な曲面とする。四次斉次部分を $\Phi_4$ と書く。
+$K$ 上の素因子的付値 $\nu$ について
+\[
+         q=-\nu(D)>0,\qquad
+         \omega=\frac{dT\wedge dD}{Y}\ \text{は $\nu$ で単純極を持つ}
+\]
+とする。$t=T/D$ は正則で、その剰余 $t_0\in K$ は
+$\Phi_4(t,1)$ のちょうど二重の根とする。
+$x=1/D$、$\psi(t,x)=x^4\Phi(t/x,1/x)$ とし、
+$\psi_t(\tau(x),x)=0,\ \tau(0)=t_0$ で定まる形式級数 $\tau$ に対し
+\[
+                         r=\ord_x\psi(\tau(x),x)
+\]
+と置く。$\Phi_4$ が幾何的に平方でないときは $r\le2$、
+平方のときは $r=1$ と仮定する。このとき曲面上の零でない正則函数 $w$ は
+$\nu(w)\le0$ を満たす。
+\end{lemma}
+\begin{proof}
+$y=x^2Y$ と置く。$y$ の剰余は零である。必要なら定数体の有限拡大を施す。
+これは分離的で付値について不分岐であり、単純極の条件を保つ。
+$(t_0,0)$ の近くで
+\[
+     \psi(t,x)=\psi(\tau(x),x)+z^2,\qquad
+     z=(t-\tau(x))\sqrt{\frac{\psi(t,x)-\psi(\tau(x),x)}{(t-\tau(x))^2}}
+\]
+とする。根号内は単元で $z_t$ も単元である。
+$u=y+z,\ v=y-z$ とすると
+\[
+      uv=x^r\varepsilon(x),\qquad
+      \omega=-\frac1{z_t}\,d\log u\wedge d\log x
+\]
+となる。$\varepsilon$ は単元であり、$\alpha=\nu(u),\ \beta=\nu(v)$ はともに正で
+$\alpha+\beta=rq$ である。級数は付値の完備化で評価できる。
+微分の等式も素因子に沿う局所方程式の対数微分を用いれば、この完備化に延びる。
+実際、正の位数の元の微分は対数微分の基底でその位数を下げない。
+
+$u,x$ の初項は $K$ 上代数独立である。
+従属すれば $u^q/x^\alpha$ の剰余は $K$ 上代数的となり、
+二つの対数微分の外積の留数が消えてしまう。
+従って $x,u,v$ の級数を $uv=x^r\varepsilon(x)$ によって
+\[
+          A_0(x)+\sum_{i\ge1}\big(A_i(x)u^i+B_i(x)v^i\big)
+\]
+の形に直せば、各単項式の位数の最小値が級数の位数になる。
+実際、$v$ の初項を $x,u$ の初項で表せば相異なる Laurent 単項式を得る。
+よって $x=0$ の二枝での制限の消滅位数をそれぞれ
+$k_u,k_v$ とすれば、級数の位数は $\min(\alpha k_u,\beta k_v)$ 以下である。
+恒等的に消える制限には無限大を使う。
+
+$w=A(T,D)+Y B(T,D)$ と書き、$M=\max(\deg A,2+\deg B)$ とする。
+$x^M w$ は上の局所環に入り、$x=0$ の二枝での制限は
+\[
+              A_M(t,1)\ \pm\sqrt{\Phi_4(t,1)}\, B_{M-2}(t,1)
+\]
+である。添字は斉次部分を示す。
+$\Phi_4$ が幾何的に平方でなければ両者の積は次数 $2M$ 以下の非零多項式なので
+$k_u+k_v\le2M$ である。従って
+\[
+    \nu(x^M w)\le\min(\alpha k_u,\beta k_v)
+       \le\frac{2M\alpha\beta}{\alpha+\beta}\le \frac{Mrq}{2}\le Mq .
+\]
+平方なら少なくとも一方の制限が次数 $M$ 以下の非零多項式であり、
+$\alpha+\beta=q$ よりやはり $\nu(x^M w)\le Mq$ となる。
+\end{proof}
+
+\begin{proposition}\label{prop:strict-linear-B}
+定理\ref{th:orbit-linear}の設定で $q<l<2q$ とし、$\kappa,\beta,\lambda\in\C^*$、
+$U,W\in\C[D]$、$\deg W\le2$ とする。
+\[
+    T=a+\lambda D b+U(D),\qquad
+    g=T^2+\kappa c+\beta b+W(D),\qquad q<d(b)\le2q
+\]
+であれば $g\notin R$ である。
+\end{proposition}
+\begin{proof}
+$g\in R$ とする。$e=d(T)>0$ は定理\ref{th:orbit-linear}による。
+$\delta g=2(c+\lambda D^2)T+\beta D$ だから
+$2q+e\le l+q$、従って $e\le l-q<q$ である。
+$n=d(b)$ とすれば $d(a)=l+n-q<n+q$ である。
+$T$ での相殺には $(\deg U)q=n+q$ が必要なので $n=2q,\ \deg U=3$ となる。
+
+$U_i=[D^i]U,\ W_i=[D^i]W$ とし、
+$\gamma=-U_3/\lambda,\ b'=b-\gamma D^2$ と置く。
+$T=a+\lambda D b'+U-U_3 D^3$ で $d(a)=l+q>2q$ だから $d(b')=l$ である。
+$g$ の表示で $2e<l$ なので $W_2=-\beta\gamma$ であり、
+$b'$ の初項は $-\kappa c/\beta$ の初項に等しい。
+他方 $a$ の初項は $\gamma D c$ の初項に等しいから $T$ の式により
+$\gamma=\lambda\kappa/\beta$ となる。従って
+\[
+                W_2=-\kappa\lambda,\qquad U_3=-\kappa\lambda^2/\beta .
+\]
+
+$K=\C(\xi)$ 上の一般ファイバー $g=\xi$ で $C_1=c+\lambda D^2$、
+$J=T^2+W-\kappa\lambda D^2-\xi$ と置けば
+\[
+       \kappa C_1^2+JC_1+\beta(DT-DU-1)=0 .
+\]
+実際、$b$ を $g$ から、$a$ を $T$ から消去すればよい。
+従って $Y=2\kappa C_1+J=\kappa C_1-\beta b$ によって一般ファイバーは
+\[
+          Y^2=\Phi(T,D)=J^2-4\kappa\beta(DT-DU-1)
+\]
+と同型で、相対二形式は $dT\wedge dD/Y$ の定数倍となる。
+後者は $D$ を固定した $(c,b)$ から $(T,g)$ への Jacobian が $-Y/D$ であることによる。
+式\eqref{eq:orbit-zero}より $g|_S$ は非定数なので、
+$\nu=-d$ に関しこの二形式は単純極を持つ。
+
+$\Phi_4=T^2(T^2-4\kappa\lambda D^2)$ は平方でなく、$T/D$ の剰余は零である。
+補題\ref{lem:strict-nodal-valuation}の記号で
+\[
+ \psi(t,x)=\big(t^2-2\kappa\lambda+W_1x+(W_0-\xi)x^2\big)^2
+    +4\kappa\beta\big(U_3+U_2x+(U_1-t)x^2+U_0x^3+x^4\big).
+\]
+従って $\tau(x)$ は $x^2$ で割れ、$\psi(\tau(x),x)$ の
+$x^2$ の係数は $4\kappa\lambda\xi$ と定数の和だから $r\le2$ である。
+同補題を $f$ に適用すれば $\nu(f)=1$ に反する。
+\end{proof}
