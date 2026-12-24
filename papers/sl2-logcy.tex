@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.72（研究草稿）}
+\date{2026年12月24日\quad v0.73（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -458,7 +458,16 @@ $k=\deg_G Y$ が $L$ の真の約数となる場合以外は零である。
 非零の場合には交叉格子まで決まる（定理\ref{th:leading-divisor}）。
 二つの最高部は同じ有理曲線の鉛筆を定める
 （系\ref{cor:leading-common}）。特に三次模型で各最高部が二成分なら、
-それぞれ行列の一成分の純冪である。
+同じ行列成分の純冪である。
+実際、どちらの模型でも $f,Y$ の最高部の共通成分の双次数は
+階数二の格子を張る（定理\ref{th:common-rank}）。
+さらに逆写像の二つの分母の指数から $df\wedge dY$ の次数を下から抑えると、
+$\C[f,Y]$ の随伴次数環の有限自由な表示を得る。
+全ての非定数元の最高部に残る成分は、座標の冪を引く有限回の操作で決定できる。
+次数に整除関係がなくなった段階では、成分が失われると
+平面領域から正種数の曲面への有限被覆を生じるためである
+（定理\ref{th:jacobian-loss}、\ref{th:finite-leading}、
+命題\ref{prop:positive-genus-cancellation}、系\ref{cor:short-reduction}）。
 
 $Y_h$ では任意の標準次数 $D$ に対し、行列の一成分を固定した平面で
 例外面の方程式の等位曲線の種数を調べる。修正前の二次錐とその重み付き極限への
@@ -867,6 +876,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/leading-ruling}
 \input{sections/leading-pencil}
 \input{sections/leading-pair}
+\input{sections/common-boundary}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

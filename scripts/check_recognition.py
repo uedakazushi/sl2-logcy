@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.72).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.73).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -33,6 +33,7 @@
 27. Two-sided action, cubic double point and unequal exchange degrees.
 28. Moving derivations, cyclic fixed ranks, cubic multiplicities and congruences.
 29. Cyclic covers, integral Gram matrices and two boundary components.
+30. Common components, Laurent denominators and the free basis of initial forms.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -2020,7 +2021,63 @@ def check_leading_cover():
     print("leading covers: ranks, Fourier support, integral Gram matrices and pairs OK")
 
 
+def check_common_boundary():
+    """Degree bounds for the two models. No topological input is tested."""
+    from math import gcd, lcm
+    # The upper bound for J is largest at L = 3.
+    for D in range(7, 201):
+        for k in range(4, 201):
+            B = lcm(D, k)
+            J = (2*D + 3*k)//6 - 1
+            assert D*(B-J) > 2*B
+            assert (B//D)*D == (B//k)*k
+    # If all shared components point in one direction, the nonshared ones
+    # would have to satisfy a divisibility condition in both coordinates.
+    for k in range(4, 81):
+        for i in range(1, k+1):
+            for j in range(i):
+                # N/(2l) = (i+j)/(k*(i-j))
+                num, den = i+j, k*(i-j)
+                if num <= den:
+                    continue
+                divisor = den//gcd(num, den)
+                assert (k-i) % divisor or (k-j) % divisor
+    # Change of variables on W, and the leading Laurent coefficients of
+    # products of the two extra generators in the two local charts.
+    U0, f0, Y0, Z0 = symbols("U0 f0 Y0 Z0")
+    u0 = -2-(U0+4/U0)/2
+    assert expand((U0+u0+2)**2-u0*(u0+4)) == 0
+    for L in range(3, 8):
+        delta = Y0 - (Z0/Y0)**L - Z0/Y0 - 1
+        for m in range(1, 5):
+            assert (delta**m).as_poly(Z0).degree() == L*m
+        for q in [Z0*(Z0+1)-f0, Z0**2-f0*(f0+4)]:
+            for n in range(1, 7):
+                assert (q**n).as_poly(Z0).degree() == 2*n
+    # x = S^12, y = S^18 + S^15 + S^14 + eta*S^13. For each
+    # truncation, use the exponent of the first nonzero difference for
+    # every nontrivial conjugate, with roots indexed by Z/12.
+    exponents = [18, 15, 14, 13]
+    previous = 12
+    degrees, radices = [], []
+    for j, e in enumerate(exponents):
+        degree = e + sum(max(v for v in exponents[:j] if a*v % 12)
+                         for a in range(1, 12//previous))
+        assert (degree-e) % previous == 0
+        degrees.append(degree)
+        if j+1 < len(exponents):
+            new = gcd(previous, e)
+            radices.append(previous//new)
+            previous = new
+    assert degrees == [18, 33, 65, 194]
+    assert radices == [2, 2, 3]
+    assert {sum(a*b for a, b in zip(exps, degrees)) % 12
+            for exps in product(*(range(m) for m in radices))} == set(range(12))
+    print("Common boundary, Laurent degrees, cancellation and basis residues OK")
+
+
 if __name__ == "__main__":
+    check_common_boundary()
     check_leading_cover()
     check_moving_and_tube()
     check_unipotent_and_cubic()

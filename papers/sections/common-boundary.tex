@@ -1,0 +1,427 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{共通成分と単元の零極の重複度}
+\label{subsec:common-boundary}
+$B_p$ または $Y_h$ と $G$ の同型を仮定し、$D=\deg_G f$、$k=\deg_G Y$ とする。
+$Q$ 上の $Y$ の最高部の零因子を $\sum m_i C_i$、$C_i$ の双次数を $v_i$ と書く。
+
+\begin{theorem}\label{th:common-rank}
+$f$ と $Y$ の最高部に共通する既約成分の双次数は階数二の格子を張る。
+特に一方の最高部が行列成分の純冪なら、他方はその行列成分で割り切れる。
+両方が純冪であれば、底の行列成分は比例する。
+\end{theorem}
+
+次の計算では、$Y$ を法として $f$ の多項式に一致する任意の函数も使える。
+これにより二つの最高部が従属するとき、冪の差を取った後も同じ整数を使える。
+
+\begin{proposition}\label{prop:boundary-weights}
+$W=(Y=0)$ 上で
+\[
+ U=\begin{cases}
+ Z+1 &(B_p),\\
+ T-u-2 &(Y_h)
+ \end{cases}
+\]
+と置く。$W$ の射影閉包の正規化で $U$ の主因子を取り、
+$Q$ への押し出しを $\sum n_i C_i$ と書く。
+二つの母線族の順序を選べば
+\begin{equation}\label{eq:boundary-weights}
+             \sum m_i v_i=(k,k),\qquad \sum n_i v_i=(1,-1).
+\end{equation}
+$H\in\C[G]$ が $W$ 上で $P(f)$ に一致し、$l=\deg P>0$、$N=\deg_G H$ とする。
+$F_H$ を $H$ の最高部とする。
+\begin{enumerate}
+\item $B_p$ では $N m_i+2l n_i\ge0$ で、
+$C_i\not\subset(F_H=0)$ なら等号である。特に $F_H$ と $F_Y$ の共通成分の双次数の
+非負整数結合として $(Nk+2l,Nk-2l)$ が得られる。
+\item $Y_h$ では $l|n_i|\le N m_i$ で、
+$C_i\not\subset(F_H=0)$ なら $N\mid l n_i$ である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$W$ 上で $U$ は単元であり、$f$ はそれぞれ
+\[
+             U(U-1),\qquad -2-\frac{U+4/U}{2}
+\]
+である。これは命題\ref{prop:leading-lattice}の穿孔平面への射と
+$(T-u-2)(T+u+2)=-4$ による。$W$ は既約かつ被約である。
+実際 $f\ne0$ ではこの表示と自由な $X$ により滑らかな既約曲面であり、
+$f=0$ の既約因子上で $Y$ は恒等的には零でない。
+また $W$ は滑らかな三次元多様体の Cartier 因子なので埋め込み成分はない。
+
+$\overline G$ の無限遠の局所方程式を $s$ とする。
+$W$ の射影閉包の正規化で $C_i$ 上の各素因子 $A$ に対し
+\[
+       e_A=\ord_A s,\qquad b_A=\ord_A U,\qquad
+       d_A=[\C(A):\C(C_i)]
+\]
+と書く。正規化は有限双有理であり、射影閉包と $Q$ の交叉を取れば
+\[
+         m_i=\sum_{A\to C_i}d_A e_A,\qquad n_i=\sum_{A\to C_i}d_A b_A .
+\]
+ここで最初の式は Cartier 因子の交叉に関する射影公式であり、
+$Y$ の斉次化が $Q$ を成分に持たないことを用いた。
+
+第二の双次数を確定する。$r=\deg_G U$ とする。
+$Y,U$ の斉次化を $\overline G$ 上の
+$\mathcal O(k)\oplus\mathcal O(r)$ の切断と見る。
+共通零点は $Q$ 上にあり、その交叉サイクルは
+\[
+                 \sum_i(rm_i+n_i)C_i
+\]
+である。実際、正規化上で第二の切断は局所的に $s^r U$ である。
+全体の超平面次数は $2kr$ なので、$\sum n_i v_i$ の両座標の和は零である。
+
+各座標を個別に計算するため、各母線族から一般の一本 $\ell$ を取る。
+$Q$ の小法円の束を $\ell$ に制限した三サイクルは
+定理\ref{th:leading-tube}の Thom 同型の計算から $H_3(G,\Z)$ の生成元である。
+その上で $(Y,U)$ の原点の周りの写像度は絶対値一である
+（命題\ref{prop:leading-lattice}）。この写像度は符号を除き
+$\ell\cdot\sum n_i C_i$ である。実際、$\ell$ と各 $C_i$ の交点を
+一般の滑らかな横断点とし、付近で $Q=(s=0)$、$\ell=(s=z=0)$ となる
+正則座標を取る。管はこれらの小近傍で $z=0,\ |s|=\epsilon$ としてよい。
+それ以外では $Y$ の最高部は $\ell$ 上零でなく、半径を小さくすれば
+$Y=0$ は管に会わない。各交点の上では $W$ の正規化で
+$z=0$ が $A$ に横断する $d_A$ 本の円板を与え、
+$|s|=\epsilon$ における各境界円での $U$ の巻き数は $b_A$ である。
+ここで正規化の特異点、$A\to C_i$ の分岐値および異なる境界成分の交点の像を避け、
+$G$ 内では $f\ne0$ の部分で切ってよい。実際 $W\cap(f=0)$ は高々一次元で、
+その閉包が $Q$ と交わるのは有限個の点だけである。
+従って境界円は滑らかな $W$ での横断切断であり、
+三球面への動径射影の第一成分を零で切って第二成分の巻き数を足すと
+上記の交点数となる。向きの符号は複素向きと法円の向きで一様である。
+これで両座標の絶対値は一となり、式\eqref{eq:boundary-weights}を得る。
+
+最後に $s^N H$ は正則で、$C_i$ 上で $F_H$ が恒等的に消えなければ
+$A$ の一般点で単元である。$B_p$ では
+$\ord_A P(f)=2l b_A$（$b_A<0$）、$b_A\ge0$ なら $\ord_A P(f)\ge0$ である。
+従って $Ne_A+2l b_A\ge0$ で、単元なら $b_A<0$ かつ等号となる。
+$Y_h$ では $b_A\ne0$ なら $\ord_A P(f)=-l|b_A|$、
+$b_A=0$ なら $\ord_A P(f)\ge0$ なので、$Ne_A\ge l|b_A|$、
+単元なら等号となる。$d_A$ を掛けて和を取ればよい。
+\end{proof}
+
+\begin{proof}[定理\ref{th:common-rank}の証明]
+$H=f$ と取る。$B_p$ で階数一なら、ある共通成分の双次数 $(i,j)$ が
+$(Dk+2,Dk-2)$ と比例する。従って
+\[
+                   Dk|i-j|=2(i+j)\le4k
+\]
+となり、$i\ne j$ と $D>4$ に反する。階数零も明らかに不可能である。
+
+$Y_h$ では $L=3$ なので、定理\ref{th:leading-divisor}より
+両方の被覆の二次ホモロジーが零である。
+系\ref{cor:leading-common}の共通の鉛筆に基点があれば、
+命題\ref{prop:leading-pencil}より唯一の可約メンバーの二成分が共通であり、
+その双次数は一次独立である。射影の場合には全成分が母線である。
+一方向の母線が一つも共通でなければ、
+式\eqref{eq:boundary-weights}の対応する座標は $D$ の倍数となり $D\ge7$ に反する。
+最後に二本の異なる方向の母線の和は行列成分の零因子である。
+両方が含まれれば、その積を双斉次式からくくれ、商の双次数も対角上にある。
+\end{proof}
+
+\subsection{二つの次数の相殺と逆写像の分母}
+\label{subsec:common-cancellation}
+一般の多項式 $H(f,Y)$ で最高重みの相殺を許す。
+ここでも三次模型では $Y=x,\ Z=T,\ f=u,\ p=h,\ L=3$ とする。
+標準次数は分数体にも差で延長する。
+$Q$ の一般点で局所座標を $s,y,z$、$s=0$ を $Q$ とし、
+微分形式の次数を $d\log s,dy,dz$ による係数の極の位数の最大値とする。
+対数微分の基底の変換は一般点で可逆なのでこの定義は座標によらない。
+\[
+ J=D+k-\deg_G(df\wedge dY),\qquad
+ A=\frac DL+\frac k2,\qquad B=\operatorname{lcm}(D,k)
+\]
+と置く。微分では次数は増えず、$J\ge0$ である。
+
+\begin{theorem}\label{th:jacobian-loss}
+$B_p,Y_h$ のいずれかと $G$ の同型を仮定する。このとき
+\[
+  0\le J\le A-1 .
+\]
+さらに $0\ne H\in\C[f,Y]$ の重み $(D,k)$ での最高重みを $w$ とすれば
+\begin{equation}\label{eq:loss-bound}
+ \deg_G H\ \ge\ w-\lfloor w/B\rfloor J
+                  \ \ge\ (1-J/B)w .
+\end{equation}
+特に $H(f,0)$ の $f$ 次数が $l>0$ なら
+$\deg_G H>2l$ である。
+\end{theorem}
+\begin{proof}
+$fY\ne0$ での環は $\C[f^{\pm1},Y^{\pm1},Z]$ で、
+両模型の体積形式は
+\[
+        \Omega\doteq d\log f\wedge d\log Y\wedge dZ .
+\]
+この形式の次数は二である。実際 $G$ 上で行列の左上を $a$、
+右上と左下を $ay,az$ とすれば、$s=1/a$ として
+$\Omega\doteq s^{-2}d\log s\wedge dy\wedge dz$ である。
+従って $f,Y$ を固定した偏微分には、任意の有理函数 $g$ について
+\begin{equation}\label{eq:loss-derivative}
+        \deg_G\partial_Z g\le\deg_G g-J-2
+\end{equation}
+が成り立つ。これは $d\log f\wedge d\log Y\wedge dg$ の係数の比較である。
+零の次数は $-\infty$ とする。
+
+$G$ の行列成分のうち $Z$ に関する次数 $r$ が正のものを $g$ とする。
+全ての成分が $\C(f,Y)$ に入ることはないので選べる。
+$g$ の Laurent 表示での $f,Y$ の分母の指数をそれぞれ $m,n\ge0$ とする。
+\[
+                        Lm\le r,\qquad 2n\le r .
+\]
+実際 $Y$ を可逆にした環は系\ref{cor:forced-moving}の証明の
+$fw'=Y-p(Z/Y)$ という表示を持つ。従って $m>0$ なら
+$f^{-m}$ の係数は $(Y-p(Z/Y))^m$ で割り切れる。
+一方、$f$ を可逆にした環では
+\[
+ YX=Z(Z+1)-f\qquad\text{または}\qquad YX=Z^2-f(f+4)
+\]
+である。右辺を $Q_f$ とすれば $n>0$ のとき $Y^{-n}$ の係数は $Q_f^n$ の倍数である。
+いずれも追加の生成元を消去する前の単項式ごとに成り立ち、
+該当する係数は零でないので $Z$ 次数の下界を与える。
+
+$g_r=[Z^r]g$ に対し $f^m Y^n g_r$ は非零多項式で標準次数は非負である。
+式\eqref{eq:loss-derivative}を $r$ 回使うと
+\[
+ -rA\le -mD-nk\le\deg_G g_r\le 1-r(J+2).
+\]
+これで $J\le A-2+1/r$ を得る。
+
+次に $dH\wedge dY=H_f\,df\wedge dY$ より
+$\deg_G H_f\le\deg_G H-D+J$ である。
+$H$ の最高重み部分の項数を $b$ とする。
+これらの項の $f$ 指数は相異なり、差は $B/D$ の倍数だから
+$b-1\le\lfloor w/B\rfloor$ である。
+いずれかの $0\le j<b$ について、$f$ による $j$ 階偏微分の
+重み $w-jD$ の部分は $f,Y$ の最高部を代入して零でない。
+実際、各偏微分に $f^j$ を掛けると各項の係数には
+$f$ 指数の下降階乗が掛かる。$j=0,\ldots,b-1$ の行列は
+Vandermonde 行列の基底変換で可逆である。
+この $j$ では $w-jD\le\deg_G H-jD+jJ$ となる。
+
+最後に $T_0=\max(D,k)$ とすると $J\le5T_0/6-1$、$B\ge T_0$ である。
+$D\ge7$ だけでは $T_0$ が大きい場合に粗いので、$B$ が $T_0$ より大きければ
+$B\ge2T_0$ を使い、$D(1-J/B)>7D/12>2$ を得る。
+$B=T_0=D$ なら $D-J\ge D/6+1>2$ である。
+$B=T_0=k>D$ なら $k\ge2D$ であり、
+$1-J/k>1/2-D/(3k)\ge1/3$ である。
+$w\ge lD$ より最後の主張が従う。
+\end{proof}
+
+\begin{corollary}\label{cor:common-invariants}
+$B_p$ では、任意の非定数 $H\in\C[f,Y]$ について
+$F_H,F_Y$ の共通成分の双次数は階数二の格子を張る。
+両模型で $F_Y$ が行列成分 $a$ の純冪なら
+\[
+                a\mid F_H\qquad(H\in\C[f,Y]\setminus\C).
+\]
+特に $F_f,F_Y$ がともに純冪なら、$g=\gcd(D,k)$ として
+$f^{k/g}-\lambda Y^{D/g}$ の最高重みを消した後の最高部も
+同じ $a$ で割り切れる。その標準次数は $B-J$ 以上で、等号は新しい最高部が
+$a$ と代数独立であることと同値である。
+\end{corollary}
+\begin{proof}
+$H(f,0)$ が定数ならそれを引いて $Y$ がくくれる。
+そうでなければ命題\ref{prop:boundary-weights}の $l,N$ に対して $N>2l$ である。
+$B_p$ で共通部分の階数が一なら、共通成分の双次数 $(i,j)$ は
+$(Nk+2l,Nk-2l)$ と比例し、
+\[
+                   Nk(i-j)=2l(i+j),\qquad 0<i-j<2 .
+\]
+よって $i-j=1$、$i+j>k$ となり、この方向の成分はただ一つで重複度一である。
+他の成分の $m_\nu$ は全て $2l/\gcd(N,2l)$ の倍数だから、
+この整数は $k-i$ と $k-j$ の差の絶対値一を割る。
+従って $N\ge4l$ となり $i+j<2k$ に反する。
+階数零は同命題第一項で排除される。
+
+$F_Y$ が純冪なら $B_p$ ではこれで十分である。
+$Y_h$ でも二本の母線の $n_i$ は $1,-1$ なので、
+片方でも $F_H$ の零因子から外れれば $N\mid l$ となり矛盾する。
+最後の差の次数 $N$ は式\eqref{eq:loss-bound}より $B-J$ 以上である。
+一方 $N<B$ で、
+\[
+        df\wedge dY=\frac{df\wedge d(\lambda Y^{D/g}-f^{k/g})}
+                             {\lambda (D/g)Y^{D/g-1}}
+\]
+から $D+k-J\le D+N-B+k$ を得る。
+ここで等号は分子の二つの函数の最高部の微分の外積が零でないときに限る。
+実際、$s^{-n}F(y,z)$ の微分の先頭係数は $dF-nF\,d\log s$ であり、
+これは階数一の錐の函数体で斉次式を微分したものに対応する。
+標数零なので、これは $F_f$ と新しい最高部の代数独立性に等しい。
+\end{proof}
+
+\begin{lemma}\label{lem:boundary-root}
+$H\in\C[f,Y]$、$N=\deg_G H$、$b=\deg_Y H(0,Y)>0$ とする。
+$F_f$ の成分 $C$ が $F_H$ の零因子に含まれなければ
+\[
+               \frac{bL}{\gcd(bL,N)}\ \bigm|\ \ord_C F_f .
+\]
+特に $H=Y$ なら左辺は $L/\gcd(L,k)$ である。
+\end{lemma}
+\begin{proof}
+$C$ の一般点の小近傍では $s=H^{-1/N}$ を無限遠の局所方程式に選べる。
+実際、元の局所方程式の $N$ 乗と $H$ の積は単元である。
+$s=0$ で $C$ を横断する小円板を取り、残る一つの座標を固定して
+$s$ とともに動かす。$s^D f$ は $s=0$ で重複度 $\ord_C F_f$ の零点を持つ。
+従って小さい $s\ne0$ での円板内の零点数も重複度込みで同じである。
+各零点では $H(0,Y)=s^{-N}$ なので $Y\ne0$、従って
+$v=Z/Y$ は $H(0,p(v))=s^{-N}$ の根である。
+これらの根は相異なり、根ごとの零点数は解析接続に沿って一定である。
+実際、円板の縁には零点がなく、各零点の近傍では根を分離できる。
+次数 $bL$ の多項式の無限遠のモノドロミーは一巡置換なので、
+$s$ の一周による全ての軌道は表示の長さを持つ。
+\end{proof}
+
+\subsection{相殺を尽くす有限個の多項式}
+\label{subsec:finite-leading}
+$x,y$ を $f,Y$ の次数の小さい方と大きい方の順に並べ、
+$t=\deg_G x\le T=\deg_G y$ とする。同次数ならどちらを先にしてもよい。
+以下の $x,y$ はこの小節での記号である。
+
+\begin{theorem}\label{th:finite-leading}
+両模型で、$y$ に関してモニックな $P\in\C[x,y]$ を
+$\deg_y P\le t$ の範囲で選び、次を満たせる。
+\begin{enumerate}
+\item $F_x,F_P$ は代数独立である。標準次数による $\C[f,Y]$ の随伴次数環は
+$\C[F_x,F_P]$ 上有限自由で、階数は $\deg_y P$ である。
+\item $Q$ 上の任意の既約曲線 $C$ について
+\[
+ \min_{H\in\C[f,Y]\setminus\C}\frac{\ord_C F_H}{\deg_G H}
+  =\min\left\{\frac{\ord_C F_x}{t},\frac{\ord_C F_P}{\deg_G P}\right\}.
+\]
+従って全ての非定数元の最高部に共通な成分はこの二つの式で決まる。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$Q$ の一般点で $x=s^{-t}$ となるように一様化変数を取り直す。
+具体的には $a\ne0$ の方向で行列の二つの成分比を固定し、
+$1/a$ の形式級数体で $x$ の先頭係数の $t$ 乗根を係数体に添加して
+$s=x^{-1/t}$ に変数変換する。係数体は $\C(Q)$ の有限分離拡大である。
+このとき
+\[
+   y=\sum_{e>i} c_e s^{-e}+\eta s^{-i}+\text{より低次の項},
+      \qquad i=T-J>0
+\]
+と書け、$c_e\in\C$、$\eta$ は $\C$ 上超越的である。
+実際 $dx=-tx\,d\log s$ なので、$dx\wedge dy$ の次数を決めるのは
+係数体上で絶対微分（$\C$ 上）が初めて非零となる係数である。
+対数微分の基底変換はここでも可逆であり、係数が定数となることと
+その微分が消えることは同値である。$i>0$ は定理\ref{th:jacobian-loss}による。
+
+$g=t$ から始めて、非零の $c_e$ の指数を大きい順に読み、
+$\gcd(g,e)<g$ のときにその指数を記録して $g$ をこの最大公約数に替える。
+記録した列を $e_1,\ldots,e_h$、最後に $e_{h+1}=i$ とし、
+$g_0=t,\ g_j=\gcd(g_{j-1},e_j)$（$1\le j\le h$）とする。
+各 $j\le h+1$ で
+\[
+  c^{(j)}(s)=\sum_{e>e_j}c_e s^{-e},\qquad
+  P_j=\prod_{\omega\in\mu_t/\mu_{g_{j-1}}}
+              (y-c^{(j)}(\omega s)),\qquad r_j=t/g_{j-1}
+\]
+と置く。積は相異なる共役を一度ずつ取る。係数は $s^{-1}$ の多項式で
+$\mu_t$ 不変なので $P_j\in\C[x,y]$ であり、$y$ 次数は $r_j$ である。
+
+$n_j=\deg_G P_j$ を計算すると、単位剰余類の因子は次数 $e_j$、
+それ以外は $e>e_j$ で $c_e(1-\omega^{-e})\ne0$ となる最大の $e$ を次数に持つ。
+後者は全て $g_{j-1}$ の倍数であり、$n_j\equiv e_j\bmod g_{j-1}$ となる。
+随伴次数体を上の係数体と次数一の変数 $S$ による有理函数体に埋め込むと、
+$F_x=S^t$、$j\le h$ で $F_{P_j}\doteq S^{n_j}$、
+$P=P_{h+1}$ について $F_P\doteq\eta S^{n_{h+1}}$ である。
+ここで $S$ は $s^{-1}$ の初項で、$\doteq$ は非零定数倍を表す。
+
+さて
+\[
+ x^a P_1^{b_1}\cdots P_h^{b_h}P^c,\qquad
+ a,c\ge0,\quad 0\le b_j<g_{j-1}/g_j
+\]
+は $\C[x,y]$ のベクトル空間基底である。実際、$x^a$ を除いた積は
+$y$ の各次数に一つずつありモニックである。
+$c$ が同じときこれらの標準次数は全て異なる。
+次数の等式を $g_{h-1}$ を法として比べると $b_h$ が一致し、
+順に戻れば全指数が一致する。$h=0$ なら $a$ だけを比べればよい。
+$c$ が異なれば同じ次数でも $\eta$ の冪が異なるので相殺はない。
+従って最高部も基底となり、第一項を得る。
+また $F_{P_j}^t\doteq F_x^{n_j}$（$j\le h$）なので、
+各積の消滅位数を次数で割ると表示の二数の加重平均である。
+同次数の和では消滅位数は最小値を下回らず、両端は実現する。
+\end{proof}
+
+\begin{corollary}\label{cor:simultaneous-boundary}
+$B_p$ では全ての非定数元 $H\in\C[f,Y]$ の最高部が同時に共有する
+成分の双次数が階数二の格子を張る。両模型で $F_Y$ が行列成分の純冪なら
+この共通部分はその二本の母線である。いずれも各共通成分での重複度は
+$\deg_G H$ の正の定数倍以上である。
+\end{corollary}
+\begin{proof}
+$F_x$ と $F_P$ を冪で同じ次数にそろえ、一般の一次結合を取る。
+$F_Y$ の有限個の成分のうち、この結合が恒等的に消えるのは
+両方が消えるものだけである。系\ref{cor:common-invariants}と
+定理\ref{th:finite-leading}の第二項を適用すればよい。
+\end{proof}
+
+\begin{proposition}\label{prop:positive-genus-cancellation}
+$F_x,F_y$ が代数従属で $t\nmid T$ なら、相殺によって
+$F_x$ の成分は一つも失われない。すなわち上の $F_P$ は
+$F_x$ の全ての成分上で消える。
+\end{proposition}
+\begin{proof}
+$g=\gcd(t,T)$、$r=t/g,\ q=T/g$ とすると $q>r\ge2$ は互いに素である。
+展開の最初の指数は $T$ で、$c_T\ne0$ である。
+最後の共役積 $P$ の重み $(r,q)$ による最高部は
+\[
+              (y^r-\lambda x^q)^d,\qquad
+              \lambda=c_T^r,\quad d=(\deg_y P)/r
+\]
+となる。実際、$c_T\omega^{-T}$ が $r$ 個の値を等回数ずつ取る。
+$N=\deg_G P$ は最高重みの相殺により $grqd$ より小さい。
+
+$F_x$ の成分上で $F_P$ が恒等的に零でないと仮定する。
+補題\ref{lem:boundary-root}と同じ横断円板を $s=P^{-1/N}$ で取る。
+正の小さい $s$ を固定し、$\epsilon=s^{N/(rqd)}$ と置く。
+円板からの写像
+\[
+             (\xi,\upsilon)=(\epsilon^r x,\epsilon^q y)
+\]
+の像は平面曲線
+\[
+        \epsilon^{rqd} P(\epsilon^{-r}\xi,\epsilon^{-q}\upsilon)=1
+\]
+上にある。左辺は $\epsilon=0$ でも $\upsilon$ についてモニックである。
+極限は $\alpha^d=1$ で添字付けられた互いに交わらない滑らかな曲線
+$\upsilon^r=\lambda\xi^q+\alpha$ である。
+
+十分大きい $R$ を固定し、$|\xi|\le R$ で切る。
+極限の各成分は円板の $r$ 枚被覆で、内部の $q$ 点で全分岐し、
+境界のモノドロミーは一巡置換である。従って境界は一つで、
+種数は $(r-1)(q-1)/2>0$ である。小さい $\epsilon$ でもこれは変わらない。
+実際、モニック性から $\upsilon$ は一様有界で、極限で滑らかかつ
+境界に横断するから、境界に沿うパラメータ方向の持ち上げを積分できる。
+
+一方、横断円板の縁では $s^t x$ は零から離れており、
+$N/(qd)<t$ なので $|\xi|$ は一様に無限大に向かう。
+内部には $x$ の零点がある。従って $|\xi|\le R$ の逆像には空でない
+コンパクトな平面領域があり、各連結成分から上の曲線の対応する成分へ
+有限全射を得る。ここで必要なら $R$ を少し動かして正則値を取る。
+実際、内部で非定数正則かつ固有なので像は開かつ閉である。
+境界円上では被覆なので、両側の境界を円板で埋め、冪写像で延長すると
+球面から正種数の閉曲面への分岐被覆を得る。これは Riemann--Hurwitz に反する。
+\end{proof}
+
+\begin{corollary}\label{cor:short-reduction}
+$f,Y$ から始め、最高部が従属で小さい次数が大きい次数を割る限り、
+大きい方から小さい方の冪の定数倍を引いて次数を下げる。
+停止時の二つの最高部の共通成分は、$\C[f,Y]$ の全ての非定数元の
+最高部に共通する成分とちょうど一致する。
+\end{corollary}
+\begin{proof}
+各操作は多項式環の座標変換で、次数の和が真に減る。
+停止時に独立なら単項式の最高部に相殺がなく、主張は明らかである。
+従属なら更新した次数を $t'\le T'$ として $t'\nmid T'$ である。
+微分の外積は符号を除き変わらず、その次数は
+\[
+           D+k-J\ge 2D/3+k/2+1>\min(D,k)\ge t'
+\]
+である。従って定理\ref{th:finite-leading}の証明で必要な
+$i'=(D+k-J)-t'>0$ は保たれる。同じ共役積を作って
+命題\ref{prop:positive-genus-cancellation}を適用すれば、
+台の一致する二つの最高部の全成分が残る。
+\end{proof}
