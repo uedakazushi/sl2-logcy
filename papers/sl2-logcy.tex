@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.85（研究草稿）}
+\date{2026年12月25日\quad v0.86（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -573,6 +573,17 @@ $R$ の指数に等しい（系\ref{cor:line-fixed-common}）。
 第一型と第二型の一部では $uv=z(R+\kappa z^j)$ と表示し、
 $R=1$ 上の不変式の持ち上げと $R=0$ 上の巡回被覆により、
 核のもう一つの生成元が零ファイバー上で一変数の冪になることを示す。
+
+さらに $R$ の重みを実際の直線次数まで下げる。
+定理\ref{th:line-next-rings}では元の行列式一の環から三つの単項式環を得る。
+特に第二型の $i\ge1$ と第三型では、非正規な面が導分で保たれることを使って
+三変数の多項式環に持ち上げる。補助次数を引いたときの単項式の重みから、
+次の関係式は一方の変数について解けるものと二つの冪の比較に限られる
+（定理\ref{th:line-next-lau}）。特に第二型で $c_*$、第三型で $b_*$ について解ける場合は、
+剪断で除ける項を引くと係数の重みが幅 $\nu(R)$ の半開区間に入り、
+単項式がただ一つ残る。
+第一型と第二型の $i=0$ では巡回被覆に移り、次の関係式が $R$ について一次なら
+座標変換の後には二通りの単項式の比だけが残る（定理\ref{th:line-next-cyclic}）。
 三次模型の有限自由射では、二つの軸でのノルムを計算すると一方で巻き数の絶対値が一となる。
 最大次数三十の配置では、重み $(5,3,4)$ の射影平面上の節曲線に続いて、
 斉次局所冪零導分の不変曲線の滑らかさと、重みを変えたときに現れる
@@ -1036,6 +1047,10 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/line-fixed-pencil}
 \input{sections/line-fixed-boundary}
 \input{sections/line-fixed-kernel}
+\input{sections/line-next-rings}
+\input{sections/line-next-orbits}
+\input{sections/line-next-cyclic}
+\input{sections/line-next-charts}
 \input{sections/line-cusp-next}
 \input{sections/involution}
 \input{sections/gaaction}

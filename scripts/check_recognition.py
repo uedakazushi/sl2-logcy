@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.85).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.86).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -42,6 +42,7 @@
 36. Terminal bounds, cover identities, reversed weights and the quadratic relations.
 37. The two conics, the final associated graded algebra and the fixed centre.
 38. Axis quotients, the two boundary charts and the cyclic-cover shears.
+39. Lifts after the first relation, toric faces, exponent bounds and shears.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -2714,7 +2715,79 @@ def check_fixed_kernel():
     print("Fixed pencil: axis orders, boundary chart and cyclic shears OK", count)
 
 
+def check_next_rings():
+    """Checks for the lifted generators, two faces and the small-weight bounds."""
+    from math import gcd as integer_gcd
+    b, xi, K = symbols('b xi K')
+    for i,j in product(range(1,6),range(2,7)):
+        a = (1+b*c)/d
+        R = b*d**i-K*c**j
+        for k in range(min(i,j)+1):
+            H = b**(k+1)*d**(i-k)-K*a**k*c**(j-k)
+            assert cancel(H-(b/d)**k*R+K*c**(j-k)*(a**k-(b*c/d)**k)) == 0
+    for u0,v in [(2,3),(3,5),(4,7),(5,6)]:
+        for k in range(u0+1):
+            H = (c*xi+1/d)**k*c**(u0-k)-K*(d*xi)**k*d**(v-k)
+            assert expand(H).coeff(xi,k) == c**u0-K*d**v
+    cases = 0
+    for i,j in product(range(1,17),range(2,17)):
+        rho = max(Fraction(i,j),Fraction(i+1,j+1))
+        p0,L = rho.numerator,rho.denominator
+        h = min(i,j)
+        c0 = (i+1)*L-j*p0
+        e = h*c0
+        vectors = [(L,0,0),(p0,1,0),(L-c0,j,0),(p0-c0,j+1,0)]
+        vectors += [(e-k*c0,j*k,1) for k in range(h+1)]
+        assert min(a for a,b0,k in vectors) == 0
+        assert [j*a+c0*b0-j*e*k for a,b0,k in vectors] == [
+            j*L,(i+1)*L,j*L,(i+1)*L]+[0]*(h+1)
+        assert p0+1 <= i*L
+        if abs(i-j) <= 1:
+            assert e > 1 and j*e > c0 and e >= (i-1)*L
+        for q0 in range(j+1,51):
+            for ell in range(i*q0+1,i*q0+31):
+                if integer_gcd(q0,ell) > 1:
+                    continue
+                if q0*(L*ell-p0*q0) < L*((j+1)*ell-i*q0):
+                    assert q0 == j+1 or (i == 1 and q0 == j+2 and ell-q0 in (1,2))
+                    cases += 1
+    for u0 in range(2,11):
+        for v in range(u0+1,17):
+            if integer_gcd(u0,v) > 1:
+                continue
+            for g in range(1,4):
+                q0,ell,r = u0*g,v*g,u0*v*g
+                chi = r-ell-q0
+                for n in range(max(ell,chi+q0+1),max(ell,chi+q0+1)+15):
+                    M = n-q0
+                    for w in range(chi+2,r):
+                        assert 2*min(n*u0,M*u0+w) > (M-chi+w)*u0
+                        if v == u0+1 and w > u0**2*g:
+                            assert n < M-chi+w
+    # For each potential monomial t^A R^k, membership in Gamma decides
+    # whether the shear removes it. Compare directly with the half-open bound.
+    kept = 0
+    for u0,v in product(range(2,7),range(3,10)):
+        if v <= u0 or integer_gcd(u0,v) != 1:
+            continue
+        gamma = {a*u0+b*v for a in range(101//u0+1) for b in range(101//v+1)}
+        for g in range(1,4):
+            right = (u0-1)*v*g
+            for n in range(max(right+1,v*g),101):
+                for w in range(right-u0*g+2,u0*v*g):
+                    rest = [(A,k) for k in range(1+(n-right+w-1)//w)
+                            for A,res in [divmod(n-k*w,g)]
+                            if not res and A-u0 not in gamma]
+                    assert len(rest) <= 1
+                    for A,k in rest:
+                        assert k >= 1 and right-w < A*g <= right
+                        kept += 1
+    assert kept
+    print("Three graded rings: lifts, faces, inequalities, single terms OK", cases, kept)
+
+
 if __name__ == "__main__":
+    check_next_rings()
     check_fixed_kernel()
     check_line_fixed()
     check_line_terminal()

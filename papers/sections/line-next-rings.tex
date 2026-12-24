@@ -1,0 +1,141 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{固定点で最初の関係式を取り出した後の三つの次数環}
+\label{subsec:line-next-rings}
+
+定理\ref{th:line-fixed-initial}、\ref{th:line-fixed-all}の座標を使う。
+ここから $d=d_0$、$T=m+q=n+l$ と書く。
+三型それぞれで、二次錐の式 $R$ と同じ多項式を行列式一の環で取り、
+その直線次数を $w$ とする。$r$ をもとの形式的な重みとすると
+$0\le w<r$ である。$R$ のみの重みを $\theta$ に下げる。
+元の行列成分を独立と考えると関係式が増えるため、以下では
+三つの独立変数で重みを計算する。$g_*$ は実際の $\nu$ の初項を表す。
+
+\begin{theorem}\label{th:line-next-rings}
+$w\le\theta<r$ とする。以下の各表示で、単項式に付けた重みから定まる
+行列式一の環の随伴次数環は、表示した部分環に等しい。
+\begin{enumerate}
+\item 第一型と第二型 $i=0$ では定理\ref{th:line-fixed-kernel}の
+$u,v,z$ を使う。$N=j+1,\ s=\nu(z),\ U=\nu(u),\ V=\nu(v)$ とすると
+$U\ge V,\ U+V=Ns,\ r=(N-1)s$ であり、$w>0$ である。
+$u,z,R$ に $U,s,\theta$ を付け、$u$ の負冪を許す。次数環は
+\[
+ \C[u,v,z,R]/(uv-\kappa z^N)
+  \simeq\C[X^N,\kappa Y^N,XY,R],
+ \qquad \mathrm{wt}(X,Y,R)=(U/N,V/N,\theta).
+\]
+ここおよび以下、被覆変数 $Y$ は底の函数 $Y$ と区別する。
+
+\item 第二型 $i\ge1$ では
+\[
+ R=bd^i-\kappa c^j,\quad r=jl=n+iq,\quad
+ h=\min(i,j),\qquad B=\kappa c^j/d^{i+1}.
+\]
+$d,c,R$ に $q,l,\theta$ を付ける。次数環は
+\[
+             \C[d,c,dB,cB,R,BR,\ldots,B^h R]
+                 \ \subset\ \C[d^{\pm1},c,R].
+\]
+
+\item 第三型では $R=c^u-\kappa d^v$、$2\le u<v,\ \gcd(u,v)=1$、
+$l=vg,\ q=ug,\ r=ul=vq<T$ と書く。
+$\xi=b/d,\ M=n-q$ とし、$d,\xi,R$ に $q,M,\theta$ を付ける。
+$c^u=R+\kappa d^v$ により $c$ の指数は $u$ 未満にし、$c$ の重みを $l$ とする。
+$\gamma^u=\kappa$ として $d=t^u,\ c=\gamma t^v$ を最高部に代入すると、
+次数環は
+\[
+  \C[t^u,t^v,\xi t^u,\xi t^v,R,\xi R,\ldots,\xi^uR]
+      \ \subset\ \C[t,\xi,R] .
+\]
+また $\chi=r-l-q$ とすれば $M>\chi>0,\ w\ge\chi+2$ である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\smallskip\noindent\textbf{巡回被覆。}
+第一の場合には $R$ は二つの一次形式の非定数多項式だから、
+補題\ref{lem:line-positive}より $w>0$ である。
+行列式一の関係は $uv=\kappa z^N+zR+\epsilon$ で、
+第一型では $\epsilon=-1$、第二型では $\epsilon=1$ である。
+$uv$ を含まない標準単項式の最高部は $v=\kappa z^N/u$ で互いに異なる。
+従って表示した次数環を得る。この議論は $R$ の定義で
+$\kappa z^j$ を同じ最高項を持つ一変数多項式に替えても成り立つ。
+
+\smallskip\noindent\textbf{第二型の分母。}
+$d$ を逆にして $b=(R+\kappa c^j)/d^i,\ a=(1+bc)/d$ と置く。
+$b,a$ の最高部は $dB,cB$ であり、
+\[
+       H_e=b^{e+1}d^{i-e}-\kappa a^e c^{j-e}
+                \quad(0\le e\le h)
+\]
+の最高部は $B^e R$ である。実際、$a$ を $bc/d$ に替えれば
+$(b/d)^eR$ となり、差の重みは高々 $e(n-q)+r-T<e(n-q)$ である。
+
+これらが十分なことを示す。まず元の重み $m,n,l,q$ の二次錐で、
+重み $W$ を固定して $d\ne0$ での $R$ の最低指数 $k$ により細分する。
+$a=Ux,\ b=Uy,\ c=Vx,\ d=Vy$ と表せば $R=V^h Q$ で、
+$Q$ は座標因子を持たない既約式である。最低指数が $k$ 以上なら
+引き戻しは多項式環で $Q^k$ で割れる。商の各単項式は
+$U,V$ の総指数が $x,y$ の総指数より $hk$ 大きい。
+従って $U^eV^{h-e}Q$ の $k$ 個の積に差零の単項式を掛けたものの和で
+元の式を書ける。これらの因子は $H_e$ のもとの重みの最高部である。
+$R^k$ の係数を取ると、上記生成元の積で得られる
+$d^\alpha c^\beta R^k$ が細分した各部分を張る。
+
+相異なる指数の組ごとにそのような積の持ち上げを一つずつ選ぶと、
+元の環のベクトル空間の基底になる。実際、まず重み $W$ で最低指数の項を消し、
+指数を上げていく。固定した $W$ では $R$ の指数は有界なので、
+次に $W$ を下げる帰納法が使える。独立性も同じ細分から従う。
+$\theta$ に下げた後もこれらの積の最高部は相異なる単項式のままだから、
+他の生成元は要らない。
+
+\smallskip\noindent\textbf{第三型の半群。}
+$a=c\xi+1/d,\ b=d\xi$ とする。$c$ の指数を $u$ 未満にした各単項式は
+最高部において相異なる Laurent 単項式に移る。これは $u,v$ が互いに素だからであり、
+$c^u$ の最高部は $\kappa d^v$ なので積とも両立する。
+$\xi$ の次数が $k$ の元の $\xi^k$ の係数は $\C[c,d]$ の $(c,d)^k$ に入る。
+実際、$a,b$ に次数一、$c,d$ に次数零を与えれば、
+行列式零の環で $a=c\xi,b=d\xi$ としたときの次数と一致する。
+$c^u=R+\kappa d^v$ で係数を書き直せば、各 $c^i d^j R^h$ について
+$i+j+uh\ge k$ が保たれる。そこで $\xi$ を各 $c,d$ に一つまで、
+各 $R$ に $u$ 個まで配る。$\xi^e R$ は
+\[
+           a^e c^{u-e}-\kappa b^e d^{v-e}\qquad(0\le e\le u)
+\]
+に持ち上がる。これは $\xi^e$ の係数が $R$ で、残りの重みが高々
+$eM+r-T<eM$ だからである。最高の $\xi$ 次数の係数を消す帰納法で、
+これらの積が環を張る。$i<u$ の表示の各指数に対し一つの配り方を固定すれば、
+最高部は互いに異なり、主張が従う。
+
+最後に $\chi=(uv-u-v)g>0$ かつ $M-\chi=T-r>0$ である。
+$d,c$ を固定する $\partial_\xi$ は $a,b$ に $c,d$ を加える線形導分である。
+$\Omega$ は定数倍を除いて $d\xi\wedge dc\wedge dd$ であり、
+$dc\wedge dd=c^{1-u}dR\wedge dd/u$ だから、その $\nu$ の増分は
+高々 $w-\chi-1$ である。補題\ref{lem:line-finite}で増分は正なので結論を得る。
+\end{proof}
+
+\begin{proposition}\label{prop:line-next-cost}
+$\theta=w$ とし、$H\in\C[f,Y]\setminus\C$ の新しい最高部を $P$、
+重みを $W$ とする。$W>0$ のとき、実際の直線次数の初項において
+$P$ は消え、その重複度を $K$ とすれば、定理\ref{th:line-next-rings}の順に
+\[
+  W\le (S-1)K,\qquad
+  S=\begin{cases}
+          s+w,\\
+          l-iq+w,\\
+          M-\chi+w
+     \end{cases}
+\]
+となる。ここでの $K$ は新しい重みで取り直す。
+\end{proposition}
+\begin{proof}
+独立変数を順に $(u,z,R),(d,c,R),(d,\xi,R)$ とする。
+体積形式をそれらの対数微分の外積で割った係数は、定数倍を除き
+$zR,\ d^{-i}cR,\ d\xi R c^{1-u}$ であり、次数はそれぞれ $S$ である。
+従って各 Euler 導分の増分は高々 $S-1$ となる。
+第三の場合の $d$ 微分では $c$ にも作用させる。
+$c^u=R+\kappa d^v$ から、対数微分 $d\log c$ の最高部は
+$(v/u)d\log d$ で、$R$ 方向の係数の重みは負である。
+従って三つの Euler 導分は最高部ではトーラスの独立な Euler 導分となる。
+$\nu(H)=0<W$ より $P$ は初項で消え、重複度の回数だけ適切に微分すれば
+最高部の代入が非零になる。こうして式\eqref{eq:line-fixed-weight}と同じ評価を得る。
+各場合の有限被覆はトーラス上エタールなのでその上で重複度を測ってもよい。
+\end{proof}
