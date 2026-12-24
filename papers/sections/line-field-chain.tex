@@ -1,0 +1,200 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{三型に共通する係数体上での補正}
+\label{subsec:line-field-chain}
+
+四初項の超越次数が一、二の両方を扱う。
+定理\ref{th:line-fixed-initial}、\ref{th:line-fixed-all}のどの型でも、
+まず $c,d$ のみで平面の列を最後まで作る。
+$c_*,d_*$ が独立なら
+\[
+       s=0,\quad g=q,\quad U=1,\quad t_*=d_*,\quad R=c,\quad
+       w=l,\quad\tau=0 .
+\]
+従属なら $c_*^u\sim d_*^v$ と書き、$u,v$ を互いに素に取る。
+$u=1$ なら第一列から第二列の $d^{v-1}$ の定数倍を引いて
+最大次数を下げられるので $2\le u<v$ である。
+定理\ref{th:line-next-tower}、\ref{th:line-next-adjacent}の証明中、
+$c,d$ のみを使う部分により、$t_*,R_*$ が独立になる最初の段 $s$ を取る。
+この構成に $ul<T$ は要らない。実際、$\chi_1=((u-1)v-u)g_1>0$ と
+$\partial_\xi$ の正の増分から、各段で $w_k>\tau_k-q$ となり、
+法 $q$ の剰余を合わせた補正単項式の $d$ 指数は非負である。
+$D_k$ は $2-q$ 以上の整数で真に下がるので有限回で終わる。
+第三型で $\xi=b/d$ の初項表示が途中の $k<s$ で得られても、
+ここでは $s$ まで進める。最終段の添字を省き
+\[
+\begin{gathered}
+  R=P_s,\quad U=q/g=\deg_c R,\quad w=\nu(R),\quad
+  \tau=\nu(\partial_c R),\quad D=w-\tau,\\
+  \chi=\tau-q,\quad\alpha=w/U,\quad \rho=\min(q,\alpha)
+\end{gathered}
+\]
+とする。独立で始まる場合も同じ記号を使う。
+
+分母を払う操作とは別に、係数体を $k=\C(c,d)$ に取って
+$\xi=b/d$ のモニック多項式を順に補正する。
+この方法では分母の複雑さによらず、初項が代数的でなくなるまで進める。
+各段の拡大次数の積と、全段を合わせた次数の不等式を求める。
+
+体上でも $\nu$ を商により延長する。次数環のうち斉次な非零元が全て
+可逆なものを以下では次数体と呼ぶ。通常の体を使うときはその分数体を取る。
+$K=k(\xi)$ とし、
+\[
+   B_0=\operatorname{gr}_\nu k,\quad K_0=\operatorname{Frac} B_0
+       =\C(t_*,R_*),\qquad K_\infty=\operatorname{Frac}\operatorname{gr}_\nu K,
+       \qquad S=q+D-1,\quad C=S-\rho
+\]
+と置く。$K_0$ の表示は平面の標準単項式の剰余表示による。
+$K_\infty$ の中で $K_0$ 上代数的な元の体を $L_0$ とする。
+
+\begin{lemma}\label{lem:line-field-symbol}
+$\partial_\xi$ の直線次数の最大増分はちょうど $S$ である。
+その最高導分の $K_\infty$ 上の核は $L_0$ であり、
+$L_0/K_0$ は有限拡大である。
+\end{lemma}
+\begin{proof}
+$\Omega$ は $dc\wedge dd\wedge d\xi$ の定数倍である。
+$dR\wedge dd=(\partial_c R)\,dc\wedge dd$ において、
+左辺の最高部は $R_*,d_*$ の独立性により非零である。
+$d\log f,d\log Y,d\log Z$ の基底で外積の係数を計算すると、
+$\Omega$ の次数は一、$\partial_c R$ の次数は $\tau$ である。
+従って $f,Y,Z$ の少なくとも一つで増分 $w+q-\tau-1$ が達成される。
+最高導分は $K_0$ を殺し、標数零なので $L_0$ を殺す。
+一方、$K_\infty$ は超越次数三の有限生成体である。
+$K_0$ 上超越的な元を一つ殺せば導分は零になるので、逆の包含も従う。
+超越基底を一つ取って有限拡大次数を比較すれば $[L_0:K_0]$ は有限である。
+\end{proof}
+
+\begin{theorem}\label{th:line-field-chain}
+$\xi$ のモニック多項式 $F_i\in k[\xi]$ を次のように選べる。
+$n_i=\deg_\xi F_i,\ z_i=\nu(F_i)$ と書く。
+\begin{enumerate}
+\item $n_1=1$ で始める。$i<r$ では $(F_i)_*$ は
+$K_{i-1}=K_0((F_1)_*,\ldots,(F_{i-1})_*)$ 上代数的で、
+$h_i=[K_i:K_{i-1}]\ge2,\ n_{i+1}=h_i n_i$ となる。
+最後の $(F_r)_*$ は超越的であり、
+\[
+       K_{r-1}=L_0,\quad n_r=[L_0:K_0],\quad
+       K_\infty=L_0((F_r)_*) .
+\]
+ここで体の右辺は一つの超越元を添加した有理函数体である。
+\item
+\[
+  \delta_i=z_i-\nu(\partial_\xi F_i),\qquad
+  \nu(\partial_\xi F_i)=\sum_{j<i}(h_j-1)z_j
+\]
+とすると $\delta_1>\cdots>\delta_r=-S$ である。
+途中に拡大を生じない各補正を含めても、一回ごとにこの整数は真に減少する。
+$\xi$ 自身から始めた補正の回数は高々 $n+D-1$ である。
+\item 各 $i<r$ に対し $S+\delta_i$ は正整数であり、
+\begin{equation}\label{eq:line-field-budget}
+ \sum_{i<r}\left(\frac1{n_i}-\frac1{n_{i+1}}\right)(S+\delta_i)
+   = S+\frac{z_r}{n_r}\ \le\ C .
+\end{equation}
+$\alpha=w/U\ne q$ なら最後の不等号は厳密である。
+特に最初に現れる非自明な拡大の次数が $h_1$ なら
+$(h_1-1)(z_1+\rho)\le C$ であり、後続の拡大があるときも厳密である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\smallskip\noindent\textbf{モニック多項式の選択。}
+$F_1$ の最初の候補は $\xi$ とする。
+第 $i$ 段に入ったとき、$k$ 上の次数 $n_i$ 未満の空間の基底は
+\[
+                \prod_{j<i}F_j^{a_j},\qquad 0\le a_j<h_j
+\]
+である。各次数が一度ずつ現れ、全てモニックだからである。
+その初項は $K_0$ 上一次独立である。従ってこの基底による展開では
+最大次数に相殺がない。また次数体 $B_0$ にこれらの初項を添加した環は
+再び次数体である。実際、代数的な斉次元を一つ添加するとき、
+最小多項式は次数を合わせた斉次係数で書ける。
+分母を払った関係式を斉次部分に分け、最小次数の関係の最高係数を
+斉次単元で割ればよい。添加後の非零斉次元の逆元も、その元の同じ形の関係式で書ける。
+よって $K_{i-1}$ に入る斉次元は、上の基底の初項で斉次に展開できる。
+ここで分数体に移った後に新たな斉次元が生じないのは、
+分子と分母の対応する一つの斉次成分を取って割れるからである。
+
+現在の候補を $F$、その次数差を $\delta=\nu(F)-\nu(\partial_\xi F)$ とする。
+次数 $n_i$ 未満の多項式の微分は、各項で直線次数を少なくとも
+$\delta_{i-1}$ 下げる。これは上記基底の一次独立性と積の微分による。
+$i=1$ ではこの微分は零である。
+帰納的に $i>1$ では $\delta<\delta_{i-1}$ とする。
+$F_*\in K_{i-1}$ なら、これと同じ初項を持つ次数 $n_i$ 未満の式を引く。
+その微分の次数は $\nu(\partial_\xi F)$ より低い。
+従って微分の初項を保って $\delta$ が真に下がる。
+
+$F_*$ が $K_{i-1}$ 上の次数 $h_i\ge2$ の代数的元なら、$F_i=F$ と定める。
+モニック最小多項式を上の基底で持ち上げて
+\[
+            F_i^{h_i}+\sum_{j<h_i}A_j F_i^j,\qquad
+            \deg_\xi A_j<n_i,\quad
+            \nu(A_j)=(h_i-j)z_i\quad(A_j\ne0)
+\]
+を次の候補とする。次数は $h_i n_i$、直線次数は $h_i z_i$ 未満である。
+微分では $A_j$ に微分が当たる項は低く、残りの最高部は
+最小多項式の微分を $(F_i)_*$ で評価したものに $(\partial_\xi F_i)_*$ を掛けたものである。
+これは分離性から非零なので、微分の次数は
+$(h_i-1)z_i+\nu(\partial_\xi F_i)$ となる。
+よってこの操作でも次数差が真に下がり、微分の次数に関する帰納式が従う。
+
+\smallskip\noindent\textbf{停止と体の決定。}
+補題\ref{lem:line-field-symbol}から常に $\delta\ge-S$ である。
+等号なら最高導分が $F_*$ を動かすから $F_*$ は超越的であり、逆も同様である。
+最初は $\delta=\nu(\xi)=n-q$ だったので回数の上界も従う。
+停止した候補を $F_r$ とする。
+任意の $k[\xi]$ の元を、上の基底と $F_r$ の任意の非負冪の積で展開できる。
+初項が一次独立なので最高部が同じ積の和となる。
+分数体を取ると $K_\infty=K_{r-1}((F_r)_*)$ となり、
+純超越拡大における相対代数閉性から $K_{r-1}=L_0$ となる。
+
+\smallskip\noindent\textbf{全段の不等式。}
+$\delta_{i+1}-\delta_i=z_{i+1}-h_i z_i$ である。従って
+$z_i/n_i$ の差を足し合わせ、$\delta_r=-S$ を使えば
+式\eqref{eq:line-field-budget}の等号を得る。
+非定数の $H\in\C[f,Y]$ を取り、$N=\deg_\xi H$ とする。
+$N=0$ なら $H\in k$ であり、$G$ から $(c,d)$ への射は原点を除く平面上の
+局所自明な直線束なので、正則性から $H\in\C[c,d]$ となり
+補題\ref{lem:line-positive}に反する。従って $N>0$ である。
+$\xi^N$ の係数 $A_N$ は $(c,d)^N$ に属する。
+実際、$ad$ を除いた標準単項式で最高の $\xi$ 冪の係数は
+相異なる $c,d$ の単項式である。平面の標準単項式のうち $c$ 次数 $j$ のものの重みは
+$w_h/U_h$ の減少により $j\alpha$ 以上である。
+$m'=\deg_c A_N$ とすれば $c^{m'}$ の係数は $d^{\max(0,N-m')}$ で割れる。
+従って $\nu(A_N)\ge m'\alpha+q\max(0,N-m')\ge\rho N$ となる。
+$N=\sum_i b_i n_i$、$0\le b_i<h_i$（$i<r$）、$b_r\ge0$ と書く。
+モニック性から、最高の $\xi$ 次数の項を与える基底元の係数は $A_N$ である。
+従って
+\[
+          0=\nu(H)\ \ge\ \nu(A_N)+\sum_i b_i z_i
+                    \ \ge\ N(\rho+z_r/n_r).
+\]
+これで不等式が従う。
+
+等号なら全ての $H$ で $\nu(A_N)=\rho N$ を要する。
+$m=\deg_c A_N$ とすれば、モニックな標準単項式の $c$ 次数 $m$ の係数から
+$\nu(A_N)\ge m\alpha+q\max(0,N-m)$ である。
+$\alpha>q$ なら $m=0$ で $A_N$ は $d^N$ の定数倍、
+$\alpha<q$ なら $m=N$ で $c^N$ の係数は定数である。
+後者でも二つの $c^N$ 係数を相殺すれば $\xi^N$ 係数全体が消える。
+よって $\C[f,Y]$ の $\xi$ 次数の各次数商は高々一次元となる。
+これは $f^iY^j$（$i+j\le N'$）の個数が $N'$ の二次式で、
+$\xi$ 次数は一次の上界を持つことに反する。
+\end{proof}
+
+\begin{corollary}\label{cor:line-field-linear}
+非自明な拡大の回数は $r-1\le\lceil C\rceil$ である。
+$E=[L_0:K_0]>1$ とし、$p_0$ をその最小素因数とする。
+任意の $z\in k$ について
+\[
+       (p_0-1)\big(\nu(\xi-z)+\rho\big)>C
+       \quad\Longrightarrow\quad (\xi-z)_*\in K_0 .
+\]
+$\alpha\ne q$ なら左の仮定を等号まで緩められる。
+\end{corollary}
+\begin{proof}
+$S+\delta_i\ge r-i$ より式\eqref{eq:line-field-budget}の左辺は
+$r-1-\sum_{i=2}^r1/n_i>r-2$ 以上である。ここで $n_i\ge2^{i-1}$ を使った。
+$E>1$ なら $F_1=\xi-z_1'$ の初項は $K_0$ の外にある。
+従って $\xi-z=F_1+(z_1'-z)$ の両項の間に初項の相殺はなく、
+$(\xi-z)_*\notin K_0$ なら $\nu(\xi-z)=\nu(F_1)$ である。
+$h_1$ が $E$ を割るので定理\ref{th:line-field-chain}から従う。
+\end{proof}

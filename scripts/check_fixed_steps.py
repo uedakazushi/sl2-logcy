@@ -76,7 +76,53 @@ def mixed():
     print("mixed: triangular change for", count, "indices, orbit degrees")
 
 
+def plane_chain():
+    # The table gives the character of each coordinate and the exponent
+    # vectors of f, Y and Z.  Check both invariance and the full index.
+    for index, weights, rows in (
+        [(6, (1, 2, 3), [(0, 3, 0), (0, 0, 2), (1, 1, 1)])]
+        + [(2*m, (1, 1, -2), [(0, 0, m), (0, 2, 1), (1, 1, 1)]) for m in range(3, 30)]
+        + [(m, (1, -1, 0), [(0, m, m), (0, 0, 1), (1, 1, 1)]) for m in range(3, 30)]
+    ):
+        assert all(sum(a*b for a, b in zip(weights, v)) % index == 0 for v in rows)
+        (_, a, b), (_, c, d), _ = rows
+        assert abs(a*d-b*c) == index
+    count = 0
+    # Compute z_i upwards by differentiating each new polynomial.
+    for m in range(5):
+        for h in product(range(2, 6), repeat=m):
+            for jumps in product((1, 2, 4), repeat=m):
+                S, derivative, n, delta = 9, 0, 1, sum(jumps)-9
+                budget = F(0)
+                for ratio, drop in zip(h, jumps):
+                    z = derivative+delta
+                    budget += (S+delta)*F(ratio-1, n*ratio)
+                    derivative += (ratio-1)*z
+                    delta -= drop
+                    n *= ratio
+                assert S+delta == 0
+                assert budget == S+F(derivative+delta, n)
+                assert m-1 < budget
+                count += 1
+    print("plane: 55 covers and", count, "chains")
+
+
+def new_endpoints():
+    # Last inequalities in the two diagonal cases and the first jump.
+    assert F(3, 13)*F(15, 8)*F(9, 4) < 1
+    assert F(2, 13)*F(9, 5)*F(13, 4) < 1
+    for delta in (F(2, 3), F(1)):
+        for w in (1+delta, 4-2*delta):
+            gap = F(8, 3)-w
+            assert 3*(2+gap)*(1+delta) > (2+delta)*(F(4, 3)*w/(2-delta)+3*gap)
+    for u, p, y, bound in [(4, 2, F(4, 7), F(1, 49)), (5, 1, F(5, 7), F(4, 49))]:
+        assert (u-1-y)*(u-1-(1+y)/p)-(u+y+(1+y)/p) == bound
+    print("diagonal bounds and first jump endpoints")
+
+
 if __name__ == "__main__":
     diagonal()
     third()
     mixed()
+    plane_chain()
+    new_endpoints()

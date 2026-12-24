@@ -1,0 +1,180 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{三型の拡大次数と整性を測る一変数函数}
+\label{subsec:line-field-plane}
+
+前節の $[L_0:K_0]$ は、補正を始める前に計算できる。
+以下でも前節の記号を使い、補題\ref{lem:line-mixed-plane}の
+被覆で $\partial_\xi$ の最高導分が殺す平面座標を $X$ とする。
+$B_p$ の多項式 $p$ の次数をここだけ $L_p$ と書く。
+次の表で $\mu_I$ は $(t,x,z)$ に最右列の重みで作用する。
+\[
+\begin{array}{c|c|c|c}
+ & (f,Y,Z)& I&\text{重み}\\ \hline
+ Y_h &(x^3,z^2,txz)&6&(1,2,3)\\
+ B_p,\ y=w_{\mathrm{cov}}=1 &(z^{L_p},x^2z,txz)&2L_p&(1,1,-2)\\
+ B_p,\ y=u_{\mathrm{cov}}=1 &(x^{L_p}z^{L_p},z,txz)&L_p&(1,-1,0)
+\end{array}
+\]
+添字 $\mathrm{cov}$ は補題\ref{lem:line-lift}の変数を表す。
+$X=x$ または $X=z+\sigma(x)$ と取り、他方の座標を $X'$ とする。
+$X$ は半不変である。実際、補題\ref{lem:line-mixed-plane}の表示で
+$\sigma$ に現れ得る指数は表の第二行で $2L_p j-2$、第三行で $L_p j$
+（$j\ge1$）である。
+
+\begin{theorem}\label{th:line-field-plane}
+次のように非零多項式 $A,B\in\C[X]$ を取れる。
+\[
+  t_*=t^g A(X),\qquad R_*=t^w B(X),\qquad
+  a_0=\gcd(g,w),\qquad \Phi=\frac{B^{g/a_0}}{A^{w/a_0}} .
+\]
+$\Phi$ は非定数で、約分後の射影直線の写像度を用いると
+\begin{equation}\label{eq:line-field-plane}
+     L_0=\C(t,X)^{\mu_I},\qquad
+     n_r=[L_0:K_0]=\frac{a_0\deg\Phi}{I}.
+\end{equation}
+さらに $b_0=\chi/g$（$s=0$ では $-1$）として
+\[
+      B=A^{b_0} B_1,\qquad B_1\in\C[X],\quad
+      \operatorname{rad}(A)\mid B_1,\qquad
+      \Phi=\frac{B_1^{g/a_0}}{A^{(S+1)/a_0}} .
+\]
+ここで $\operatorname{rad}(A)$ は重複を除いた一次因子の積である。
+最高導分は定数倍を除き
+\begin{equation}\label{eq:line-field-derivative}
+    t^S\left(g B_1'-(S+1)\frac{A'}A B_1\right)\partial_{X'}
+\end{equation}
+となる。
+\end{theorem}
+\begin{proof}
+三つの単項式から $x,z$ を順に解き、最後に $t$ を解くと、各行で
+$\C(t,x,z)/\C(f,Y,Z)$ の次数は高々 $I$ である。
+表の作用が忠実なので等号であり、不変体は $K_\infty$ である。
+最高導分の被覆上の核は $\C(t,X)$ だから補題\ref{lem:line-field-symbol}より
+$L_0$ の表示が従う。$t_*$ は $d_*$ の $U$ 乗根であり $K_0$ に属する。
+$\C[t,x,z]$ の正規性と最高導分の核から $t_*,R_*$ の表示を得る。
+二つの独立性から $\Phi$ は非定数である。
+
+$ig+jw=a_0$ とすると、指数の行列が単模なので
+\[
+      K_0=\C(\Phi,V),\qquad V=t_*^iR_*^j=t^{a_0}A^iB^j .
+\]
+$V$ は $X$ と独立だから、$X$ を添加すると次数は $\deg\Phi$、
+次に $t$ を添加すると次数は $a_0$ である。
+一方、$\mu_I$ は $t$ に忠実なので $[\C(t,X):L_0]=I$ であり、
+式\eqref{eq:line-field-plane}が従う。
+
+表の三つの場合に $d\log f\wedge d\log Y\wedge dZ$ は
+$dt\wedge dX\wedge dX'$ の定数倍である。
+$\partial_\xi$ と体積形式の縮約の最高部は
+\[
+    \frac{dR_*\wedge d(d_*)}{(\partial_c R)_*},\qquad
+    d_*=t_*^U,\qquad (\partial_c R)_*\sim t_*^{\tau/g}
+\]
+の定数倍である。最後は定理\ref{th:line-next-tower}の微分の帰納式による。
+従って $t^S$ を除いた係数は定数倍を除き
+\[
+                \frac{gAB'-wA'B}{A^{1+b_0}}
+\]
+で、持ち上げが正則だから多項式である。
+$A$ の零点で $A,B$ の位数を $i>0,j\ge0$ とする。
+$gj\ne wi$ ならこの商の位数は $j-1-b_0i$ で非負である。
+$gj=wi$ なら $w-\chi=S+1>0$ によりやはり $j>b_0i$ を得る。
+これで整除性が従い、代入すると式\eqref{eq:line-field-derivative}となる。
+\end{proof}
+
+\begin{theorem}\label{th:line-field-poles}
+$\mathcal B=\C[t_*^{\pm1},R_*]$ とする。任意の $0\ne Q\in\mathcal A$ で
+$Q_*$ が $K_0$ 上代数的なら $e=\nu(Q)$ として $Q_*=t^e H(X)$、
+$H\in\C[X]$ と書ける。このとき
+\[
+ Q_* \text{ が }\mathcal B\text{ 上整}
+   \quad\Longleftrightarrow\quad
+ \operatorname{Pole}_{\mathbf P^1}(H^g/A^e)
+        \subseteq\operatorname{Pole}_{\mathbf P^1}(\Phi).
+\]
+特に次が成り立つ。
+\begin{enumerate}
+\item $A$ の全ての零点と無限遠点が $\Phi$ の極なら、上記の全ての $Q_*$ が整である。
+\item $Q_*\in K_0$ なら、$H^g/A^e$ は $\Phi$ の有理函数である。
+その有限値での極は
+\[
+               \C\setminus\Phi(\A^1\setminus V(A))
+\]
+に限られる。従ってこの集合が空なら全てのこのような $Q_*$ は $\mathcal B$ に入る。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$Q_*$ の表示は $L_0$ と $\C[t,x,z]$ の交わりを取ればよい。
+$t_*$ は単元なので $Q_*$ の整性は $Q_*^g/t_*^e=H^g/A^e$ の整性と同値である。
+後者は次数零だから、モニック方程式の次数零の部分を取れば
+$\mathcal B_0=\C[\Phi]$ 上の整性と同値となる。
+$\Phi$ が正則な点の付値環で必要性が分かる。
+逆に $\Phi$ の一つの極を無限遠点に移した座標を $s$ とし、
+$\Phi=P(s)/Q_0(s)$ を既約表示とすると $\deg P>\deg Q_0$ より
+$s$ は $\C[\Phi]$ 上整である。各有限極 $\beta$ について
+$1/(s-\beta)$ も同じ理由で整である。部分分数に分ければ十分性が従う。
+最後に $K_0$ の斉次次数零の元は $\C(\Phi)$ に属する。
+$A$ が消えない有限点で $H^g/A^e$ は正則だから極の主張が従う。
+$\mathcal B$ は正規なので有理性と整性から所属が従う。
+\end{proof}
+
+\begin{corollary}\label{cor:line-field-one}
+$n_r=1$ とする。次の三条件は同値である。
+\begin{enumerate}
+\item $\Phi(\A^1\setminus V(A))=\C$。
+\item $A$ は定数である。
+\item $g=I,\ t_*\sim t^I$ であり、$B$ は一次式である。
+\end{enumerate}
+これらの条件の下では $F_r=\eta=\xi-z_0$ として
+\[
+  z_0\in\C[c,d,d^{-1}],\quad \nu(\eta)=-S,\qquad
+  \operatorname{gr}_\nu(\mathcal A[d^{-1}])=\mathcal B[\eta_*]
+\]
+と取れる。右辺は一変数多項式環である。
+\end{corollary}
+\begin{proof}
+$n_r=1$ のとき $K_0=L_0$ の次数零の部分から
+$\C(\Phi)=\C(X)^{\mu_I}$ となる。$X$ 上の作用の像の位数を $m_0$ とすれば
+$\Phi$ は $X^{m_0}$ の一次分数変換である。
+従って各ファイバーは一つの軌道である。
+無限遠点も $V(A)$ も作用で保たれるから、第一条件なら全て $\Phi$ の極である。
+無限遠点の軌道は一点なので $V(A)$ は空である。
+逆に $A$ が定数なら $\Phi$ は非定数多項式で第一条件が従い、
+$t_*$ の不変性より $I\mid g$、式\eqref{eq:line-field-plane}より
+$g\deg B=I$ となる。これで同値性を得る。
+
+平面の標準単項式の剰余表示から
+$\operatorname{gr}_\nu\C[c,d,d^{-1}]=\mathcal B$ である。
+実際、$g$ の任意の整数倍に対し、$R$ を含まない標準単項式を法 $q$ で選び、
+$d$ の整数冪で重みを合わせられる。
+$\xi$ から始めて、初項が代数的である間は $n_r=1$ によりそれが $K_0$ に属する。
+$d$ の冪で分母を払って定理\ref{th:line-field-poles}を使えば、
+常に $\C[c,d,d^{-1}]$ の元で初項を取り除ける。
+定理\ref{th:line-field-chain}によりこの操作は有限回で終わり、
+$\eta_*$ は超越的である。$\mathcal A[d^{-1}]=\C[c,d,d^{-1}][\eta]$ の
+$\eta$ 展開で初項の間に相殺がないから結論を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:line-field-orbit}
+$E=a_0\deg\Phi/I$ と書く。$H\in\mathcal A\setminus\{0\}$ に対し
+\[
+              \deg_\xi H\ \ge\ E\deg_{X'}H_* .
+\]
+任意の整数 $j\ge1$ に対して、$\deg_{X'} H_*=j$ となる正則函数の
+$\xi$ 次数の最小値はちょうど $Ej$ である。
+特に $\deg_\xi H<E$ なら $H_*$ に定理\ref{th:line-field-poles}を適用できる。
+三次模型で $X=x$ なら $\deg_\xi Y\ge2E$、
+$X=z$ なら $\deg_\xi f\ge3E$ である。
+\end{corollary}
+\begin{proof}
+定理\ref{th:line-field-chain}の展開で $\xi$ 次数が $E$ 未満の元の初項は
+$L_0$ に入る。特に $(\partial_\xi F_r)_*\in L_0$ は非零であり、
+これは最高導分を $(F_r)_*$ に作用させたものに等しい。
+式\eqref{eq:line-field-derivative}から、$(F_r)_*$ は
+$\C(t,X)$ 上 $X'$ の一次式である。
+よって $\deg_\xi H=N$ のとき、標準展開の各項の初項は
+$X'$ について高々 $\lfloor N/E\rfloor$ 次であり、最大直線次数の部分を
+足したものが $H_*$ である。
+逆に $F_r^j$ の分母を $\C[c,d]$ の非零元で払えば、その初項を掛けても
+$X'$ 次数は変わらず、最小値が実現される。
+\end{proof}

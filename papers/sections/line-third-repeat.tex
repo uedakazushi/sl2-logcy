@@ -1,0 +1,209 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{第三型の分母の指数を保つ補正と最初の増加}
+\label{subsec:line-third-repeat}
+
+第三型の四初項の超越次数を二とする。平面の停止段の記号は
+定理\ref{th:line-next-after}のものとし、$C_j$ を
+式\eqref{eq:line-adjacent-envelope}の標準単項式、
+$V_j=\nu(C_j)$ とする。特に $C_{i+pU}=C_iR^p$（$0\le i<U$）である。
+最初の一次式を
+\[
+   Q_0=d^J\xi-\lambda C_r,\qquad
+   r=i+pU,\quad 0\le i<U,\quad p\ge1
+\]
+と書く。$Q_0$ の補正で $J$ を増やさないものをまずまとめて扱う。
+
+\begin{theorem}\label{th:line-third-repeat}
+$P\in\C[c,d]$ が $\nu(P)<V_r$ を満たすとする。$P=0$ も許す。
+\[
+ Q=Q_0-P,\qquad e=\nu(Q),\quad L=e+\rho-Jq,\quad C=D+q-\rho-1
+\]
+と置く。このとき $Q_*$ は $\C[t_*^{\pm1},R_*]$ 上整である。
+また $L+C>0$ で、$L>0$ なら $\C(t_*,R_*)$ 上の次数は
+$1+C/L$ 以下である。特に $L>C$ なら $Q_*$ はこの環に属する。
+\end{theorem}
+\begin{proof}
+$P$ の標準表示の各項 $d^j C_b$ は $jq+V_b<V_r$ を満たす。
+従って $d$ で割れない項に $C_r$ はない。$C_b(c,0)$ は $c$ に関して
+次数 $b$ のモニック多項式なので、$\deg_c(\lambda C_r+P)(c,0)\ge r$ である。
+補題\ref{lem:line-third-pole}の $\beta$ は $r$ について非減少だから、
+同補題の下界にはもとの $r$ が使える。
+
+この観察により、定理\ref{th:line-third-pole}の非整性の必要条件は
+もとの $r,J$ に対してそのまま成り立つ。実際、
+系\ref{cor:line-next-integral}で用いた
+$\delta=r\alpha-Jq$ による下界も同様に保たれる。
+数値比較に使う $M=V_r-Jq>\chi$、$(J-1)q<w$ はもとの関係のもので、
+$e$ について必要な $e\ge0$、$e\ge(J-1)q+1-D$ は
+$Q$ の正則性と $\partial_\xi Q=d^J$ による。
+このとき最高部の重み $W$ の正値性も同じ証明で従う。
+すなわち $r\alpha>Jq$ なら最大の極の評価が使え、
+それ以外は $U=u=2,\ v=3,\ J=2,\ r=3,\ \alpha<q$ に限られ、
+定理\ref{th:line-next-after}の証明通り $e>\alpha$、
+$\beta=4\alpha-2q>0$ である。
+これで代数性、$L+C>0$ と拡大次数の評価を得る。
+
+非整性を仮定すれば $u=U=2,\ \alpha>q,\ J\ge2$ である。
+$r=2p+1$ なら、定理\ref{th:line-third-odd}の二点での比較において
+$P$ の項は全て消える。実際 $a=2l-w>0$ とし、
+$d^j C_b=d^j c^\epsilon R^h$ と書けば、$w>l$ より
+\[
+    jq+\epsilon l+hw<l+pw\quad\Longrightarrow\quad h\le p,
+    \qquad jq+bl<l+pw+pa=rl .
+\]
+従って $T^{-rv}P(T^v x,T^2)$ は $T^{-1}$ で割れる。
+同定理の形式座標 $V'=T^{-rv}Q$ にこの差があっても、
+$T^{-1}=0$ での $V$ と最高指数の係数 $F$ は変わらず、
+式\eqref{eq:third-odd-cost}の証明で $i,k$ を復元する標準単項式の
+最大重みも変わらない。小さい指数に対する $e$ の評価は既に確認した
+補題\ref{lem:line-third-pole}によるものである。
+よって同じ矛盾が得られる。
+
+\smallskip\noindent\textbf{純冪の場合の基底。}
+$r=pU$ とし、ここだけ $v\ge u+2$ または $U=u=2,\ \alpha>q$ に戻す。
+次の条件の下では式\eqref{eq:third-pole-even}が $Q$ に対しても成り立つ。
+\begin{equation}\label{eq:line-third-repeat-order}
+   d^j C_b\text{ が }P\text{ に現れるなら }
+   j+b\ge m_0,\qquad m_0=\min(pU,J-1).
+\end{equation}
+実際、$b\alpha\le V_b<pw$ より $b<pU$ だから、
+補助重み $(c,d,\xi)=(1,0,pU)$ では $Q$ の最高部は変わらない。
+また $0\le k\le m_0$ とすると $\xi^k d^j C_b$ は
+定理\ref{th:line-third-even}の証明のように $d$ と平面の因子に $\xi$ を配って
+正則に持ち上がる。誤差の重みは
+\[
+        kM+jq+V_b-(M+q+D)< kM+e
+\]
+以下である。従って $\xi^k Q$ の持ち上げもでき、
+同じ二つの最高部の基底の比較により式\eqref{eq:third-pole-even}を得る。
+これで非整性は否定される。なお、この条件の下では
+定理\ref{th:line-third-degree}の結論も全てそのまま従う。
+
+\smallskip\noindent\textbf{二次の場合の低い項。}
+残る $U=u=2,\ \alpha>q,\ r=2p$ では、
+最初の $Q_0$ に定理\ref{th:line-third-degree}を使うと
+$(J-1)q\le D-1<l$ である。
+$v=3$ なら $J=2$、従って式\eqref{eq:line-third-repeat-order}を
+破るのは定数項だけで、削ってもよい。
+実際 $Q$ と $Q$ に定数を加えたものは、$e>0$ なら初項が同じで、
+$e=0$ で非整なら初項の差がその定数でやはり非整である。
+
+$v\ge5$ で $r=4$ なら定理\ref{th:line-third-pole}より $J=v$ が必要だが
+$(J-1)q<l$ に反する。よって $r=2,\ J=(v+1)/2$ に限られる。
+$e\ge l$ なら $j+b<2$ の項は重み $l$ 以下である。
+この部分を $P$ から外しても、非整性を仮定する限り初項の差は
+$\C[t_*,R_*]$ に属し、重みは変わらない。従って基底の比較が使える。
+
+$e<l$ とし $x=l/q=v/2\ge5/2$ と置く。このとき
+$e/(J-1)<\alpha$、$\delta=D-q/2>0$ なので、
+補題\ref{lem:line-third-pole}の第一の必要条件から
+\[
+ (2x-1/2)\big(D-q/2+e/(x-1/2)\big)
+       < (x+1/2)\big(e+D-(x-1/2)q\big)
+\]
+を得る。しかし左辺から右辺を引いた差は
+\[
+     (x-1)D+x(x-1)q+
+     \left(\frac{2x-1/2}{x-1/2}-x-1/2\right)e
+       \ \ge\ (x-1)D+x(x-1)q+(3/2-x)e>0
+\]
+であり矛盾する。これで全ての場合の整性が従った。
+最後は Laurent 多項式環の正規性による。
+\end{proof}
+
+\begin{theorem}\label{th:line-third-jump}
+定理\ref{th:line-third-repeat}で $r=pU$、$v\ge u+2$、
+$U\ge5$ または $U=4,\ p\ge2$ とする。
+$P$ は式\eqref{eq:line-third-repeat-order}を満たすとし、
+$Q_*\in\C[t_*^{\pm1},R_*]$ とする。後者は特に $L>C$ なら自動的である。
+$\Gamma$ を $jq+V_i$（$j\ge0,\ 0\le i<U$）の集合とする。
+
+$Q_*$ の項 $t_*^b R_*^a$ で $bg\notin\Gamma$ となるものは高々一つである。
+この項があるとし、$Q_*$ を消すために
+系\ref{cor:line-next-after-steps}のように分母の指数を $J'>J$ に上げる。
+新しい一次式を
+\[
+         Q'=d^{J'-J}Q-A'-P',\qquad
+         (A')_*=d_*^{J'-J}Q_*,\qquad \nu(P')<e+(J'-J)q
+\]
+とする。ここで $A',P'\in\C[c,d]$ であり、$P'=0$ も許す。
+$L'=\nu(Q')+q-J'q$ とする。
+\begin{enumerate}
+\item $a\ge1$ なら $Q'_*$ は $\C[t_*^{\pm1},R_*]$ 上整である。
+\item $a=0$ で $L'>C$ なら、$Q'_*$ がこの環に属さないためには
+\[
+             C<L'<L<2q-1,\qquad
+             (\chi+1)L'\le (\tau+q-L)C
+\]
+が必要である。特に $D\ge2q$ ならこの可能性はない。
+\end{enumerate}
+いずれの場合も $L'>C$ なら $Q'_*$ は $\C(t_*,R_*)$ に属する。
+\end{theorem}
+\begin{proof}
+$X=Jq,\ S=q+D-1,\ \sigma=w-X/p$ と置く。
+$\alpha>q,\ D<\alpha,\ C=D-1$ である。
+定理\ref{th:line-third-repeat}の純冪の場合の基底から
+定理\ref{th:line-third-degree}の評価が使えるので、
+\[
+            X\le S,\qquad a\sigma\le e+S-X
+\]
+を得る。$w=U\alpha$、$S<2\alpha$ より $\sigma>S$ である。
+従って $(p+1)\sigma=pw-X+\sigma>e+S-X$ から $a\le p$ となる。
+$bg\notin\Gamma$ なら $bg\le\chi$ なので
+\[
+       a\sigma-S+X\le e\le aw+\chi .
+\]
+$a$ と $a+1$ に対する区間の間隔は
+$1+X(1-(a+1)/p)\ge1$（$a+1\le p$）であり、互いに交わらない。
+各 $a$ で $b$ は斉次性から一意である。
+
+$bg=V_i-jq$（$0\le i<U,\ j>0$）と書くと、$J'=J+j$ である。
+他の全ての項は $d_*^j$ を掛ける前から平面の多項式で表せる。
+従って $A'$ の重み $e+jq$ の標準単項式のうち $d$ で割れないのは
+$C_{i+aU}$ の定数倍だけである。重みの低い $P'$ 等ではこれを消せないので、
+$r'=\deg_c(d^j(\lambda C_r+P)+A'+P')(c,0)\ge i+aU$ となる。
+従って
+\begin{align*}
+  J'q &=X+V_i+aw-e\le w+q-1+aX/p,\\
+  r'\alpha-J'q+q
+       &\ge e-X+q-\alpha+D\ge a\sigma-\alpha+1 .
+\end{align*}
+一行目は $V_i\le\tau$、二行目は
+式\eqref{eq:line-adjacent-envelope}による。
+
+$a\ge1$ なら $\sigma>3\alpha$ なので
+$r'\alpha-J'q>C$ である。非整性を仮定して
+補題\ref{lem:line-third-pole}を用いると、
+\[
+       (\chi+1)(a\sigma-\alpha+1)
+                       \le (w+q-1+aX/p)C
+\]
+が必要になる。$z=D/\alpha,\ y=q/\alpha$ とすると $0<z,y<1$ で、
+両辺を $a\alpha^2$ で割り $X\le S$ を使えば
+\begin{equation}\label{eq:line-third-jump-test}
+  (U-z-y)\big(U-1-(z+y)/p\big)
+                   < \big(U+y+(z+y)/p\big)z .
+\end{equation}
+$U\ge6$ なら左辺は $(U-2)(U-3)$ より大きく右辺は $U+3$ 未満である。
+$U=5$ なら $u=5,\ v\ge7$ で、
+$z=5-4l/\alpha\le5-28y/5$ である。
+$p=1$ での左辺と右辺の差は $20-14z-9y+y^2$ であり、
+$z\le\min(1,5-28y/5)$ を使うと $y=5/7,\ z=1$ での正の値以上になる。
+$p$ を大きくすれば差は増加する。
+
+$U=4$ なら $u=4,\ v\ge7$ または $u=2,\ v\ge5$ であり、
+$\tau\ge(u-1)l+(4-u)\alpha$ より順に
+$z\le4-21y/4$、$z\le2-5y/2$ である。
+いずれでも $y\ge4/7$ なら $z\le1-(5/2)(y-4/7)$ となる。
+$p=2$ での差は $12-9z-5y-zy/2+y^2/2$ で、
+$y\le4/7$ なら $z\le1$、$y\ge4/7$ なら今の上界を使うと
+$y=4/7,\ z=1$ での値 $1/49$ 以上である。
+従って式\eqref{eq:line-third-jump-test}はいずれも不可能である。
+
+最後に $L'>C$ なら $W'\ge L'N>0$ なので、
+$r'$ の大小にかかわらず定理\ref{th:line-next-after}の微分の証明から
+$Q'_*$ は有理式である。
+分母が $R_*$ を含めば $(\chi+1)L'\le J'qC$ となる。
+$a=0$ なら $J'q=X+V_i-e\le\tau+q-L$ であり、
+$L'>C$ より $\chi+1<\tau+q-L$、すなわち $L<2q-1$ を得る。
+\end{proof}

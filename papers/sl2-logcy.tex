@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.90（研究草稿）}
+\date{2026年12月25日\quad v0.91（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -589,17 +589,16 @@ $R=1$ 上の不変式の持ち上げと $R=0$ 上の巡回被覆により、
 $R$ の純冪が非対角成分の初項に比例すれば、負冪の係数の整除性により
 次の補正の次数が下から抑えられ、局所化した次数環の二つの重みを比べて
 再び二項式を得る（定理\ref{th:line-next-power}）。
-対角成分の場合は両端の固有成分を取り出す評価を用いる。
-特に超越次数二で $N\ge4$ なら、補正後の初項は次数の小さい非対角成分の
-初項を $R$ の初項で割ったものに比例する（定理\ref{th:line-next-diagonal}）。
-さらに超越次数二では、非対角成分の補正が負冪を含む一次式となる場合に
+非対角成分の補正が負冪を含む一次式となる場合には
 分母を反復して取り直すと、定理\ref{th:line-next-negative}の指数制限を得る。
-対角成分の場合にも同じ方法で、極の先頭係数が共通のグラフに沿って
-消えるという条件が従う（定理\ref{th:line-next-diagonal-pole}）。
-この対角成分の場合、一次式の基底を簡約し、有限点での消滅位数を使うと、
-$X_* T_*\sim v_*$ では $(h,N)$ が $(2,3),(2,4),(3,3)$ に限られる。
-さらに二つの補正の初項を決定できる
-（定理\ref{th:line-diagonal-reduction}から定理\ref{th:line-diagonal-four}）。
+対角成分の純冪 $z_*\sim X_*^H$ の場合には、四初項の超越次数が二なら
+$N=3,\ H=2$ かつ補正後に非対角成分の一方が $X_*^2T_*$ に比例する場合だけが残る。
+まず両端の固有成分と極の先頭係数を使い、一次式の基底を簡約して
+$X_*T_*$ に比例する候補を三組まで絞る
+（定理\ref{th:line-next-diagonal}から定理\ref{th:line-diagonal-four}）。
+これら三組では三本の平面曲線との交点数から補正の反復が可能となり、矛盾する。
+$X_*^2T_*$ の場合には反対の非対角成分からの展開も用いる
+（定理\ref{th:line-diagonal-small}から定理\ref{th:line-diagonal-low}）。
 第三型の $v\ge u+2$ ではさらに、$c,d$ の関係式 $R$ を反復して取り替えられる。
 定理\ref{th:line-next-tower}では各段で二つの特異な面を使い、
 $\nu(R)-\nu(\partial_cR)$ の下界二と真の減少から、高々 $l-2$ 段で
@@ -618,13 +617,27 @@ $v=u+1$ では一方の面が正則になり得る。
 定理\ref{th:line-third-odd}）。平面の最後の多項式の純冪を使うときは
 拡大次数と係数の次数を同時に評価できる（定理\ref{th:line-third-degree}）。
 系\ref{cor:line-next-after-steps}は一次式を取り替える有限降下を与える。
-一般の取り替えの後に同じ整性が続くかは未解決である。
+分母の指数を変えない限り同じ整性が続く。分母の指数が初めて増す場合も、
+ある範囲では更新後の整性が従う
+（定理\ref{th:line-third-repeat}、\ref{th:line-third-jump}）。
 
 三型に共通する制約として、正規化した座標で四初項の超越次数が二なら、
 どの独立な二つの一次形式で生成した環でも、全ての初項が同じ最高導分の核に入る
 （定理\ref{th:line-mixed-pairs}）。二つの異なる核を仮定すると、
 行列式から第二型の二つの場合が残る。一方を平面座標の反復交換で、
 他方を一次形式の核と二次式による除法で処理する。
+四初項の超越次数が一でも、第三型と第二型の $i\ge1,\ i\ne j$ では
+二つの増分の差を比較することで共通核が得られる（定理\ref{th:line-common-one}）。
+
+さらに三型のいずれでも、係数体を $\C(c,d)$ として $\xi$ のモニック多項式を補正すれば、
+初項が係数体の次数環上超越的になるまでの操作は高々 $n+D-1$ 回である。
+各段の拡大次数に対して式\eqref{eq:line-field-budget}が成り立ち、
+その積は被覆平面の一変数有理函数の写像度から決まる。
+同じ函数の極は補正後の整性の必要十分条件を与える
+（定理\ref{th:line-field-chain}、\ref{th:line-field-plane}、\ref{th:line-field-poles}）。
+この補正では一般に $c,d$ の分母を許し、もとの行列の次数を下げる
+正則な剪断が得られるかは未解決である。
+
 三次模型の有限自由射では、二つの軸でのノルムを計算すると一方で巻き数の絶対値が一となる。
 最大次数三十の配置では、重み $(5,3,4)$ の射影平面上の節曲線に続いて、
 斉次局所冪零導分の不変曲線の滑らかさと、重みを変えたときに現れる
@@ -1104,6 +1117,11 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/line-mixed}
 \input{sections/line-mixed-small}
 \input{sections/line-mixed-descent}
+\input{sections/line-diagonal-small}
+\input{sections/line-common}
+\input{sections/line-field-chain}
+\input{sections/line-field-plane}
+\input{sections/line-third-repeat}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

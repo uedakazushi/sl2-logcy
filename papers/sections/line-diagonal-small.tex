@@ -1,0 +1,439 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{対角成分の残る三組と三本の平面曲線}
+\label{subsec:line-diagonal-small}
+
+\begin{theorem}\label{th:line-diagonal-small}
+もとの四初項の超越次数が二のとき、
+定理\ref{th:line-next-diagonal}の第二の場合は起こらない。
+従って同定理の仮定の下で超越次数が二なら、残るのは第三の場合、
+すなわち $N=3,\ h=2,3,\ X_*^2 T_*\sim u_*$ だけである。
+\end{theorem}
+\begin{proof}
+定理\ref{th:line-diagonal-four}により、第二の場合の残りは
+$(H,N)=(2,3),(2,4),(3,3)$ である。
+定理\ref{th:line-diagonal-reduction}のように $k=1$ とし
+\[
+       \delta=H-\epsilon,\qquad V_0=1+\epsilon=H+1-\delta,
+       \qquad \Gamma=\frac{NH}{NH-V_0}
+\]
+と置く。ここで $0<\delta<2/5$ である。
+実際 $H=3$ では定理\ref{th:line-diagonal-cubic}の
+$(6-3\delta)(4-\delta)>18$ を使う。
+$H=2$ では同定理の証明の最後の $3\beta<\gamma q$ が
+\[
+             3(3-2\delta)/2<\Gamma(3-3\delta)
+                            \le 6(3-3\delta)/(3+\delta)
+\]
+を与えるので $3-9\delta+2\delta^2>0$ を使えばよい。
+
+\smallskip\noindent\textbf{消去を反復する座標。}
+以下、直線次数を $x=\nu(X)$ で割って扱う。
+定理\ref{th:line-diagonal-cubic}の $B=v-aT-b$ と
+$Q=a_1 B-\lambda T^2-b_1 T-c_1$ を用いる。
+$X_* Q_*=\kappa T_* B_*$ として
+\[
+     h_0=X^{-1},\qquad \xi=T/X^H,\qquad \mu=B/X^{H+1},
+     \qquad p=\mu-F(h_0,\xi)
+\]
+と置く。$F$ は原点で正則な有理函数で、
+\begin{equation}\label{eq:line-small-chart}
+    F(0,\xi)=\lambda\xi^2+\kappa\lambda\xi^3+O(\xi^4),
+    \qquad \nu(p)/x=-\phi,\quad \phi>3\delta
+\end{equation}
+を満たすように取る。実際
+\[
+ \frac{XQ-\kappa TB}{X^{2H+1}}
+   =\left(\frac{a_1}{X^{H-1}}-\kappa\xi\right)\mu
+       -\lambda\xi^2-\frac{b_1}{X^H}\xi-\frac{c_1}{X^{2H}}
+\]
+の左辺の次数は $-3\delta$ 未満である。
+右辺の $\mu$ の係数は原点で一、最後の二項は $h_0$ で割れるので、
+この係数で割ればよい。体積形式は
+$X^{2H+1}dX\wedge d\xi\wedge dp/v$ の定数倍だから、
+対数微分の外積の係数の次数は
+\[
+                   S=H+1-\phi\ge1/x
+\]
+となる。最後は $X\partial_X$ を $X$ に施す評価である。
+$\phi$ は $1/x$ の整数倍なので、式\eqref{eq:line-small-chart}の範囲で
+$\phi$ が最大となる $F$ を取って矛盾を導く。
+
+\smallskip\noindent\textbf{平面での消滅位数。}
+非定数 $G\in\C[f,Y]$ に対し $C=v^M G\in\C[X,T,B]$ となる最小の
+非負整数を $M$ とする。補助重み $(1,H,H+1)$ による $C$ の最大重みを
+$D>0$ とし、$C$ を $X,\xi,p$ で表したときの重み $(1,-\delta,-\phi)$
+による最大重みを $W$ とする。後者は $X^{-D}C$ を
+$h_0,\xi,p$ の形式冪級数で書き、最低重み $(1,\delta,\phi)$ を
+$D$ から引いて計算できる。分母は原点で単元だからである。
+次を示す。
+\begin{equation}\label{eq:line-small-theta}
+  W\ge(1-\theta)D,\qquad
+  \begin{cases}
+    \displaystyle\theta=\max\left(\frac{3\delta}{2H},
+                                \frac{2\phi}{3(H+1)}\right),\\[5pt]
+    \displaystyle\theta=\frac{2H+1}{H(H+1)}
+                                \max(\delta,\phi/4),\\[5pt]
+    \displaystyle\theta=\frac{\phi}{2H+1}\quad(\phi\ge5\delta).
+  \end{cases}
+\end{equation}
+各行は別々に使える上界である。
+
+$C$ の補助重み $D$ の部分を $X^D L(\xi,\mu)$ と書けば、
+$L$ の重み $(H,H+1)$ は $D$ 以下である。
+$X^{-D}C$ の $h_0$ の零次の項は $L(\xi,p+F(0,\xi))$ なので、
+この項の最低重み $(\delta,\phi)$ を $\theta D$ 以下に抑えればよい。
+次の三曲線の原点を通るグラフ $\mu=g_j(\xi)$ を使う。
+\[
+  \begin{aligned}
+    f_2&=\mu-\lambda\xi^2,\\
+    f_3&=\mu-\lambda\xi^2-\kappa\xi\mu,\\
+    f_4&=\mu-\lambda\xi^2-\kappa\xi\mu-\sigma\mu^2 .
+  \end{aligned}
+\]
+$\sigma$ は $g_4$ の四次係数を $F(0,\xi)$ のそれに合わせるように取る。
+この係数は $\kappa^2\lambda+\sigma\lambda^2$ である。
+従って $g_j-F(0,\xi)$ の位数は $j+1$ 以上で、$j=2$ ではちょうど三である。
+いずれも既約である。最後の式は $\mu=y\xi$ を代入し $\xi$ を逆にすると
+$y-(\lambda+\kappa y+\sigma y^2)\xi$ と同伴であり、
+これは原始一次式で、もとの式は $\xi$ で割れない。
+
+$f_j$ で割れない重み $d$ の多項式をこのグラフに制限すると、
+非零であり、原点での零の位数はそれぞれ
+\[
+           \frac{2d}{H+1},\qquad
+           \frac{(2H+1)d}{H(H+1)},\qquad
+           \frac{2d}{H}
+\]
+以下である。第一は各項 $\xi^i\mu^b$ で $i+2b\le2d/(H+1)$ による。
+第二は分母を $(1-\kappa\xi)^{\lfloor d/(H+1)\rfloor}$ で払うと、
+次数が $i+b+\lfloor d/(H+1)\rfloor$ 以下となるからである。
+第三は $A(y)=\lambda+\kappa y+\sigma y^2$ として
+$\xi=y/A(y),\ \mu=y^2/A(y)$ と置く。
+$A(0)\ne0$ なので $y$ は局所座標であり、分母を $A(y)^{\lfloor d/H\rfloor}$
+で払った後の次数は $2\lfloor d/H\rfloor-i$ 以下である。
+
+グラフへの代入は $p=g_j-F(0,\xi)$ と置くことだから、代入前の最低重みは
+代入後の零の位数に $\max(\delta,\phi/(j+1))$ を掛けたもの以下である。
+一方、$f_j$ 自身の最低重みは $p$ の一次の係数が単元なので $\phi$ 以下で、
+$f_2$ では $3\delta$ である。各 $j$ について
+$L=f_j^r L_1$ と最大限に割り、重みと最低重みの加法性を使う。
+$f_2,f_3,f_4$ の補助重みは $2H,2H+1,2H+2$（$\sigma=0$ のとき
+最後は $2H+1$）なので、順に式\eqref{eq:line-small-theta}の三行が従う。
+最後には $2/(5H)\le1/(2H+1)$ を使った。
+
+\smallskip\noindent\textbf{極を持つ成分への制限。}
+$v=0$ では $B=-aT-b$ であり、$a$ は一次、$\deg b\le H$ である。
+$M>0$ なら $C|_{v=0}=\Pi(X,T+P(X))^M C_0(X,T)$ で $C_0\ne0$ だから
+\[
+          D\ge NHM,\qquad \deg_T C_0\le D/H-NM .
+\]
+次の評価には $p$ の次数を保って $v=0$ とすることが重要である。
+\begin{equation}\label{eq:line-small-ambient}
+     \begin{aligned}
+          W&\ge NHM &&(\phi\le H),\\
+          W&\ge N\phi M-\frac{\phi-H}{H}D &&(\phi>H).
+     \end{aligned}
+\end{equation}
+実際、$v=0$ で
+\[
+        p=-\frac{a}{X}\xi-\frac{b}{X^{H+1}}-F(h_0,\xi)
+\]
+の右辺は原点で消え、$\xi$ 微分は単元である。
+これを零にする $\xi_0(h_0)\in h_0\C[[h_0]]$ を取り、不定元 $\eta$ により
+$\xi=\xi_0(h_0)+\eta h_0^\phi$ と置く。分数冪は $h_0^{1/x}$ の級数で扱える。
+$\xi$ の位数は $\delta$ 以上、$p$ の位数は $\phi$ なので、
+代入後の $C$ の極の次数は $W$ 以下である。
+$T$ の極の次数は $H$ 未満だから $\Pi$ の極の次数は $NH$ となる。
+$C_0$ の $\eta$ の最高係数を取ると、$T$ の最高係数に
+$X^{(H-\phi)\deg_T C_0}$ を掛けたものであり、
+これで式\eqref{eq:line-small-ambient}が従う。
+$M=0$ でも $W>0$ なので両式は成り立つ。実際、式\eqref{eq:line-small-theta}で
+$\phi\le5\delta$ では第二行、$\phi>5\delta$ では第三行を使えば $\theta<1$ である。
+
+\smallskip\noindent\textbf{初項の関係の幅。}
+$\phi>H$ なら $5\delta<H$ より $\theta=\phi/(2H+1)$ を使えて、
+式\eqref{eq:line-small-ambient}から
+\[
+     \frac{V_0M}{W}\le
+       \frac{V_0(H+1)}{NH(2H+1-\phi)}<1 .
+\]
+最後は $\phi<H+1$ と $(H+1)^2<NH^2$ による。
+$\phi\le H$ でも $V_0 M/W\le V_0/(NH)<1$ である。
+従って $C$ の最高部は初項で消える。$X_*,\xi_*$ は独立だから
+$\C[X^{\pm1},\xi,p]$ での関係イデアルを生成する既約斉次式 $J$ があり、
+これは $p$ を含む。最高部の $J$ に沿う重複度を $K$ とすれば
+定理\ref{th:line-diagonal-four}と同様の Euler 導分と $X$ の指数の評価により
+\[
+        W-V_0 M< (H+1-\phi)K,\qquad
+        (i\delta+j\phi)K\le D-W\le\frac{\theta W}{1-\theta}
+\]
+が $J$ の各項 $X^a\xi^i p^j$ に対して成立する。
+$\phi>H$ の場合、$j\ge1$ の項にこの二式と直前の $V_0M/W$ の評価を使うと
+\[
+          2H+1-\phi-\frac{V_0(H+1)}{NH}<H+1-\phi
+\]
+となり、$(H+1)^2<NH^2$ に反する。
+従って $\phi\le H$ であり
+\begin{equation}\label{eq:line-small-width}
+            i\delta+j\phi< A_\theta
+             :=\frac{\theta}{1-\theta}\Gamma(H+1-\phi)
+\end{equation}
+を得る。
+
+\smallskip\noindent\textbf{分母の排除。}
+まず $\phi\ge4\delta$ とする。
+$4\delta\le\phi\le5\delta$ では式\eqref{eq:line-small-theta}の第二行、
+$\phi\ge5\delta$ では第三行を用いる。
+このとき $A_\theta<2\phi$ であり、$\phi\ge1$ なら $A_\theta<\phi$、
+$\phi<1$ なら $A_\theta<1$ である。実際 $H=3$ なら
+\[
+     A_\theta\le\frac95\frac{(4-\phi)\phi}{48/7-\phi} .
+\]
+右辺を $\phi$ で割ったものは減少し、右辺自身は $0\le\phi\le1$ で増加し、
+$\phi=1$ で一未満である。$H=2$ では順に
+\[
+ A_\theta\le
+ \begin{cases}
+ \displaystyle\frac{6}{3+\phi/5}\frac{(3-\phi)\phi}{24/5-\phi}
+                               &(4\delta\le\phi\le5\delta),\\[5pt]
+ \displaystyle\frac{2(3-\phi)\phi}{5-\phi} &(\phi\ge5\delta)
+ \end{cases}
+\]
+となる。第一の右辺は $0\le\phi\le1$ で一未満である。
+実際、$(3+\phi/5)(24/5-\phi)-6(3-\phi)\phi$ はこの区間で減少して
+$\phi=1$ でも正である。第二の右辺は $0\le\phi\le1$ で一以下であり、
+$\Gamma<2$ なので実際の上界は厳密である。
+両式を $\phi$ で割ったものは減少し、零での極限も二未満である。
+従って $\phi\ge1$ は不可能である。$\phi<1$ のとき $J$ は $p$ について一次で、
+全ての項の $X$ 指数は同じである。これは式\eqref{eq:line-small-width}で
+$i\delta+j\phi$ が長さ一未満の区間にあり、項ごとの差は整数だからである。
+既約性から $p_*$ は $\xi_*$ の非負整数冪の定数倍となる。
+
+残る $3\delta<\phi<4\delta$ では式\eqref{eq:line-small-theta}の第二行で
+\[
+  \frac{A_\theta}{\delta}<
+  \begin{cases}
+    \displaystyle\frac{5(1-\delta)}{(1-5\delta/6)(1+\delta/3)} & (H=2),\\[5pt]
+    \displaystyle\frac{(21/5)(1-3\delta/4)}{(1-7\delta/12)(1+\delta/5)} & (H=3)
+  \end{cases}
+\]
+となり、どちらも五未満である。従って $J$ は $p$ について一次である。
+$p$ の係数の各項は $\xi$ について一次以下で、
+$\delta$ が整数ではないから $X^a$ または $X^a\xi$ の定数倍である。
+後者なら既約性から $\xi,p$ を含まない項があり、
+$\delta+\phi$ は正整数で $5\delta<2$ より小さい。
+従って $\phi=1-\delta,\ 1/5<\delta<1/4$ である。
+ここで式\eqref{eq:line-small-theta}の第一行で評価し直す。
+$H=2$ では $\theta\le3/16,\ \Gamma\le15/8$ なので
+$A_\theta\le(3/13)(15/8)(9/4)<1$、
+$H=3$ では $\theta\le2/15,\ \Gamma\le9/5$ なので
+$A_\theta\le(2/13)(9/5)(13/4)<1$ となる。どちらも矛盾する。
+従って $p_*$ は $X_*^a\xi_*^i$ の一次結合であり、
+$a=i\delta-\phi<2\delta<1$ だから全て $a\le0$ である。
+
+以上のいずれでも $p_*$ は $h_{0*},\xi_*$ の多項式である。
+$h_0$ を含まない項は $\phi>3\delta$ により $\xi$ の四次以上である。
+従ってこれらの項を $F$ に加えれば式\eqref{eq:line-small-chart}を保ちつつ
+$\phi$ が真に増える。これは最大性に反する。
+\end{proof}
+
+\subsection{大きい方の非対角成分の初項と反対側からの比較}
+\label{subsec:line-diagonal-opposite}
+
+\begin{lemma}\label{lem:line-diagonal-opposite}
+定理\ref{th:line-diagonal-reduction}の $k=2$ で、同じく $X_*^2T_*\sim v_*$ となる
+成分を $v$ とする。$H=2,3$、$N=3$ である。
+$A=NH-2,\ \delta=H-\epsilon$ と置き、
+\[
+          U_0=\nu(u)/x=A-\epsilon,\qquad V_0=\nu(v)/x=2+\epsilon
+\]
+とする。$u_* T_*\sim X_*^A$ である。$uT-\lambda X^A$ の初項を消し、
+これに $(X,T,u)$ の重み $(1,\epsilon,U_0)$ で重み $A$ 未満の
+多項式を加えた $Q$ で $w=\nu(Q)/x$ が最小のものを取る。このとき
+\[
+         U_0-1<w\le\frac{A\epsilon}{A-2},\qquad
+         \delta<1\ (H=2),\qquad \delta<1/2\ (H=3).
+\]
+\end{lemma}
+\begin{proof}
+$V_0\ge NH/2$ より $H=2$ なら $\epsilon\ge1$、$H=3$ なら $\epsilon\ge5/2$ である。
+$U_0>\epsilon$ は $\epsilon<H$ による。従って
+\[
+           Q=(T+c(X))u-D_0(X,T),\qquad \deg c<\epsilon
+\]
+である。体積形式は定数倍を除き $dX\wedge dT\wedge dQ/(u(T+c))$
+だから、対数微分の係数の正規化次数は $S=1+w-U_0\ge1/x$ である。
+
+$w>A\epsilon/(A-2)$ と仮定する。
+今回は非定数 $G\in\C[f,Y]$ に対し $C=u^M G\in\C[X,T,u]$ となる
+最小の非負整数 $M$ を取る。定理\ref{th:line-diagonal-inverse}と同様、
+$Tu$ の倍数を消し $Q$ に重み $w$ を与えて最大重み $W$ を測る。
+この標準形は $Tu-\lambda X^A$ より低い重みの項と $Q$ による置換で得られ、
+$u=\lambda X^A/T$ の代入で標準単項式の最高部は相異なる。
+$M>0$ なら $u=0,\ T=\eta$（不定元）における $C$ は $\Pi^M$ で割れ、
+$Q$ の次数は $A$ なので
+\[
+           W\ge NHMw/A> NHM\epsilon/(A-2)\ge U_0M
+\]
+である。最後は $\epsilon$ の下界による。$M=0$ でも $W>U_0M$ である。
+
+$X_*,T_*$ は独立だから、初項で消える最高部の重複度 $K$ は
+$Q$ 次数以下である。さらに $X^iT^jQ^r$ の指数について
+\[
+      m_1=\min i,\qquad m_2=\min(i+Aj),\qquad
+      \mathcal D=\mathrm{wt}-\frac{U_0}A m_1-\frac{\epsilon}A m_2
+\]
+とすれば、$i+\epsilon j=(U_0 i+\epsilon(i+Aj))/A$ より
+$\mathcal D$ は Laurent 単項式 $X^iT^j$ の積に不変で、
+積に関し加法的、かつ $w\deg_Q$ 以上である。
+従って初項での既約関係式 $J$ について
+\[
+       \mathcal D(J)\le W/K<
+          \frac{NHw(1+w-U_0)}{NHw-AU_0}
+          =w+\frac{w(NH-2U_0)}{NHw-AU_0}<w+\epsilon/A .
+\]
+第一の厳密不等号は $W-U_0M<SK$ と $W\ge NHMw/A$ による。
+最後は $NH=A+2$ と $U_0=A-\epsilon$ を代入すれば
+$(A-2)w>A\epsilon$ と同値である。
+よって $J$ は $Q$ に関し一次であり、一項を $Q$ にすれば
+$m_1,m_2$ はともに零となる。定理\ref{th:line-diagonal-inverse}の最後と同じく、
+他の項は $X,T,u$ の多項式で補正できるので矛盾する。
+$U_0-1<A\epsilon/(A-2)$ から $\delta$ の上界が従う。
+\end{proof}
+
+\begin{theorem}\label{th:line-diagonal-three}
+定理\ref{th:line-next-diagonal}で四初項の超越次数が二なら、
+$N=3,\ H=2$ の第三の場合しかない。
+\end{theorem}
+\begin{proof}
+$k=2,\ H=3$ とし、補題\ref{lem:line-diagonal-opposite}の記号を使う。
+$A=7$ で、$D_0$ は $X,T$ の補助重み $(1,3)$ について重み七以下である。
+実際、$X^iT^j$ が現れるには $i+\epsilon j\le7$ が必要で、
+$\epsilon>5/2$ より $j\le2$、$j=1,2$ なら順に $i\le4,1$ となる。
+
+$h_0=X^{-1},\ \xi=(T+c)/X^3$ とし、
+\[
+         d_0=D_0/X^7,\qquad \pi=\Pi(X,T+P(X))/X^9,\qquad
+         p=v/X^5-\xi\pi/d_0
+\]
+と置く。$d_0,\pi$ は $h_0,\xi$ の多項式で原点において非零である。
+$uv=\Pi$ から $p=-(v/X^5)Q/D_0$ であるから、
+\[
+       \phi=-\nu(p)/x=7+\delta-w\ge 14/5+12\delta/5 .
+\]
+体積形式は $X^8dX\wedge d\xi\wedge dp/v$ の定数倍であり、
+対数微分の係数の次数は $S=4-\phi\ge1/x$ である。
+
+今度は $C=v^M G\in\C[X,T,v]$ となる最小の非負整数 $M$ に戻す。
+$(X,T,v)$ の補助重み $(1,3,5)$ による最大重みを $D$ とし、
+$X,\xi,p$ に関する重み $(1,-\delta,-\phi)$ による最大重みを $W$ とする。
+次を示す。
+\[
+                         W\ge(1-\phi/6)D .
+\]
+定理\ref{th:line-diagonal-small}と同様、補助重み $D$ の部分を
+$X^D L(\xi,\mu)$（$\mu=v/X^5$）と書けば、$L$ の重み $(3,5)$ は $D$ 以下である。
+ここで $T=X^3\xi-c$ の $c$ の項は補助重みが低い。
+最高の $X$ 指数での代入は $\mu=p+g(\xi)$ で、
+\[
+                g(\xi)=\frac{\xi\,\pi(0,\xi)}{d_0(0,\xi)}
+                  =a_0\xi+O(\xi^2),\qquad a_0\ne0
+\]
+となる。$d_0(0,\xi)$ は二次以下、$\pi(0,\xi)$ はちょうど三次だから、
+$g-a_0\xi$ の位数 $n$ は $2,3,4$ のいずれかである。
+
+$n=2$ なら $g$ の二次までの打ち切りを $g_2$ とする。
+$\mu-g_2$ は補助重み六で、代入後の最低重みは $\phi$ 以下である。
+この因子を全て除いた重み $d$ の商を $\mu=g_2$ に制限すると、
+次数は $2d/5$ 以下である。打ち切りの誤差は三次以上だから、
+商の代入後の最低重みは $(2d/5)\max(\delta,\phi/3)\le d\phi/6$ となる。
+$n\ge3$ なら代わりに重み五の $\mu-a_0\xi$ を使う。
+これは最低重みが $n\delta\le5\phi/6$ であり、
+商のグラフへの制限は次数 $d/3$ 以下だから
+最低重みは $(d/3)\max(\delta,\phi/n)\le d\phi/6$ である。
+ここでは $\delta<1/2$ と $\phi\ge14/5+12\delta/5$ を使った。
+以上で所望の下界が従う。
+
+$v=0$ での $p$ の $\xi$ 微分は原点で非零である。
+従って式\eqref{eq:line-small-ambient}の代入がそのまま使え、
+$W\ge9M$（$\phi\le3$）、$W\ge3\phi M-(\phi-3)D/3$（$\phi>3$）となる。
+特に $W>V_0M$ である。実際 $\phi>3$ でも
+$V_0M/W\le V_0/(3(6-\phi))<1$ である。
+初項の関係式は $p$ を含むから、前定理と同じく重複度 $K$ に対し
+\[
+        \phi K\le D-W\le\frac{\phi W}{6-\phi},\qquad
+        W-V_0M<(4-\phi)K
+\]
+を得る。従って $(6-\phi)(1-V_0M/W)<4-\phi$ である。
+$\phi>3$ なら $2<V_0/3$ を要する。
+$\phi\le3$ でも $2<(6-\phi)V_0/9\le(6-14/5)5/9$ を要する。
+どちらも不可能である。
+\end{proof}
+
+\begin{theorem}\label{th:line-diagonal-low}
+補題\ref{lem:line-diagonal-opposite}で $H=2$ とする。
+このとき $D_0(X,T)$ の重み $(1,2)$ は四である。
+前定理と同じく
+\[
+     \xi=(T+c)/X^2,\quad h_0=X^{-1},\quad
+     d_0=D_0/X^4,\quad \pi=\Pi(X,T+P(X))/X^6,\quad
+     p=v/X^4-\xi\pi/d_0
+\]
+と置けば $d_0,\pi$ は $h_0,\xi$ の多項式で原点において非零であり、
+\[
+             3\delta\le\phi=-\nu(p)/x=4+\delta-w<3 .
+\]
+\end{theorem}
+\begin{proof}
+$1<\epsilon=2-\delta<2$ である。
+$D_0$ の $X^4$ 以外の各項 $X^i T^j$ は $i+j\epsilon<4$ を満たすから、
+重み $(1,2)$ が四を超える可能性は $XT^2$ と $T^3$ のみである。
+これらのいずれかが現れ、$D_0$ の $T$ 次数が $b$ であると仮定する。
+$T$ に重み $\alpha$ を付けて $X^4$ と同じ重みになる項を取ると
+\[
+ \begin{array}{c|c|c|c}
+ b & \text{項} & \alpha & \delta\\\hline
+ 2 & XT^2 & 3/2 & 1/2<\delta<1\\
+ 3 & T^3 & 4/3 & 2/3<\delta<1
+ \end{array}
+\]
+であり、他の項は四未満となる。どちらでも $\epsilon<\alpha<2$ である。
+
+補題\ref{lem:line-diagonal-opposite}と同じ $C=u^M G,\ W$ を使う。
+$W>U_0M$ なら最高部の重複度は $W/w$ 以下だから
+$W(U_0-1)/w<U_0M$ である。$W=U_0M$ の場合も $w>U_0-1$ により
+同じ不等式が成り立ち、特に $M>0$ である。
+$u=0$ で $C=\Pi^M C_0$、$C_0\ne0$ と書く。
+$Q$ の代入後の $T$ 次数は $b$、$w\le2\epsilon$ より
+$\deg_T C_0\le bW/w-3M$ となる。
+
+$X^{-1}$ の分数冪級数で $D_0(X,T)$ の根 $T_0$ を
+極の次数が $\alpha$ となるように取る。実際 $T=X^\alpha t$ として
+$X^4$ で割ると無限遠で非零定数と $t^b$ の非零定数倍の和になり、
+単根を持つ。そこで $u=0$ で
+\[
+               T=T_0+\eta X^{-\ell},\qquad
+               \ell=\max(0,4-\alpha-w)
+\]
+と置くと $Q=-D_0$ の極は $4-\alpha-\ell\le w$ である。
+$\Pi$ の極は六であり、$C_0$ は $\eta$ の最高係数を見れば
+極の次数が $-\ell\deg_T C_0$ 以上である。従って
+\[
+         \frac{\alpha W}{\epsilon}
+             \ge 6M-\ell(bW/w-3M),\qquad
+         3(2+\ell)(U_0-1)<U_0(\alpha w/\epsilon+b\ell)
+\]
+が必要となる。
+
+最後の不等式の左辺から右辺を引く。$b=2$ なら $w\le2\epsilon$、
+$\ell\le 3/2-\delta$、$U_0=2+\delta$ により差は
+$3\delta-(1-\delta)(3/2-\delta)>0$ 以上である。
+$b=3$ なら $w\le2\epsilon<8/3$ より $\ell=8/3-w$ で、
+差は $w$ の一次式である。両端 $1+\delta,2\epsilon$ での値は順に
+\[
+        \frac{-31\delta^2+39\delta-2}{3(2-\delta)},\qquad
+        \frac{2(7-4\delta)}3
+\]
+となり、ともに正である。これでいずれも矛盾する。
+残る表示では $p=-(v/X^4)Q/D_0$ と補題の $w$ の上下界を使えばよい。
+\end{proof}

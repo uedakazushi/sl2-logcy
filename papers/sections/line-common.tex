@@ -1,0 +1,224 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二つの増分の差と超越次数一での共通核}
+\label{subsec:line-common}
+
+定理\ref{th:line-fixed-all}の座標で四初項の超越次数を一とする。
+$d=d_0$ と書き、$p=(A,B,C,D)$ を四初項の点、
+$r=\mathrm{wt}(R)$ とする。線形導分 $\xi\ne0$ の直線次数での増分を
+$s_\xi$、形式的な重みでの増分を $\lambda_\xi$ とし、
+\[
+                 L_\xi=s_\xi-\lambda_\xi
+\]
+と置く。$\widehat\xi$ は形式的な重みに対する最高導分である。
+すなわち、四成分に対する行列から重みを $\lambda_\xi$ だけ増す部分を取る。
+以下で比較する核は、引き続き直線次数の最高導分の核である。
+
+\begin{lemma}\label{lem:line-common-cost}
+二つの核が異なれば
+\[
+                        L_\xi+L_\eta\le T-1 .
+\]
+また $\exp(z\widehat\xi)$ による $p$ の軌道に $R$ を制限し、
+$z=0$ での零点の位数が有限の $b$ であれば、任意の非定数 $H\in\C[f,Y]$ に対し
+\[
+                        b L_\xi\ \ge\ W/K\ \ge\ r
+\]
+となる。ここで $W=\mathrm{wt}(P_H)$、$K=\ord_{(R)}P_H$ である。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:line-mixed-plane}で異なる核の二つの平面導分は
+分数体上一次独立である。実際、比例すれば核は一致する。
+次数環の分数体への制限でも独立である。埋め込み先は同じ超越次数で、
+分離代数拡大には導分が一意に延びるからである。
+従って $d\log f,d\log Y,d\log Z$ の基底で
+$\iota_\xi\iota_\eta\Omega$ の係数の最大直線次数は $1+s_\xi+s_\eta$ である。
+一方、$\Omega$ は $da\wedge db\wedge dc/a$ の定数倍である。
+各成分 $x$ について $\nu(\xi x)\le\mathrm{wt}(x)+\lambda_\xi$ であり、
+$dx$ の係数の次数は $\mathrm{wt}(x)$ 以下である。
+従って最大直線次数は $T+\lambda_\xi+\lambda_\eta$ 以下となる。
+
+系\ref{cor:line-fixed-common}により $P_H/R^K$ は $p$ で零にならず、
+$W\ge rK$ である。従って $\widehat\xi^{bK}P_H$ は $p$ で消えない。
+ゆえに $\nu(\xi^{bK}H)=W+bK\lambda_\xi$ であり、
+$\nu(H)=0$ から後半も従う。
+\end{proof}
+
+\begin{theorem}\label{th:line-common-one}
+四初項の超越次数が一のとき、両模型で次の結論を得る。
+\begin{enumerate}
+\item 第三型および第二型の $i\ge1,\ i\ne j$ では、
+全ての独立な $g,h\in V$ について定理\ref{th:line-mixed-pairs}と同じ
+共通核の結論が成り立つ。
+\item 第一型では、共通核から外れるには
+\[
+    \langle g,h\rangle=\langle a+\alpha b+\beta c,d\rangle,\qquad
+         \frac{nl}{T}<s_{\partial_{g,h}}\le q-1
+\]
+が必要である。$n>l$ なら例外は高々一つの二次元部分空間、
+$n=l$ なら例外の $(\alpha,\beta)$ は高々一本のアフィン直線に含まれる。
+特に $(n-q)(l-q)\ge q^2$ なら例外はない。
+さらに例外があれば四初項の全てが
+$K_{g,h}=\operatorname{Frac}\operatorname{gr}_\nu\C[g,h]$ に属する。
+\item 第二型の $i=0,\ n>l$ では、共通核から外れるのは
+\[
+    \langle g,h\rangle=\langle b+\alpha d,c+\beta d\rangle,\qquad
+          \frac{mq}{T}<s_{\partial_{g,h}}\le l-1
+\]
+の場合に限られる。さらに $e=[K_{g,h}(A):K_{g,h}]$ とすれば
+$s_{\partial_{g,h}}>emq/T$ である。
+\item 第二型の $i=j\ge2$ では、共通核から外れるには
+$\langle g,h\rangle$ の $\langle c,d\rangle$ に沿う
+$\langle a,b\rangle$ への射影が全射でなければならない。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$\widehat\xi R$ が $p$ で消えないとき、$\xi$ を横断的と呼ぶ。
+補題\ref{lem:line-common-cost}により $L_\xi\ge r$ である。
+第一型と第二型では $2r\ge T$ だから、全ての横断的な導分は同じ核を持つ。
+これと異なる核を持てば
+\begin{equation}\label{eq:line-common-bound}
+                   L_\xi\le T-1-r .
+\end{equation}
+第三型では $\zeta=\partial_{c,d}$ を使う。
+$s_\zeta>0,\ \lambda_\zeta=q-n$ であり、
+$r=ul>l+q$ だから $L_\zeta+r>T-1$ である。
+従って全ての横断的な導分が $\zeta$ と同じ核を持つ。
+
+\smallskip\noindent\textbf{形式的な最高部。}
+四つの非対角の方向を、非零定数倍を除いて次のように取る。
+記さない成分の像は零とする。
+\[
+\begin{array}{c|r|l}
+ &\lambda&\text{作用}\\\hline
+ \partial_{a,b}& n-q& c\mapsto a,\ d\mapsto b\\
+ \partial_{a,c}& l-q& b\mapsto a,\ d\mapsto c\\
+ \partial_{b,d}& q-l& c\mapsto d,\ a\mapsto b\\
+ \partial_{c,d}& q-n& b\mapsto d,\ a\mapsto c
+\end{array}
+\]
+重み零の部分は $a,d$ に互いに反対の定数倍、
+$b,c$ にも互いに反対の定数倍で作用する。
+階数二の導分ならその形式的最高部も階数二である。
+実際、重みによる共役とスカラー倍の極限なので階数は上がらず、
+非零の直交 Lie 代数の元だからである。
+従って重み零が最高なら $\partial_{a,d},\partial_{b,c}$ のどちらかである。
+また $\partial_{g,h}$ の形式的最高部は、形式的な重みに適合した
+$\langle g,h\rangle$ の基底を取り、その二つの最高部で作った導分である。
+これは基底の二つの最高部が一次独立であり、行列式が重み $T$ で斉次だからである。
+
+第三型では $ul<T$ より $n>l$ である。表の最初の三方向と
+重み零の二方向は全て横断的である。第一行では
+$A/C=B/D$ と $u\ne v$ を使う。最後の行は最小の重みなので
+この行が最高なら導分自体が $\zeta$ の定数倍である。
+第二型の $i\ge1$ でも $n>l$ であり、表の第一行だけが $i=j$ のときに限り
+横断性を失う。第二型の $i=0,\ n>l$ では $\partial_{b,c}$ だけが
+横断的でない。以上から第一、第四の主張と第三の部分空間の表示を得る。
+
+第一型で $n>l$ なら $\partial_{a,d}$ だけが横断的でない。
+$n=l$ で表の上二行の一次結合を取ると、その流れは $d$ を
+\[
+                 d+z(\alpha b+\beta c)+z^2\alpha\beta a
+\]
+に移し $a$ を固定する。従って横断的でなければ軌道上の $R$ の零点の位数は二である。
+下二行の一次結合でも $a,d$ の役割を交換すれば同様である。
+この場合 $L_\xi\ge m/2\ge q$ だから式\eqref{eq:line-common-bound}に反する。
+従って例外の最高部は $\partial_{a,d}$ に限られ、記載の部分空間になる。
+二つの例外があれば、$a$ の係数を一にして対応する導分の差を取る。
+その増分は式\eqref{eq:line-common-bound}により高々 $q-1$ だが、
+非零なら上記の下二行の一次結合である。
+横断的なとき増分は少なくとも $m+q-n=l>q$ となる。
+従って差が非零なら $n=l$ であり、差の方向も一つに決まる。
+
+\smallskip\noindent\textbf{二つの固有方向の次数。}
+第一型と第二型の $i=0,\ n>l$ で記載した例外候補に対し、
+定数行列の行と列の操作で固定する二元を対角または非対角の組にできる。
+実際、$b'=b+\alpha' d,\ c'=c+\beta' d$ とし
+$a'=a+\beta' b+\alpha' c+\alpha'\beta'd$ とする。
+いずれの成分の直線次数も変わらない。
+固定する二元を $g,h$、残りの二元を $x,y$、その直線次数を $U,V'$ と書く。
+$\xi=\partial_{g,h}$ を定数倍して $\xi x=x,\ \xi y=-y$ とできる。
+任意の $H\in\C[f,Y]$ は、$xy=gh\pm1$ により
+\[
+       H=\sum_{k\ge0} A_k(g,h)x^k + \sum_{k<0} A_k(g,h)y^{-k}
+\]
+と一意に書ける。各項の直線次数の最大値を $M$ とする。
+$H$ が非定数なら $M>0$ である。
+実際、$M=0$ なら $H\in\C[g,h]$ となり補題\ref{lem:line-positive}に反する。
+$x$ を第一型では $b'$、第二型では $a'$ とし、
+$e=[K_{g,h}(x_*):K_{g,h}]$ とする。
+四初項の超越次数が一だから $x_*$ のある正の冪は $K_{g,h}$ に属し、
+最小のそのような指数が $e$ である。実際、基礎体に全ての一の冪根があるため、
+この拡大の Galois 群は $x_*$ に一の冪根を掛ける位数 $e$ の群となる。
+
+$y_*=g_*h_*/x_*$ だから、和の第 $k$ 項の初項は
+$K_{g,h}x_*^k$ に入る。従って最大次数 $M$ の項の間の相殺は
+法 $e$ の剰余類ごとに起きる。$M$ を与える添字のうち一つの剰余類に
+属するものが $e_0>0$ 個あるとする。
+Vandermonde 行列が可逆だから、$0\le j\le e_0-1$ の少なくとも一つで
+$\xi^j H$ の直線次数が $M$ となる。従って
+\[
+         M\le (e_0-1)s_\xi\le (M/U+M/V')s_\xi/e .
+\]
+最後の評価では全ての係数の直線次数が非負であり、添字が
+$[-M/V',M/U]$ に含まれることを使った。
+
+$s_\xi=eUV'/(U+V')$ なら、全ての非定数 $H$ で
+$M/U,\ M/V'$ が整数であり、特に添字 $M/U$ が現れ、その係数は
+直線次数零なので定数である。このとき最大値 $M$ による濾過の各次数商の
+次元は高々一になる。一方、この濾過は積に対して劣加法的である。
+実際、$xy$ を $gh\pm1$ に置き換えても各項の直線次数は変わらない。
+従って $i+j\le N$ の単項式 $f^iY^j$ は $M$ が $N$ の定数倍以下であるが、
+その個数は二次で増え、矛盾する。
+よって $s_\xi>eUV'/(U+V')$ である。
+上界は式\eqref{eq:line-common-bound}から従う。
+第一型では $2nl/T\ge l>q$ より $e=1$ となり、
+$y_*=g_*h_*/x_*$ も同じ体に入る。
+\end{proof}
+
+\begin{corollary}\label{cor:line-common-residue}
+四初項の超越次数が一とし、独立な二元を固定する線形導分の間に
+異なる核があるとする。$I$ および $(1,\alpha,\beta)$ を
+小節\ref{subsec:line-field-plane}の表の位数と重みとする。このとき
+\[
+     A\sim t^m,\quad B\sim t^n,\quad C\sim t^l,\quad D\sim t^q,\qquad
+                          I\mid\gcd(m,n,l,q).
+\]
+横断的な導分の共通核と異なる核を持つ階数二の導分を $\xi$ とする。
+任意の横断的な導分 $\eta$ について
+\[
+      L_\xi+L_\eta=T-1,\qquad
+      (s_\xi,s_\eta)\equiv(\alpha,\beta)
+                  \ \text{または}\ (\beta,\alpha)\pmod I .
+\]
+従って横断的な導分全体で $L_\eta$ は一定であり、
+共通核から外れる階数二の導分全体でも $L_\xi$ は一定である。
+\end{corollary}
+\begin{proof}
+各二次元部分空間には、初項が四初項のいずれかの定数倍となる元がある。
+実際、$a$ を含む元があればよく、なければ
+$\langle c,d\rangle$ と非自明に交わる。
+四初項は任意の二つの正の冪が定数倍を除き一致するので、
+どの階数二の線形導分の最高導分も四初項全てを殺す。
+従って補題\ref{lem:line-mixed-plane}の二つの異なる平面の核の交わりを取れば
+四初項は $t$ の冪の定数倍である。表の作用で不変だから次数は $I$ の倍数になる。
+
+重みの Euler ベクトルを $E$ とする。
+$E(p)$ と $\widehat\xi(p)$ はともに $R=0$ に接し、一次独立である。
+実際、定理\ref{th:line-common-one}の証明中の表と重み零の階数二の記述から、
+$\widehat\xi(p)$ は非零で少なくとも一成分は零である。
+一方 $\widehat\eta(p)$ は横断的である。
+従って補題\ref{lem:line-common-cost}での縮約の次数の上界は等号になる。
+実際、四初項の微分が $E(p)\,dt/t$ の成分であるから、
+重み $T+\lambda_\xi+\lambda_\eta$ の縮約は
+\[
+      \left(\frac{da\wedge db\wedge dc}{a}\right)_p
+                (\widehat\eta(p),\widehat\xi(p),E(p))\,dt/t
+\]
+の非零定数倍になる。これで $L_\xi+L_\eta=T-1$ を得る。
+
+被覆上の体積形式は表の代入で $dt\wedge dx\wedge dz$ の定数倍である。
+従って二つの平面導分の係数の行列式は非零定数となる。
+特に原点での値は一次独立であり、二つの値のうち一方で $x$ 成分、
+他方で $z$ 成分が非零である。被覆群と最高導分は可換なので、
+$t^{s_\xi},t^{s_\eta}$ の指標はその順に対応する座標の指標に一致する。
+\end{proof}
