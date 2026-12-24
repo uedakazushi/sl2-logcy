@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.70).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.71).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -31,6 +31,7 @@
 25. Rank five: endpoint weights, two scaling exponents, slope bounds and Gram identity.
 26. Two Cartier coefficients for minimal sections and point counts of cubics.
 27. Two-sided action, cubic double point and unequal exchange degrees.
+28. Moving derivations, cyclic fixed ranks, cubic multiplicities and congruences.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -1895,6 +1896,38 @@ def check_minimal_log():
     print("Minimal sections: Cartier coefficients and cubic point counts", count)
 
 
+def check_moving_and_tube():
+    from math import gcd as math_gcd
+    Y, Z, f, w = symbols("Y Z f w")
+    for degree in range(3, 12):
+        delta = Y-sum((i+1)*(Z/Y)**i for i in range(degree+1))
+        relation = f*w-delta
+        assert expand(w*relation.diff(Z)+delta.diff(Z)*relation.diff(f)) == 0
+    for L, k in product(range(3, 45), range(1, 100)):
+        remaining = set(range(L))
+        orbits = 0
+        while remaining:
+            j = next(iter(remaining))
+            while j in remaining:
+                remaining.remove(j)
+                j = (j+k) % L
+            orbits += 1
+        assert orbits-1 == math_gcd(L, k)-1
+    for multiplicities in ((3,), (2, 1), (1, 2), (1, 1, 1)):
+        s = len(multiplicities)
+        boundary = Matrix(s, s, lambda i, j: multiplicities[j]-int(i == j))
+        assert abs(boundary.det()) == 2
+    for m in range(2, 92):
+        for n in range(m):
+            if 2*n % m == 0 and m == 4:
+                assert 2*n*n % m == 0
+            if (2*n-2) % m == 0 or (2*n+2) % m == 0:
+                assert 2*(n*n-1) % m == 0
+            if (2*n-1) % m == 0 or (2*n+1) % m == 0:
+                assert 2*n*n % m != 0
+    print("Moving actions, cyclic fixed ranks and tube arithmetic OK")
+
+
 def check_unipotent_and_cubic():
     """Symbolic identities and finite samples, not the geometric arguments."""
     a, b, c, d, t, h, delta, lam, kappa, p = symbols("a b c d t h delta lam kappa p")
@@ -1937,6 +1970,7 @@ def check_unipotent_and_cubic():
 
 
 if __name__ == "__main__":
+    check_moving_and_tube()
     check_unipotent_and_cubic()
     check_minimal_log()
     check_five()
