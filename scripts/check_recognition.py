@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.75).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.76).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -36,6 +36,7 @@
 30. Common components, Laurent denominators and the free basis of initial forms.
 31. Line filtrations, generators of the semigroups and sixth-degree truncation.
 32. Plane invariants, degrees of pencils, pair dimensions and first sextic differences.
+33. Curve descent, axial identities, the auxiliary nodal curve and seven indices.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -2211,7 +2212,55 @@ def check_line_pencils():
     print("Line pencils, pair cost, sextic differences, shear and minimal degrees OK")
 
 
+def check_line_descent():
+    """Cone pencils, axis multiplicities, and the degree-fifteen nodal curve."""
+    import sympy as sy
+    x, y, z, t, A, B, L, P, Q, H = symbols("x y z t A B L P Q H")
+    T = t-1/t
+    F = t+1/t-2
+    assert cancel(T**2-F*(F+4)) == 0
+    assert cancel((F+2+T)/2-t) == 0
+    for mult in ((1, 1, 1), (1, 2), (3,)):
+        # Row for t=1, and rows for all z=r_i.
+        M = sy.Matrix([mult]+[[m-int(i == j) for j, m in enumerate(mult)]
+                              for i in range(len(mult))])
+        assert M.rank() == len(mult)
+        assert list(M*sy.ones(len(mult), 1)) == [3]+[2]*len(mult)
+    assert expand((z-A)*(A**2+z*A+z**2+P)-(z**3+P*z+Q)+(A**3+P*A+Q)) == 0
+    for q in range(2, 25):
+        for j in range(1, q):
+            # Semi-invariant numerator after removing a factor w.
+            assert ((2*j+2) % (2*q) == 0) == (j == q-1)
+            # The denominator of the isotropic expression has degree at most one.
+            assert (2*j-q >= -1) == (2*j >= q-1)
+            for s in range(2, 25):
+                assert q*s-1 >= s and (q*s)//2 >= s
+    for n in range(1, 80):
+        for e in range(1, 81):
+            s = n//int(igcd(n, e))
+            if s*e <= n+e-1:
+                assert s == 1 or s*e == n
+                assert n+e-1 < 2*s*e
+                if s > 1:
+                    assert 2*(n+e-1-s*e) < n
+            if n % 2 == 0:
+                assert (5*n-6 > 4*n) == (n >= 8)
+    R = x**3+y**5-3*x*y**2*z+y*z**3
+    assert expand(5*x*R.diff(x)+3*y*R.diff(y)+4*z*R.diff(z)-15*R) == 0
+    assert sy.Matrix((1, 1, -2)).cross(sy.Matrix((0, 4, -3))) == sy.Matrix((5, 3, 4))
+    assert cancel(R/(y*z**3) - (A**3/B+B-3*A+1).subs({A:x*y/z**2, B:y**4/z**3})) == 0
+    assert expand(sy.discriminant(A**3+B**2-3*A*B+B, B)-(1-A)**2*(1-4*A)) == 0
+    assert sy.hessian(R, (x, y)).subs({x:1, y:1, z:1}).det() == 48
+    # Derivative degrees and the bound from the nodal curve.
+    for j in range(1, 19):
+        assert (12+24+18-1-2*j) != 18
+    assert [j for j in range(1, 36) if (35-j)*15 >= 2*60*3
+            and (j % 2 == 0 or j % 3 == 0)] == [2, 3, 4, 6, 8, 9, 10]
+    print("Line descent, axial identities, node and seven indices OK")
+
+
 if __name__ == "__main__":
+    check_line_descent()
     check_line_pencils()
     check_line_filtration()
     check_common_boundary()
