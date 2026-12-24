@@ -1,6 +1,6 @@
 # SL₂ の厳密 log CY 開部分の分類
 
-2026-12-24 / v0.62
+2026-12-24 / v0.63
 
 ## 研究固有の方針
 
@@ -22,7 +22,7 @@
 - [アフィン二列](papers/sections/affine-ends.tex)の $(2,1,1)$ で有限端の値が非零なら (P) が成立（定理48.17）。零の上の数値的制約には[命題48.31](papers/sections/zero-weights.tex)の付値障害がある。
 - $(1,1,2)$ の二値が非零で $M+N>2$ なら、[定理48.34・系48.36](papers/sections/two-value-extension.tex)で開埋め込みが周囲に一意に延びる。[定理48.114・系48.115](papers/sections/lens-sheaf.tex)により、[貼り合わせ](papers/sections/quadratic-rows.tex) $Z_k$ は $k=0$ のときに限り $G$ と双正則同型である。正の距離の $U_k$ と距離零の逆数を含む模型は $G$ に開埋め込みを持たない。$(+)$ は $U_{D,B}$ となる。残るのは [距離二の修正](papers/sections/two-values.tex) $B_\varphi$ の認識のみであり、長さは $(M,1)$、$M\ge4$（交換を許す）。$M=N=1$ は二項式で扱う。
 - $(2,1,1)$ の有限端が零の場合、[座標の変更](papers/sections/plane-reparam.tex)と[補題48.97・定理48.98](papers/sections/plane-gap.tex)に加え、[節点の排除](papers/sections/node.tex)と[定理48.101–104](papers/sections/special-intersection.tex)により、多項式グラフへの帰着が残る最小表示は $(M,N,R,S)=(2,4,2,3)$ だけである。$(2,3,4,5)$ では分岐指数二と三をともに排除した。分裂節点の付値多角形は正の格子点を含めず、指数三で滑らかな場合の交点数の行は整数基底にならない。[定理48.105–109](papers/sections/cubic-ambient.tex)で三次模型 $Y_h$ の例外面付き同型を決定。$h=z^3+pz+q$ では $(p,q)$ に対する重み $(2,3)$ の $\mu_8$ 作用で割る。周囲だけで $G$ と同型なら[定理48.212](papers/sections/cone-fourth.tex)で例外面の方程式の標準次数は七以上。同型の存否は未決定。
-- $B_\varphi$ の例外面付きの同型を[定理48.38](papers/sections/marked-quadric.tex)で判定。周囲が $G$ なら例外面の素方程式は標準次数が $2M-1$ 以上となり（定理48.184）、行列成分は元の二次曲面に沿って全て極を持ち、少なくとも一つは二位以上。$Z_k$ の円錐曲線の射を保てば余法線束で $k$ を識別できる（命題48.33）。
+- $B_\varphi$ の例外面付きの同型を[定理48.38](papers/sections/marked-quadric.tex)で判定。周囲が $G$ なら例外面の素方程式は標準次数が $2M$ 以上となり（[定理48.244](papers/sections/odd-exact.tex)）、行列成分は元の二次曲面に沿って全て極を持ち、少なくとも一つは二位以上。$Z_k$ の円錐曲線の射を保てば余法線束で $k$ を識別できる（命題48.33）。
 - 三極 $(3,1,0)$ の[二次式](papers/sections/three-quadratic.tex)では、周囲は $J_h$ で、系48.78により実現しない。以下の境界計算は独立な制約である。候補間の同型を決定し、最小次数 $b=1,h=0$ を厳密性から排除した。[命題48.46–48](papers/sections/three-retraction.tex)では $b\ge2$ で境界の重みの方向を離散化し、第三の極が現れる点までの狭義単調性を得た。
 - [命題48.50–56](papers/sections/three-wall.tex)で三極の二重根による支持函数の降下を第三の極の重みの先まで延ばした。補正項の重みが追いつく最初の点でも降下できるが、無限反復は未証明。
 - [定理48.57–65](papers/sections/quadric-orbits.tex)で $B_\varphi$ の例外面を動かす加法群の一般軌道上での例外面の方程式の次数を $M-1$ 以上とした。[定理48.125](papers/sections/translation.tex)で全ての長さについて $D\ge2(M-1)$ を得た。各段階で平行移動に不変な二次式を用いて展開係数の分母を除き、一般軌道の射影を三通りに絞る。曲線中心は直線か双次数 $(1,1)$ に限る。[定理48.66](papers/sections/quadric-matrix.tex)で $Z_k$、$k>0$ の四つの行列成分が円錐曲線について全て一次以下となる可能性を排除。
@@ -35,7 +35,9 @@
 - [定理48.185・補題48.186–187](papers/sections/simple-row.tex)で、両模型とも、どの行列座標でも同じ行や列の両成分がともに単純な極を持つことを排除。標準次数には上限を置かない。例外面上の直線族の交点で持ち上げの差を計算し、複比から軌道上一次の函数を作る。
 - [補題48.188・定理48.189・系48.190](papers/sections/conic-poles.tex)で、無限遠の中心が双次数 $(1,1)$ なら最大の極は三位以上。$B_p$ で曲線中心なら $D\ge3L+1$、直線中心なら $D\ge4L+1$。二位の極の排除に定理48.179と五関係の最高部を使う。
 - [補題48.191・定理48.192](papers/sections/contact-bound.tex)で、共変な一円板の展開から最高次の曲線への接触が移らない場合に、最後の最高係数の無限遠での零を評価。$h=1,\ m\ge5$ で接触が移れば、$D$ によらず接触の大きな成分が一意に決まり、双次数の和は三以下。$D\le2L+1$ なら母線は除かれる。
-- $B_p$ の $D=2L+1$ では、[定理48.200](papers/sections/odd-exclusion.tex)で二円板を、[定理48.229](papers/sections/odd-projection.tex)で先行する非零の定数項を排除。[定理48.221](papers/sections/odd-leading.tex)の最高係数と[系48.223](papers/sections/short-polar.tex)による $h>1$ の四候補を、[切断の種数と終結式](papers/sections/odd-four.tex)、[二つの行比の差](papers/sections/odd-tangent.tex)、[重根と極の引き下げ](papers/sections/odd-simple.tex)で全て排除した。定理48.239–241により $h=1,\ N=L,\ 4\le m\le\min(8,L+2)$ で、もう一方の比は一次または二次から始まる。いずれも同型を仮定した必要条件。$D=2L+1$ の排除は未了。
+- $B_p$ の $D=2L+1$ では、[定理48.200](papers/sections/odd-exclusion.tex)で二円板を、[定理48.229](papers/sections/odd-projection.tex)で先行する非零の定数項を排除。[定理48.221](papers/sections/odd-leading.tex)の最高係数と[系48.223](papers/sections/short-polar.tex)による $h>1$ の四候補を、[切断の種数と終結式](papers/sections/odd-four.tex)、[二つの行比の差](papers/sections/odd-tangent.tex)、[重根と極の引き下げ](papers/sections/odd-simple.tex)で全て排除した。定理48.239–241により $h=1,\ N=L,\ 4\le m\le\min(8,L+2)$ で、もう一方の比は一次または二次から始まる。
+- **[定理48.244](papers/sections/odd-exact.tex)で $D=2L+1$ も排除した。** $B_p\simeq G$ なら全ての同型で $D\ge 2L+2=2M$ となる。命題48.242では第二行を固定して $c$ の負冪を使わずに $b$ の極を下げる。残る二次のグラフでは補題48.243の補助重みで矛盾を得る。
+- $D=2M$ についても [系48.245・定理48.246](papers/sections/odd-exact.tex) は、$m\ge5,\ h=1$ の共変な一円板で、各 $\psi_i$ が $\deg_\infty\psi_i\le i$ の Laurent 多項式、$Y=\eta^m,\ H=\eta J_0(Y)Q$、$J_0$ が非零多項式という条件下で非存在を示す。[研究ノート](01_research_notes.md)で $m=3,4$ と $Y=\alpha\eta^m+\gamma$ への拡張を示す。係数と射影の仮定の除去、周囲の同型の判定は未了。
 - $Y_h\simeq G$ のとき、各行列成分の極の位数 $m$ は [切断の種数](papers/sections/cone-genus.tex)と[定理48.213の分岐計算](papers/sections/cone-polar.tex)から $2m\le(D-1)^2,\ 5m\le2D(D-1)$。さらに[定理48.218・系48.219](papers/sections/cone-curve.tex)より、無限遠の中心が曲線なら、最大位数を $m$ として $D\ge\max(13,3m+1)$。
 - 七次で最大位数が十三以上なら[命題48.214–217](papers/sections/cone-monomial.tex)から $m=14,16$ のみ。行列成分の非零一次結合は全て正の偶数位の極を持ち、初項は $v$ の冪の定数倍。十六位で分岐が一つのグラフに集中する五配置と、[研究ノート](01_research_notes.md)で接線が異なる三配置を除外。十三未満も含め七次全体の排除は未了。
 - [命題48.196](papers/sections/cone-six.tex)と[定理48.199](papers/sections/cone-trace.tex)で六次の極を七通りに絞り、[補題48.203–204](papers/sections/cone-six-leading.tex)で異なる極を処理。残りの三重の場合は [二位の差](papers/sections/cone-six-jets.tex)、[四位の差](papers/sections/cone-six-four.tex)、[非定数の剰余](papers/sections/cone-nine.tex)で五次項が出ないことを示す。[補題48.209–定理48.212](papers/sections/cone-fourth.tex)で四重の場合も排除。いずれも草稿の証明で、七次以上の実現は未決定。
@@ -47,7 +49,7 @@
 
 1. (P) はアフィン二列が多項式グラフまたは一次の直線型の開部分と同型であること。二値とも非零では $B_\varphi$ の例外面上で行列成分の初項を調べる。$M=4$ の単項式の例では、順序付き被覆上に埋め込み Lagrange 球面がないため、$Z_k$ の議論を直接適用できない。実現するものは (P) の反例となるので分類表を拡張する。
 2. (P) には $B_\varphi$ と $Y_h$ を $G$ から区別すれば十分である。
-   - $B_p$ の $D=2L+1$ は定理48.241と[ノートの上端の議論](01_research_notes.md)から再開する。まず $m=L+2$ で残る $(L,m)=(3,5),(4,6)$ では $\beta=2$、最高次部は $y z^{L+1} C_0^L$ に限られる。$D_{b,d_0}=2L$ の最高係数の因子を、命題48.240の原始終結式の無限遠での因子と比較する。一般の $m$ では $\beta=1$ で $A+B Y$ の非零根の寄与を含めた交叉数、$\beta=2$ で $U_c$ が定数になることを使う。
+   - $B_p$ は $D=2M$ の点中心から再開する。[定理48.246](papers/sections/odd-exact.tex)の適用範囲を広げる。まず $h=1$ の一円板で $N=L$ なら、最初の分母の段階で $K=L+1$ と $K\ge L+2$ を分け、最高係数の有限非零点の極と無限遠での次数を見積もる。$K=L+1$ では二次式 $I_K$ は使えるが、$K=L$ では使えない。別に $N>L$、二円板、先行する定数項、$h>1$ を調べる。次数の仮定を外す方向では補題48.243と[ノート](01_research_notes.md)の全次数の比較を使う。
    - $Y_h$ は十二次まで点中心に限られる。七次・十六位では補題48.216の円板上の被覆を二つのグラフが交わる場合に拡張し、十四位では行と列で同時に生じる分岐と無限遠の寄与を調べる。十二位以下では最大位数の初項が非定数因子を持つ場合を、命題48.214の隣接二成分の写像次数で整理する。一般の $D$ では切断の正規化で分岐を支える部分曲面の種数を評価する。
 3. (N) は $s=0$ に残る固定直線の退化値の方程式（第37–41節）を規格化した上で、$t=0$ の端の条件と比較する。別方向として次数四以上での無限遠の非 lc 中心を分類し、座標の取り替えによる次数降下を調べる。$E$ 型では端の欠損と周期が追加の入力になる。
 4. 組版と計算の再現手順は [README](README.md) を参照。公表前の重点点検は以下の通り。

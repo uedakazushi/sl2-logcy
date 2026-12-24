@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-24 / v0.62　研究草稿
+2026-12-24 / v0.63　研究草稿
 
 [研究方針](00_research_plan.md)から再開する。[主原稿](papers/sl2-logcy.tex)と[研究ノート](01_research_notes.md)をこのリポジトリの main で管理する。
 
@@ -47,7 +47,9 @@
 - [定理48.185・補題48.186–187](papers/sections/simple-row.tex)で、両模型とも、どの行列座標でも同じ行や列の両成分がともに単純な極を持つことを排除。標準次数には上限を置かない。例外面上の直線族の交点で持ち上げの差を計算し、複比から軌道上一次の函数を作る。
 - [補題48.188・定理48.189・系48.190](papers/sections/conic-poles.tex)で、無限遠の中心が双次数 $(1,1)$ なら最大の極は三位以上。$B_p$ で曲線中心なら $D\ge3L+1$、直線中心なら $D\ge4L+1$。二位の極の排除に定理48.179と五関係の最高部を使う。
 - [補題48.191・定理48.192](papers/sections/contact-bound.tex)で、共変な一円板の展開から最高次の曲線への接触が移らない場合に、最後の最高係数の無限遠での零を評価。$h=1,\ m\ge5$ で接触が移れば、$D$ によらず接触の大きな成分が一意に決まり、双次数の和は三以下。$D\le2L+1$ なら母線は除かれる。
-- $B_p$ の $D=2L+1$ では、[定理48.200](papers/sections/odd-exclusion.tex)で二円板を、[定理48.229](papers/sections/odd-projection.tex)で先行する非零の定数項を排除。[定理48.221](papers/sections/odd-leading.tex)の最高係数と[系48.223](papers/sections/short-polar.tex)による $h>1$ の四候補を、[切断の種数と終結式](papers/sections/odd-four.tex)、[二つの行比の差](papers/sections/odd-tangent.tex)、[重根と極の引き下げ](papers/sections/odd-simple.tex)で全て排除した。定理48.239–241により $h=1,\ N=L,\ 4\le m\le\min(8,L+2)$ で、もう一方の比は一次または二次から始まる。いずれも同型を仮定した必要条件。$D=2L+1$ の排除は未了。
+- $B_p$ の $D=2L+1$ では、[定理48.200](papers/sections/odd-exclusion.tex)で二円板を、[定理48.229](papers/sections/odd-projection.tex)で先行する非零の定数項を排除。[定理48.221](papers/sections/odd-leading.tex)の最高係数と[系48.223](papers/sections/short-polar.tex)による $h>1$ の四候補を、[切断の種数と終結式](papers/sections/odd-four.tex)、[二つの行比の差](papers/sections/odd-tangent.tex)、[重根と極の引き下げ](papers/sections/odd-simple.tex)で全て排除した。定理48.239–241により $h=1,\ N=L,\ 4\le m\le\min(8,L+2)$ で、もう一方の比は一次または二次から始まる。
+- **[定理48.244](papers/sections/odd-exact.tex)で $D=2L+1$ も排除した。** $B_p\simeq G$ なら全ての同型で $D\ge 2L+2=2M$ となる。命題48.242では第二行を固定して $c$ の負冪を使わずに $b$ の極を下げる。残る二次のグラフでは補題48.243の補助重みで矛盾を得る。
+- $D=2M$ についても [系48.245・定理48.246](papers/sections/odd-exact.tex) は、$m\ge5,\ h=1$ の共変な一円板で、各 $\psi_i$ が $\deg_\infty\psi_i\le i$ の Laurent 多項式、$Y=\eta^m,\ H=\eta J_0(Y)Q$、$J_0$ が非零多項式という条件下で非存在を示す。[研究ノート](01_research_notes.md)で $m=3,4$ と $Y=\alpha\eta^m+\gamma$ への拡張を示す。係数と射影の仮定の除去、周囲の同型の判定は未了。
 - $Y_h\simeq G$ のとき、各行列成分の極の位数 $m$ は [切断の種数](papers/sections/cone-genus.tex)と[定理48.213の分岐計算](papers/sections/cone-polar.tex)から $2m\le(D-1)^2,\ 5m\le2D(D-1)$。さらに[定理48.218・系48.219](papers/sections/cone-curve.tex)より、無限遠の中心が曲線なら、最大位数を $m$ として $D\ge\max(13,3m+1)$。
 - 七次で最大位数が十三以上なら[命題48.214–217](papers/sections/cone-monomial.tex)から $m=14,16$ のみ。行列成分の非零一次結合は全て正の偶数位の極を持ち、初項は $v$ の冪の定数倍。十六位で分岐が一つのグラフに集中する五配置と、[研究ノート](01_research_notes.md)で接線が異なる三配置を除外。十三未満も含め七次全体の排除は未了。
 - [命題48.196](papers/sections/cone-six.tex)と[定理48.199](papers/sections/cone-trace.tex)で六次の極を七通りに絞り、[補題48.203–204](papers/sections/cone-six-leading.tex)で異なる極を処理。残りの三重の場合は [二位の差](papers/sections/cone-six-jets.tex)、[四位の差](papers/sections/cone-six-four.tex)、[非定数の剰余](papers/sections/cone-nine.tex)で五次項が出ないことを示す。[補題48.209–定理48.212](papers/sections/cone-fourth.tex)で四重の場合も排除。いずれも草稿の証明で、七次以上の実現は未決定。
@@ -111,4 +113,6 @@ python3 scripts/check_affine_ends.py
 
 定理48.200の補助重みは $2\le s\le50$ で指数を列挙し、二つの三重根の係数を記号計算する。定理48.201の種数公式は $1\le m\le100,0\le j\le200$ の範囲で照合し、系48.202の全候補を列挙する。六次については三次の方向を求める線形条件と四重の核、補題48.205の A–G の消去と指数集合、補題48.206の第二の重みの範囲、補題48.208の係数恒等式を検算する。 命題48.214の三表は許容指数・傾斜・核の基底を再計算し、命題48.217の五配置では Taylor 係数の核とグラフの冪による整除性を検算する。研究ノートの三配置の核と係数の位数も照合する。定理48.222の二つの変数変換を $3\le L\le10$ で記号計算し、系48.223の四通りを列挙する。 補題48.226の四次式を $3\le N\le10$、補題48.228の重みを $m\le10$ で検査した。命題48.230の上側三つの極の種数を $3\le L\le99$ で検算し、命題48.233の補助重み、命題48.236の平方根の二次展開と係数消去、命題48.237の二項展開（$3\le L\le37$）を照合した。
 
-v0.62 では15本の検算を実行した。LuaLaTeX と BibTeX で493頁の PDF と SyncTeX を生成し、最終ログに未定義の参照・引用はなく、SyncTeX の圧縮データも検査した。検証環境では TeX Live の形式ファイルとキャッシュの場所を一時指定した。VS Code の画面操作、全証明の独立査読・形式検証、新規性の確定は未実施。
+[命題48.242–定理48.246](papers/sections/odd-exact.tex)の検算は、最高係数の指数差、接触の不等式、二種のグラフと補正単項式の恒等式を含む。偶数次数では $5\le m\le50,\ 3\le L\le30$ で重みの差と次数の絞り込みも確認する。これらは証明中の一部の計算の検査である。
+
+v0.63 では15本の検算を実行した。LuaLaTeX と BibTeX で499頁の PDF と SyncTeX を生成し、最終ログに未定義の参照・引用はなく、SyncTeX の圧縮データも検査した。検証環境では TeX Live の形式ファイルとキャッシュの場所を一時指定した。VS Code の画面操作、全証明の独立査読・形式検証、新規性の確定は未実施。

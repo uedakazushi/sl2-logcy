@@ -1,0 +1,484 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{第二行を固定した近似と二倍の下界}
+以下、定理\ref{th:odd-final-poles}の仮定の下で
+\[
+ v=d_0,\quad n=m-1,\quad k=2m-1,\quad
+ s=\operatorname{in}(f),\quad Y=\eta^m,\quad R=(A+BY)Q/s
+\]
+とする。定数倍を調整して $H=\eta(A+BY)Q$ としてある。
+従って $\sigma^{-1}$ の初項は $\eta R$ である。
+初項を表す際にも同じ変数名を使う。
+
+\begin{proposition}\label{prop:odd-fixed-row}
+$\beta=2$ は起こらない。$\beta=1$ で $z$ の一次の項を $y$ とするとき、
+$z-y$ の最初の非零係数は $\eta$ の多項式である。
+\end{proposition}
+\begin{proof}
+まず $\beta=2$ または $\beta=1$ でこの係数に分母があるとする。
+$l=m-\beta,\ q=l-1$ と置く。第二行の二つの初項は
+\[
+             c\doteq YR^l,\qquad v\doteq YR^q,\qquad
+             R\doteq c/v,\qquad Y\doteq v^l/c^q
+\]
+で、代数独立である。$a=(1+bc)/v$ とし、$f$ を
+$\mathcal A[b],\ \mathcal A=\C[c,v^{\pm1}]$ の元と見る。
+$c,v$ を固定した $\partial_b$ は増分が $l$ で、最高部は $Y,R$ を固定する
+$c_0 c\partial_Z$（$c_0\ne0$）である。実際、式\eqref{eq:odd-simple-deriv}と同様に、
+体積形式の最高部は $d\log R\wedge d\log Y\wedge dZ$ の定数倍で、
+縮約は $v^{-1}dc\wedge dv$ となり、その最高部は $c\,d\log R\wedge d\log Y$ の定数倍である。
+従って
+\begin{equation}\label{eq:odd-second-J}
+ d(\partial_b^i f)\le il-1,\qquad
+ J=\operatorname{gr}_{Ll-1}(\partial_b^L f)
+       =(c_0c)^L\partial_Z^L s \doteq c^{L-1}v(A+BY).
+\end{equation}
+
+\smallskip\noindent\textbf{初めの近似。}
+$T=b-P_0(c,v),\ P_0\in\mathcal A$ とする。
+$T$ に重み $t$ を与え、$c,v$ の重みを $l,q$ とする。
+次を満たすように始められることを示す。
+\begin{equation}\label{eq:odd-taylor-start}
+ u=d(T)<t,\qquad
+ \operatorname{wt}(f)\le W=L(l+t)-1+\epsilon,\qquad
+ \epsilon\in\{0,1\}.
+\end{equation}
+$\epsilon=1$ の場合には $t=1$ で、最高部は $c^{L-1}vT^{L+1}$ の定数倍とする。
+
+$\beta=2$ なら $t=n,\ \epsilon=0$ とする。
+$b$ の初項は $c^2/v$ の定数倍であり、これを $P_0$ に取る。
+命題\ref{prop:odd-unit-second}の証明の重み上界 $(2m-3)L-1$ は
+$a$ の置き換えとこの引き算で保たれる。
+
+$\beta=1$ では $c-b$ は極を持つから $z-y$ の初めの項を
+$\sigma^j\psi_j$ と書くと $2\le j<m$ である。$t=m-j$ とする。
+最初の分母の次数は命題\ref{prop:odd-leading}の証明から二以下、
+または $L$ 倍して $L+m+1$ 以下であり、いずれにせよ $m$ 未満である。
+従って共変性と無限遠の次数評価より
+\[
+                     \psi_j=\kappa\eta^{-t}+\lambda\eta^j,\qquad \kappa\ne0 .
+\]
+まず $a=\sigma^{-m},\ b=\sigma^{-n}\eta,\ c-b=\sigma^{-t}w$ とし、
+$f$ の最高部を $\sigma^{-W}P(\eta,w)$ とする。
+$av$ を消した表示で $v$ の最高部は $\sigma^{-q}\eta^2$、
+各単項式の最高部は相異なる。ここで $K=\deg_w P$ とすると
+$(\eta^t w-\kappa-\lambda\eta^m)^L$ が $P$ を割る。
+根の重複度が $L$ なら $W=L(l+t)-1$ である。
+実際、次の初項の次数は $L$ 以上なので $L$ 次 Taylor 項が最低次に残り、
+以後も次数 $L$ のまま最後の独立変数に達する。
+重複度が $L$ を超えれば、同命題の証明から
+$t=1,\ W=mL,\ P\doteq(\eta w-\kappa-\lambda\eta^m)^{L+1}$ である。
+それぞれ $\epsilon=0,1$ とする。
+
+この最高部を $c,v,T_0=b-c$ の重み $l,q,t$ で書き直す。
+最高部では $b$ を $c$、$a$ を $c^2/v$、$c-b$ を $-T_0$ で置き換えればよい。
+これは $\eta,\sigma,w$ への代入で同じ最高部を与える単射である。
+$T_0^K$ の係数に現れる $c^i v^e$ について
+\[
+           i+2e\ge tL,\qquad li+qe=W-tK,\qquad
+           mi\le 2(W-tK)-qtL .
+\]
+最初は $[w^K]P$ の $\eta^{tL}$ による可除性から従う。
+$t\ge1,\ K\ge L$ で $\epsilon=1$ なら $K=L+1$ だから $mi<mL$ である。
+一方、$M_0=\operatorname{in}(T_0)=-(\kappa+\lambda Y)R^t$ は
+$\C(c,v)$ に属し、最高部の $L$ 重以上の根である。
+分母を払った原始一次式の $L$ 乗が $\mathcal A[T_0]$ で最高部を割る。
+$M_0$ の分母の候補は $c$ だけであり、最高係数の $c$ の位数は $L$ 未満なので
+$M_0\in\mathcal A$ である。そこで $P_0=c+M_0$ とすれば
+式\eqref{eq:odd-taylor-start}を得る。$\epsilon=1$ のとき最高係数は
+$\eta^{L+1}$ に対応する $c^{L-1}v$ の定数倍である。
+
+\smallskip\noindent\textbf{逐次近似。}
+$\partial_b T=1$ より $u\ge-l$ である。
+$u>-l$ の間、$M=\operatorname{in}(T)$ が $\mathcal A$ に入ることを示す。
+$T$ の重みを $u$ に下げ、$V=L(l+u)-1$ と置く。
+$i>L$ の項は重み $W-i(t-u)$ 以下で、これは
+$\epsilon=1,\ u=0,\ i=L+1$ のときを除き $V$ 未満である。
+真の $T$ の値のまわりの Taylor 展開では、$i<L$ の項は
+式\eqref{eq:odd-second-J}より重み $i(l+u)-1<V$ である。
+$i>L$ の上界はこの平行移動の後も使え、$i=L$ では $J$ が非零だから、
+最高部は重み $V$ で $M$ をちょうど $L$ 重の根に持つ。
+通常は
+\[
+                           J(T-M)^L/L!
+\]
+に等しい。従って $M\in\C(c,v)$ である。$T^L$ の係数を比較すると
+$J$ は $\mathcal A$ の元で、
+$c$ の位数は $L$ 未満、トーラス上では零点があっても単純である。
+原始一次式の議論で $M\in\mathcal A$ となる。
+例外の場合も最高部は次数 $L+1$、最高係数は $c^{L-1}v$ の定数倍である。
+$L$ 重根は一つしかないので有理的であり、同じ議論で分母はない。
+
+$P_0$ に $M$ を加えると式\eqref{eq:odd-taylor-start}を保って $u$ が真に下がる。
+有限回で $u=-l$ に至り、最高部での微分により
+\[
+          \operatorname{in}(T)=c^{-1}(c_0^{-1} Z+g(Y)),\qquad g\in\C(Y)
+\]
+となる。実際、積分定数は $Y,R$ の有理函数で重み零である。
+従って $c,v,\operatorname{in}(T)$ は代数独立であり、
+$f$ の Laurent 多項式表示で最高重みの項は相殺されず、
+$s\in\mathcal A[\operatorname{in}(T)]$ となる。
+ところが $v,\operatorname{in}(T)$ を固定して $c=0$ を見ると
+\[
+                   s=(A+BY)Y^L\big(p(Z/Y)-Y\big)/R
+\]
+は極を持つ。実際、$Y$ は $q$ 位の極を持ち、$R$ は単純に消える。
+$Z/Y$ が有界なら括弧内は $q$ 位の極を持ち、有界でなければ
+その極の位数は $q$ の正の倍数なので $p(Z/Y)$ の極は $q$ 位を超える。矛盾を得た。
+\end{proof}
+
+\begin{lemma}\label{lem:odd-graph-weight}
+この補題では $D$ を任意とする。$L=\deg p=M-1\ge3,\ B_p\simeq G$ とし、
+式\eqref{eq:contact-disc}で $m\ge4,\ h=1$、各 $\psi_i$ は Laurent 多項式で
+$\deg_\infty\psi_i\le i$ とする。$Y=\eta^m,\ H=\eta J_0(Y)Q$、
+$J_0\in\C[Y]\setminus\{0\}$ と仮定する。さらに
+\[
+ z=y+\mu\sigma^3\eta^3+O(\sigma^4),\qquad
+ Z_*(y)\equiv z_0(y)=\frac{y}{1-\mu y^2}\pmod{y^k},
+ \qquad \mu\ne0
+\]
+とする。このとき $D\ge 2(L+1+\deg J_0)+1$ である。
+同じ結論は、最後のグラフと展開の条件を
+\[
+ z=\mu\sigma^\beta\eta^\beta+O(\sigma^{\beta+1}),\qquad
+ Z_*(y)\equiv\mu y^\beta\pmod{y^k},\qquad
+ \mu\ne0,\quad \beta=1,2
+\]
+に替えても成り立つ。
+\end{lemma}
+\begin{proof}
+$x=c-b,\ v=d_0,\ r=m-3,\ q=m-2,\ n=m-1$ と置く。
+$x,v$ の初項はそれぞれ $\mu\sigma^{-r}\eta^3,\ \sigma^{-q}\eta^2$ で
+代数独立である。補助重みを
+\[
+         \operatorname{wt}(x)=r,\qquad
+         \operatorname{wt}(v)=r-1
+\]
+とする。次を満たす Laurent 多項式を構成する。
+\[
+   P=\mu v^2/x-x+P_1,\qquad P_1\in\C[x^{\pm1},v^{\pm1}],\qquad
+   \operatorname{wt}(P_1)\le r-1,\qquad d(b-P)\le-r .
+\]
+実際、$x_0=\sigma^{-m}(z_0-y),\ v_0=\sigma^{-m}yz_0$ とすると
+$b=\mu v_0^2/x_0-x_0$ が厳密に成り立つ。
+$x,v$ のそれぞれの初項を括り出すと、$0\le i<n+r=2m-4$ に対し
+$\sigma^i$ の係数は Laurent 多項式で $\eta$ の最高指数は $i$ 以下であり、
+$i$ 次の冪の係数は $x_0,v_0$ でも同じである。
+これは係数の次数の仮定と、$z$ では $3+i<k$ まで
+対角部分が指定され、$v$ の $1/a$ の項も影響しないことによる。
+この性質は積と逆数で保たれる。
+従って $b-\mu v^2/x+x$ の $\sigma^{-\ell}$ の係数で $-r<\ell\le n$ とすると、
+$\eta$ の各指数は $m-\ell$ 未満であり、共変性より $-\ell-mj$（$j\ge0$）である。
+これらを $\ell$ の大きい方から順に消すには、
+\[
+                         x^{-\ell-qj}v^{\ell+rj}
+\]
+の定数倍を $P_1$ に加えればよい。
+実際、この項の初項は所望の $\sigma^{-\ell}\eta^{-\ell-mj}$ の定数倍で、
+後続項でも上の指数条件は保たれる。その補助重みは
+$-\ell-2rj\le r-1$ である。
+
+$Y=\eta^m$ と規格化し、$s=\operatorname{in}(f),\ R=J_0(Y)Q/s$ と置くと、
+初項でも同じ記号を使って $x=\mu YR^r,\ v=YR^q$ となる。
+命題\ref{prop:odd-cubic-ratio}の証明と同じ体積形式の計算から、
+$x,v$ を固定する $\partial_b$ は増分が $r$ で最高部は $c_0x\partial_Z$、
+$c_0\ne0$ である。実際、$d\log R\wedge d\log Y\wedge dZ$ は
+$-d\log s\wedge d\log Y\wedge dZ$ に等しい。
+$U=b-P$ とすれば $\partial_b U=1$ より $d(U)=-r$ で
+\[
+       \operatorname{in}(U)=x^{-1}(c_0^{-1}Z+g(Y)),\qquad g\in\C(Y)
+\]
+となる。従って $x,v,\operatorname{in}(U)$ は代数独立である。
+
+$U$ とその初項に補助重み $r-1$ を与える。
+$b=U+P$ には重み $r$ の項 $-x$ が現れるが、
+$c=b+x=U+\mu v^2/x+P_1$ には現れない。従って
+\[
+ \operatorname{wt}(b)\le r,\qquad \operatorname{wt}(c)\le r-1,\qquad
+ \operatorname{wt}(a)=\operatorname{wt}\big((1+bc)/v\big)\le r .
+\]
+初項の代数独立性から、$s$ はこの表示の最高 $d$ 次の項を取って得られる。
+標準次数 $D$ により $\operatorname{wt}(s)\le rD$ である。
+ところが $R\doteq v/x,\ Y\doteq x^q/v^r$ なので
+$\operatorname{wt}(R)=-1,\ \operatorname{wt}(Y)=2r$ となる。
+$x\operatorname{in}(U)$ の重みは $2r-1$ であるから、
+$Z/Y$ の重みが正ならば $g(Y)/Y$ に由来し、$2r$ の正の整数倍である。
+従って $p(Z/Y)-Y$ の重みは少なくとも $2r$ である。
+ゆえに
+\[
+ \operatorname{wt}(s)=\operatorname{wt}\big(J_0(Y)Y^L(p(Z/Y)-Y)/R\big)
+          \ge 2r(L+1+\deg J_0)+1
+\]
+となる。$r\ge1$ なので主張を得る。
+
+後者の条件では $x=d_0,\ v=c,\ r=m-\beta-1,\ q=r+1$ と取り直す。
+$x,v$ の初項は $\mu\sigma^{-r}\eta^{\beta+1},\ \mu\sigma^{-q}\eta^\beta$ である。
+$z_0=\mu y^\beta$ に対し $x_0=\sigma^{-m}yz_0,\ v_0=\sigma^{-m}z_0$ とすると
+$b=\mu^{-1}v_0^\beta/x_0^{\beta-1}$ である。
+今度は $\beta+i<k$、すなわち $i<n+q$ で同じ係数の評価が使える。
+$-q<\ell\le n$ に対し、先と同じ単項式 $x^{-\ell-qj}v^{\ell+rj}$ の
+初項は $\sigma^{-\ell}\eta^{-\ell-mj}$ の定数倍で、補助重みは
+$-\ell-2rj\le r$ である。
+従って $P=\mu^{-1}v^\beta/x^{\beta-1}+P_1$ を補助重み $r$ 以下で選び、
+$U=b-P$ を $d(U)\le-q$ とできる。
+体積形式は $x^{-1}dx\wedge dv\wedge db$ の定数倍なので
+$\partial_b$ の最高部は $c_0v\partial_Z$ となる。
+よって $d(U)=-q,\ \operatorname{in}(U)=v^{-1}(c_0^{-1}Z+g(Y))$ である。
+$U$ の補助重みを $r$ とすれば $a=(1+bv)/x$ も重み $r$ 以下である。
+$R\doteq v/x,\ Y\doteq x^q/v^r$ は変わらず、$v\operatorname{in}(U)$ の重みも
+$2r-1$ だから同じ結論を得る。
+\end{proof}
+
+\begin{theorem}\label{th:twice-length}
+$L=\deg p=M-1\ge3$ とする。$B_p\simeq G$ ならば、任意の同型で例外面の方程式の標準次数は
+\[
+                          D\ge 2L+2=2M
+\]
+を満たす。
+\end{theorem}
+\begin{proof}
+定理\ref{th:strict-twice-row}により $D=2L+1$ を除けばよい。
+定理\ref{th:odd-final-poles}と命題\ref{prop:odd-fixed-row}により
+$4\le m\le8,\ \beta=1$ である。命題\ref{prop:odd-leading}と
+定理\ref{th:odd-sign}の結論を用いる。
+
+\smallskip\noindent\textbf{接触の大きい成分。}
+定理\ref{th:contact-component}により、双次数の和を $e$ として
+接触 $w>me/2$ の成分 $C_0$ があり、$e\le3$ である。
+ここで $m=4$ でも同じ結論が成り立つ。実際、同定理の種数評価で
+$w\ge 2e+1$ なら
+\[
+ 0\ge w^2/7-w-(e-2)^2/2\ge(e^2+8e-40)/14
+\]
+なので $e\le3$ となる。いずれの母線も接触は高々一である。
+双次数 $(1,1)$ の場合には定理\ref{th:odd-final-poles}と同様に定数行列の操作で
+$Z_*(y)\equiv y\bmod y^{m+1}$ とできる。
+$c-b$ は極を持つので $z-y$ は $m$ 次未満に非零の項を持つが、
+その最初の係数は命題\ref{prop:odd-fixed-row}により多項式である。
+従って共変性と次数評価から対角部分に現れるはずであり、矛盾する。
+
+よって $e=3$ で、両射影が原点で不分岐である。必要なら転置して
+双次数を $(2,1)$ とする。この操作では $z/\sigma$ を新しい独立変数にする。
+実際、$\eta$ を順に解く際に $\sigma^i$ の係数が Laurent 多項式で
+最高指数が $i+1$ 以下という条件は保たれ、最大指数の部分は対角部分だけで決まる。
+従って対角部分は逆函数となり、接触の位数は保存される。
+
+$w=k$ を示す。$m=4$ なら $6<w\le7$ である。$m\ge5$ では
+$F=(L-j)C_0+T$ と因子で書く。$T$ の双次数は $(2j+1,L+j+1)$、
+$C_0\cdot T=2L+4j+3$ である。
+$T$ の最初の $w$ 点での重複度の和はこの交点数以下で、
+それ以後の各重複度は $2j+1$ 以下である。
+実際、第二射影の原点でのファイバーを $T$ から全て除いても二点目以後の
+重複度は変わらず、残りの第一点での重複度はこのファイバーとの交点数以下である。
+従って $d_*=k-w$ とすると式\eqref{eq:contact-high}から
+\[
+ \begin{aligned}
+ kL+L+m+1 &\le (L-j)(k-d_*)+2L+4j+3+d_*(2j+1),\\
+ (d_*-1)L+m-2-d_*+(k-4-3d_*)j &\le0 .
+ \end{aligned}
+\]
+$5\le m\le8,\ w>3m/2$ より $d_*\le2$ で、$d_*=2$ なら $m\ge7$ だから
+$d_*>0$ は不可能である。
+
+\smallskip\noindent\textbf{二次のグラフへの規格化。}
+原点を保つ一次分数変換を両側で使い、$C_0$ を
+$z_0(y)=y/(1-\mu y^2),\ \mu\ne0$ のグラフとする。
+実際、分子のもう一つの零点を無限遠に移し、値の側の変換で一次係数を一、
+二次係数を零にする。行列の変換と階数一の式との差は $2m$ 次以後である。
+これらの座標変換では $a$ は剰余が非零定数の単元倍となり、
+$\eta$ の剰余も定数倍されるだけである。実際、左右から同じ $\operatorname{diag}(\lambda,\lambda^{-1})$ を掛ければ
+$y,z$ がともに $\lambda^{-2}$ 倍、$\eta^m$ が $\lambda^{2-2m}$ 倍されるので、
+グラフの形を保って $Y=\eta^m$ とできる。
+新しい座標にも命題\ref{prop:odd-leading}、定理\ref{th:odd-sign}と
+命題\ref{prop:odd-fixed-row}を適用する。
+$w=k$ より $Z_*(y)\equiv z_0(y)\bmod y^k$ である。
+$z-y$ の最初の係数は多項式であり、共変性からこれは三次の $\mu\eta^3$ である。
+従って補題\ref{lem:odd-graph-weight}が適用でき、$D=2L+1$ に反する。
+\end{proof}
+
+\begin{corollary}\label{cor:even-diagonal}
+$B_p\simeq G,\ L\ge3,\ D=2L+2$ とし、式\eqref{eq:contact-disc}で
+$m\ge5,\ h=1$、各 $\psi_i$ は Laurent 多項式で $\deg_\infty\psi_i\le i$、
+$Y=\eta^m,\ H=\eta J_0(Y)Q,\ 0\ne J_0\in\C[Y]$ と仮定する。
+このとき定理\ref{th:contact-component}の成分は双次数 $(1,1)$ であり、
+その接触は $m<w<2m-1$ である。
+\end{corollary}
+\begin{proof}
+まず $\beta=\nu(z)$ で展開を切り、$z=\sigma^\beta w'$ とする。
+$\psi_\beta$ の既約分子・分母の次数はそれぞれ二以下である。
+実際、最低次の係数の $\eta$ 次数は $D$ 以下で、
+原始一次式の $L$ 乗がこれを割り、$D<3L$ である。
+$d_0=\sigma^{-m}yz+\sigma^m$ が極を持つので $\beta<m-1$ である。共変性から $\psi_\beta$ は
+$\eta,\eta^2,\eta^{-2}$ のいずれかの定数倍である。
+最後は定理\ref{th:contact-component}の証明と同じ列操作で
+定理\ref{th:two-simple-poles}に反する。
+従って両母線との接触は二以下である。
+補題\ref{lem:contact-growth}から式\eqref{eq:contact-high}を得て、
+定理\ref{th:contact-component}を使える。
+
+双次数の和が三なら $w=k$ である。実際、双次数を $(2,1)$ とし、
+$F=(L+1-j)C_0+T$ とする。前定理と同じく、最初の $w$ 点での
+$T$ の重複度の和は $2(L+1)+4j$ 以下、以後は各 $2j$ 以下である。
+第二射影のファイバーが接する場合にも第三点以後の重複度はこれを除いても変わらない。
+$d_*=k-w$ とすれば
+\[
+                (d_*-1)(L+1)+1+(k-4-3d_*)j\le0 .
+\]
+$w>3m/2$ より $k-4-3d_*>0$ で、$d_*>0$ は不可能である。
+
+前定理と同じく座標を規格化する。転置が必要なのは $\beta=1$ の場合に限る。
+これらの変換は、各 $\sigma^i$ の係数の指数上界を保ち、$H$ の式は非零定数倍を除いて
+変わらない。実際、分母の定数項は非零で、変換後の $y/\sigma$ から元の $\eta$ を
+解くときにも、一次の係数が非零定数である。対角部分では一次分数変換が作用する。
+$\beta=2$ ならグラフは $z_0=\mu y^2$ にできる。
+分母 $1+b_1 y+b_2 y^2$ を値の側の変換で $(1+b_1y/2)^2$ としてから
+$y/(1+b_1y/2)$ を新しい変数に取ればよい。
+補題\ref{lem:odd-graph-weight}の後半に矛盾する。
+
+$\beta=1$ で双次数の和が三なら $z_0=y/(1-\mu y^2)$ とする。
+$z-y$ に二次の項があるか、三次の項が $\mu\sigma^3\eta^3$ と異なると仮定する。
+最初の項の指数を $j'=2,3$、$t=m-j'$ と置き、
+命題\ref{prop:odd-fixed-row}と同じように $c-b=\sigma^{-t}w'$ として
+最高部を $\sigma^{-W}P(\eta,w')$ と書く。
+選んだ根の重複度を $b_*\ge L$ とし、既約分母の次数を $b'$ とすると、
+共変性から $b'\ge t$ である。
+$w'$ に関する最高係数は $\eta^{b'b_*}$ で割れる。
+各単項式で $\eta$ の指数は重みの $2/(m-2)$ 倍以下であり、
+指数と重みの和は $mD$ 以下だから
+\[
+       W\ge tb_*+(m-2)b'b_*/2,\qquad
+       W+b'b_*+(m-t)b_*\le mD .
+\]
+第二式では $w'$ の因子一つごとに和の上界が $m-t$ だけ下がる。
+$j'=2$ なら $W\ge m(m-2)b_*/2$ である。
+$b_*>L$ なら第二式から $W\le mb_*$ で矛盾し、
+$b_*=L$ なら $W=(2m-3)L-1$ でやはり矛盾する。
+$j'=3$ なら既約分子の次数が $3+b'\ge m$ なので $\deg_\eta P\ge mb_*$ となる。
+しかし $\deg_\eta P\le 2D$ なので $b_*>L$ は不可能であり、
+$b_*=L$ でも $W=(2m-4)L-1$ より $\deg_\eta P<4L$ となる。
+ここで重複度が $L$ のときの $W$ の式はいずれも
+$W=L(k-j')-1$ という Taylor 項の比較である。
+従って補題\ref{lem:odd-graph-weight}の前半が適用でき、矛盾を得る。
+
+残る $(1,1)$ では $z_0=y$ とし、$w=k$ ならば同補題の後半に反する。
+\end{proof}
+
+\begin{theorem}\label{th:even-diagonal}
+系\ref{cor:even-diagonal}の仮定を全て満たす同型は存在しない。
+すなわち、$m\ge5,\ h=1$ の共変な一円板で、中心の係数が
+$\deg_\infty\psi_i\le i$ を満たす Laurent 多項式であり、
+$Y=\eta^m,\ H=\eta J_0(Y)Q,\ 0\ne J_0\in\C[Y]$ と規格化できれば
+$D\ge2L+3$ である。
+\end{theorem}
+\begin{proof}
+定理\ref{th:twice-length}と系\ref{cor:even-diagonal}により、
+$D=2L+2$ でグラフを $z=y$ とし、対角部分が初めてずれる位置を
+$w=m+a_*$、$1\le a_*\le m-2$ としてよい。
+$l=m-1,\ q=m-2,\ v=d_0,\ R=J_0(Y)Q/s$ と置く。
+命題\ref{prop:odd-fixed-row}と同様に $c=YR^l,\ v=YR^q$ が初項で成り立ち、
+式\eqref{eq:odd-second-J}の右辺では $A+BY$ を $J_0(Y)$ に替える。
+
+\smallskip\noindent\textbf{対角部分までの近似。}
+$T_0=b-c$ として、$T=T_0-P_0(c,v)$ の極を
+Laurent 多項式により $d(T)=-a_*$ に至るまで下げる。
+この段階では $c$ の負冪も許す。
+実際、補題\ref{lem:odd-graph-weight}と同じく、
+$u=d(T)>-a_*$ なら $\sigma^{-u}$ の係数の $\eta$ の指数は
+$-u-mj,\ j\ge0$ の形である。対応する補正項は定数倍を除いて
+\begin{equation}\label{eq:even-lift}
+                 Y^{-j}R^u=c^{u+qj}v^{-u-lj}
+\end{equation}
+である。これらの補正は対角部分を変えない。
+すなわち、$c,v$ から初項を括り出した後の $\sigma^i$ の係数で
+$\eta$ の指数は $i$ 以下なので、補正項の後続項も対角部分より真に低い。
+従って $u=-a_*$ での初項には
+\[
+             \lambda YR^{-a_*}=\lambda c^{-q-a_*}v^{l+a_*},\qquad
+             \lambda\ne0
+\]
+が現れ、それ以外は式\eqref{eq:even-lift}の形となる。
+
+\smallskip\noindent\textbf{初めの重複度。}
+$t=d(T_0)$ は $1\le t\le m-2$ を満たす。
+$a=\sigma^{-m},\ b=\sigma^{-l}\eta,\ T_0=\sigma^{-t}w'$ とし、
+$f$ の最高部を $\sigma^{-W}P(\eta,w')$ とする。
+選んだ根の重複度を $b_*\ge L$、$K=\deg_{w'}P$ とする。
+$t>0$ なので既約分母の次数 $b'$ は $t$ 以上である。
+$b_*=L$ なら $W=L(l+t)-1$ であり、$T_0$ の初項は式\eqref{eq:even-lift}より
+$\mathcal A=\C[c,v^{\pm1}]$ に属する。そこでこの初項を引くと
+命題\ref{prop:odd-fixed-row}の逐次近似が $\epsilon=0$ で使える。
+$J_0$ が重根を持っていても、各段階の初項は既に Laurent 多項式だから
+$c$ の位数だけを見ればよい。$u=-a_*$ の初項に $c$ の負冪が現れることと矛盾する。
+
+$b_*>L$ とする。前の系と同じ最高係数の評価と Taylor 展開から
+\begin{align}
+ W &\ge tK+qb'b_*/2,\qquad W+b'b_*+(m-t)K\le mD,\label{eq:even-W}\\
+ W &>L(l+t)-1 .\notag
+\end{align}
+最後の不等式は、最初の根で $L$ 次 Taylor 係数が零であり、
+最後の独立変数の $L$ 次係数が非零であることによる。
+特に $mL\le W\le m(D-b_*)$ である。
+$W>mL$ なら $b_*=M=L+1$ となる。この場合、式\eqref{eq:even-W}から
+$mtM/2\le W\le mM$ なので $t\le2$ である。
+$b'\equiv t\bmod m$ より $b'=t$ で、選んだ根は $\kappa\eta^{-t}$ である。
+
+\smallskip\noindent\textbf{初めて $c$ の負冪を要する位置。}
+この位置を $u=d(T)$ とする。式\eqref{eq:even-lift}から
+$-a_*\le u\le-1$ であり、この段階ではまだ $P_0\in\mathcal A$ である。
+$T$ に重み $u$ を与えると、真の値のまわりでの Taylor 展開の
+$L$ 次の重みは $V=L(l+u)-1$、より低次の重みは $V$ 未満である。
+$i>L$ の項の重みは $W-(t-u)i$ 以下である。
+したがって $W\le mL$ なら全て $V$ 未満であり、
+最高部が $J(T-\operatorname{in}(T))^L/L!$ となるので
+$c$ の負冪は現れ得ない。
+
+$W>mL$ とする。$T_0$ の初項を引いた直後の、重みをまだ $t$ に保った
+最高部で、$T^M$ 係数を $A_*$ とする。これは非零であり、
+その後の補正は重み $t$ 未満なので変わらない。
+従って $T$ の重みを $u$ にすると $M$ 次の項の重みは
+$W-(t-u)M$ で、それより高次の重みは真に小さい。
+これが $V$ 未満なら上と同じ矛盾を得る。
+
+$A_*$ の $c$ の位数は $L$ 以下であることを示す。
+$K=M$ のとき $P$ の最高係数は $\eta^{tM}$ で割れる。
+$A_*$ の各項 $c^i v^e$ は $i+2e\ge tM$ を満たすから
+\[
+                  mi\le 2(W-tM)-qtM\le (2-t)mM .
+\]
+$t=1$ のときも $W<mM$ である。
+実際、$\partial_b^M f$ の初項はこの段階で $M!A_*$ である。
+$T_0$ の初項を引いた後に重みが下がっているため高次の項は寄与しない。
+一方 $\partial_Z^M s=0$ なので $W-tM\le lM-2$ である。
+$K>M$ のときは $W\le mM-(m-t)(K-M)$ だから、$t=2$ では
+$W\le mL+2<(m+1)L$ となり不可能である。
+よって $t=1,\ K=M+1,\ W=mL+1$ である。
+$P$ を $(\eta w'-\kappa)^M$ で割った商は一次式なので、
+根における $M$ 次 Taylor 係数の $\eta$ の指数は $M-1$ 以上である。
+従って $mi\le 2(W-M)-q(M-1)=mL$ となる。
+
+いま $W-(t-u)M\ge V$ なら最高部の次数は $M$ で、
+$\operatorname{in}(T)$ を少なくとも $L$ 重の根に持つ。
+原始一次式の議論と $\ord_c A_*\le L$ から、分母は $c$ の一乗で
+重複度はちょうど $L$、従って $W-(t-u)M=V$ である。
+$t=2$ では $K=M$ かつ $\ord_c A_*\le0$ なので、
+$t=1$ である。式\eqref{eq:even-lift}と対角部分の指数から
+$u=-1,\ a_*>1$ が従い、重みの等式から $W=mL+1$ を得る。
+
+\smallskip\noindent\textbf{全次数による最後の比較。}
+改めて $u=-a_*$ まで補正する。$W=mL+1$ かつ $u<-1$ なので
+$i>L$ の項は全て $V$ 未満となり、最高部は
+$J(T-\operatorname{in}(T))^L/L!$ である。
+ここで $c,v$ の全次数（負の指数は符号込み）を見る。
+最高部の定数項のうち全次数が最大の項は、$d'=\deg J_0$ として
+\[
+     \mathrm{const}\cdot c^{L-1}vY^{d'}(YR^{-a_*})^L .
+\]
+全次数は $2L+d'$ で、$c=0$ での極の位数は
+$L(q+a_*-1)+1+qd'$ である。
+
+一方、この項は $f$ に $b=c+P_0,\ a=(1+bc)/v$ を代入して得る。
+$P_0$ の各項の全次数は零以下で、$c=0$ での極は高々 $a_*-1$ 位である。
+$P_0$ を一回使うごとに全次数の上界は一だけ下がり、
+それ以外の因子には $c$ の負冪がない。$D=2L+2$ だから
+全次数 $2L$ 以上の項には $P_0$ が高々二回しか使えず、
+極の位数は $2(a_*-1)$ 以下となる。これは先の位数に反する。
+\end{proof}

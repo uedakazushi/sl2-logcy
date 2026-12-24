@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.62（研究草稿）}
+\date{2026年12月24日\quad v0.63（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -362,6 +362,15 @@ $D=2L+1$ で固定する行の両成分の極は十位以下になる（定理\r
 最初の非定数項は必ず一位である（定理\ref{th:odd-unit-first}）。
 最高次曲線と一次分数変換の接触を調べることで、極の最大位数は
 $4\le m\le\min(8,L+2)$ に限られる（定理\ref{th:odd-final-poles}）。
+ここで第二行を固定して、第一行の成分を第二行の Laurent 多項式で近似する。
+一方の変数の負冪を使わずに近似できれば、例外面の初項がその変数の零点で
+極を持つことと矛盾する（命題\ref{prop:odd-fixed-row}）。
+残る場合には、最高次曲線の双次数 $(2,1)$ または $(1,2)$ の成分を使って
+別の二変数で近似を行う。補助重みの比較でこの場合も排除でき、
+結局 $B_p$ での下界は $D\ge 2M$ となる（定理\ref{th:twice-length}）。
+さらに $D=2M$ でも、$m\ge5,\ h=1$ の一円板で同じ係数の正則性と
+射影の形が保たれれば、接触が途中で止まる一次分数変換を調べて矛盾を得る
+（定理\ref{th:even-diagonal}）。この次数でこれらの仮定が自動的に成り立つかは未解決である。
 
 $Y_h$ では任意の標準次数 $D$ に対し、行列の一成分を固定した平面で
 例外面の方程式の等位曲線の種数を調べる。修正前の二次錐とその重み付き極限への
@@ -691,6 +700,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/odd-four}
 \input{sections/odd-tangent}
 \input{sections/odd-simple}
+\input{sections/odd-exact}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.62).
+"""Checks for the recognition section (sections 42 and 48, v0.63).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -24,6 +24,7 @@
 18. Graph components, mixed tangents and local ramification for pole order sixteen.
 19. Scaling identities for short orbits and the small pole pairs.
 20. Odd degree, quartic invariant, genus, auxiliary weights and repeated roots.
+21. Fixed second row, contact and the auxiliary weight for a quadratic graph.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -1596,7 +1597,52 @@ def check_odd_changes():
     print("Weights through m=10, quartic, quadratic root and shear coefficients verified.")
 
 
+def check_odd_exact():
+    m, j, L, t, k, e, h, r, y, mu, a = symbols("m j L t k e h r y mu a")
+    # K=L+k, k>=epsilon. The displayed deficit must be strictly positive.
+    W = L*(m-1+t)-1+e
+    deficit = m*L-2*(W-t*(L+k))+(m-2)*t*L
+    assert expand(deficit-((m-2)*(t-1)*L+2+2*(k*t-e))) == 0
+    assert expand((L-1)*(m-1)+(m-2)+(L+1)-m*L) == 0
+    assert expand(14*((2*h+1)**2/7-(2*h+1)-(h-2)**2/2)-(h**2+8*h-40)) == 0
+    for order in range(4, 9):
+        length = 2*order-1
+        for w in range(3*order//2+1, length):
+            gap = length-w
+            assert gap >= 1 and order-2-gap > 0
+            assert length-4-3*gap >= 0
+    z0 = y/(1-mu*y**2)
+    X0, V0 = a*(z0-y), a*y*z0
+    assert cancel(mu*V0**2/X0-X0-a*y) == 0
+    # d, exponent of eta, auxiliary weight of each correction.
+    i1, i2 = -h-(r+1)*j, h+r*j
+    assert expand(r*i1+(r+1)*i2-h) == 0
+    assert expand(3*i1+2*i2+h+(r+3)*j) == 0
+    assert expand(r*i1+(r-1)*i2+h+2*r*j) == 0
+    assert expand(r*(r+1)-(r-1)*r-2*r) == 0
+    # Both normalized graphs and the critical multiplicity M in the even case.
+    for beta in (1, 2):
+        assert expand((beta+1)*i1+beta*i2+h+(r+1+beta)*j) == 0
+        z0 = mu*y**beta
+        assert cancel((a*z0)**beta/(mu*(a*y*z0)**(beta-1))-a*y) == 0
+    M = L+1
+    assert expand(2*(m*L+1-M)-(m-2)*(M-1)-m*L) == 0
+    for m0 in range(5, 51):
+        for b in range(1, m0-1):
+            assert 3*(m0-2+b-1)+1 > 2*(b-1)
+            for L0 in range(3, 31):
+                V = L0*(m0-1-b)-1
+                assert m0*L0+1-(1+b)*(L0+1)-V == 1-b
+                for t0 in (1,2):
+                    for Kgap in (0,1,2):
+                        w_max = m0*(L0+1)-(m0-t0)*Kgap
+                        if w_max > m0*L0 and w_max >= L0*(m0-1+t0):
+                            assert Kgap == 0 or (t0 == 1 and Kgap == 1)
+    print("Fixed row, contact gaps, both graph identities and even weights verified.")
+
+
 if __name__ == "__main__":
+    check_odd_exact()
     check_odd_changes()
     check_odd_genera()
     check_negative_exponent()
