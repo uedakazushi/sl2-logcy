@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-24 / v0.68　研究草稿
+2026-12-24 / v0.69　研究草稿
 
 [研究方針](00_research_plan.md)から再開する。[主原稿](papers/sl2-logcy.tex)と[研究ノート](01_research_notes.md)をこのリポジトリの main で管理する。
 
@@ -10,6 +10,8 @@
 
 - **[定理31.17で $E_6,E_7,E_8$ 型を排除した](papers/sections/exceptional-exclusion.tex)。** [両端での対数変形](papers/sections/exceptional-deformation.tex)と[有限非零値での接触次数](papers/sections/exceptional-contact.tex)により、根の周期の零と極の比較から良い還元に帰着する。零ファイバーの付値と体積形式から矛盾を得る。従って一般点上に分裂二次元トーラスが入らない輪型は $D_4$ 型だけである（定理1.6）。
 - **[系40.15で $D$ 型を全て分類した](papers/sections/collision-five.tex)。** [定理40.10](papers/sections/collision-gram.tex)で階数六以上、定理40.14で階数五を除き、[定理27.1](papers/sections/quartic.tex)の $D_4$ 型の五次元族に帰着した。同型は周囲に延長する。
+- **[定理48.288](papers/sections/minimal-exchange.tex)** で (P) の両模型について、周囲が $G$ と同型なら修正前の環の標準三次の函数は値のアフィン変換を除き高々一つで、二次曲面への制限は $P(Y)$ 型に限る。残るのは直線型の三次と最小次数四以上であり、(P) は未解決。
+- 証明の入口は[中心との交点と負指数](papers/sections/minimal-centre.tex)、[巡回被覆と三次の一意性](papers/sections/minimal-cyclic.tex)、[極の不等式](papers/sections/minimal-log.tex)、[無限遠の点とモノドロミー](papers/sections/minimal-point.tex)。三次は行列成分の標準次数を指す。
 - **[定理48.265](papers/sections/minimal-sections.tex)・[定理48.268](papers/sections/minimal-fibres.tex)** は (P) の未決二模型に共通する。周囲が $G$ と同型なら、修正前の最小標準次数とその一つ上、または最小軌道次数の函数の二次曲面への制限は三形に限られ、修正前の滑らかな切断の二次コホモロジーは因子類で生成される。無条件の非同型判定は未了である。
 - [第15節](papers/sections/positive.tex)・[第16節](papers/sections/holes.tex)で、アフィン化との差は互いに交わらない滑らかなアフィン直線に限られ、差を持ち得るのは $A$ 型だけと示す。
 - [第17節](papers/sections/reducible.tex)で可約ファイバーがある全ての場合を扱う。二つなら可約値の比を反転で割ったものが完全不変量。一つなら平面内の $\mathbb C^*$ の埋め込みを用いて厳密性・同型・追加で除ける直線を判定する。抽象データからの実現には周囲の三次元多様体 $G_F$ が $G$ と同型という条件が残る。
@@ -44,7 +46,7 @@
 - [命題48.129](papers/sections/equal-row.tex)で $B_p$ の等号 $D=2L$（$L=M-1$）には、無限遠の中心が点、最大の極の位数 $m\ge4$、行比の展開の $m-1$ 次で最初の単純極、修正前の面で $(af^m)|_S$ が $YQ^m$ の定数倍、という条件を得た。[命題48.164–系48.166](papers/sections/equal-resultant.tex)で行・列の終結式の相反性と根の展開から、さらに $\beta=1$、$p$ に重根があり、$(2L-1)m\ge L^2+3L-1$ が必要となる。これらは下記の等号排除の途中の制約である。
 - [定理48.138・系48.139–140](papers/sections/orbit-product.tex)で、両模型の任意の同型について、一行を固定する標準加法群の軌道上で一次以下の非定数函数は全て修正前の面で極を持つと示した。列でも成立し、係数と例外面の方程式に次数制限はない。[命題48.130・系48.131・命題48.132](papers/sections/row-surface.tex)の一般ファイバーの降下を、[補題48.134–命題48.136](papers/sections/orbit-linear.tex)の傾きの簡約、二つの円錐の比較と、命題48.137の平面曲線の重複度の比較で拡張した。修正前の非定数函数の軌道次数は二以上で、最高係数の重みにも上界がある。軌道次数二なら全てのファイバーが整となり、判別式の鉛筆の有限の各元は行の函数体で非平方である。
 - [定理48.153・48.163](papers/sections/quadratic-bound.tex)で、修正前の函数 $g$ が軌道上二次なら、$F=\delta^2g$ と $H=(\delta g)^2-2Fg$ の一方は簡約した行の大きい側の座標について三次以上となる。等しい極は[射影平面上の束](papers/sections/quadratic-plane.tex)と[初項の重複度](papers/sections/quadratic-low.tex)で除かれる。[補題48.141–143](papers/sections/quadratic-orbit.tex)の重みと直線の分離、[判別式の一次の場合](papers/sections/quadratic-pencil.tex)、[二つの座標の積](papers/sections/quadratic-split.tex)、[モニックな場合](papers/sections/quadratic-monic.tex)、[行と列の併用](papers/sections/quadratic-normal.tex)、[二次形式と分岐](papers/sections/quadratic-form.tex)、[平方の場合](papers/sections/quadratic-square.tex)に証明を分けた。
-- [定理48.179](papers/sections/cubic-orbit.tex)で、両模型のいずれかが $G$ と同型なら、任意の行列座標で一行または一列を固定する標準加法群作用について $R\cap\ker\delta^3=\mathbb C$ と示した。[重み付き射影平面と最高係数の根](papers/sections/cubic-weighted.tex)、[三根での評価の次元](papers/sections/cubic-evaluation.tex)、[三次曲面と二重被覆](papers/sections/cubic-surfaces.tex)、[二次曲線上の中心と四次被覆](papers/sections/cubic-centers.tex)を用いる。系48.180で $R$ の標準次数三以下の部分は定数を除いて三次元以下、軌道次数三から五の函数のファイバーは例外面全体を含む値を除き整である。同型の存在自体は未決定。
+- [定理48.179](papers/sections/cubic-orbit.tex)で、両模型のいずれかが $G$ と同型なら、任意の行列座標で一行または一列を固定する標準加法群作用について $R\cap\ker\delta^3=\mathbb C$ と示した。[重み付き射影平面と最高係数の根](papers/sections/cubic-weighted.tex)、[三根での評価の次元](papers/sections/cubic-evaluation.tex)、[三次曲面と二重被覆](papers/sections/cubic-surfaces.tex)、[二次曲線上の中心と四次被覆](papers/sections/cubic-centers.tex)を用いる。系48.180の三次元以下という評価を定理48.277で一次元以下に強めた。系48.180により軌道次数三から五の函数のファイバーは例外面全体を含む値を除き整である。同型の存在自体は未決定。
 - [命題48.181](papers/sections/equal-cubic.tex)で、$B_p$ の等号 $D=2L$ なら $m\ge5$ であり、行比を規格化して二次の項を除くと必ず三次の項が残る。二つの展開で係数の指数の両端を評価し、一次の排除を使う。
 - [補題48.182–定理48.184](papers/sections/equal-contact.tex)で、$p$ の重根の有無によらず等号を排除した。$B_p\simeq G$ ならすべての同型で例外面の方程式の標準次数は $D\ge2L+1=2M-1$。双次数 $(2L,2L)$ の曲線の種数と無限近点での交点数で $L\ge2m-4$ を得る。留数形式が最後の例外曲線上でさらに一つの交点を強制し、系48.166と矛盾する。
 - [定理48.185・補題48.186–187](papers/sections/simple-row.tex)で、両模型とも、どの行列座標でも同じ行や列の両成分がともに単純な極を持つことを排除。標準次数には上限を置かない。例外面上の直線族の交点で持ち上げの差を計算し、複比から軌道上一次の函数を作る。
@@ -124,10 +126,10 @@ python3 scripts/check_affine_ends.py
 
 [命題48.261](papers/sections/cartier-degree.tex)の検算は同じスクリプトの check_cartier で行う。$3\le L\le10,\ 1\le n\le5,\ a\le4Ln$ で $a\ge L+1,\ 0\le b\le2a-(L+2)n$ を満たす241,608組を有理数で検査する。標数1009と2017では端点を含む計12例で多項式を直接掛け、非零係数の間隔と補う単項式を調べる。
 
-同じスクリプトの check_minimal_and_rank で命題48.264の重み20,964組、定理48.265の辺の指数と標数1009の逆多項式の係数、定理40.10の多項式の符号と階数六の最後の二組を検算する。対数 BMY の適用、整数係数の特殊化、Hodge 型の議論はこの計算の対象外である。
+同じスクリプトの check_minimal_log で定理48.278の二つの Cartier 係数と有限体上の点数を六標数、計60例で比較する。check_minimal_and_rank で命題48.264の重み20,964組、定理48.265の辺の指数と標数1009の逆多項式の係数、定理40.10の多項式の符号と階数六の最後の二組を検算する。対数 BMY の適用、整数係数の特殊化、Hodge 型の議論はこの計算の対象外である。
 
 check_five は第40節の階数五の数値候補、二種類の重みの式、$e=7,9,11$ で分母100以下の傾き、および四つの方向での Gram 行列の平方完成を検査する。一般の不等式と等号の排除の証明は[本文](papers/sections/collision-five.tex)にある。
 
 [例外型の付値の検算](scripts/check_etype_width.py)は Python 3 と SymPy を用い、系31.3の放物部分図形、各鎖の判別群の生成元と基本重みの整数係数を走査する。命題31.7の下界表と第一列の等号、注意31.14で使う三つの最大位数と逆行列の行ごとの評価を確認する。さらに単純鏡映で全根を列挙し、次数の比較に使う正根数・二次形式の恒等式・最小重みの寄与を照合する。対数変形・正規性・周期の接触次数はこの計算では検証していない。
 
-v0.68 では16本の検算を実行した。LuaLaTeX と BibTeX で546頁の PDF と SyncTeX を生成し、最終ログに未定義の参照・引用はなく、SyncTeX の圧縮データも検査した。検証環境では TeX Live の形式ファイルとキャッシュの場所を一時指定した。VS Code の画面操作、全証明の独立査読・形式検証、新規性の確定は未実施。
+v0.69 では16本の検算を実行した。LuaLaTeX と BibTeX で562頁の PDF と SyncTeX を生成した。最終ログに未定義の参照・引用はなく、SyncTeX の圧縮データを検査した。検証環境では TeX Live の形式ファイルとキャッシュの場所を一時指定した。VS Code の画面操作、全証明の独立査読・形式検証、新規性の確定は未実施。

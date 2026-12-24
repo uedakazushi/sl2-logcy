@@ -1,0 +1,381 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{標準三次と曲線中心}
+\begin{lemma}\label{lem:cubic-curve-place}
+$\deg_G H=3$ で $H|_S$ が定理\ref{th:minimal-quadric-normal}の
+第二の場合なら、$\ord_S$ の $\overline G$ 上の中心は一点である。
+\end{lemma}
+\begin{proof}
+中心が曲線なら最高部はそこで消える。母線はないので
+定理\ref{th:quadric-curve-center}、\ref{th:cone-curve}より双次数 $(1,1)$ である。
+同定理のように二つの射影を合わせて $b=c$ をその式とし、
+$r=1/a,\ y=b/a,\ z=(c-b)/a$ と置く。
+$\nu=\ord_S,\ m=\nu r$ とすると定理\ref{th:conic-two}より $m\ge3$ で、
+$n=m-\nu z$ は $m$ の真の正約数である。
+
+$y$ の剰余と $H|_S$ は代数独立である。実際、第一行を固定する加法群の
+最高部は $\operatorname{in}a,\operatorname{in}b$ を殺すので、その比を殺す。
+もし従属なら $H|_S$ も殺す。しかし次数環の加法群の一般軌道の $S$ への射影は
+非定数である。これは定理\ref{th:quadric-moving-lnd}の証明と同じく、
+射影が一定なら一般の軌道が $\Gm$ に入ることによる
+（二次錐でも補題\ref{lem:cubic-graded}で $F\ne0$ 上を見ればよい）。
+$H|_S$ の一般ファイバーも $\Gm$ であり、$\A^1$ からの非定数射はない。
+
+一般の切断上で $C$ はこの曲線を支配し、$r$ の位数は $m$ である。
+従って射影公式で最高部はこの曲線を少なくとも $m$ 重に含む。
+ゆえに $m=3,\ n=1,\ \nu z=2$ で、$\Phi=r^3(H-\tau)$ は
+定数倍を調整すれば $z^3+rF_2(y,z)+r^2 F_1(y,z)+O(r^3)$ となる。
+$\nu\Phi=9$ より $F_2$ は $z^2$ で割れる。実際、その定数項と一次項は
+それぞれ位数三と五で他の項と相殺しない。よって $\nu\Phi_z\ge4$ である。
+ところが $d\Phi\wedge dr\wedge dy=r^3 dH\wedge dr\wedge dy$ の位数は
+剰余の独立性により $3m+m-1$、$dz\wedge dr\wedge dy$ の位数は
+$3m-1$ だから $\nu\Phi_z=m$ となり矛盾する。
+\end{proof}
+\subsection{標準三次の切断と点中心での微分}
+\begin{proposition}\label{prop:cubic-at-point}
+$\deg_G H=3$ とし、$S$ に沿う付値 $\nu=\ord_S$ の $\overline G$ 上での中心が
+一点 $p$ であるとする。系\ref{cor:cyclic-cubic}の無限遠の曲線を $D$ とする。
+行列成分の最大の極の位数を $m$ とすると、次の制限がある。
+\begin{enumerate}
+\item $D$ の $p$ での重複度は二または三で、接線は一つであり母線ではない。
+$p$ を $a$ だけが非零の点に移し、行列を
+$\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ と書くと
+$\nu(b/a)=\nu(c/a)=\alpha$、$m>2\alpha$ である。
+\item 二重点なら $A_8$ に限られ、
+$3<m/\alpha\le 7/2$ である。
+\item 三重点なら、三本の双次数 $(1,1)$ の曲線の和（重複を許す）か、
+既約で、適当な解析座標で最低項が重み $(3,5)$ の $u^3+\kappa y^5$、
+$\kappa\ne0$ の場合に限られる。後者では $2<m/\alpha\le7/3$ である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$\overline G$ 上で $r=1/a,\ x=b/a,\ z=c/a$ と置き、
+$\Phi=r^3(H-\tau)$ とする。行列成分の非零一次形式が全て極を持つことから
+$\nu x,\nu z>0$、$d/a=xz+r^2$ より $\nu x+\nu z<m$ である。
+任意の局所解析座標 $t_1,t_2,t_3$ について
+\[
+       \nu(\Phi_{t_i})\ge \nu(t_j)+\nu(t_k)\qquad(\{i,j,k\}=\{1,2,3\})
+\]
+である。実際、$dt_1\wedge dt_2\wedge dt_3$ は単元倍を除き
+$r^3\Omega$ なので位数 $3m-1$、$\nu\Phi=3m$ であり、
+$d\Phi\wedge dt_j\wedge dt_k$ で微分による位数の低下は全体で高々一である。
+解析座標での計算は形式冪級数を任意の高い位数で打ち切って行える。
+特に $\Phi$ の一次項は零で、二次部の階数は高々一である。
+実際、二次部の階数が二以上なら平方完成で $\Phi=t_1^2+t_2^2+g(t_3)$ とでき、
+上式を $i=1,2$ について足して矛盾する。
+
+$F=\Phi|_{r=0}$ とする。$\nu x=\alpha<\nu z=\beta$ と仮定する。
+母線を含まないので $F$ の $x$ だけの項に次数三以下のものがある。
+重み $(\alpha,\beta)$ の最低部の重みは $3\alpha$ 以下で、
+$r$ を含む項の位数は全て $3\alpha$ を超える。
+上の微分評価よりこの最低部と両偏微分が $x,z$ の初項で全て消える。
+しかし、重み $3\alpha$ 以下で現れ得るのは
+$x^2,x^3,xz,z^2$ だけで、同じ重みのものを集めても
+トーラス上に重根を持たない。よって転置も使えば $\alpha=\beta$ である。
+同様に $F$ の通常の最低部は二次または三次で、
+両初項の比に対応する重根を持つ。
+系\ref{cor:cyclic-cubic}の成分と接触の記述から、三次であっても接線は一つである。
+定数行列の作用で接線を $z=x$ とし、$y=(x+z)/2,\ u=z-x$ とする。
+
+\smallskip\noindent\textbf{二重点。}
+$u$ について平方完成し、$\Phi=v^2+g(y,r)$ とする。
+$u$ は $v=0$ 上で $u=\varphi(y,r)$ と書け、
+$u-\varphi(y,r)$ は $v$ の単元倍である。先の不等式から
+\[
+ \nu v\ge m+\alpha,\qquad
+ \nu g\ge2m+2\alpha,\qquad
+ \nu g_y\ge2m+\alpha,\qquad
+ \nu g_r\ge m+2\alpha .
+\]
+$\varphi(y,0)=\delta y^2+O(y^3)$ とすると、
+$u-\delta(d/a)=u-\delta(y^2-u^2/4+r^2)$ の位数は $\min(3\alpha,m)$ 以上である。
+実際、まず $\nu u\ge2\alpha$ を得る。一次形式 $c-b-\delta d$ は極を持つから
+$m>3\alpha$ である。
+
+$g(y,0)$ が恒等的に零なら $D$ は重複する $(1,1)$ 曲線を含み、
+その局所方程式は $u-\delta(d/a)=0$（$r=0$）の形である。
+この枝が $\varphi(y,0)$ に一致するので、今度は
+$\nu(u-\delta d/a)\ge m$ となり矛盾する。
+従って $n=\ord_y g(y,0)$ は系\ref{cor:cyclic-cubic}により $3,7,8,9$ のいずれかである。
+$s=m/\alpha$ とし、$g$ に重み $(1,s)$ を与える。
+$n<2s+2$ なら最低部と両偏微分がトーラス上で同時に消える。
+重み $2s+2$ 未満の項は $r$ について二次以下なので、最低部は
+\[
+         c_0 y^\ell(r+c_1y^s)^2,\qquad
+         \ell=0,1,\quad c_0 c_1\ne0,\quad s\in\Z,\quad n=2s+\ell
+\]
+に限る。$\ell=0$ は $\Phi$ の二次部の階数が二以上となり不可能である。
+従って $s>3$ より $n=9,\ s=4$ である。
+ところがこの場合、$g_r(y,y^4w)/y^5$ は $y=0$ で $2c_0(w+c_1)$ となる。
+陰函数定理から $R(y)=-c_1y^4+O(y^5)$ で $g_r(y,R(y))=0$ となるものが取れる。
+$t=r-R(y)$ とすると $\nu t\ge4\alpha$ かつ
+$g_t=t(2c_0 y+O(y^2,t))$ である。座標 $v,y,t$ で再び微分評価を使えば
+\[
+        \nu v\ge\alpha+\nu t,\qquad
+        \alpha+\nu t=\nu g_t\ge\alpha+\nu v
+\]
+となって矛盾する。よって $n\ge2s+2$ であり $n=9,\ s\le7/2$ を得る。
+
+\smallskip\noindent\textbf{三重点。}
+$D$ が既約の場合を調べる。一枝で $\delta$ 不変量が四以下なので
+$u^3$ の係数を一とすると、$F$ の純粋な $y$ の最低次数 $n$ は四または五である。
+実際、接線を $u=0$ として正規化上の位数は $y$ が三、$u$ が四以上である。
+$u$ の位数が六以上なら一度吹き上げた後も重複度三で
+$\delta\ge3+3$ となる。交点数より $n$ は $u$ の位数に等しい。
+$n=5$ なら $y^2u^2$ より小さい重みの混合項 $y^3u$ は
+正規化上の最低項の比較で現れない。従って重み $(3,n)$ で最低部は
+$u^3+\kappa y^n$ である。
+
+$F_1=[r]\Phi$ とする。二次部の階数から $F_1$ に一次項はない。
+さらに $\nu\Phi_r\ge\alpha+\nu u>2\alpha$ なので $F_1$ に $y^2$ 項もない。
+$\gamma=\nu u>\alpha$ とする。$n=4$ なら $\Phi_y$ の最低部は
+$4\kappa y^3$ だけとなり、$\nu\Phi_y\ge m+\gamma$ に矛盾する。
+$n=5$ で $\gamma<2\alpha$ なら $F_u$ の最低部は $3u^2$ だけであり、
+$\nu\Phi_u\ge m+\alpha$ から $2\gamma\ge m+\alpha$ を得る。
+従っていずれにせよ $\gamma>3\alpha/2$ である。
+このとき $F_y$ の最低部は $5\kappa y^4$ だけなので、
+$\nu\Phi_y\ge m+\gamma$ より $m+\gamma\le4\alpha$ である。
+実際 $r(F_1)_y$ の位数は $m+\min(\gamma,2\alpha)$ 以上である。
+ゆえに $\gamma<2\alpha$ で、両不等式より $3m\le7\alpha$ を得る。
+\end{proof}
+
+\begin{lemma}\label{lem:cubic-infty-cycle}
+$H|_S$ が定理\ref{th:minimal-quadric-normal}の第二の場合であるとし、
+$N$ を命題\ref{prop:centre-sections}の中心上の次数とする。
+一般の $V=(H=\tau)\subset G$ の $H^2(V,\C)$ の無限遠モノドロミーは
+原始 $N$ 乗根を固有値に持ち、$N\ge4$ である。
+\end{lemma}
+\begin{proof}
+同命題の証明で吹き上げた $N$ 点の例外曲線の類が張る部分では、
+モノドロミーは中心の正規化上の次数 $N$ の多項式の逆像の置換である。
+無限遠でこれは長さ $N$ の巡回置換である。
+$V$ への制限の核は連結な曲線から来る自明表現なので結論を得る。
+ここで完全列および因子類は全て、パラメータ直線の開稠密集合に制限して
+局所系の間で取れる。例えば対をコンパクト化、解消して境界を単純正規交叉にし、
+射影と各層への制限が滑らかになるよう基底を縮めればよい。
+数値の下界は補題\ref{lem:centre-automorphism}から $N\ge L+1\ge4$ による。
+\end{proof}
+
+\begin{proposition}\label{prop:cubic-a8-monodromy}
+命題\ref{prop:cubic-at-point}で $H|_S$ が定理\ref{th:minimal-quadric-normal}の
+第二の場合なら、$p$ は三重点に限る。
+\end{proposition}
+\begin{proof}
+二重点と仮定すると $3<s=m/\alpha\le7/2$ である。注意\ref{rem:cubic-param}の表示で
+$A=w^2-w+\kappa/w,\ C=w^2-w+\kappa/(w-1)$ とできる。
+実際、もう一つの表示では通常尖点が別にあるので $A_8$ にはならない。
+行列を
+$\left(\begin{smallmatrix}a&B-U/2\\B+U/2&d\end{smallmatrix}\right)$ と書く。
+階数一の行列で $d=1,\ B=(A+C)/2,\ U=C-A,\ a=AC$ と置けば
+$U=\kappa/(w(w-1))$ なので、最高部は定数倍を除き
+\[
+                    aU^2-2\kappa BUd+\kappa^2d^3-\kappa U^3
+\]
+である。実際、この式は上の表示で消え、双次数が一致する。
+$H$ を定数倍してこの最高部を取る。
+
+前命題の平方完成で $g$ の重み $(1,s)$ は $2s+2$ 以上である。
+実際、これより小さい最低部があれば、前のトーラス上の重根の議論で
+$r$ の零次項が必要となり、$9\ge2s+2$ に反する。
+従って $[r]g,[r^2]g$ の $y$ に関する位数はそれぞれ六以上、二以上である。
+$y=B/a,\ u=U/a,\ q=d/a=y^2-u^2/4+r^2$ とすると、
+$\Phi$ の $r$ に関する零次項は
+$u^2-2\kappa yuq+\kappa^2q^3-\kappa u^3$ に $r=0$ を代入したもので、
+$u$ に関する停留点は $\varphi(y,0)=\kappa y^3+O(y^6)$ である。
+$[r]g$ は $[r]\Phi$ のこの点での値である。$r=0$ で
+$1,y,q,u,yq,yu,q^2,uq,u^2$ が二次以下の代表を与えるので、
+六未満の項を消すと、$H$ の二次部は
+\[
+           2\delta(aU-\kappa Bd)+\lambda(BU-\kappa d^2)+\mu U^2
+\]
+の形である。$T=U+\delta$ と置けば、全体は
+\[
+ H=aT^2-2\kappa BTd+\kappa^2d^3
+   +\lambda(BT-\kappa d^2)+P(T)+\rho d+\rho_0 a+\rho_1 B
+\]
+となる。$P$ は最高項 $-\kappa T^3$ の三次式である。
+$r^3(H-\tau)$ で $u$ を $T/a$ に取り替えると
+$q=y^2-(T/a-\delta r)^2/4+r^2$ となる。
+この平行移動では停留値 $g$ は変わらない。
+新しい $[r]\Phi$ の $T/a$ 偏微分は停留点で $O(y)$ であり、
+$[r^2]\Phi$ の停留点での値は $\rho_0+\rho_1 y+O(y^2)$ である。
+従って $[r^2]g=\rho_0+\rho_1 y+O(y^2)$ となり、$\rho_0=\rho_1=0$ を得る。
+
+一般の $V$ で $T=0$ とすれば、$d$ について三次式の相異なる三根の上に
+$B$ を座標とする直線が一本ずつある。$T\ne0$ では $H=\tau$ から $a$ を消し、
+$J=BT-\kappa d^2+\lambda d/2$ とすると
+\[
+ J^2+\xi d^2+(P(T)-\tau)d+R(T)=0,\quad
+ \xi=\rho-\lambda^2/4,\qquad R(T)=T^2(1-(T-\delta)^2/4)
+\]
+となる。実際、行列式の関係を使って $d(H-\tau)$ を整理した式であり、
+$a$ を消去するので $d=0$ も含む。
+
+$\xi\ne0$ なら平方完成により
+$X_1X_2=(P(T)-\tau)^2-4\xi R(T)$ の形である。
+右辺の六根は無限遠を三周するとそれぞれ元に戻る。
+実際、$T=\infty$ の近くで $\sqrt{\xi R(T)}$ は一価な二枝を持ち、
+各枝で $P(T)\pm2\sqrt{\xi R(T)}$ は三位の極を持つ。
+六根と零を除いた $T$ 直線上では $\Gm$ との直積、各根の上では二直線の和である。
+$\xi=0$ なら $P(T)=\tau$ の三根と零を除いて $\A^1$ との直積で、
+各根の上では $J^2=-R(T)$ で定まる二直線である。
+これも三周で全ての根と直線が戻る。
+従ってどちらでも、無限遠モノドロミーの三乗は各層のコンパクト台付き
+コホモロジーに自明に作用する。実際、穴あき直線については除いた点の置換だけが効き、
+各特殊ファイバーの座標も上の式で固定されている。
+閉集合と補集合の完全列より $H_c^2(V)$ の全固有値は一の三乗根で、
+双対性から $H^2(V)$ でも同様である。補題\ref{lem:cubic-infty-cycle}に反する。
+\end{proof}
+
+\begin{proposition}\label{prop:cubic-triple-monodromy}
+命題\ref{prop:cubic-a8-monodromy}の仮定の下、三重点の接線を $c=b$ とし、
+$B=(b+c)/2,\ U=c-b$ とする。次のいずれかが成り立つ。
+\begin{enumerate}
+\item $D$ が既約で $N=6$、$2<m/\alpha\le7/3$ であり
+\[
+             H=B(\kappa d^2+\lambda U+\mu d+\xi)+P(U,d),
+             \qquad \kappa\lambda\ne0 .
+\]
+\item $D$ が三本の $(1,1)$ 曲線の和で $m/\alpha\ge3$ であり
+\[
+             H=\sigma a+B(\lambda U+\mu d+\xi)+P(U,d),
+             \qquad \sigma\ne0 .
+\]
+\end{enumerate}
+両式とも $P$ の次数は三で $U^3$ の係数は非零である。
+\end{proposition}
+\begin{proof}
+命題\ref{prop:cubic-at-point}の三重点の証明での $y,u$ を用い、
+$q=d/a=y^2-u^2/4+r^2$ とする。
+既約の場合 $F$ は $u^3$ と重み $(3,5)$ で十五以上の項からなる。
+$r=0$ 上で $1,y,u,q$ の三次以下の単項式から $y^2$ の倍数を除いたものは
+$y^2=q+u^2/4$ により基底となる。重み十五以上は
+$u^3,u^2q,uq^2,q^3,yq^2$ であり、$yq^2$ の最低部は $y^5$ である。
+実際 $y^i u^j q^k$（$i=0,1$）の最低単項式は全て異なる。
+可約の場合は各枝が共通の接線を持つので $F$ は $u,q$ の三次斉次式である。
+また $F_1=[r]\Phi$ には定数、一次式、$y^2$ の項はない。
+従ってどちらでも
+\[
+ H=\sigma a+B(\kappa d^2+\lambda U+\mu d+\xi)+P(U,d)
+\]
+で、既約の場合に限り $\kappa\ne0$ である。
+
+$\sigma\ne0$ とする。$\gamma=\nu u$ とし、$\gamma<2\alpha$ なら
+$\nu\Phi_u\ge m+\alpha$ より、既約の場合と同様に $2\gamma\ge m+\alpha$ を得る。
+一方 $\Phi_r$ の $2\sigma r$ 以外の項の位数は
+$\min(\alpha+\gamma,3\alpha)$ 以上であるか、$m$ より大きい。
+よって $\nu\Phi_r\ge\alpha+\gamma$ から $m\ge\min(\alpha+\gamma,3\alpha)$ である。
+$\gamma<2\alpha$ なら両不等式は両立しない。
+従って $\gamma\ge2\alpha,\ m\ge3\alpha$ で可約の場合に限る。
+
+$\sigma=0$ とする。一般の $V$ で $d=0$ の部分は
+$B^2-U^2/4=-1$ 上の $H=\tau$ の各点における $a$ 直線である。
+双曲線の両端で $U$ は単純極、$H$ は三位の極を持つから、
+直線の置換は無限遠で長さ三の二つの巡回置換となる。
+$d\ne0$ では $a$ を消去する。
+$\lambda=0$ なら、$B$ の係数は $d$ だけの式である。
+これが恒等的に零なら $d\ne0$ の部分は滑らかなアフィン曲線と $\A^1$ の積で、
+その $H^2$ は零である。従って $H^2(V)$ は $d=0$ 上の六直線の類で生成され、
+補題\ref{lem:cubic-infty-cycle}に反する。
+係数が恒等的に零でなければ、その根を除く $d$ 上で $\A^1$ との直積であり、
+各非零の根の上では $P(U,d)=\tau$ により三直線が巡回置換される。
+$\lambda\ne0$ なら $U_0(d)=-(\kappa d^2+\mu d+\xi)/\lambda$ と置く。
+$U-U_0(d)$ を新しい変数にし、$B$ を平行移動して
+\[
+                         X_1 X_2=\tau-P(U_0(d),d)
+\]
+を得る。右辺の $d$ 次数は $\kappa=0$ なら三以下、
+$\kappa\ne0$ なら六である。
+従って命題\ref{prop:cubic-a8-monodromy}と同じ層別の議論により、
+固有値の位数は高々三または六の約数であり、
+補題\ref{lem:cubic-infty-cycle}から $\lambda\kappa\ne0,\ N=6$ だけが残る。
+\end{proof}
+\subsection{四次二重平面のノルムと無限遠モノドロミー}
+\begin{proposition}\label{prop:cubic-double-norm}
+命題\ref{prop:cubic-triple-monodromy}の第二の場合は起こらない。
+\end{proposition}
+\begin{proof}
+$H$ を定数倍して $\sigma=1$ とし、$L=\lambda U+\mu d+\xi,\ J=B+dL/2$ とする。
+$a=H-BL-P(U,d)$ を行列式の式に代入すれば
+\[
+    J^2=F(U,d;H),\qquad
+    F(U,d;H)=d^2L^2/4-dP(U,d)+dH+U^2/4-1 .
+\]
+これは $G$ の座標環を $H,U,d,J$ で表示する唯一の関係式である。
+$U,d$ に関する四次部 $F_4$ は $d$ をちょうど一重に含むので平方ではない。
+この証明では多項式 $F$ の引数を省略したときも同じ式を表す。
+
+\smallskip\noindent\textbf{二重平面の無限遠。}
+$x=U/d,\ t=1/d,\ j=J/d^2$ とし
+$\Psi=j^2-t^4 F(x/t,1/t;\tau)=t^3(H-\tau)$ と置く。
+$\Omega$ は $\mathrm d d\wedge dU\wedge dB/d$ の非零定数倍なので
+\[
+    \frac{\Omega}{H-\tau}\ \doteq\
+           \frac{dt\wedge dx\wedge dj}{t\Psi},
+       \qquad
+    dH\wedge dt\wedge dx\ \doteq\ tj\,\Omega .
+\]
+ここで  $\mathrm d d$ は行列成分 $d$ の微分である。
+$F_4(x,1)$ に三重根 $x_0$ があれば、
+$(x-x_0,j,t)$ の重み $(2,3,6)$ で $\Psi$ は六以上となる。
+$2+3+6<6+6$ なので定理\ref{th:minimal-log}の $s=1$ に反する。
+
+$\nu=\ord_S,\ q=-\nu d=m-2\alpha>0$ とする。
+前命題の証明により $\nu x\ge0$ である。
+剰余が定数なら $U$ からその定数倍の $d$ を引いて一般性を失わない。
+以下の式ではこの取り替えに合わせて $F$ を書き替える。
+特に $F_4$ が $d$ をちょうど一重に含むことと $F(U,0;H)=U^2/4-1$ は保たれる。
+$h=-\nu U$ とすると一次形式の極の条件から
+\[
+              0<h\le q,\qquad b_0=\nu x=q-h<q .
+\]
+第二の外積の式より $\nu j\ge b_0$ である。
+等号ならば $H,t,x$ の初項は代数独立である。
+実際、局所方程式に沿う Laurent 展開で外積の最低部は初項の微分の外積であり、
+位数 $q+b_0-1$ の項が消えない。
+$b_0=0$ の場合、$x$ の剰余が非定数なので $j$ の剰余も零でなく等号を得る。
+
+$b_0>0$ の場合は $F_4(0,1)=0$ であり、
+$\Psi_x$ の位数が $\nu j$ 以上である。
+実際 $d\Psi\wedge dt\wedge dj$ は位数 $3q+q+\nu j-1$ 以上であり、
+$dx\wedge dt\wedge dj$ は位数 $4q-1$ である。
+従って $0$ は二重根であり、$b_0<q$ より $\nu\Psi_x=b_0$ である。
+これで常に $\nu j=b_0$、従って $-\nu J=q+h$ を得る。
+$U,d,H$ の初項も代数独立である。
+
+\smallskip\noindent\textbf{ノルムによる比較。}
+$q\le2h$ と仮定する。$\C[G]$ の元 $f$ を
+$A(U,d;H)+J C(U,d;H)$ と一意に書く。
+$\nu f=1$ なので $C\ne0$ である。
+$U,d$ に関する全次数を $e=\deg C$ とすると
+\[
+          -\nu(A^2-F C^2)=-\nu f-\nu(A-JC)\le -1+q+h+qe .
+\]
+これは初項の独立性から多項式の極の位数が $U,d$ の重み $h,q$ による
+重み付き次数に一致するためである。
+他方 $F_4$ は平方でないのでノルムの全次数は少なくとも $4+2e$ であり、
+左辺は $h(4+2e)$ 以上である。これは $q\le2h$ に矛盾する。
+
+\smallskip\noindent\textbf{残る二次式のモノドロミー。}
+$q>2h$ なので $b_0>0$ で、四次部は $U^2$ で割れ $U^3$ で割れない。
+$d^3$ の項があればその極は $3q>2q+2h$ で、ほかの全ての項より大きく
+$J^2=F$ に反する。従って
+\[
+       J^2=A_2(U)d^2+(A_3(U)+\tau)d+U^2/4-1
+\]
+が一般の $V$ の式となる。ここで $\deg A_i=i$ である。
+$A_2$ の各根の上のファイバーは一般の $\tau$ で $J$ を座標とする直線である。
+その根を除いた $U$ 直線上で $s^2=A_2(U)$ の有限エタール被覆に移る。
+すると平方完成により
+\[
+         X_1X_2=(A_3(U)+\tau)^2-4A_2(U)(U^2/4-1)
+\]
+の形に書ける。右辺の六根は命題\ref{prop:cubic-a8-monodromy}と同じく
+無限遠を三周すると元に戻る。$A_2$ の次数は二なので、
+被覆への各根の持ち上げも三周で元に戻る。
+各根の外では固定された被覆曲線から移動する点を除いたものと $\Gm$ の積である。
+固定曲線と移動する有限集合の完全列から、この層のコンパクト台付きコホモロジーでは
+モノドロミーの三乗は冪単である。各根の上の二直線の和についても同様である。
+有限エタール被覆の下のコホモロジーはトレースにより直和因子である。
+従って $V$ の二次コホモロジーの全固有値が一の三乗根になり、
+補題\ref{lem:cubic-infty-cycle}に反する。
+\end{proof}

@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.67).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.69).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -29,6 +29,7 @@
 23. Cartier exponents, coefficient gaps and bounded multipliers.
 24. Cone weights, edge exponents, reversed polynomials and the last two rank-six cases.
 25. Rank five: endpoint weights, two scaling exponents, slope bounds and Gram identity.
+26. Two Cartier coefficients for minimal sections and point counts of cubics.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -1861,7 +1862,40 @@ def check_five():
     print("Rank five: endpoint weights, two scaling exponents, slope bounds and Gram identity.")
 
 
+def check_minimal_log():
+    """Extract the two Cartier coefficients by direct bivariate multiplication."""
+    from math import comb
+    from collections import defaultdict
+
+    count = 0
+    for prime in (5, 13, 17, 29, 37, 41):
+        q = (prime-1)//4
+        for eps in (0, 1):
+            for c, tau in ((0, 0), (0, 1), (1, 0), (-2, 3), (3, -4)):
+                terms = [(1,2,1), (0,1,-eps), (2,0,1), (1,0,c), (0,0,-tau)]
+                poly = {(0,0): 1}
+                for i in range(1, prime):
+                    acc = defaultdict(int)
+                    for (a,b), value in poly.items():
+                        for j,k,coeff in terms:
+                            if a+j < prime and b+k < prime:
+                                acc[a+j, b+k] += value*coeff
+                    poly = {m: v%prime for m,v in acc.items() if v%prime}
+                    target = poly.get((prime-1,prime-1),0)
+                    if i < 3*q:
+                        assert target == 0
+                    if i == 3*q:
+                        assert target == comb(3*q,2*q)%prime != 0
+                squares = [x*x%prime for x in range(prime)]
+                affine = sum(squares.count((eps**2+4*x*(tau-x*x-c*x))%prime)
+                             for x in range(prime))
+                assert target == (prime-affine)%prime
+                count += 1
+    print("Minimal sections: Cartier coefficients and cubic point counts", count)
+
+
 if __name__ == "__main__":
+    check_minimal_log()
     check_five()
     check_minimal_and_rank()
     check_cartier()

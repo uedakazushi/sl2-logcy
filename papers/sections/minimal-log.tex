@@ -1,0 +1,177 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{乗法群型と楕円型の極の不等式}
+\label{subsec:minimal-log}
+定数の出力が消えない指数を選び、任意の双有理模型で極を評価する。
+\begin{theorem}\label{th:minimal-log}
+定理\ref{th:minimal-quadric-normal}の仮定と標準形の下、任意の素因子的付値 $v$ に対し
+\begin{equation}\label{eq:minimal-log}
+                1+\ord_v\Omega\ \ge\ s\,v(H-\tau)
+\end{equation}
+が次の範囲で成り立つ。
+\begin{enumerate}
+\item $A=Z$ なら全ての $\tau$ で $s=1$。
+\item $A=X+Y^2+cY$ なら全ての $\tau$ で $s=3/4$。
+さらに $P_\tau(Y)=\varepsilon^2+4Y(\tau-Y^2-cY)$ が三重根を持たなければ
+$s=1$ でも成立する。
+\end{enumerate}
+特に $\overline G$ を $G$ の滑らかな射影二次超曲面閉包、$Q$ を無限遠、
+$k=\deg_G H$、$D_\tau$ を $H-\tau$ の零因子の閉包とすると、
+\[
+        \big(\overline G,\ sD_\tau+(3-sk)Q\big)
+\]
+の全ての対数的食い違い係数は非負である。ここでは $Q$ の係数が負でもよい。
+\end{theorem}
+\begin{proof}
+標数 $\ell$ で $i=s(\ell-1)$ が整数となるとき、
+命題\ref{prop:cone-cartier}の証明と同様に
+\[
+        \mathcal C\big((H-\tau)^i\Omega\big)=\lambda\Omega
+\]
+の $\lambda$ は定数である。実際、出力の係数は両方の環に入り、標準次数が有界で
+$\nu$ は $\mu_\nu$ 未満である。有限次元の階数条件を保って還元しておく。
+$\lambda\ne0$ ならば $b_v=\ord_v\Omega$ として、局所座標でのトレース公式より
+\[
+                 \ell b_v+\ell-1\ge b_v+i\,v(H-\tau).
+\]
+指定した付値を実現する滑らかな模型の素因子の一般点の近傍も広げ、
+両位数を保つように還元できる。従って任意に大きい標数で非消滅を得れば十分である。
+最後の主張は $\operatorname{div}\Omega=-3Q,\ \operatorname{div}(H-\tau)=D_\tau-kQ$
+から従う。
+
+式\eqref{eq:cartier-residue}で $\lambda$ の非消滅は
+\[
+                [Y^{\ell-1}w^{\ell-1}](A-\tau)^i\ne0
+\]
+で判定できる。$Z=Yw-\varepsilon$ ならば $i=\ell-1$ でこの係数は一である。
+楕円型では $A-\tau=Yw^2-\varepsilon w+Y^2+cY-\tau$ である。
+$\ell=4q+1,\ i=3q$ のとき、$Y,w$ の重みを $2,1$ とすれば
+目標は最高重みなので $Yw^2$ が $2q$ 個、$Y^2$ が $q$ 個必要であり、
+係数は $\binom{3q}{2q}\ne0$ となる。
+
+最後に $i=\ell-1$ とする。まず $w^{\ell-1}$ の係数を取ると
+$P_\tau^{(\ell-1)/2}$ となる。実際、$w$ の平行移動で平方完成してよい。
+$\ell\le j\le 2\ell-2$ で $\binom{j}{\ell-1}=0$ だからであり、
+平方完成後は $\binom{\ell-1}{(\ell-1)/2}\equiv(-1)^{(\ell-1)/2}$ を用いる。
+$P_\tau$ に二重根と単根があれば、同じ理由で二重根を原点に移して
+$Y^{\ell-1}$ の係数が零でないことが分かる。
+根が相異なる場合は、この条件を保って数体に特殊化する。
+$U^2=P_\tau(Y)$ の滑らかな完備化の三等分点と一の三乗根を含む
+有限 Galois 拡大で完全分解する十分大きい素数 $\ell$ を取る。
+この曲線の $\mathbb F_\ell$ 点数は九の倍数である。
+一方、求める係数は $\ell+1$ からこの点数を引いた数に $\ell$ を法として等しい。
+これは $\sum_Y P_\tau(Y)^{(\ell-1)/2}$ を冪和で計算すればよい。
+この差は三を法として二で、絶対値は $2\sqrt\ell$ 以下だから
+$\ell$ を法としても零でない。完全分解する素数の存在と特殊化には
+定理\ref{th:minimal-tree}と同じ議論を用いた。
+\end{proof}
+
+\subsection{標準三次での楕円型の排除}
+\begin{proposition}\label{prop:minimal-cubic-elliptic}
+定理\ref{th:minimal-quadric-normal}の仮定の下で $\deg_G H=3$ とする。
+このとき $H|_S$ の一般ファイバーはアフィン直線の非交和または $\Gm$ である。
+\end{proposition}
+\begin{proof}
+一点を除いた楕円曲線の場合とし、一般の $\tau$ でその完備化を $E$ と書く。
+系\ref{cor:minimal-open}の $W,V$ は整である。実際 $R$ は一意分解整域で、
+$H-\tau$ の分解は非定数の因子の標準次数が三以上であることに反し、
+$V$ は $W$ の点を吹き上げて曲線を除いたものである。
+$V$ の射影二次超曲面 $\overline G$ における閉包を $D_\tau$ とする。
+$E$ は $D_\tau$ の正規化の極小解消 $T$ にも曲線として現れる。
+これは滑らかな曲面の間の双有理写像で非有理曲線は収縮されないことによる。
+
+\smallskip\noindent\textbf{無限遠での像。}
+行列成分の非零一次形式は全て $S$ で極を持つ。
+実際、極がなければ $R$ に入り、最小次数に反する。
+最大の極の位数を $m$ とする。固定した有限個の函数について、
+$S$ での位数は一般の $W$ に制限しても $E$ で保たれる。
+特に $E$ は無限遠の二次曲面 $Q$ に写り、$Q$ の引き戻しでの係数は $m$ である。
+$S$ から $Q$ への有理写像は最大極の係数を並べて得られ、その像の閉包は
+$H$ の最高部の零点集合に含まれる。$E$ の像が曲線 $C_0$ なら、
+これは $S$ の像の閉包に一致し、定理\ref{th:minimal-tree}により有理曲線である。
+従って $E\to C_0$ の次数 $e$ は二以上であり、
+$D_\tau|_Q$ における $C_0$ の重複度は射影公式より $em$ 以上である。
+双次数が $(3,3)$ なので $m=1$ で $C_0$ の両次数は高々一である。
+すると $C_0$ を含む超平面に対応する一次形式は $S$ で極を持たず矛盾する。
+従って一般の $E$ の像は一点 $p=p_\tau$ である。
+
+\smallskip\noindent\textbf{一点に写る楕円曲線。}
+$\eta=\operatorname{Res}_{V}\big(\Omega/(H-\tau)\big)$ は随伴により
+$D_\tau$ の双対化層の生成元である。実際 $\operatorname{div}_{\overline G}(\Omega)=-3Q$
+であり $H-\tau$ の極は $3Q$ である。一方、修正前で $S,W$ は横断し
+$\Omega$ は $S$ に単純極を持つので、$\ord_E\eta=-1$ である。
+正規化上で $\eta$ の因子は導手因子の負である。
+これは\href{https://stacks.math.columbia.edu/tag/0AU3}{有限射の双対性}
+で正規化の双対化層が局所的に
+$\operatorname{Hom}_{A}(A',A)\eta$（$A'$ は $A$ の正規化）となるためである。
+$T$ 上で $\operatorname{div}(\eta)=-B+N$ と書く。
+$B$ は導手因子の狭義変換、$N$ は例外因子である。
+極小解消なので例外曲線 $F$ に対して
+$N\cdot F=K_T\cdot F+B\cdot F\ge0$、従って負定値性から $N\le0$ である。
+よって $-\operatorname{div}(\eta)=E+J$ と書け、$J$ は $E$ を含まない有効因子である。
+随伴から $2p_a(E)-2=-J\cdot E\le0$ なので $E$ は滑らかで $J$ と交わらない。
+また $E$ に出会う他の例外曲線 $F$ があれば
+$K_T\cdot F=-(E+J)\cdot F<0$ となる。従って正規化への連結な例外ファイバーは
+$E$ だけであり、導手因子もその像を通らない。
+第\ref{sec:holes}節の導手の深さの議論から $D_\tau$ は $p$ で正規である。
+従って $p$ は孤立特異点である。ところが $Q$ 上での $D_\tau$ の特異点集合は
+$\tau$ に依らない。局所方程式の差が $Q$ の方程式の三乗の定数倍だからである。
+よって $p$ の候補は有限であり、$S$ の像は一点 $p$ に限る。
+
+\smallskip\noindent\textbf{局所環の次数。}
+$L=\mathcal O_E(-E),\ b_0=\deg L>0$ とする。
+$D_\tau$ の $p$ での完備局所環の $E$ に沿う位数による次数環は
+\[
+                  \bigoplus_{j\ge0} H^0(E,L^j)
+\]
+である。実際、$E$ の定義イデアルの冪と極大イデアルの引き戻しの冪は共終であり、
+\href{https://stacks.math.columbia.edu/tag/02OC}{形式函数定理}を使える。
+$j\ge1$ で $H^1(E,L^j)=0$ なので、$jE$ から $(j+1)E$ への切断の持ち上げは
+常に可能で、その差は $H^0(E,L^j)$ である。
+埋め込み次元は三なので一次部分の次元 $b_0$ は三以下である。
+$b_0=3,2,1$ に応じ次数環はそれぞれ
+\[
+                       (1,1,1),\qquad(1,1,2),\qquad(1,2,3)
+\]
+の次数の三元で生成される。実際、次数三では平面三次曲線の斉次座標環である。
+次数二では $|L|$ による二重被覆で構造層の直像が
+$\mathcal O\oplus\mathcal O(-2)$ となる。次数一では $L=\mathcal O_E(q)$ とし、
+$q$ だけに二位、三位の極を持つ函数を取れば、
+極の位数 $2,3,4,\ldots$ を全て実現できる。
+この場合の関係式は重み六の Weierstrass 方程式で、
+重み三の変数の二乗と重み二の変数の三乗の係数は共に非零である。
+
+この三元の持ち上げで任意の元を位数の低い方から逐次展開できる。
+従って持ち上げは極大イデアルを生成し、余接空間の基底を与える。
+特に余接空間で零でない元の位数は最大生成次数以下である。
+$p$ を定数行列の左右からの作用で $a$ だけが非零の点に移し、
+行列を $\left(\begin{smallmatrix}a&b\\c&d_0\end{smallmatrix}\right)$ と書く。
+$\overline G$ の局所座標は
+\[
+       r=1/a,\qquad y=b/a,\qquad z=c/a,\qquad d_0/a=yz+r^2
+\]
+である。$m=\ord_E r$ であり、$\alpha=\ord_E y,\ \beta=\ord_E z$ は正である。$p$ は固定されているので
+$d_0$ は $E$ で極を持ち、従って $\alpha+\beta<m$ である。
+$r,y,z$ は余接空間の基底を与えるから、先の評価より
+$b_0=1,\ m=3,\ \alpha=\beta=1$ となる。
+
+\smallskip\noindent\textbf{重み付き吹き上げ。}
+一次部分が一次元なので $\lambda\in\C^*$ により
+$u=z-\lambda y$ の位数を二以上にできる。この位数はちょうど二である。
+実際、三以上の位数の元の余接空間での像は $r$ の張る一次元空間に入る。
+また $u$ の初項が $y^2$ の初項の定数倍なら、それを引いて同じ矛盾を得る。
+$r$ の初項も $y,u$ の初項では生成されない。そうであれば重み三の式を引いて
+位数四以上にできるからである。従って $y,u,r$ の初項は上記の三生成元に取れる。
+
+$D_\tau$ の局所方程式を $\Phi_\tau=r^3(H-\tau)$ とする。
+$y,u,r$ の重みを $1,2,3$ とすれば $\Phi_\tau$ の最低部は
+次数環の関係式なので重み六以上である。
+$\overline G$ の局所座標 $y,u,r$ にこの重みを付けた単項式付値 $v$ を取る。
+その対数的食い違い係数は境界なしで $1+2+3=6$ である。
+実際 $y,u/y^2,r/y^3$ を座標にすれば Jacobian は $y^5$ である。
+一方、定理\ref{th:minimal-log}の $s=3/4$ の場合は
+\[
+            6\ \ge\ \tfrac34 v(\Phi_\tau)+\tfrac34 v(r)
+                 \ \ge\ \tfrac{27}4 ,
+\]
+となり矛盾する。
+\end{proof}
