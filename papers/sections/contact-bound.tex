@@ -1,0 +1,122 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{行比の展開から最高次の曲線への接触の移行}
+定理\ref{th:two-modification-bound}の両模型で同型を仮定する。
+行列を $\left(\begin{smallmatrix}a&b\\c&d_0\end{smallmatrix}\right)$ とし、
+$a$ のみが最大の極 $m$ を持つとする。
+$\sigma^m=1/a$, $\nu=-d$, $y=b/a$, $z=c/a$ とし、次の形の展開を考える。
+\begin{equation}\label{eq:contact-disc}
+ y=\sigma^h\eta,\qquad z=\sum_{1\le i<k}\sigma^i\psi_i(\eta)+\sigma^k\zeta,
+ \qquad h+k=2m,\quad \psi_i\in\C(\eta).
+\end{equation}
+$\eta,\zeta$ の剰余は代数独立で、中心は
+$\mu_m$ の作用に関して共変、すなわち
+$\psi_i(\gamma^h\eta)=\gamma^i\psi_i(\eta)$ と仮定する。
+$N$ を $H=(f/\sigma)\bmod\sigma$ の $\zeta$ 次数とし $C=[\zeta^N]H$ とする。
+$\sigma^k\partial_z=\partial_\zeta$ だから
+式\eqref{eq:pole-pure}より $N\ge L$ である。
+$F$ は補題\ref{lem:equal-diagonal}と同じく、標準最高次部の階数一の行列への制限である。
+有理函数の無限遠での極の位数を $\deg_\infty$ と書く。零点なら負になる。
+
+\begin{lemma}\label{lem:contact-growth}
+$D\le2N+1$ とする。$h\deg_\infty\psi_i>i$ となる指数があれば
+\[
+              (3N-D)m\le Nh+1+h\max(0,-\deg_\infty C).
+\]
+$D$ によらず、全ての指数で $h\deg_\infty\psi_i\le i$ ならば、
+$Z_*(y)=\sum_{1\le hr<k}([\eta^r]_\infty\psi_{hr})y^r$ として
+\begin{equation}\label{eq:contact-high}
+           \ord_u F(u^h,Z_*(u^h)+u^k t)\ge Dm+1
+\end{equation}
+が独立変数 $t$ について成り立つ。ここで係数は無限遠で Laurent 展開して取る。
+特に $h=1,\ D\le2L+1$ なら、式\eqref{eq:contact-high}が破れるためには
+$C$ が無限遠で少なくとも $(L-1)m-L-1$ 位で消える必要がある。
+\end{lemma}
+\begin{proof}
+最初の違反を $i$ とし、式\eqref{eq:contact-disc}で $i$ 次以降を
+$\sigma^i w$ に替え、$\sigma^{Dm}f$ の最低項を
+$\sigma^b P(\eta,w)$ とする。$K=\deg_w P$, $B=[w^K]P$ とする。
+補題\ref{lem:row-poly}の展開での比較から
+\[
+     b\le Dm+1-N(k-i),\qquad (w-\psi_i)^N\mid P .
+\]
+この比較では $D<2L$ を使っていない。実際、完全な中心での
+$\zeta^N$ の項が右の上界を与え、より低い冪は最低次に現れない。
+$K=N$ ならこの上界は等号で $B=C$ となる。
+$K>N$ なら $2K\ge D$ だから、補題\ref{lem:translation-form}で
+$B^2$ は平行移動前の $\sigma^{2Dm} I_K(f)$ の
+$\sigma^{2b-2iK}$ の係数である。よって $B$ は多項式である。
+
+一方、$\sigma^{Dm}f$ は $\sigma^m,y,z$ の多項式であり、
+$i$ 未満での仮定より $h\deg_\infty[w^r]P\le b-ir$ である。
+係数の $\deg_\infty$ の最大値は積で加法的である
+（各因子を規格化し無限遠で還元すればよい）。
+商 $P/(w-\psi_i)^N$ の最高係数は $B$ だから
+\[
+ h\deg_\infty B+Nh\deg_\infty\psi_i\le b .
+\]
+共変性から $h\deg_\infty\psi_i\equiv i\bmod m$ なので下界は $i+m$ であり、
+所望の不等式を得る。
+
+全指数で評価が成り立つときは $\eta=\lambda^h,\ \zeta=\lambda^k t$ と置き、
+$\sigma^j$ の係数のうち $\lambda^j$ の項を取る。
+これより大きい指数がないため、この操作は積と両立する。
+$\sigma^m$ の正冪を含む部分は消え、$y,z$ は
+$u^h,Z_*(u^h)+u^kt$ となる。ここで $u$ は取り出した次数を記録する変数である。
+$\sigma^{Dm}f$ の位数から式\eqref{eq:contact-high}が従う。
+最後の主張は $m\ge3,\ N\ge L$ による。
+\end{proof}
+
+\begin{theorem}\label{th:contact-component}
+式\eqref{eq:contact-disc}で $h=1,\ m\ge5$ とし、式\eqref{eq:contact-high}を仮定する。
+標準次数に上限を置かず、双次数 $(D,D)$ の曲線 $F$ は、原点を通る滑らかな既約成分
+$B$ で、双次数 $(p,q)$ と接触の位数 $w$ が
+\[
+ r=p+q\le3,\qquad
+ w=\ord_y B(y,Z_*(y)+y^{2m-1}t)>mr/2
+\]
+を満たすものを一意に持つ。$D\le 2L+1$ なら $B$ は母線ではない。
+$r=3$ なら $D=2L+1$ の場合に $L\ge m-2$ が必要である。
+\end{theorem}
+\begin{proof}
+接触の位数は積で加法的であり、全成分の $r$ の重複度込みの和は $2D$ だから、
+$w>mr/2$ となる成分を取れる。
+命題\ref{prop:equal-contact}と同じく $k=2m-1$ 回吹き上げ、
+各点での重複度を $e_i$ とする。$w=\sum e_i$ と種数の公式から
+\[
+          w^2/k-w\le\sum e_i(e_i-1)
+             \le 2(p-1)(q-1)\le (r-2)^2/2 .
+\]
+$r\ge5$ なら左辺は $w=mr/2$ で既に右辺より大きい。
+実際、$m=5$ で差は $(7r^2-18r-72)/36>0$、
+$m$ に関する微分は $r^2m(m-1)/(2(2m-1)^2)-r/2>0$ である。
+$r=4$ なら種数は高々一であり、$w\le k+1=2m$ に反する。
+従って $r\le3$ で、成分は滑らかである。
+
+そのような二成分は少なくとも $\min(w,w')$ 回同じ点を通る。
+母線と他成分の交点数は高々二、$(1,1)$ と他成分は高々三、
+残る二成分間でも高々五で、いずれもこの下界に及ばない。
+
+$D\le2L+1$ で $B$ が母線なら $y=0$ は接触が一なので $z=0$ である。
+$\beta=\nu(z)$ とすれば $1+\beta<m$ である。
+前補題の証明で $i=\beta$ として得る $P$ は、中心の移動がまだなく
+$\eta$ の次数が $D$ 以下の多項式である。
+分母を払った $w-\psi_\beta$ の $N$ 乗がこれを割るから、
+$\psi_\beta$ の既約な分子と分母の次数はそれぞれ二以下である。
+共変性と $m\ge5$ より、零と無限遠以外に零点も極もない。
+従って $\psi_\beta$ は $\eta^\beta$（$\beta\le2$）または
+$\eta^{-2}$（$\beta=m-2$）の定数倍である。
+前者なら $w=\beta\le2$ である。後者なら $c,d_0$ の初項は
+$\sigma^{-2}\eta^{-2},\sigma^{-1}\eta^{-1}$ の非零定数倍となる。
+第一列から第二列の適切な $d_0$ の定数倍を引けば、
+第二行の二成分の極がともに高々一位となり定理\ref{th:two-simple-poles}に反する。
+
+最後に $r=3,\ D=2L+1$ とする。$F$ における $B$ の重複度を $b$ とすれば
+$b\le L$ である。$F-bB$ と $B$ の交点数 $3D-4b$ は
+$F-bB$ の最初の $w$ 点の重複度の和以上である。
+重複度が非増加だから全 $k$ 点の和はその $k/w$ 倍以下である。従って
+\[
+      Dm+1\le bw+(3D-4b)k/w\le Lw+(2L+3)k/w\le Lk+2L+3 .
+\]
+二つ目は $w^2>4k$ により、最後は右辺の函数が $w>3m/2$ で増加することによる。
+整理すると $L\ge m-2$ を得る。
+\end{proof}

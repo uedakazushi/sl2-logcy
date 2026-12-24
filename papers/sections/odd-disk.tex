@@ -1,0 +1,367 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二倍より一大きい次数での共役な円板}
+\begin{proposition}\label{prop:odd-disk}
+$B_p\simeq G$, $D=2L+1$ とする。系\ref{cor:conic-three}により無限遠の中心は点である。
+命題\ref{prop:equal-row}の証明と同様に、$a$ だけが最大の極 $m$ を持ち、
+$y=b/a,z=c/a$ の最初の非定数係数が現れる指数を $h\le l$ とする。
+$\sigma^m=1/a,\ y=\phi(\sigma)+\sigma^h\eta,\ \deg\phi<h$ とし、
+$k=2m-h$ と置く。$\phi\ne0$ なら $k$ 次未満の $z$ の中心の各係数は
+$\C(\eta)$ に入り、$g=\gcd(m,\operatorname{supp}\phi)$ に対し
+$\sigma\mapsto\gamma\sigma,\ \eta\mapsto\gamma^{-h}\eta$
+（$\gamma\in\mu_g$）で中心は不変である。
+\end{proposition}
+\begin{proof}
+$\alpha=\nu(y),\ \beta=\nu(z)$ は正で $\alpha+\beta<m$ である。
+命題\ref{prop:equal-row}の証明と同様に、$k$ 次未満の係数の共役または
+$\mu_g$ の作用で異なる円板が生じると仮定する。
+各円板に少なくとも $L$ 根があり、二つの円板にはそれぞれちょうど $L$ 根がある。
+分かれる指数を $j<k$ とする。そこまでの共通の中心を引き
+$\sigma^j w$ を足したとき、$\sigma^{Dm}f$ の最低次を $\sigma^W P(\eta,w)$ と書くと
+\[
+ W=Dm+1-L(k-j)=m+1+L(h+j).
+\]
+実際、残りの根が一つあっても一方だけに $j$ 次より近づけば
+二つの円板の対称性に反する。従って $P$ の二つの対応する根 $r_1,r_2$ はともに
+重複度が正確に $L$ である。各根での $L$ 次の Taylor 係数は、
+それ以後の展開でも変わらず最後の $H=(f/\sigma)\bmod\sigma$ の
+$\zeta^L$ 係数 $C$ になる。特に補題\ref{lem:short-orbit}から射影は $Y$ である。
+
+以下で二つの初等的な評価を用いる。
+第一に、$T(\sigma^m,y)$ が多項式で、$y=\phi+\sigma^h\eta$ を代入した
+最低次係数の $\eta$ 次数が $d$ なら、
+\[
+ \deg_y T\ge(m/g)d,\qquad
+ \ord_\sigma T\ge (h+m-g)d\quad(\phi\ne0).
+\]
+実際、$m/g$ 個の共役な $y$ の円板にそれぞれ $d$ 根があり、別の円板との距離の位数も
+$g$ 以上である。残りの根の寄与と最高係数の位数を合わせたものは非負である。
+これは $\sigma$ の Gauss 付値が非負であることから従う。
+第二に、選んだ根が $\C(\eta)$ に入り、その後の係数も有理函数であれば
+\[
+ \frac{H}{Q}=\mathrm{const}\cdot C\left(\frac{d\log Y}{d\eta}\right)^L,
+ \qquad Q=Y^L(p(Z/Y)-Y),\qquad (H/Q)^m\in\C[Y].
+\]
+実際、次数が $L$ に保たれるので、それ以後の係数は $L$ 次式の
+ただ一つの $L$ 重根として有理的に求まる。
+$\partial_\zeta$ の核に $Y$ が入ることと留数の計算は定理\ref{th:twice-row}と同じである。
+最後の主張は $H^m=(af^m)|_S$ が正則で、$Q$ は $Y$ の各有限ファイバーの少なくとも一成分で
+恒等的に零でないことによる。分離前と分離時に全ての係数と選んだ根が多項式なら $\deg C\ge L$ である。
+実際、その後に分母が現れるなら、最初の段階の $L$ 重の根から $\deg C\ge L$ を得る。
+一度も現れなければ $Y$ は多項式なので、その有限の零を使えばよい。
+
+\smallskip\noindent\textbf{$j<h$ の場合。}
+二つの根は $\mu_g$ で交換される定数 $\pm c,\ c\ne0$ である。
+従って
+\[
+ P=(w^2-c^2)^L(A(\eta)w+B(\eta)),\qquad A,B\in\C[\eta].
+\]
+$C$ は $B\pm cA$ の非零定数倍であり、上の評価からその次数は $L$ 以上である。
+$A$ は $\sigma^{Dm}f$ の $z^{2L+1}$ 係数の初項、または零である。
+$B^2+\mathrm{const}\cdot A^2$ は $I_{2L}(P)$ である。
+従って $\deg A\ge L$ なら前者に、そうでなければ後者のもととなる
+$I_{2L}(\sigma^{Dm}f)$ に第一の評価を使う。
+$\deg_y$ はそれぞれ $D,2D$ 以下なので $m/g\le2$ を得る。
+$m=g$ なら $m\mid 2j,\ \beta=j<h=\alpha$ で $\alpha+\beta<m$ に反する。
+$m=2g$ なら $\alpha=g,\ j=\beta=g/2$ である。第一の評価の後半から
+\[
+ (h+g)L\le W-2Lj=m+1+L(h-j)
+\]
+となる。これは $m+1\ge L(g+j)$ を意味し不可能である。
+
+\smallskip\noindent\textbf{$j\ge h,\ \phi\ne0$ の場合。}
+$h$ 次未満の $z$ の全ての項は指数が $g$ の倍数だから
+$\alpha,\beta\ge g$、従って $m/g\ge3$ である。
+分離前に最初に分母が現れるなら、重複度 $2L$ 以上の根からその段階の最高係数は
+次数が少なくとも $2L$ となる。これは補題\ref{lem:translation-form}で
+その段階の次数に対応する二次式を用い、第一の評価を使えば不可能である。
+分離時も二つの根のモニック二次式に分母があれば、
+分母を払った原始二次式の $L$ 乗が $P$ を割る。最高係数の次数が $L$ 以上になるので同じ矛盾を得る。
+従って
+\[
+ P=((w-\mu)^2-\Delta)^L(A(w-\mu)+B),\qquad
+ \mu,\Delta,A,B\in\C[\eta],\quad \Delta\ne0 .
+\]
+補題\ref{lem:translation-form}より
+\[
+ I_{L+1}(P)=\Delta^{L-1}(c_1 B^2+c_2 A^2\Delta),\qquad c_1 c_2\ne0 .
+\]
+実際、$\mu$ を除いて定義式に代入すると、偶数次の係数同士の各積には
+漸化式の符号を含め同じ符号が付き、奇数次同士についても同様である。
+この式は零でない。$\Delta$ が平方でなければ明らかであり、
+平方なら二根を交換する $\mu_g$ の元に関して $B$ と $A\sqrt\Delta$ の
+指標が異なるからである。
+従って $d=\deg I_{L+1}(P)$ に対し
+\[
+ (m/g)d\le2D,\qquad
+ (h+m-g)d\le2W-2j(L+1)=2(m+1+Lh-j).
+\]
+$\deg\Delta=0$ なら $C$ は $B\pm A\sqrt\Delta$ の定数倍である。
+$B$ と $A\sqrt\Delta$ の最高項も相殺しないので $d\ge2L$ になり矛盾する。
+
+$\deg\Delta=1$ なら $t^2=\Delta(\eta)$ と書けば $Y\in\C(t)$ で
+\[
+ H/Q=\mathrm{const}\cdot (B+t A)(d\log Y/dt)^L .
+\]
+この場合には $t=w-\mu(\eta)$ を独立変数にして $\eta$ を展開する。
+その初項は $\eta_0(t)=\Delta^{-1}(t^2)$ を正確に $L$ 重の根に持ち、
+その $L$ 次の Taylor 係数は $B(\eta_0)+t A(\eta_0)$ の定数倍である。
+以後の最高係数はこれに等しい。実際、変数を $(\eta,w)$ から $(t,\eta)$ に替えても
+外積は符号しか変わらず、独立な剰余が現れる指数は $k-j$ で変わらない。
+二つの表示で最後の独立変数は $\C(t)$ 上で互いに一次式で表される。
+これは $dt/d\eta=\Delta'/(2t)\ne0$ による形式的な逆函数の計算である。
+従って最後の多項式の次数も $L$ である。
+上と同じ分母または有限の零の議論から $\deg_t(B+t A)\ge L$ を得る。
+よって $d\ge2L-1$ となり $3(2L-1)>2D$ に反する。
+
+$\deg\Delta\ge2$ なら $d\ge2(L-1)$ であり、
+第二の不等式から $(L-1)(m-g)\le m+1$ となる。
+$m\ge3g$ により $m=3,\ g=1,\ L=3$ に限る。
+$\alpha=\beta=1<h$ なので $b,c$ の初項はともに $d_0^2$ の定数倍である。
+第一行と第一列から第二行と第二列の適当な $d_0$ 倍をそれぞれ引く自己同型により
+$b,c$ の極の位数は一以下になる。行列式から $a$ も同様となり、
+系\ref{cor:marked-quadric-pole}に反する。
+\end{proof}
+\begin{proposition}\label{prop:odd-split}
+命題\ref{prop:odd-disk}の設定で二つの共役な円板があるとする。
+定数行列による操作の後、$y=\sigma^h\eta,\ z=\sigma^j w$ と置く。
+$T=\sigma^m$ と書く。分離時の $\sigma^{Dm}f$ の最低次部分は、
+$\eta,w$ に関する表示に戻す前の $T,y,z$ の重み $(m,h,j)$ で
+\[
+                   (yz^2-\kappa T)^L R,\qquad \kappa\ne0
+\]
+となり、可能性は次に限られる。
+\[
+\begin{array}{c|c|c|c}
+ L&m&j&R\\ \hline
+ 3&3h+2&h+1&\text{定数}\\
+ 3&3&h=1&\text{斉次一次式}\\
+ 4&3&h=1&\text{定数}
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+命題\ref{prop:odd-disk}の証明より $\phi=0,\ j\ge h,\ \alpha=h\le\beta,\ 2h<m$ である。
+$U=m+1-L(j-h)=W-2Lj$ とする。$P$ の次数 $K\ge2L$ に対し
+$I_K$ を使えば $W\ge Kj$ なので $U\ge0$、
+特に $j\le h+(m+1)/L<m$ を得る。
+
+\smallskip\noindent\textbf{分離前の中心。}
+指数 $i$（$h\le i<j$）での中心は $\eta^{i/h}$ の定数倍であり、
+$h\nmid i$ なら零である。実際、これを帰納的に示す。
+直前までの中心は $y$ の多項式なので、この段階の初項の各単項式 $\eta^r w^s$ は
+$hr+is\le W_i$ を満たす。ここで
+$W_i\le W-2L(j-i)=2Li+U$ である。
+選んだ有理函数の根の分母を払った一次式が $2L$ 重に現れるから、
+分母、分子の次数を $b,a$ とすると
+\[
+ hb\le U/(2L),\qquad ha\le i+U/(2L).
+\]
+$\mu_m$ 共変性から任意の分子と分母の指数の差 $r$ は
+$hr\equiv i\bmod m$ を満たす。
+$i+U/(2L)\le j+U/L=h+(m+1)/L<m$ より $hr=i$ に限る。
+
+分離前に非零項があれば最初の指数は $h$ である。
+実際、$\eta$ 次数は最初の段階なら $D$ 以下なので
+$2L(i/h)\le D$ である。倍率を変え、命題\ref{prop:equal-row-four}と同様に
+$z=y$ に続く二次項を除く。行列の取り替えは $y$ を一次分数式で変え、
+$z$ の変更は $2m$ 次からなので、二根の分離指数も $h$ も保つ。
+分離前の次の非零項の指数を $i$ とすると $i\ge3h$ だが、
+同命題の二番目の表示で $1,2$ を $h,2h$ に替えた指数評価から
+\[
+ (m-2h)2L(i/h)\le2(Dm-2Li)
+\]
+を得る。実際 $b=\tau^{h-m}\theta,\ d_0=\tau^{2h-m}\theta^2,\ c-b=\tau^{i-m}w'$
+としたときも各成分の単項式 $\tau^{-v}\theta^r(w')^s$ は
+$(m-2h)r\le2v$ を満たす。従って $i/h\le D/L$ に反する。
+以上より、分離の段階は
+\[
+ \text{I}\quad z=\sigma^j w,\qquad
+ \text{II}\quad z=y+\sigma^j w\quad(j>h)
+\]
+のいずれかである。
+
+\smallskip\noindent\textbf{分離時の二次式。}
+$x=z$ または $z-y$ とし、$T,y,x$ の重みを $m,h,j$ とする。
+最低次部分を $\widetilde P$ と書き、$P=\widetilde P(1,\eta,w)$ とする。
+定理\ref{th:pole-width}の証明の通り、その各単項式 $T^r y^i x^u$ は
+\[
+ \text{I}\quad i+r,u+r\le D,\qquad
+ \text{II}\quad i+2u+2r\le2D
+\]
+を満たす。ここで場合 I では $h+j<m$、場合 II では $2h<m,\ j>h$ を使った。
+二つの根のモニック二次式を $(w-\mu)^2-\Delta$ と書く。
+その原始式の $L$ 乗が $P$ を割るので、最高係数の $\eta$ 次数を $b$ とすると
+$hb\le U/L$ である。各係数は共変性により単項式間の指数差に $h$ を掛けると
+$m$ の倍数になるから、最高係数は $\eta^b$ とできる。
+$w^{2-u}$ の係数に現れる指数と $b$ の差を $r$ とすると
+\[
+ -U/L\le hr\le uj+U/L,\qquad hr\equiv uj\bmod m .
+\]
+$j+U/L<m$ なので
+\[
+ \mu=\mu_0\eta^{j/h},\qquad
+ \Delta=\lambda\eta^{2j/h}+\kappa\eta^{(2j-m)/h}.
+\]
+指数が整数でない項の係数は零とする。
+また二次式を除いた残りの因子は $w$ について一次以下である。
+$j>h$ なら $U<m$ なので各次数に一つずつの項しかない。
+$j=h$ なら $\kappa\ne0$ を要する。
+実際、$\kappa=0$ なら二根はともに $\eta$ の定数倍で各円板が保存される。
+$\kappa\ne0$ なら $b\ge1$ で $U-hbL<m$ となり、同じ結論である。
+従って分数冪も許して
+\[
+ P=((w-\mu)^2-\Delta)^L
+       \eta^{U/h}\big(B+A\eta^{-j/h}(w-\mu)\big)
+\]
+と書ける。$A,B$ は定数である。
+
+以下、$Y$ の函数体を読むために次の事実を使う。
+$\sigma$ を添加した後の剰余体は $\C(\eta,\sqrt\Delta,\zeta)$ である。
+実際、分離後は各係数が一意な $L$ 重根としてこの体の定数体
+$\C(\eta,\sqrt\Delta)$ に入るので、展開から分かる。
+$\sigma\mapsto\gamma\sigma$ による $\mu_m$ のうち選んだ円板の付値を保つ群の
+固定体が元の剰余体である。これは命題\ref{prop:equal-row}の固定体の議論、
+または有限 Galois 拡大での分解群の性質による。
+$\C(Y)$ はその固定体と $\C(\eta,\sqrt\Delta)$ の交わりに等しい。
+実際、一般ファイバーの幾何的既約性から $\C(Y)$ は $\C(S)$ で相対代数閉である。
+
+\smallskip\noindent\textbf{二項がともに現れる場合。}
+$\lambda\kappa\ne0$ とすれば $h\mid m,2j$ であり、
+$U$ または $U-j$ が $h$ の倍数なので $h\mid2$ である。
+$\Delta$ は有限非零点に単純零を持つので平方でなく、
+$\mu_m$ 全体が付値を保つ。実際、$\eta$ と選んだ根に対する作用が
+二次拡大上で定まり、後続の中心は一意に決まる。
+$h=1$ のとき $t=(w-\mu)\eta^{-j}$ の剰余を取れば
+$t^2=\lambda+\kappa\eta^{-m}$ であり、固定体の計算から $Y$ は $t$ の一次分数式である。
+前命題の留数計算により
+\[
+ (H/Q)^m=\mathrm{const}\cdot
+ \left(\frac{\kappa}{t^2-\lambda}\right)^{m+1}
+ \left((t^2-\lambda)\frac{Y'_t}{Y}\right)^{mL}(B+At)^m .
+\]
+$Y$ の零が有限点なら、$t^2=\lambda$ の点でもそれ以外でも右辺に極が生じる。
+無限遠点でも $mL>2(m+1)$ より同様で、$(H/Q)^m\in\C[Y]$ に反する。
+$h=2$ なら $j$ は奇数であり、$\gamma=-1$ が $\eta$ を固定し二根を交換する。
+従って $Y$ は $V=\eta^{m/2}$ の一次分数式である。
+$A,B$ の一方だけが非零で、$A=0$ なら $\epsilon=0$、さもなくば $\epsilon=1$ とすると
+\[
+ (H/Q)^m=\mathrm{const}\cdot V^{m+1}
+      (\lambda+\kappa/V)^{m(L+\epsilon)/2}
+          (VY'_V/Y)^{mL}.
+\]
+$Y$ の零では $V=0,\infty$ を含め右辺に極が生じる。
+
+\smallskip\noindent\textbf{高次の単項式だけの場合。}
+$\kappa=0$ とする。$s=2j/h$ は三以上の奇数であり、
+偶数なら両根がそれぞれ共変である。従って $\mu=0$ である。
+$\eta=u^2,\ w=\sqrt\lambda u^s$ と剰余を表せば分解群は $\mu_m$ で、
+$u$ に忠実に作用する。実際、$u$ を固定する元は $\eta,\zeta$ を固定し
+$H$ を固定するので自明となる。よって $Y$ は $u^m$ の一次分数式である。
+$P$ で $A,B$ の一方だけが非零なので $C$ は $u$ の単項式であり、
+分離後の中心は全て $u$ の Laurent 多項式である。
+従って $Y$ は $u$ の有限非零点に極を持たず、留数計算から零も持たない。
+$Y=\mathrm{const}\cdot u^{\pm m}$ を代入すると
+\[
+ H/Q=\mathrm{const}\cdot u^{2(m+1)/h}
+\]
+となるので正号に限る。場合 I は $P$ の $\eta$ 次数が $sL>D$ となり不可能である。
+
+場合 II は命題\ref{prop:equal-row-squarefree}の終結式の議論を使う。
+$n=m-h,\ q=m-2h,\ R_0=2(m+1)/h$ と置くと、
+$a,b,c,d_0$ に対する式\eqref{eq:equal-row-sections}の $Y$ の指数は
+それぞれ $R_0,R_0-2,R_0-2,R_0-4$ となる。
+特に $R_0$ は整数である。
+$e_b=I(a,b)-n(Lm+R_0)$ とし $e_c$ も同様に定めると、
+$2n=m+q$ より $e_b+e_c=0$ である。
+一方、式\eqref{eq:equal-row-resultant}の初めの二指数の差は
+$hR_0-2m=2$ なので、式\eqref{eq:equal-row-width}の上限を $2L+1$ にした評価から
+$0\le e_b,e_c\le2$、よって両者は零である。
+命題\ref{prop:equal-row-squarefree}と同じ一般の行と列に対する原始終結式では
+\[
+ P_i(v;0,0)\doteq[\tau^m]P_i\doteq A_i(v),\qquad
+ [\xi^n]P_i\doteq p^2 A_i(v).
+\]
+従って $\deg A_i\le1$ である。
+$p$ の各根で $u=0$ の根の一つは無限遠へ行くので、
+同命題の一般の階数一方向を使う議論から両方の $A_i$ はそこで消える。
+従って $A_b,A_c$ は一次で比例し、双方の $P_i$ の $v$ 次数は $2L+1$ に達する。
+同命題の無限遠での相反性から $n=m-n$ が必要で、$m>2h$ に反する。
+
+\smallskip\noindent\textbf{低次の単項式だけの場合。}
+$\lambda=0,\ \delta=(2j-m)/h$ とする。
+$\mu\ne0$ なら $j/h$ は正整数である。
+場合 I では原始二次式の $y$ 次数が二以下なので $j=h$ が必要だが、
+このとき $\delta<0$ であり、分母を払うと三次以上となる。
+場合 II でも $2j/h\le4$ が必要なので $j=2h$ に限る。
+この場合も第一列から第二列の適当な定数倍を引いて二根の平均の二次項を除ける。
+従って $\mu=0$ としてよい。
+
+$\delta\ge0$ なら原始二次式は $x^2-\kappa T y^\delta$ である。
+場合 I では $\delta\le1$、場合 II では $\delta\le2$ である。
+$\delta=2$ なら $m=2(j-h)$ であり
+$U=1-(L-2)(j-h)<0$ に反する。
+$\delta=0$ なら $m=2j$、
+$U=2h+1-(L-2)(j-h)\le2h$ である。
+従って $C$ は次数二以下の多項式で前命題の分母の議論に反する。
+$\delta=1$ なら $m=2j-h$、
+$U=h+1-(L-2)(j-h)\le h$ なので、$t=w$ を独立変数にして
+$\eta=t^2/\kappa$ の近くで展開すると $L$ 次係数は $t$ について二次以下となり、
+前命題の $\deg\Delta=1$ の場合と同じ矛盾を得る。
+
+$\delta=-b<0$ なら原始二次式は $y^b x^2-\kappa T$ である。
+場合 II では $b+4>2D/L$ に反する。
+場合 I では $U\ge Lhb$ より
+\[
+             ((L-1)b-2)h+(L-2)(j-h)\le1 .
+\]
+従って $b=1$、かつ $L=3,\ j=h+1$ または $L=3,4,\ j=h$ に限る。
+$j=h$ なら $m=3h$ で、重み $W=m+1+2Lh$ から $h=1$ を得る。
+残りの因子の重み $U-Lhb$ を計算すれば表の通りとなる。
+\end{proof}
+
+\begin{corollary}\label{cor:odd-split}
+$B_p\simeq G,\ D=2L+1$ とする。命題\ref{prop:odd-disk}の順序で
+二円板なら、前命題の表の第一行だけが残る。この場合も $y,z$ を交換すると
+共変な一円板になる。具体的に、交換前の記号で $s=h+1$ と置くと
+\[
+ m=3s-1,\qquad z=\sigma^s\theta,\qquad
+ y=\sigma^{s-1}\kappa/\theta^2+\cdots+\sigma^{5s-2}\xi
+\]
+であり、途中の係数は $\theta$ の Laurent 多項式である。
+標準最高次部 $F(y,z)$ は $y^3z^2$ で割れ、最低全次数の項は
+$y^3z^6$ の非零定数倍である。
+\end{corollary}
+\begin{proof}
+$yz^2-\kappa T$ の初項が消えるので、$d_0^2$ と $\kappa b$ の初項は一致する。
+第一行から第二行の $d_0/\kappa$ 倍を引く自己同型で、第二列は
+$(b-d_0^2/\kappa,d_0)$ になる。表の後二行では $d(b)=2,\ d(d_0)=1$ なので、
+新しい二成分はともに単純な極を持ち、定理\ref{th:two-simple-poles}に反する。
+
+第一行では $L=3,\ D=7$ である。$w=\theta$ を固定して $\eta$ を展開すると、
+分離時の最低次係数は $(\eta\theta^2-\kappa)^3$ の定数倍である。
+命題\ref{prop:odd-disk}の $\deg\Delta=1$ の場合と同じく、
+$\theta$ によるパラメータの微分が非零であることから、独立な剰余が現れるのは
+$y$ の指数 $k'=2m-s=5s-2$ であり、最後の次数は三である。
+途中の各段階では三次係数が $\theta^6$ の非零定数倍のまま変わらず、
+三重根は一意である。従って各係数は Laurent 多項式であり、
+$m=(s-1)+2s$ より最初の項が共変なので以後も共変である。
+
+補題\ref{lem:contact-growth}を交換後に適用する。
+$2m>3s+1$ より、次数 $k'/s$ 未満で定数項のない多項式 $Z_*$ を用いて
+\[
+        \ord_u F(Z_*(u^s)+u^{k'}t,u^s)\ge 7m+1=6s+3k'
+\]
+を得る。一方、前命題の重みで $F$ の各項 $y^i z^j$ は
+$(s-1)i+sj\ge9s-3$ で、等号は $(3,6)$ のみである。
+$i,j\le7,\ s\ge2$ より全次数は九以上であり、九次部分は
+$y^2 z^6(cy+c'z)$、$c\ne0$ である。
+$Z_*'(0)$ は $y^2(cy+c')$ の三重根である。
+実際、上の式の $t^a$ の係数で指数 $9s+a(k'-s)$ を見ると、
+$a=0,1,2$ では上の下界未満だから、九次部分の対応する Taylor 係数が消える。
+よって $c'=0,\ Z_*'(0)=0$ であり、全ての項に $y^3 z^2$ が含まれる。
+さらに $Z_*\ne0$ なら $r=\ord_0 Z_*\ge2$ として
+$F_{yy}(Z_*(z),z)$ の位数は $6+r$ である。
+九次の項だけがこの位数を与えるからである。
+しかし $t^2$ の係数から $s(6+r)\ge6s+k'$ を要し、$r<k'/s$ に反する。
+従って実際には $Z_*=0$ である。
+\end{proof}

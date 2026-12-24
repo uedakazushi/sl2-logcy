@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.57).
+"""Checks for the recognition section (sections 42 and 48, v0.58).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -18,6 +18,7 @@
 12. Orbit-linear slopes, interpolation at zero, split centers and the last change.
 13. Orbit quadratics, the two matrix identities, equality and split centers.
 14. Equal row weights, five leading relations and the polarized discriminant.
+15. Curve centers, critical slice of the cone, contact and conjugate disks.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -930,7 +931,97 @@ def check_equal_contact():
     print("equal contact: two charts, genus, intersections and leading powers")
 
 
+def check_row_secants():
+    from sympy import symbols, cancel
+    s, j, t, x, v, w, a, b, d, r, u = symbols('s j t x v w a b d r u')
+    pf = -1+(1-s)*(1-j)/(1-t)+s*j/t
+    assert cancel(pf*t*(1-t)-(s-t)*(j-t)) == 0
+    K, H = a*x+d*u, b*x-d
+    Tv, Tw = K+H*v, K+H*w
+    assert cancel(v*x/Tv-w*x/Tw-x*K*(v-w)/(Tv*Tw)) == 0
+    assert cancel(x/Tw-x/Tv-x*H*(v-w)/(Tv*Tw)) == 0
+    for m in range(5,101):
+        k=2*m-1
+        assert 9*m*m>16*k
+        for r in range(5,101):
+            assert (m*r)**2-2*k*m*r > 2*k*(r-2)**2
+        for L in range(3,101):
+            assert ((2*L+1)*m+1 <= L*k+2*L+3) == (L>=m-2)
+    print("row secants, cross ratios and genus estimates")
+
+
+def check_conic_poles():
+    import sympy as s
+    X,T,V,P,Q,B,J1,J2,c0=s.symbols('X T V P Q B J1 J2 c0')
+    def verify(e):
+        assert s.cancel(e)==0
+    q=X*V-T**3-T*J1
+    h=T**2*P+V*q
+    j0=X*(T*V+P)-T**4-T**2*J1-J2-c0
+    verify(X*P+T*q-J2-c0-j0)
+    verify(T*h-V*(J2+c0)+P*(q+T*J1)-V*j0)
+    verify(X*h-T**2*(J2+c0)-q**2-T*J1*q-T**2*j0)
+    f1=X*V-T**3
+    f2=X*P+T*Q
+    f3=V*Q+T**2*P
+    f4=T*B-V*J2+P*Q+T*P*J1
+    f5=X*B-T**2*J2-Q**2-T*J1*Q
+    verify(P*f1-V*f2+T*f3)
+    verify(Q*f1-X*f3+T**2*f2)
+    verify(B*f1-V*f5+T**2*f4-(Q+T*J1)*f3)
+    verify(B*f2-P*f5-Q*f4-J2*f3)
+    verify(X*f4-T*f5+J2*f1-(Q+T*J1)*f2)
+    print("3 identities and 5 S-pairs verified")
+
+
+def check_six_and_disks():
+    from sympy import symbols, expand, Poly, binomial
+    T,V,L,p,q,x,X,A,z = symbols("T V L p q x X A z")
+    U = T**2-x*X
+    P1 = x**3-T*X-p*x*T-q*x**2
+    P2 = x**2*T-X**2-p*x*X-q*x*T
+    K = (x**2-q*x)*P1-(X+p*x)*P2+(x*T+p*X-q*T+p**2*x)*U
+    def chart(poly):
+        return expand(poly.subs(X,x**2*L-A*T-x*(A**2+p)).subs(T,V+x*A)
+                      .subs(x,A**3+p*A+q+V*L))
+    for rel in (P1-U*A, P2-U*(x*L-A**2), K-U**2*L):
+        assert chart(rel)==0
+    assert expand((A-z)*(A**2+A*z+z**2+p)-(A**3+p*A-z**3-p*z)) == 0
+    kappa, s, w, t, delta, B = symbols("kappa s w t delta B")
+    R = w**3*(1+w)**2-3*kappa*t*w**2*(1+w)+s*t**2*w**2
+    assert expand(R.subs(w,kappa*t)).coeff(t,4)==-kappa**4+s*kappa**2
+    assert expand(R.diff(w).subs(w,kappa*t)).coeff(t,3)==-kappa**3+2*s*kappa
+    for n in range(3,31):
+        r=n+1
+        def coef(i):
+            if i>2*n+1: return 0
+            return (A if i%2 else B)*binomial(n,i//2)*(-delta)**(n-i//2)
+        c=1
+        inv=coef(r)**2
+        for i in range(1,r+1):
+            c=-c*Fraction(r+i,r-i+1)
+            inv+=2*c*coef(r-i)*coef(r+i)
+        assert set(Poly(inv,A,B,delta).monoms()) == {(0,2,n-1),(2,0,n)}
+    # Swap the two coordinates in the last split case, L=3, m=3s-1.
+    for step in range(2,501):
+        m, k = 3*step-1, 5*step-2
+        assert 2*m>3*step+1 and 7*m+1==6*step+3*k
+        assert all(9*step+i*(k-step)<6*step+3*k for i in range(3))
+        terms = {(i,j) for i,j in product(range(8),repeat=2)
+                 if (step-1)*i+step*j>9*step-3 or (i,j)==(3,6)}
+        assert min(i+j for i,j in terms)==9
+        assert {(i,j) for i,j in terms if i+j==9}=={(3,6),(2,7)}
+        assert all(i>=3 and j>=2 for i,j in terms-{(2,7)})
+    opts = [(m,i,j) for m in range(4,13,2) for i in range(2,m,2)
+            for j in range(i,m,2) if m-i-j>=4]
+    assert opts==[(8,2,2),(10,2,2),(10,2,4),(12,2,2),(12,2,4),(12,2,6),(12,4,4)]
+    print("cone chart, sextic coefficients, seven pole patterns and split disks")
+
+
 if __name__ == "__main__":
+    check_row_secants()
+    check_conic_poles()
+    check_six_and_disks()
     check_equal_contact()
     check_weighted_cubic()
     check_strict_double()

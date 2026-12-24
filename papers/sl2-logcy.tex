@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.57（研究草稿）}
+\date{2026年12月24日\quad v0.58（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -339,6 +339,23 @@ Ike \cite[(4.41)--(4.51)]{IkeClean} の清浄交叉の計算を用いる。
 \]
 となる（定理\ref{th:orbit-two-constant}）。これは同型に対する必要条件である。
 
+これらの軌道次数の制約には、標準次数に上限を置かない応用がある。
+同じ行や列の二成分がともに単純極なら、例外面の一般の直線は行の平面で直線になる。
+二本の交点での持ち上げの差を計算し、四本の複比を比べると、
+軌道上一次で例外面の各一般直線上では定数となる函数が生じ、矛盾する
+（定理\ref{th:two-simple-poles}）。また無限遠の中心が双次数 $(1,1)$ ならば、
+軌道上二次の函数を用いて最大の極が二位の場合を除ける（定理\ref{th:conic-two}）。
+従って $B_p$ の標準次数 $2L+1$ で残る中心は点だけである。
+この次数で行比の展開に共役な二つの円板が残るのは
+$L=3$ の一型に限られる（系\ref{cor:odd-split}）。
+共変な一円板での接触条件と最高次部の小さい成分については
+補題\ref{lem:contact-growth}と定理\ref{th:contact-component}で述べる。
+
+$Y_h$ で六次なら、行比の展開から二次錐の二重被覆が多項式座標で復元できる。
+臨界直線を通る切断上で単元のノルムを調べると、二位の極の特定の初項を除ける。
+その結果、行列成分の極の位数は七つの表に限られる（定理\ref{th:cone-six-table}）。
+各表の実現可能性はなお未決定である。
+
 正の距離の二族と三極の二次式では、どの行列座標でも $t$ の次数は三以上である
 （定理\ref{th:quad-exclude-two}、\ref{th:long-exclude-two}）。
 ここで三極の「二次式」は列の方程式の $t$ 次数を指す。
@@ -628,6 +645,12 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/cubic-orbit}
 \input{sections/equal-cubic}
 \input{sections/equal-contact}
+\input{sections/simple-row}
+\input{sections/conic-poles}
+\input{sections/contact-bound}
+\input{sections/odd-disk}
+\input{sections/cone-six}
+\input{sections/cone-trace}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

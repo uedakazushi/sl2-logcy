@@ -1,0 +1,209 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{双次数 \texorpdfstring{$(1,1)$}{(1,1)} の中心と二位の極}
+\begin{lemma}\label{lem:two-simple-slice}
+$T,V,P$ は $G$ の函数体を生成し、$d(T)=d(V)=1$ で両初項は独立、
+$d(P)\le1$ とする。体積形式は $d(H)=2$ なる有理函数 $H$ に対して
+$\Omega=\mathrm{const}\cdot dT\wedge dV\wedge dP/H$ とする。
+$G$ 上の非零正則函数に
+\[
+          (T,V,P)\longmapsto (xT,xV,xP)
+\]
+を施した $x=\infty$ での展開の最高項が常に $x^W F(T,V,P)$、
+$W\ge0,\ F\in\C(T,V)[P],\ \deg_P F\le W$ となり、
+全ての係数が $T,V$ の単項式を分母に持つ多項式とする。
+このとき $d(f)=-1$ なる正則函数は存在しない。
+\end{lemma}
+\begin{proof}
+$T,V$ を固定する有理導分 $\partial_P$ の増分は零以下である。
+実際、$dg\wedge dT\wedge dV$ を $H\Omega$ で割り、
+$\Omega$ の単純極と $d(T)+d(V)=d(H)$ を用いればよい。
+$f$ の最高項を上のように書き、$d(P)=1$ なら $P_*=\operatorname{in}(P)$、
+$d(P)<1$ なら $P_*=0$ とする。
+$T,V$ を初項に置き換えた $F$ の $P_*$ での重複度を $K$ とすると
+\[
+                     d(\partial_P^K f)=W-K\ge0
+\]
+となり矛盾する。実際、微分後の展開は各項を $P$ で微分して $x$ で割る操作を
+$K$ 回反復して得られる。係数は次数が $x$ の指数と一致する斉次式である。
+局所方程式を $s$ とし、$x=s^{-1}$、三変数を $sT,sV,sP$ と置けば
+前二者は単元、第三は正則なので各係数は正則で展開は付値の完備化で収束する。
+有理式の分母を掛ければもとの等式に戻る。
+\end{proof}
+
+\begin{theorem}\label{th:conic-two}
+定理\ref{th:orbit-linear}の両模型において、無限遠での中心が双次数 $(1,1)$ の
+既約曲線ならば、行列成分の極の位数の最大値は三以上である。
+\end{theorem}
+\begin{proof}
+定数行列の作用で中心を対角線とし、行列を
+$\left(\begin{smallmatrix}a&b\\ b+T&D\end{smallmatrix}\right)$ と書く。
+最大の極を二以下と仮定する。第一行を第二行に加える導分
+$\delta T=a,\ \delta D=b$ について定理\ref{th:orbit-linear}を用いると、
+$T$ は正の極を持ち、中心の仮定から
+\[
+                   d(a)=d(b)=d(D)=2,\qquad d(T)=1
+\]
+となる。$a,b,D$ の初項の関係は $aD=b^2$ だけである。
+$\delta$ の最大増分は高々四である。
+
+\smallskip\noindent\textbf{第一の関係。}
+$a,b,D,T$ の重みを $2,2,2,1$ とし、$aD$ を消去した $f$ の最高部に
+$a=u^2,b=uv,D=v^2$ を代入する。
+代入の核は $aD-b^2$ であるから、これは非零の斉次式 $F(u,v,T)$ となる。
+その重みを $W$ とし、$u,v$ を初項の分解に対応する元に取る。
+$T$ の初項での $F$ の重複度を $K$ とすれば、
+\[
+                 W+K=d(\delta^K f)\le4K-1 .
+\]
+実際、形式的に最大の増分一を与えるのは $a\partial_T$ だけである。
+$u,v$ は代数独立なので、$T$ の初項が満たす原始既約式と
+$(u,v)\mapsto(-u,-v)$ による相異なる共役の積（重複は除く）は、その $K$ 乗が $F$ を割る。
+従って積の次数は三未満である。
+以後、初項の等式を $\sim$ で表す。必ず
+\[
+          T^2\sim\ell(a,b,D)
+\]
+となる。実際、一次の $T$ と $u,v$ の非零一次式の和は二つの共役を持つ。
+既約式が二次なら半不変で、反不変な二次式は $T$ と一次式の積である。
+行列への合同変換 $M\mapsto C M C^{\mathsf t}$、$\det C=1$ は $T$ を保ち、
+対角線上では二変数の基底変換を誘導する。
+従ってある $\lambda\ne0$ について
+$D\sim\lambda T^2$ または $b\sim\lambda T^2$ とできる。
+新しい行列で改めて上記の導分を取る。
+
+\smallskip\noindent\textbf{二度目の関係。}
+前者では $X=\lambda a,\ V_0=T^2-D/\lambda$、
+後者では $X=a/\lambda^2,\ V_0=b-\lambda T^2$ とする。
+いずれも $d(V_0)\le1$ であり、$V_0-\gamma T$ はどの定数 $\gamma$ に対しても
+軌道上二次なので、定理\ref{th:orbit-two-constant}より
+$d(V_0-\gamma T)=1$ である。
+$X,T,V_0$ に重み $2,1,1$ を与え、残る変数 $b$ または $D$ には二を与える。
+行列式の最高部だけを課した環とその単射な表示は次の通りである。
+\[
+ \begin{array}{c|c|l}
+ &\text{関係}&\text{表示}\\ \hline
+ \mathrm{I}& XT^2=b^2& X=u^2,\ b=uT\\
+ \mathrm{II}& XD=T^4& X=u^4,\ D=v^4,\ T=uv
+ \end{array}
+\]
+いずれも表示の核が左の関係で生成されるのは、関係が既約で像の超越次数が
+$V_0$ を含めて三であることによる。
+場合 I で $b^2$、場合 II で $XD$ を消去して $f$ を書けば、
+その最高部はこの表示で非零である。
+重みを $W$、$V_0$ の初項での重複度を $K$ とすると今度は
+\[
+                W+2K=d(\delta^K f)\le4K-1 .
+\]
+実際、形式的な最大増分二は $V_0$ を微分して $Ta$ の非零定数倍を取るときだけ生じる。
+従って場合 I では $u,T,V_0$ に関する既約関係の次数は二未満である。
+$V_0\sim\alpha u+\beta T$、$\alpha\ne0$ となり、
+$V=(V_0-\beta T)/\alpha$ とすれば $X\sim V^2,\ b\sim TV$ を得る。
+
+場合 II では $u,v,V_0$ の重みを $1,1,2$ に倍増する。
+$\mu_4$ の作用 $(u,v)\mapsto(\zeta u,\zeta^{-1}v)$ による
+原始既約式の相異なる共役の積は重み四未満である。
+各式の重みは二以上なので、関係は一つで半不変である。
+重み二なら $V_0\sim\gamma uv$ となり排除済みである。
+重み三なら $V_0$ の係数が $u$ または $v$ の定数倍であり、
+$X,D$ を必要に応じて交換する。実際、$a,D$ の交換と $b,b+T$ の交換で行列式は保たれ、$T$ は符号を変え、$V_0$ は $T$ の一次式だけ変わる。定数倍も調整すれば
+\[
+                  u V_0\sim\alpha v^3+\beta u^2v,\qquad \alpha\ne0
+\]
+とできる。ここで $u,v$ は初項を分解した元を表す。
+$V=(V_0-\beta T)/\alpha$ とすれば $D\sim TV$ となる。
+以下いずれの場合にも $T,V$ の初項は代数独立である。
+
+\smallskip\noindent\textbf{場合 I の最後の座標。}
+$P=b-TV,\ Q=X-V^2$ と置く。両者の $d$ は一以下である。
+$D/\lambda=T^2-\alpha V-\beta T$ なので
+\[
+       (Q+V^2)(T^2-\alpha V-\beta T)=(P+TV)(P+TV+T)+1 .
+\]
+この式の全次数三の部分は
+\[
+       T^2 Q=V^2(\alpha V+\beta T)+2TVP+T^2 V
+\]
+で、$\alpha\ne0$ より既約である。
+全ての変数を重み一として任意の非零正則函数の最高部がこの関係で消える限り、
+関係式で重みを下げられる。従って $Q$ を消去したときの
+補題\ref{lem:two-simple-slice}の最高項は、この最後の最高部に
+上の式の $Q$ を代入した非零の式である。
+$Q$ の最高項は $P$ に関して一次以下だから、その補題の次数条件が成り立つ。
+展開の分母は $T$ の冪だけであり、体積形式は
+$dT\wedge dV\wedge dP/D$ の定数倍なので矛盾する。
+
+\smallskip\noindent\textbf{場合 II の最後の座標。}
+関係式は
+\[
+          XD=T^4+T^2 J_1+J_2+c_0,\qquad
+       J_i=J_i(T,V)\text{ は斉次 $i$ 次},\quad J_2(0,V)=c_1 V^2,\quad c_1\ne0
+\]
+となる。実際、$b=\lambda T^2+\alpha V+\beta T$ なので
+$J_2=(\alpha V+\beta T)(\alpha V+(\beta+1)T)/\lambda^2$ である。
+\[
+     P=D-TV,\qquad Q=XV-T^3-TJ_1,\qquad B=T^2P+VQ
+\]
+とする。次の五つの等式が成り立つ。
+\begin{align*}
+ XV&=T^3+Q+TJ_1, & XP+TQ&=J_2+c_0,\\
+ VQ+T^2 P&=B, & TB&=V(J_2+c_0)-P(Q+TJ_1),\\
+ XB&=T^2(J_2+c_0)+Q^2+TJ_1Q .
+\end{align*}
+$d(P)\le1$ であり、第二、第四の等式から $d(Q),d(B)\le2$ となる。
+$T,V,P$ の重みを一、$X,Q,B$ の重みを二とする。
+$D=TV+P$ により $X,Q,B$ を消去したときの形式的な最高部は
+\[
+    X_*=T^3/V,\qquad Q_*=-T^2P/V,\qquad
+    B_*=(VJ_2-P(Q_*+TJ_1))/T
+\]
+である。この代入の核が、五式の最高部
+\[
+ \begin{gathered}
+  F_1=XV-T^3,\quad F_2=XP+TQ,\quad F_3=VQ+T^2P,\\
+  F_4=TB-VJ_2+PQ+TPJ_1,\quad
+  F_5=XB-T^2J_2-Q^2-TJ_1Q
+ \end{gathered}
+\]
+で生成されることを確かめる。
+
+まず $B>X>V>P>Q>T$ の辞書式順序で先頭単項式は順に
+$XV,XP,VQ,TB,XB$ であり、五式は Gröbner 基底である。
+実際、先頭単項式が互いに素でない組
+$(1,2),(1,3),(1,5),(2,5),(4,5)$ の $S$ 多項式は順に
+\[
+  -TF_3,\quad -T^2F_2,\quad
+  -T^2F_4+(Q+TJ_1)F_3,\quad
+  QF_4+J_2F_3,\quad
+  -J_2F_1+(Q+TJ_1)F_2
+\]
+であり、各表示の先頭単項式は対応する最小公倍式より小さい。
+初項イデアルが平方因子のない単項式で生成されるので、五式のイデアルは根基的である。
+実際、非零の標準剰余の先頭単項式はどの冪も初項イデアルに入らない。
+
+$T\ne0$ では $V\ne0$ で上記の代入の像そのものである。
+$T=0$ で $V\ne0$ なら $X=Q=0$、従って $F_4=-c_1 V^3$ となり不可能である。
+$T=V=0$ では $XP=PQ=0,\ XB=Q^2$ が残る。
+$P=0$ の二次錐では、$X\ne0$ の点を
+$T\to0,\ V=T^3/X,\ P=-TQ/X$ で実現できる。
+$X=Q=0$ の平面では $P$ を固定し、
+$T=s^3,\ V=\gamma s$ として $s\to0$ とすれば $\gamma\ne0$ で $B\to c_1\gamma^3$ となる。
+従ってどちらも代入の像の閉包に含まれ、核の主張を得る。
+
+以上から、最高部が代入で消えれば五つの等式で重みを下げられる。
+よって各非零正則函数で補題\ref{lem:two-simple-slice}の最高項が
+これらの代入で得られる。$X_*,Q_*,B_*$ は $P$ についていずれも二次以下であり、
+全展開の分母は $T,V$ の単項式である。
+体積形式は $dT\wedge dV\wedge dP/D$ の定数倍なので、同補題により矛盾する。
+\end{proof}
+
+\begin{corollary}\label{cor:conic-three}
+$B_p\simeq G$ とし、無限遠での中心が曲線であれば $D\ge3L+1$ である。
+さらに中心が直線であれば $D\ge4L+1$ である。
+ここでは $D$ は例外面の素方程式の標準次数とする。
+\end{corollary}
+\begin{proof}
+定理\ref{th:quadric-curve-center}で双次数 $(1,1)$ の場合は前定理を用いる。
+直線の場合は同定理の記号で $n\ge2$ が定理\ref{th:two-simple-poles}から従い、
+$n\mid m,\ n<m$ なので $m\ge4$ である。
+いずれも命題\ref{prop:quadric-strict-degree}より結論を得る。
+\end{proof}
