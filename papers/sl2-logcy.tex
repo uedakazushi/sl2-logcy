@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.64（研究草稿）}
+\date{2026年12月24日\quad v0.65（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -76,7 +76,9 @@ $D_r$ 型では開部分全体に対し各階数で有界な方程式と同型�
 二次式の二つの表示を貼り合わせる族に尽きる。貼り合わせの族では、円に沿って自己交叉する
 レンズ空間の完全 Lagrange 浸入を構成し、二つの局所系と層の二重化を用いて
 周囲が $\mathrm{SL}_2$ と双正則同型にならないことを示す。
-この二値の場合に残る実現問題は、一列の長さが一、他列の長さが四以上の修正に限られる。
+この二値の場合に残る実現問題は、一列の長さが一、他列の長さが $M\ge4$ の修正に限られる。
+正標数での留数と Cartier 作用素を用い、この修正が実現すれば
+例外面の方程式の標準次数が $2M+1$ 以上となることを示す。
 また同一の開部分に付随する加法群作用が、表示の交換で線形化できなくなる例を与える。
 \end{abstract}
 
@@ -367,15 +369,26 @@ $4\le m\le\min(8,L+2)$ に限られる（定理\ref{th:odd-final-poles}）。
 極を持つことと矛盾する（命題\ref{prop:odd-fixed-row}）。
 残る場合には、最高次曲線の双次数 $(2,1)$ または $(1,2)$ の成分を使って
 別の二変数で近似を行う。補助重みの比較でこの場合も排除でき、
-結局 $B_p$ での下界は $D\ge 2M$ となる（定理\ref{th:twice-length}）。
-さらに $D=2M$ では、先行する定数項のない共変な一円板に対し、
-一般軌道上の次数は $N=L$ に限られる（命題\ref{prop:even-N}）。
-最初に分母が現れる係数を使って独立変数を交換すると、最高係数が多項式になる
-（補題\ref{lem:even-interchange}、命題\ref{prop:even-base}）。
-これにより定理\ref{th:even-diagonal}の係数と射影の仮定を取り除き、
-$h=1$ なら $D\ge2M+1$ を得る（定理\ref{th:even-no-one}）。
-$h\le\nu(z)$ で $D=2M$ の場合も、射影は正の向きに限られ、
-切断の種数から $(m,h)$ は九通りとなる（系\ref{cor:even-disc-table}）。
+$D\ge 2M$ が従う（定理\ref{th:twice-length}）。
+$D=2M$ に対しても、一円板の展開で最初に分母が現れる係数を使い
+独立変数を交換する方法がある（命題\ref{prop:even-base}、系\ref{cor:even-disc-table}）。
+
+この次数の壁を越えるには、修正前の面に沿う留数を正標数に移す。
+最高次形式の Cartier 作用素の局所公式は
+\cite[Definition 1.3.5, Lemma 1.3.6]{BrionKumar}による。
+ここでの工夫は、中心に沿う消滅から留数の最高部に連続する指数の範囲を確保し、
+作用素の出力が非定数となる入力を低い次数で作ることである。
+標数零での軌道次数二以下の排除は有限次元の階数条件として使える。
+最大の極の位数を $m$ とすると、円板に関する仮定なしに
+\[
+      D+1/m\ge 5LM/(2L+1),\qquad D\ge2M+1
+\]
+を得る。一行または一列を固定した一般軌道上でも例外面の方程式の次数は
+$2L+1$ 以上となる（定理\ref{th:cartier-degree}）。
+さらに修正前の環で標準次数最小の非定数函数を選ぶと、
+留数の同じ計算により二次曲面上の最高部が単項式となる。
+その一般切断に現れる負定値格子を射影完全交叉の負指数と比較すると、
+$M$ が大きいとき $D$ は $M^{4/3}$ の正定数倍以上となる（定理\ref{th:cartier-lattice}）。
 
 $Y_h$ では任意の標準次数 $D$ に対し、行列の一成分を固定した平面で
 例外面の方程式の等位曲線の種数を調べる。修正前の二次錐とその重み付き極限への
@@ -707,6 +720,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/odd-simple}
 \input{sections/odd-exact}
 \input{sections/even-disc}
+\input{sections/cartier-degree}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

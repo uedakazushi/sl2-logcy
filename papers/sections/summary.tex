@@ -51,20 +51,20 @@ $(1,1,2)$ で二値とも非零なら各値で個別に単独の単純零端に�
 実現は周囲の認識と同値である（定理\ref{th:two-value-extension}、系\ref{cor:two-value-list}）。
 系\ref{cor:nonzero-again}により $(-)$ と $Z_k$（$k>0$）は実現せず、
 $(+)$ はすべて実現する。未決定なのは $B_\varphi$ のみで、一列の長さは一、
-他列の長さ $M$ は四以上である。実現すれば例外面の方程式の標準次数は
-$2M$ 以上である（定理\ref{th:twice-length}）。
-$L=M-1$ とすると、無限遠の中心が曲線なら標準次数は $3L+1$ 以上、
+他列の長さ $M$ は四以上である。実現すれば、$L=M-1$、行列成分の最大の極の位数を $m$ として、
+例外面の方程式の標準次数 $D$ は
+\[
+           D+1/m\ge 5LM/(2L+1),\qquad D\ge2M+1
+\]
+を満たす。一行または一列を固定する一般軌道上での次数も $2L+1$ 以上である
+（定理\ref{th:cartier-degree}）。
+この証明では修正前の面の留数に Cartier 作用素を使う。
+円板の個数や先行する定数項に条件を課さず、系\ref{cor:even-disc-table}の
+九通りも一括して除かれる。
+さらに、最小次数の函数の一般切断を用いると
+$D$ に $M^{4/3}$ の正定数倍の下界を得る（定理\ref{th:cartier-lattice}）。
+無限遠の中心が曲線なら標準次数は $3L+1$ 以上、
 直線なら $4L+1$ 以上である（系\ref{cor:conic-three}）。
-この下界の最後の段階では、$D=2L+1$ と仮定し、
-二円板と先行する非零の定数項を排除して
-$h=1,\ N=L,\ 4\le m\le\min(8,L+2)$ に帰着する
-（定理\ref{th:odd-split-exclusion}、\ref{th:odd-no-prefix}、\ref{th:odd-final-poles}）。
-第二行を固定した近似と二次のグラフから得る補助重みが矛盾を与える
-（命題\ref{prop:odd-fixed-row}、補題\ref{lem:odd-graph-weight}）。
-さらに $B_p$ では、式\eqref{eq:contact-disc}の共変な一円板で $h=1$ ならば、
-$D\ge2M+1$ である（定理\ref{th:even-no-one}）。
-同じ一円板で $D=2M,\ h\le\nu(z)$ を満たし得る $(m,h)$ は
-系\ref{cor:even-disc-table}の九通りに限られる。
 両模型とも、一行を固定する加法群または一列を固定する加法群の一般軌道に沿って
 二次以下となる非定数正則函数は、修正前の面で必ず極を持つ。
 実際、定理\ref{th:orbit-linear}の一次の排除と定理\ref{cor:orbit-two-dimension}の

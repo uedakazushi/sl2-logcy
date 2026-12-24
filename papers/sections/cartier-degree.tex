@@ -1,0 +1,268 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{留数の Cartier 作用素と標準次数}
+\label{subsec:cartier-degree}
+$B_p\simeq G$ を仮定する。ここでは円板の展開を用いず、定理\ref{th:orbit-two-constant}
+から直接、標準次数の下界を得る。第\ref{subsec:relative-quadric}小節の記号で
+$f=Z(Z+1)-XY,\ L=\deg p=M-1\ge3$ とし、$G$ の行列成分での最小全次数を
+$\deg_G$、$D=\deg_G f$ と書く。
+
+\begin{lemma}\label{lem:cartier-degree}
+標数 $\ell>0$ の代数閉体上、$G$ と $\A^3$ の函数体を同一視し、
+\[
+ \Omega=\frac{da}{a}\wedge db\wedge dc
+       \doteq \frac{dX\wedge dY\wedge dZ}{f}
+\]
+とする。$\doteq$ は非零定数倍を表す。両方で正則な函数 $F$ に対し、
+最高次形式の Cartier 作用素 $\mathcal C$ により
+$\mathcal C(F\Omega)=F'\Omega$ と置く。$F'$ は両方で正則であり、
+$w=(Z+1)/Y$ とすると
+\begin{align}
+ (F'|_S)\,dY\wedge dw &\doteq \mathcal C\big((F|_S)\,dY\wedge dw\big),
+                 \label{eq:cartier-residue}\\
+ \ell\deg_G F' &\le \deg_G F-2(\ell-1)\qquad(F'\ne0).
+                 \label{eq:cartier-degree}
+\end{align}
+\end{lemma}
+\begin{proof}
+滑らかな座標での最高次形式のトレース公式
+\cite[Definition 1.3.5, Lemma 1.3.6]{BrionKumar}は、
+各変数の指数が $\ell j+\ell-1$ の項だけを残し、指数を $j$ に、
+係数をその $\ell$ 乗根に替える。$\ell$ 乗を括り出せるので Laurent 展開にも使える。
+$G$ では $\Omega$ が基底なので正則性は保たれる。$\A^3$ では $S$ の外で同様であり、
+$S$ の一般点では座標 $f,Y,w$ で
+$\Omega\doteq (df/f)\wedge dY\wedge dw$ である。
+単純極までの項からは高々単純極しか生じず、その係数には $f^{-1}$ の項だけが寄与する。
+これで正規性から $F'$ の正則性と式\eqref{eq:cartier-residue}を得る。
+
+$G$ の射影二次曲面閉包で無限遠の一般点の座標を
+$t=1/a,\ y=b/a,\ z=c/a$ とすると $\Omega=-t^{-3}dt\wedge dy\wedge dz$ である。
+函数の標準次数はここでの極の位数に等しい。実際、最小次数表示の最高部は
+$ad_0-bc$ で割れず、階数一の行列上で恒等的に消えない。
+従って出力の最低指数 $-\deg_G F'-3$ に対して
+$\ell(-\deg_G F'-3)+\ell-1\ge-\deg_G F-3$ となる。
+\end{proof}
+
+\begin{lemma}\label{lem:cartier-weight}
+$0\ne A\in\C[S]$ が $\Gamma_p$ に沿い $m\ge1$ 位以上で消えるとする。
+$Y,w$ に重み $L,1$ を与える。$A$ の最高部を
+\[
+            Y^a w^b P(w^L/Y),\qquad P(0)\ne0,\quad n=\deg P
+\]
+と書くと、$a\ge Mm,\ b\ge0,\ n\ge m,\ 2a-b\ge(L+2)n$ である。
+\end{lemma}
+\begin{proof}
+$Z=Yw-1,\ X=Yw^2-w$ より $A$ は $Y,w$ の多項式である。
+$Y\ne0$ では $\Gamma_p$ の方程式は
+\[
+                 Q=Y^L\big(p(w-1/Y)-Y\big)
+\]
+である。これは $Y=0$ で非零定数であり、$Y$ の逆元を加えると
+$v=w-1/Y$ により $p(v)-Y$ と同伴である。従って $Q^m$ は多項式環で $A$ を割る。
+$Q$ の最高部は $Y^L(p_Lw^L-Y)$ なので $a\ge Mm,\ n\ge m$ である。
+さらに、$XY$ を含まない単項式 $X^iZ^j$ と $Y^k Z^j$（$k>0$）の最高項は
+$Y^{i+j}w^{2i+j}$ と $Y^{k+j}w^j$ で、互いに異なる。
+従って $A$ の最高部の全ての項で $w$ の指数は $Y$ の指数の二倍以下である。
+末項に適用すると $b+Ln\le2(a-n)$ を得る。
+\end{proof}
+
+\begin{proposition}\label{prop:cartier-nonconstant}
+補題\ref{lem:cartier-weight}の記号で
+\[
+ r=\max\left(2,\left\lceil\frac{a-n}{Ln}\right\rceil\right),\quad
+ s=\lfloor rb/a\rfloor+1,\qquad
+ \lambda=\frac{Lr+s}{La+b},\qquad \theta=a\lambda-r
+\]
+とする。このとき
+\begin{equation}\label{eq:cartier-cost}
+        0<\theta\le n\lambda<1,\qquad
+        m\lambda\le\frac{2L+1}{LM}.
+\end{equation}
+十分大きな正標数 $\ell$ へ還元し、最高部の両端の係数が消えないとする。
+$i=\lambda\ell+O(1)$ なる非負整数と、次数が一様有界な $X,Y,Z$ の単項式 $B$ を選んで
+\[
+          \mathcal C(A^i B\, dY\wedge dw)
+\]
+の係数の最高部に $Y^{r-1}w^{s-1}$ が非零係数で現れるようにできる。
+\end{proposition}
+\begin{proof}
+$0<\theta=(as-rb)/(La+b)\le1/L$ で、
+$(a-n)\theta\le nr$ より $\theta\le n\lambda$ である。
+$r=2$ なら
+\[
+ n\lambda\le\frac{2(2+1/L)}{L+2}<1,\qquad
+ m\lambda\le\frac{2+1/L}{M}.
+\]
+$r>2$ なら $a>(2L+1)n$ かつ $\lambda<1/(Ln)+1/a$ なので
+$n\lambda<1/L+1/(2L+1)<1$、また $m\lambda<1/L+1/M$ である。
+
+十分大きな固定整数 $C$ で $i=\lfloor\lambda\ell\rfloor-C$ とする。
+$\theta<n\lambda$ のとき、$k$ を
+$\lfloor\theta\ell\rfloor-n$ から $\lfloor\theta\ell\rfloor-1$ までの間で
+$[T^k]P(T)^i\ne0$ となるように取れる。実際、$H=P^i$ とすると
+$PH'=iP'H$ である。$1\le j\le ni<\ell$ で $T^{j-1}$ の係数を比べると、
+$jP(0)[T^j]H$ が直前の $n$ 個の係数で決まる。
+従って $n$ 個連続して零なら最高係数も零となる。
+$\theta=n\lambda$ のときは $k=ni$ とする。
+
+$A^i$ の最高部のうちこの $k$ に対応する項から
+$Y^{r\ell-1}w^{s\ell-1}$ を作る。足すべき指数は
+\begin{align*}
+ U&=r\ell-1-ai+k=a\epsilon+\Delta-1,\\
+ V&=s\ell-1-bi-Lk=b\epsilon-L\Delta-1,
+ \qquad \epsilon=\lambda\ell-i,\quad \Delta=k-\theta\ell .
+\end{align*}
+ここで $b\lambda+L\theta=s$ を使った。内点では $-n-1\le\Delta\le-1$ なので
+$C$ を大きくすれば $0\le V\le2U$ である。
+端点では $(a-n)\theta=nr$ なので $\theta=1/L,\ b=0,\ a=(Lr+1)n$ であり、
+$\Delta=-n\epsilon$ からやはり $0\le V\le2U$ となる。
+いずれも $U,V$ は一様有界で、$V=2j+e,\ e=0,1$ として
+$B=X^j Z^eY^{U-j-e}$ を取る。その最高項は $Y^Uw^V$ である。
+所望の項は最高重みにあり、作用素を通る項の重みの大小は保たれる。
+\end{proof}
+
+\begin{theorem}\label{th:cartier-degree}
+$B_p\simeq G,\ L=M-1\ge3$ とし、同型を任意に固定する。
+修正前の環 $R$ の非定数元の最小標準次数を $\mu$ とする。
+$g\in\C[G]$ が $S$ に沿い $m>0$ 位の極を持てば
+\begin{equation}\label{eq:cartier-bound}
+      D+\frac{\deg_G g}{m}\ \ge\
+      \frac{(\mu+2)LM}{2L+1}\ \ge\ \frac{5LM}{2L+1}.
+\end{equation}
+特に全ての同型について
+\[
+               D\ge 2M+1 .
+\]
+さらに一行または一列を固定する任意の標準加法群の一般軌道上で
+$f$ の次数は $2L+1$ 以上である。
+\end{theorem}
+\begin{proof}
+$R[f^{-1}]=\C[G][f^{-1}]$ より $\widehat A=f^m g\in R$ であり
+$A=\widehat A|_S\ne0$ である。$\Gamma_p$ の一般点で
+$f$ と $S$ 上の中心の局所方程式の持ち上げを正則パラメータとする。
+後者を $f$ で割ったものが例外直線の座標なので、
+例外面での消滅位数は中心のイデアルの位数に等しい。
+$\widehat A$ は例外面に沿い $m$ 位以上で消えるから
+補題\ref{lem:cartier-weight}が適用できる。また
+$(dX\wedge dY\wedge dZ)/f$ は同じ局所表示で例外面に沿い零も極も持たず、
+$G$ の単元は定数なので補題\ref{lem:cartier-degree}の体積形式の等式を得る。
+
+標数を変える際に保つべき条件を述べる。共通開集合上の同型と逆写像、
+体積形式の等式、$\widehat A$ の二つの表示を定義する有限個のデータを
+有限生成 $\Z$ 部分環上に取る。必要な係数と $P$ の両端の係数を可逆にする。
+また標準次数が $\mu$ 未満の空間と $R$ の交わりが定数だけであることは
+一つの有限行列の階数条件である。実際、$ad_0$ を含まない単項式基底を
+$R[f^{-1}]$ で表示し、共通分母 $f^q$ を払ってから $Z$ について
+モニックな $f^q$ で割った剰余の係数を並べればよい。
+非零小行列式を可逆にすればこの条件も保たれる。
+この有限生成整域のスペクトルの $\operatorname{Spec}\Z$ への像は開稠密集合を含む。
+従って任意に大きい標数の代数閉体にこれらのデータを移せる。
+
+命題\ref{prop:cartier-nonconstant}の $i,B$ を用い
+$F=\widehat A^i B$ とする。式\eqref{eq:cartier-residue}と $r\ge2$ より
+$F'|_S$ は非定数であり、従って $\deg_G F'\ge\mu$ である。
+$B$ の標準次数は一様有界なので式\eqref{eq:cartier-degree}から
+\[
+       \ell\mu+2(\ell-1)\le i(mD+\deg_G g)+O(1).
+\]
+$\ell$ で割って極限を取ると
+$\mu+2\le\lambda(mD+\deg_G g)$ である。
+定理\ref{th:orbit-two-constant}から $\mu\ge3$ なので
+式\eqref{eq:cartier-cost}により式\eqref{eq:cartier-bound}を得る。
+最大の極を持つ行列成分を $g$ に選ぶと定理\ref{th:two-modification-bound}の
+証明より $m\ge2$ であり、
+\[
+           \frac{5LM}{2L+1}-2M=\frac{M(L-2)}{2L+1}>\frac12
+\]
+だから $D\ge2M+1$ となる。
+
+最後に固定する行を $(a,b)$ としてよい。$g=a$ は系\ref{cor:quadric-linear-orders}
+より極を持つ。一般軌道の座標を $v=c/a$ とし、$v$ に関する次数を $\deg_v$ とする。
+$\Omega=da\wedge db\wedge dv$ だから $v=\infty$ での極は二位であり、
+式\eqref{eq:cartier-degree}と同じ計算で
+$\ell\deg_v F'\le\deg_v F-(\ell-1)$ である。
+上の標準次数評価により $\deg_G F'$ は一様有界なので、
+この固定有限次元空間で $R$ に属し $\deg_v\le2$ という条件も
+特殊化の前に加えられる。実際、$c=av,\ d_0=a^{-1}+bv$ を代入し、
+$v$ の三次以上の係数を零とする線形条件を先の行列に追加すればよい。
+標数零でその核は定理\ref{th:orbit-two-constant}より定数だけである。
+従って還元後も $\deg_v F'\ge3$ で、$\deg_v g=0$ を使うと
+\[
+        4\le m\lambda\deg_v f,\qquad
+        \deg_v f\ge\frac{4LM}{2L+1}=2L+\frac{2L}{2L+1}.
+\]
+これで最後の主張も従う。
+\end{proof}
+
+\begin{theorem}\label{th:cartier-lattice}
+定理\ref{th:cartier-degree}の仮定で
+\[
+       L-1\le b^-(\mu):=
+       2\mu(\mu^2-3\mu+4)-3-
+           \frac{(\mu-1)(\mu-2)(2\mu-3)}{3}.
+\]
+従って $D$ の下界は $M$ に対し超線形である。具体的に $k_L$ を
+$b^-(k)\ge L-1$ を満たす最小の整数 $k\ge3$ とすれば
+\[
+      D\ \ge\ \frac{(k_L+2)LM}{2L+1}-\frac12,\qquad
+      k_L\sim (3L/4)^{1/3}.
+\]
+\end{theorem}
+\begin{proof}
+\smallskip\noindent\textbf{最小次数での最高項。}
+定理\ref{th:cartier-degree}を最大の極を持つ行列成分に適用すると $\mu<D$ である。
+$\deg_G H=\mu$ なる $H\in R$ を取り、$A=H|_S$ とする。
+$A$ が定数なら、$H$ とその定数との差は $R$ で $f$ の倍数である。
+標準次数は積で加法的なので不可能である。
+
+実は $A$ の重み $(L,1)$ の最高部は単項式である。
+そうでなければ補題\ref{lem:cartier-weight}の表示で $n\ge1$ であり、
+末項からの不等式 $2a-b\ge(L+2)n$ は中心での消滅によらず成り立つ。
+命題\ref{prop:cartier-nonconstant}の証明で $m=0$ としても
+$n\ge1$ のもとでは $0<\theta\le n\lambda<1$ と非定数性の結論は変わらない。
+そこで $F=H^iB$ として定理\ref{th:cartier-degree}の特殊化を繰り返すと
+$\mu+2\le\lambda\mu$ となり、$\lambda<1$ に反する。
+
+\smallskip\noindent\textbf{切断上の負定値部分。}
+最高項を定数倍を除き $Y^a w^b$、$W=La+b$ とする。
+$0\le b\le2a$ より $a\ge1,\ W\ge L$ である。
+$\Gamma_p$ に沿い $Y=p(v),\ w=v+1/p(v)$ なので
+$H|_{\Gamma_p}$ はちょうど $W$ 次の多項式である。
+一般の $\tau\in\C$ で、修正前の滑らかな曲面 $U=(H=\tau)\subset\A^3$ は
+$\Gamma_p$ と相異なる $W$ 点で横断し、$C=U\cap S$ も滑らかである。
+
+$C$ の連結成分数 $q$ は $W/L$ 以下である。実際、一般の $\tau$ では
+$Y=0$ の二直線は成分にならず、$Y\ne0$ では $A(Y,w)-\tau$ を因数分解すればよい。
+$A$ は $Y$ に依存するので、$A(Y,w_0)$ が $Y$ について定数となる $w_0$ は有限個であり、
+一般の $\tau$ では $w$ だけの因子はない。各因子の重み付き次数は $L$ 以上である。
+
+$G$ 上の同じ切断 $V=(H=\tau)$ は $U$ を上の $W$ 点で吹き上げた
+$\widetilde U$ から $C$ の狭義変換 $\widetilde C$ を除いたものである。
+これは各点で中心の局所方程式を $f$ で割るチャートから従う。
+有理係数で対の完全列と Thom 同型を使うと
+\[
+ H_2(V)\longrightarrow H_2(\widetilde U)
+       \xrightarrow{\,\cdot\widetilde C\,} H_0(\widetilde C)
+\]
+は完全である。例外曲線は互いに交わらず自己交点数は $-1$ である。
+この $W$ 次元の負定値空間のうち少なくとも $W-q$ 次元が $H_2(V)$ に持ち上がる。
+コンパクトな二サイクルの交点数は開埋め込みで変わらないので、
+$V$ の交叉形式の負指数は $W-q\ge W(1-1/L)\ge L-1$ である。
+
+\smallskip\noindent\textbf{射影完全交叉との比較。}
+$V$ は滑らかな射影二次超曲面内の次数 $\mu$ の切断のアフィン部分である。
+無限遠での滑らかさは仮定しない。上の有限個の二サイクルを内部に含む
+コンパクトな滑らかな境界付き領域を $V$ に取り、斉次化した切断を
+十分小さく一般に摂動する。境界に横断的な近傍での陰函数定理により、
+この領域を向きを保って摂動後の滑らかな射影完全交叉 $T$ に移せる。
+従って負指数は $b_2^-(T)$ 以下である。
+
+型 $(2,k)$ の滑らかな完全交叉曲面 $T\subset\mathbb P^4$ では、
+超平面類を $J$ として
+$c(T)=(1+J)^5/((1+2J)(1+kJ))$、$\int_T J^2=2k$ である。
+弱 Lefschetz 定理と Gauss--Bonnet 公式から $b_2=2k(k^2-3k+4)-2$ となる。
+随伴公式と二次超曲面上の次数 $k-3$ の斉次式の次元から
+$p_g=\binom{k+1}{4}-\binom{k-1}{4}$ である。
+従って Hodge 指数定理により $b_2^-=b_2-1-2p_g=b^-(k)$ を得る。
+$k=\mu$ と取れば最初の不等式が従う。最後の主張は
+$b^-(k)=4k^3/3+O(k^2)$ と式\eqref{eq:cartier-bound}から従う。
+\end{proof}

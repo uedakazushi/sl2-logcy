@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.64).
+"""Checks for the recognition section (sections 42 and 48, v0.65).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -26,6 +26,7 @@
 20. Odd degree, quartic invariant, genus, auxiliary weights and repeated roots.
 21. Fixed second row, contact and the auxiliary weight for a quadratic graph.
 22. Even degree, the first denominator and the two inverse configurations.
+23. Cartier exponents, coefficient gaps and bounded multipliers.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -1708,7 +1709,56 @@ def check_even_disc():
     print("Even disc: monomial change, degree bounds and inverse cases verified.")
 
 
+def check_cartier():
+    # n is the full degree, not the multiplicity of the center equation.
+    def parameters(L, a, b, n):
+        r = max(2, (a-n+L*n-1)//(L*n))
+        s = r*b//a+1
+        lam = Fraction(L*r+s, L*a+b)
+        theta = a*lam-r
+        assert s == b*lam + L*theta
+        assert 0 < theta <= n*lam < 1 and theta <= Fraction(1, L)
+        assert min(n, a//(L+1))*lam <= Fraction(2*L+1, L*(L+1))
+        assert theta != n*lam or (b == 0 and a == (L*r+1)*n)
+        return r, s, lam, theta
+
+    count = 0
+    for L in range(3, 11):
+        for n in range(1, 6):
+            for a in range(max(L+1, ((L+2)*n+1)//2), 4*L*n+1):
+                for b in range(2*a-(L+2)*n+1):
+                    parameters(L, a, b, n)
+                    count += 1
+
+    # Direct multiplication, independent of the derivative recurrence.
+    examples = [(3, 4, 0, [1, -1]), (3, 7, 0, [1, 1]),
+                (3, 65, 0, [1]+[0]*15+[1]), (4, 33, 2, [1, -2, 1]),
+                (5, 15, 9, [1, 0, -1]), (3, 14, 0, [1, 4, 3])]
+    for L, a, b, P in examples:
+        n = len(P)-1
+        r, s, lam, theta = parameters(L, a, b, n)
+        for ell in (1009, 2017):
+            i = int(lam*ell)-3
+            assert 0 < i and i*n < ell
+            H = [1]
+            for _ in range(i):
+                coeff = [0]*(len(H)+n)
+                for j, x in enumerate(H):
+                    for t, y in enumerate(P):
+                        coeff[j+t] += x*y
+                H = [z % ell for z in coeff]
+            assert all(any(H[k:k+n]) for k in range(len(H)-n+1))
+            top = int(theta*ell)
+            k = n*i if theta == n*lam else next(
+                j for j in range(top-n, top) if H[j])
+            U, V = r*ell-1-i*a+k, s*ell-1-i*b-L*k
+            assert H[k] and 0 <= V <= 2*U and U < 4*a
+            assert (a*i-k+U+1, b*i+L*k+V+1) == (r*ell, s*ell)
+    print("Cartier: checked", count, "weight triples and 12 modular powers.")
+
+
 if __name__ == "__main__":
+    check_cartier()
     check_even_disc()
     check_odd_exact()
     check_odd_changes()
