@@ -227,6 +227,33 @@ def terminal_tests():
     assert sharp
     print("equal off-diagonal degrees:", cases, "cases,", sharp, "quadratic")
 
+    # Lower bound on the order at the collision versus degree minus
+    # the order at the origin. No rounding of rational endpoints.
+    cases = 0
+    for K in range(1, 17):
+        for q in range(3, 81):
+            for v in range(2, q):
+                tau = (2*K-2)*q+v-1
+                theta = F(K-1, K+1)
+                lower = ((q-v)*theta+v)/(tau+q+2*v)
+                upper = F(tau, tau+3*q)-theta
+                assert lower > upper
+                assert upper == F((K-1)*q+2*v-2, (K+1)*((2*K+1)*q+v-1))
+                cases += 1
+    print("two-root collision:", cases, "strict rational bounds")
+    # Verify the substitution from ad-bc=1 and the two roots.
+    import sympy as sp
+    d, h, lam, kap, z1 = sp.symbols("d h lam kap z1", nonzero=True)
+    for K in range(1, 8):
+        c = d**K*h
+        z = d**(K-1)*z1
+        a = (1+c*(kap*c+z))/d
+        w1 = d**(2-2*K)*(a-kap*d**K*z/lam)
+        assert sp.expand(w1-h*z1+kap*d*(z1-lam*h**2)/lam-d**(1-2*K)) == 0
+        diff = (w1-d**(1-2*K)).subs(z1, lam)-lam
+        assert sp.expand(diff - (h-1)*(kap*d*(h+1)+lam)) == 0
+    print("collision substitution and two roots: K=1..7")
+
 
 if __name__ == "__main__":
     diagonal()
