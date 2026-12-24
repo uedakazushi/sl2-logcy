@@ -1,0 +1,427 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{第三型で分母を増やす前後の極の比較}
+\label{subsec:line-third-increase}
+
+第三型の四初項の超越次数を二とする。
+記号は定理\ref{th:line-third-repeat}のものとし、
+$B=\chi+1$ と置く。以下では $J$ を増やす前の展開の最大の極を、
+増やした後の最高部にも用いる。
+
+\begin{lemma}\label{lem:line-third-two-poles}
+$Q=d^J\xi-A$ と $Q'=d^{J'}\xi-A'$ を取り、
+$A,A'\in\C[c,d]$、$J'>J\ge1$ とする。
+$e=\nu(Q),\ L=e+\rho-Jq$ とし、$e',L'$ も同様とする。
+$L>L'>0$ とし、$Q'_*$ が $\C[t_*^{\pm1},R_*]$ 上整でないとする。
+$r\le\deg_c A(c,0)$、$r\ge1$ に対して
+補題\ref{lem:line-third-pole}の $\beta$ が正なら
+\begin{equation}\label{eq:line-third-two-poles}
+ \begin{aligned}
+    B L'&\le J'q C,\\
+    B+Jq &\le \frac{Jq L}{\beta}\left(1+\frac C{L'}\right)
+                     +(J'-J)q\frac C{L'}.
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+非定数の $H\in\C[f,Y]$ を $\xi$ 次数 $N$ とし、
+$Q,Q'$ をそれぞれ独立変数、重み $e,e'$ として求める最高重みを
+$W,W'$ とする。$W'\ge L'N>0$ なので
+定理\ref{th:line-next-after}の微分の議論で $Q'_*$ は代数的となる。
+最高部での重複度を $K$ とすると
+\[
+            L'N\le W'\le(L'+C)K,\qquad N/K\le1+C/L' .
+\]
+$H$ の $Q'$ 展開の最高部に現れる最大の $Q'$ 冪の指数を $k$ とすれば、
+$k\ge K$ であり、係数は $Q'_*$ の最小多項式から分母を払った
+原始式の最高係数の $K$ 乗で割れる。
+従ってその $R_*$ 次数は $K$ 以上である。
+
+$d$ を逆にして $H=\sum_{j=0}^N B_j Q^j$ と書き、
+$B_j$ の $d$ における最大の極の位数を $m$ とする。極がなければ零とする。
+$Q'=d^{J'-J}Q-G$ と書けば
+$G=A'-d^{J'-J}A\in\C[c,d]$ である。
+$Q'^k$ の係数は
+\[
+       \sum_{j\ge k}\binom jk B_j d^{-(J'-J)j} G^{j-k}
+\]
+なので、$d^{m+(J'-J)N}$ を掛ければ多項式である。従って
+\[
+         (e'+w)K\le W'+\big(m+(J'-J)N\big)q,\qquad
+         (B+Jq)K\le mq+(J'-J)q(N-K).
+\]
+$m\le JN$ から第一の不等式を得る。
+
+一方、$L>L'$ より $\nu(G)=e+(J'-J)q$ である。
+$Q'$ 展開に $d^{J'-J}Q-G$ を代入すれば
+\[
+ W\le W'+(L-L')N
+      \le L\left(1+\frac C{L'}\right)K .
+\]
+補題\ref{lem:line-third-pole}の $m\le JW/\beta$ を使えば
+第二式も従う。
+\end{proof}
+
+最初の $Q_0=d^J\xi-\lambda C_r$ から
+$Q=Q_0-P$、$\nu(P)<V_r$ とする。
+$Q_*\in\C[t_*^{\pm1},R_*]$ とし、
+これを消すのに必要な最小の分母の指数を $J'>J$ とする。
+すなわち系\ref{cor:line-next-after-steps}の構成で、ある一項
+$t_*^b R_*^a$ に対して
+\[
+       bg=V_i-(J'-J)q,\quad 0\le i<U,\qquad
+       J'q=V_i+aw+\rho-L
+\]
+であり、どの項でもこれより大きい指数を要しない。
+$Q'=d^{J'-J}Q-G$、$G\in\C[c,d]$、
+$G_*=d_*^{J'-J}Q_*$ とする。同じ分母でさらに行う補正も
+$G$ の重みの低い項に含めてよい。
+このとき $L'<L$ である。
+
+\begin{theorem}\label{th:line-third-constant-jump}
+上の最大を取る項の一つで $a=0$ とする。
+全ての $u,v,U,r,J$ について、$L'>C$ なら
+$Q'_*\in\C[t_*^{\pm1},R_*]$ である。
+\end{theorem}
+\begin{proof}
+結論に反するとする。$L'>C$ と定理\ref{th:line-next-after}の
+微分の議論から $Q'_*$ は有理式なので、非整である。$a=0$ より
+\[
+      e\le\chi,\qquad J'q\le\tau+\rho-L.
+\]
+式\eqref{eq:line-third-two-poles}の第一式は $\beta$ によらず成立し、
+$J'q>B$、従って $L<q+\rho-1$ となる。
+定理\ref{th:line-third-repeat}の証明の通り
+$\deg_c(\lambda C_r+P)(c,0)\ge r$ である。
+$\beta>0$ を以下で確認しながら第二式を $C/L'<1$ と合わせると
+\begin{equation}\label{eq:line-third-constant-test}
+        \frac{2Jq L}{\beta}> L+(2J-1)q-\rho+1
+\end{equation}
+を要する。特に $\beta\ge q+\rho$ なら矛盾である。
+実際、$L<q+\rho$ より
+$(2Jq/(q+\rho)-1)L\le(2J-1)q-\rho$ となる。
+
+$\delta=r\alpha-Jq>(U-1)\alpha-q$ であり、
+$\delta>0$ なら $L>0$ より $\beta\ge\delta+\rho$ である。
+従って $(U-1)\alpha\ge2q$ なら十分である。
+$v\ge u+2$ では $\alpha>q$、
+$v=u+1$ では定理\ref{th:line-next-adjacent}の下界から
+\[
+      \alpha\ge q+(D-g_1)/u>q\left(1-\frac1{u(u-1)}\right) .
+\]
+$u\mid U$ だから、残るのは次の三つの場合である。
+
+\smallskip\noindent\textbf{$U=3,\ \alpha<q$ の場合。}
+$u=3,v=4$、$\alpha>5q/6$ である。
+$Jq=e+\rho-L<\chi+\rho\le8q/3$ より $J\le2$。
+$J=1$ なら $\beta\ge4\alpha-q>q+\alpha$ である。
+$J=2,\ r=3$ なら $M=w-2q>\chi$ から $D>q$ となり不可能である。
+従って $J=2$ なら $r\ge4$、$\delta\ge4\alpha-2q>q$ である。
+
+\smallskip\noindent\textbf{$U=4,\ u=2,\ v=3,\ \alpha<2q/3$ の場合。}
+$z=\alpha/q>1/2$ と置く。$D>-q/2$ より
+\[
+      0<L/q\le (\chi+\rho)/q-J<5z-J-1/2 .
+\]
+従って $J\le2$ で、$J=1$ なら $\beta\ge5\alpha-q>q+\rho$ である。
+$J=2$ なら $\delta>3\alpha-q>0$ より $\beta>4\alpha-q$ となる。
+しかし
+\[
+       \frac{4L}{\beta}<\frac{4(5z-5/2)}{4z-1}\le2<3-z
+\]
+なので式\eqref{eq:line-third-constant-test}に反する。
+
+\smallskip\noindent\textbf{$U=2$ の場合。}
+$v\ge5$ なら $\alpha>q$、$Jq<\chi+\rho=l$ である。
+$r=2$ なら $\delta=M>\chi>q$、
+$r\ge3$ なら $\alpha=(l+D)/2>l/2$ より $\delta>l/2>q$ となる。
+$v=3$ なら $e\le\chi=q/2$、$L>0$ より $J=1$ である。
+従って $\beta\ge3\alpha-q>0$ であるが、
+式\eqref{eq:line-third-constant-test}から
+\[
+    \beta<\frac{2qL}{L+q-\rho}
+          =2q\left(1-\frac{q-\rho}{e}\right)
+          \le4\rho-2q\le3\alpha-q
+\]
+となり矛盾する。
+\end{proof}
+
+\begin{theorem}\label{th:line-third-positive-jump}
+前定理の設定で、今度は最大を取る項の一つが $a\ge1$ とする。
+$U\ge5$ なら $L'$ の大小によらず $Q'_*$ は
+$\C[t_*^{\pm1},R_*]$ 上整である。従って $U\ge5$ では
+最初の分母の増加後も $L'>C$ だけでこの環に属する。
+\end{theorem}
+\begin{proof}
+$X=Jq,\ X'=J'q,\ y=q/\alpha,\ z=D/\alpha$、
+$c_0=C/\alpha$ とする。常に $y<2$、$z<1$ であり、
+$y\ge1$ なら系\ref{cor:line-next-integral}の証明から
+$z\le2-3y/2$、$c_0<1-y/2$ である。
+
+まず補正前の $Q$ に対し、補題\ref{lem:line-third-pole}の
+$\beta$ と $t=X/\beta$ を用いる。
+$\beta\ge\delta>(U-1-y)\alpha>0$ である。
+$H$ の $Q$ 展開の最高部における根 $Q_*$ の重複度を $K_0$ とする。
+この最高部は $Q_*$ のグラフの方程式の $K_0$ 乗で割れ、
+$R_*$ 次数は $aK_0$ 以上である。
+従って $d^m$ を掛けた最高部の重みから
+\[
+       aw K_0\le W+mq\le(1+t)W\le(1+t)(L+C)K_0 .
+\]
+ここで $W>0$ となる $H$ を定理\ref{th:line-next-after}のように取った。
+$X<w+q$ と $\beta$ の下界から
+$U/(1+t)>U(U-3)/(2U-1)>1$ なので $L>0$ である。
+よって $\beta\ge\delta+\rho$ に改善できる。
+\[
+        s=\frac{U}{1+t},\qquad
+        L/\alpha\ge as-c_0,\qquad
+        s>\begin{cases}(U-1)/2 &(y\le1),\\
+                         (U-y)/2 &(y\ge1)
+            \end{cases}
+\]
+となる。実際、$\beta/\alpha$ は順に $U-1,U-y$ より大きい。
+
+$G$ の標準表示で $d$ で割れない項の一つが
+$C_{i+aU}$ の定数倍である。これを同じ $c$ 次数の低い重みの項で
+消すことはできない。よって $A'=d^{J'-J}(\lambda C_r+P)+G$ として $r'=\deg_c A'(c,0)\ge i+aU$ で、
+$\delta'=r'\alpha-X'$ と書くと
+\begin{equation}\label{eq:line-third-jump-delta}
+ \begin{aligned}
+   X'/\alpha &\le a(U-s)+U+y,\\
+   (\delta'+\rho)/\alpha
+       &\ge (L+D)/\alpha-1
+         > as-\max(1,y).
+ \end{aligned}
+\end{equation}
+ここでは $X'=V_i+aw+\rho-L$、
+$V_i\le\tau$ と $V_i-i\alpha\le\alpha-D$ を使った。
+
+非整性を仮定する。
+まず微分の評価から補正後の $L'$ が正になることを示す。
+補正後の $\beta'$ は $e'\ge(J'-1)q+1-D$ により
+\[
+    \beta'\ge\delta'+\rho-
+       \max\left(0,\frac{D-1}{J'-1}-(q-\rho)\right)
+\]
+を満たす。実際、$r'\alpha/(J'-1)\ge\rho$ は
+$\delta'+\rho>0$ による。
+$U=5$ の場合を後に回し、まず $U\ge6$ とする。
+$y\le1$ では $J'\ge2$ と $\delta'+\rho>3\alpha/2$ から
+$\beta'>\alpha/2$ となる。$J'\ge3$ なら $\beta'>\alpha>C$、
+$J'=2$ なら $r'\ge U$ により $\delta'\ge(U-2)\alpha>C$ である。
+$y\ge1$ では $\delta'/\alpha>2-3y/2\ge z$ なので、
+$D>0$ なら $\beta'\ge\rho=\alpha>C$ である。
+$D\le0$ なら $\beta'\ge\delta'+\rho>3(1-y/2)\alpha>C$ となる。
+よって全ての場合で $\beta'>C$ である。
+補題\ref{lem:line-third-pole}の第一式から $L'>0$ が従い、
+$e'\ge(J'-1)\rho$ より改めて $\beta'\ge\delta'+\rho$ を得る。
+
+$y\ge1$ なら $B/\alpha>U-2+y/2$ なので
+$B\beta'\le X'C$ と式\eqref{eq:line-third-jump-delta}から
+\[
+   (U-2+y/2)\big((U-y)/2-y\big)
+                < (1-y/2)\,3(U+y)/2
+\]
+が必要である。しかし $(U-y)/2-y\ge3(1-y/2)$ であり、
+$3(U-2+y/2)>3(U+y)/2$ だから矛盾する。
+$y\le1$ かつ $a\ge2$ なら、同様に
+\[
+       (U-2)\big((U-1)/2-1/a\big)
+                         < (U+1)(1/2+1/a)
+\]
+を要するが、左辺は $(U-2)^2/2$ 以上でありやはり不可能である。
+
+残る $y\le1,\ a=1$ を扱う。
+$B/\alpha>U-2,\ X'/\alpha<3(U+1)/2$ と
+$B\beta'\le X'C$ から
+\[
+       L/\alpha<1-z+\frac{3(U+1)}{2(U-2)}z\le21/8 .
+\]
+また
+\[
+  L'+C\ge(1+B/X')\beta'
+     > \left(1+\frac8{21}\right)\frac32\alpha>2C .
+\]
+従って補題\ref{lem:line-third-two-poles}の第二式が使える。
+その両辺に $L'$ を掛けて整理すると
+\[
+        (B+X-tL)(L'+C)\le (B+X')C .
+\]
+$B+X-tL=B+t(\beta-L)>0$ だから
+$(B+X-tL)\beta'\le X'C$ が必要である。
+$\beta/\alpha>U-1$、$s-1\ge(U/6)(6/(1+t)-1)$、
+$3(U+1)/2\le(U/6)\,21/2$ を使えば
+\[
+        (4+19t/8)\left(\frac6{1+t}-1\right)<\frac{21}2
+\]
+となる。一方 $0<t<(U+1)/(U-1)\le7/5$ であり、
+$(4+19t/8)(5-t)-(21/2)(1+t)$ は区間の両端で正の上に凸な二次式である。
+これは矛盾である。
+
+\smallskip\noindent\textbf{$U=5$ の場合。}
+このとき $u=5$ である。
+$y\ge1$ なら $v=6$、$y<20/19$、
+$z=5-24y/5\le1/5$、$c_0<1/5$ となる。
+従って $\beta'/\alpha>as-y-1/5>c_0$ より $L'>0$、
+$\beta'/\alpha>as-y$ である。しかし
+\[
+   \frac{B\beta'}{a\alpha^2}>
+        \frac{19}5\left(\frac{5-y}2-y\right)
+      >\frac{3(5+y)}{10}>\frac{X'C}{a\alpha^2}
+\]
+なので矛盾する。
+
+$y<1$ とする。$s>2$、$X'/\alpha<3a+6$、
+$B/\alpha>3$ である。$a\ge2$ なら $\beta'/\alpha>2a-2>c_0$。
+$a=1$ で $J'\ge5$ なら $\beta'/\alpha>1-1/4=3/4$ であり、
+$(1+B/X')\beta'>\alpha>C$ である。
+$J'=3,4$ なら $t<3/4$ なので $s>20/7$、
+$\beta'/\alpha>s-1-1/2>1$ である。
+$J'=2$ では $\delta'\ge3\alpha$ である。
+従っていずれも $L'>0$ となり、$\beta'\ge\delta'+\rho$ が従う。
+
+$x=(L+D)/\alpha-1$ とすると $as-1<x$ である。
+$\beta'/\alpha\ge x$、$X'/\alpha\le5a+4+y-x$ なので、
+$B\beta'\le X'C$ から
+\[
+      as-1<x<\frac{5a+4+y}{5-y}z\le \frac{5a+5}4 z .
+\]
+これで $a\ge3$ は不可能である。
+$a\le2$ なら $L/\alpha=x+1-z<4$ なので、
+$B+X-tL>0$ となる。
+既に用いた補題\ref{lem:line-third-two-poles}からの必要条件
+$(B+X-tL)\beta'\le X'C$ に戻ると
+\[
+        \big(5-y+t(3+z-x)\big)x<(5a+4+y)z
+\]
+を要する。左辺は $x$ について上に凸であり、
+上記区間の右端では $3+z-x>0$ よりこの不等式に反する。
+従って左端 $x=as-1$ でもこの不等式が必要である。
+$a=2$ では $3<2s-1<15/4$ より $t>1$ である。
+左端では $z$ を一まで増やすと右辺の増加が左辺の増加を上回る。
+それでも左辺は $x(8-x)>15$ より大きく、右辺は $15$ 以下なので矛盾する。
+
+最後に $a=1$ とする。必要条件を
+\[
+  F(t,y,z)=(s-1)\big(5-y+t(4+z-s)\big)-(9+y)z<0,
+                 \qquad s=5/(1+t)
+\]
+と書く。$0\le t\le3/2,\ 0\le y,z\le1$ で $F$ は $t$ について減少し、
+$1\le t\le3/2$ なら
+\[
+      -4\le F_t<0,\qquad -5/2\le F_y<0,\qquad F_z<-7 .
+\]
+実際、後二式は直接従い、
+\[
+ (1+t)^3 F_t=-4t^3-12t^2+13t-29+5y(t+1)
+                           +z(4+2t-3t^2-t^3)
+\]
+は $-4t^3-12t^2+20t-20$ 以下である。
+これに $4(1+t)^3$ を加えると
+$25(t-1)+5y(t+1)+z(4+2t-3t^2-t^3)$ となり、
+$1\le t\le3/2$ では非負である。
+
+$y_0=5/v$ とすると $y=y_0+y_0(1-z)/4$ である。
+次の各場合の $t_0$ に対して $t\le t_0+3(1-z)/2$ を示す。
+\[
+ \begin{array}{c|c|c}
+ &t_0& F(t_0,y_0,1)\text{ の下界}\\\hline
+ r\le7\text{ または }(r=8,\ v=6,7)&1&1/6\\
+ r=8,\ v\ge8&1+5/32&35567/152352\\
+ r\ge9&5/(4+y_0)&44659/605694
+ \end{array}
+\]
+$r\le7$ では $M>\chi$ より
+$X/\alpha<(5-z)/2+z+y\le4$ なので $t<1$ である。
+$r=8$ なら同様に $X/\alpha<3(5-z)/4+z+y\le4+y$ で、
+$v\ge8$ のときの上界が従う。
+$v=6,7$ なら $J<1+4v/5$ より順に $J\le5,6$ である。
+$t\le Jy/(8-(J-1)y)$ の右辺は $y=y_0$ で一以下であり、
+$1-z$ で微分すると $8J y_0/(4(8-(J-1)y)^2)\le1$ となる。
+$r\ge9$ では $J\le v$ と $\beta/\alpha\ge9-X/\alpha+y$ から
+\[
+        t\le\frac{5(5-z)}{11+5z+4y}
+           \le\frac{5(5-z)}{11+5z+4y_0}.
+\]
+最後の式の $1-z$ に関する微分は $180/121<3/2$ 以下である。
+
+表の初めの二つの下界は $y_0=5/6,5/8$ での値である。
+最後の行の $F(5/(4+y_0),y_0,1)$ は $y_0$ について減少する。
+実際 $F_y=-s$ で、$t_0$ の変化による微分の寄与は
+$4\cdot5/16$ 以下である。よって $y_0=5/6$ を使えばよい。
+以上から $t<t_0$ なら単調性を、それ以外では微分の下界を使って
+\[
+   F(t,y,z)\ge F(t_0,y_0,1)
+         +\left(7-4\cdot\frac32-\frac52\cdot\frac5{24}\right)(1-z)>0
+\]
+となり、最後の矛盾を得る。
+\end{proof}
+
+\begin{theorem}\label{th:line-third-many-jumps}
+$r=pU$、$v\ge u+2$ または $U=u=2,\ \alpha>q$ とする。
+$Q=d^J\xi-\lambda R^p-P$ は定理\ref{th:line-third-repeat}の
+式\eqref{eq:line-third-repeat-order}を満たし、$e\le\chi$ とする。
+\[
+    Q'=d^{J'-J}Q-G,\qquad J'>J,\qquad
+     G\in\C[c,d],\quad \deg_c G<U,\qquad C<L'<L
+\]
+とする。$J'$ の大きさによらず $Q'_*$ は $\C[t_*^{\pm1},R_*]$ に属し、
+\begin{equation}\label{eq:line-third-many-jumps}
+   \deg_{R_*}Q'_*
+      \le\left(1+\frac C{L'}\right)
+            \max\left(\frac L{w-Jq/p},\frac{U-1}{U}\right)<2 .
+\end{equation}
+特に分母を増やすたびに最大を取る項が $a=0$ の場合に、
+何度増やしても適用できる。
+\end{theorem}
+\begin{proof}
+$\sigma=w-Jq/p=M/p$ と置く。
+定理\ref{th:line-third-degree}を最初の $Q_0$ に用いると
+$Jq\le q+D-1$ なので
+\[
+               0<L\le e\le\chi<\sigma\le M .
+\]
+補題\ref{lem:line-third-two-poles}と同じく
+$H=\sum B_jQ^j$ に対し $W,W'$ を用いる。
+次の評価では最高部に現れない係数も含める。
+\begin{equation}\label{eq:line-third-all-coefficients}
+             \frac{\sigma}U\deg_c B_j+je\le W
+                              \qquad(B_j\ne0).
+\end{equation}
+
+実際、$c,d,Q$ の重みを $\sigma/U,0,e$ として、
+定理\ref{th:line-third-repeat}の証明で得た基底の各元を調べる。
+$\deg_c P<pU$ なので $\xi=d^{-J}(Q+\lambda R^p+P)$ の重みは $M$ である。
+$\xi^k C_b$ の持ち上げでは $c$ 次数は $b$ 以下で $\xi$ 次数は $k$ 以下だから、
+重みは $kM+b\sigma/U\le kM+V_b$ である。
+$\xi^kQ$ の持ち上げでは、$\xi^kQ$ そのものとの差は
+$\xi$ 次数が $k-1$ 以下、$c$ 次数が $pU$ 以下なので、
+差の重みは $(k-1)M+p\sigma=kM$ 以下である。
+従って各基底元のこの重みは、平面の実次数と独立な $Q$ の重み $e$ による
+最高重み以下である。後者に関する各基底元の最高部は
+定理\ref{th:line-third-even}の基底変換で一次独立だから、
+展開に使うどの基底元でも後者は $W$ 以下となる。
+これで式\eqref{eq:line-third-all-coefficients}が従う。
+
+$L'>C$ より $Q'_*$ は有理式である。$W'$ の最高部での重複度を
+$K$ とすると、補題\ref{lem:line-third-two-poles}の証明から
+$N\le(1+C/L')K$、$W\le L(1+C/L')K$ である。
+$Q'^k$ の係数の $c$ 次数は
+\[
+ \max_{k\le j\le N}
+    \left\{\frac U\sigma(W-ej)+(U-1)(j-k)\right\}
+ \le U\max\left(\frac L\sigma,\frac{U-1}{U}\right)
+               \big((1+C/L')K-k\big)
+\]
+以下である。左辺の上界は $Q=d^{J-J'}(Q'+G)$ を代入して得られる。
+平面の標準表示では $R$ 指数の $U$ 倍は $c$ 次数以下である。
+$Q'_*$ が Laurent 多項式環に属さなければ、
+$k\ge K$ で $R$ 指数が $K$ 以上の項が必要になり、上界に反する。
+よってこの環に属する。さらに最高部がグラフの方程式の $K$ 乗で割れるから、
+$k\ge0$ での上界から式\eqref{eq:line-third-many-jumps}が従う。
+
+最後に、分母の増加で $a=0$ なら、そのとき引く多項式の重みは
+$V_i\le\tau<w$ である。同じ分母のまま加える低い項も含めて
+$c$ 次数は $U$ 未満であり、$d$ の冪を掛けて足し合わせても保たれる。
+また最初の増加の直前には $e\le\chi$ である。
+従ってこのような増加を何回合わせても上の仮定を満たす。
+\end{proof}

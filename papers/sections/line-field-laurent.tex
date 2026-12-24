@@ -1,0 +1,190 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{一次の補正が一成分の局所化で終わる条件}
+\label{subsec:line-field-laurent}
+
+定理\ref{th:line-field-plane}の被覆を $\partial_\xi$ の最高導分に対して使う。
+$B_p$ でこの導分の持ち上げが $u,w$ をともに固定するときは、
+ここではそのいずれも $y$ に選んでよい。
+実際、同定理と系\ref{cor:line-field-one}ではこの一つの導分しか使わない。
+
+\begin{theorem}\label{th:line-field-laurent}
+三型のいずれについても、次は同値である。
+\begin{enumerate}
+\item ある $z_0\in\C[c,d,d^{-1}]$ について
+$\eta=\xi-z_0$ の初項が $K_0$ 上超越的である。
+\item $E=1$ で、上記の被覆のある選択で $d_*\sim t^q$ である。
+\item $E=1$ で、ある選択で $\Phi(\A^1\setminus V(A))=\C$ である。
+\end{enumerate}
+このときその被覆で $g=I,\ q=UI$ である。平面の座標 $(X,X')$ を使うと
+\[
+         R_*=t^w(\lambda X+\mu),\qquad
+         \eta_*=t^{-S}\big(\lambda' X'+P(X)\big),\qquad
+         \lambda\lambda'\ne0,\quad P\in\C[X].
+\]
+特に $s=0$ なら第一型は起こらず、第二型で $q=I$ である。
+\end{theorem}
+\begin{proof}
+$d_*=t_*^U=t^q A^U$ なので、第二条件と第三条件の同値性とそれらから
+第一条件への含意は系\ref{cor:line-field-one}で示した。
+第一条件なら定理\ref{th:line-field-chain}より $E=1,\ \nu(\eta)=-S$ である。
+
+$\mathcal A[d^{-1}]=\C[d^{\pm1},c,\eta]$ で $\partial_\xi=\partial_\eta$ と可換な
+\[
+            \Delta=d^J\left.\frac{\partial}{\partial c}\right|_{d,\eta}
+\]
+を取る。十分大きい $J$ では $\Delta$ は $\mathcal A$ の局所冪零導分となる。
+実際、$a=c\xi+1/d,\ b=d\xi$ の像の分母は $d$ の冪だけであり、
+局所化後に局所冪零である。さらに $J$ を増して直線次数の増分を正にできる。
+二つの最高導分は可換で、ともに $d_*$ を殺す。
+一方 $\Delta$ の最高導分は $\eta_*$ を殺し、
+$\partial_\xi$ の最高導分は $\eta_*$ を $1$ に送る
+（補題\ref{lem:line-field-symbol}）。従ってこの二つは分数体上独立である。
+
+補題\ref{lem:line-lift}の持ち上げも可換である。実際、括弧は $R_0$ と
+次数環を殺すので、分離代数拡大上で零となる。
+$B_p$ では補題\ref{lem:line-mixed-plane}の証明により、両方が固定する
+$y\in\{u,w\}$ を取れる。そこでは一方が $u$、他方が $w$ を動かせば
+括弧が非零となることに、増分の正値性と斉次局所冪零性しか用いていない。
+従って $y=1$ に制限できる。両模型で $\C(t,x,z)$ 上の二つの導分は
+なお独立で $t$ を固定するから、共通の核は $\C(t)$ である。
+これを $d_*$ に適用すれば第二条件を得る。
+
+系\ref{cor:line-field-one}から $g=I$ と $R_*$ の表示を得る。
+式\eqref{eq:line-field-derivative}の括弧は非零定数になる。
+$d$ の冪で分母を払うと $\eta_*$ も被覆上 $t^{-S}$ と平面多項式の積であり、
+$X'$ 微分から所要の表示が従う。最後に $s=0$ では $R=c$ である。
+第一型なら $b_*c_*\sim d_*^{j+1}$ だが、$c_*$ が非定数の平面因子を持つので
+これは不可能である。第三型は $s=0$ には現れない。
+\end{proof}
+
+\subsection{補正多項式の最高係数の必要条件}
+\label{subsec:line-field-coefficient}
+前定理の第一条件と $s=0$ を仮定する。このとき
+\[
+        B=b-P(c,d^{-1}),\qquad \nu(B)=1-l
+\]
+で $c_*,d_*,B_*$ が独立となる形を使える。実際、$dz_0$ に含まれる
+$d$ の正冪の項 $dQ(c,d)$ は行の剪断で $b$ から引ける。
+$c_*,d_*$ が独立で、$b_*\sim c_*^j/d_*^i,\ 0\le iq<l$ だから
+この剪断は四初項を変えない。重み $1-l$ 以下の項も $P$ から除いてよい。
+等号の場合も独立な初項に他の二つの多項式を加えるだけである。
+以下 $y=1/d$ とし、
+\[
+ r=\deg_c P\ge j,\quad C_r(y)=[c^r]P,\quad
+ p=\ord_0 C_r,\quad t_0=l/q,\quad k_0=(l-1)/q,\quad K=\lfloor k_0\rfloor
+\]
+と置く。ここでの $y$ は被覆の変数ではない。
+
+\begin{theorem}\label{th:line-field-coefficient}
+次の二つの必要条件を得る。
+\begin{enumerate}
+\item ある $0\ne A_1\in\C[y],\ B_1\in\C[y]$ が存在して
+\[
+  \deg A_1\le K+1,\qquad \deg B_1\le K,\qquad
+  \ord_0(A_1 C_r-B_1)\ge K+\lceil rt_0\rceil .
+\]
+\item $r>j$ のとき、$rl-pq\le0$ であるか、または
+\begin{equation}\label{eq:line-field-coefficient}
+       0<rl-pq,\qquad (r-1)(rl-pq+l-q)\le q-1
+\end{equation}
+である。特に $(r-1)(l-q+1)\ge q$ なら
+$c^r C_r(1/d)$ の全項の直線次数は非正である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+非定数 $H\in\C[f,Y]$ を $\C[c,d^{\pm1},b]$ で表し、
+$c,d,b$ の重みを $1,0,r$ とした最大重みを $D_0$ とする。
+$D_0=0$ なら $H\in\C[d^{\pm1}]\cap\mathcal A=\C[d]$ となり
+$\nu(H)=0$ に反する。ここで $d=0$ は空でない。
+最高部を $c^{D_0}F(y,v)$、$v=b/c^r$ と書くと
+\[
+ F=\sum_{a=0}^N g_a(y)v^a,\qquad
+ rN\le D_0,\qquad \deg_y g_a\le\min(a,D_0-ra).
+\]
+係数は Laurent 多項式である。次数の上界は $d=0$ での正則性による。
+実際、$ad$ を消去した標準単項式で $a$ の代わりに $(bc+1)/d$ を入れると、
+最高部では $(bc)/d$ を使い、相異なる標準単項式の最高部は相異なる。
+従って $y$ の正の指数は $b,c$ の両指数以下である。
+
+$B$ にも重み $r$ を与えると、最高部の変換は $v=C_r(y)+B/c^r$ である。
+$c_*,d_*,B_*$ の独立性から、全展開で各単項式の直線次数は非正である。
+$\beta=rt_0+k_0$、$T$ を不定元とし、$y$ の有理冪を許して
+\begin{equation}\label{eq:line-field-contact}
+       \mu(F):=\ord_y F(y,C_r(y)+y^\beta T)\ge D_0t_0
+\end{equation}
+を得る。実際、$(B/c^r)^a$ の係数の $y$ の最低指数が
+$D_0t_0-\beta a$ 以上である。特に $N>0$ である。
+
+\smallskip\noindent\textbf{一次式の基底。}
+$v$ の式を第二変数 $v_0$ を使って斉次化する。
+$\mu$ は $v_0=1$ として測り、もう一つの重みを
+$\lambda(F)=\max_a(\deg_y g_a-a)$ とする。
+一次式 $yv,v_0$ を基底に取り、$\lambda$ の最高部が独立のまま、
+$\mu$ の最低部も独立になるようにする。
+実際、二つの最低部の $T$ の一次以下の多項式が比例すれば、
+$\mu$ の差は整数なので、小さい方から大きい方の $y$ の非正冪の定数倍を引いて
+最低部を消せる。これは $\lambda$ の最高部の独立性を保つ。
+$\mu$ の和は代入後の係数行列の行列式の位数 $1+\beta$ 以下で、
+増分は $1/q$ の正整数倍だから有限回で終わる。
+
+得た基底を $U,V$、その $\mu$ を $\alpha_1\ge\alpha_2$ とする。
+$F$ を $U^aV^{N-a}$ で展開すると、両方の重みで相殺はない。
+実際、各重みで基底の初項の次数 $N$ の単項式は一次独立である。
+$\lambda(F)\le0$ より各 Laurent 係数の次数は非正だから
+$D_0t_0\le\mu(F)\le N\alpha_1$ となる。
+従って $U=A v-B_0 v_0$ は
+\[
+ \deg A\le1,\quad\deg B_0\le0,\quad
+ \ord_0 A\ge-k_0,\quad\ord_0(AC_r-B_0)\ge rt_0
+\]
+を満たす。$A=0$ なら最後の条件から $B_0=0$ となり不可能である。
+$C_r$ が多項式なので $B_0$ の位数も $-K$ 以上である。
+両係数に $y^K$ を掛ければ第一の主張を得る。
+
+\smallskip\noindent\textbf{最小の指数での比較。}
+$r>j$ なら $rl-pq<jl-iq$ より $p>k_0$ である。
+$rt_0>p$ とし、$F=v^a G$、$G(y,0)=g_a\ne0$ とする。
+$\mu(G)=\mu(F)-pa$ であり、$G$ の展開に $T=-C_r/y^\beta$ を代入すれば
+\[
+  D_0t_0-pa-(\beta-p)(N-a)\le\ord_0 g_a\le\min(a,D_0-ra).
+\]
+$D_0\ge rN,\ t_0>1$ より
+\[
+      (rt_0-p)a+(p-k_0)(N-a)\le\min(a,r(N-a)).
+\]
+両係数が正だから $0<a<N$ である。右辺を $a$ とした式と
+$r(N-a)$ とした式から $a/(N-a)$ を消去すると
+$r(rt_0-p)+p-k_0\le r$ となる。これが式\eqref{eq:line-field-coefficient}である。
+\end{proof}
+
+\begin{corollary}\label{cor:line-field-rank}
+$C_i(y)=[c^i]P$ とし、範囲外では零とする。
+$A_0\in\C[d]_{\le K},\ \lambda\in\C$ に対する次の線形写像は単射である。
+\[
+ (A_0,\lambda)\longmapsto
+ \left([y^h]\big(A_0(1/y)C_i(y)+\lambda y C_{i-1}(y)\big)\right)_{
+   \substack{1\le i\le r+1\\1\le h,\ hq<il}} .
+\]
+特に $r\ge2$ であり、ある $i\ge2$ について
+$\nu(c^i C_i(1/d))>-Kq$ となる。
+さらに三次模型で $r>j$ なら、$c^r C_r(1/d)$ の直線次数は非正である。
+\end{corollary}
+\begin{proof}
+核の元について $A_0(d)b+\lambda a$ を考える。
+$b=B+P,\ a=(cB+cP+1)/d$ を代入すると、$B$ を含む項は
+$Kq+1-l\le0,\ 1-q\le0$ により直線次数が非正である。
+残りのうち $d$ の非負冪の部分を $\C[c,d]$ の元として引く。
+負冪の部分で直線次数が正の係数は仮定により全て消える。
+従って差は正則で $\nu\le0$、よって $\C[f,Y]$ に属する。
+一方、この差は行の加法群作用 $\partial_\xi$ の二乗で消える。
+$\C[f,Y]$ は修正前の環に含まれるので定理\ref{th:unipotent-linear}により定数であり、
+$\partial_\xi$ を作用させると $d A_0(d)+\lambda c=0$ となる。これで単射性が従う。
+
+$\lambda=0$ としても $A_0$ は $K+1$ 次元であり、$i=1$ の条件は $K$ 個である。
+$i\ge2$ の全てで $\nu(c^i C_i(1/d))\le-Kq$ ならこれ以外に条件がなく、矛盾する。
+三次模型では定理\ref{th:line-field-laurent}により $q=6$ で、
+$c_*=t^l(\lambda_1 X+\mu_1)$ の不変性より $l\equiv 3,4\bmod 6$ である。
+$r\ge3$ なら $(r-1)(l-q+1)>5$ である。
+$r=2$ でも $2l-6p>0$ なら、二つの剰余類で順に $2l-6p\ge6,2$ であり、
+式\eqref{eq:line-field-coefficient}に反する。
+\end{proof}

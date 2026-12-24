@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.92（研究草稿）}
+\date{2026年12月25日\quad v0.93（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -591,9 +591,9 @@ $R$ の純冪が非対角成分の初項に比例すれば、負冪の係数の�
 再び二項式を得る（定理\ref{th:line-next-power}）。
 非対角成分の補正が負冪を含む一次式となる場合には
 分母を反復して取り直すと、定理\ref{th:line-next-negative}の指数制限を得る。
-対角成分の純冪 $z_*\sim X_*^H$ の場合には、四初項の超越次数が二なら
-$N=3,\ H=2$ かつ補正後に非対角成分の一方が $X_*^2T_*$ に比例する場合だけが残る。
-まず両端の固有成分と極の先頭係数を使い、一次式の基底を簡約して
+対角成分の純冪 $z_*\sim X_*^H$ は四初項の超越次数が二なら排除できる。まず
+$N=3,\ H=2$ かつ補正後に非対角成分の一方が $X_*^2T_*$ に比例する場合に帰着する。
+両端の固有成分と極の先頭係数を使い、一次式の基底を簡約して
 $X_*T_*$ に比例する候補を三組まで絞る
 （定理\ref{th:line-next-diagonal}から定理\ref{th:line-diagonal-four}）。
 これら三組では三本の平面曲線との交点数から補正の反復が可能となり、矛盾する。
@@ -602,6 +602,10 @@ $X_*^2T_*$ の場合には反対の非対角成分からの展開も用いる
 残る一組でも二根でのノルムと三重根での消滅を比較すると、
 反対側からの補正の二次部分は重根を持ち、その根まで決まる
 （定理\ref{th:line-diagonal-norm}から系\ref{cor:line-diagonal-slope}）。
+この重根の近傍で二つの非対角成分を交互に補正し、各根での極の次数と
+補正で生じる負冪を同時に評価すると、最後の一組も矛盾に至る
+（定理\ref{th:line-diagonal-special}）。
+
 第三型の $v\ge u+2$ ではさらに、$c,d$ の関係式 $R$ を反復して取り替えられる。
 定理\ref{th:line-next-tower}では各段で二つの特異な面を使い、
 $\nu(R)-\nu(\partial_cR)$ の下界二と真の減少から、高々 $l-2$ 段で
@@ -620,9 +624,12 @@ $v=u+1$ では一方の面が正則になり得る。
 定理\ref{th:line-third-odd}）。平面の最後の多項式の純冪を使うときは
 拡大次数と係数の次数を同時に評価できる（定理\ref{th:line-third-degree}）。
 系\ref{cor:line-next-after-steps}は一次式を取り替える有限降下を与える。
-分母の指数を変えない限り同じ整性が続く。分母の指数が初めて増す場合も、
-ある範囲では更新後の整性が従う
-（定理\ref{th:line-third-repeat}、\ref{th:line-third-jump}）。
+分母の指数を変えない限り同じ整性が続く（定理\ref{th:line-third-repeat}）。
+指数が初めて増す場合には、増加の前後で最大の極を比較する。
+必要な増加量を決める項の一つが $R_*$ を含まないか $U\ge5$ なら、
+増加後も $L'>C$ の下で初項はこの環に入る
+（定理\ref{th:line-third-constant-jump}、\ref{th:line-third-positive-jump}）。
+純冪の場合の複数回の増加を扱う条件は定理\ref{th:line-third-many-jumps}に与える。
 
 三型に共通する制約として、正規化した座標で四初項の超越次数が二なら、
 どの独立な二つの一次形式で生成した環でも、全ての初項が同じ最高導分の核に入る
@@ -631,6 +638,10 @@ $v=u+1$ では一方の面が正則になり得る。
 他方を一次形式の核と二次式による除法で処理する。
 四初項の超越次数が一でも、第三型と第二型の $i\ge1,\ i\ne j$ では
 二つの増分の差を比較することで共通核が得られる（定理\ref{th:line-common-one}）。
+第一型でも巡回被覆と尖点の正規化で同じ結論を得る。
+第二型の $i=0,\ n>l$ では、異なる核があると仮定して二変数の交換を繰り返し、
+最後の剪断の前後で同じ導分を比較して矛盾を得る
+（定理\ref{th:line-common-first}から定理\ref{th:line-common-off-final}）。
 
 さらに三型のいずれでも、係数体を $\C(c,d)$ として $\xi$ のモニック多項式を補正すれば、
 初項が係数体の次数環上超越的になるまでの操作は高々 $n+D-1$ 回である。
@@ -640,6 +651,11 @@ $v=u+1$ では一方の面が正則になり得る。
 （定理\ref{th:line-field-chain}、\ref{th:line-field-plane}、\ref{th:line-field-poles}）。
 各段の拡大次数も次数群の指数と一変数函数体の拡大次数に分けられる
 （定理\ref{th:line-field-index}）。
+一次式の補正が $d$ の冪だけを分母として完了することは、
+拡大次数が一で、適切な被覆上で $d_*$ が $t$ の純冪に比例することと同値である。
+$c_*,d_*$ が独立なら、さらに $d=0$ での正則性と直線次数を比較して
+補正多項式の最高係数を制限できる。特に補正多項式の $c$ 次数は二以上である
+（定理\ref{th:line-field-laurent}から系\ref{cor:line-field-rank}）。
 この補正では一般に $c,d$ の分母を許し、もとの行列の次数を下げる
 正則な剪断が得られるかは未解決である。
 
@@ -1129,6 +1145,10 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/line-third-repeat}
 \input{sections/line-field-index}
 \input{sections/line-diagonal-last}
+\input{sections/line-diagonal-special}
+\input{sections/line-common-rest}
+\input{sections/line-third-increase}
+\input{sections/line-field-laurent}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

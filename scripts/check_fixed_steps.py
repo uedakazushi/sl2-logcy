@@ -148,6 +148,55 @@ def norms_and_groups():
     print("monomial field indices:", count, "lattice quotients")
 
 
+def terminal_tests():
+    # Small e, including the exceptional contact e=2-2 delta.
+    count = 0
+    for i in range(1, 12):
+        d = F(i, 100)
+        sigma = F(3, 2)-d
+        for j in range(1, 101):
+            e = 1+F(j, 100)
+            width = 2*sigma if e == 2-2*d else e+sigma
+            g = sigma*(10+3*e-e*e)
+            ell = 2*sigma+F(3, 2)*(2-e)
+            assert g > (4-d)*ell
+            val = (width+1-e)*g-width*(4-d)*ell
+            if e == 2-2*d:
+                expected = d*(2*d-3)*(3*d-1)
+            else:
+                expected = (d*(2*d-5)*(4*d-1)+(d-1)*(2*d-3)*(e-1)
+                            +(9+10*d-4*d*d)*(e-1)**2)/4
+            assert val == expected and val > 0
+            count += 1
+    print("diagonal last two roots:", count, "rational pairs")
+
+    # Third type U=5. Values at the extremal arguments in the three ranges.
+    def boundary(t, y):
+        s = 5/(1+t)
+        return (s-1)*(5-y+t*(5-s))-(9+y)
+    assert boundary(F(1), F(5, 6)) == F(1, 6)
+    assert boundary(F(37, 32), F(5, 8)) == F(35567, 152352)
+    assert boundary(F(30, 29), F(5, 6)) == F(44659, 605694)
+
+    # Highest c term in the Laurent correction, elimination of a/(N-a).
+    count = admissible = 0
+    for q in range(2, 25):
+        for l in range(q+1, 3*q+1):
+            for r in range(2, 9):
+                for pole in range((l-1)//q+1, (r*l-1)//q+1):
+                    delta = r*l-pole*q
+                    for n in range(1, 10):
+                        for a in range(n+1):
+                            count += 1
+                            cost = delta*a + (pole*q-l+1)*(n-a)
+                            if cost <= q*min(a, r*(n-a)):
+                                admissible += 1
+                                assert 0 < a < n
+                                assert (r-1)*(delta+l-q) <= q-1
+    assert admissible > 0
+    print("Laurent coefficient:", count, "cases,", admissible, "admissible")
+
+
 if __name__ == "__main__":
     diagonal()
     third()
@@ -155,3 +204,4 @@ if __name__ == "__main__":
     plane_chain()
     new_endpoints()
     norms_and_groups()
+    terminal_tests()

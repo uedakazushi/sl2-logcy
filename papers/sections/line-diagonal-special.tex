@@ -1,0 +1,509 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二重根の場合の二方向の簡約}
+\label{subsec:line-diagonal-special}
+
+以下、定理\ref{th:line-diagonal-low}の状況で
+$\tau=T+c,\ h_0=X^{-1},\ \xi=\tau/X^2,\ \mu=v/X^4,\ t=\xi+\beta$ と置き、
+\[
+       Q=\tau u-D_0,\qquad F_0=\xi\pi/d_0,\qquad
+       F_0(0,\xi)=a\xi t,\qquad \phi_0=-\nu(\mu-F_0)/x
+\]
+と書く。定理\ref{th:line-diagonal-double}と系\ref{cor:line-diagonal-slope}から
+$\phi_0=4+\delta-w>3\delta$、$0<\delta<3-\sqrt7< 9/25$ である。
+$U_0=2+\delta,\ V_0=4-\delta$ とする。
+
+\begin{lemma}\label{lem:line-diagonal-special-first}
+\[
+        B=v-a\tau^2-b(X)\tau-c_1(X)
+\]
+の次数 $e=\nu(B)/x$ を $b,c_1\in\C[X]$ で最小にすると
+\[
+               e=3-2\delta,\qquad X_*B_*\sim\tau_*^2 .
+\]
+\end{lemma}
+\begin{proof}
+$X^4 F_0$ の $\xi,\xi^2,h_0\xi$ に対応する項を引けば、
+定理\ref{th:line-diagonal-norm}と合わせて $2<e<4-3\delta$ となる。
+$X_*,\tau_*$ が独立であるため
+\[
+       B=X^4p,\qquad p=\mu-a\xi t-h_0(b_1\xi+b_0)+O(h_0^2),
+       \qquad \phi=4-e\in(3\delta,2)
+\]
+と書ける。ここで $O(h_0^2)$ は $h_0,\xi$ の多項式であり、以下の
+最高部の計算には寄与しない。
+
+定理\ref{th:line-diagonal-contact}と同じ $C,M,D,E,W,\eta,Z,L$ をこの $p$ で取る。
+$W$ は $C$ を $X,\tau,B$ で書いたときの重み $(1,\epsilon,e)$ での最大重みでもある。
+$W\ge6M$、$M=0$ でも $W>0$ だから $Z>0$ である。
+$L=(\mu-a\xi t)^r L_1$ と最大限に割る。
+前と同じく $L_1$ の $(\xi,\mu)$ での最大重み $(1,2)$ は
+$D/2-2r$ 以下、$(t,\mu)$ での最低重み $(1,3)$ は $3M-r$ 以上である。
+従って $3M-r\le3(D/2-2r)/2$ より $r\le3E/4$ であり、
+$L_1(\xi,a\xi t)$ は原点での位数が $D/2-2r-(3M-r)/3$ 以下である。従って
+\[
+        \eta\le\delta(E+M)+(\phi-5\delta/3)r
+             \le (3\phi-\delta)E/4+\delta M,\qquad
+        Z\ge(8-3\phi+\delta)E/4 .
+\]
+初項の関係を生成する既約式 $J\in\C[X^{\pm1},\xi,p]$ と最高部での重複度 $K$ に対し、
+前と同じく $Z<(3-\phi)K$ を用いる。
+$Z\ge(2+\delta)M$ と上式から、$J$ の全項 $X^b\xi^i p^j$ で
+\[
+          i\delta+j\phi\le\eta/K
+             <\frac{6(3-\phi)(\phi+\delta)}
+                     {(2+\delta)(8-3\phi+\delta)}
+             \le 3\phi/2 .
+\]
+最後は分母を払った差が $\phi$ に関し凹であり、
+$\phi=3\delta,2$ の両端で非負となることによる。
+さらに $X,\tau,B$ による表示では、$X$ の共通因子を除いた関係式の重みは
+\[
+                 W/K<6(3-\phi)/(2+\delta)
+\]
+以下である。実際、最高部は多項式で、$X$ の共通因子を除いた関係式は
+多項式環でも既約である。
+
+\smallskip\noindent\textbf{分母の排除。}
+$J$ は $p$ について一次であり、その係数は単項式である。
+実際、$p$ を含む項では $i\delta<\phi/2<1$ だから $X$ 指数が全て同じになる。
+その係数が $\xi^b$ の倍数で $b\ge1$ を $\xi$ の指数とすると、
+既約性から $\xi,p$ を含まない項が必要であり、
+$n=\phi+b\delta$ は一または二である。$\tau^b B$ の重みから
+\[
+          4+2b-n<6(3-n+b\delta)/(2+\delta)
+\]
+を得る。$n=2$ なら $(2b-1)(1-\delta)<0$ を要し、
+$n=1$ でも $b\ge2$ なら $(4b-6)+(3-4b)\delta>0$ に反する。
+従って $n=b=1$ である。
+
+このとき $\phi=1-\delta<1$ なので $p$ を $\mu-a\xi t$ で置き換えてよい。
+$X^{-D}C$ の $h_0^l$ の係数を $L_l(\xi,\mu)$ とし、重み $W$ に寄与する最小の
+$l$ を取る。$L_l$ の補助重みは $(D-l)/2$ 以下で、
+$(t,\mu)$ での最低重みは $3M-l$ 以上である。
+実際、$\pi$ は $(h_0,t)$ の三次以上の項からなる。
+これは $z/X^2=t+O(h_0)$ と $\Pi=zP_0(z)+zX-1$ による。
+$i<M$ で $[v^i]C=\Pi^{M-i}A_i$ と書くと、$A_i$ の補助重みは
+$D-4i-6(M-i)$ 以下である。従って正規化した係数には $h_0$ の負冪が出ず、
+$\pi\in(h_0,t)^3$ から最低重みの主張が従う。
+$L_l$ における $\mu-a\xi t$ の重複度を $r_l$ とする。
+冒頭と同じ制限を $L_l$ に適用すると
+\[
+    \eta-l\le\delta(E+M-l/6)+(\phi-5\delta/3)r_l .
+\]
+一方、最高部で $X$ 指数最大の係数を調べる。
+実際 $J$ の $X$ 指数最大の項の一つは、単元倍を除き $\xi p$ である。
+ほかに同じ $X$ 指数の項があれば $\xi^j$ で $j\delta=1$ のものだが、
+このときは最大の係数は $\xi(p+\gamma\xi^{j-1})$ となる。
+いずれでも $\xi^K$ の整除性と、$p$ 次数が少なくとも $K$ であることが分かる。
+また $L_l$ 全体が $p^{r_l}$ の倍数である。従って
+\[
+       \eta-l\ge \delta K+\phi\max(K,r_l).
+\]
+両式から $E+M\ge8K/3$ を得る。
+しかし $Z<(2+\delta)K$ から $M<K$ かつ
+$E<(2+\delta)K/(5/4+\delta)<8K/5$ となり矛盾する。
+
+\smallskip\noindent\textbf{残る単項式。}
+よって $p_*$ は $h_{0*}^i\xi_*^j$ の一次結合である。
+実際 $i=\phi-j\delta>-\phi/2>-1$ なので $i=0,1$ となる。
+最小性から $j\ge2$ の項が必要で、
+$X,\tau,B$ における重みの評価から
+\[
+            j(4-\delta^2+6\delta)<18-6i .
+\]
+$i=1$ なら $j=2$ のみである。$i=0$ では $\phi>3\delta$ より $j=4$ のみで、
+このとき $\delta<1/10$、$\phi=4\delta<1$ となる。
+従って両者は共存できず、$i=0$ のとき他の項はない。
+すると $\mu-F_0$ の初項は $\xi_*^4$ の定数倍となり、
+$\mu-F_0=-\mu Q/D_0$ から
+$X_*^2 Q_*\sim\tau_*^3,\ w=4-3\delta$ を得る。
+補題\ref{lem:line-diagonal-opposite}の $u$ 側の幅 $\mathcal D$ を使う。
+$u=0,\ \tau$ を不定元とする代入から、同補題の最大重みは $6Mw/4$ 以上となる
+（ここだけ $M$ は同補題のもの）。従って初項の関係式の幅は
+\[
+            w+U_0/2
+             < w+\frac{w(1-\delta)}{3w-2U_0}
+\]
+を満たす必要がある。しかし $w>37/10,\ U_0<21/10$ に反する。
+よって $i=1,\ j=2$ である。ほかに $j\le1$ の項があっても、
+$1+2\delta<2$ で $1+\delta$ より大きいので斉次性から不可能である。
+\end{proof}
+
+\begin{lemma}\label{lem:line-diagonal-special-root}
+$D_0$ を $X,z$ の多項式として
+\[
+       D_0=d z^2+d_1(X)z+d_2(X),\qquad
+       d\ne0,\quad\deg d_1\le1,\quad\deg d_2\le3
+\]
+と書くと、$d_2$ は三次である。さらに $w<3-\delta$ であり、
+次のいずれかが成り立つ。
+\begin{enumerate}
+\item $w=2+2\delta,\ \delta<1/3,\ X_*^2Q_*\sim u_*^2$。
+\item $w=3-2\delta,\ \delta<2/17$ である。
+この場合、$\gamma\ne0$ を $X_*Q_*=\gamma\tau_*^2$ で定めると
+$D_0+\gamma\tau^2/X$ の $z$ に関する定数項の $X^3$ 係数は零である。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+表示は $d_0(0,\xi)\sim t^2$ による。
+$z/X^2=t+\rho h_0+O(h_0^2)$ として
+\[
+      F_0=a\xi t+h_0\xi(b+\theta/t)+O(h_0^2),\qquad
+      b=a(\rho-[X]d_1/d),\qquad \theta=-a[X^3]d_2/d
+\]
+を得る。実際 $\pi=\kappa(z/X^2)^3+O(h_0^2)$ である。
+前補題から、$1+2\delta$ 以下の重みで $\mu$ は
+\[
+        a\xi t+h_0(b_0+b_1\xi)+\gamma_1 h_0\xi^2,\qquad \gamma_1\ne0
+\]
+で与えられる。ここで「与えられる」とは差の正規化次数が
+$-(1+2\delta)$ 未満であることを意味する。
+この範囲で $F_0$ の展開と一致しなければ、$\mu-F_0$ の初項は
+$h_{0*}\xi_*^j$（$0\le j\le2$）の定数倍となる。
+$Q=-D_0(\mu-F_0)/\mu$ から $Q_*$ は順に
+$X_*u_*,X_*^3,X_*\tau_*$ の定数倍となるが、いずれも重み四未満の
+多項式で消せる。従って
+\[
+       \gamma_1=-\theta/\beta^2\ne0,\qquad
+       \phi_0>1+2\delta,\qquad w<3-\delta .
+\]
+
+\smallskip\noindent\textbf{三次の定数項を持つ二次式の根。}
+次の計算を二回使う。第一回は $\zeta=0,\ Q'=Q,\ w'=w$ とする。
+第二回は $w=3-2\delta,\ \delta<2/17,\ X_*Q_*=\gamma\tau_*^2$ が分かった場合に限り、
+$\zeta=1/2$ とし、$Q-\gamma\tau^2/X$ に $X,\tau,u$ の重み $w$ 未満の
+多項式を加え、$w'=\nu(Q')/x$ が最小となる $Q'$ を取る。
+このとき $w'<3-2\delta$ である。加えられる項は
+$1,X,X^2,\tau,u$ の定数倍だけであるから
+\[
+            Q'=(\tau+c')u-D',\qquad c'\in\C
+\]
+と書ける。両回とも体積形式の比較から $w'>U_0-1$ となるため、
+第二回の最小値も存在する。
+$D'$ の $z$ に関する定数項に $X^3$ の項が残っていると仮定する。
+第一回にはこれは証明済みである。
+
+非定数 $G\in\C[f,Y]$ に対し $C'=u^m G\in\C[X,\tau,u]$ となる最小の
+非負整数を $m$ とする。
+$\tau u$ を $Q'+D'-c'u$ に置き換えて $X^{\pm1},\tau,u,Q'$ の標準形にし、
+重み $(1,\epsilon,U_0,w')$ による最大重みを $W'$ とする。
+各置換で $u$ の次数が下がるか、同じなら $\tau$ の次数が下がる。
+$D'$ の最高部は $X^4$ の非零定数倍なので、最高部は
+$u=\lambda X^4/\tau$（$\lambda\ne0$）で Laurent 環に入る。
+第一回は全ての $X$ 指数が非負で、$W'>0$ である。
+
+\smallskip\noindent\textbf{補正による負の指数の評価。}
+第一回の最大重みを $W_0$ と書く。第二回では $w'<w$ である。
+第一回の最高部における $XQ-\gamma\tau^2$ の重複度を $K_0$ とすると
+\begin{equation}\label{eq:line-special-drop}
+    0\le W_0-W'\le(w-w')K_0,\qquad
+    K_0\le W_0/(w+U_0/4).
+\end{equation}
+後者は補題\ref{lem:line-diagonal-opposite}の幅による。
+前者を見るには $Q'$ に一旦 $w$ を付ける。
+$Q$ の最高部は $Q'+\gamma\tau^2/X$ となり、$u$ の最高部は変わらない。
+従って $W_0$ は変わらず、その最高部での $Q'$ の最小指数は $K_0$ である。
+これは $u=(Q'+D')/(\tau+c')$ の分母を払えば Laurent 環の最高部で計算できる。
+標準形の最高部では $u=\lambda X^4/\tau$ により異なる標準単項式が
+異なる単項式に移るから、$Q'$ の重みを $w'$ に下げれば前者の評価を得る。
+特に第二回にも $W'>0$ である。
+
+第二回の標準形の各項 $X^i\tau^j u^k (Q')^r$ の重みを $v'$ とすると
+\[
+          i+j/2\ge-\frac{W_0-v'}{2(4-w)} .
+\]
+実際、第一回の標準形から $Q$ を $Q'+\gamma\tau^2/X$ と追加補正の和に直すと、
+この段階では $i+j/2\ge0$ で重みは $W_0$ 以下である。
+$\tau u$ をさらに置き換える際、$i+j/2$ の減少は一回につき高々 $1/2$ である。
+減少を起こすのは $Q',\tau^2/X,u$ または定数への置換だけで、
+これらは重みを少なくとも $4-w$ 下げる。これで評価が従う。
+
+第一回は $b_*=0$、第二回は
+\[
+       b_*=\frac{W_0-W'}{2(4-w)W'}
+           \le\frac{w-w'}{2(4-w)(w'+U_0/4)}
+           \le\frac{3-w'}{2w'+1}
+\]
+と置く。第一の不等号には式\eqref{eq:line-special-drop}を使った。
+両回とも全標準項で
+\[
+             v'\le W',\qquad i+\zeta j\ge-b_*W'-(W'-v')/2
+\]
+である。従って $(\epsilon-\zeta)j+U_0k+w'r\le(1+b_*)W'$ となる。
+特に最高部での初項の重複度は $(1+b_*)W'/w'$ 以下である。
+$W'>U_0m$ なら Euler 導分の評価から
+\[
+            W'\bigl(1+\delta-b_*(w'-1-\delta)\bigr)<w'U_0m
+\]
+であり、$W'=U_0m$ でも $w'>1+\delta$ だから同じ式が成り立つ。
+
+\smallskip\noindent\textbf{二次式の根への制限。}
+$m>0$ のとき $u=0$ で $C'=\Pi^m C'_0$ とする。
+$s=\deg_\tau C'_0$ とすれば $Q'=-D'$ は $\tau$ に関し二次で、
+$w'\le2(\epsilon-\zeta)$ だから
+\[
+               3m+s\le 2(1+b_*)W'/w' .
+\]
+$D'=0$ の根 $z_0$ は極の次数 $3/2$ を持つ。
+実際、$z=X^{3/2}y$ で割り出した最高部は $y^2$ の非零定数倍と
+非零定数の和である。
+$u=0,\ z=z_0+\eta X^{-\ell}$、$\ell=\max(0,3/2-w')$、
+$\eta$ を不定元として代入すると $Q'$ の極の次数は $w'$ 以下、
+$\tau$ のそれは二である。$\Pi$ の極の次数は $9/2$、
+$C'_0$ のそれは $\eta$ の最高係数から $-\ell s$ 以上となる。
+各項の極の次数は $v'+\delta j$ 以下だから
+\[
+       \left(1+\frac{\delta(1+b_*)}{\epsilon-\zeta}\right) W'
+               \ge \frac92m-\ell\bigl(2(1+b_*)W'/w'-3m\bigr).
+\]
+$m=0$ のときにもこの不等式は明らかである。
+
+$w'\le3/2$ と仮定し、$q=w',\ b_+=(3-q)/(2q+1)$ と書く。
+第一回には $b_*=0,\ (2-\zeta)/(\epsilon-\zeta)<5/4$ なので、
+両式から $(9-3q)(1+\delta)<U_0(3-3q/4)$ となり矛盾する。
+第二回には $b_*\le b_+\le2/3,\ \delta<2/17$ なので
+$1+\delta(1+b_*)/(\epsilon-\zeta)<23/20$ である。$U_0/(1+\delta)<2$ より
+\[
+       (9-3q)(1-b_+(q-1))
+             <2\bigl(23q/20+(3-2q)(1+b_+)\bigr)
+\]
+を得る。しかし左辺から右辺を引くと
+\[
+        \frac{(3-q)(3(q-1)^2+1)}{2q+1}-3q/10
+        \ge \frac38(3(q-1)^2+1)-3q/10>0
+\]
+である。よって $w'>3/2$ であり
+\[
+     (1+c_2b_*)W'\ge Lm,\qquad
+     L=\frac{9(\epsilon-\zeta)}{2(2-\zeta)},\qquad c_2=\frac{\delta}{2-\zeta}.
+\]
+特に第一回には $w'>L(1+\delta)/U_0>2$ を得る。
+最後は $\delta<9/25$ による。
+
+\smallskip\noindent\textbf{Laurent 環での関係式。}
+$L>(1+c_2b_*)U_0$ である。実際、第二回にも $b_*\le3/8$ である。
+従って $W'>U_0m$ で最高部での重複度 $K$ は正である。
+$X^i\tau^j(Q')^r$ の現れる項に関して $m_1=\min(i+\zeta j)$、
+$m_2=\min(i+4j)$ とし、
+\[
+      A=\frac{U_0}{4-\zeta},\qquad B_1=\frac{\epsilon-\zeta}{4-\zeta},\qquad
+      \mathcal D=\mathrm{wt}-A m_1-B_1 m_2
+\]
+とする。$A+B_1=1$ であり、$i+\epsilon j=A(i+\zeta j)+B_1(i+4j)$ である。
+補題\ref{lem:line-diagonal-opposite}と同じく $\mathcal D$ は積に関し加法的で、
+$w'\deg_{Q'}$ 以上である。最高部では $m_1,m_2$ はともに
+$-b_*W'$ 以上である。実際、標準形の項で $i+\zeta j\ge-b_*W'$ であり、
+$u=\lambda X^4/\tau$ を代入しても両方の下界が保たれる。
+従って既約関係式 $J$ に対して
+\[
+        \mathcal D(J)\le (1+b_*)W'/K
+          < \frac{(1+b_*)L(w'-1-\delta)}{L-(1+c_2b_*)U_0}
+          =:w'+R .
+\]
+ここで $W'-U_0m<(w'-1-\delta)K$ を使った。
+
+第一回には $R<1$、第二回には $R<2B_1<1$ であり、
+第二回で $w'\le2$ ならさらに $R<A$ である。
+実際、第一回で $w'=3-\delta$ を代入した $(L-U_0)(R-1)$ は
+$(2+\delta)(5\delta-2)/4<0$ となる。
+第二回には $y=2B_1,A$ とし、$\Delta=w-w'$ と書けば
+\[
+ \begin{aligned}
+   (L-(1+c_2b_*)U_0)(R-y)
+    &=U_0w-L(1+\delta)-(L-U_0)y-U_0\Delta\\
+    &\quad +b_*\bigl(L(w'-1-\delta)+c_2U_0(w'+y)\bigr).
+ \end{aligned}
+\]
+$b_*\le\Delta/(2w'+1)$、$c_2U_0(w'+y)<1$ より最終項は
+$\Delta((9/2)(w'-1)+1)/(2w'+1)\le10\Delta/7$ 以下である。
+右辺の最初の三項の和は $y=2B_1$ では
+$-3(2\delta-3)(3\delta-1)/14<0$ である。
+$y=A$ でも $(3\delta-1)(10\delta-1)/14\le1/14$ であり、
+$w'\le2$ なら $\Delta>1-4/17$ なので十分である。
+従って $J$ は $Q'$ に関し一次で、一項が $Q'$ になるように単項式で割れば
+$m_1,m_2\le0$ である。$-Am_1-B_1m_2<R$ だから
+\[
+       m_1\ge-1,\qquad
+       m_2\ge\begin{cases}-2 &(\zeta=0),\\-1 &(\zeta=1/2).\end{cases}
+\]
+実際、第一回は $2A>1,\ 3B_1>1$、第二回は
+$3A/2>2B_1$ で $m_1$ が半整数となる。
+$Q'$ の係数に他の単項式 $X^i\tau^j$ があれば $i+\epsilon j=0$、
+$|j|\ge2$ であり、$i+\zeta j=-(\epsilon-\zeta)j,\ i+4j=U_0j$
+が上の下界に反する。
+
+残る項 $X^i\tau^j$ で $i\ge0,\ i+4j\ge0$ なら、
+$X,\tau,u$ の多項式で初項を消せる。
+従って最小性からこれを満たさない項が必要である。
+$j\ge0,\ i<0$ なら $w'>3/2$ から $j\ge2$ である。
+$j\ge3$ なら $i+\zeta j\ge-1$ から
+$w'\ge3(\epsilon-\zeta)-1$ となり、両回の上界に反する。
+$j=2$ で $i=-2$ なら第二回で $w'\le2$ であるが、
+$m_1\le-1$ が $R<A$ に反する。
+従って $j=2,\ i=-1$、$w'=3-2\delta$ であり、第二回には不可能である。
+第一回でこの項があれば $R>A$ であるが、
+$(L-U_0)(R-A)=(\delta-2)(17\delta-2)/16$ だから $\delta<2/17$ となる。
+
+$j<0,\ i+4j<0$ なら $w'=i+4j-U_0j$ と $1+\delta<w'<3$ から
+$j=-2,\ i+4j=-2$ に限られる。これは第一回だけで
+$w'=2+2\delta<3-\delta$ となる。
+直前の候補と両立するには $\delta=1/4$ が必要であり、これは不可能である。
+消せる項は重みが二と三の間であることから $u$ と $X\tau$ のみで、
+$w'<3-\delta$ と $w'=3-2\delta,\ \delta<2/17$ または $w'=2+2\delta$ より
+いずれも現れない。以上で第一回の二候補を得た。
+第二回はどの項も残らず矛盾するので、$D'$ の三次の定数項は消えている。
+追加補正 $1,X,X^2,\tau,u$ はこの係数に寄与しないから主張を得る。
+\end{proof}
+
+\begin{theorem}\label{th:line-diagonal-special}
+もとの四初項の超越次数が二なら、定理\ref{th:line-next-diagonal}の
+$z_*\sim R_*^h$、$h\ge2$ の場合は存在しない。
+\end{theorem}
+\begin{proof}
+定理\ref{th:line-diagonal-three}により、前補題の二候補を排除すればよい。
+いずれにも
+\[
+        B'=v-(a+\lambda/X)\tau^2-b'(X)\tau-c'(X),\qquad
+        b',c'\in\C[X],\qquad e'=\nu(B')/x
+\]
+を使う。体積形式から $e'-1\ge1/x$ である。
+$C=v^M G$ を定理\ref{th:line-diagonal-norm}と同じく取り、
+$X^{\pm1},\tau,B'$ で表し、重み $(1,\epsilon,e')$ で最大重み $W$ を測る。
+$\tau^2/X$ があるため
+\[
+     \sigma=\epsilon-1/2=3/2-\delta,\qquad
+     \mathcal A(P)=\mathrm{wt}(P)-\min(i+j/2)
+\]
+を $P$ の全項 $X^i\tau^j(B')^k$ で定める。
+$\mathcal A$ は積について加法的、各項の $j\sigma+ke'$ 以上であり、
+$C$ の最高部では $W$ 以下である。特に $M=0$ なら $W>0$ である。
+実際、$C$ の全項で $i+j/2\ge0$ だからである。
+$W>V_0 M$ なら既約関係式 $J\in\C[X^{\pm1},\tau,B']$ があり、
+これまでと同じ重複度評価により
+\begin{equation}\label{eq:line-special-laurent}
+             W-V_0 M<(e'-1)W/\mathcal A(J)
+\end{equation}
+となる。
+
+以下の $B'$ はいずれも $\deg b'=2,\ \deg c'\le3,\ e'<3$ を満たす。
+$M>0$ なら $v=0,\ B'=\eta X^{e'}$ として
+\[
+    (a+\lambda/X)\tau^2+b'\tau+c'+\eta X^{e'}=0
+\]
+の二根を取り、$C|_{v=0}=\Pi^M C_0(X,\tau),\ s=\deg_\tau C_0$ とする。
+第一の根の極の次数は一以下、第二の根では二である。
+定理\ref{th:line-diagonal-norm}と同じ第一の根の評価から
+\[
+                    W\ge6M+(e'-2)s
+\]
+となる。実際、$a+\lambda/X$ は無限遠で単元で、
+第一の根の $\eta$ の一次の係数の極の次数は $e'-2$ である。
+特に $e'\ge2$ なら $W\ge6M$ となり、式\eqref{eq:line-special-laurent}から
+\begin{equation}\label{eq:line-special-high}
+                  \mathcal A(J)<6(e'-1)/(2+\delta)
+\end{equation}
+を得る。
+
+\smallskip\noindent\textbf{第一の候補。}
+$w=2+2\delta$ のときは前補題で $R>2B_1$ が必要であり、
+$(L-U_0)(R-2B_1)=3(7\delta^2+22\delta-8)/8$ より $\delta>1/4$ である。
+従って $\phi_0=2-\delta<1+3\delta$ である。
+$X^4 F_0$ の $\xi,\xi^2,h_0\xi,h_0\xi^2$ の項を $v$ から引いたものを
+$B'$ とする。この範囲の次の項は重みが $\phi_0$ より大きいから
+\[
+       e'=2+\delta,\qquad
+       B'_*\sim\xi_* Q_*\sim X_*^4/\tau_* .
+\]
+従って $\mathcal A(J)=\sigma+e'=7/2$ である。しかし
+$6(1+\delta)/(2+\delta)<7/2$ は $\delta<2/5$ から従い、
+式\eqref{eq:line-special-high}に反する。
+
+\smallskip\noindent\textbf{第二の候補と大きな次数。}
+$w=3-2\delta$ のときは $\delta<2/17$ である。
+前補題の $\gamma$ に対して
+\[
+       Q_1=Q-\gamma\tau^2/X,\qquad
+       F_1=\frac{\xi\pi}{d_0+\gamma h_0\xi^2}
+\]
+と置く。$Q_1$ の次数が下がったことから
+$\mu-F_1$ の正規化次数は $-(1+3\delta)$ 未満である。
+前補題から $D_0+\gamma\tau^2/X$ を $z$ の多項式と見たとき、
+定数項の極の次数は二以下である。従って
+\[
+                F_1=a\xi t+h_0\xi(b_2+\lambda \xi)+O(h_0^2)
+\]
+と書ける。実際、$z^2$ の係数は $d+\gamma/X$ であり、
+$z$ の係数は極の次数が一以下だから、$d_0+\gamma h_0\xi^2$ の
+$h_0$ の一次の係数は $t$ で割れる。分子の同じ係数は $t^2$ で割れるので、
+展開の $h_0$ の係数は $\xi$ と一次以下の多項式との積になる。
+従ってこの $\lambda$ を用い、$b',c'$ で $e'$ を最小にすれば
+\[
+                          1<e'<3-3\delta
+\]
+となる。$1+3\delta<2$ を使った。$X_*,\tau_*$ の独立性より
+$\deg b'=2,\ \deg c'\le3$ も従う。
+
+$e'>2$ と仮定する。式\eqref{eq:line-special-high}から
+\[
+                 \mathcal A(J)<\min(2e',\,e'+2\sigma,\,4\sigma)
+\]
+となる。実際、右辺の各一次式から $6(e'-1)/(2+\delta)$ を引くと
+$e'$ について減少し、$e'=3-3\delta$ でも正である。
+従って $J$ は $B'$ に関し一次、$\tau$ に関し三次以下であり、
+$B'$ の係数は $\tau$ に関し一次以下である。
+$\epsilon$ は整数でないのでこの係数は単項式である。
+$\tau$ を含む場合、既約性から $\tau,B'$ を含まない項があり、
+$e'+\epsilon$ は四となる。すると第一の候補と同じく
+$\mathcal A(J)\ge7/2$ となり矛盾する。
+残る場合は $B'_*$ が $X_*^i\tau_*^j$、$0\le j\le3$ の一次結合となる。
+$j=2,3$ なら $j\epsilon-e'$ はそれぞれ区間 $(1,2),(3,4)$ にあり
+整数にならない。$j\le1$ なら $i\ge0$ で最小性に反する。
+
+\smallskip\noindent\textbf{小さな次数での二根の評価。}
+$1<e'\le2$ とする。$M>0$ なら二根での $C_0$ の値の積は
+$B'$ の $s$ 次の多項式で、その最高係数は
+$(a+\lambda/X)^{-s}([\tau^s]C_0)^2$ であるから、積の極の次数は $e's$ 以上である。
+第二の根での $\Pi$ の極の次数は定理\ref{th:line-diagonal-norm}と同じく
+$e'-1$ 以上である。第二の根での $C$ の極の次数は
+$i+j/2\ge0$ を使うと $3W/(2\sigma)$ 以下だから
+\[
+       (1+3/(2\sigma))W\ge(5+e')M+e's,\qquad
+       W\ge\frac{g}{l}M,
+\]
+\[
+       g=\sigma(10+3e'-(e')^2),\qquad
+       l=2\sigma+\frac32(2-e')
+\]
+を得る。最後は第一の根の評価との組合せである。
+$g-V_0l$ は $1\le e'\le2$ で増加し、$e'=1$ で $\delta(1-4\delta)/2>0$ となる。
+従って $M=0$ のときも含め $W>V_0 M$ である。
+
+$\mathcal A(J)<e'+\sigma$ なら $J$ に $\tau B'$ の倍数はなく、
+$1,\tau_*,B'_*$ は $\C[X_*^{\pm1}]$ 上一次独立である。
+実際、一次関係があれば $e'-\epsilon>-1$ により多項式で補正できる。
+従って二次以上の項が必要である。$e'<\sigma$ なら可能なものは
+$X^i(B')^2$ だけだが、$2<2e'<3$、$0<2e'-\epsilon<1$、
+$1<e'<3/2$ により同じ重みの他の項がない。
+$e'\ge\sigma$ なら二次以上で可能なのは $X^i\tau^2$ だけであり、
+$B'$ の項との比較で $2\epsilon-e'$ が整数だから $e'=2-2\delta$ を得る。
+従って
+\[
+     \mathcal A(J)\ge d',\qquad
+      d'=\begin{cases}
+           2\sigma &(e'=2-2\delta),\\
+           e'+\sigma &(\text{その他}).
+         \end{cases}
+\]
+
+式\eqref{eq:line-special-laurent}と $W\ge gM/l$ を合わせると
+$P=(d'+1-e')g-d'V_0l<0$ を要する。
+ところが $e'=2-2\delta$ なら $P=\delta(2\delta-3)(3\delta-1)>0$ である。
+$d'=e'+\sigma$ なら $P$ は $e'$ の二次式で、
+$e'-1$ の零次、一次、二次の係数は順に
+\[
+        \frac{\delta(2\delta-5)(4\delta-1)}4,\qquad
+        \frac{(\delta-1)(2\delta-3)}4,\qquad
+        \frac{9+10\delta-4\delta^2}4
+\]
+であり全て正である。この矛盾で証明を終える。
+\end{proof}
