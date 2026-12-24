@@ -1,5 +1,5 @@
 % !TeX root = ../sl2-logcy.tex
-\subsection{四変数への持ち上げと偶数の排除}
+\subsection{四変数への持ち上げと最初の分数次数の排除}
 \label{subsec:line-ruling-parity}
 定理\ref{th:line-ruling-pole}の第三の場合を扱う。
 命題\ref{prop:line-ruling-plane}の一方の成分だけを取り出すため、
@@ -202,42 +202,102 @@ $v$ の符号だけを変える対合は、その点を固定して作用を正�
 最高項が消えるのは高々一因子だからである。これで矛盾を得た。
 \end{proof}
 
-\begin{corollary}\label{cor:line-ruling-band}
-定理\ref{th:line-ruling-pole}の第三の場合には
-\[
- \begin{array}{ll}
- s=2,3 & q\in\{2s-1,2s+1\},\\
- s=4,5 & q=2s-1,\\
- s\ge6 & q\in\{2s-3,2s-1\}.
- \end{array}
-\]
-\end{corollary}
+\begin{theorem}\label{th:line-ruling-odd}
+定理\ref{th:line-ruling-pole}の第三の場合は起こらない。
+\end{theorem}
 \begin{proof}
-前定理と定理\ref{th:line-ruling-integral}から
-\[
-            2s-4+\frac6{s+1}<q<2s+1+\frac2{s-1}
-\]
-となる。奇数だけを残せば、$s\ge4$ の $q=2s+1$ を除けばよい。
+前定理より $q=2r+1$、$r\ge1$ である。同じ記号を用いる。
+ここでは端の次数環でも平方完成により単項式の計算ができる。
+その後、次数環に移る前の曲面に戻って正則性を使う。
 
-前定理の $w$ の極の計算に戻る。$y=v=1$ とし、
-$x=(P+\alpha+\kappa w)/w^2$ を代入した $F$ の $w^{-m}$ 係数は非零である。
-実際、$P=-\alpha$ とすれば $x=\kappa/w$ となる。
-元の $x^i w^j$ の各項で $2i-j\le2m,\ j\ge0$ なので、
-$i-j=m$ となるのは $i=m,\ j=0$ のみである。
-この項の係数は、極の最高部 $P^l x^m v^{m-l}$ の
-$P$ に $xw^2-\alpha yv^2$ を代入して展開すれば非零である。
+\smallskip\noindent\textbf{端までの最高部。}
+$y^q v^q=y^{r+1}v(yv^2)^r$ を $P+\alpha yv^2$ で割る。
+前定理と同じく、商の $\kappa U$ 倍を $x$ から引いて $B$ とすると、
+$k=\C(P)$ 上の環は
+\[
+            Bw^2=P+\alpha yv^2+\gamma y^{r+1}v w,\qquad
+                   \gamma=\kappa(-P/\alpha)^r
+\]
+で与えられる。ここで $U=xw-\kappa y^qv^q=Bw-\gamma y^{r+1}v$ である。
+$w,v,y,B$ の重みを $0,1,\lambda,\lambda+2$ とし、
+$0\le\lambda\le1/r$ とする。端を除けば次数環は再び $Bw^2=\alpha yv^2$ である。
+端でも
+\[
+ V=v+\frac{\gamma}{2\alpha}y^r w,\qquad
+ B'=B+\frac{\gamma^2}{4\alpha}y^{2r+1}
+\]
+により次数環は $B'w^2=\alpha yV^2$ となる。
+$u=y/w^2$ とすれば $V=v+(\gamma/2\alpha)u^r w^q$ だから
+$k[u,V,w]=k[u,v,w]$ である。従って前定理と同様、どの重みでも
+最高導分は $k[u,v,w]$ 上の非零局所冪零導分に延びる。
 
-従って $F$ の $c,d,G$ 表示に $c^b d^{-m}G^a$ が現れ、
-$2a\le I-(q-2)m=(q+1)m+l$ である。ゆえに
+$e=m-l,\ N=3m-l=2m+e$ とする。前定理の Laurent 表示で
+$d,G$ の指数を $-2m+h,l+p$ とすると、$v$ の指数は $N-b$、
+$b=2p-(q-2)h$ である。各項は
 \[
-      W\ge b-m+ta\ge\frac{(q+1)m+l}{2s}-m .
+           u^{m+(qh-b)/2}v^{N-b} w^{(q+1)h-b}
 \]
-$q=2s+1$ なら、これと $W\ge m-(1-1/s)l$ の大きい方を取ると
-$W/m\ge(3s-2)/(s(2s-1))$ となる。ところが
-$I/m\le4s+2$ かつ $I/W>4s^2-3s+1$ であるから
+の $k^*$ 倍となり、対応する $c,d,G$ の重みから
+\begin{equation}\label{eq:odd-ruling-term}
+       sW\ge m+(s-1)e+\left(s+\frac{q-2}{2}\right)h
+                           -\left(s-\frac12\right)b
+\end{equation}
+を得る。$\lambda=0$ での最高部は再び $u^m v^N$ の定数倍である。
+実際、前定理の同じ議論で $v$ 指数の等しい二項の $h$ の差はここでは偶数となり、
+$u,w$ の両指数は同時に増減する。
+
+端を含めて、初めて別の項が並ぶとする。並ぶ項は
+$\lambda(qh-b)=2b$ より $0<b\le h$ である。
+最高部には $u$ が共通なので最高導分は $u$ を殺す。
+もし全ての項が $v$ で割れれば $v$ も殺し、$w$ の正冪を含む
+最高部まで殺すことはできない。従って $b=N,\ h\ge N$ の項がある。
+式\eqref{eq:odd-ruling-term}により
 \[
-       0>(4s^2-3s+1)(3s-2)-(4s+2)s(2s-1)
-          =4s^3-17s^2+11s-2 .
+            sW\ge m+(s-1)e+rN\ge qm
 \]
-右辺は $s-4$ の多項式として全係数が正であり、矛盾する。
+となるが、$I=2qm-e$ と $I/W>2s^2$ に反する。
+
+\smallskip\noindent\textbf{$B=0$ 上の正則性。}
+$j'=p-rh$ と置くと $b=h+2j'$ である。
+端での最高部が一項だけなので、$(h,j')=(0,0)$ 以外では $j'>0$ となる。
+従って
+\[
+   F=u^m v^N R(T,S),\qquad T=y^r w/v,\quad S=1/(yv^2),\qquad
+   R=\sum c_{h,j'} T^h S^{j'}\in k[T,S],
+\]
+ただし $R(T,0)$ は非零定数で、$h+2j'\le N$ である。
+もとの環で $B=0$ の上に曲線
+\[
+            v=1,\qquad y=-P/(\alpha+\gamma T),\qquad w=T/y^r
+\]
+を取る。$T=0$ でこれらの座標は正則であり、$w$ は単純零点を持つ。
+従って $F$ の正則性から
+\[
+                      T^{2m}\mid R(T,-(\alpha+\gamma T)/P)
+\]
+を得る。右辺の多項式は $T=-\alpha/\gamma$ で非零である。
+これは曲線がその点まで延びることを要しない。
+従ってある項で $h+j'\ge2m$、ゆえに $j'\le e$ である。
+この項を式\eqref{eq:odd-ruling-term}に入れると
+\[
+       sW\ge m+(s-1)e+rh-(2s-1)j'\ge qm-(r+s)e .
+\]
+
+\smallskip\noindent\textbf{二つの下界。}
+$A=2s^2+(q-2)(s-1)$ とする。$I>AW$ より $x=e/m$ に対し
+\[
+      \max\{1+(s-1)x,\ q-(r+s)x\}<s(2q-x)/A
+\]
+が必要である。左辺から右辺を引いた函数は、二直線の交点
+$x=2r/(r+2s-1)$ で最小となる。そこで
+\[
+              2r(s+(s-1)A)<(r+2s-1)(2qs-A)
+\]
+を得る。しかし左辺から右辺を引くと
+\[
+    (2r+2s-1)\big(r(2s^2-5s+1)+2s^2-3s+1\big)
+\]
+となり、$s\ge3$ では正である。$s=2$ でも
+定理\ref{th:line-ruling-integral}から $q<7$、従って $r\le2$ なので正である。
+これで最後の矛盾を得る。
 \end{proof}

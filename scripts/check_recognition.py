@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.81).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.82).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -38,7 +38,7 @@
 32. Plane invariants, degrees of pencils, pair dimensions and first sextic differences.
 33. Curve descent, axial identities, the auxiliary nodal curve and seven indices.
 34. Largest pole, conic bounds, shifted chart and cusp weights.
-35. Odd ruling band, iterated pole bounds and the second shifted exchange.
+35. Odd ruling obstruction, iterated poles and shifted exchanges.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -2445,7 +2445,26 @@ def check_line_next():
 
 
 def check_line_ruling_chain():
-    """Finite checks complementary to Theorems 48.379, 48.381 and 48.383."""
+    """Finite checks complementary to Theorems 48.379–48.386."""
+    r, den, alpha, gamma, P0, V, y, w, T = symbols("r den alpha gamma P0 V y w T")
+    odd = 2*r+1
+    bound = 2*den**2+(odd-2)*(den-1)
+    delta = 2*r*(den+(den-1)*bound)-(r+2*den-1)*(2*odd*den-bound)
+    assert expand(delta-(2*r+2*den-1)*(r*(2*den**2-5*den+1)+2*den**2-3*den+1)) == 0
+    for s0, r0 in product(range(2, 101), range(1, 101)):
+        if s0 != 2 or r0 <= 2:
+            assert (2*s0**2-5*s0+1)*r0+2*s0**2-3*s0+1 > 0
+    for degree in range(1, 11):
+        shifted = V+gamma*y**degree*w/(2*alpha)
+        rhs = P0+alpha*y*V**2+gamma*y**(degree+1)*V*w
+        assert expand(rhs+gamma**2*y**(2*degree+1)*w**2/(4*alpha)-P0-alpha*y*shifted**2) == 0
+        curve = rhs.subs({V: 1, w: T/y**degree})
+        assert cancel(curve.subs(y, -P0/(alpha+gamma*T))) == 0
+    for r0, step, shift in product(range(1, 16), range(10), range(1, 20)):
+        k0 = 2*r0+1
+        off = r0*step+shift
+        assert 2*off-(k0-2)*step == step+2*shift
+        assert (2*k0-1)*step-2*off == k0*step-2*shift
     for den in range(2, 101):
         candidates = {k for k in range(3, 2*den+5, 2)
                       if 2*den**2 + (k-2)*(den-1) < 2*k*den
@@ -2489,19 +2508,31 @@ def check_line_ruling_chain():
                     assert 0 < h <= 1
                     if h.numerator == 1:
                         assert den == Q*num-1
-    # Bounds at X=0 in the affine changes over C[u].
-    for J in range(4, 12):
-        assert Fraction(1, J+1)+Fraction(6, 5*J) <= Fraction(1, 2)
-        for deg in range(J, 81):
-            for r in range(1, deg//J+1):
-                for a in range(deg//2+1, deg-r+1):
-                    assert 5*deg*(a+r) <= 6*a*(deg+r)
+    # Bounds for descending affine coordinate changes (J >= 3).
+    for deg in range(3, 101):
+        for r in range(1, deg//3+1):
+            for a in range(deg//2+1, deg-r+1):
+                assert 4*deg*(a+r) <= 5*a*(deg+r)
+                if a == 2:
+                    assert (deg, r) == (3, 1)
+    for deg in range(3, 24):
+        for a in range(deg//2+1, deg):
+            for val in range(10*(deg-a)+1, 10*deg):
+                b = Fraction(val, 10)
+                r = min(deg//3, deg-a)
+                gap = 1-Fraction(1, 4*min(a, b))-Fraction(deg*(a+r), 3*a*(deg+r))
+                assert gap >= (a+b-deg)/(2*min(a, b))
+                if b < a and gap*a < a+b-deg:
+                    assert 2*b > deg
+    for deg, i, j, l, k in product(range(2, 12), range(10), range(6), range(6), range(6)):
+        exp_u, exp_v = i % deg+deg*j, l % 2+2*k
+        assert exp_u+deg*(exp_v//2) >= deg*(j+k)
     # Columns of the three monomials in Corollary 48.382, without R_0.
     for L in range(3, 80):
         for cols in (((1, 1), (2, 0), (0, 3)),
                      ((1, 1, 1), (0, 2, 1), (L, 0, 0))):
             assert all(min(row) == 0 for row in zip(*cols))
-    print("ruling band through s=100, pole chain and shifted exchanges OK")
+    print("odd restriction, pole chain and shifted descent OK")
 
 
 if __name__ == "__main__":
