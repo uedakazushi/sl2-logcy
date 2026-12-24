@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.74（研究草稿）}
+\date{2026年12月24日\quad v0.75（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -474,6 +474,14 @@ $\C[f,Y]$ の随伴次数環の有限自由な表示を得る。
 三次模型では四成分から六次式を切り出して行列式を比較することで
 $J+2<D/3+k/2$ を得る
 （定理\ref{th:line-semigroup}、\ref{th:line-saturation}、\ref{th:line-cubic-strict}）。
+さらに二つの任意の一次形式を固定する線形導分を使うと、
+四成分に共通する最高係数の表示が得られる
+（補題\ref{lem:line-finite}、定理\ref{th:line-all-cubic}、\ref{th:line-pencils}）。
+直線の無限遠点が動けば、両模型ともその軌跡は母線または双次数 $(1,1)$ の曲線であり、
+$\C[f,Y]$ の全ての非定数元の最高部に標準次数の半分を超える重複度で現れる
+（定理\ref{th:line-curve}）。三次模型で二つの表示がともに全一次形式に成り立つなら、
+有限自由射と六次式の最初の差に制約がある
+（命題\ref{prop:line-flat}、定理\ref{th:line-six-jets}、系\ref{cor:line-minimal}）。
 
 $Y_h$ では任意の標準次数 $D$ に対し、行列の一成分を固定した平面で
 例外面の方程式の等位曲線の種数を調べる。修正前の二次錐とその重み付き極限への
@@ -884,6 +892,9 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/leading-pair}
 \input{sections/common-boundary}
 \input{sections/line-filtration}
+\input{sections/line-linear}
+\input{sections/line-pencils}
+\input{sections/line-centres}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

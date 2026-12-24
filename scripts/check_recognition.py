@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.74).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.75).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -35,6 +35,7 @@
 29. Cyclic covers, integral Gram matrices and two boundary components.
 30. Common components, Laurent denominators and the free basis of initial forms.
 31. Line filtrations, generators of the semigroups and sixth-degree truncation.
+32. Plane invariants, degrees of pencils, pair dimensions and first sextic differences.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -2142,7 +2143,76 @@ def check_line_filtration():
     print("Line semigroups, lifted generators, monic truncation and determinant OK")
 
 
+def check_line_pencils():
+    """Check the coefficient fields, bounds, shifts, and first sextic differences."""
+    import sympy as sy
+    r, m, n, e, C = symbols("r m n e C")
+    pair = 2*r + e*r**2 - C*(1-(m-r)**2/(m*(m-n)))
+    assert cancel(sy.discriminant(pair, r)*m*(m-n)/4
+                  - (C**2-(2*m+e*m*n)*C+m*(m-n))) == 0
+    v, w, y, f = symbols("v w y f")
+    for L in range(3, 8):
+        F = f/y**L
+        for j in range(1, 4):
+            # Check the primitives of the two ratios of derivations.
+            J1 = v+u**(2*L*j-2)/w**(L*j)
+            J2 = v+w**(L*j)/u**(2*L*j+2)
+            assert cancel(J1.diff(u) - (2*L*j-2)*u**(2*L*j-3)/w**(L*j)) == 0
+            assert cancel(J2.diff(w) - L*j*w**(L*j-1)/u**(2*L*j+2)) == 0
+            # Degree over each base axis, using a non-monomial shift as well.
+            for psi, df, dy in [(F*(y+1/F+(1/F)**j)**L, L*j, L*(L*j-1)),
+                                (y+F+F**j, j, L*j+1), (F, 1, L)]:
+                numer, denom = cancel(psi).as_numer_denom()
+                for z0, expected in [(f, df), (y, dy)]:
+                    assert max(sy.degree(P0, z0) for P0 in (numer, denom)) == expected
+        for R in range(2, 101):
+            for i in range(-R, R+1):
+                d2 = R+2*L*i
+                if d2 % 2 == 0 and d2 >= 0:
+                    for j in range(1, 5):
+                        assert (L*(i-j*d2//2) >= -R) == ((L*j-1)*d2 <= R)
+                if R % L == 0:
+                    for d0 in range(0, 21):
+                        for j in range(1, 5):
+                            assert (2*L*(-R//L+j*d0) <= -R) == (2*L*j*d0 <= R)
+    for j in range(1, 6):
+        for k0 in range(1, 17):
+            for l0 in range(1, 17):
+                i, h = 3*k0-j, 2*l0-j
+                face = min(i, h) == 0
+                expected = ((j == 2 and l0 == 1) or
+                            (j == 4 and l0 == 2 and k0 >= 2) or
+                            (j == 3 and k0 == 1 and l0 >= 2))
+                assert face == expected
+    for M in range(6, 67, 6):
+        for N in range(6, 67, 6):
+            for i, j in [(2, 3), (4, 3)]:
+                assert M+N > 1+i+j
+    a0, b0, c0, d0, k, T = symbols("a0 b0 c0 d0 k T")
+    b1, c1 = b0+T*d0, c0+k*T*d0
+    a1 = a0+T*(c0+k*b0)+k*T**2*d0
+    assert expand(a1*d0-b1*c1-a0*d0+b0*c0) == 0
+    assert expand(c1-k*b1-c0+k*b0) == 0
+    survivors = []
+    for D0 in range(1, 6):
+        for B0 in range(D0+1, 6):
+            for C0 in range(D0+1, B0+1):
+                A0 = B0+C0-D0
+                if A0 > 5 or not (B0 % D0 and C0 % D0):
+                    continue
+                if B0 != C0:
+                    survivors.append((A0, B0, C0, D0, None))
+                    continue
+                for l in range(1, B0):
+                    if l != D0 and all((B0-D0-i*l) % D0
+                                       for i in range((B0-D0)//l+1)):
+                        survivors.append((A0, B0, C0, D0, l))
+    assert survivors == [(5, 4, 4, 3, 2)]
+    print("Line pencils, pair cost, sextic differences, shear and minimal degrees OK")
+
+
 if __name__ == "__main__":
+    check_line_pencils()
     check_line_filtration()
     check_common_boundary()
     check_leading_cover()

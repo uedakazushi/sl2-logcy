@@ -1,0 +1,107 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{任意の二つの一次形式と分母の等式}
+\label{subsec:line-linear}
+両模型で $\mathcal A=\C[G]$ と同定できたと仮定する。
+行列成分の張る四次元空間を $V$ とする。
+一行を固定する加法群だけでは、対角の二成分の相殺や
+行と列とで異なる等式が現れる可能性が残る。
+そこで二つの一次形式を固定する直交 Lie 代数の元を使う。
+
+\begin{lemma}\label{lem:line-finite}
+$V$ を保つ非零の導分の $\nu$ に関する最大増分は正であり、
+最高部は非零の斉次局所冪零導分である。
+特に独立な $g,h\in V$ に対し
+\[
+           (\partial_{g,h} b)\Omega=dg\wedge dh\wedge db
+\]
+で定める導分はこの性質を持つ。
+定理\ref{th:line-saturation}の等式のいずれか一つが
+$\C[g,h]\setminus\{0\}$ 全体に成立する。
+\end{lemma}
+\begin{proof}
+線形導分は行列式を保つ。実際、四変数の環で行列式の像は斉次二次で
+行列式一の上で消える。一方、上式の導分は四変数の体積形式を行列式の微分で
+割った形式が $\Omega$ の定数倍であることから線形である。
+具体的に $b\in V$ なら、行列式の微分と $dg,dh,db$ の外積の係数を取ればよい。
+行列式の非退化性から $b$ を選んで非零にできる。
+同じ計算から $g,h$ は代数独立である。
+
+非零の線形導分を $\partial$ とする。これが $\nu$ を増やさないとすれば、
+任意の $z\in\C$ について $\exp(z\partial)$ は $\C[f,Y]$ を保つ。
+実際、各標準次数以下の空間で有限次元の指数写像を取り、
+定理\ref{th:line-semigroup}の次数零の部分を使えばよい。
+射 $(f,Y)$ の一般ファイバーは直線である。
+$f=0$ の一般点上では $p(v)=Y$（三次模型では $h(v)=Y$）の
+$L$ 根に対応する直線の非交和、$Y=0$ の一般点上では
+$Q_f=0$ の二根に対応する直線の非交和である。
+トーラス上には可約ファイバーはないので、底の変換は両軸を保ち
+$f,Y$ をそれぞれ定数倍する。$f$ の零以外の臨界値はただ一つで
+$-1/4$ または $-4$ だから $f$ は固定される。
+
+$Y\mapsto\tau Y$ と書く。直交群の恒等成分の作用は留数形式を保つから、
+$d\log f\wedge d\log Y\wedge dZ$ の比較により
+$Z\mapsto Z+\beta(f,Y)$ となる。差は正則なので $\beta\in\C[f,Y]$ である。
+両模型の多項式を一括して $p$ と書き、$b(Y)=\beta(0,Y)/Y$ とする。
+$f=0$ 上の根の集合の対応と最高係数の比較から
+\[
+       p\big((v+b(Y))/\tau\big)-\tau Y
+                   =\tau^{-L}(p(v)-Y).
+\]
+$v^{L-1}$ の係数から $b(Y)$ は定数であり、$Y$ の係数から
+$\tau^{L+1}=1$ となる。連結性から $\tau=1$ である。
+従って $\partial$ は $\C(f,Y)[Z]$ では $Z$ の平行移動の導分で、
+$\mathcal A$ 上でも局所冪零である。$f$ を殺すので
+定理\ref{th:unipotent-linear}に反する。
+
+正の最大増分 $t$ が存在するのは定理\ref{th:line-saturation}の証明と同様である。
+各元の全ての反復微分は有限次元空間に収まり、$\nu$ はそこで上に有界である。
+従って $t$ ずつ増加する最高部の反復は必ず消える。
+$\partial_{g,h}$ は $\C[g,h]$ を殺すので、
+その最高部に補題\ref{lem:line-lift}と定理\ref{th:line-saturation}の
+証明を適用して結論を得る。
+\end{proof}
+
+\begin{theorem}\label{th:line-all-cubic}
+三次模型では次の一方が全ての $0\ne g\in V$ に同時に成立する。
+$r=\nu(g)$ とする。
+\[
+\begin{array}{ll}
+\mathrm{(i)} &3\mid r,\quad \operatorname{in}_\nu(g)=R_0^r A_g(Q_0),\\
+\mathrm{(ii)}&2\mid r,\quad \operatorname{in}_\nu(g)=R_0^r A_g(P_0).
+\end{array}
+\]
+ここで $A_g$ は多項式である。両方が成立する場合は全ての $r$ が六の倍数で、
+全ての $A_g$ が定数となる。
+さらに独立な $g,h\in V$ について $R=\max(\nu(g),\nu(h))$、
+$S=\min(\nu(g),\nu(h))$ と置く。
+$\C[g,h]$ の型が (i), (ii) のときそれぞれ $B_1=3k,2D$ とすると
+\begin{equation}\label{eq:line-pair-cost}
+ B_1\le U+\sqrt{U^2-R(R-S)},\qquad U=R+\epsilon RS/2 .
+\end{equation}
+特に $B_1\le 2R+\epsilon RS$ となる。
+\end{theorem}
+\begin{proof}
+ある $g$ の初項が $Q_0$ を含めば、この $g$ と任意の独立な元を組にして
+補題\ref{lem:line-finite}を適用することで (i) しか起きない。
+$P_0$ を含む場合も同様である。どちらも含まなければ
+補題\ref{lem:line-lift}の合同条件から六の倍数となる。
+
+$R>S$ とし、必要なら $g,h$ を交換して $\nu(g)=R$ とする。
+$S\le x\le R$ に対して
+\[
+           i+j\le N,\qquad Ri+Sj\le xN,\qquad i,j\ge0
+\]
+を満たす $g^ih^j$ の張る空間を取る。単項式が独立なので次元を
+$N^2/2$ で割った極限は $1-(R-x)^2/(R(R-S))$ である。
+一方、各元の標準次数は $N$ 以下、$\nu$ は $xN$ 以下であるから、
+系\ref{cor:line-rank}の証明の和の上限を (i) では $xN/3$、
+(ii) では $xN/2$ に取り替えれば
+\[
+ B_1\left(1-\frac{(R-x)^2}{R(R-S)}\right)\le 2x+\epsilon x^2 .
+\]
+$B_1\le R(1+\epsilon S)$ なら既に結論を満たす。
+それ以外では右辺から左辺を引いた二次式の頂点は
+$x=R(B_1-R+S)/(B_1+\epsilon R(R-S))\in[S,R]$ にある。
+判別式から $B_1^2-2UB_1+R(R-S)\le0$ となる。
+$R=S$ なら全単項式の三角形で $x=R$ とすればよい。
+\end{proof}
