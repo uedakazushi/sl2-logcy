@@ -2259,8 +2259,46 @@ def check_line_descent():
     print("Line descent, axial identities, node and seven indices OK")
 
 
+def check_line_wall():
+    """Numerical constraints in the moving-weight proof; not a proof about actions."""
+    from fractions import Fraction
+    from itertools import product
+    assert sum(Fraction(1, e) for e in (5, 3, 4)) < 1
+
+    def monomials(weights, bound):
+        spaces = {}
+        for exps in product(*(range(bound//w+1) for w in weights)):
+            n = sum(e*w for e, w in zip(exps, weights))
+            if n <= bound:
+                spaces.setdefault(n, set()).add(exps)
+        return spaces
+
+    m = monomials((5, 3, 4), 11)
+    assert {d for d in m if len(m[d]) >= 2} == {8, 9, 10, 11}
+    assert m[8] == {(1, 1, 0), (0, 0, 2)}
+    assert m[9] == {(1, 0, 1), (0, 3, 0)}
+    for d in range(8, 12):
+        assert len(m[d]) == len({r[2] for r in m[d]}) == 2
+    # Twice the weights at the exceptional value q=18.
+    m = monomials((15, 9, 36), 56)
+    assert m[45] == {(3, 0, 0), (0, 5, 0), (0, 1, 1)}
+    assert all(len([v for v in vs if v[2]]) <= 1 for vs in m.values())
+    assert not any(46 <= w <= 47 for w in m)
+    assert {q for q in range(13, 24) if q % 6 == 0} == {18}
+    # All possibilities for an efficient T-linear factor at q=18.
+    js = [j for j in range(1, 12) if j % 2 == 0 or j % 3 == 0]
+    assert [j for j in js if 2*(18+11-j) >= 45] == [2, 3, 4, 6]
+    for j in (6, 8, 9, 10):
+        assert 6+11-j < 12
+        for p in range(1, 24-j+1):
+            if 2*(11+p) >= 45:
+                assert p >= 12 and 2*p > p+11
+    print("Torus weights, two derivative costs, and the exceptional weight 18 OK")
+
+
 if __name__ == "__main__":
     check_line_descent()
+    check_line_wall()
     check_line_pencils()
     check_line_filtration()
     check_common_boundary()
