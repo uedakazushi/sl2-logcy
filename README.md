@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-24 / v0.71　研究草稿
+2026-12-24 / v0.72　研究草稿
 
 [研究方針](00_research_plan.md)から再開する。[主原稿](papers/sl2-logcy.tex)と[研究ノート](01_research_notes.md)をこのリポジトリの main で管理する。
 
@@ -11,7 +11,9 @@
 - **[定理31.17で $E_6,E_7,E_8$ 型を排除した](papers/sections/exceptional-exclusion.tex)。** [両端での対数変形](papers/sections/exceptional-deformation.tex)と[有限非零値での接触次数](papers/sections/exceptional-contact.tex)により、根の周期の零と極の比較から良い還元に帰着する。零ファイバーの付値と体積形式から矛盾を得る。従って一般点上に分裂二次元トーラスが入らない輪型は $D_4$ 型だけである（定理1.6）。
 - **[系40.15で $D$ 型を全て分類した](papers/sections/collision-five.tex)。** [定理40.10](papers/sections/collision-gram.tex)で階数六以上、定理40.14で階数五を除き、[定理27.1](papers/sections/quartic.tex)の $D_4$ 型の五次元族に帰着した。同型は周囲に延長する。
 - **[定理48.302–304](papers/sections/leading-tube.tex)** で、最高部の各成分の双次数が $(i,i)$ の形なら、無限遠で移送した類の平方は標準次数の $-2$ 倍、管は $H_3(G,\mathbb Z)$ の生成元の二倍となる。一般ファイバーが滑らかなアフィン二次曲面なら次数は一か四。従って両模型が $G$ と同型なら、$f$ と $Y$ の最高部には $i>j$ と $i<j$ の成分がともに必要である。
-- **[定理48.305・系48.306・命題48.307](papers/sections/any-moving.tex)** で、$f$ を動かす任意の加法群の最小軌道次数に三形と切断の制限を拡張した。$Y$ を固定して $f$ を動かす作用が実際にあり、$G$ と同型ならその一般軌道は線形作用に移らない。$k=\deg_G Y$ として $Y$ の開巡回被覆の交叉形式の階数は $\gcd(k,L)-1$ 以下。最高部の各成分の双次数差の正の最大公約数は $Y$ で $2\gcd(k,L)$、$f$ で $B_p$ なら $4$、$Y_h$ なら $2(D-1)$ の約数。
+- **[定理48.305・系48.306・命題48.307](papers/sections/any-moving.tex)** で、$f$ を動かす任意の加法群の最小軌道次数に三形と切断の制限を拡張した。$Y$ を固定して $f$ を動かす作用が実際にあり、$G$ と同型ならその一般軌道は線形作用に移らない。$k=\deg_G Y$ として $Y$ の開巡回被覆の交叉形式の階数は $\gcd(k,L)-1$ 以下。$Y$ を第一成分とする穿孔平面への射が三次ホモロジーの生成元を検出し、最高部の双次数の格子には $(1,-1)$ が入る。
+- **[命題48.308–309](papers/sections/leading-period.tex)・[定理48.312](papers/sections/leading-ruling.tex)** で、$f$ の最高部の開巡回被覆は $H_2=0$。$Y$ の被覆で $H_2\ne0$ なら $k$ は $L$ の真の約数で、商曲線の分岐はアフィン部分で一点、指数 $e$ に対し交叉格子は $A_{e-1}(-L/k)$ の $k/e$ 個の直和。逆函数の係数 $c_{L/k}$ も消える。従って $L\le7$、素数 $L$、一般の $p$ では両被覆で $H_2=0$。
+- **[命題48.314・系48.315](papers/sections/leading-pencil.tex)** で二つの最高部に共通な鉛筆を得る。$f$ では母線、または一つの可約メンバーを含む鉛筆の二通りの配置に制限される。$Y$ が二成分なら、[命題48.316–系48.318](papers/sections/leading-pair.tex)で一つの行列成分の純冪か、同じ重複度の特異な二曲線 $(q+1,q),(q,q+1)$、$q\ge2$ に限る。後者には $2q+1\mid k, k\mid L, k<L$ が必要。以上は周囲の同型を仮定した必要条件で、(P) は未解決。
 - **[定理48.300・系48.301](papers/sections/minimal-double.tex)** により、$B_p$ または $Y_h$ が $G$ と同型なら、どの同型でも修正前の環の非定数元は標準次数四以上である。$B_p$ の例外面の標準次数は $D\ge3L+1$（$L=M-1$）。$L\ge5$ または最大極 $m\ge4$ なら $D\ge3L+2$。$B_p$ で $D=3L+1$、または $Y_h$ で $D=7$ なら最小標準次数はちょうど四。(P) は未解決。
 - **[定理48.295](papers/sections/unipotent-horizontal.tex)** で、非自明な線形加法群作用とその自己同型による共役の一般軌道上で一次以下の函数は、修正前の環では定数に限る。標準次数に制限はない。[両側からの作用の不変函数と係数の微分](papers/sections/unipotent.tex)、[零の上の二枝と補間](papers/sections/unipotent-vertical.tex)、異なる次数の交換を使う。行・列の作用にはさらに二次までの排除がある。
 - 証明の入口は[中心との交点と負指数](papers/sections/minimal-centre.tex)、[巡回被覆と三次の一意性](papers/sections/minimal-cyclic.tex)、[極の不等式](papers/sections/minimal-log.tex)、[無限遠の点とモノドロミー](papers/sections/minimal-point.tex)。[定理48.288](papers/sections/minimal-exchange.tex)の後、[一般切断の二表示](papers/sections/minimal-line.tex)、[曲線中心](papers/sections/minimal-line-centre.tex)、[二重点](papers/sections/minimal-a8.tex)、三重点の順に調べる。
@@ -135,4 +137,4 @@ check_five は第40節の階数五の数値候補、二種類の重みの式、$
 
 [例外型の付値の検算](scripts/check_etype_width.py)は Python 3 と SymPy を用い、系31.3の放物部分図形、各鎖の判別群の生成元と基本重みの整数係数を走査する。命題31.7の下界表と第一列の等号、注意31.14で使う三つの最大位数と逆行列の行ごとの評価を確認する。さらに単純鏡映で全根を列挙し、次数の比較に使う正根数・二次形式の恒等式・最小重みの寄与を照合する。対数変形・正規性・周期の接触次数はこの計算では検証していない。
 
-v0.71 では16本の検算を実行した。両側からの作用、二重点の恒等式、交換の漸化式と次数評価の有限例、巡回置換の不変部分、三次の重複度行列と合同式を check_recognition.py に含めた。LuaLaTeX と BibTeX で581頁の PDF と SyncTeX を生成した。最終ログに未定義の参照・引用はなく、SyncTeX の圧縮データを検査した。検証環境では TeX Live の形式ファイルとキャッシュの場所を一時指定した。VS Code の画面操作、全証明の独立査読・形式検証、新規性の確定は未実施。
+v0.72 では16本の検算を実行した。両側からの作用、二重点の恒等式、交換の漸化式と次数評価の有限例、巡回置換の不変部分、三次の重複度行列と合同式、分岐指標・整数交叉行列・二成分の有限範囲の検算を check_recognition.py に含めた。LuaLaTeX と BibTeX で589頁の PDF と SyncTeX を生成した。最終ログに未定義の参照・引用はなく、SyncTeX の圧縮データを検査した。検証環境では TeX Live の形式ファイルとキャッシュの場所を一時指定した。VS Code の画面操作、全証明の独立査読・形式検証、新規性の確定は未実施。

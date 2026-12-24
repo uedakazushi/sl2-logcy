@@ -1,0 +1,94 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{指定した切断の周期と無限遠の指標}
+\label{subsec:leading-period}
+系\ref{cor:forced-moving}の巡回被覆 $U$ からの移送では、交叉形式に加えて
+相対体積形式の周期を比較できる。$k=\deg_G Y$ とし、
+$\zeta=\exp(2\pi\sqrt{-1}/L)$ とする。
+$p(v(z))=z^L$ の無限遠での一つの展開を
+\[
+                  v(z)=\sum_{j\ge-1} c_j z^{-j},\qquad c_{-1}\ne0
+\]
+と書く。この展開は $z^{-1}=0$ で $v(z)/z$ に陰函数定理を使えば得られる。
+$g=\gcd(k,L)$ と置き、$g$ の約数 $d>1$ のうち
+\[
+ \exists j\in\Z,\qquad -1\le j<L(1-2/k),\qquad
+              c_j\ne0,\qquad \frac{L}{\gcd(j,L)}=d
+\]
+を満たすものの集合を $\mathcal D$ とする。
+
+\begin{proposition}\label{prop:leading-period}
+$U$ の交叉形式の階数は
+\[
+             g-1-\sum_{d\in\mathcal D}\varphi(d)
+\]
+以下である。ここで $\varphi$ は Euler の関数である。
+さらに整数係数の任意の二サイクルの自己交叉数は、零または $-4$ 以下である。
+特に $L$ が素数なら交叉形式は恒等的に零である。
+\end{proposition}
+\begin{proof}
+$Y=\tau$ の一般切断 $V_\tau$ の二次ホモロジーを、系\ref{cor:forced-moving}の通り
+吹き上げで得る例外曲線の係数ベクトル
+\[
+                   (n_i)_{0\le i<L}\in\Z^L,\qquad \sum_i n_i=0
+\]
+で表す。$\tau$ を無限遠に向かう半直線上で動かし、
+$z=\tau^{1/L}$ の一つの枝で $v_i=v(\zeta^i z)$ と標識する。
+$V_\tau$ 上の二形式を $dY\wedge\omega_\tau=\Omega$ で定めれば、
+このベクトルに対応する類の周期は
+\begin{equation}\label{eq:leading-period}
+                      C\sum_i n_i v_i,\qquad C\in\C^*
+\end{equation}
+であり、$C$ は $\tau$ によらない。実際、両模型とも $Y\ne0$ で
+$\Omega$ は $dY\wedge dZ\wedge d\log f/Y$ の非零定数倍であり、
+吹き上げる点は $f=0,\ Z=\tau v_i$ である。二点を結ぶ $Z$ 平面の道と
+$|f|=\epsilon$ の積を、両端で $Z$ 一定の横断円板の狭義変換で閉じると、
+例外曲線の二つの類の差が符号を除き得られる。円板上での積分は零で、
+円筒上では $2\pi\sqrt{-1}$ と $(\tau v_i-\tau v_j)/\tau$ の積に比例する。
+これらの差で全ての類を生成する。
+
+一方、命題\ref{prop:cyclic-leading}の族の座標を $M,s$ とし、
+$\tau=s^{-k}$ とする。$M/s$ による $V_\tau$ との同一視で
+$\omega_\tau$ は $s^{k-2}$ と、$s=0$ まで正則な相対二形式の積になる。
+実際、$s$ を固定して四変数の体積形式を
+$\det(M/s)-1$ と $Y(M/s)-s^{-k}$ で割った二重留数を取ると、
+分子は $s^{-4}$、分母は $s^{-2-k}$ をくくれる。
+残りは $s=0$ でも滑らかな完全交叉である。
+従って $U$ から移送したコンパクトなサイクルの周期は
+$O(|\tau|^{2/k-1})$ である。移送は $s=0$ の近傍で滑らかなため、
+台を一つのコンパクト集合に取り、各単体のパラメータ微分も有界にできる。
+
+よって式\eqref{eq:leading-period}で $-1\le j<L(1-2/k)$、$c_j\ne0$ なら
+$\sum_i n_i\zeta^{-ij}=0$ である。ベクトルが有理係数なので、
+同じ位数を持つ全ての根に対してこの等式が従う。
+さらに系\ref{cor:forced-moving}によりベクトルは長さ $L$ の巡回置換の $k$ 乗で
+固定される。従ってその Fourier 成分は $g$ の約数の位数に限られ、
+和が零となる条件と合わせて所要の階数評価を得る。
+この比較は被覆が非連結の場合にも使える。実際、移送した有限個のサイクルは
+同時に連続に選べ、$s$ を $\exp(2\pi\sqrt{-1}/k)$ 倍まで回すと
+$M$ の同じ定数倍による被覆変換と、$\tau$ の逆向きの一周とが対応する。
+これは族が $(M,s)$ の同時定数倍で保たれることによる。
+$k\ge4$ なので $j=-1$ で必ず $\sum_i n_i\zeta^i=0$ が成り立つ。
+従って相異なる二つの標準基底の差は像に入らない。
+自己交叉数は $-\sum_i n_i^2$ であり、係数の和が零なら偶数なので、
+零以外は $-4$ 以下である。$L$ が素数のときは全ての非自明な指標が消える。
+\end{proof}
+
+\begin{proposition}\label{prop:period-f}
+$H=f$ の開巡回被覆 $U_f$ では交叉形式は零である。
+\end{proposition}
+\begin{proof}
+$D=\deg_G f$ とする。$f=t$ 上では、前命題と同じ体積形式から得る
+相対二形式は $d\log Y\wedge dZ/t$ の非零定数倍である。
+命題\ref{prop:leading-lattice}の二つの二次曲面の式に従い、
+$Z$ をそれぞれ $Z+1/2,T$ に取り直した座標を $Z'$ と書く。
+$(Z')^2-XY=q(t)$ の右辺は順に $t+1/4,t(t+4)$ である。
+三座標を $\sqrt{q(t)}$ 倍して右辺一の曲面に戻すと、
+生成元の周期は $C\sqrt{q(t)}/t$、$C\ne0$ となる。
+実際、$d\log Y\wedge dZ'$ は二次式の留数形式の定数倍で、
+実球面上でその面積形式の非零定数倍となる。
+一方、前命題と同じ二重留数により移送した類の周期は
+$O(|t|^{2/D-1})$ である。系\ref{cor:no-cubic-degree}、
+定理\ref{th:cone-seventh}から $D>4$ であり、
+いずれの場合も生成元の非零倍はこの評価を満たさない。
+従って移送先で全ての類が零となり、交点数の保存から結論が従う。
+\end{proof}

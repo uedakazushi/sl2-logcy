@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.71（研究草稿）}
+\date{2026年12月24日\quad v0.72（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -450,6 +450,15 @@ $(i,i)$ の形なら、標準次数は一または四である。
 この作用の一般軌道は線形作用の軌道には移らない
 （定理\ref{th:any-moving}、系\ref{cor:forced-moving}）。
 さらに有限係数の管から、最高部の双次数が張る格子に整除条件を得る（命題\ref{prop:leading-lattice}）。
+二つの函数を同時に固定する加法群の最高部を使うと、
+開巡回被覆の交叉形式は負定値となり、商曲線の分岐から表現も決まる。
+体積形式の周期と一般切断への原始的な移送を比較すると、
+$f$ の被覆の二次ホモロジーは零であり、$Y$ の被覆でも
+$k=\deg_G Y$ が $L$ の真の約数となる場合以外は零である。
+非零の場合には交叉格子まで決まる（定理\ref{th:leading-divisor}）。
+二つの最高部は同じ有理曲線の鉛筆を定める
+（系\ref{cor:leading-common}）。特に三次模型で各最高部が二成分なら、
+それぞれ行列の一成分の純冪である。
 
 $Y_h$ では任意の標準次数 $D$ に対し、行列の一成分を固定した平面で
 例外面の方程式の等位曲線の種数を調べる。修正前の二次錐とその重み付き極限への
@@ -854,6 +863,10 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/minimal-double}
 \input{sections/leading-tube}
 \input{sections/any-moving}
+\input{sections/leading-period}
+\input{sections/leading-ruling}
+\input{sections/leading-pencil}
+\input{sections/leading-pair}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

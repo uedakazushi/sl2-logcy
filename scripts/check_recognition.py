@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.71).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.72).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -32,6 +32,7 @@
 26. Two Cartier coefficients for minimal sections and point counts of cubics.
 27. Two-sided action, cubic double point and unequal exchange degrees.
 28. Moving derivations, cyclic fixed ranks, cubic multiplicities and congruences.
+29. Cyclic covers, integral Gram matrices and two boundary components.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -1969,7 +1970,58 @@ def check_unipotent_and_cubic():
     print("Unipotent and cubic identities, exchange and degree samples OK")
 
 
+def check_leading_cover():
+    """Finite arithmetic checks, independent of the geometric transport."""
+    from math import gcd as int_gcd
+    from sympy import Matrix, eye, ones
+
+    for k in range(4, 25):
+        for L in range(3, 49):
+            for e in range(2, k + 1):
+                if k % e:
+                    continue
+                rank = k - k // e
+                if rank <= int_gcd(k, L) - 1:
+                    assert L % k == 0
+                if L % k or L == k:
+                    continue
+                d = L // k
+                assert d < L - 2*d and L // int_gcd(d, L) == k
+                # The Fourier support of k-periodic lists of zero block sums.
+                possible = [j for j in range(L) if (j*k) % L == 0
+                            and (j*(k//e)) % L != 0]
+                assert len(possible) == rank and d in possible
+                if k > 12 or d > 4:
+                    continue
+                rows = []
+                for b in range(k//e):
+                    for i in range(1, e):
+                        v = [0]*k
+                        v[b], v[b+i*(k//e)] = -1, 1
+                        rows.append(v*d)
+                mat = Matrix(rows)
+                gram = mat*mat.T
+                block = d*(eye(e-1) + ones(e-1))
+                assert gram == Matrix.diag(*([block]*(k//e)))
+                assert gram.det() == (e*d**(e-1))**(k//e)
+    for i in range(1, 27):
+        for t0 in range(1, 27):
+            for j, s0 in product(range(i), range(t0)):
+                det = i*t0-j*s0
+                if (i-j) % det == (t0-s0) % det == 0:
+                    assert (i, j, s0, t0) == (1, 0, 0, 1)
+                if (i+j) % det == (t0+s0) % det == 0:
+                    assert i == t0 == j+1 == s0+1 and det == 2*j+1
+    y, ybar, z0, lam, t0 = symbols("y ybar z0 lam t0")
+    quadric = (lam*z0)**2 + lam**2*y*ybar - Rational(1, 4)
+    assert expand(quadric.subs(y*ybar, Rational(1, 4)-z0**2)
+                  .subs(lam**2, 1+4*t0)) == t0
+    assert expand(((1-lam)*(1+lam)/4).expand().subs(lam**2, 1+4*t0)) == -t0
+    print("leading covers: ranks, Fourier support, integral Gram matrices and pairs OK")
+
+
 if __name__ == "__main__":
+    check_leading_cover()
     check_moving_and_tube()
     check_unipotent_and_cubic()
     check_minimal_log()
