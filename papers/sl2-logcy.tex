@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.59（研究草稿）}
+\date{2026年12月24日\quad v0.60（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -245,8 +245,8 @@ $e(p,q)$、$\gcd(p,q)=1$ となる。一般ファイバーの軸上の各根で
 
 残る $(2,4,2,3)$ では、三次多項式 $h$ による模型 $Y_h$ を得る。
 二次錐上の曲線を用いて例外面を指定した同型を分類し、
-例外面を指定しなくても、周囲が $G$ なら例外面の方程式の標準次数は六以上であることを示す
-（定理\ref{th:relative-cubic}、\ref{th:cubic-degree}、\ref{th:quintic}）。
+例外面を指定しなくても、周囲が $G$ なら例外面の方程式の標準次数は七以上であることを示す
+（定理\ref{th:relative-cubic}、\ref{th:cubic-degree}、\ref{th:cone-seventh}）。
 
 二つの非零値の場合に戻る。単独表示の最短距離が正となり得る場合は二つある。
 一列の長さが一なら距離は二に限られ、二次曲面上のアフィン直線に沿う修正 $B_\varphi$ が現れる。
@@ -351,10 +351,18 @@ Ike \cite[(4.41)--(4.51)]{IkeClean} の清浄交叉の計算を用いる。
 共変な一円板での接触条件と最高次部の小さい成分については
 補題\ref{lem:contact-growth}と定理\ref{th:contact-component}で述べる。
 
-$Y_h$ で六次なら、行比の展開から二次錐の二重被覆が多項式座標で復元できる。
+$Y_h$ では任意の標準次数 $D$ に対し、行列の一成分を固定した平面で
+例外面の方程式の等位曲線の種数を調べる。修正前の二次錐とその重み付き極限への
+二段階の特殊化により、各成分の極の位数 $m$ は $2m\le(D-1)^2$ を満たし、
+初項に非定数の因子があるときはさらに強い制限がある（定理\ref{th:cone-section-genus}）。
+特に七次で $m\ge13$ なら、初項は二重被覆上の単項式に限られる（系\ref{cor:seven-large-pole}）。
+六次なら、行比の展開から二次錐の二重被覆が多項式座標で復元できる。
 臨界直線を通る切断上で単元のノルムを調べると、二位の極の特定の初項を除ける。
 その結果、行列成分の極の位数は七つの表に限られる（定理\ref{th:cone-six-table}）。
-各表の実現可能性はなお未決定である。
+最高重み部分が三重のときは、二次錐の二重被覆から必要になる五次項を
+有限個の係数の比較で排除する。四重のときは四次式の三重根の条件を用いる。
+特に最高次曲線に同じ点で接触する四枝があれば、種数と交点数から
+二つずつに分かれることが矛盾を与える（定理\ref{th:cone-seventh}）。
 
 正の距離の二族と三極の二次式では、どの行列座標でも $t$ の次数は三以上である
 （定理\ref{th:quad-exclude-two}、\ref{th:long-exclude-two}）。
@@ -652,6 +660,12 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/cone-six}
 \input{sections/cone-trace}
 \input{sections/odd-exclusion}
+\input{sections/cone-genus}
+\input{sections/cone-six-leading}
+\input{sections/cone-six-jets}
+\input{sections/cone-six-four}
+\input{sections/cone-nine}
+\input{sections/cone-fourth}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

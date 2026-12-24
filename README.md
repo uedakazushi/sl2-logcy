@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-24 / v0.59　研究草稿
+2026-12-24 / v0.60　研究草稿
 
 [研究方針](00_research_plan.md)から再開する。[主原稿](papers/sl2-logcy.tex)と[研究ノート](01_research_notes.md)をこのリポジトリの main で管理する。
 
@@ -34,7 +34,7 @@
 - [第48節](papers/sections/criterion.tex)で二列の厳密性を調べる。直線を除く場合は[定理48.7–8](papers/sections/removal.tex)で除去と両立する表示を選び、[定理48.9](papers/sections/nonaffine.tex)で三系列に絞る。[定理48.11、系48.12](papers/sections/nonaffine-iso.tex)で三系列を分離し各系列内の同型を決定した。後二系列の実現はそれぞれ $X_*\simeq G$ と $V_1\simeq G$ に同値であり、ともに実現しない。一般の二列のアフィン化の同型は系48.13で有限回の交換と係数比較に帰着する。
 - [定理48.17–20、命題48.23](papers/sections/affine-ends.tex)でアフィン二列を調べる。$(2,1,1)$ で有限端が非零値にある場合は (P) を証明した。$(1,1,2)$ の二つの非零値では各々で単独の単純零端にできる。三極の二次式に対する次の境界計算は、周囲による排除と独立な必要条件である。
 - $(1,1,2)$ の二値が非零で $M+N>2$ なら、[定理48.34・系48.36](papers/sections/two-value-extension.tex)で開埋め込みが周囲に一意に延びる。[定理48.114・系48.115](papers/sections/lens-sheaf.tex)により、[貼り合わせ](papers/sections/quadratic-rows.tex) $Z_k$ は $k=0$ のときに限り $G$ と双正則同型である。正の距離の $U_k$ と距離零の逆数を含む模型は $G$ に開埋め込みを持たない。$(+)$ は $U_{D,B}$ となる。残るのは [距離二の修正](papers/sections/two-values.tex) $B_\varphi$ の認識のみであり、長さは $(M,1)$、$M\ge4$（交換を許す）。$M=N=1$ は二項式で扱う。
-- $(2,1,1)$ の有限端が零の場合、[座標の変更](papers/sections/plane-reparam.tex)と[補題48.97・定理48.98](papers/sections/plane-gap.tex)に加え、[節点の排除](papers/sections/node.tex)と[定理48.101–104](papers/sections/special-intersection.tex)により、多項式グラフへの帰着が残る最小表示は $(M,N,R,S)=(2,4,2,3)$ だけである。$(2,3,4,5)$ では分岐指数二と三をともに排除した。分裂節点の付値多角形は正の格子点を含めず、指数三で滑らかな場合の交点数の行は整数基底にならない。[定理48.105–109](papers/sections/cubic-ambient.tex)で三次模型 $Y_h$ の例外面付き同型を決定。$h=z^3+pz+q$ では $(p,q)$ に対する重み $(2,3)$ の $\mu_8$ 作用で割る。周囲だけで $G$ と同型なら[定理48.118](papers/sections/quintic.tex)で例外面の方程式の標準次数は六以上。同型の存否は未決定。
+- $(2,1,1)$ の有限端が零の場合、[座標の変更](papers/sections/plane-reparam.tex)と[補題48.97・定理48.98](papers/sections/plane-gap.tex)に加え、[節点の排除](papers/sections/node.tex)と[定理48.101–104](papers/sections/special-intersection.tex)により、多項式グラフへの帰着が残る最小表示は $(M,N,R,S)=(2,4,2,3)$ だけである。$(2,3,4,5)$ では分岐指数二と三をともに排除した。分裂節点の付値多角形は正の格子点を含めず、指数三で滑らかな場合の交点数の行は整数基底にならない。[定理48.105–109](papers/sections/cubic-ambient.tex)で三次模型 $Y_h$ の例外面付き同型を決定。$h=z^3+pz+q$ では $(p,q)$ に対する重み $(2,3)$ の $\mu_8$ 作用で割る。周囲だけで $G$ と同型なら[定理48.212](papers/sections/cone-fourth.tex)で例外面の方程式の標準次数は七以上。同型の存否は未決定。
 - [命題48.26–30](papers/sections/three-quadratic.tex)では三極の二次式の候補間の同型を判定し、長さ三を排除した。[補題48.44–命題48.48](papers/sections/three-retraction.tex)では三極の高次の方向を離散化し、単調区間を与えた。[命題48.31](papers/sections/zero-weights.tex)で零上の衝突を根の位数により制限する。
 - [命題48.50–56](papers/sections/three-wall.tex)で三極の二重根による支持函数の降下を第三の極の重みの先まで延ばした。補正項の重みが追いつく最初の点でも降下できるが、無限反復は未証明。
 - [定理48.57–65](papers/sections/quadric-orbits.tex)で $B_\varphi$ の例外面を動かす加法群の一般軌道上での例外面の方程式の次数を $M-1$ 以上とした。[定理48.125](papers/sections/translation.tex)で全ての長さについて $D\ge2(M-1)$ を得た。各段階で平行移動に不変な二次式を用いて展開係数の分母を除き、一般軌道の射影を三通りに絞る。曲線中心は直線か双次数 $(1,1)$ に限る。[定理48.66](papers/sections/quadric-matrix.tex)で $Z_k$、$k>0$ の四つの行列成分が円錐曲線について全て一次以下となる可能性を排除。
@@ -48,7 +48,8 @@
 - [補題48.188・定理48.189・系48.190](papers/sections/conic-poles.tex)で、無限遠の中心が双次数 $(1,1)$ なら最大の極は三位以上。$B_p$ で曲線中心なら $D\ge3L+1$、直線中心なら $D\ge4L+1$。二位の極の排除に定理48.179と五関係の最高部を使う。
 - [補題48.191・定理48.192](papers/sections/contact-bound.tex)で、共変な一円板の展開から最高次の曲線への接触が移らない場合に、最後の最高係数の無限遠での零を評価。$h=1,\ m\ge5$ で接触が移れば、$D$ によらず接触の大きな成分が一意に決まり、双次数の和は三以下。$D\le2L+1$ なら母線は除かれる。
 - $B_p$ の $D=2L+1$ では[命題48.193–系48.195](papers/sections/odd-disk.tex)の残る一型も[定理48.200](papers/sections/odd-exclusion.tex)で排除。最初の非定数係数が早い側を先に固定しても二円板に分かれない。一円板の実現は未決定。
-- [命題48.196](papers/sections/cone-six.tex)と[系48.197–定理48.199](papers/sections/cone-trace.tex)で、六次の $Y_h$ では二重被覆の多項式座標を復元し、臨界直線でのノルムにより二位の極の特定の初項を排除。定数行列による規格化後の極の配置は最大の極が八、十、十二の計七通りに限る。七通りの実現は未決定。
+- [定理48.201・系48.202](papers/sections/cone-genus.tex)で $Y_h\simeq G$ のとき、各行列成分の極の位数 $m$ と例外面の標準次数 $D$ は $2m\le(D-1)^2$ を満たす。七次で $m\ge13$ の初項は $v^m X^j$ の定数倍で、最大の極がこの範囲なら中心は点。
+- [命題48.196](papers/sections/cone-six.tex)と[定理48.199](papers/sections/cone-trace.tex)で六次の極を七通りに絞り、[補題48.203–204](papers/sections/cone-six-leading.tex)で異なる極を処理。残りの三重の場合は [二位の差](papers/sections/cone-six-jets.tex)、[四位の差](papers/sections/cone-six-four.tex)、[非定数の剰余](papers/sections/cone-nine.tex)で五次項が出ないことを示す。[補題48.209–定理48.212](papers/sections/cone-fourth.tex)で四重の場合も排除。いずれも草稿の証明で、七次以上の実現は未決定。
 - [定理48.72–73](papers/sections/exchange-degrees.tex)と[定理48.74–75](papers/sections/exchange-cubic.tex)の次数制約は周囲のシンプレクティックな判定と独立である。$B_\varphi$ が実現すれば、どの行列座標でも除く因子の方程式 $t$ の標準次数は三以上となる。
 - [命題48.76](papers/sections/quadric-point.tex)で $B_\varphi$ の極の最大位数を最小にしたとき、中心が点で行列成分の初項が生成する環の超越次数が二なら、行・列の変換を経て三種類のいずれかの二項関係を得た。超越次数一も残る。
 - [第49節](papers/sections/involution.tex)で $V_1$ を $\A^3$ の二重被覆 $(t-m)^2=Y(1+uW)-W+\kappa$ と表し、分岐曲面の Picard 群が零（滑らかなアフィン二次曲面は $\Z$）であることを示した。対合による解釈と系48.78の非同型の証明を区別する。
@@ -107,4 +108,6 @@ python3 scripts/check_affine_ends.py
 
 軌道上二次については随伴行列と Jacobian の恒等式、終結式の相反性の例（$4\le m\le9$）、二軸の数値条件（偶数 $4\le\ell\le80$、共通重複度 $1$ から $60$）、極の下界の丸め（$3\le L\le200$）も検算する。さらに五つの先頭単項式と S 多項式の恒等式、三次の場合の座標変換、四次の場合の無限遠の係数、判別式の偏極を記号的に検算する。命題48.167の剰余と三次式、命題48.170の次元表と区分的な重みの端点、二つの二次式と中心の有理函数、四次式の逆数変換を検算する。二つの展開の指数は $4\le m\le100$、算術種数の不等式は $1\le s\le100$、境界の交点数と根の位数は $5\le m\le50$、最後の係数の冪は $5\le m\le9$ の例で調べる。さらに直線族の複比、双次数の種数不等式、五つの S 多項式、二円板の不変式、六次の場合の係数と臨界直線のチャートを検算する。系48.195の交換後の支持は $2\le s\le500$ で確認し、定理48.199の七通りも列挙する。これらは一般の証明の代用にはならない。
 
-v0.59 の二円板の補助重みは $2\le s\le50$ で指数を列挙し、二つの三重根の係数を記号計算した。v0.58 では15本の検算を実行した。LuaLaTeX と BibTeX で438頁の PDF と SyncTeX を生成し、最終ログに未定義の参照・引用はなく、SyncTeX の圧縮データも検査した。検証環境では TeX Live の形式ファイルとキャッシュの場所を一時指定した。VS Code の画面操作、全証明の独立査読・形式検証、新規性の確定は未実施。
+定理48.200の補助重みは $2\le s\le50$ で指数を列挙し、二つの三重根の係数を記号計算する。定理48.201の種数公式は $1\le m\le100,0\le j\le200$ の範囲で照合し、系48.202の全候補を列挙する。六次については三次の方向を求める線形条件と四重の核、補題48.205の A–G の消去と指数集合、補題48.206の第二の重みの範囲、補題48.208の係数恒等式を検算する。
+
+v0.60 では15本の検算を実行した。LuaLaTeX と BibTeX で456頁の PDF と SyncTeX を生成し、最終ログに未定義の参照・引用はなく、SyncTeX の圧縮データも検査した。検証環境では TeX Live の形式ファイルとキャッシュの場所を一時指定した。VS Code の画面操作、全証明の独立査読・形式検証、新規性の確定は未実施。

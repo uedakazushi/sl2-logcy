@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.59).
+"""Checks for the recognition section (sections 42 and 48, v0.60).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -19,6 +19,7 @@
 13. Orbit quadratics, the two matrix identities, equality and split centers.
 14. Equal row weights, five leading relations and the polarized discriminant.
 15. Curve centers, critical slice of the cone, contact and conjugate disks.
+16. Genus estimates, sextic Taylor matrices, jet supports and the two edges for beta=9.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -1047,7 +1048,264 @@ def check_split_elimination():
     print("Split disks: both auxiliary weights and cubic identities verified")
 
 
+from collections import defaultdict
+
+# (m, beta, W, p, l, V_{2i} supports, upper bounds for J, J_t)
+CASES = {
+    'A': (8, 6, 20, -1, 2, [(1,), (-2, 2)], 5, 4),
+    'B': (8, 6, 20, 3, 10, [(-3, 1), (-2, 2)], 5, 4),
+    'C': (10, 6, 32, 3, 9, [(1,), (-3, 2), (-2, 3), (-1, 4)], 5, 4),
+    'D': (10, 8, 20, -1, 0, [(1,)], 3, 3),
+    'E': (10, 8, 26, -1, 2, [(1,), (-3, 2), (-2, 3)], 6, 4),
+    'F': (12, 10, 26, -1, -1, [(1,), (2,)], 2, 2),
+    'G': (12, 10, 32, -1, 2, [(1,), (2,), (-3, 3), (-2, 4)], 5, 4),
+}
+EDGE = {'A': (2, -3), 'B': (2, 5), 'C': (2, 6), 'E': (2, -4), 'G': (4, -4)}
+SKIP = {
+    'A': {(2, -7), (2, 5), (4, -6), (4, 6)},
+    'B': {(2, -7), (2, 5), (4, -10), (4, 6), (6, 7), (8, 8)},
+    'C': {(2, -9), (2, -4), (2, 6), (4, -8), (4, 7), (6, -7), (6, 8), (8, 9)},
+    'D': {(2, -4), (2, 6)},
+    'E': {(2, -4), (2, 6), (6, -7)},
+    'F': {(2, 7), (4, -4), (6, -3)},
+    'G': {(2, -5), (4, -4)},
+}
+
+
+def check_cubic_supports():
+    for name, (m, beta, W, p, ell, centers, bound_b, bound_a) in CASES.items():
+        s = (W + 1) // 3
+        r = 2 * m - 2 - beta - s
+        N, d = 3 * s - 5 * r, 2 * len(centers)
+        groups = defaultdict(list)
+        for i, j, k, h in product(range(7), repeat=4):
+            if i * h or i + j + k + h > 6:
+                continue
+            g = W - m*i - (m-2)*j - (m-beta)*k - (m-4)*h
+            e = j + 2*h + p*k - ell
+            if g >= 0 and (g or not e):
+                groups[g, e].append((k, h))
+        for terms in groups.values():
+            assert len({k for k, h in terms}) == len(terms)
+        # Raw Taylor supports in t before substitution.
+        def raw(omit):
+            result = defaultdict(set)
+            for (g, e), terms in groups.items():
+                if (g, e) in omit:
+                    continue
+                for k, h in terms:
+                    for a in range(h + 1):
+                        for b in range(h - a + 1):
+                            G = g + (beta - 2)*a + (2*m - 4)*b
+                            E = e + (p - 1)*a - 2*b
+                            if G == 0:
+                                result[0, 0].update(range(3, 5 if name in 'DF' else 4))
+                            else:
+                                result[G, E].update(range(k + a + 1))
+            return result
+
+        def coeff(g, delta, V, omit):
+            result = set()
+            for (q, e), powers in raw(omit).items():
+                if q > g:
+                    continue
+                layer = {(q, e)}
+                for n in range(delta, max(powers) + 1):
+                    if n in powers:
+                        result.update(y for x, y in layer if x == g)
+                    layer = {(x + a, y + b) for x, y in layer for a, b in V if x + a <= g}
+            return result
+
+        edge = EDGE.get(name)
+        end = max(d, max(x for x, _ in SKIP[name]), 0 if edge is None else edge[0]*(3 if name == 'A' else 2))
+        omit = set()
+        V = set()
+        for g in range(2, end + 1, 2):
+            for delta in (0, 1):
+                assert len(coeff(g, delta, V, omit))*r < (3-delta)*s - g + r
+            # All ordinary eliminations have no contribution from older terms.
+            for G, E in SKIP[name]:
+                if G != g or (G, E) == edge:
+                    continue
+                assert len(groups[G, E]) in (1, 2)
+                for delta in (0, 1):
+                    assert E not in coeff(g, delta, V, omit | {(G, E)})
+                omit.add((G, E))
+            if edge and g == edge[0]:
+                # All terms attaining the extreme slope up to 2g (A: 3g).
+                # Hence on this edge only v, -3v and (A) 3v^2 contribute
+                # to the obstruction -3v^2 respectively v^3.
+                e = edge[1]
+                stop = g*(3 if name == 'A' else 2)
+                extreme = {(a, b) for a, b in raw(omit) if 0 < a <= stop and (b*g-e*a)*e >= 0}
+                allowed = {(g, e)}
+                if name == 'A':
+                    allowed.add((2*g, 2*e))
+                assert extreme == allowed, (name, extreme)
+                assert len(groups[edge]) == (4 if name == 'A' else 3)
+                for a in range(2, stop + 1, 2):
+                    cur = {(u, y) for u, y in V if u < a}
+                    for b in range(g, a, 2):
+                        cur.update((b, y) for y in coeff(b, 2, cur, omit))
+                    for delta in (0, 1):
+                        assert len(coeff(a, delta, cur, omit))*r < (3-delta)*s - a + r
+                if name != 'A':
+                    omit.add(edge)
+            if g <= d:
+                powers = coeff(g, 2, V, omit)
+                if name == 'A' and g == 2:
+                    powers.discard(-3)
+                assert powers <= set(centers[g//2-1]), (name, g, powers)
+                V.update((g, y) for y in powers)
+        assert omit == SKIP[name]
+        # Minkowski sums in the last paragraph.
+        I = {(0, 0)} | {(2*i, e) for i, values in enumerate(centers, 1) for e in values}
+        L = {(0, 0), (2*m - 4, -2)} | {(g + beta - 2, e + p - 1) for g, e in I}
+        counts = defaultdict(set)
+        for key, terms in groups.items():
+            if key in omit:
+                continue
+            for k, h in terms:
+                layer = {key}
+                for step in [I]*k + [L]*h:
+                    layer = {(g + a, e + b) for g, e in layer for a, b in step if g + a <= N}
+                for g, e in layer:
+                    counts[g].add(e)
+        assert 3*(d + 2) > N
+        for g in range(N + 1):
+            n = len(counts[g])
+            assert n <= bound_b and (n <= 5 or (name, g) == ('E', 20))
+            assert n*r < 3*s-g+r
+            if g <= N-d-2:
+                assert n <= bound_a and n*r < 2*s-g+r
+        print('K=3 jets', name, 'OK')
+
+
+def check_six_faces():
+    """Enumerate the cubic directions and quartic faces over Q."""
+    from math import comb
+    import sympy as sy
+    x, w, A, B = sy.symbols('x w A B')
+    patterns=[(1,10,2,4),(1,12,2,4),(1,12,2,6)]
+    patterns += [(2,m,a,b) for m,a in ((8,2),(10,2),(12,2),(12,4))
+                 for b in range(a+2,m,2) if b!=2*a]
+    quartics, cubics = {}, set()
+    for case,m,a,b in patterns:
+        T = 2*m-a-b
+        for W in range(2,6*m+1,2):
+            if 2*(W+1)<3*T: continue
+            S = [(i,j) for i,j,l in product(range(13),range(7),range(7))
+                 if a*i+b*j+m*l==6*m-W and
+                 (max(i,j)+l<=6 if case==1 else i+2*j+2*l<=12)]
+            if len(S)<4: continue
+            F=sy.Matrix([[comb(i,t-u)*comb(j,u) for i,j in S]
+                         for t in range(5) for u in range(t+1)])
+            K=F[:6,:].nullspace()
+            if not K:continue
+            key=(case,m,a,b,W)
+            Q=F[:10,:].nullspace()
+            if Q:
+                assert len(Q)==1 and not F.nullspace()
+                quartics[key]=sum(z*x**i*w**j for z,(i,j) in zip(Q[0],S))
+            if (W+1)%3 or (W+1)>=3*T or 5*(T-(W+1)//3)>W+1:continue
+            image=F[6:10,:]*sy.Matrix.hstack(*K)
+            conditions=[sum(c[u]*comb(3,u)*A**(3-u)*B**u for u in range(4))
+                        for c in image.T.nullspace()]
+            if conditions and sy.gcd_list(conditions)==1:continue
+            cubics.add(key)
+            if a==4 or case==1:
+                q=sy.gcd_list(conditions)
+                if a==4:
+                    assert sy.simplify(q.subs(B,0))==0
+                    p=(x**3-1)**3*(x if W!=26 or b==6 else 1)*(w if W==26 else 1)
+                else:
+                    p=x**2*(x*w**2-1)**3 if m==10 else x**2*(w**2-1)**3
+                assert not Q
+                assert set(sy.Poly(p,x,w).monoms())<=set(S)
+                assert all(v==0 for v in F[:6,:]*sy.Matrix([sy.expand(p).coeff(x,i).coeff(w,j) for i,j in S]))
+    expected={(1,10,2,4,32):(x**2-w)**2*(x*w**2-1)**2}
+    for m in (8,10,12):
+        expected[2,m,2,6,6*m-24]=(x**3-w)**4
+        expected[2,m,2,m-2,2*m]=(x*w-1)**4
+    for j in range(1,4): expected[2,8,2,6,16+2*j]=(x**3-w)**j*(x*w-1)**(4-j)
+    for b in [6,10]:expected[2,12,4,b,24]=(x**3-1)**4
+    assert expected.keys()==quartics.keys()
+    for key,p in quartics.items():assert not sy.cancel(p/expected[key]).free_symbols
+    expected={(1,10,2,4,26),(1,12,2,6,32),(2,8,2,6,14)}
+    expected |= {(2,m,2,b,W) for m,b,W,*_ in CASES.values()}
+    expected |= {(2,12,4,b,W) for b,W in [(6,26),(6,32),(10,20),(10,26)]}
+    assert cubics==expected,(cubics-expected,expected-cubics)
+    # At beta=10 W=26 the two top levels have a common rational parameter.
+    S=set()
+    for i,j,k,h in product(range(7),repeat=4):
+        if i*h or i+j+k+h>6 or 3*i+2*j+k+h>7:continue
+        if 3*i+2*j+k+h==6:
+            S.update(range(j+2*h-k,j+2*h+2*k+1,3))
+        elif 3*i+2*j+k+h==7 and h and k>=1:
+            S.update(range(j+2*h-k-2,j+2*h+2*k+2,3))
+    assert S<=set(range(-6,13,3)),S
+    print('Sextic Taylor matrices:',len(cubics),'cubic tuples and',len(quartics),'quartic faces')
+
+
+def check_cone_nine_edges():
+    import sympy as sy
+    z,m,n=sy.symbols('z m n')
+    a=3*m/2
+    A=1+a*z+(m**2/4+2*n)*z**2
+    L=z+m*z**2+n*z**3
+    K=z**2+(2*m-a)*z**3
+    expr=sy.expand(A**2*z**3-3*A*L*K+2*L**3)
+    assert sy.expand(A*K-L**2).coeff(z,4)==0
+    assert expr.coeff(z,4)==0
+    assert sy.expand(expr.coeff(z,5)+(m**2-4*n)/4)==0
+    assert sy.expand(expr.coeff(z,6)+m*(5*m**2-24*n)/8)==0
+    terms=set()
+    for i,j,k,h in product(range(7),repeat=4):
+        if i*h or i+j+k+h>6:continue
+        g,q=8-3*i-2*j-k-h,i+j+h-3
+        if g<0 or (g==0 and q<0):continue
+        if g+q<0:
+            terms.add((g,q,k))
+            continue
+        assert q+k<=3 and g+2*q-i>=-3 and g+2*q+2*k<=8
+        if g+2*q-i==-3:assert g+q==j==h==0
+        if q+k==3: assert i==0 and g<=2
+        if g+q==0:assert 0<=k-g<=3 and g+i<=3
+    assert terms=={(1,-2,4),(1,-2,5),(2,-3,6)},terms
+    print('Exponents and cubic identities for the transcendental residue verified')
+
+
+def check_section_genera():
+    """Hurwitz formula in the proof of the large-pole corollary."""
+    from math import gcd
+    large = {}
+    for m in range(1,101):
+        for a,b in [(3,5),(5,3)]:
+            for j in range(m%2,201,2):
+                if not j and a==5:continue
+                d=gcd(m,j)
+                M,J=m//d,j//d
+                nu=1+int(M%2==J%2==1)
+                assert d*nu%2==0 and (b*M+J)%nu==0
+                branch=(b*M+J)//nu + int(M%a!=0)+int(J%a!=0)
+                g=d*nu//2*((a-1)//2)*(branch-2)
+                assert 4*g==(a-1)*(b*m+j-nu*d*((M%a==0)+(J%a==0)))
+                if not j:assert g==2*m
+                elif a==3:assert 3*g>=7*m
+                else:assert 5*g>=14*m
+                if g<=36 and m>=13:
+                    assert a==3 and j<=72-3*m
+                    if j:assert 4*g+4+3*m-4*j>144
+                    large.setdefault(m, []).append(j)
+    assert large=={13:[1,3,5,7,9],14:[0,2,6],15:[5],16:[0],18:[0]}
+    print("Genus bounds and the complete list for D=7, m>=13:",large)
+
+
 if __name__ == "__main__":
+    check_section_genera()
+    check_six_faces()
+    check_cubic_supports()
+    check_cone_nine_edges()
     check_split_elimination()
     check_row_secants()
     check_conic_poles()
