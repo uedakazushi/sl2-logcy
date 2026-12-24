@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.54（研究草稿）}
+\date{2026年12月24日\quad v0.55（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -297,6 +297,9 @@ Ike \cite[(4.41)--(4.51)]{IkeClean} の清浄交叉の計算を用いる。
 どの同型でも標準次数は $2(M-1)$ 以上となる（定理\ref{th:twice-row}）。
 等号の場合には無限遠の中心は一点であり、展開で最初に分母が現れる位置と、
 修正前の曲面に残る初項が決まる（命題\ref{prop:equal-row}）。
+例外面の各直線上で行と列の終結式を比較すると、等号には $p$ の重根が必要となり、
+最大の極は $\lceil(M-1)/2\rceil+2$ 位以上である
+（命題\ref{prop:equal-row-squarefree}、系\ref{cor:equal-row-large-pole}）。
 
 方程式の次数によらない制約として、両模型で
 一行を固定する加法群の軌道上一次以下の非定数函数は全て修正前の面で極を持つ
@@ -313,6 +316,14 @@ Ike \cite[(4.41)--(4.51)]{IkeClean} の清浄交叉の計算を用いる。
 本稿では $\C(w)$ 上で付値を下げる三角変換を直接選ぶ。
 特殊値で座標変換が極を持ち得るため、さらに二つの円錐の比較
 （補題\ref{lem:orbit-cones}）を行う。
+
+さらに軌道上二次の函数 $g$ では、$F=\delta^2g$ と $H=(\delta g)^2-2Fg$ を同時に調べる。
+一般ファイバーの二重被覆の式 $h^2=H+2\xi F$ が一方の行座標について二次以下になる場合に、
+直線の中心を分離する降下、二次形式の簡約、分裂体上での Laurent 多項式の次数を使う。
+その結果、行を簡約して極の位数を $l\ge q$ としたとき、修正前の環の中で
+軌道上二次以下となる函数の空間は、定数を除いて次元五以下、
+$l>q$ なら二以下、$l>2q$ なら零となる
+（定理\ref{th:orbit-two-bound}、系\ref{cor:orbit-two-dimension}）。
 
 正の距離の二族と三極の二次式では、どの行列座標でも $t$ の次数は三以上である
 （定理\ref{th:quad-exclude-two}、\ref{th:long-exclude-two}）。
@@ -587,6 +598,15 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/row-surface}
 \input{sections/orbit-linear}
 \input{sections/orbit-product}
+\input{sections/quadratic-orbit}
+\input{sections/quadratic-pencil}
+\input{sections/quadratic-split}
+\input{sections/quadratic-monic}
+\input{sections/quadratic-normal}
+\input{sections/quadratic-form}
+\input{sections/quadratic-square}
+\input{sections/quadratic-bound}
+\input{sections/equal-resultant}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

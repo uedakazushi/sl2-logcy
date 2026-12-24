@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.54).
+"""Checks for the recognition section (sections 42 and 48, v0.55).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -16,6 +16,7 @@
 10. Translation invariance and pairwise root differences.
 11. Surface changes, descent inequalities and the boundary pole.
 12. Orbit-linear slopes, interpolation at zero, split centers and the last change.
+13. Orbit quadratics, the two matrix identities, equality and split centers.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -729,7 +730,51 @@ def check_orbit_linear():
           " split centers ell=4..60, r=1..60")
 
 
+def check_orbit_quadratics():
+    from sympy import Matrix, diff, resultant
+
+    a0, b0, c0, u0, v0, r0, s0, t0 = symbols("a0 b0 c0 u0 v0 r0 s0 t0")
+    mat = Matrix([[a0, b0], [b0, c0]])
+    adj = mat.adjugate()
+    vec = Matrix([u0, v0])
+    w0 = adj*vec
+    form = vec*vec.T - r0*mat
+    val = r0*mat.det()
+    assert expand(val**2 + (adj*form).trace()*val + mat.det()*form.det()) == 0
+    assert (w0*w0.T-adj*form*adj-val*adj).applyfunc(expand).is_zero_matrix
+    m0 = a0*c**2+2*b0*c+c0
+    aux = (a0*c+b0)*s0+u0
+    assert expand(m0*aux-(a0*c+b0)*(m0*s0+u0*c+v0)-w0[0]+c*w0[1]) == 0
+    poly = u0*c**3+v0*c+r0
+    rem = c**4+a0*c**2+s0
+    g = A*b_**2/2 + poly*b_ + rem
+    h = A*b_ + poly
+    assert expand(2*(diff(g,b_)*diff(h,c)-diff(g,c)*diff(h,b_))
+                  -diff(poly**2-2*A*rem,c)) == 0
+    # Pair of reciprocal resultants on u=0, b*c=-1, u*d-b*c=1.
+    for m0 in range(4, 10):
+        low = x**(m0-1)+x+1
+        top = (x+t0)*low-1
+        rb = resultant(top,low-z,x)
+        rc = resultant(top,x+t0-1/z,x)
+        assert cancel(rb+z**m0*rc) == 0
+    for ell in range(4, 82, 2):
+        for count in range(1, 61):
+            for sign in (-1, 1):
+                width = ell*count+sign
+                for small in range(max(1,(width-3)//2),width//2+1):
+                    den = ell*small*(width-small)
+                    n, rem0 = divmod(width**2-1,den)
+                    assert rem0 or n < 2
+    for length in range(3, 201):
+        bound = (length+1)//2 + 2
+        assert (2*length-1)*(bound-1) < length**2+3*length-1
+    print("orbit-quadratic: adjugate, Jacobian, reciprocal resultants m=4..9,"
+          " split centers ell=4..80, pole bound L=3..200")
+
+
 if __name__ == "__main__":
+    check_orbit_quadratics()
     check_orbit_linear()
     check_row_surfaces()
     check_translation_forms()

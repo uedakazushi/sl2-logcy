@@ -1,0 +1,233 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{軌道上二次の函数の一変数係数による簡約}
+\begin{proposition}\label{prop:orbit-normal}
+定理\ref{th:orbit-linear}の設定で $D=d_0$ とする。
+\begin{enumerate}
+\item $A,B,U\in\C[D],\ C_0\in\C[b,D],\ 1\le\deg A\le2$ ならば
+\[
+          g=Aa^2+2a(Bb+U)+C_0(b,D)
+\]
+は $R$ に属さない。ここで $C_0$ の $b$ に関する次数は任意である。
+\item $g$ が $\delta$ に関して二次で、
+\[
+    F=\delta^2g=2(Ac^2+2BDc+CD^2),\qquad H=(\delta g)^2-2Fg,\qquad
+    A,B,C\in\C[D],\quad \deg_c H\le2
+\]
+とする。$1\le\deg A\le2$ ならば $g\notin R$ である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\smallskip\noindent\textbf{第二列を固定する作用による評価。}
+$b,D$ を固定し $\delta'a=b,\ \delta'c=D$ とする作用を使う。
+$n=d(b),q=d(D)$ は正である。
+$g\in R$ とし、正則函数 $T$ と定数 $j$ について
+\[
+       e=d(T)>0,\quad \delta'g=2(b+j)T,\qquad Q=Ag-T^2\in\C[b,D]
+\]
+が成り立つとする。$d(g)\le0$ なので、$\delta'$ の増分の最大値 $k'$ について
+\[
+           n+e\le k'\le n+q,\qquad e\le q,\qquad d(Q)\le2q
+\]
+となる。$n>q$ ならば $Q$ には $b$ の二次以上の項がない。
+実際、もしあれば重み $(n,q)$ での最高重み $J_0$ は $2n$ 以上で $d(Q)$ より大きい。
+従って最高部は初項の対で消える。その重複度を $N$ とすれば、
+補題\ref{lem:orbit-slope}の Euler 導分の議論により
+\[
+      J_0\le 2q+N(n+q-k')\le 2q+N(q-e),\qquad
+      1\le N\le J_0/\operatorname{lcm}(n,q).
+\]
+実際、最高部の $b$ の指数の間隔は $q/\gcd(n,q)$ の倍数なので、
+非零の初項の対では、指数の幅を $q/\gcd(n,q)$ で割った値が重複度の上界になる。
+$n>q$ より最小公倍数は $2q$ 以上で、従って $J_0<4q$ である。
+$2n\le J_0$ から $q<n<2q$ となり、今度は最小公倍数は $3q$ 以上である。
+従って $J_0<3q$ となり、$N\ge1$ に反する。
+
+第一の主張で $g\in R$ と仮定し、
+\[
+     T=Aa+Bb+U,\qquad Q=Ag-T^2=AC_0-(Bb+U)^2
+\]
+とする。$T$ は $\delta'$ に関して一次なので定理\ref{th:orbit-linear}から $e>0$ であり、
+$j=0$ として上の評価が使える。
+$A$ による割り算で $B=AL+B_1,\ U=AV+U_1$ とし、
+$B_1,U_1$ の次数は $A$ の次数未満とする。
+\[
+                 T=A(a+Lb+V)+B_1b+U_1
+\]
+において括弧内は $\delta'$ に関して一次なので $d$ は正である。
+従って右辺第一項の $d$ は $(\deg A)q$ より大きいが、$d(U_1)\le q$ である。
+これより $B_1\ne0$ かつ $n>q$ となる。
+従って $[b^2]Q=0$ より $A\mid B_1^2$ である。$0\ne B_1$ の次数は $A$ の次数未満だから、
+$A=\alpha(D-\lambda)^2,\ B_1=\beta(D-\lambda)$ で $\alpha,\beta\ne0$ の場合しかない。
+しかし
+\[
+             T=(D-\lambda)\big(\alpha(D-\lambda)(a+Lb+V)+\beta b\big)+U_1
+\]
+で括弧内は再び $\delta'$ に関して一次である。従って $e>q$ となり矛盾する。
+
+\smallskip\noindent\textbf{有理函数による平方完成。}
+第二の主張で $g\in R$ と仮定し、$M=F/2,\ t=\delta g/2$ とする。
+$D$ を可逆にすると $b/D$ は $\delta$ の軌道座標であり、
+$t=M b/D+P(c,D)$、$P\in\C[D^{\pm1},c]$ である。
+$\C(D)[c]$ で $P=MJ+Uc+V$ と割り算し、$s=b/D+J$ と置く。
+すると
+\[
+       t=M s+Uc+V,\qquad
+       g=M s^2+2(Uc+V)s+r,\qquad r\in\C(D).
+\]
+実際、第二式の最後の項は一旦 $\C(D)[c]$ に属し、
+$H/4=t^2-Mg=(Uc+V)^2-Mr$ の $c$ 次数から $r$ は $c$ に依存しない。
+ここで
+\[
+              T=(Ac+BD)s+U
+\]
+と置く。体積形式は $dc\wedge dD\wedge ds$ の定数倍であり、
+$dg\wedge dD\wedge ds=2sT\,dc\wedge dD\wedge ds$ である。
+体積形式が $S$ に沿って単純極を持ち $d(g)\le0$ なので
+$d(sT)\le q+d(s)$、すなわち $d(T)\le q$ となる。
+
+\smallskip\noindent\textbf{補助函数の正則性。}
+$T$ が $G$ 上で正則であることを示す。$\lambda\in\C$ に対し
+$h=D-\lambda$ とし、局所環 $\C[D]_{(h)}$ 上で
+\[
+  \begin{pmatrix}A&BD\\BD&CD^2\end{pmatrix}
+        = h^m L,\qquad
+  L=\begin{pmatrix}\alpha&\beta\\\beta&\gamma\end{pmatrix},
+  \qquad M'=\alpha c^2+2\beta c+\gamma
+\]
+と書く。ここで $L$ の少なくとも一つの成分は単元とする。
+$H/4$ を $(c,1)$ の二次形式と見た対称行列を $K_0$ とし、
+$v=(U,V)^{\mathsf t},\ r_0=h^m r$ とすると
+$K_0=vv^{\mathsf t}-r_0 L$ である。$L^\#=\operatorname{adj} L$ とし、
+$X=r_0\det L$ と置く。$\det(K_0+r_0L)=0$ に $\det L$ を掛けると
+\[
+                 X^2+\operatorname{tr}(L^\# K_0)X+\det L\det K_0=0 .
+\]
+従って $X$ は局所環に入る。$w=L^\# v$ は
+\[
+                    ww^{\mathsf t}=L^\# K_0 L^\#+X L^\#
+\]
+を満たすので、対角成分から $w_1,w_2$ も局所環に入る。
+定義から
+\[
+               M'T=(\alpha c+\beta)t+w_1-cw_2 .
+\]
+右辺は $D=\lambda$ で正則で、$M'$ はその一般点で零でない。
+実際 $D=\lambda$ は既約であり、そこでは $c$ は非定数である。
+$T$ の極の候補はこれらの因子だけなので、正規性により $T$ は正則である。
+特に $\delta T=Ac+BD$ と定理\ref{th:orbit-linear}から $d(T)>0$ である。
+
+$A$ の非零根 $\lambda$ で $B(\lambda)=0$ なら、$T$ は $D=\lambda$ 上で定数になる。
+実際、この面の座標は $c,b$ であり、上の恒等式を $h$ を法として考える。
+$M'$ が定数になる場合、$\alpha=\beta=0$ であり、行列の式から $w_2=0$ である。
+一方、$M'$ が非定数なら $m\ge1$ である。$t^2=H/4$ だから $t$ は
+$c$ だけの一次以下の多項式となる。よって恒等式の右辺は $c$ の多項式で
+次数は $M'$ の次数以下である。これでいずれの場合も定数性が従う。
+その定数を $T_0$ とすれば $(T-T_0)/h$ は正則で $\delta$ に関して一次であるが、
+$d$ は零以下となり定理\ref{th:orbit-linear}に反する。
+
+\smallskip\noindent\textbf{零の上の計算。}
+従って $A$ の各非零根では $B$ が消えず、$m=0$ で $L$ は可逆である。
+よって $w$ の正則性から $U,V$ はそこで正則であり、
+$MJ=P-Uc-V$ から $J$ の各係数も正則である。
+他の非零点では割り算の最高係数が単元なのでやはり正則である。
+$A(0)\ne0$ なら
+\[
+        P-Ac/D=t-Aca-(2Bc+CD)b
+\]
+は正則な行の多項式である。従って $J$ は多項式、$U-A/D$ も多項式である。
+第一行に第二行の $J$ 倍を加えれば $s=b/D$ となり、
+$T=Aa+Bb+(U-A/D)$ である。$g$ から $Aa^2+2a(Bb+U-A/D)$ を引くと
+第二列を固定する作用で不変になるので第一の主張に反する。
+
+そこで $i=\ord_0 A=1,2$ とする。
+この場合 $M/D$ は多項式なので $P=t-M b/D$ は正則で $\delta$ により殺され、
+$P\in\C[c,D]$ である。$D=0$ では $b=-1/c$ であり、
+$t=P(c,0)-(A/D)(0)c-2B(0)$ の平方は $H(c,0)/4$ だから $P(c,0)$ は一次以下である。
+$J,U,V$ の係数の極の候補は零だけである。
+
+$i=1$ のときは $M/D$ の最高係数が零の近くで可逆である。
+従ってこれで $P$ を割った商は $D=0$ で零になり、$J,U,V$ は多項式となる。
+$i=2,\ B(0)=0$ のときは同じ議論を $M/D^2$ に用いれば $U,V$ は多項式で
+$J$ は高々単純極を持つ。いずれの場合も
+\[
+                 T=Aa+Bb-A/D+(Ac+BD)J+U
+\]
+であるから、$B(0)=0$ なら $T$ は $D=0$ で定数となり、先と同じ矛盾を得る。
+
+$i=2,\ B(0)\ne0$ の場合、先の行列で $m=1$ かつ $L$ は零の上で可逆である。
+従って $w$ の正則性から $U,V$ は多項式である。
+$M/D$ は $D=0$ で零でないから、$MJ=P-Uc-V$ の正則性より
+$J$ の極は高々単純である。さらに $M/D$ が $D=0$ で $c$ の一次式であり、
+$P(c,0)$ が一次以下なので $DJ$ の零の上の値は定数である。
+
+以上より残る $B(0)\ne0$ の場合は $J=J_0(c,D)+j/D$ と書ける。
+ここで $J_0$ は多項式、$j$ は定数である。
+第一行に第二行の $J_0$ 倍を加えた座標で $s=(b+j)/D$ となる。
+従って $T=Aa+Bb-A/D+(Ac+BD)j/D+U$ で、$D=0$ では
+$T=B(0)b+T_0$ と書ける（$i=1$ の場合は $j=0$）。
+$n=d(b)\le q$ なら $(T-B(0)b-T_0)/D$ は正則で $\delta$ に関して一次であるが、
+$d$ が零以下となり矛盾する。
+$n>q$ なら $\delta'g=2(b+j)T$ であり、
+$Q=Ag-T^2$ は $c$ に依存せず $\delta'$ で殺されるので $\C[b,D]$ に属する。
+従って冒頭の評価から $[b^2]Q=0$ であるが、
+$Q(b,0)=-(B(0)b+T_0)^2$ である。これも矛盾である。
+\end{proof}
+
+\begin{proposition}\label{prop:orbit-mixed}
+定理\ref{th:orbit-linear}の設定で $D=d_0$ とし、$g$ が $\delta$ に関して二次とする。
+$F=\delta^2 g,\ H=(\delta g)^2-2Fg$ について
+\[
+         \deg_c F=1,\qquad \deg_c H\le2,\qquad \deg_D([c^2]H)\le2
+\]
+ならば $g\notin R$ である。
+\end{proposition}
+\begin{proof}
+$g\in R$ と仮定する。$F\in(c,D)^2$ なので
+$M=F/2=2BDc+CD^2$ と書ける。ここで $B,C\in\C[D],\ B\ne0$ である。
+$t=\delta g/2$ とすると $P=t-M b/D$ は正則な行の多項式である。
+$\C(D)[c]$ で $P=MJ+V$ と割り算し、$s=b/D+J$ と置く。
+すると
+\[
+         t=M s+V,\qquad g=M s^2+2Vs+U c+U_0,\qquad U,U_0,V\in\C(D).
+\]
+実際、$g-Ms^2-2Vs$ は $\C(D)[c]$ に属し、
+$H/4=V^2-M(g-Ms^2-2Vs)$ から $c$ について一次以下である。
+$H_2=[c^2](H/4)=-2BDU$ と書く。
+
+$X=BDs$ と置く。体積形式は $dc\wedge dD\wedge ds$ の定数倍であり、
+$dg\wedge dD\wedge ds$ の係数は $2BDs^2+U$ である。体積形式の単純極と
+$d(g)\le0$ より $d(2BDs^2+U)\le q+d(s)$ である。ここで $q=d(D)$ とした。
+$2BD$ を掛ければ
+\[
+              d(4X^2-H_2)\le q+d(X)
+\]
+である。$d(H_2)\le2q$ なので $d(X)\le q$ となる。
+
+$h=D-\lambda$ に対し $M=h^m M'$、$M'=2\beta c+\gamma$ と書き、
+$\beta,\gamma$ は少なくとも一方が $h$ で割れないとする。
+\[
+            M'X=\beta(t-V),\qquad (\beta V)^2=\beta^2 H(-\gamma/(2\beta),D)/4 .
+\]
+$\deg_c H\le2$ から右の式は $D=\lambda$ で正則である。
+従って $\beta V$ は正則で、左の式から $X$ は因子 $D=\lambda$ で正則である。
+他に極の候補はないので $X$ は正則である。従って
+$X-Bb=BDJ$ は行の多項式である。
+
+$B(\lambda)=0$ ならば $X$ の $D=\lambda$ 上での値は $c$ の多項式であり、
+実は定数である。$M'$ が定数になる場合は $\beta(\lambda)=0$ なので
+左の式から従う。$M'$ が一次式になる場合は $m\ge1$ なので、
+$t^2=H/4$ より $t$ はそこで $c$ の一次以下の多項式である。
+ここで $\lambda=0$ なら $c$ は可逆だが、平方が多項式なので負の冪は現れない。
+従って $M'X$ の次数は一以下であり、やはり $X$ は定数となる。
+その定数を $X_0$ とすると $(X-X_0)/h$ は正則で $\delta$ に関して一次であるが、
+$d$ は零以下となり定理\ref{th:orbit-linear}に反する。
+
+よって $B$ は非零定数である。$D=0$ では $b=-1/c$ なので
+$t=P(c,0)-2B$ の平方は $H(c,0)/4$ であり、$P(c,0)$ は一次以下である。
+$M/D$ は $c$ の係数が非零定数の一次式なので、これで $P$ を割った商は多項式で、
+$D=0$ で定数となる。従って $J=J_0(c,D)+j/D$、$J_0$ は多項式、$j$ は定数と書ける。
+第一行に第二行の $J_0$ 倍を加えた座標で $s=(b+j)/D$ となる。
+すると $g$ は $\C(b,D)$ 上で $c$ の一次以下の多項式である。
+従って第二列を固定し $a,c$ を $b,D$ に写す導分に関して一次以下となり、
+定理\ref{th:orbit-linear}に反する。
+\end{proof}

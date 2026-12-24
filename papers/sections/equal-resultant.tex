@@ -1,0 +1,339 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{例外面上の終結式と二つの極の差}
+\begin{proposition}\label{prop:equal-row-beta}
+命題\ref{prop:equal-row}の仮定と記号の下で $\beta=1$ である。
+従って、四成分の極の位数は
+$\left(\begin{smallmatrix}m&m-1\\m-1&m-2\end{smallmatrix}\right)$
+となる。
+\end{proposition}
+\begin{proof}
+$u=a,b,c,d_0$ に対して $r_u=d(u)$, $U=f^{r_u}u\in\C[X,Y,Z]$ と置く。
+特に $a,b,c,d_0$ に対応する多項式を $A,B,C,D_0$ とする。
+\[
+ (r_a,r_b,r_c,r_{d_0})=(m,n,l,q)
+       =(m,m-1,m-\beta,m-1-\beta),\qquad T=m+q=n+l.
+\]
+このとき $AD_0-BC=f^T$ であり、
+\begin{equation}\label{eq:equal-row-sections}
+ U|_S=\text{非零定数}\cdot YQ^{r_u}.
+\end{equation}
+実際、$f/\sigma$ の剰余は命題\ref{prop:equal-row}より
+$\eta Q$ の非零定数倍である。$b/a,c/a$ の初項が
+$\sigma\eta,\lambda\sigma^\beta\eta^\beta$ ($\lambda\ne0$) であり、
+$d_0/a=(b/a)(c/a)+a^{-2}$ であることから従う。
+
+\smallskip\noindent\textbf{最高係数と定数項。}
+$E_p=\A^1_v\times\A^1_W$ と自明化し、
+$u|_{E_p}$ を $W$ の多項式とみなす。
+同じ行または列の二成分 $u,u'$ を $r=r_u>s=r_{u'}$ の順に取り、
+\[
+ R(v;\xi,\tau)=\operatorname{Res}_W(u|_{E_p}-\xi,u'|_{E_p}-\tau)
+\]
+と置く。$S$ 上で $L_+=(Y=Z=0)$, $L_-=(Y=Z+1=0)$ とし、
+$U,U'$ の共通零点スキームの $L_+$ に沿う重複度を $I(u,u')$ とする。
+行列式から共通零点は $S$ に含まれ、
+\eqref{eq:equal-row-sections}より台は $\Gamma_p\cup L_+\cup L_-$ である。
+実際、$\operatorname{div}_S Q=\Gamma_p+L L_+$ である。
+これは $Y\ne0$ では $v=Z/Y$ を使い、
+$L_+$ の近くでは $v=X/(Z+1)$ として
+$Q=Y^L(p(v)-Y)$ を使えば分かる。$L_-$ 上で $Q$ は非零定数である。
+
+以下、$\doteq$ は非零定数倍を除いた等式を表す。
+\begin{equation}\label{eq:equal-row-resultant}
+ [\tau^r]R\doteq p^{s(Lr+1)},\qquad
+ [\xi^s]R\doteq p^{r(Ls+1)},\qquad
+ R(v;0,0)\doteq p^{I(u,u')}.
+\end{equation}
+初めの二式のために、$u|_{E_p}$ の $W$ に関する次数は $r$、
+最高係数は $p^{Lr+1}$ の非零定数倍であることを示す。
+$S$ での $\Gamma_p$ の局所方程式 $g$ を持ち上げて $W_{\rm loc}=g/f$ とすると、
+最高係数は $(U|_S/g^r)|_{\Gamma_p}$ である。
+$\Gamma_p$ 上で $Y\ne0$ のところではこれは零にならず、
+$p$ の零点の近くでは $g=p(v)-Y$ を使うと
+\eqref{eq:equal-row-sections}より $p^{Lr+1}$ の非零定数倍である。
+局所座標の取り替えは最高係数に単元を掛けるだけだから、主張を得る。
+終結式での最高冪の係数の公式から初めの二式が従う。
+
+第三式のために $\A^3$ を $\Gamma_p$ に沿って吹き上げ、例外因子を $H$ とする。
+$U,U'$ の狭義変換は、それぞれの全変換から $rH,sH$ を引いたものである。
+実際、修正の環の定義から $U\in(f,g)^r$ であり、
+$S$ への制限は $\Gamma_p$ の一般点でちょうど $r$ 次である。$U'$ でも同様である。
+$H$ は $E_p$ の各直線を射影直線に完備化したもので、
+この二つの狭義変換の $H$ への制限は
+$u|_{E_p},u'|_{E_p}$ を $W$ について次数 $r,s$ に斉次化した式で与えられる。
+$E_p$ 上では行列式一により共通零点がなく、
+無限遠でも共通零点は $p(v)=0$ の上の有限個の点のみである。
+
+従って、二つの狭義変換の交叉に $H$ 内の曲線成分はない。
+$H$ に会う交叉成分は $L_+$ の狭義変換だけで、その重複度は $I(u,u')$ である。
+$L_+$ に制限した中心のイデアルは $(p(X))$ だから、
+この曲線と $H$ の交叉重複度は $v=v_0$ の上で $\ord_{v_0}p$ である。
+三つの Cartier 因子は固有に交わるので、
+$H$ 上での二つの斉次式の交叉数はこの点で $I(u,u')\ord_{v_0}p$ となる。
+これは $v_0$ での終結式の位数に等しい。
+実際、$v_0$ の局所環上の射影直線で二式の Koszul 複体を
+$\mathcal O(r+s-1)$ で捻って切断を取ると、
+$\mathcal O(-1)$ のコホモロジーは消え、Sylvester 行列の余核の長さが
+この交叉数となる。これで\eqref{eq:equal-row-resultant}を得た。
+
+\smallskip\noindent\textbf{終結式の次数の幅。}
+$e(u,u')=I(u,u')-s(Lr+1)$ と置き、$(u,u')$ を一般の値に固定した
+直線上での $f$ の次数を $D_{u,u'}$ とする。このとき
+\begin{equation}\label{eq:equal-row-width}
+ L\left(\max\{0,r-s,e(u,u')\}-\min\{0,r-s,e(u,u')\}\right)
+ \le D_{u,u'}\le 2L .
+\end{equation}
+実際、$R$ の $\xi,\tau$ に関する係数の最大 $v$ 次数から
+それらの最大公約数の次数を引いたものは、一般の $\xi,\tau$ での
+$p(v)\ne0$ における $R$ の零点数に重複度込みで等しい。
+最大公約数の零点は\eqref{eq:equal-row-resultant}より $p$ の零点に限られ、
+割った後ではこれらの点で一般の特殊化は消えないからである。
+$p(v)\ne0$ なら $W$ の最高係数は零にならないので、
+この零点数は上と同じ終結式の計算により
+$E_p$ 上の $u=\xi,u'=\tau$ のその開集合での解の長さである。
+行または列を固定した直線と $f=0$ の交叉に含まれるから $D_{u,u'}$ 以下である。
+他方、三つの係数\eqref{eq:equal-row-resultant}だけで左辺の下界を得る。
+
+さらに
+\begin{equation}\label{eq:equal-row-extreme}
+ r-s=2\quad\Longrightarrow\quad e(u,u')\ne2 .
+\end{equation}
+両方が二なら、\eqref{eq:equal-row-width}で等号となり $D_{u,u'}=2L$ である。
+$R$ の $v$ 次数はちょうど $Lr(Ls+1)$ となる。
+実際、最大公約数の次数は $Ls(Lr+1)$ 以下である。
+従って $v$ に関する最高係数 $P(\xi,\tau)$ は非零の定数項と
+非零の $\xi^s$ の項を持つ。
+その零点は全て、$v\to\infty$ としたときの $E_p$ 上の $(u,u')$ の有限な極限である。
+実際、零点を通り $P$ が恒等的には消えない直線に制限すれば、
+$v^{-\deg_v R}R$ の零点がその点に近づく。大きい $v$ では $p(v)\ne0$ だから
+終結式の零点は実際の共通根を与える。
+
+この極限は原点でないので、固定した行または列の近くで、
+もう一方は局所切断に $t(\xi,\tau)$ を加えた形で書ける。
+$E_p$ は $G$ に閉埋め込みされ $v$ は $E_p$ 上正則だから、$|t|\to\infty$ となる。
+$f$ を $t^{2L}$ で割って極限を取ると、
+極限点では $t^{2L}$ の係数が零である。この係数は $f$ の最高次部に
+固定側を零、可動側を $(\xi,\tau)$ として代入した非零斉次式である。
+従って $P=0$ は原点を通る有限本の直線の和集合に含まれる。
+非定数多項式 $P$ の零点集合は純一次元だから、これは $P(0,0)\ne0$ に反する。
+
+\smallskip\noindent\textbf{二つの列への適用。}
+$\beta=2$ と仮定する。$L_+$ の一般点で $A$ を法として
+$BC=-f^T$ だから、長さの加法性より
+\[
+ I(a,b)+I(a,c)=T(Lm+1).
+\]
+ここで $\ord_{L_+}(A|_S)=Lm+1$ を使った。
+$B,C$ を法としても同様に、$x=e(a,c)$ と書けば
+\[
+ e(a,b)=-x,\qquad e(b,d_0)=1+x,\qquad e(c,d_0)=2-x .
+\]
+二つの列はともに極の差が二なので、
+\eqref{eq:equal-row-width}と\eqref{eq:equal-row-extreme}から
+$0\le x<2$, $0\le 1+x<2$ である。整数性から $x=0$ となり、
+$e(c,d_0)=2$ である。よって $D_{c,d_0}=2L$ となる。
+
+一方、命題\ref{prop:equal-row}の証明での $P_2$ は
+$(w-\lambda\eta^2)^L R_2(w)$ で、
+$R_2(\lambda\eta^2)$ は $\eta^{L+1}$ の非零定数倍であった。
+従って $y=\sigma\eta$, $z=\sigma^2w$ としたとき
+$\sigma^{2Lm}f$ の最低次数は $3L+1$ である。
+実際、$\eta^{2L}w^{(L+1)/2}$ の項が最低次に現れる。
+$a^{2L-h}$ の部分のこの項は $\sigma$ 次数 $mh+3L+1$ にしか寄与せず、
+$h>0$ なら $a^{2L-h}$ の係数の $\eta$ 次数は $2L$ 未満である。
+特に $f$ の $a^{2L}$ の係数 $F(y,z)$ は $F(y,0)=0$ を満たす。
+実際、$y$ 次数は $2L$ 以下で、$h>0$ の部分による相殺は
+同じ単項式の $\sigma$ 次数が違うため起こらない。
+これは最高次部が第二行を零としたところで消えることを意味し、
+第二行を固定して第一行を動かすと $D_{c,d_0}<2L$ となって矛盾する。
+\end{proof}
+
+\subsection{単根の場合の厳密な次数評価}
+\begin{proposition}\label{prop:equal-row-squarefree}
+$B_p\simeq G$ とし、$f$ の標準次数が $2L$ であるとする。
+このとき $p$ は重根を持つ。
+\end{proposition}
+\begin{proof}
+命題\ref{prop:equal-row-beta}とその証明の記号を使う。
+$\beta=1$, $n=l=m-1$, $q=m-2$ である。
+
+\smallskip\noindent\textbf{二つの交叉数。}
+まず
+\begin{equation}\label{eq:equal-row-zero}
+ e(a,b)=e(a,c)=0
+\end{equation}
+を示す。$L_-$ での $A,B$ および $A,C$ の交叉重複度を $i,j$ とする。
+$A|_S$ は $L_-$ で単純に消えるから、行列式より $i+j=T=m+q$ となる。
+$L_-$ の一般点の完備局所環を $\C(X)[[A,f]]$ と書き、
+$B=AU+B_0(f)$, $C=AV+C_0(f)$ と展開する。
+$U,V$ は単元であり、$B_0,C_0$ の位数は $i,j$ である。
+命題\ref{prop:equal-row}での $z$ の展開より、$\C(X)((A))[[f]]$ で
+\[
+ C=\sum_{h=1}^{m-1}\lambda_h f^{h-1}A(B/A)^h
+          +\kappa f^q A/B+O(f^{q+1}),
+        \qquad \lambda_1\kappa\ne0 .
+\]
+実際、$y=fB/A$, $z=fC/A$ であり、
+$\sigma^{m-1}/\eta=1/b$ である。展開の合同式は $S$ の一般点での
+$f$ 進位数に関するものだから、この体に移しても成立する。
+$i<q$ とすれば、右辺の $f^i$ 次までで $A$ の定数項に寄与するのは
+$\lambda_1 B_0$ のみで、$j=i$ となり $i+j=T$ に反する。
+$i>q$ なら $f^q$ 次で $\kappa A/B$ の初項の $A$ の定数項が非零で $j=q$ となる。
+従って $\{i,j\}=\{m,q\}$ である。
+
+次に $A=B=0$ の交叉サイクルの $S$ 上での類は、
+$H^2(S,\Z)$ の生成元である。ここで整数係数の特異コホモロジーを用いる。
+実際、$G\to\A^2\setminus\{0\}$, $M\mapsto(a,b)$ は直線束の主等質空間だから、
+標的の $H^3$ の生成元は $G$ の生成元に引き戻される。
+$E_p\simeq\A^2$ なので Gysin 列により
+\[
+ H^3(G,\Z)\xrightarrow{\sim}H^3(G\setminus E_p,\Z)
+   =H^3(\A^3\setminus S,\Z)\xrightarrow{\sim}H^2(S,\Z).
+\]
+最後の同型は $\A^3$ の可縮性による。
+$(a,b)$ を $(A,B)$ に替えても開集合上の引き戻しは変わらない。
+実際、$(\C^*)^2$ の座標別の乗法作用を使った取り替えであり、
+Künneth 公式により $(\C^*)^2\times(\A^2\setminus\{0\})$ の $H^3$ は
+第二因子から来る。最後の同型で得られる類は、符号を除いて
+$A=B=0$ の交叉サイクルの類である。
+これは原点の Thom 類を対の写像 $(A,B)$ で引き戻して
+$S$ の Thom 同型の逆を施したものであり、各成分の一般点で
+複素二次元の横断円板上の局所写像度が交叉重複度を与えるためである。
+
+$[L_+]$ は $H^2(S,\Z)$ の生成元である。
+実際、$S$ は $\mathbb P^1\times\mathbb P^1$ から対角線を引いたものであり、
+$L_+$ は一方の射影のファイバーである。
+$Y,Q$ の因子から $[L_-]=-[L_+]$, $[\Gamma_p]=-L[L_+]$ となる。
+$\Gamma_p$ での $A,B$ の交叉重複度は $mn$ である。
+一般点での $(f,g)$ に関する初項は $E_p$ 上での $a,b$ を斉次化した式であり、
+行列式一と最高係数の非消滅から共通の射影零点を持たないためである。
+以上から
+\[
+ I(a,b)-i-Lmn=\pm1,\qquad e(a,b)=i-n\pm1\in\{-2,0,2\}.
+\]
+$e(a,c)=-e(a,b)$ だから、両方に\eqref{eq:equal-row-width}を適用すれば
+\eqref{eq:equal-row-zero}を得る。
+
+\smallskip\noindent\textbf{一般の行と列。}
+$s,t\in\C$ に対し
+\[
+ u=a+sb+tc+st d_0,\quad b'=b+t d_0,\quad c'=c+s d_0
+\]
+と置く。$ud_0-b'c'=1$ であり、三つの最高係数は変わらない。
+$W$ に関する終結式 $\operatorname{Res}(u,b')$,
+$\operatorname{Res}(u,c')$ は $s,t$ に依存しない。
+実際、$p(v)\ne0$ ならどの $s,t$ でも消えず、$s,t$ の多項式なので定数である。
+二つの終結式
+\begin{align*}
+ R_b(v;\xi,\tau)&=\operatorname{Res}_W(u-\xi,b'-\tau),\\
+ R_c(v;\xi,\tau)&=\operatorname{Res}_W(u-\xi,c'-\tau)
+\end{align*}
+では各成分を $E_p$ に制限している。
+各々の $\xi,\tau$ の係数の最大公約数で割ったものを
+$P_b,P_c$ とする。以下 $s,t$ は一般の値を取る。
+最大公約数は非零定数倍を除いて $s,t$ に依存しない。
+実際、\eqref{eq:equal-row-resultant}より $p^{n(Lm+1)}$ を割るから、
+有限個の零点で各係数の位数の最小値を見ればよい。
+\eqref{eq:equal-row-resultant}, \eqref{eq:equal-row-zero}より、$i=b,c$ として
+\begin{equation}\label{eq:equal-row-primitive}
+ P_i(v;0,0)\doteq [\tau^m]P_i\doteq A_i(v),\qquad
+ [\xi^n]P_i\doteq p(v)A_i(v)
+\end{equation}
+となる多項式 $A_i$ が存在する。
+終結式の次数の幅の議論から $\deg_v P_i\le2L$ なので $\deg A_i\le L$ である。
+
+$p(v_0)=0$ なら、$A_b(v_0)=A_c(v_0)=0$ であることを示す。
+$v\to v_0$ で $u=0$ の根の少なくとも一つは無限遠へ行く。
+実際、$W$ の最高係数は $v_0$ で消え、$u(v_0,W)$ は一般の $s,t$ で
+恒等的には零でないからである。
+$A_b(v_0)\ne0$ なら、この根での $b'$ は $P_b(v;0,\tau)$ の根であり、
+最高係数と定数項が消えないので有界で零にも近づかない。
+$A_c(v_0)\ne0$ の場合も $b'c'=-1$ により同じ結論になる。
+ところが $W$ が無限遠へ行くなら、$E_p\subset G$ が閉であることから
+$|d_0|\to\infty$ でなければならない。
+元の行列を $d_0$ で割った極限は
+$\left(\begin{smallmatrix}st&-t\\-s&1\end{smallmatrix}\right)$
+である。これは一般の階数一方向だから $f$ の最高次部はここで消えず、
+$f=0$ に矛盾する。
+
+\smallskip\noindent\textbf{無限遠での相反性。}
+$p$ が重根を持たないと仮定すれば、以上から $A_b\doteq A_c\doteq p$ である。
+両方とも $\deg_v P_i=2L$ であり、
+$v$ に関する最高係数 $H_i(\xi,\tau)$ は $\xi^n$ の項を持つ。
+$H_i$ は斉次式である。実際、\eqref{eq:equal-row-extreme}の証明と同様に、
+その原点以外の零点は、行または列を固定して残りを動かしたときの
+$f$ の $2L$ 次係数の零点である。この係数は次数の幅が $2L$ に達するので非零であり、
+$H_i$ の各既約因子は斉次一次式となる。従って $\deg H_i=n$ である。
+また一般の $s,t$ では $H_b(0,1)H_c(0,1)\ne0$ である。
+実際、$t$ を固定して $s$ を変える操作は $b'$ を固定し $u$ にその定数倍を足すので、
+$H_b$ の第一変数を第二変数の定数倍だけ平行移動する。
+終結式では $b'=\tau$ の各根に代入すれば分かる。
+$H_c$ については $s$ を固定して $t$ を変えればよい。
+
+一方、$u=0$ の各根では $b'c'=-1$ である。
+従って $P_b(v;0,\tau)$ と $\tau^m P_c(v;0,-1/\tau)$ は
+$\C(v)$ 上で比例し、\eqref{eq:equal-row-primitive}と
+$A_b\doteq A_c\doteq p$ より比例定数は $\C^*$ に入る。
+$v^{2L}$ の係数を取ると $\tau^n$ と $\tau^{m-n}$ が比例してしまう。
+$n=m-1$, $m\ge4$ に反する。
+\end{proof}
+
+\begin{corollary}\label{cor:equal-row-large-pole}
+命題\ref{prop:equal-row-squarefree}の仮定の下で
+\[
+ (2L-1)m\ge L^2+3L-1 .
+\]
+特に $m\ge \lceil L/2\rceil+2$ である。
+\end{corollary}
+\begin{proof}
+前命題の証明の $P_b,P_c$ について、一般の $s,t$ では
+$P_b(v;0,\tau)$ の $\tau$ に関する係数の最大公約数は定数である。
+実際、共通零点は $p$ の根に限られ、各根 $v_0$ で
+$P_b(v_0;\xi,\tau)$ は零多項式でない。$s$ を動かせば
+第一変数を第二変数の定数倍だけ平行移動できるので、
+一般の $s$ で $P_b(v_0;0,\tau)$ は零多項式でない。
+$P_c$ についても同様である。従って相反性の比例定数は $\C^*$ に入り、
+$A_b\doteq A_c$ である。前命題の証明の最後の議論は $\deg A_b=L$ だけで
+矛盾を与えるので、$\deg A_b\le L-1$ となる。
+
+$p$ の根 $v_0$ を取り、$r=\ord_{v_0}p$, $k=\ord_{v_0}A_b$ とする。
+$s,t$ を独立変数とし、$T=v-v_0$ に関する
+$\overline{\C(s,t)}$ 係数の Puiseux 級数で $u=0$ の根を $W_1,\ldots,W_m$ と書く。
+$\rho=-\ord_T$ とし、$B_j=\max(0,\rho(W_j))$ と置く。
+$v=v_0$ で $u$ は $W$ の非定数多項式になる。実際、$E_p$ の各直線は
+$G$ に閉埋め込みされるから、少なくとも一成分が非定数である。
+従って有界な根が少なくとも一つあり、$W$ の多項式の Gauss 付値の乗法性と
+$u$ の最高係数から
+\[
+ \sum_j B_j=(Lm+1)r
+\]
+となる。ところが $u$ の $W^{m-1}$ 係数を $s$ で微分すると
+$b'$ の最高係数となるので、$\partial_s\sum_j W_j\doteq p^{-L}$ である。
+よってある $i$ で $D=\rho(\partial_s W_i)\ge Lr$ となる。
+$C=\rho(W_i)\ge D$ と置く。
+
+$j\ne i$ なら $D_j=\rho(W_i-W_j)\ge D$ である。
+実際、$W_i$ の $T^{-D}$ より前の項の和 $\chi$ は $s$ に依存しない。
+$W=\chi+T^{-D}w$ を $u$ に代入したときの最低次係数は
+$P_0(w)+sP_1(w)$ の形であり、$P_0,P_1$ は $\overline{\C(t)}$ 係数である。
+$W_i$ の $T^{-D}$ 係数は $s$ に関して微分が非零なので
+$\overline{\C(t)}$ 上超越的であり、この最低次係数の単根である。
+実際、重根なら $s$ で微分して $P_1$ もそこで消え、両式が恒等的に零となる。
+従ってこの根と $T^{-D}$ 次まで一致する別の根はない。
+
+$e=\rho(b'(v,W_i))$ とすると、これは $P_b(v;0,\tau)$ の
+根の極の位数だから、最高係数の位数から $e\le k$ である。
+一方、$b'(v,W_i)=-u_W(v,W_i)\partial_s W_i$ だから
+\[
+ e=D+\sum_{j\ne i}D_j-(Lm+1)r .
+\]
+有界な根一つについて $D_j=C$、他は $D_j\ge D$ なので
+$e\ge mD+C-D-(Lm+1)r\ge C-D-r$ である。
+また $B_j>C$ なら $D_j=B_j$ だから、常に $D_j-B_j\ge D-C$ である。
+有界な根一つでは $D_j-B_j=C$ なので、上式から
+$e\ge D-(m-2)(C-D)$ も得る。従って
+\[
+ Lr\le D\le (m-2)r+(m-1)k.
+\]
+全ての根で和を取り、$\sum k\le L-1$ を使えばよい。
+\end{proof}

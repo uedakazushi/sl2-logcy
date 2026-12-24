@@ -1,0 +1,93 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{軌道上二次で最高係数が一方の変数についてモニックな場合}
+\begin{theorem}\label{th:orbit-monic}
+定理\ref{th:orbit-linear}の設定で、$g\in R$ は $\delta$ に関して二次とし、
+$F=\delta^2 g,\ H=(\delta g)^2-2Fg,\ D=d_0$ と置く。
+次の二条件は両立しない。
+\[
+       \deg_c F=2,\quad [c^2]F\in\C^*,
+       \qquad\qquad \deg_c H\le2 .
+\]
+特に行を簡約した後に $l=d(c)>2q=2d(D)$ なら、
+$F$ の $c^2$ の係数が非零定数である場合は起こらない。
+\end{theorem}
+\begin{proof}
+最後の主張は $H$ の重みの上界 $2(l+q)<3l$ を使えばよい。
+以下、最初の主張の証明では $l,q$ の大小も初項の独立性も仮定しない。
+$g$ の軌道次数は $f$ のそれより小さいから式\eqref{eq:orbit-zero}と同様に
+$d(g)=0$ かつ $g|_E=B(z)$、$\ell=\deg B>0$ である。
+
+\smallskip\noindent\textbf{二つの作用を使った標準形。}
+$g$ を定数倍し、$c$ に $D$ の多項式倍を加え、$a$ にも $b$ の同じ多項式倍を加える。
+$F\in(c,D)^2$ より平方完成で $F=2(c^2+D^2 P_0(D))$ とできる。
+$\delta g-2ac-2bD P_0(D)$ は行の多項式で原点で消える
+（補題\ref{lem:orbit-slope}の証明）。
+これを $c$ の多項式として $F$ で割った商を $J$ とする。
+第一行に第二行の $J$ 倍を加えた座標を改めて使うと、
+差は剰余 $2cU(D)+D V(D)$ になる。従って
+\[
+        T=a+U(D),\qquad g=T^2+P_0(D)b^2+V(D)b+Q_0(c,D).
+\]
+$b=0,\ a=1/D$ を代入すれば $\delta g$ は $c$ について一次以下である。
+$H$ の式と $\deg_c H\le2$ により $Q_0$ は $D$ だけの多項式である。
+よって $g=T^2+Q(b,D)$ と書ける。
+
+$n=d(b),\ e=d(T)$ とする。第二列を固定し $\delta'a=b,\ \delta'c=D$ とする作用を使う。
+定理\ref{th:orbit-linear}から $e>0$ である。増分の最大値を $k'$ とすると
+$\delta'g=2bT$ だから $n+e\le k'\le n+q$ であり、$d(Q)=2e$ である。
+重み $(n,q)$ での $Q$ の最高部は $b$ について二次以下だから、
+初項の対での重複度は高々二である。実際、$D$ の初項を代入すると
+各 $b$ 指数の係数は非零の単項式か零である。
+補題\ref{lem:orbit-slope}の Euler 導分の議論を第二列に用いれば
+最高重みは高々 $2e+2(n+q-k')\le2q$ である。従って
+\[
+           g=T^2+\eta D^2+D P(b)+Q_2(b),\qquad
+           \deg P,\deg Q_2\le2 .
+\]
+ここで $\eta\in\C$ である。$u=\max(1,\deg U)$、$m=2u+2$ と置く。
+$u=1$ のとき $\eta+([D]U)^2\ne0$ である。
+零なら $g$ が第一行を固定する作用に関して一次以下になり、定理\ref{th:orbit-linear}に反する。
+従って
+\begin{equation}\label{eq:monic-centers}
+     \chi(D)=(U(D)+1/D)^2+\eta D^2+D P(0)+Q_2(0)
+\end{equation}
+は零と無限遠でそれぞれ位数二と $2u$ の極を持つ。
+
+以下 $K=\C(\xi)$ 上で $g=\xi$ の一般ファイバーを調べる。
+$b\ne0$ では $T,D,b$ に上の方程式だけを課せばよい。
+$b=0$ の上では $T=U(D)+1/D,\ \chi(D)=\xi$ であり、
+$\bar K$ 上で相異なる $m\ge4$ 点のそれぞれに $c$ を座標とする直線がある。
+この $K$ 上の一般ファイバーで $f$ は素元であり、相対二形式は $\nu=-d$ に沿って単純極を持つ。
+実際、$g|_E$ と $g|_S$ が非定数なので、命題\ref{prop:surface-row-positive}の冒頭の議論が使える。
+
+\smallskip\noindent\textbf{$\eta=0$ の場合。}
+$P\ne0$ なら $D=(\xi-T^2-Q_2(b))/P$ を使い
+補題\ref{lem:orbit-lines}を $Z=b,\ U=T,\ L=bP$ に適用する。
+実際、$bP\ne0$ では $c$ も消去でき、相対二形式は $db\wedge dT/(bP)$ の定数倍である。
+$P$ の各非零根では $T$ の二値に対応する二直線があり、
+零の上には上記の $m$ 本の共役な直線がある。根が単純なので各ファイバーは被約である。
+よって残るのは零の上だけで、その直線の定義体は $\xi=\chi(D)$ による $\C(D)$ である。
+これは $B$ の極が一つであることに反する。
+
+$P=0$ なら $Q_2$ は一次である。実際、定数または二次ならある値を引いて
+平方の差にでき、系\ref{cor:orbit-quadratic}に反する。
+$b$ は $T$ の二次式なので今度は $Z=T,\ U=D,\ L=b(T)$ と取る。
+$b\ne0$ の二形式は $dT\wedge dD/b$ の定数倍である。
+$b=0$ の二つの $T$ の各々で $D(T-U(D))=1$（ここでの $U(D)$ は $T=a+U(D)$ の多項式）
+の $u+1$ 個の単根に対応する直線があるから、再び補題に反する。
+
+\smallskip\noindent\textbf{$\eta\ne0$ の場合。}
+$\kappa^2=-\eta$ とし、平方完成して
+\[
+ X=T-\kappa\left(D+\frac{P(b)}{2\eta}\right),\qquad
+ Y=T+\kappa\left(D+\frac{P(b)}{2\eta}\right),\qquad
+ g=XY+Q_*(b),\qquad Q_*=Q_2-\frac{P^2}{4\eta}
+\]
+とする。第二列を固定する作用に関して $X,Y$ はともに一次なので
+その $d$ は正であり、補題\ref{lem:orbit-weight-two}から直線への制限の次数に等しい。
+$X,Y$ は $\C[b]$ 上の $(a,D)$ 平面の座標である。
+$b=0,\ a=1/D$ では両者とも零に単純極、無限遠に位数 $u$ の極を持つ。
+実際、$u=1$ では $\eta+([D]U)^2\ne0$ を用いる。
+行列を $\left(\begin{smallmatrix}-c&-a\\D&b\end{smallmatrix}\right)$ に替えれば
+補題\ref{lem:orbit-balanced}に反する。
+\end{proof}

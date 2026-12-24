@@ -1,0 +1,68 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{軌道上二次以下の函数の空間}
+\begin{theorem}\label{th:orbit-two-bound}
+定理\ref{th:orbit-linear}の二模型で $G$ との同型を仮定する。
+$g\in R$ は $\delta$ に関して二次とし、$F=\delta^2g,\ H=(\delta g)^2-2Fg$ とする。
+行の簡約を仮定せず、次の二条件は両立しない。
+\[
+     \max(\deg_c F,\deg_c H)\le2,\qquad
+     \max\big(\deg_D([c^2]F),\deg_D([c^2]H)\big)\le2 .
+\]
+特に系\ref{cor:orbit-higher}のように行を簡約して $l\ge q$ とすれば
+\[
+             \max(\deg_c F,\deg_c H)\ge3,\qquad l\le2q .
+\]
+\end{theorem}
+\begin{proof}
+両条件を仮定する。$\deg_c F=2$ は定理\ref{th:orbit-monic}と
+命題\ref{prop:orbit-normal}で、$\deg_c F=1$ は命題\ref{prop:orbit-mixed}で排除される。
+ゆえに $F=2D^2 C(D)$ である。
+$g-Cb^2$ に補題\ref{lem:orbit-slope}の冒頭の表示を使い、
+$aD=1+bc$ によって $a$ の係数を $c$ だけの多項式 $A(c)$ にできる。
+$H(c,0)=c^2 A(c)^2$ より $A$ は定数である。
+
+$A=0$ なら $D^2\mid H$ であり、$H/D^2$ の $c$ の二次の係数は定数である。
+命題\ref{prop:orbit-uniaffine}と\ref{prop:orbit-unisplit}がこの場合を除く。
+従って $A=2$ と規格化できる。$K=[c^2](H/4)$ とすれば $K(0)=1$ で、
+$C$ の重根に $K$ の根がなければ命題\ref{prop:orbit-aR}に反する。
+重根を共有するときも $K$ が平方でなければ命題\ref{prop:orbit-aR-ramified}、
+平方なら命題\ref{prop:orbit-aR-square}に反する。
+簡約した行については補題\ref{lem:orbit-weight-two}により第二条件は自動的に成り立ち、
+$3l\le 2(l+q)$ を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:orbit-two-dimension}
+同じ仮定で、簡約後の行の極の位数を $l\ge q$ とすると
+\[
+ \dim_\C (R\cap\ker\delta^3)/\C
+ \ \le\
+ \begin{cases}
+     0 & l>2q,\\
+     2 & q<l\le2q,\\
+     5 & l=q .
+ \end{cases}
+\]
+列についても同様である。
+\end{corollary}
+\begin{proof}
+定理\ref{th:orbit-linear}より商の非零元は二次である。
+任意の有限次元部分空間で代表元を線形に選ぶと、$F$ は一次、$H$ は二次の斉次式である。
+$l>q$ なら $4l,3l+q>2(l+q)$ なので、補題\ref{lem:orbit-weight-two}から
+$c$ の三次以上の項は定数係数の $c^3$ しかない。
+前定理により $[c^3]F,[c^3]H$ は射影空間に共通零点を持たず、次元の上界を得る。
+$l>2q$ の場合は前定理そのものである。
+
+$l=q$ なら $F,H$ は全次数四以下である。六次元の部分空間があると仮定し、
+$F_i,H_i$ を全次数 $i$ の部分とする。方向 $v\in\mathbb P^1$ に対して
+\[
+  \partial_c F_4(v),\quad\partial_D F_4(v),\quad F_3(v),
+  \qquad\partial_c H_4(v),\quad\partial_D H_4(v),\quad H_3(v)
+\]
+はこの部分空間上の三つの一次式と三つの二次式である。
+その多変数終結式は $v$ の正次数の斉次式または恒等的に零である。
+実際、各式の係数は $v$ の三次式であり、終結式は各係数群について正次数の斉次式である。
+従ってある方向で六式は射影的な共通零点を持つ。
+この方向を $c$ 軸とする行列式一の列操作を施すと、
+Euler の等式と横方向の微分から両四次部の $c^4,c^3D$ の係数が消え、
+三次部の $c^3$ の係数も消える。全次数四以下だから前定理の両条件が成り立ち、矛盾する。
+\end{proof}
