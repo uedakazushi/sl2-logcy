@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.73（研究草稿）}
+\date{2026年12月24日\quad v0.74（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -468,6 +468,12 @@ $\C[f,Y]$ の随伴次数環の有限自由な表示を得る。
 平面領域から正種数の曲面への有限被覆を生じるためである
 （定理\ref{th:jacobian-loss}、\ref{th:finite-leading}、
 命題\ref{prop:positive-genus-cancellation}、系\ref{cor:short-reduction}）。
+逆方向に、$f,Y$ を固定した一般の直線上の次数を用いると、
+二つの模型の随伴次数環は明示的な半群環となる。
+行または列の多項式全体に共通する分母の等式があり、
+三次模型では四成分から六次式を切り出して行列式を比較することで
+$J+2<D/3+k/2$ を得る
+（定理\ref{th:line-semigroup}、\ref{th:line-saturation}、\ref{th:line-cubic-strict}）。
 
 $Y_h$ では任意の標準次数 $D$ に対し、行列の一成分を固定した平面で
 例外面の方程式の等位曲線の種数を調べる。修正前の二次錐とその重み付き極限への
@@ -877,6 +883,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/leading-pencil}
 \input{sections/leading-pair}
 \input{sections/common-boundary}
+\input{sections/line-filtration}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

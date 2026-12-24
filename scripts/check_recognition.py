@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.73).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.74).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -34,6 +34,7 @@
 28. Moving derivations, cyclic fixed ranks, cubic multiplicities and congruences.
 29. Cyclic covers, integral Gram matrices and two boundary components.
 30. Common components, Laurent denominators and the free basis of initial forms.
+31. Line filtrations, generators of the semigroups and sixth-degree truncation.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -2076,7 +2077,73 @@ def check_common_boundary():
     print("Common boundary, Laurent degrees, cancellation and basis residues OK")
 
 
+def check_line_filtration():
+    """Finite semigroup checks, lifts and the two axial congruences."""
+    f, y, z, p, q = symbols("f y z p q")
+    for L in range(3, 10):
+        Q = z*(z+1)-f
+        coeff = [j+2 for j in range(L+1)]
+        P = sum(coeff[j]*z**(L-j)*y**j for j in range(L+1))-y**(L+1)
+        for n in range(L+1):
+            H = (sum(coeff[j]*z**(L-n)*(z+1)**j*Q**(n-j)*y**j for j in range(n))
+                 + (z+1)**n*(sum(coeff[j]*z**(L-j)*y**j
+                                for j in range(n, L+1))-y**(L+1)))
+            assert expand(H.subs(f, 0)-(z+1)**n*P) == 0
+            assert Poly(H, z).degree() == L+n and Poly(H, z).LC() == coeff[0]
+            for j in range(n):
+                assert Poly(expand(H).coeff(y, j), z).rem(Poly(Q**(n-j), z)) == 0
+        # Minimal degrees via repeated products, independently of the formula.
+        reach = {(0, 0): 0}
+        for m in range(9):
+            for n in range(40):
+                opts = [reach.get((m, n), 10**6)]
+                if n:
+                    opts.append(2+reach[m, n-1])
+                if m:
+                    opts += [L+j+reach[m-1, n-j] for j in range(min(n, L)+1)]
+                reach[m, n] = min(opts)
+                assert reach[m, n] == max(2*n, L*m+n)
+    U = f*(f+4)
+    Q = z*z-U
+    X = Q/y
+    P1 = y**3-z*X-p*y*z-q*y**2
+    P2 = y**2*z-X**2-p*y*X-q*y*z
+    K = (y**2-q*y)*P1-(X+p*y)*P2+(y*z+p*X-q*z+p**2*y)*U
+    for r, lift in enumerate((1, z, X, P1/f, P2/f, X*P1/f, K/f**2)):
+        pol = Poly(lift, z)
+        assert pol.degree() == r
+        assert cancel(pol.LC()**2 * f**(2*(r//3))*y**(2*(r//2))) == 1
+    # A monic degree-six lift, changed in degree <=3.
+    G = expand(y**3*K)
+    P = z**3+p*y*y*z+q*y**3-y**4
+    for degree in range(1, 6):
+        # Terms of degree <= 6s-1, regular after division by (f^2 y^3)^s.
+        H = expand(G + degree*f*y**3*P1 + f**2*y**2*Q)
+        # Use small exact parameters in the series so the expansion stays small.
+        for f0, y0 in [(1, 2), (-2, 3), (3, -1)]:
+            values = {p: 1, q: 2, f: f0, y: y0}
+            L0 = H.subs(values)
+            N = expand(L0**degree + (degree-1)*f0**(2*degree)*y0**(3*degree)
+                       *z**(6*degree-7)) if degree > 1 else L0
+            root = z**6
+            for j in range(1, 7):
+                root += expand(N-root**degree).coeff(z, 6*degree-j)*z**(6-j)/degree
+            assert expand(root-L0) == 0
+        assert expand(H.subs(f, 0)-P**2) == 0
+        assert expand(H.subs(y, 0)-Q**3) == 0
+        assert Poly(H.coeff(f, 1), z).rem(Poly(P, z)) == 0
+        for j in (1, 2):
+            assert Poly(H.coeff(y, j), z).rem(Poly(Q**(3-j), z)) == 0
+    for a0 in range(2, 31):
+        for b0 in range(1, a0):
+            for c0 in range(1, a0):
+                d0 = b0+c0-a0
+                assert b0*c0-a0*d0 == (a0-b0)*(a0-c0) > 0
+    print("Line semigroups, lifted generators, monic truncation and determinant OK")
+
+
 if __name__ == "__main__":
+    check_line_filtration()
     check_common_boundary()
     check_leading_cover()
     check_moving_and_tube()
