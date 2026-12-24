@@ -1,0 +1,221 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{第三型の二次式と二点での消滅位数}
+\label{subsec:line-third-odd}
+
+\begin{theorem}\label{th:line-third-odd}
+第三型の四初項の超越次数を二とし、
+$Q$ を定理\ref{th:line-next-after}の冒頭の式とする。
+このとき $Q_*$ は $\C[t_*^{\pm1},R_*]$ 上整である。
+特に $L>C$ ならば $Q_*$ はこの環に属する。
+\end{theorem}
+\begin{proof}
+非整性を仮定する。定理\ref{th:line-third-even}により
+$u=U=2,\ \alpha>q,\ 2\le J\le v$ で、
+$r=3$ または $(v,J,r)=(3,3,5),(3,3,7)$ である。
+従って $r=2p+1$、$p\ge1$ として
+\[
+       q=2g,\qquad l=vg,\qquad Q=d^J\xi-\lambda cR^p .
+\]
+$v\ge5$ で $J\le(v+1)/2$ とすると、式\eqref{eq:third-pole-num}の記号で
+$X\le z+y/2$ より $\delta/\alpha=3-X>2-z>C/\alpha$ である。
+しかし同式の両辺の差は
+\[
+ (3+y)(z-y)-X(2-y)\ge z-4y+2zy-y^2/2
+                  > z(1-4/v-2/v^2)>0
+\]
+となり矛盾する。従って $r=3,\ J\ge(v+3)/2$ の場合と、
+$(v,J,r)=(3,2,3),(3,3,5),(3,3,7)$ を扱えばよい。
+
+\smallskip\noindent\textbf{二つの重みと最高部の消滅位数。}
+以下では
+\[
+ m_0=rl-Jq,\quad a=2l-w,\quad b=rl-e,\quad s=b/a,\quad
+ T_0=l+m_0+q-1
+\]
+と置く。$m_0\ge l$、$M=m_0-pa$、
+$e<l+pw$ より $b>pa>0$ である。
+定理\ref{th:line-next-after}の証明の $H,W,K$ を用いる。
+$H$ の最高部の最大の $Q$ 冪の係数の $R$ 次数は $K$ 以上であるから、
+$t,R,Q$ によるこの最高部には $R,Q$ の指数がともに $K$ 以上の項がある。
+
+$d=T^2$、$c=T^v x$、$\xi=T^{rv-2J}y$ を代入し、
+$H$ の $T$ の最高指数の $g$ 倍を $I$、その係数を $F(x,y)$ とする。
+標準単項式で行列の対角成分の積を除けば、最高部では左上成分を $c\xi$ で置き換える。
+最高単項式は相異なるので $I>0$ であり、
+$F$ の各項 $x^i y^j$ には、ある $\ell\ge0$ について
+\[
+ I=li+m_0 j+q\ell,\qquad j\le i+\ell .
+\]
+特に $F$ は重み $(l,m_0)$ と $(l-q,m_0+q)$ の両方で次数 $I$ 以下である。
+
+$\gamma^2=\kappa$ とし、$F$ の点 $(\gamma,0)$ での局所座標
+\[
+             u'=x^2-\kappa,\qquad V=y-\lambda x(u')^p
+\]
+に重み $1,s$ を付けた最低重みを $n_0$ とする。
+$F(-x,-y)=(-1)^{I/g}F(x,y)$ なので $(-\gamma,0)$ でも同じ値を取る。
+次の比較が成り立つ。
+\begin{equation}\label{eq:third-odd-cost}
+       I\ge W+(a+b)K,\qquad W\ge I-a n_0,\qquad W\le(T_0-a-b)K .
+\end{equation}
+最後の式は $D=w-l$ と定理\ref{th:line-next-after}の反復微分による。
+最初の二つを、$R$ の低い項も含めて確かめる。
+
+独立変数 $T^{-1},U',V'$ について
+\[
+ U'=T^{-2v}R(T^v x,T^2),\qquad
+ V'=T^{-rv}Q=y-\lambda x(U')^p
+\]
+を $x=\gamma$ の枝で解く。$R$ の $c^2-\kappa d^v$ 以外の項は重み $2l$ 未満なので、
+$T^{-1}=0$ で右辺は $u',V$ となり、$2\gamma\ne0$ から形式冪級数で解ける。
+$H$ を代入後に展開すれば、各項 $T^j(U')^i(V')^k$ の $j$ は $I/g$ 以下である。
+重み $gj-ai-bk$ の最大値は $W$ に等しく、その部分の $i,k$ は
+$H$ の最高部の $R,Q$ 指数である。実際、
+$d$ を逆にした後、$H$ は
+\[
+            d^h c^\epsilon R^i Q^k,\qquad
+               h\in\Z,\quad \epsilon=0,1,\quad i,k\ge0
+\]
+の線形結合に一意に書ける。各単項式の展開の最大重みは
+$x$ を定数項 $\gamma$ にしたときだけに取られる。
+このとき $j=2h+v\epsilon+2vi+rvk$、従って $gj-ai-bk=hq+\epsilon l+wi+ek$ であり、
+$v$ が奇数だから異なる標準単項式のこれらの項に相殺はない。
+よって $i,k\ge K$ を満たす最大重みの項があり第一式を得る。
+また $j=I/g$ の係数はちょうど $F$ の上記局所展開であるから第二式を得る。
+式\eqref{eq:third-odd-cost}から
+\begin{equation}\label{eq:third-odd-min}
+                n_0\ \ge\ \frac{1+s}{T_0}\,I
+\end{equation}
+となる。実際、$W>0$ より $T_0>a+b$ であり、
+$I\ge W+(a+b)W/(T_0-a-b)$ を用いればよい。
+
+\smallskip\noindent\textbf{第一の制限。}
+$F=y^j G$ とし、$G(x,0)$ は零でないとする。
+$y$ の最低重みは $p$ で、$y=0$ では $V=-\lambda x(u')^p$ である。
+従って $G(x,0)$ の $x=\pm\gamma$ での消滅位数はともに
+$p(n_0-pj)/s$ 以上である。実際、$(u')^i V^k$ に対し
+$i+pk\ge(p/s)(i+sk)$ である。二つの重みでの次数上界から
+\[
+       n_0\le pj+\frac{s}{2p}\min\left\{
+            \frac{I-m_0j}l,\frac{I-(m_0+q)j}{l-q}\right\}.
+\]
+$0\le j\le I/(m_0+q)$ で二直線の交点は $j=I/(l+m_0)$ である。
+従って両端と交点の値から
+\begin{equation}\label{eq:third-odd-first}
+        \frac{n_0}{I}\le\max\left\{
+        \frac{s}{2pl},\frac{p+s/(2p)}{l+m_0},\frac{p}{m_0+q}\right\}.
+\end{equation}
+
+\smallskip\noindent\textbf{$r=3,\ J\ge(v+3)/2$ の場合。}
+$p=1,\ l\le m_0\le2l-q$ である。
+$s\le 2l/m_0$ なら式\eqref{eq:third-odd-first}の第一項は第二項以下である。
+第二項と第三項はともに $(1+s)/T_0$ より小さい。
+実際、第二項には $s(l+m_0-q)>2q$、第三項には $s(m_0+q)>l$
+を使える。これらは $m_0\ge l\ge3q/2$、$s>1$ による。
+
+次に $s\ge 2l/m_0$ とする。
+今度は $F=y^j V^h G$ と書き、$G$ は $y,V$ のどちらでも割れないとする。
+$G$ の重み $(l,m_0)$ による次数は $I'=I-m_0j-3lh$ 以下である。
+$G$ の二点での最低重みは $n'=n_0-j-sh$ である。
+$G(x,0)$ は先と同じく両点で $n'/s$ 以上の位数で消え、次数は $I'/l$ 以下である。
+また $G(x,\lambda x(x^2-\kappa))$ は零でなく両点で $n'$ 以上の位数で消え、
+次数は $3I'/m_0$ 以下である。後者の次数上界は
+$li+m_0k\le I'$ なら $i+3k\le3I'/m_0$ となることによる。
+従って
+\[
+       \frac{n_0}{I}\le\max\left\{\frac1{m_0},\frac{s}{3l},
+                              \min\left(\frac{s}{2l},\frac3{2m_0}\right)\right\}.
+\]
+ここで $(1+s)m_0\ge m_0+2l>T_0$、$T_0<3l$ である。
+最後の項を $1+s$ で割った値は $s=3l/m_0$ で最大となり、
+その最大値は $3/(2m_0+6l)$ である。しかし
+\[
+                2l+2m_0/3-T_0=(J/3-1)q+1>0
+\]
+であるから、この場合も式\eqref{eq:third-odd-min}に反する。
+
+\smallskip\noindent\textbf{三つの小さい指数。}
+残る三組では $l=3g,\ q=2g,\ \alpha=3g-a/2$、特に $0<a<2g$ である。
+$\delta=r\alpha-Jq>0$、$r\ge J-1$ だから
+補題\ref{lem:line-third-pole}により
+\[
+  (2J+1)\big(r\alpha-2Jg+\min(\alpha,e/(J-1))\big)
+      < 2J\big(e+(5-2J)g-a\big).
+\]
+ここでは $B=g+1$、$D=3g-a$ を用いた。
+$J=2,\ r=3$ では $e\le\alpha$ なら
+$21g-7a/2+e<0$ となって不可能である。
+従って $5(8g-2a)<4(e+g-a)$、すなわち $b=9g-e<3a/2$ となる。
+$J=3,\ r=5,7$ では $e\le2\alpha$ なら
+\[
+              5e/2>(7r/2-6)(6g-a)
+\]
+を要し、$2\alpha=6g-a$ に反する。
+よって $7((r+1)\alpha-6g)<6(e-g-a)$ から
+\[
+            b=3rg-e<(5-r)g/2+(7r-5)a/12 .
+\]
+$r=5$ で $s<5/2$、$r=7$ で $g>a/2$ より $s<19/6$ を得る。
+
+以上の範囲では式\eqref{eq:third-odd-first}の三項は全て
+$(1+s)/T_0$ より小さい。実際、三項を $g$ 倍したものと比較する下界は
+次の通りで、各行で $s$ の区間の両端を代入すればよい。
+\[
+\begin{array}{c|c|ccc|c}
+ (J,r) &s&\text{第一項}&\text{第二項}&\text{第三項}&g(1+s)/T_0\ \text{の下界}\\\hline
+ (2,3)&(1,3/2)&s/6&(1+s/2)/8&1/7&(1+s)/10\\
+ (3,5)&(2,5/2)&s/12&(2+s/4)/12&2/11&(1+s)/14\\
+ (3,7)&(3,19/6)&s/18&(3+s/6)/18&3/17&(1+s)/20
+\end{array}
+\]
+下界との等号でも $T_0=l+m_0+q-1$ のため十分である。
+これで式\eqref{eq:third-odd-min}に全ての場合で矛盾した。
+最後は定理\ref{th:line-next-after}の拡大次数の上界と
+Laurent 多項式環の正規性による。
+\end{proof}
+
+\begin{theorem}\label{th:line-third-degree}
+第三型の四初項の超越次数を二とする。最初の一次式が
+$Q=d^J\xi-\lambda R^p$、すなわち $R$ より前の平面の多項式を含まず、
+$v\ge u+2$ または $U=u=2,\ \alpha>q$ とする。
+$Q_*$ の $\C(t_*,R_*)$ 上のモニック最小多項式を $F$、
+その次数を $h$、係数に現れる $R_*$ の最大次数を $b'$ とすると、
+\[
+      \max\{he,(w-Jq/p)b'\}\ \le\ e+D-(J-1)q-1 .
+\]
+さらに次の三条件の少なくとも一つが成り立つとする。
+\[
+        J\ge2,\qquad U\ge3,\qquad \tau-D+2>q/p .
+\]
+このとき $Q_*$ は $\C[t_*^{\pm1},R_*]$ に属するか、あるいは
+\[
+ Q_*^h\sim t_*^{he/g},\qquad h=g/\gcd(g,e)\ge2,\qquad
+ 0<g/2\le (h-1)e\le D-(J-1)q-1
+\]
+を満たす。特に $Q_*$ と $t_*$ が代数独立なら前者である。
+\end{theorem}
+\begin{proof}
+定理\ref{th:line-third-odd}により $F$ は $\C[t_*^{\pm1},R_*]$ 係数である。
+定理\ref{th:line-next-after}の証明の $H$ の最高部は $F^K$ で割れるので、
+その $Q$ 次数は $hK$ 以上、$R$ 次数は $b'K$ 以上である。
+二つの次数を同じ項で達成する必要はない。
+式\eqref{eq:third-pole-even}の各項の重みは $ek$ 以上で、
+また $Mb+wa\ge(M/p)(pb+a)$ である。よって
+\[
+       \max(he,b'M/p)K\le W\le\big(e+D-(J-1)q-1\big)K .
+\]
+$h\ge2$ かつ $b'\ge1$ なら、両下界を使って $e$ を消去すると
+\[
+            \tau-D+2\le (2-2J+J/p)q
+\]
+となる。$\tau\ge l>D$ だから $J=1$ を要する。
+さらに $U\ge3$ なら $\tau\ge l+(U-2)\alpha$、$\alpha>q$ より不可能である。
+従って追加条件の下では $h=1$ または $b'=0$ である。
+前者なら整性から結論が従う。後者では $Q_*$ は $t_*$ 上代数的である。
+斉次関係を一つ取れば $Q_*^g/t_*^e$ は定数体上代数的で、非零定数となる。
+実際、関係式の非零項の指数差は $(g,-e)$ を最大公約数で割ったベクトルの整数倍である。
+$e=0$ なら既に $h=1$ である。
+$e>0$ では $t_*=z^g$ と置くと $z^e$ の共役は $g/\gcd(g,e)$ 個である。
+$R_*$ は $t_*$ と独立なので、この次数は $R_*$ の添加で変わらない。
+$h\ge2$ なら $he$ は $g$ の正の倍数なので $(h-1)e\ge g/2$ である。
+\end{proof}

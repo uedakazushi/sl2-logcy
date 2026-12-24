@@ -1,0 +1,115 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{対角成分の四乗の排除}
+\label{subsec:line-diagonal-four}
+
+\begin{theorem}\label{th:line-diagonal-four}
+定理\ref{th:line-diagonal-reduction}で $k=1$ なら
+\[
+                  (H,N)=(2,3),(2,4),(3,3)
+\]
+のいずれかである。
+\end{theorem}
+\begin{proof}
+定理\ref{th:line-diagonal-inverse}に残る $H=4,\ N=3$ を排除する。
+定理\ref{th:line-diagonal-cubic}で得た補正後の $Q$ を用い、
+$\delta=4-\epsilon$ と書く。$0<\delta<1$ かつ
+$(8-3\delta)(5-\delta)>36$ なので $\delta<1/5$ である。
+係数を明示して
+\[
+   B=v-aT-b,\quad Q=a_1 B-\lambda T^2-b_1T-c_1,\qquad
+   P_2=XQ-\kappa TB
+\]
+と置く。ここで $a,b,a_1,b_1,c_1$ は $X$ の多項式で、
+$\deg a=1,\ \deg b\le4$、$a_1$ はモニック三次、
+$\deg b_1\le3,\ \deg c_1\le7$ である。
+$\kappa\ne0$ は $X_*Q_*=\kappa T_*B_*$ により定める。
+以下、直線次数を $x=\nu(X)$ で割って扱う。
+\[
+       \xi=T/X^4,\qquad \mu=B/X^5,\qquad P'=P_2/X^9,\qquad
+       \phi=9-\nu(P_2)/x>3\delta .
+\]
+従って $X,\xi,P'$ の正規化次数は $1,-\delta,-\phi$ である。
+体積形式をこれらの対数微分の外積で割った係数は定数倍を除き
+$X^{14}\xi P'/(v(Xa_1-\kappa T))$ となる。実際 $T$ の微分には
+$X^4$、$B$ の微分には $X^9/(Xa_1-\kappa T)$ が生じる。
+$Xa_1-\kappa T$ の正規化次数は四、$v$ のそれは $5-\delta$ だから、
+この係数の次数は $S=5-\phi$ であり、特に $S\ge 1/x$ である。
+
+\smallskip\noindent\textbf{二通りの重み。}
+前と同じく $G\in\C[f,Y]\setminus\C$ に対し $C=v^M G\in\C[X,T,B]$ とする
+最小の非負整数を $M$ とする。$X,T,B$ に補助重み $1,4,5$ を付け、
+$C$ の最大補助重みを $D$ とする。$D>0$ であり、
+$v=0$ で $B=-aT-b$ に置き換えても補助重みは上がらない。
+従って $\Pi(X,T+P(X))^M$ による整除性から $D\ge12M$ である。
+
+一方、$C$ を $X,\xi,P'$ の有理函数として重み $1,-\delta,-\phi$ を付け、
+最大重みを $W$ とする。次の下界を示す。
+\begin{equation}\label{eq:line-diagonal-four-width}
+       W\ge (1-\theta)D,\qquad
+       \theta=\max(9\delta/20,\phi/9).
+\end{equation}
+実際、$P_2$ の式を解くと
+\[
+        \mu=\frac{P'+\lambda \xi^2+X^{-1}J_1(X^{-1},\xi)}
+                    {1-\kappa\xi+X^{-1}J_2(X^{-1})}
+\]
+と多項式 $J_1,J_2$ で書ける。分母の最大重みの部分は一である。
+従って $C$ は $X^D$ に $X^{-1},\xi,P'$ の形式冪級数を掛けたものであり、
+各変数の重みが負なので最大重みの部分は有限和である。
+分母を払ってもこの計算で得た最高部は変わらない。
+
+$C$ の補助重み $D$ の部分を $X^D F_0(\xi,\mu)$ とする。
+$F_0$ の重み $(4,5)$ は $D$ 以下である。
+$f_0=(1-\kappa\xi)\mu-\lambda\xi^2$ と置き
+$F_0=f_0^r F_1$、$f_0\nmid F_1$ と書くと、$F_1$ の重みは $D'=D-9r$ 以下となる。
+上の形式冪級数で $X^{-1}$ の零次の部分は
+\[
+                (P')^r F_1\left(\xi,\frac{P'+\lambda\xi^2}{1-\kappa\xi}\right)
+\]
+である。その $(P')^r$ の係数は非零である。実際、$f_0$ は
+$\mu$ の原始一次式だからである。これに $(1-\kappa\xi)^{\lfloor D'/5\rfloor}$
+を掛ければ次数 $9D'/20$ 以下の多項式となる。
+各項 $\xi^i\mu^j$ の代入後の次数が $i+j+\lfloor D'/5\rfloor$ 以下で、
+$4i+5j\le D'$ だからである。よって原点での零の位数も $9D'/20$ 以下で、
+\[
+         W\ge D-r\phi-9\delta(D-9r)/20\ge(1-\theta)D
+\]
+が従う。
+
+\smallskip\noindent\textbf{関係式の幅。}
+$\theta<5/9$ だから $W>(5-\delta)M=\nu(C)/x$ となる。
+従って $C$ の最高部は初項で消える。$X_*,\xi_*$ は独立だから、
+$\C[X^{\pm1},\xi,P']$ での関係イデアルは $P'$ を含む既約斉次式 $F$ で生成される。
+最高部の $F$ に沿う重複度を $K$ とすると、
+三つの Euler 導分による重複度の評価は
+\[
+             W-(5-\delta)M\le(S-1/x)K<SK
+\]
+を与える。負の重みでもこの比較は同じである。
+実際、$C$ の表示の分母の最高部が一であり、Euler 導分は各単項式に
+その指数を掛ける。最高部が $K$ 回の微分で初項上非零になるように選べばよい。
+
+$F$ の各項 $X^i\xi^a(P')^b$ に対し
+\[
+    (a\delta+b\phi)K\le D-W\le\frac{\theta W}{1-\theta}.
+\]
+実際、$C$ の最高部の各項の $X$ 指数は $D$ 以下であり、
+$\xi,P'$ に関する重み $\delta,\phi$ の最大値は積について加法的で、
+この Laurent 環で非負である。上の評価と $12M\le W/(1-\theta)$ を合わせると
+\[
+          a\delta+b\phi<
+          \frac{\theta(5-\phi)}{1-\theta-(5-\delta)/12}.
+\]
+$P'$ を含む項があるので、$\theta=\phi/9$ の場合には
+$9(1-(5-\delta)/12)<5$ を要し、矛盾する。
+従って $\theta=9\delta/20$ である。この場合
+\[
+          a+b\phi/\delta
+          <\frac{(9/20)(5-3\delta)}{7/12-11\delta/30}<4 ,
+\]
+最後は $\delta<1/5$ による。従って $P'$ を含む項は $X^i P'$ のみで、
+他の項は $\xi$ の次数が三以下である。
+しかし $3\delta<\phi\le81\delta/20<1$ だから、
+$X^iP'$ と $X^{i'}\xi^a$ の重みが等しいために必要な
+$i-i'=\phi-a\delta$ は整数にならない。これで矛盾を得た。
+\end{proof}

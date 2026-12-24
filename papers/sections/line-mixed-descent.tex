@@ -1,0 +1,233 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{平面座標の反復交換と異なる核の排除}
+\label{subsec:line-mixed-descent}
+
+定理\ref{th:line-mixed-small}で補正後の次数が $r$ の真の約数になる。
+補正された函数と $c/d$ を入れ替えて同じ議論を繰り返すには、
+各段階で次数環を取り直す必要がある。ここでは $c/d$ を
+$a/b$ に置き換えるときの誤差を評価し、分母を $d,b$ に配ることで
+必要な全ての単項式を持ち上げる。
+
+\begin{theorem}\label{th:line-mixed-descent}
+両模型で定理\ref{th:line-mixed-two}の第一の場合は起きない。
+従って同定理の仮定の下で最高導分の核が二つ以上あれば、
+$n=l$ かつ $B\sim C$ であり、四初項は同定理の第二の形に限られる。
+\end{theorem}
+\begin{proof}
+反対に第一の場合を仮定し、
+\[
+ U_{-1}=b,\quad U_0=c/d,\quad
+ n_{-1}=1,\quad r_{-1}=n,\quad k_0=i,\quad n_0=i,\quad r_0=r
+\]
+から始める。$n_j=k_j n_{j-1}$、$r_j=n/n_j$ とし、
+各段階で次を仮定する。
+\[
+ \begin{gathered}
+ k_j\ge2,\quad r_j\in\Z,\quad r_j>(n_j-1)q,\qquad
+ (U_j)_*\sim t^{r_j},\\
+ U_{j-1}=W_j(d,U_j)+U_{j+1},\qquad
+ \mathrm{in}_{q,r_j} W_j=\lambda_j U_j^{k_j}.
+ \end{gathered}
+\]
+第二行はその段での選択を表す。
+$\lambda_j\ne0$ は初項を消すように決め、
+多項式 $W_j$ の残りの項は
+$\gamma=\nu(U_{j+1})<r_{j-1}$ を最小にするように選ぶ。
+実際、$d,U_j,U_{j+1}$ は $d$ を可逆にした環の座標で、
+体積形式はその三微分の外積の定数倍である。従って
+\begin{equation}\label{eq:line-mixed-volume}
+                    1\le q+r_j+\gamma .
+\end{equation}
+ゆえに最小値は存在する。$j=0$ は定理\ref{th:line-mixed-small}の設定である。
+以下では $j$ に至るまでに $W_h$（$h<j$）は選定済みとする。
+
+\smallskip\noindent\textbf{指数の表示。}
+$d,U_j,U_{j+1}$ の Laurent 表示で重み $(q,r_j,\gamma)$ を使う。
+$b$ と $U_h$（$0\le h\le j$）の形式的な最高部はそれぞれ
+$U_j^{n_j}$ と $U_j^{n_j/n_h}$ の定数倍である。
+整数 $B'\ge0$ を一意に
+\[
+ B'=Hn_j+\sum_{h=0}^j e_h n_j/n_h,\qquad 0\le e_h<k_h
+\]
+と書き、$\rho_j(B')=\sum_{h=0}^j e_h n_{h-1}$ とする。
+$H=\lfloor B'/n_j\rfloor$、$0\le\rho_j(B')\le n_j-1$ である。
+この重みでの次数環は
+\begin{equation}\label{eq:line-mixed-digits}
+ d^\alpha U_j^{B'}U_{j+1}^p,\qquad
+ \alpha,B',p\ge0,\qquad \alpha+H\ge\rho_j(B')+n_jp
+\end{equation}
+の張る空間であることを帰納的に示す。
+
+\smallskip\noindent\textbf{分母の分配。}
+式\eqref{eq:line-mixed-digits}の単項式を持ち上げるには
+\[
+          d^\alpha b^H\prod_{h=0}^j U_h^{e_h}\cdot U_{j+1}^p
+\]
+を考える。各 $U_h$ は分母として $d^{n_{h-1}}$ を使える。
+さらにこの $n_{h-1}$ 個の $d$ のうち任意の個数を $b$ に替えても、
+最高部を保った有理函数が取れる。詳しくは $0\le v\le n_{h-1}$ に対し、
+$b^v d^{n_{h-1}-v}$ を掛けると正則になり、$U_h$ との差の重みが
+$-q-r_{h-1}$ 以下の有理函数がある。
+ここで重みは分数体に延長しておく。
+
+実際、$U_0$ には $c/d$ と $a/b$ が使え、差は $1/(bd)$ である。
+$U_{h+1}=U_{h-1}-W_h(d,U_h)$ では、$W_h$ の $U_h$ 次数が $k_h$ なので
+必要な分母は $n_h$ 個までである。
+各単項式ごとに、使う $U_h$ の各因子に $b,d$ の個数を割り当てる。
+分母の総数が $n_h$ に足りないときは余りを使わなくてよい。
+$U_{h-1}$ の項でも同様であり、$h=0$ の $b$ はもとから正則である。
+$W_h$ の各項の重みは $r_{h-1}$ 以下で、一つの $U_h$ の置換で
+$r_h+q+r_{h-1}$ 以上下がるので、差の重みは $-q-r_h$ 以下である。
+最後の $U_{j+1}$ でも式\eqref{eq:line-mixed-volume}により
+$-q-r_j<\gamma$ であり、最高部は保たれる。
+これで $\alpha+H$ 個の分母の枠に配って正則な持ち上げを得た。
+
+\smallskip\noindent\textbf{持ち上げが全空間を張ること。}
+$j=0$ では前定理の次数環の表示を使える。
+実際、$B'=Hi+e_0$ として $\alpha+H\ge e_0+ip$ は
+$d,dU_0,U_0^i,U_0^{i+1},d^{i-h}U_0^{ih}U_1$ による生成と同値である。
+一方向は各生成元が条件を満たし、繰り上がりで条件が弱くなることによる。
+逆は $e_0$ 個の $U_0$ に一個ずつ、$p$ 個の $U_1$ に $i$ 個ずつ、
+$d$ または $U_0^i$ を配ればよい。
+
+$j\ge1$ とし、同じ持ち上げを一段前の重み $(q,r_{j-1},r_j)$ で見る。
+$U_{j+1}$ の最高部は $U_{j-1}-\lambda_j U_j^{k_j}$ となる。
+分母の分配による誤差の評価もそのまま成立する。
+従って持ち上げの一段前の最高部は、$B'=k_j u+e_j$ として
+\[
+ d^\alpha U_{j-1}^{u}U_j^{e_j}
+           (U_{j-1}-\lambda_j U_j^{k_j})^p
+\]
+の定数倍である。$\alpha,e_j$ と $M=u+p$ を固定する。
+一段前の次数環内の単項式
+$d^\alpha U_{j-1}^{M-z}U_j^{e_j+k_jz}$、$0\le z\le M$ の条件は
+\[
+ \alpha+\left\lfloor\frac{M-z}{n_{j-1}}\right\rfloor
+       -\rho_{j-1}(M-z)\ \ge\ n_{j-1}(e_j+k_j z).
+\]
+$z$ を一増やすと左辺の増加は高々 $n_{j-1}-1$、右辺は $n_j$ 増える。
+従って許される $z$ は空集合または零からの連続区間である。
+$z=p$ のこの条件がちょうど式\eqref{eq:line-mixed-digits}であるから、
+上記の二項式の冪を展開するとこの区間上の可逆な三角行列を得る。
+ゆえに持ち上げの一段前の最高部は一段前の次数環の基底である。
+一段前の重みは正整数なので重みを下げる帰納法により持ち上げが全空間を張る。
+新しい最高単項式は互いに異なるので、式\eqref{eq:line-mixed-digits}が証明された。
+
+\smallskip\noindent\textbf{次の指数。}
+ここで $N=n_j,\ R=r_j,\ w=Nq+\gamma$ と置く。
+$d^N U_{j+1}$ は正則なので $w\ge0$ である。
+式\eqref{eq:line-mixed-digits}より全単項式で
+$\Delta=\alpha+B'/N-Np\ge0$ である。
+重みから $q\Delta$ を引くと $(R-q/N)B'+wp$ となる。
+また重み零の部分は定数か、$w=0$ のときの $\C[d^NU_{j+1}]$ である。
+$D,(U_j)_*$ は独立であるから、前定理と同じく
+三初項の関係イデアルは既約斉次式 $F$ で生成され、その各項は
+\[
+                (R-q/N)B'+wp < R-(N-1)q+w
+\]
+を満たす。ここで式\eqref{eq:line-mixed-volume}と同じ三変数で
+前定理の Euler 導分による重複度の評価を使った。
+従って $w>0$ となる。
+$\alpha=0,\ B'=N^2,\ p=1$ の持ち上げから
+$t^{RN^2}(U_{j+1})_*$ は $t,X$ の多項式であり、
+$(U_{j+1})_*\in\C[t^{\pm1},D]$ である。
+前定理の $V'_*$ に対する多項式の議論が
+$(i,r)$ を $(N,R)$ に替えて適用できる。
+$W_j$ の最小性により、$F$ は $U_j$ に関して一次で
+$k=\deg_{U_{j+1}}F\ge2$ となり、
+\[
+              (U_{j+1})_*=A_0(D)+A_1(D)t^{R/k},\qquad k\mid R,
+              \qquad kw<R-(N-1)q+w .
+\]
+
+\smallskip\noindent\textbf{体積を保つ線形導分。}
+前定理と同じ $\xi$ を使い、$s=n-q$ とする。
+今の重みで $\xi d$ の最高部は $U_j^N$ の定数倍、重みは $n=s+q$ である。
+さらに
+\[
+                      \mathrm{wt}(\xi U_j)<s+R
+\]
+が成立する。$j=0$ では前定理の $\xi U$ の式と $r<s$ から従う。
+次の段へ進むときのこの不等式も同時に証明する。
+
+体積形式はこの三座標の標準形式の定数倍で、$\xi$ は体積を保つ。
+従って
+\[
+ \partial_{U_{j+1}}(\xi U_{j+1})
+      =-\partial_d(\xi d)-\partial_{U_j}(\xi U_j)
+\]
+の重みは $s$ 未満となる。
+$\xi U_{j+1}$ は $d$ だけに負冪を許す多項式である。
+従って重み $s+\gamma$ 以上の項は $d,U_j$ だけの項である。
+その初項は独立で、$\xi$ の直線次数の増分は $s$ だから、
+$s+\gamma$ を超える項はなく、$E((U_{j+1})_*)$ は零または
+$\C[D^{\pm1},t^R]$ の元である。
+$E D=B\sim t^n,\ E t=0$ と $R\mid n$ より前定理と同様に
+$A_1$ は定数である。$A_0$ を $W_j$ に加えて
+$(U_{j+1})_*\sim t^{R/k}$ とすると $\gamma=R/k$ で、
+$E((U_{j+1})_*)=0$ となる。
+この選択に対して同じ発散の式を適用すれば
+$\mathrm{wt}(\xi U_{j+1})<s+\gamma$ である。
+次の段では $U_j=W_{j+1}(d,U_{j+1})+U_{j+2}$ の右辺の重みが
+$R$ のままなので、この狭義不等式は保たれる。
+
+以上により $k_{j+1}=k,\ n_{j+1}=kN,\ r_{j+1}=R/k$ と取れる。
+$w=Nq+R/k$ を $kw<R-(N-1)q+w$ に代入すると
+$r_{j+1}>(n_{j+1}-1)q$ となる。
+これで全ての帰納条件が維持されたが、正整数 $r_j$ が無限に真に減少することになり、
+矛盾である。
+\end{proof}
+
+\begin{theorem}\label{th:line-mixed-pairs}
+両模型で定理\ref{th:line-fixed-initial}の剪断後の四初項の超越次数が二とする。
+このとき全ての独立な $g,h\in V$ に対して、$\partial_{g,h}$ の最高導分の核は共通である。
+特に
+\[
+       \bigcup_{\dim\langle g,h\rangle=2}
+          \operatorname{gr}_\nu\C[g,h]\ \subset\ \C[t,X]
+\]
+となる同じ平面座標 $X$ がある。三次模型では定理\ref{th:line-all-cubic}の
+一方の表示がこれら全ての二元多項式環に同時に成り立つ。
+一般の線形導分でこの核と異なる核を与えるものがあれば、
+その $V$ 上の階数は四である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:line-mixed-plane}で $V$ に共通な $X$ を取る。
+仮定より少なくとも一つの一次形式の初項は $X$ に依存する。
+$X$ を動かす最高導分 $E$ があるとすれば、定理\ref{th:line-mixed-descent}により
+定理\ref{th:line-mixed-two}の第二の場合である。
+同定理の証明から、$E$ による軌道次数は $C$ で一、$D$ で二である。
+$b,c$ の定数倍を調整し、$B=\kappa C$ として $z=b-\kappa c$ と置く。
+$\nu(z)<n$ である。$E$ を与える線形導分を $\partial$ とすれば、
+増分は $m-n=n-q$ なので、$\partial c$ の $a$ 係数は非零、
+$\partial z,\partial d$ の $a$ 係数は零である。
+
+ここで $\partial$ の階数を二と仮定する。
+その核と $\langle c,d\rangle$ の交わりは零である。
+実際、$c,d$ の非零一次結合の初項は $C,D$ の一方の定数倍で、
+いずれも $E$ で消えない。従って核の基底を
+\[
+        g=a+\alpha c+\beta d,\qquad h=z+\lambda c+\mu d
+\]
+と取れる。$\partial h=0$ の $a$ 係数より $\lambda=0$ である。
+行列式の式は
+\[
+      (g-\alpha c-\beta d)d-(h-\mu d+\kappa c)c=1
+\]
+だから、$c$ に関して二次で最高係数は非零定数である。
+そこで任意の正則函数を
+\[
+       \sum_{i=0}^1\sum_{j\ge0} A_{ij}(g,h)c^i d^j
+\]
+と一意に書く。非零係数の初項は全て $E$ が殺すので、
+各項の初項の $E$ による軌道次数は $i+2j$ に等しい。
+これらは相異なるから、直線次数の最大の項の間に相殺はない。
+正則函数の直線次数は非負であり、$n,q>0$ だから、
+直線次数零の全ての元が $\C[g,h]$ に属することになる。
+これは補題\ref{lem:line-positive}に反する。
+
+線形導分は非退化二次形式の直交 Lie 代数に属するので階数は偶数である。
+一方 $\partial_{g,h}$ は $g,h$ を殺す非零元で、階数は二である。
+従ってその最高導分は $X$ を殺す。平面の表示で核は $\C[t,X]$ となり、
+これと次数環との交わりが全ての組で共通の核である。
+\end{proof}

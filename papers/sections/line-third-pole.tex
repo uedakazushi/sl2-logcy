@@ -206,20 +206,22 @@ $Q_*$ は $\C[t_*^{\pm1},R_*]$ 上整である。
 $r=3$ または $(v,J,r)=(3,3,5),(3,3,7)$ の場合だけである。
 \end{theorem}
 \begin{proof}
-前定理により $u=U=2,\ \alpha>q,\ J\ge2$ とする。
-$r=2p$ なら $i=0$ なので
+非整性を仮定すれば、前定理により $u=U=2,\ \alpha>q,\ J\ge2$ に限られ、
+$r=2p$ なら $i=0$ である。拡大次数も後で扱うため、以下の基底の計算はより一般に
 \[
-                Q=d^J\xi-\lambda R^p,\qquad pw=M+Jq>e .
+ Q=d^J\xi-\lambda R^p,\qquad pw=M+Jq>e,\qquad J\ge1
 \]
-ここで $R$ は $c$ に関してモニックな二次式で $(c,d)^2$ に属する。
+かつ $v\ge u+2$ または $U=u=2,\ \alpha>q$ の場合について行う。
+$g$ は停止段の最大公約数とする。
+後者で $v=3$ なら $R$ は $c$ に関してモニックな二次式で $(c,d)^2$ に属する。
 実際、$P_1=c^2-\kappa d^v$ に加える項は $c^i d^j$（$i=0,1$）で、
 重みは $w$ より大きい。$w>2q$ かつ $w=l+D>l$ だから $i+j\ge2$ である。
 
 $c,d$ の実次数と独立変数 $Q$ の重み $e$ から計算する最高部をバーで表す。
 $d$ を逆にすれば
 \[
-         \bar c=\gamma t^v,\qquad \bar d=t^2,\qquad
-         \bar\xi=\lambda R^p/t^{2J},\qquad \bar Q=Q .
+         \bar c=\gamma t^{l/g},\qquad \bar d=t^{q/g},\qquad
+         \bar\xi=\lambda R^p/t^{Jq/g},\qquad \bar Q=Q .
 \]
 右辺では $t,R,Q$ は独立変数であり、$\bar R=R$ とした。
 このとき任意の正則函数の最高部は
@@ -229,14 +231,19 @@ $d$ を逆にすれば
 の線形結合となることを示す。特に $t$ の負冪は $\bar\xi$ の中だけに現れる。
 
 \smallskip\noindent\textbf{正則函数への持ち上げ。}
-まず $\xi^j R$（$0\le j\le2$）には正則な持ち上げがある。
+$v\ge u+2$ なら式\eqref{eq:line-tower-ring}の証明より、$P_h$ の一因子には
+$U_h$ 個まで、$R$ には $U$ 個まで $\xi$ を配って正則に持ち上げられる。
+その誤差は重みで $M+q+D$ 以上低い。実際、$D_h\ge D$ であり、
+独立変数を $\xi$ から $Q$ に替えても
+$\xi=d^{-J}(Q+\lambda R^p)$ の重みは $M$ なので各誤差項の重みは上がらない。
+$U=u=2,\ v=3,\ \alpha>q$ の場合も $\xi^j R$（$0\le j\le2$）には正則な持ち上げがある。
 すなわち $R$ の各項に $\xi$ の因子を配り、$d\xi=b$、$c\xi$ の代わりに
 $a_{\mathrm{mat}}=c\xi+1/d$ を使う。ここで $a_{\mathrm{mat}}$ は行列の左上成分である。
 誤差の重みは $jM+w$ より少なくとも $M+q+D$ だけ低い。
 実際、$c^2$ の一因子を取り替えた誤差の重みは
 $(j-1)M+l-q$ 以下であり、$c$ の一次の補正 $cd^i$ は $iq<l$ を満たす。
-従って積を取れば $\xi^j R^a$（$j\le2a$）にも同じ落差がある。
-また $0\le j\le\min(2p,J-1)$ なら
+従って、いずれの場合も積を取れば $\xi^j R^a$（$j\le Ua$）にも同じ落差がある。
+また $0\le j\le\min(pU,J-1)$ なら
 $d^{J-1-j}b^{j+1}$ から $\xi^j\lambda R^p$ の持ち上げを引くことで
 $\xi^j Q$ を持ち上げられる。実際、
 \[
@@ -245,52 +252,56 @@ $\xi^j Q$ を持ち上げられる。実際、
 であり、最後の不等式は $\partial_\xi Q=d^J$ の微分評価による。
 
 \smallskip\noindent\textbf{補助重みでの基底変換。}
-補助重み $(c,d,\xi)=(1,0,2p)$ を $d$ を逆にした環で使う。
+補助重み $(c,d,\xi)=(1,0,pU)$ を $d$ を逆にした環で使う。
 行列成分の最高部は $c,d,d\xi,c\xi$ である。
 $ad=1+bc$ を使って $ad$ を消去した標準単項式の最高部は相異なるから、
 補助重みの次数環は
 \[
                  d^s c^j\xi^i,\qquad i,j,s\ge0,\quad i\le s+j
 \]
-を基底とする。上の持ち上げではこの重みに関して $R$ は $c^2$、
-$Q$ は $d^J\xi-\lambda c^{2p}$ に移り、配った $\xi$ の冪もそのまま残る。
+を基底とする。上の持ち上げではこの重みに関して $R$ は $c^U$、
+$Q$ は $d^J\xi-\lambda c^{pU}$ に移り、配った $\xi$ の冪もそのまま残る。
 実際、$c\xi$ と $a_{\mathrm{mat}}$ の差の重みは零であり、
-$\lambda c^{2p}$ と $d^J\xi$ は同じ重みで独立である。
+$\lambda c^{pU}$ と $d^J\xi$ は同じ重みで独立である。
 
-$j=2p h+2a+\epsilon$（$0\le a<p,\ \epsilon=0,1$）と書き、
+$j=pU h+Ua+\epsilon$（$0\le a<p,\ 0\le\epsilon<U$）と書き、
 $a,\epsilon$ と $A_0=s+Jh$、$B_0=i+h$ を固定する。$h$ の範囲は
 \[
         h\ge0,\quad Jh\le A_0,\quad h\le B_0,\qquad
-        B_0\le A_0+2a+\epsilon+(2p+1-J)h
+        B_0\le A_0+Ua+\epsilon+(pU+1-J)h
 \]
 で定まる整数の区間 $[h_0,h_1]$ である。
-$X=\lambda c^{2p}/(d^J\xi)$ とすると対応する単項式は
-$d^{A_0}c^{2a+\epsilon}\xi^{B_0}$ に $X^h$ を掛けたものの定数倍である。
+$X=\lambda c^{pU}/(d^J\xi)$ とすると対応する単項式は
+$d^{A_0}c^{Ua+\epsilon}\xi^{B_0}$ に $X^h$ を掛けたものの定数倍である。
 この区間の基底を $X^{h_0}(1-X)^k$（$0\le k\le h_1-h_0$）に取り替える。
+ここで $C_\epsilon$ を $d$ を含まない $c$ 次数 $\epsilon$ の平面の標準単項式、
+$V_\epsilon=\nu(C_\epsilon)$ と置く。その補助重みでの最高部は $c^\epsilon$ である。
+実際、各段の補正単項式の $c$ 次数はモニックな項の次数より低く、
+$\xi$ の分配で生じる誤差も補助重みを下げる。
 従って正則な持ち上げに使う積は、定数倍を除き
 \[
-        d^{A_0-J(h_0+k)}c^\epsilon R^{a+p h_0}
+        d^{A_0-J(h_0+k)}C_\epsilon R^{a+p h_0}
                     \xi^{B_0-h_0-k}Q^k
 \]
-である。実際、$\xi$ を $d,c,R,Q$ の一因子にそれぞれ
-$1,1,2,\min(2p,J-1)$ 個まで配れる。
+である。実際、$\xi$ を $d,C_\epsilon,R,Q$ の一因子にそれぞれ
+$1,\epsilon,U,\min(pU,J-1)$ 個まで配れる。
 必要な不等式は
 \[
- B_0\le A_0+2a+\epsilon+(2p+1-J)h_0+
-                                     \min(0,2p+1-J)k
+ B_0\le A_0+Ua+\epsilon+(pU+1-J)h_0+
+                                     \min(0,pU+1-J)k
 \]
 であり、$h_0$ と $h_0+k$ の両方が区間に属することから従う。
 
 これらの持ち上げは補助重みについて最高部が基底なので、
 非負整数の補助重みを下げて全ての正則函数を表示できる。
 一方、もとの重みで各持ち上げの最高部を取れば、
-$R^{p h_0}=\lambda^{-h_0}t^{2Jh_0}\bar\xi^{h_0}$ により
+$R^{p h_0}=\lambda^{-h_0}t^{Jqh_0/g}\bar\xi^{h_0}$ により
 \[
-           t^{2(A_0-Jk)+v\epsilon}\bar\xi^{B_0-k} R^a Q^k
+           t^{((A_0-Jk)q+V_\epsilon)/g}\bar\xi^{B_0-k} R^a Q^k
 \]
 の定数倍となる。これらは相異なる。実際、$\bar\xi$ を戻しても
 $R$ 指数を $p$ で割った商と余りから $B_0-k,a$ が分かり、
-$v$ が奇数なので $t$ 指数の偶奇から $\epsilon$ が分かる。
+$V_\epsilon$ が法 $q$ で相異なるので、$t$ 指数から $\epsilon,A_0$ が復元できる。
 これで式\eqref{eq:third-pole-even}が従う。
 
 \smallskip\noindent\textbf{分母との比較。}

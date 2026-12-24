@@ -597,9 +597,9 @@ $R$ の純冪が非対角成分の初項に比例すれば、負冪の係数の�
 対角成分の場合にも同じ方法で、極の先頭係数が共通のグラフに沿って
 消えるという条件が従う（定理\ref{th:line-next-diagonal-pole}）。
 この対角成分の場合、一次式の基底を簡約し、有限点での消滅位数を使うと、
-$X_* T_*\sim v_*$ では $(h,N)$ が $(2,3),(2,4),(3,3),(4,3)$ に限られる。
+$X_* T_*\sim v_*$ では $(h,N)$ が $(2,3),(2,4),(3,3)$ に限られる。
 さらに二つの補正の初項を決定できる
-（定理\ref{th:line-diagonal-reduction}から定理\ref{th:line-diagonal-inverse}）。
+（定理\ref{th:line-diagonal-reduction}から定理\ref{th:line-diagonal-four}）。
 第三型の $v\ge u+2$ ではさらに、$c,d$ の関係式 $R$ を反復して取り替えられる。
 定理\ref{th:line-next-tower}では各段で二つの特異な面を使い、
 $\nu(R)-\nu(\partial_cR)$ の下界二と真の減少から、高々 $l-2$ 段で
@@ -612,14 +612,19 @@ $v=u+1$ では一方の面が正則になり得る。
 四初項の超越次数が二なら、分母を払って得た $b$ の一次式の初項は
 なお二変数の体上代数的である。最大の極の係数から拡大次数と分母を評価する
 （定理\ref{th:line-next-after}、系\ref{cor:line-next-integral}）。
-この最初の一次式では、最大の極での次数を両端から評価し、
-偶数次数のときに正則函数の基底を取り替えると、$t_*$ を逆にした環上の整性が
-$U=u=2,\ \alpha>q$ の一部を除き従う（定理\ref{th:line-third-pole}、
-\ref{th:line-third-even}）。また三型を通じ、線形導分の最高導分に異なる核が
-現れる可能性は超越次数二では第二型の二つの場合に限られる
-（定理\ref{th:line-mixed-two}）。
-さらに系\ref{cor:line-next-after-steps}で $b$ に関する一次式を補正する
-二つ目の有限降下を与える。
+この最初の一次式の初項は、全ての指数で $\C[t_*^{\pm1},R_*]$ 上整である。
+証明には最大の極の両端の評価、正則函数の基底変換、
+二つの点での重み付き消滅位数を使う（定理\ref{th:line-third-pole}から
+定理\ref{th:line-third-odd}）。平面の最後の多項式の純冪を使うときは
+拡大次数と係数の次数を同時に評価できる（定理\ref{th:line-third-degree}）。
+系\ref{cor:line-next-after-steps}は一次式を取り替える有限降下を与える。
+一般の取り替えの後に同じ整性が続くかは未解決である。
+
+三型に共通する制約として、正規化した座標で四初項の超越次数が二なら、
+どの独立な二つの一次形式で生成した環でも、全ての初項が同じ最高導分の核に入る
+（定理\ref{th:line-mixed-pairs}）。二つの異なる核を仮定すると、
+行列式から第二型の二つの場合が残る。一方を平面座標の反復交換で、
+他方を一次形式の核と二次式による除法で処理する。
 三次模型の有限自由射では、二つの軸でのノルムを計算すると一方で巻き数の絶対値が一となる。
 最大次数三十の配置では、重み $(5,3,4)$ の射影平面上の節曲線に続いて、
 斉次局所冪零導分の不変曲線の滑らかさと、重みを変えたときに現れる
@@ -1093,8 +1098,12 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/line-next-power}
 \input{sections/line-cusp-next}
 \input{sections/line-diagonal}
+\input{sections/line-diagonal-four}
 \input{sections/line-third-pole}
+\input{sections/line-third-odd}
 \input{sections/line-mixed}
+\input{sections/line-mixed-small}
+\input{sections/line-mixed-descent}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}
