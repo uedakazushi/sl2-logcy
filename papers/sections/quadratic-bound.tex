@@ -31,38 +31,36 @@ $C$ の重根に $K$ の根がなければ命題\ref{prop:orbit-aR}に反する�
 $3l\le 2(l+q)$ を得る。
 \end{proof}
 
-\begin{corollary}\label{cor:orbit-two-dimension}
-同じ仮定で、簡約後の行の極の位数を $l\ge q$ とすると
-\[
- \dim_\C (R\cap\ker\delta^3)/\C
- \ \le\
- \begin{cases}
-     0 & l>2q,\\
-     2 & q<l\le2q,\\
-     5 & l=q .
- \end{cases}
-\]
-列についても同様である。
-\end{corollary}
-\begin{proof}
-定理\ref{th:orbit-linear}より商の非零元は二次である。
-任意の有限次元部分空間で代表元を線形に選ぶと、$F$ は一次、$H$ は二次の斉次式である。
-$l>q$ なら $4l,3l+q>2(l+q)$ なので、補題\ref{lem:orbit-weight-two}から
-$c$ の三次以上の項は定数係数の $c^3$ しかない。
-前定理により $[c^3]F,[c^3]H$ は射影空間に共通零点を持たず、次元の上界を得る。
-$l>2q$ の場合は前定理そのものである。
 
-$l=q$ なら $F,H$ は全次数四以下である。六次元の部分空間があると仮定し、
-$F_i,H_i$ を全次数 $i$ の部分とする。方向 $v\in\mathbb P^1$ に対して
+\input{sections/quadratic-plane}
+\input{sections/quadratic-low}
+
+\subsection{軌道上二次の函数の一意性}
+\begin{theorem}\label{cor:orbit-two-dimension}
+定理\ref{th:orbit-linear}の仮定の下で行を簡約し、$l\ge q$ とする。このとき
 \[
-  \partial_c F_4(v),\quad\partial_D F_4(v),\quad F_3(v),
-  \qquad\partial_c H_4(v),\quad\partial_D H_4(v),\quad H_3(v)
+                \dim_\C (R\cap\ker\delta^3)/\C\le1 .
 \]
-はこの部分空間上の三つの一次式と三つの二次式である。
-その多変数終結式は $v$ の正次数の斉次式または恒等的に零である。
-実際、各式の係数は $v$ の三次式であり、終結式は各係数群について正次数の斉次式である。
-従ってある方向で六式は射影的な共通零点を持つ。
-この方向を $c$ 軸とする行列式一の列操作を施すと、
-Euler の等式と横方向の微分から両四次部の $c^4,c^3D$ の係数が消え、
-三次部の $c^3$ の係数も消える。全次数四以下だから前定理の両条件が成り立ち、矛盾する。
+非零なら $q<l\le2q$ であり、$l=2q$ なら $(l,q)=(2,1)$ である。
+また非定数の元について $H+2\xi F$ は一般の $\xi$ で $c$ の三次式となり、
+$c^3$ の係数は $D$ に依存しない。列についても同様である。
+\end{theorem}
+\begin{proof}
+定理\ref{th:orbit-linear}から商の非零元は二次である。
+極の条件は定理\ref{th:orbit-two-bound}、補題\ref{lem:orbit-equal-one}、
+命題\ref{prop:orbit-equal-end}による。
+$l>q$ なら $4l,3l+q>2(l+q)$ なので、補題\ref{lem:orbit-weight-two}から
+$c$ の三次以上の項は定数係数の $c^3$ しかない。定理\ref{th:orbit-two-bound}により
+$[c^3]F,[c^3]H$ は同時には消えない。
+
+商の中で二次元の部分空間があるとし、代表元を線形に選ぶ。
+ここで $[c^3]F$ が恒等的に零なら、二変数斉次二次式 $[c^3]H$ に射影零点があり矛盾する。
+従って基底 $g_1,g_2$ を $[c^3]F_1\ne0$、$[c^3]F_2=0$ と取れる。
+$h_i=\delta g_i$、$H_{12}=h_1h_2-F_1g_2-F_2g_1$ と置くと、
+偏極により $H_{12}$ も $c$ について三次以下である。
+ところが行の多項式の恒等式
+\[
+           (F_1h_2-F_2h_1)^2=F_1^2H_2-2F_1F_2H_{12}+F_2^2H_1
+\]
+の右辺は第一項だけが $c$ について九次である。平方の次数は偶数だから矛盾する。
 \end{proof}

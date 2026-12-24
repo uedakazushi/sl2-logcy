@@ -17,6 +17,7 @@
 11. Surface changes, descent inequalities and the boundary pole.
 12. Orbit-linear slopes, interpolation at zero, split centers and the last change.
 13. Orbit quadratics, the two matrix identities, equality and split centers.
+14. Equal row weights, five leading relations and the polarized discriminant.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -773,7 +774,50 @@ def check_orbit_quadratics():
           " split centers ell=4..80, pole bound L=3..200")
 
 
+def check_equal_orbit():
+    # Highest terms of the five relations, in graded reverse lexicographic order.
+    r, v, w, y, z0, D, lam, mu = symbols("r v w y z0 D lam mu")
+    U = v-lam*w+mu*r
+    f1, f2 = r**2-D*U, r*v-D*y
+    f3, f4, f5 = v**2-r*y+lam*D*z0+mu*D*y, v*w+D*z0, w*y+r*z0
+    for f, lm in zip([f1,f2,f3,f4,f5], [r**2,r*v,v**2,v*w,w*y]):
+        p0 = Poly(f,r,v,w,y,z0,D)
+        assert p0.LM(order='grevlex').as_expr() == lm
+    assert expand(v*f1-r*f2-D*(-f3+lam*f4-mu*f2)) == 0
+    assert expand(v*f2-r*f3-y*f1+lam*D*f5) == 0
+    assert expand(w*f2-r*f4+D*f5) == 0
+    assert expand(w*f3-v*f4+r*f5-z0*f1-mu*D*f5) == 0
+    assert expand(y*f4-v*f5+z0*f2) == 0
+    # Exact changes of coordinates in the cubic exclusion.
+    j, j2, j1, j0, p0, b0 = symbols("j j2 j1 j0 p0 b0")
+    for J in (j*r**2+j1*r+j0, j*r**3+j2*r**2+j1*r+j0):
+        U = -(b0+J)/p0
+        W = D*U-r**2
+        a0 = (1+r*b0)/D
+        if J.has(j2):
+            Y = a0+j*D*U**2-2*j*U*W+j2*r*U+j1*U
+            assert cancel(D*Y-1+p0*U*r+j*W**2-j2*r*W-j1*W+j0*r) == 0
+        else:
+            eta = -1/p0
+            Y = -(a0+(j*r+j1)*U)/p0+j1*U/p0
+            T = U-j*W/p0+j1*r/p0+j0/p0
+            Z = r*Y-U*T
+            assert cancel(D*Y-r*T-eta) == 0
+            assert cancel(D*Z-eta*r+W*T) == 0
+            assert cancel(r*Z-eta*U+W*Y) == 0
+    a0,e0 = symbols("a0 e0")
+    lead = (2*a0**2/e0-a0**2/(2*e0))**2-2*e0*a0*(a0/e0)**3
+    assert cancel(lead-a0**4/(4*e0**2)) == 0
+    p1,p2,h1,h2,g1,g2 = symbols("p1 p2 h1 h2 g1 g2")
+    H1,H2 = h1**2-2*p1*g1,h2**2-2*p2*g2
+    H12 = h1*h2-p1*g2-p2*g1
+    assert expand((p1*h2-p2*h1)**2-p1**2*H2+2*p1*p2*H12-p2**2*H1) == 0
+    print("equal row poles: leading terms, five S-polynomial identities,"
+          " cubic coordinates, quartic branch, polarization")
+
+
 if __name__ == "__main__":
+    check_equal_orbit()
     check_orbit_quadratics()
     check_orbit_linear()
     check_row_surfaces()

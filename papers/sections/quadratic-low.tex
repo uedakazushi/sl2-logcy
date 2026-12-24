@@ -1,0 +1,225 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{等しい極で残る三次式と二次式}
+以下 $l=q=1$ とする。$d(a)=d(b)\ge1$ は行列式から従う。
+実際にはどの行列座標でもこの条件の下で $d(b)\ge2$ である
+（系\ref{cor:marked-quadric-pole}、命題\ref{prop:cubic-constraints}）。
+まず付値に関して小さい生成元をとり、最高部の相殺に必要な重複度を評価する。
+\begin{lemma}\label{lem:orbit-cubic-jtwo}
+$l=q=1$ とする。$g\in R$ が軌道上二次であり
+\[
+   2g=(D+\alpha)b^2+2aE+2bG+Q_0,\qquad
+   E=ec+e_0,\quad G=G_0(c)+D J(c),\quad Q_0\in\C[c,D]
+\]
+と書けるとする。$J=jc^2+j_1 c+j_0$、$G'=G_0-\alpha J=pc^2+\gamma c+\gamma_0$ とし、
+$ejp\ne0$、$p=-\alpha j$、$p^2+2ej=0$ とする。
+このとき $b'=b+J$、$w=Db'+pc^2$ に対し $d(w)\le1$ となることはない。
+\end{lemma}
+\begin{proof}
+$d(w)\le1$ と仮定する。$h=\delta g$、$F=\delta^2g=D^2(D+\alpha)$、
+$H=h^2-2Fg$ と書く。
+$d(b')=1$ であり、その初項は $-pc^2/D$ の初項に等しい。
+また $\delta w=D^2$ だから定理\ref{th:orbit-linear}より $d(w)=1$ である。
+\[
+       h=Dw+\alpha Db'+cE+D(\gamma c+\gamma_0)
+\]
+なので、次数二の部分を初項環で取ると
+\[
+      h_*=D_*w_*+(e-\alpha p)c_*^2+\gamma c_*D_*,
+                  \qquad h_*^2=H_4(c_*,D_*)
+\]
+となる。ここで $c_*,D_*,w_*$ は各函数の初項、$H_4$ は $H$ の四次部である。
+もし $w_*\in\C(c_*,D_*)$ なら、$h_*$ は多項式環の整閉性から
+$c_*,D_*$ の二次形式または零である。
+従って $w_*$ は $c_*,D_*,c_*^2/D_*$ の定数係数の一次結合になる。
+$w$ から対応する $c,D,b'$ の一次結合を引けば
+$d$ が非正で $\delta$ に関して一次の函数となり、定理\ref{th:orbit-linear}に反する。
+従って $w_*$ は $\C(c_*,D_*)$ 上ちょうど二次である。
+
+\smallskip\noindent\textbf{六つの生成元。}
+次の函数と定数を取る。
+\[
+ \begin{gathered}
+ U=-b'/p,\quad W=-w/p,\quad
+ \lambda=-j/p,\quad \mu=-j_1/p,\quad \eta=-1/p,\\
+ Y=-\big(a+(jc+j_1)U\big)/p-\mu U,\qquad
+ T=U+\lambda W-\mu c+j_0/p,\qquad Z=cY-UT .
+ \end{gathered}
+\]
+$Da=1+bc$ より
+\[
+         DU=c^2+W,\quad DY=cT+\eta,\quad
+         DZ=\eta c-WT,\quad cZ=\eta U-WY .
+\]
+よって $c,D,U,W,Y,Z$ は全て $d$ が一以下で、$\C[G]$ を生成する。
+
+\smallskip\noindent\textbf{斉次関係。}
+この六つを形式変数として全次数を使い、$t=U+\lambda W-\mu c$ と置く。
+上の四式と $Z=cY-UT$ の最高部が生成するイデアルを $I$ とする。
+$U$ の代わりに $t$ を変数に取ると、次の五式が $I$ を生成する。
+\[
+ \begin{aligned}
+ f_1&=c^2-DU,& f_2&=ct-DY,&
+ f_3&=t^2-cY+\lambda DZ+\mu DY,\\
+ f_4&=tW+DZ,& f_5&=WY+cZ .
+ \end{aligned}
+\]
+実際、$U=t-\lambda W+\mu c$ として
+$t^2-cY+\lambda DZ+\mu DY=Ut-cY+\lambda f_4-\mu f_2$ である。
+変数の順を $c,t,W,Y,Z,D$ とする次数逆辞書式順序では
+各式の最初の単項式が先頭であり、これらは Gröbner 基底となる。
+実際、先頭単項式が互いに素でない組の $S$ 多項式は次の五つである。
+\[
+ \begin{aligned}
+  t f_1-c f_2&=D(-f_3+\lambda f_4-\mu f_2),\\
+  t f_2-c f_3&=Y f_1-\lambda D f_5,\\
+  W f_2-c f_4&=-D f_5,\\
+  W f_3-t f_4&=-c f_5+Z f_1+\mu D f_5,\\
+  Y f_4-t f_5&=-Z f_2 .
+ \end{aligned}
+\]
+各右辺の先頭単項式は対応する最小公倍式より小さいので判定法が使える。
+従って $D$ は剰余環で非零因子である。
+実際、標準単項式に $D$ を掛けても標準単項式になる。
+
+$D$ を可逆にすれば斉次関係は
+\[
+        U=c^2/D,\qquad Y=ct/D,\qquad Z=-Wt/D
+\]
+で尽くされる。従って $I$ はこの代入の核そのものである。
+また代入した各生成元の $W$ 次数は二以下である。
+
+\smallskip\noindent\textbf{最高部の重複度。}
+$f$ を六生成元の多項式で表し、その全次数 $M$ を最小にする。
+最高部は $I$ に属さない。属すれば五つの斉次関係を元の関係に戻して次数を下げられる。
+従って実際の関係で $U,Y,Z$ を $c,D^{\pm1},W$ で書くと、
+$f$ の最高部は先の斉次代入で得られる非零 Laurent 多項式 $P$ となる。
+その全次数は $M$、$W$ 次数は高々 $2M$ である。
+
+$d(f)=-1$ なので $P(c_*,D_*,W_*)=0$ である。
+$c_*,D_*$ は代数独立で $W_*$ はその上二次だから、
+この $W$ の根の重複度 $N$ は $2N\le2M$ を満たす。
+他方、$\delta W=-D^2/p$ なので $\delta^N f$ の
+全次数 $M+N$ の部分は $(-D^2/p)^N\partial_W^N P$ で初項の相殺はない。
+従って $k\le2$ より
+\[
+             M+N=d(\delta^N f)\le -1+2N
+\]
+となり、$N\le M$ に反する。
+\end{proof}
+
+\begin{proposition}\label{prop:orbit-cubic-end}
+$l=q$ では三次の $F_g$ は存在しない。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:orbit-equal-one}より $l=q=1$ である。
+命題\ref{prop:orbit-quartic-end}により最高次数は三なので、
+命題\ref{prop:orbit-quartic-bundle}から行列式一の列操作と定数倍で
+$F_g=D^2(D+\alpha)$ とできる。
+補題\ref{lem:orbit-quartic-constant}と同じく $aD=1+bc$ を使い、
+第一行に第二行の多項式倍を加えて
+\[
+ \begin{aligned}
+  2g&=(D+\alpha)b^2+2aE(c)+2bG(c,D)+Q_0(c,D),\qquad G=G_0(c)+D J(c),\\
+  h&=D(D+\alpha)b+cE+DG,\\
+  H&=(cE+DG)^2-2D(D+\alpha)E-D^2(D+\alpha)Q_0
+ \end{aligned}
+\]
+とする。ここで $G$ は $D(D+\alpha)$ で割った余りに取った。
+$H(c,0)=c^2 E^2$ なので $E=ec+e_0$ であり、
+$E=0$ は $D^2\mid H$ と定理\ref{th:orbit-two-bound}から除かれる。
+$[D]H=2cE G_0-2\alpha E$ より $\deg G_0\le2$、$e\ne0$ なら $\deg G_0\le1$ である。
+
+\smallskip\noindent\textbf{$\alpha\ne0$ の場合。}
+$H(c,-\alpha)$ が四次以下なので $G'=G_0-\alpha J$ は二次以下であり、
+$J$ も二次以下となる。$b'=b+J$ と置き、$p=[c^2]G'$ とすると
+\[
+            h=D(D+\alpha)b'+cE+DG'
+\]
+である。$d(h)\le2$ かつ $d(b')>0$ より $p\ne0$、
+$d(b')=1$、$d(Db'+pc^2)\le1$ である。
+$d(b)\ge2$ より $j=[c^2]J\ne0$ である。
+$2g$ を $b'$ で書き直すと
+\[
+              2g=(D+\alpha)(b')^2+2b'G'+2aE+\widetilde Q(c,D).
+\]
+$a=(1+c(b'-J))/D$ なので $\deg\widetilde Q\le3$ である。
+次数三で最初の三項の和は $-(p^2+2ej)c_*^4/D_*$ である。
+$c_*,D_*$ は独立だから $p^2+2ej=0$ となる。
+従って $e\ne0$、$\deg G_0\le1$、$p=-\alpha j$ となり、
+補題\ref{lem:orbit-cubic-jtwo}に反する。
+
+\smallskip\noindent\textbf{$\alpha=0$ の場合。}
+$[D^2]H=2cEJ+G_0^2-2E$ は二次以下である。
+$e\ne0$ なら $J$ は定数となり、$h$ の $D^2b$ の項が相殺できない。
+$e=0$ で $\deg G_0\le1$ なら $J$ は一次以下であり、やはり相殺できない。
+従って $E=e_0\ne0$、$G_0=pc^2+\gamma c+\gamma_0$、$p\ne0$ で、
+$J=jc^3+j_2 c^2+j_1c+j_0$、$j=-p^2/(2e_0)$ となる。
+
+今度は $b'=b+J,\ w=Db'+pc^2$ とすれば
+$h=Dw+e_0 c+D(\gamma c+\gamma_0)$ より $d(w)\le1$ となる。
+$d(w)=1$ は定理\ref{th:orbit-linear}による。
+$H_4(c,D)$ は $c^4$ の項を持たず $c^3D$ の係数は $2e_0p\ne0$ なので平方でない。
+従って $h_*^2=H_4(c_*,D_*)$ より $w_*$ は $\C(c_*,D_*)$ 上ちょうど二次である。
+
+$U=-b'/p,\ W=-w/p$ と置き、
+$Y=a+jDU^2-2jUW+j_2 cU+j_1 U$ とすると、
+\[
+           DU=c^2+W,\qquad
+           DY=1-pUc-jW^2+j_2 cW+j_1 W-j_0c .
+\]
+よって $c,D,U,W,Y$ は全て $d$ が一以下で、$\C[G]$ を生成する。
+形式的な全次数で二つの関係の最高部を取ると
+\[
+            DU=c^2,\qquad DY=-pUc-jW^2+j_2cW
+\]
+となる。この剰余環で $D$ は非零因子である。実際、$D$ と二つの式はこの順に
+正則列であり、$D=0$ では $c^2$ と $c$ で割れない式が残る。
+斉次正則列の順序を入れ替えればよい。
+従って最高部のイデアルは $D$ を可逆にして $U,Y$ を消去する代入の核そのものである。
+代入後の $W$ 次数は各生成元で二以下であり、$\delta W=-D^2/p$ である。
+補題\ref{lem:orbit-cubic-jtwo}の最後の重複度の比較により、
+最小全次数 $M$ の表示で $M+1\le N\le M$ となり矛盾する。
+\end{proof}
+
+\begin{proposition}\label{prop:orbit-equal-end}
+簡約した行で $l=q$ ならば $R\cap\ker\delta^3=\C$ である。
+\end{proposition}
+\begin{proof}
+定理\ref{th:orbit-linear}、補題\ref{lem:orbit-equal-one}、
+命題\ref{prop:orbit-quartic-end}と\ref{prop:orbit-cubic-end}から、
+$l=q=1$ で $F$ が斉次二次式の場合だけを考えればよい。
+相異なる二因子の場合は $F=2cD$ とできる。
+第一行への第二行の多項式倍の加算で $h-2bc$ から $cD$ の倍数を除くと、
+\[
+            g=ab+aE(c)+bG(D)+Q(c,D),
+                  \qquad h=1+2bc+cE(c)+DG(D)
+\]
+とできる。実際、$h-\delta(ab)$ は原点で消える行の多項式である。
+$D=0$ と $c=0$ で $H=h^2$ を制限するとそれぞれ
+$(-1+cE)^2$、$(1+DG)^2$ なので $E,G$ は一次以下である。
+これでは $d(h)\le2$ に反する。
+
+平方なら $F=D^2$ とし、同様に
+\[
+ \begin{aligned}
+  2g&=b^2+2aE(c)+2bG(c)+Q(c,D),\\
+  h&=Db+cE+DG,\qquad
+  H=(cE+DG)^2-2DE-D^2Q
+ \end{aligned}
+\]
+とできる。$E=0$ なら定理\ref{th:orbit-two-bound}に反する。
+$H(c,0)$ と $[D]H$ の次数から $\deg E\le1$、$\deg G\le2$ であり、
+$E$ が一次なら $G$ は一次以下となる。
+$d(h)\le2$ と $d(b)\ge2$ より $E$ は非零定数、$G$ は二次である。
+$U=b+G$ とすれば $d(U)=1$ である。
+$H_4$ の $c^4$ の係数は零で $c^3D$ の係数は $2E[c^2]G\ne0$ であるから、
+$h_*^2=H_4(c_*,D_*)$ より $U_*$ は $\C(c_*,D_*)$ 上二次である。
+
+$c,D,U,a$ に形式的な重み $1,1,1,2$ を付ける。
+$Da=1+cU-cG$ の最高部 $Da=-([c^2]G)c^3$ は既約な関係式である。
+従って $f$ の最小重み $M$ の表示の最高部に
+$a=-([c^2]G)c^3/D$ を代入した Laurent 多項式は零でなく、
+$U$ 次数は高々 $M$ である。$U_*$ での根の重複度 $N$ は $2N\le M$ を満たす。
+しかし $D$ を可逆にすれば $\delta=D\partial_U$ は形式的な重みを保ち、
+$N$ 回作用させれば相殺が消えるので $M=d(\delta^N f)\le-1+2N$ となる。これは矛盾である。
+\end{proof}
