@@ -1,0 +1,310 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{第三型の最大の極と平面の次数が三以下の場合}
+\label{subsec:line-third-pole}
+
+定理\ref{th:line-next-after}と同じく第三型の四初項の超越次数を二とする。
+平面の列の最終段で $R=P_s$、$t_*,R_*$ は代数独立であり、
+\[
+ U=\deg_c R,\quad w=\nu(R),\quad \tau=\nu(\partial_cR),\quad
+ \chi=\tau-q,\quad D=w-\tau,\quad \alpha=w/U,\quad \rho=\min(q,\alpha)
+\]
+と書く。$q=\nu(d)$、$l=\nu(c)$、$\xi=b/d$ である。
+$Q=d^J\xi-A(c,d)$、$J\ge1$、$A\in\C[c,d]$、$A(c,0)\ne0$ とし、
+\[
+ r=\deg_c A(c,0),\quad e=\nu(Q),\quad
+ L=e+\rho-Jq,\quad C=D+q-\rho-1,\quad
+ B=\chi+1,\quad \delta=r\alpha-Jq
+\]
+と置く。次の評価は $Q$ を補正した後にも使える。
+
+\begin{lemma}\label{lem:line-third-pole}
+$r\ge1$ とし、
+\[
+ \beta=\begin{cases}
+  \delta+\alpha & (J=1),\\
+  \delta+\min\{\alpha,e/(J-1),r\alpha/(J-1)\}&(J\ge2)
+ \end{cases}
+\]
+と置く。$\beta>0$ と仮定する。$Q_*$ は $\C(t_*,R_*)$ 上代数的であり、
+$\C[t_*^{\pm1},R_*]$ 上整でなければ
+\[
+          (B+Jq)\beta\le Jq(L+C),\qquad B\beta\le Jq C .
+\]
+特に $\delta>0$ で、かつ $L\ge0$ または $\delta\ge C$ ならば、非整性の必要条件は
+\begin{equation}\label{eq:third-pole-necessary}
+                   B(\delta+\rho)\le Jq C
+\end{equation}
+である。
+\end{lemma}
+\begin{proof}
+定理\ref{th:line-next-after}の証明のように
+$H\in\C[f,Y]\setminus\C[Q]$ を選び、$H$ の $\xi$ 次数を $N$、
+$c,d^{\pm1},Q$ 表示での $d$ の最大の極の位数を $m$（極がなければ零）とする。
+$H=\sum B_j(c,d)Q^j$ と書いて $W=\max_j(\nu(B_j)+je)$ と置く。
+まず
+\begin{equation}\label{eq:third-pole-beta}
+                         W\ge\beta m/J
+\end{equation}
+を示す。$m=0$ なら明らかで、以下 $m>0$ とする。
+$J=1$ なら $d^{-m}$ の係数は $(cQ+cA(c,0)+1)^m$ で割れ、
+その最低の $Q$ 冪の係数の $c$ 次数は $(r+1)m$ 以上である。
+$\nu(d^mB_j)\ge\alpha\deg_c(d^mB_j)$ を使えばよい。
+
+$J\ge2$ とする。$Z'=Q+A(c,0)$ と書くと $d^{-m}$ の係数の各項
+$c^v(Z')^h$ は
+\[
+                    h\ge m/J,\qquad v+(J-1)h\ge m
+\]
+を満たす。実際、標準単項式 $a^k b^j c^i$（$k>0$）および
+$b^j c^i d^\ell$（$\ell\ge0$）の極の指数は
+$Jk+(J-1)j$ および $(J-1)j-\ell$ で、係数は
+$c^{i+k}(Z')^{k+j}$ および $c^i(Z')^j$ である。
+最大の指数と $h$ から $k$ または $-\ell$ が復元でき、相殺はない。
+
+この係数に重み $(1,r)$ を付け、最高重みを $I$、そこでの
+$Z'$ 指数の両端を $h_0,h_1$ とする。$Z'$ を戻したとき重み $I$ の部分の
+最低の $Q$ 指数は $h_1-h_0$ 以下である。これは $c=1$ で
+$Z'$ の非零の値における根の重複度を見ればよい。
+$e'=\min(e,r\alpha)$ とすれば
+\[
+ \begin{aligned}
+ W+mq
+   &\ge \alpha I-(r\alpha-e')(h_1-h_0)\\
+   &\ge (r\alpha-e')m/J+e'h_1+
+                      \alpha\max\{0,m-(J-1)h_1\}.
+ \end{aligned}
+\]
+最後の式は $h_1=m/J$ または $m/(J-1)$ で最小値を取る。
+この二値を比較して式\eqref{eq:third-pole-beta}を得る。
+
+$m>0$ なら $\beta>0$ により $W>0$ である。
+$m=0$ でも $H\notin\C[Q]$ より少なくとも一つの係数 $B_j$ が
+$c,d$ の非定数多項式なので $W>0$ である。
+よって $\nu(H)=0$ と $t_*,R_*$ の独立性により $Q_*$ は代数的である。
+整でなければ最小多項式の分母を払った原始式の最高係数は
+$R_*$ について正次数である。$H$ の最高部での根 $Q_*$ の重複度を
+$K$ とすると、系\ref{cor:line-next-integral}の証明と同じく
+\[
+       (B+Jq)K\le mq,\qquad m\le JN,\qquad LN\le W\le(L+C)K .
+\]
+式\eqref{eq:third-pole-beta}と合わせると
+$(B+Jq)\beta\le Jq(L+C)$ および $BL\le JqC$ となり、
+これらから $B\beta\le Jq C$ を得る。
+$\delta\ge C$ なら第一の不等式と $B>0$ から $L>0$ である。
+$L\ge0$ なら $e\ge Jq-\rho\ge(J-1)\rho$ なので
+$\beta\ge\delta+\rho$ となり、式\eqref{eq:third-pole-necessary}が従う。
+\end{proof}
+
+\begin{theorem}\label{th:line-third-pole}
+$Q$ を定理\ref{th:line-next-after}の冒頭の式とする。
+$Q_*$ が $\C[t_*^{\pm1},R_*]$ 上整でないとすれば
+\[
+             U=u=2,\qquad \alpha>q,\qquad 2\le J\le v
+\]
+である。ここで $u,v$ は $c^u-\kappa d^v$ の指数である。
+さらに次の制約がある。
+\begin{enumerate}
+\item $v=3$ なら $J=2$ で $r\le4$、$J=3$ で $r\le7$。
+\item $v\ge5$ なら $r\le4$ であり、$r=4$ なら $J=v$。
+\item どちらの場合も $r=2$ なら $J=(v+1)/2$。
+\end{enumerate}
+従ってこれらの範囲の外では $L>C$ なら $Q_*$ 自身が
+$\C[t_*^{\pm1},R_*]$ に属する。
+\end{theorem}
+\begin{proof}
+系\ref{cor:line-next-integral}により $U=2,3$ だけを考えればよい。
+いずれも素数なので $u=U$、$\tau=(u-1)l$ である。
+定理\ref{th:line-next-after}の記号で
+$r=i+up$、$0\le i<u$、$p\ge1$ となり、
+$M=il+pw-Jq>\chi$、$(J-1)q<w$ である。
+\[
+ z=l/\alpha>1,\qquad y=q/\alpha=uz/v,\qquad X=Jy
+\]
+と置く。$J-1<u/y=v/z<v$ より $X\le uz$。
+以下、非整性を仮定する。
+$\alpha\ge q$、$\delta>0$、かつ $L\ge0$ または $\delta\ge C$ であれば、
+式\eqref{eq:third-pole-necessary}から
+\begin{equation}\label{eq:third-pole-num}
+       (r-X+y)((u-1)z-y)<X(u-(u-1)z)
+\end{equation}
+が必要である。実際、$B/\alpha>(u-1)z-y$、
+$C/\alpha<u-(u-1)z$ である。
+
+\smallskip\noindent\textbf{三次の場合。}
+$u=3$ では既知の範囲を除き $y\le1$ である。
+定理\ref{th:line-next-after}の評価より $\delta/\alpha>2-y\ge1>C/\alpha$。
+従って式\eqref{eq:third-pole-num}が必要である。
+左辺から右辺を引いた差を $\Delta$ とすれば、これは $X$ について減少する。
+$r\ge5$ なら $X\le3z$ より
+\[
+               \Delta\ge z+(5z-5)y-y^2>0 .
+\]
+$r=3$ なら $X<3-2z+y$ より $\Delta>12z-9-3y>0$。
+$r=4$ なら $X<3-z+y$ より $\Delta>11z-9+(z-4)y$ となる。
+$1<z<3/2$ であり、$v\ge5$ なら $y\le3z/5$ なのでこれも正である。
+$v=4$ なら $J<3/y-1/3<11/3$ より $X\le9z/4$ となり、
+$\Delta\ge z(21z-14)/8>0$。従って全て矛盾する。
+
+\smallskip\noindent\textbf{二次で $\alpha\le q$ の場合。}
+$u=2$ で $y\ge1$ なら、定理\ref{th:line-next-tower}の証明から
+$v=3$ であり、定理\ref{th:line-next-adjacent}より $y<2$ である。
+従って $3/2\le z<3$、$y=2z/3$、$J\le2$ となる。
+$J=1$ なら $\delta/\alpha=r-y>0$ で、補題\ref{lem:line-third-pole}の
+$\beta$ は $\delta+\rho$ に等しい。
+$J=2$ なら $r=2$ は $M=2\alpha-2q\le0$ で不可能である。
+$r\ge4$ または $r=3,\ z<9/5$ なら
+\[
+              \delta/\alpha=r-4z/3>1-z/3>C/\alpha
+\]
+となる。残る $r=3,\ z\ge9/5$ では
+$\partial_\xi Q=d^2$ と $\partial_\xi$ の増分の上界から
+\[
+             e\ge q+1-D=(5z/3-2)\alpha+1>\alpha .
+\]
+ここでは $\delta$ の符号を問わず
+$\beta=\delta+\alpha=(4-4z/3)\alpha>0$ である。
+従って $J=1,2$ の双方で $B(\delta+\rho)\le JqC$、すなわち
+\[
+                (r+1-X)z/3<X(1-z/3)
+\]
+を要する。すなわち $r+1<2J$ となり矛盾する。
+
+\smallskip\noindent\textbf{二次で $\alpha>q$ の場合。}
+$u=2$、$y<1$ とする。$J=1$ なら $\delta>0$ かつ
+$\beta=\delta+\alpha$ だから $B\beta\le qC$ より $(r+1-y)(z-y)<y(2-z)$ が必要である。
+しかし $r\ge2$、$y\le2z/3$ より両辺の差は
+\[
+              (3-2z/3)z/3-(2z/3)(2-z)=z(4z-3)/9
+\]
+以上となる。従って $J\ge2$ である。
+$r\ge4$ なら $X<2+y$ より $\delta/\alpha>1>C/\alpha$ である。
+式\eqref{eq:third-pole-num}から
+\[
+            r<\frac{2J(2-y)}{v-2}-y
+              <\frac{4J(v-1)}{v(v-2)}-\frac2v .
+\]
+$v=3$ なら最後の上界は $(8J-2)/3$ である。
+$v\ge5$ なら $J\le v$ から上界は $4+4/(v-2)-2/v<5$、
+さらに $J\le v-1$ なら $4+(8-2v)/(v(v-2))<4$ 以下となる。
+
+最後に $r=2$ のとき $M>\chi$ より $X<2-z+y$、従って
+$J<1+v/2$ である。もし $J\le(v-1)/2$ なら $X<z$ なので
+$\delta/\alpha>2-z>C/\alpha$。式\eqref{eq:third-pole-num}を用いれば
+\[
+          J>\frac{(2+y)(v-2)}{2(2-y)}
+            >\frac v2-\frac1{v-1}\ge\frac{v-1}{2}
+\]
+となり矛盾する。$v$ は奇数だから結論を得る。
+整な場合の最後の主張には定理\ref{th:line-next-after}の拡大次数の評価と
+Laurent 多項式環の正規性を使う。
+\end{proof}
+
+\begin{theorem}\label{th:line-third-even}
+定理\ref{th:line-third-pole}の $Q$ について $r$ が偶数なら、
+$Q_*$ は $\C[t_*^{\pm1},R_*]$ 上整である。
+従って非整性が残るのは $u=U=2,\ \alpha>q,\ 2\le J\le v$ のうち、
+$r=3$ または $(v,J,r)=(3,3,5),(3,3,7)$ の場合だけである。
+\end{theorem}
+\begin{proof}
+前定理により $u=U=2,\ \alpha>q,\ J\ge2$ とする。
+$r=2p$ なら $i=0$ なので
+\[
+                Q=d^J\xi-\lambda R^p,\qquad pw=M+Jq>e .
+\]
+ここで $R$ は $c$ に関してモニックな二次式で $(c,d)^2$ に属する。
+実際、$P_1=c^2-\kappa d^v$ に加える項は $c^i d^j$（$i=0,1$）で、
+重みは $w$ より大きい。$w>2q$ かつ $w=l+D>l$ だから $i+j\ge2$ である。
+
+$c,d$ の実次数と独立変数 $Q$ の重み $e$ から計算する最高部をバーで表す。
+$d$ を逆にすれば
+\[
+         \bar c=\gamma t^v,\qquad \bar d=t^2,\qquad
+         \bar\xi=\lambda R^p/t^{2J},\qquad \bar Q=Q .
+\]
+右辺では $t,R,Q$ は独立変数であり、$\bar R=R$ とした。
+このとき任意の正則函数の最高部は
+\begin{equation}\label{eq:third-pole-even}
+           t^x\bar\xi^b R^a Q^k,\qquad x,b,k\ge0,\quad 0\le a<p
+\end{equation}
+の線形結合となることを示す。特に $t$ の負冪は $\bar\xi$ の中だけに現れる。
+
+\smallskip\noindent\textbf{正則函数への持ち上げ。}
+まず $\xi^j R$（$0\le j\le2$）には正則な持ち上げがある。
+すなわち $R$ の各項に $\xi$ の因子を配り、$d\xi=b$、$c\xi$ の代わりに
+$a_{\mathrm{mat}}=c\xi+1/d$ を使う。ここで $a_{\mathrm{mat}}$ は行列の左上成分である。
+誤差の重みは $jM+w$ より少なくとも $M+q+D$ だけ低い。
+実際、$c^2$ の一因子を取り替えた誤差の重みは
+$(j-1)M+l-q$ 以下であり、$c$ の一次の補正 $cd^i$ は $iq<l$ を満たす。
+従って積を取れば $\xi^j R^a$（$j\le2a$）にも同じ落差がある。
+また $0\le j\le\min(2p,J-1)$ なら
+$d^{J-1-j}b^{j+1}$ から $\xi^j\lambda R^p$ の持ち上げを引くことで
+$\xi^j Q$ を持ち上げられる。実際、
+\[
+                pw-(M+q+D)=(J-1)q-D<e
+\]
+であり、最後の不等式は $\partial_\xi Q=d^J$ の微分評価による。
+
+\smallskip\noindent\textbf{補助重みでの基底変換。}
+補助重み $(c,d,\xi)=(1,0,2p)$ を $d$ を逆にした環で使う。
+行列成分の最高部は $c,d,d\xi,c\xi$ である。
+$ad=1+bc$ を使って $ad$ を消去した標準単項式の最高部は相異なるから、
+補助重みの次数環は
+\[
+                 d^s c^j\xi^i,\qquad i,j,s\ge0,\quad i\le s+j
+\]
+を基底とする。上の持ち上げではこの重みに関して $R$ は $c^2$、
+$Q$ は $d^J\xi-\lambda c^{2p}$ に移り、配った $\xi$ の冪もそのまま残る。
+実際、$c\xi$ と $a_{\mathrm{mat}}$ の差の重みは零であり、
+$\lambda c^{2p}$ と $d^J\xi$ は同じ重みで独立である。
+
+$j=2p h+2a+\epsilon$（$0\le a<p,\ \epsilon=0,1$）と書き、
+$a,\epsilon$ と $A_0=s+Jh$、$B_0=i+h$ を固定する。$h$ の範囲は
+\[
+        h\ge0,\quad Jh\le A_0,\quad h\le B_0,\qquad
+        B_0\le A_0+2a+\epsilon+(2p+1-J)h
+\]
+で定まる整数の区間 $[h_0,h_1]$ である。
+$X=\lambda c^{2p}/(d^J\xi)$ とすると対応する単項式は
+$d^{A_0}c^{2a+\epsilon}\xi^{B_0}$ に $X^h$ を掛けたものの定数倍である。
+この区間の基底を $X^{h_0}(1-X)^k$（$0\le k\le h_1-h_0$）に取り替える。
+従って正則な持ち上げに使う積は、定数倍を除き
+\[
+        d^{A_0-J(h_0+k)}c^\epsilon R^{a+p h_0}
+                    \xi^{B_0-h_0-k}Q^k
+\]
+である。実際、$\xi$ を $d,c,R,Q$ の一因子にそれぞれ
+$1,1,2,\min(2p,J-1)$ 個まで配れる。
+必要な不等式は
+\[
+ B_0\le A_0+2a+\epsilon+(2p+1-J)h_0+
+                                     \min(0,2p+1-J)k
+\]
+であり、$h_0$ と $h_0+k$ の両方が区間に属することから従う。
+
+これらの持ち上げは補助重みについて最高部が基底なので、
+非負整数の補助重みを下げて全ての正則函数を表示できる。
+一方、もとの重みで各持ち上げの最高部を取れば、
+$R^{p h_0}=\lambda^{-h_0}t^{2Jh_0}\bar\xi^{h_0}$ により
+\[
+           t^{2(A_0-Jk)+v\epsilon}\bar\xi^{B_0-k} R^a Q^k
+\]
+の定数倍となる。これらは相異なる。実際、$\bar\xi$ を戻しても
+$R$ 指数を $p$ で割った商と余りから $B_0-k,a$ が分かり、
+$v$ が奇数なので $t$ 指数の偶奇から $\epsilon$ が分かる。
+これで式\eqref{eq:third-pole-even}が従う。
+
+\smallskip\noindent\textbf{分母との比較。}
+定理\ref{th:line-next-after}の証明の $H,W,K$ を使い、非整性を仮定する。
+$H$ の最高部で $Q$ の最大指数を $j$ とすると $j\ge K$ で、
+その係数の $R$ 次数は $K$ 以上である。
+従って式\eqref{eq:third-pole-even}に $pb+a\ge K$ かつ $k=j$ の項がある。
+$M=pw-Jq<pw$ なので
+\[
+      W\ge eK+M b+wa\ge(e+M/p)K .
+\]
+一方 $W\le(e+q+D-1-Jq)K$ であるが、
+\[
+         M/p-(q+D-1-Jq)=\chi+1+(1-1/p)Jq>0 .
+\]
+これは矛盾である。
+\end{proof}

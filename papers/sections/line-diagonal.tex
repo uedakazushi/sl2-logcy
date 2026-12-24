@@ -1,0 +1,411 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{対角成分の純冪と一次式の簡約}
+\label{subsec:line-diagonal}
+
+定理\ref{th:line-next-diagonal}の第二、第三の場合を同時に扱う。
+多項式環 $\C[X]$ 上の一次式を簡約し、$v=0$ への制限の最高係数と
+ある有限点での消滅位数を比較する。以下では $u,v$ の大小を問わず、
+初項の比較に現れる成分を $v$ と呼び直す。従って
+\[
+ \begin{gathered}
+ uv=\Pi(X,T+P(X)),\quad z=T+P(X),\quad X=R,\qquad
+ H=\deg P=h\ge2,\\
+ x=\nu(X),\qquad \epsilon=\nu(T)/x<H,\qquad
+ v_*\sim X_*^k T_*,\qquad V_0=\nu(v)/x=\epsilon+k .
+ \end{gathered}
+\]
+$k=1$ なら $H-1<\epsilon<H$、$k=2$ なら $N=3$、$H=2,3$、
+$\epsilon\ge 3H/2-2$ である。
+
+\begin{theorem}\label{th:line-diagonal-reduction}
+もとの四初項の超越次数が二とする。
+\[
+       e_0=\min_{a,b\in\C[X]} \nu(v-aT-b)/x
+\]
+とすると、$e_0>\epsilon$ である。特に $k=1$ の場合は
+\[
+ (H,N)\in\{(2,3),(2,4),(2,5),(3,3),(4,3)\}.
+\]
+さらに $k=1$ で最小値を与える $B=v-aT-b$ について
+必要なら $b$ を調整して、次のいずれかが成り立つ。
+\[
+   X_*^{H-1} B_*\sim T_*^2,\qquad
+   T_*B_*\sim X_*^4\quad(H=2,\ N=3,\ 3/2<\epsilon<2).
+\]
+\end{theorem}
+\begin{proof}
+初項の関係から $X_*,T_*$ は独立である。
+実際、$z_*\sim X_*^H$、$u_*v_*\sim z_*^N$ で、残る行列成分の
+初項は $z_*$ の冪の定数倍である。
+
+\smallskip\noindent\textbf{簡約と重複度。}
+$1,T,v$ の張る自由 $\C[X]$ 加群で、$1$ を保ったまま
+初項が $\C[X_*]$ 上一次独立な基底 $1,A,B$ を取る。
+実際、従属なら斉次な関係を取り、各係数は $X_*$ の単項式としてよい。
+現れる元のうち次数最大のもの（$1$ 以外）を、係数の最小の $X_*$ 冪を払って
+他の元の多項式倍で補正すれば、次数の和が下がる。各元は正則だからこれは有限回で止まる。
+まず $v$ の次数を $e_0x$ まで下げておく。$e_0\le\epsilon$ と仮定すれば
+\[
+          d=\nu(A)/x\le e=\nu(B)/x\le\epsilon,\qquad
+          S=1+d+e-V_0\le d+1-k .
+\]
+このとき $S\ge1/x$ である。実際、体積形式は定数倍を除き
+$v^{-1}dX\wedge dA\wedge dB$ だから、命題\ref{prop:line-next-cost}と同じ外積の比較で
+三つの Euler 導分の正規化した増分は $S-1/x$ 以下であり、
+$X\partial_X$ を $X$ に施せばよい。従って $d>k-1$ である。
+
+非定数 $G\in\C[f,Y]$ に対し $C=v^M G\in\C[X,T,v]=\C[X,A,B]$ となる
+最小の非負整数を $M$ とし、$C$ の重み $(1,d,e)$ による最大重みを $W$ とする。
+$W\ge V_0M$ である。$W>V_0M$ なら最高部は初項で消える。
+この不等号が厳密な場合、$X_*,A_*,B_*$ の関係イデアルは一つの既約斉次式 $F$ で生成される。
+実際、簡約後の基底での一次結合は各項の最高次数がそのまま次数になるので、
+$T_*$ もこれらの生成する環に入る。初項の超越次数は従って二以上である。
+$F$ は $A,B$ について全次数二以上であり、重みは
+$D=\max(1,2d)$ 以上である。後者のうち下界一は $e>1$ のとき、
+重み一未満では $A$ の単項式しか現れないことによる。
+ここで $e>1$ を確認しておく。$k=2$ なら $d>1$ である。
+$k=1$ で $e<\epsilon$ なら、$T_*$ と $X_*$ の独立性より、
+$\epsilon-d$ または $\epsilon-e$ は正整数である。一方
+$d+e>\epsilon$ だから $e>1$ となる。$e=\epsilon$ の場合も明らかである。
+
+$C$ の最高部の $F$ に沿う重複度を $K$ とすると、関係式の一般点は滑らかだから
+Euler 導分で $K$ 回微分する評価により
+\[
+              W-V_0M\le(S-1/x)K,\qquad K\le W/D .
+\]
+$S\le d$ であり $C$ は非定数だから、等号 $W=V_0M$ の場合も含め
+\begin{equation}\label{eq:line-diagonal-cost}
+            (1-S/D)W<V_0M,\qquad M>0 .
+\end{equation}
+特に $v=0$ への制限は
+\[
+       C|_{v=0}=\Pi(X,T+P(X))^M C_0(X,T),\qquad 0\ne C_0\in\C[X,T]
+\]
+となる。これは $uv=\Pi$ を使って $u,v$ の積を消した表示で
+$u^M$ の係数を取ることによる。
+
+\smallskip\noindent\textbf{両方の次数が $k$ 以上の場合。}
+$d\ge k$ とし、定数倍で行列式を一にして
+\[
+       T=\alpha A+\beta B+\rho,\qquad
+       v=\gamma A+\delta B+\sigma,\qquad \alpha\delta-\beta\gamma=1
+\]
+と書く。係数は $X$ の多項式である。
+簡約の性質から各項の重みは順に $\epsilon,V_0$ 以下で、
+$X_*,v_*$ が独立だから $\deg\delta=V_0-e$ または $\deg\gamma=V_0-d$ となる。
+前者では不定元 $\eta$ を用いて
+\[
+      v=0,\qquad T=\rho-[\beta\sigma/\delta]_{\rm pol}+\eta
+\]
+と置く。角括弧は無限遠での多項式部分であり、その次数は
+$\epsilon$ 以下である。このとき
+\[
+      A=\delta(\eta+O(X^{-1})),\qquad
+      B=-\gamma(\eta+O(X^{-1}))-\sigma/\delta
+\]
+だから、$A,B$ の無限遠での極の次数は $d,e$ にそれぞれ
+$\max(0,1-S)$ を加えたもの以下である。後者の場合は二変数を入れ替えればよい。
+$T$ の $X$ 次数は $H$ 未満だから $\Pi$ の次数は $NH$ であり、
+$C_0$ の代入結果も非零多項式となる。従って
+\[
+ NHM\le (1+\max(0,1-S)/d)W,\qquad
+ \frac{NH}{V_0}<\frac{d+\max(0,1-S)}{d-S/2}.
+\]
+$S\ge1$ なら右辺は
+$S\le d+1-k$ から $2d/(d+k-1)$ 以下である。
+$k=1$ では $NH/V_0>2$、$k=2$ では $d\le\epsilon<H\le3$ なので
+$2d/(d+1)\le3/2<NH/V_0$ となり矛盾する。
+$S<1$ なら右辺は $1+1/d$ 以下で、これも同じ下界と矛盾する。
+
+\smallskip\noindent\textbf{低い次数と有限点での消滅。}
+$k-1<d<k$ とする。$e>H-1$ が成り立つ。
+実際 $e=\epsilon$ なら $k=2,H=2$ でも $d>1$ を使えばよい。
+$e<\epsilon$ なら $\epsilon-e<1$ は $S>0$ と $d<k$ によるから、
+$T_*$ の表示より $\epsilon-d$ は正整数である。
+$H-1<\epsilon<H$（$k=2,H=2$ では $d>1$）ゆえ
+$\epsilon-d=H-k$、従って $e=H-1+S$ である。
+
+上の逆行列で $\deg\beta\le\epsilon-e<1$ であり、$\beta=0$ なら
+$T=\alpha A+\rho$ で $\alpha$ は単元だから $\epsilon=d$ となる。
+この場合は $e=\epsilon=d$ であり、二つの基底元を入れ替えると $\beta\ne0$ にできる。
+よって定数倍を許して
+\[
+               A=v-a(X)T-b(X),\qquad \deg a=k,\quad \deg b\le V_0
+\]
+とできる。実際 $d\le\epsilon<V_0$ と $X_*,T_*$ の独立性を使えばよい。
+$T'=T+[b/a]_{\rm pol}$ と置き、$A$ に次数 $k$ 未満の剰余を加えれば
+\[
+          A=v-aT',\qquad B=T'-p(X)A,\qquad \deg p\le\epsilon-d
+\]
+としてよい。$A$ に加えた項の次数は $d$ 未満で、
+$T$ の平行移動と $\rho$ の次数は $H-1$ 以下で $e$ 未満である。
+さらに $\deg p\le H-k$ だから、剰余に $p$ を掛けても次数は $H-1$ 以下である。
+従って $B$ の式は $T$ の表示を解き、次数 $e$ 未満の項を除いて得られる。
+両方の初項は定数倍を除いて変わらない。
+
+$v=0$ では $A=-aT',\ B=(1+pa)T'$ となる。
+$a$ の一つの根 $\lambda$ で、非零多項式に対し
+\[
+     \mu\Big(\sum_j c_j(X)(T')^j\Big)
+        =\min_{c_j\ne0}\big(\ord_{X=\lambda} c_j-j\big)
+\]
+を取る。これは $T'=\eta/(X-\lambda)$ での位数だから積に関し加法的である。
+$\mu(A)\ge0,\ \mu(B)=-1$ より $\mu(C|_{v=0})\ge-W/e$ となる。
+$\Pi$ は $T'$ の次数が $N$ で最高係数が非零定数だから $\mu(\Pi)=-N$ であり、
+$\mu(C_0)\ge NM-W/e$ を得る。
+
+$C_0$ の最小の $T'$ 指数を $r$ とする。
+$\Pi$ の定数項の $X$ 次数が $NH$ だから $C|_{v=0}$ の $(T')^r$ の係数の次数は
+下から $NHM+\max(0,r+NM-W/e)$ で抑えられる。
+上からは $\deg a=k\le d+1-S$ と $\deg(1+pa)\le V_0-d=e+1-S$ により
+$W+(1-S)r$ となる。$0<S\le d+1-k<1$ だから
+\[
+          N(H+1-S)M\le (1+(1-S)/e)W .
+\]
+これと式\eqref{eq:line-diagonal-cost}より
+\[
+    N<\frac{(\epsilon+k)(\epsilon+k-d)}
+                {(H+1-S)(\epsilon+S+k-1-d)(1-S/D)} .
+\]
+$S=d+1-k$ では右辺は $\epsilon$ について凸である。
+実際 $(\epsilon+k)(\epsilon+k-d)/\epsilon$ の二階微分は
+$2k(k-d)/\epsilon^3>0$ である。$k=1$ または $H=3,k=2$ なら
+$\epsilon^2>k(k-d)$ で増加する。
+$\epsilon=H$ での値は
+\[
+           \frac{H+k}{H(1-(d+1-k)/D)}\le 3
+\]
+である。ここでは $k=1$ で $d/D\le1/2$、$k=2$ で $(d-1)/D\le1/4$
+を使った。$H=k=2$ の残る端 $\epsilon=d$ では
+$4(d+2)/((4-d)(d+1))\le8/3$ である。
+$S<d+1-k$ なら $\epsilon-d=H-k$ であり、分母の三因子は
+$0\le S\le d+1-k$ で正の一次式だから、積の対数の凹性より端だけ見ればよい。
+$S=0$ の値は $(\epsilon+k)H/((H+1)(H-1))<3$ である。
+いずれも $N\ge3$ に反する。これで $e_0>\epsilon$ を得た。
+
+\smallskip\noindent\textbf{残る高い次数。}
+$k=1$ とし、最小値を与える $B=v-aT-b$ を取ると
+$\epsilon<e_0<\epsilon+1$ である。$1,T_*,B_*$ は $\C[X_*]$ 上一次独立である。
+実際、斉次関係があれば $B$ の次数を下げられる。
+上と同じく $A=T,\ d=\epsilon,\ e=e_0$ とし、今度は $S=e_0$ である。
+$S>1$ だから $v=0$ での多項式部分を使う代入により $W\ge NHM$ となる。
+$M=0$ なら $W>0$、また $NH>V_0$ なので常に $W>V_0M$ である。
+従って関係式 $F$ が存在し、重複度の評価は
+\[
+        \max(2\epsilon,e_0+1)\le\mathrm{wt}(F)
+        \le W/K<\frac{NH}{NH-V_0} e_0 < 2e_0
+\]
+を与える。実際、$X_*,T_*$ は独立だから $F$ は $B$ を含む。
+$B$ 一項だけが $B$ を含む項で係数が定数なら、重みが
+$e_0<\epsilon+1<2\epsilon$ となり、一次独立性に反する。
+これで下界 $e_0+1$ と $B$ についての一次性が従い、$B_*$ は有理函数となる。
+$H=2$ なら $NH<V_0(e_0+1)<12$ である。
+$H\ge3$ では
+\[
+                 NH<\frac{2\epsilon(1+\epsilon)}{\epsilon-1}
+                      =2\epsilon+4+\frac4{\epsilon-1} .
+\]
+この凸函数を区間 $[H-1,H]$ の両端で評価すれば、
+$H=3,4$ では $N=3$ だけが残り、$H\ge5$ は不可能である。
+
+\smallskip\noindent\textbf{一次式の係数。}
+$F$ における $B$ の係数は重みが $e_0$ 未満である。
+$e_0<\epsilon+1<2\epsilon$ より、$T$ または $X^l$（$l\ge1$）の定数倍となる。
+実際、$\epsilon$ は整数でないから両者は共存しない。
+前者では既約性により純冪 $X^j$ があり、ここで $j=e_0+\epsilon$ は整数である。
+他の項 $X^i T^r$ があれば $r\ge1$ で $i+(r-1)\epsilon=e_0$ となるが、
+$e_0$ は整数でなく、$\epsilon<e_0<\epsilon+1<2\epsilon$ だから不可能である。
+重みの上界から
+\[
+      NH<j(1+\epsilon)/\epsilon,\qquad j<2\epsilon+1<2H+1 .
+\]
+$H\ge3$ では第一の不等式の右辺が $3H$ 未満なので不可能である。
+$H=2$ では $j=4,\ N=3$ に限られ、$2\epsilon+1>4$ となる。
+
+後者では同様に $T^p$ があり、$p\epsilon=e_0+l<2e_0$ だから
+$2\le p\le3$ である。$p=3$ なら
+\[
+      H=2,\qquad 2\epsilon-1<l<2\epsilon,\qquad
+      NH<3\epsilon(1+\epsilon)/l .
+\]
+$l=2$ なら $\epsilon<3/2$、$l=3$ なら $\epsilon<2$ を使うと、
+いずれも右辺が六未満で矛盾する。従って $p=2$、$l=H-1$ である。
+他の項は $2\epsilon$ が整数のときの $X^{2\epsilon}$ に限られ、
+このとき $e_0$ も整数だから $B$ から $X^{e_0}$ の定数倍を引けば消せる。
+$T_*$ と $X_*$ は独立なので $B$ の次数は変わらない。
+\end{proof}
+
+\begin{theorem}\label{th:line-diagonal-cubic}
+定理\ref{th:line-diagonal-reduction}で $k=1$、
+$X_*^{H-1}B_*\sim T_*^2$ とする。
+$l=H-1,\ e_0=2\epsilon-l$ とし、$X,T,B$ に重み $1,\epsilon,e_0$ を付ける。
+$X^l B-\lambda T^2$ の初項が消えるように $\lambda$ を取り、
+これに重み $2\epsilon$ 未満の多項式を加えたものを $Q$ とする。
+この補正は
+\[
+             X_* Q_*\sim T_* B_*,\qquad
+             \frac{\nu(Q)}{x}=3\epsilon-H>\frac{NH(H-1)}{1+\epsilon}
+\]
+となるように取れる。特に $N=5$ はない。
+\end{theorem}
+\begin{proof}
+補正により $w=\nu(Q)/x$ を最小にする。$w<2\epsilon$ であり
+\[
+ Q=a_1(X) B-\lambda T^2-b_1(X)T-c_1(X),\qquad
+ \deg a_1=l,\quad \deg b_1<\epsilon,\quad \deg c_1<2\epsilon
+\]
+と書ける。$X,T,Q$ による体積形式は $dX\wedge dT\wedge dQ/(v a_1)$ の
+定数倍だから、対数微分の係数の正規化次数は $q=w-l$ で、
+前定理と同様に $q\ge1/x$ である。
+
+\smallskip\noindent\textbf{重みの下界。}
+前定理の $C=v^M G$ を $T$ について一次以下の
+$X,T,B,Q$ の式で一意に表し、$Q$ の重みを $w$ として最大重みを $W$ とする。
+最高部は $B=\lambda T^2/X^l$ で $\C[X^{\pm1},T,Q]$ に入る。
+実際、$B=(Q+\lambda T^2+b_1T+c_1)/a_1$ の最高部がこの単項式であり、
+$T$ の指数の偶奇から標準単項式の像は相異なる。
+
+$v=0$ で $T=P_1(X)+\eta$ とし、$\deg P_1\le H-1$、
+$Q$ の $X$ 次数が $H$ 以下となるように取る。
+実際、$B=-aT-b$ を代入した $Q$ は、$T$ の一次の係数が次数 $H$、
+定数項が次数 $2H-1$ 以下、二次の係数が定数である。
+$P_1$ の係数を高次から定めると、$T^2$ の対応する寄与は一次の項より
+低い次数に出るので、次数 $2H-1$ から $H+1$ までを消せる。
+このとき $B$ の $X$ 次数は $H$ 以下であり、$e_0<H$ ならさらに
+$H-1$ 以下となる。後者では $2\epsilon<2H-1$ より
+$a_1 B=Q+\lambda T^2+b_1 T+c_1$ の次数が $2H-2$ 以下だからである。
+$e_0>H-1$ なので常に $B$ の次数は $e_0$ 以下である。従って
+\[
+                  NHM\le W\max(1,H/w).
+\]
+$w>l$ かつ $Nl>V_0$ だから、$M=0$ の場合も含め $W>V_0M$ である。
+
+$X_*,T_*$ は独立だから、$C$ の最高部の初項での重複度 $K$ は
+その $Q$ 次数以下であり、$K\le W/w$ となる。
+$X,T,Q$ に関する Euler 導分で
+\[
+           W-V_0M\le(q-1/x)K< qW/w
+\]
+を得る。ここで $a_1$ が分母に現れても、重みの最高部には
+その最高単項式しか寄与せず、微分と最高部の比較に影響しない。
+従って $Wl/w<V_0M$、特に $M>0$ である。
+$w\le H$ なら $Nl<V_0$ となるので
+\[
+             w>H,\qquad W\ge NHM,\qquad w>NHl/V_0
+\]
+が従う。
+
+\smallskip\noindent\textbf{次の関係式。}
+$\beta=\epsilon-l/2=e_0/2,\ \gamma=NH/(NH-V_0)$ とする。
+$X_*,T_*,Q_*$ の関係イデアルを生成する既約斉次 Laurent 多項式を $F$ と取る。
+このとき $F^K$ は上の最高部を割る。$X,T,Q$ の第二の重みを $(1,l/2,0)$
+とすれば、$B$ の像の第二の重みは零である。
+第一の最大重みから第二の最小重みを引いた量は Laurent 環上で
+非負かつ積について加法的である。従って $F$ の全単項式 $X^iT^j Q^r$ で
+\[
+          \beta j+wr\le W/K<\gamma q<2e_0 .
+\]
+また $\gamma q<2w$ である。よって $F$ は $Q$ について一次で
+$T$ の次数は三以下である。$Q$ の係数は $T$ について一次以下である。
+実際 $\gamma q-w<(\gamma-1)e_0-l<e_0$ である。
+$\epsilon$ は整数でないから、この係数は $X$ の単項式の定数倍か、
+それに $T$ を掛けたもののいずれかである。
+
+後者なら $\beta<(\gamma-1)e_0-l$、すなわち
+$(\gamma-3/2)e_0>l$ となる。$H\ge3$ なら $\gamma\le9/5,\ e_0<5$、
+$H=2,\ N\ge4$ なら $\gamma<8/5,\ e_0<3$ なので、$H=2,\ N=3$ に限る。
+既約性より $T,Q$ を含まない単項式があり $j_0=w+\epsilon$ は整数で、
+$w>2$ と $w<2\epsilon$ より $j_0=4,5$ となる。
+しかし $\beta+w<\gamma q$ は
+\[
+        (j_0-1/2)(5-\epsilon)<6(j_0-\epsilon-1)
+\]
+を与え、$\epsilon>1$ に反する。
+
+従って $Q_*$ は $X_*^i T_*^j$（$0\le j\le3$）の一次結合である。
+$j\le1$ なら $w>H$ より $i\ge0$、
+$j=2$ なら $w>H>e_0-1$ より $i\ge-l$ である。
+これらは $X,T,B$ の重み $w$ の単項式で引ける。
+$j=3$ の項も $i\ge-l$ なら同様である。
+最小性より $j=3,\ i=-s,\ s\ge H$ の項が必要で、
+$3\beta<\gamma q$ より $\gamma>3/2$ となる。特に $H=2,\ N=5$ はない。
+さらに $q=e_0+\epsilon-s$ より
+\[
+              s<\epsilon+(1-3/(2\gamma))e_0<H+1 .
+\]
+最後は $H=2$ なら $\gamma<2,\ e_0<3$、
+$H\ge3$ なら $\gamma\le9/5,\ e_0<5$ による。
+従って $s=H$ であり、他の項を取り除けば主張を得る。
+\end{proof}
+
+\begin{theorem}\label{th:line-diagonal-inverse}
+定理\ref{th:line-diagonal-reduction}の $k=1$ で
+$T_* B_*\sim X_*^4$ は起こらない。従ってこの $k$ では
+\[
+             (H,N)=(2,3),(2,4),(3,3),(4,3)
+\]
+に限られ、いずれも定理\ref{th:line-diagonal-cubic}の関係を満たす。
+\end{theorem}
+\begin{proof}
+この場合 $H=2,\ N=3,\ 3/2<\epsilon<2,\ e_0=4-\epsilon$ である。
+今度は $TB-\lambda X^4$ の初項を消し、$X,T,B$ の重み四未満の多項式を加えて
+$w=\nu(Q)/x$ が最小となる $Q$ を取る。$Q$ の $B$ による微分は
+$T$ と次数一以下の $X$ の多項式の和なので、対数微分の係数の正規化次数は
+$q=w-\epsilon$ となり、$q\ge1/x$ である。
+
+$C=v^M G$ から $TB$ の倍数を消して $X,T,B,Q$ の標準形にし、
+$Q$ の重みを $w$ とした最大重みを $W$ とする。
+$B=\lambda X^4/T$ で最高部は $\C[X^{\pm1},T^{\pm1},Q]$ に入る。
+実際、$Q$ の式から $B$ を解いた有理函数の最高部がこの単項式であり、
+$T$ 指数の符号で $T$ を使う項と $B$ を使う項は区別される。
+前定理と同様に重複度は $W/w$ 以下である。
+従って $W>V_0M$ のときは $W\epsilon/w<V_0M$ となり、
+$W=V_0M$ のときも $w>\epsilon$ だから同じ不等式が成り立つ。特に $M>0$ である。
+
+$v=0$ で $T=\xi X^{3/2}+\eta$ とし、$Q$ の次数四の項を消すように
+定数 $\xi$ を選ぶ。実際、$B=-aT-b$ で $\deg a=1,\ \deg b\le2$ だから、
+$TB-\lambda X^4$ の次数四の係数は $-\lc(a)\xi^2-\lambda$ である。
+補正項は $X^i,\ X^i T,\ T^2,\ X^i B$ の形で、
+それぞれ $i\le3,\ i\le2$、および最後は $i\le1$ だから、
+代入後の次数はすべて $7/2$ 以下である。
+不定元 $\eta$ を使ったので $C_0$ は代入後も非零であり、
+$\Pi$ の次数は六である。従って
+\[
+        6M\le W\max\bigl(5/(2e_0),7/(2w)\bigr).
+\]
+$7V_0/(2\epsilon)<6$ と $W\epsilon/w<V_0M$ により、最大値は第一項であり
+\[
+        W\ge 12e_0 M/5,\qquad
+        w>12\epsilon e_0/(5V_0)>3
+\]
+となる。最後は $12\epsilon(4-\epsilon)-15(1+\epsilon)$ の正値性による。
+
+もう一方の評価には $v=0,\ T=\eta$ を使う。
+$B$ の次数は二以下、$Q$ は次数四であるから $W\ge 6Mw/4$ となる。
+特に $W>V_0M$ であり、前定理と同じく最高部を割る関係式 $F$ を取れる。
+重複度 $K$ に対し
+\[
+       \frac WK < \frac{3w(w-\epsilon)}{3w-2V_0}
+          = w + \frac{w(2-\epsilon)}{3w-2V_0}
+          <w+\frac{\epsilon}{4} .
+\]
+最後の不等式は $w(7\epsilon-8)>2\epsilon(1+\epsilon)$ に等しく、
+$w>3$ と $3(7\epsilon-8)-2\epsilon(1+\epsilon)>0$ による。
+
+ここでは $T$ も可逆にしたので、Laurent 単項式を掛けても変わらない幅を使う。
+$\C[X^{\pm1},T^{\pm1},Q]$ の非零元 $L$ に対し、その各項 $X^iT^jQ^r$ で
+\[
+      m_1(L)=\min i,\qquad m_2(L)=\min(i+4j),\qquad
+      D(L)=\mathrm{wt}(L)-\frac{e_0}4 m_1(L)-\frac{\epsilon}4 m_2(L)
+\]
+と置く。$D$ は積について加法的であり、
+$i+\epsilon j=(e_0 i+\epsilon(i+4j))/4$ より $D(L)\ge w\deg_Q L$ である。
+$C$ の最高部では $m_1,m_2$ がともに非負なので
+$D(F)\le W/K<w+\epsilon/4$ となる。従って $F$ は $Q$ について一次であり、
+一つの $Q$ の項を Laurent 単項式で割って $Q$ にする。
+すると $\mathrm{wt}(F)=w,\ m_1(F),m_2(F)\le0$ となり、
+$e_0>\epsilon$ と幅の上界から両方の最小値が零である。
+従って $Q$ の係数は定数で、他の全項は $X,T,B$ の単項式で書ける。
+実際、$j<0$ のとき $X^iT^j$ は $X^{i+4j} B^{-j}$ の定数倍である。
+これで $Q$ の次数が下がり最小性に反する。
+\end{proof}

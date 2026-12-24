@@ -1,0 +1,213 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{異なる核を持つ最高導分と四初項の超越次数二}
+\label{subsec:line-mixed}
+
+両模型で周囲を $G$ と同定し、四つの行列成分の張る空間を $V$ とする。
+$V$ を保つ線形導分の Lie 代数に直線次数 $\nu$ の増分による濾過を入れる。
+補題\ref{lem:line-finite}により、非零元の増分は正で、
+最高導分は斉次局所冪零である。
+二つの最高導分の括弧が非零なら、それはもとの括弧の最高導分となる。
+以下で核を比較するのは $\operatorname{gr}_\nu\mathcal A$ 上である。
+
+\begin{lemma}\label{lem:line-mixed-plane}
+$B_p$ では、補題\ref{lem:line-lift}の持ち上げで
+全ての最高導分が固定する変数 $y\in\{u,w\}$ がある。
+この $y$ を $1$ に制限する。三次模型では制限を要しない。
+こうして両模型の次数環を
+\[
+             \C[t,x,z],\qquad t=R_0
+\]
+に埋め込める。ここで $B_p$ では $x$ が $u,w$ の残りの変数、$z=v$、
+三次模型では $(x,z)=(P_0,Q_0)$ とする。
+各最高導分は $t^s\delta$ の形に持ち上がり、$s$ は増分、
+$\delta$ は平面の非零局所冪零導分である。その核は
+\[
+          \C[x]\quad\text{または}\quad \C[z+\sigma(x)]
+\]
+であり、$\sigma(0)=0$、三次模型では $\sigma=0$ である。
+全ての $0\ne g\in V$ の初項は、同じ一つの平面座標 $X$ により
+$g_*=t^{\nu(g)}P_g(X)$ と書ける。$X$ は上記の核の生成元の一つである。
+\end{lemma}
+\begin{proof}
+三次模型の持ち上げは定理\ref{th:line-saturation}の証明にある。
+$B_p$ では定理\ref{th:line-pencils}の証明により、
+一つの最高導分が $u,w$ の両方を動かすことはない。
+$u$ を動かす導分を $D$ とする。$t$ の冪を除いて考えると、
+$D u$ は $w$ で割れる。実際、同証明の $S=0$ では $v$ が固定され、
+$D u\in\C[w,v]$ の重みが $s+1>0$ なのでよい。
+$S\ne0$ では $D v=-(\partial_u J)D u$ であり、
+$J=v+u^{-2}S(u^{2L}/w^L)$ の $u$ 微分は $w=0$ で極を持つ。
+同様に $w$ を動かす導分 $D'$ には $u\mid D'w$ が成立する。
+ここでは $J=v+u^{-2}S(w^L/u^{2L})$ の $w$ 微分を使う。
+
+両方の導分があれば、括弧の $u,w$ 成分は $-D'(D u),D(D'w)$ となり、
+核の因子閉性により両方とも非零である。
+持ち上げの一意性により、これはもとの次数環上でも非零の括弧である。
+実際、零導分は分離代数拡大上でも零である。
+従って括弧も最高導分であることに反する。これで $y$ が決まる。
+$t$ の指数を固定すれば $u,w,v$ の重み $(1,2,-2)$ によって
+残り二変数の指数から $y$ の指数が決まる。
+従って $y=1$ への制限は次数環上で単射であり、
+持ち上げた非零斉次導分も零にならない。
+核の記述は上記の $J$ を制限したもの、または $x$ を固定する場合である。
+
+異なる二つの平面座標の候補は代数独立である。
+一方、任意の二つの独立な一次形式 $g,h$ の初項は
+補題\ref{lem:line-finite}の $\partial_{g,h}$ の最高導分が同時に殺す。
+従って $P_g$ が非定数ならこの $g$ が全てに共通な座標を決める。
+全て定数ならいずれを選んでもよい。
+\end{proof}
+
+\begin{theorem}\label{th:line-mixed-two}
+定理\ref{th:line-fixed-initial}で四初項の超越次数が二とし、
+同定理の剪断を済ませた座標 $a,b,c,d$ を使う。初項を $A,B,C,D$ と書く。
+この座標の線形導分の最高導分のうち、異なる核を持つ二つがあれば、
+同定理の第二型 $bd^i-\kappa c^j$ で次の二通りしかない。
+記号 $\sim$ は非零定数倍を表す。
+\begin{enumerate}
+\item $i=j\ge2$、$n>l$。$r=l-q$ とすると
+\[
+ \begin{gathered}
+     n=ir,\qquad m=(i+1)r,\qquad r>(i-1)q,\\
+     A\sim t^m,\quad B\sim t^n,\quad C\sim t^l X,\quad D\sim t^q X .
+ \end{gathered}
+\]
+\item $i=0,j=1$、$n=l$ で $B\sim C$。このとき
+\[
+       A\sim t^m,\qquad B\sim C\sim t^n X,\qquad D\sim t^q X^2 .
+\]
+\end{enumerate}
+ここで補題\ref{lem:line-mixed-plane}の $X$ は定数の平行移動を許す。
+三次模型では平行移動は不要で、第一の場合は $6\mid r$、
+$X=P_0$ なら $q\equiv4\bmod 6$、$X=Q_0$ なら $q\equiv3\bmod 6$ となる。
+第二の場合は $6\mid m$、$n$ がそれぞれ $4,3\bmod 6$ となる。
+\end{theorem}
+\begin{proof}
+四初項の超越次数が二なので、補題\ref{lem:line-mixed-plane}で
+少なくとも一つの係数は $X$ の非定数多項式である。
+全ての平面導分が $X$ を殺せば、最高導分の核は
+$\C[t,X]$ と次数環の交わりに一致する。
+そこで $X$ を動かす最高導分 $E$ を取り、その増分を $s>0$ とする。
+$E$ は $\operatorname{gr}_\nu V$ を保つ。
+特に $E A=0$ であり、$A\sim t^m$ となる。
+
+各初項 $F$ の $E$ による軌道次数を $e_F$ と置く。
+$AD=BC$ より $e_D=e_B+e_C>0$ である。
+従って第一型と第三型はそれぞれ $e_A=je_D$、
+$u e_C=v e_D$（$v>u$）に反する。
+第二型では $e_B+i e_D=j e_C$ で、$e_C>0$ である。
+
+$n>l$ なら四つの次数は相異なるので、もとの線形導分の行列のうち
+次数をちょうど $s$ 上げる部分が $E$ の作用を与える。
+この部分も形式的な行列式 $ad-bc$ を殺す。
+実際、行列式は重み $T$ で斉次なので、重み $T+s$ の部分を取ればよい。
+正の増分で $c$ を動かす可能性は
+$c\mapsto a,\ d\mapsto b$ の定数倍だけである。
+従って $s=m-l=n-q$、$e_B=0$、$e_C=e_D=1$ となり、$i=j$ を得る。
+$j=1$ では $n=l-q$ なので矛盾する。次数の等式と $iq<l$ から
+第一の場合の数値が従う。
+
+$n=l$ なら $n$ より高い次数の部分は $A$ の張る直線だけである。
+従って $E C\sim A$、$e_C=1$、$e_B\in\{0,1\}$ である。
+$e_B=0$ なら $i=j$ で $iq=(i-1)n$ となり、
+$q>0$ と $iq<l=n$ を両立できない。
+$e_B=1$ なら $j=2i+1$、$n+iq=jn$ より $i=0$ となる。
+
+いずれも $C=t^l P_C(X)$ に対して $E C\sim A$ である。
+ゆえに $E=t^s\delta$ の $\delta X$ と $P_C'$ はともに非零定数であり、
+平行移動で $C\sim t^l X$ とできる。他の成分の形は $AD=BC$ から従う。
+三次模型では $t^a P_0^b Q_0^c$ に $a\equiv b\bmod 3,\ a\equiv c\bmod 2$
+が必要で、定数項と一次項は共存しない。これで合同条件も従う。
+\end{proof}
+
+\begin{proposition}\label{prop:line-mixed-correction}
+定理\ref{th:line-mixed-two}の第一の場合に
+\[
+        R=bd^i-\kappa c^i,\qquad w=\nu(R),\qquad \gamma=w-iq
+\]
+と置く。$0\le\gamma<ir$ であり、$R_*$ の可能性は次のいずれかである。
+\begin{enumerate}
+\item $R_*\sim D^i t^\gamma$。このとき $\gamma$ は
+$0,r,\ldots,(i-1)r$ のいずれか、または正整数 $k$ による $r/k$ である。
+\item $\gamma=q$ または $l$ で
+\[
+           R_*=D^i(\alpha X+\beta)t^\gamma,\qquad \alpha\ne0 .
+\]
+三次模型では $\beta=0$ である。
+\end{enumerate}
+$\gamma=q$ の第二の場合の $X$ の項は定数行列の行操作で除ける。
+\end{proposition}
+\begin{proof}
+$w<il$ から $\gamma<ir$ を得る。$C,D$ は独立である。
+定理\ref{th:line-next-lau}の第四の場合は起きず、
+他の三つの場合のいずれでも $R_*$ は $\C(C,D)$ 上代数的である。
+実際、同定理の第二の場合で座標を変える前の $C$ は、
+証明中の剪断を戻せば $D^{\pm1},R_*$ の多項式である。
+従って $R_*\in\C[t,X]$ である。ここで $X$ は平面の座標なので、
+残る一変数は純超越的である。
+
+\smallskip\noindent\textbf{係数の下界。}
+$H_i=b^{i+1}-\kappa a^i$ とすると
+\[
+ (H_i)_*=(B/D)^i R_*,\qquad \nu(H_i)=in+\gamma .
+\]
+実際、$a=(bc+1)/d$ を代入したとき $(b/d)^iR$ との差の次数は、
+$il<T$ より $i(n-q)$ 未満である。従って $X^i\mid R_*$ である。
+定理\ref{th:line-next-lau}の第一の場合、
+$R_*$ の各項 $C^jD^a$ に $j\ge0,\ a+j\ge i$ が必要である。
+実際、同じ $X$ 指数で重みも同じなら $(j,a)$ が一致する。
+従って $w=(a+j)q+jr\ge iq$ となる。
+同定理の第三の場合は $R_*$ が $D$ の有理数冪に比例するので、
+$X$ の指数からも同じ下界が従う。
+
+第二の場合は $D=1$ として $X$ に $t^{-q}$ の定数倍を代入する。
+$t^r$ は $Q(t)=R_*|_{D=1}$ の多項式となる。
+$Q$ の各項の指数は $b\ge i$ を使って $w-bq$ と書けるので、
+正の指数が必要なことから $w>iq$ となる。
+以上の三つの議論で $R_*\sim D^i t^\gamma$ のときは、
+それぞれ $\gamma=jr,\ \gamma=0$、または
+$t^r$ が $t^\gamma$ の多項式となる条件が得られる。
+
+\smallskip\noindent\textbf{二つの増分の一致。}
+$(H_i)_*$ が $X$ に依存するとする。
+独立な一次形式 $g,h$ に対し $\partial_{g,h}$ の増分を $s_{gh}$ とする。
+これは $d\log f,d\log Y,d\log Z$ を基底とした
+$\mathrm dg\wedge\mathrm dh$ の係数の最大次数から一を引いた数に等しい。
+実際、体積形式の係数の次数は一で、$f,Y,Z$ のいずれかに作用させて
+最大の増分が実現する。特に二初項が独立なら $s_{gh}=\nu(g)+\nu(h)-1$ である。
+$(H_i)_*,B$ は独立なので、
+$\mathrm dH_i\wedge\mathrm db=-i\kappa a^{i-1}\mathrm da\wedge\mathrm db$ より
+\[
+           s_{ab}=in+\gamma+n-1-(i-1)m=m+\gamma-1 .
+\]
+一方、残る五つの増分は
+\[
+      s_{ac}=m+l-1,\qquad s_{ad}=s_{bc}=m+q-1,\qquad
+      s_{bd}=n+q-1,\qquad s_{cd}=l+q-1 .
+\]
+ここで $C,D$ はともに $X$ に関し一次で $l\ne q$ なので独立である。
+
+$E$ を与えた線形導分を六つの $\partial_{g,h}$ の一次結合で書く。
+これらは体積形式による $\bigwedge^2 V$ と直交 Lie 代数の同一視から基底である。
+$c$ の像に $a$ が現れるので $\partial_{a,b}$ の係数は零でない。
+一方、$E$ の増分 $n-q$ は $s_{ab}$ より小さく、
+$s_{bd},s_{cd}$ は $s_{ab}$ より小さい。
+従って $s_{ab}$ は $s_{ac},s_{ad}$ のどちらかに一致する必要がある。
+すなわち $\gamma=l$ または $q$ である。
+
+しかも $\partial_{a,b}$ の最高導分は、同じ増分を持つ上記の最高導分の一次結合である。
+$\gamma=l$ なら $\partial_{a,c}$ しかなく、
+$\gamma=q$ なら $\partial_{a,c}$ の係数が零でなければならないからである。
+最高導分の係数を比較すると $(H_i)_*$ の $X$ 次数は一である。
+実際、$\mathrm dA\wedge\mathrm dC,\mathrm dA\wedge\mathrm dD,
+\mathrm dB\wedge\mathrm dC$ は全て $\mathrm dt\wedge\mathrm dX$ に
+$t$ だけの函数を掛けた形である。
+他方 $\mathrm dA\wedge\mathrm dB=0$ ではあるが、
+$\mathrm da\wedge\mathrm db$ の最初の非零項は
+$-(i\kappa A^{i-1})^{-1}\mathrm d(H_i)_*\wedge\mathrm dB$ である。
+これらの比較は、全て同じ体積形式で導分に移すため正当である。
+従って $(H_i)_*$ の $X$ 微分は $t$ だけに依存する。
+これで第二の形を得る。三次模型での定数項の消滅は補題\ref{lem:line-lift}の
+合同条件による。$\gamma=q$ の $X$ の項は $D^{i+1}$ の定数倍なので、
+第一行から第二行の定数倍を引けば消える。
+\end{proof}
