@@ -1,0 +1,227 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二円板の消去}
+\begin{theorem}\label{th:odd-split-exclusion}
+$B_p\simeq G$, $D=2L+1$ とする。命題\ref{prop:odd-disk}の順序で
+二円板となることはない。
+\end{theorem}
+\begin{proof}
+系\ref{cor:odd-split}の残る場合を仮定し、$v=d_0$ と書く。
+$s\ge2$, $m=3s-1$, $l=2s-1$ として $a,b,c,v$ の極の位数は
+$m,2s,l,s$ である。$c,v$ の初項は代数独立である。
+実際 $\sigma$ で見た係数は $\theta,\kappa/\theta$ で、
+$\theta^s/(\kappa/\theta)^l$ は非定数である。
+以下、$c,v$ の Laurent 多項式の極の位数は重み $(l,s)$ で計算できる。
+
+$A=a-cv/\kappa$, $B=b-v^2/\kappa$ とする。
+実際の極が下がる前の重み $(m,2s,l,s)$ を $A,B,c,v$ に置くと、
+$f$ は定数倍を調整して重み $4m$、最高部
+\begin{equation}\label{eq:odd-shear-high}
+                A^4+\kappa^{-1}cv A^3
+\end{equation}
+である。実際、命題\ref{prop:odd-split}の分離時の式は
+$\sigma^{7m}f$ の最低部が
+$\mathrm{const}\cdot\sigma^{3m}(\eta\theta^2-\kappa)^3$
+となることをいう。$a=\sigma^{-m}, b=\sigma^{-2s}\eta,
+c=\sigma^{-l}\theta$ において $v$ の最高部は
+$\sigma^{-s}\eta\theta$ であるから、元の最高部は
+$a(a-cv/\kappa)^3$ の定数倍である。
+ここで $bc=av-1$ で $bc$ を含まない形に直した各単項式の最高部は
+相異なる Laurent 単項式なので、重みの上界も従う。
+行操作の後も同様に $Bc$ を消しておく。
+
+\smallskip\noindent\textbf{三重根による簡約。}
+以下 $T=A-P(v)$, $\deg P\le2$ とし
+\[
+                  cB=vT+vP(v)-1
+\]
+を使う。途中で行列を取り替えるときも記号を保つ。
+まず $P=0$ で $0<e=d(T)<m$ である。
+正値性には定理\ref{th:orbit-linear}を使う。実際、以下で使う行列は
+すべて $G$ の自己同型で得られ、その都度新しい行列で
+第二行を固定する導分を取り直すと、$T=A-P(v)$ は軌道上一次である。
+$B$ を消去し $f\in\C[c^{\pm1},v,T]$ と見る。
+導分 $\delta A=c,\ \delta B=v,\ \delta c=\delta v=0$ の増分は
+体積形式の単純極により高々 $l+s=m$ である
+（補題\ref{lem:orbit-slope}の証明参照）。従って
+\begin{equation}\label{eq:odd-shear-derivatives}
+                 d(\partial_T^i f)=d(\delta^i f)-il\le is-1.
+\end{equation}
+$T$ の重みを $e$ に下げたとき、$T^3$ の係数の最高部は
+$\kappa^{-1}cv$ のままで、$i>3$ の項は重み
+$4m-i(m-e)<m+3e$ 以下である。
+$T$ を真の値のまわりで Taylor 展開しても、四次以上から生じる各項は
+同じ重みの上界を満たす。展開後の $i<3$ の項は
+\eqref{eq:odd-shear-derivatives}より重み $is-1+ie<m+3e$ 以下である。
+従って最高部は
+\begin{equation}\label{eq:odd-shear-cube}
+                   \kappa^{-1}cv(T-M)^3
+\end{equation}
+で、$M$ は真の $T$ の初項である。$T^2$ の係数を比較すると
+$M$ は $c,v$ の Laurent 多項式として表せる。
+この議論は、ある重み $e_0>e$ で最高部が
+$\kappa^{-1}cvT^3$ と分かっている場合にもそのまま使える。
+このとき $i>3$ の項には $m+3e_0-i(e_0-e)$ を使えばよい。
+
+$P=0$ のとき、$Bc$ を含まない形の単項式で $B$ を $vT/c$ に置き換えた
+最高部は相異なる。従って最高部の $T$ に関する定数項は多項式である。
+ゆえに $cvM^3$ が多項式となり $M$ 自身も多項式である。
+重みが $m$ 未満なので候補は $c,v,v^2$ の定数倍だけである。
+$c$ の項は $A,B$ から $c,v$ の同じ定数倍を引いて消し、
+$v,v^2$ の項は $P$ に移す。後者は行列を変えずに $T$ の定義だけを変える。
+$B$ に加える $v$ の重みは $2s$ 未満、$T$ から引く各項の重みは $m$ 未満であり、
+いずれも元の重みで
+\eqref{eq:odd-shear-high}を保つ。
+
+$P\ne0$, $u=1+\deg P\in\{2,3\}$, $p_*=[v^{u-1}]P$ とすると
+$e<(u-1)s$ である。$B$ の極の位数は $us-l$ であり、今度は
+$B$ を $p_*v^u/c$ に置き換えれば各単項式の最高部が相異なる。
+$Bc$ を含まない形の $f$ で $T^i B^b v^k$ の項には
+\begin{equation}\label{eq:odd-shear-support}
+    im+2bs+ks\le4m,\qquad b\le5
+\end{equation}
+が成り立つ。これは元の重みでの上界である。
+$M$ 中で $c$ の最低指数が $-j<0$ で対応する項が
+$\lambda c^{-j}v^t$ なら、$cvM^3$ における対応項から
+\[
+                 3j-1\le5,\qquad 3t+1\ge u(3j-1)
+\]
+を得る。従って $j\le2$, $t\ge uj-1$ である。
+$v$ の最低指数も $cvM^3$ から非負である。
+多項式部分は先と同じく消せる。負指数の項と同時に現れる場合は、
+混在し得るのは $u=3$ のときの $c$ の項だけである
+（$u=2$ なら $e<s$、$u=3$ で $e=s$ なら $-j\equiv0\bmod s$ より
+$j=s=2$ だが $t\ge5$ から $e\ge s+2$）。
+このとき $s<d(B)=s+1$ なので $c$ の項を先に消しても $B$ の初項は変わらず、
+$e$ も変わらない。ここで同じ重みで $c$ の指数の差は
+$s$ の倍数なので、負指数の項は高々一つである。
+$e=j(us-l)+(t-uj)s$ と $0<e<(u-1)s$ から、可能性は
+\[
+\begin{array}{c|c|c}
+ u & t=uj & t=uj-1 \\
+ \hline
+ 2 & j=1,2 & \text{なし}\\
+ 3 & j=1 & j=1,2
+\end{array}
+\]
+だけである。
+
+$t=uj$ の項は $B^j$ の定数倍の初項なので、
+\[
+         T\longmapsto T-\rho B^j,\qquad
+         c\longmapsto c-\rho v B^{j-1}
+\]
+で消す。これは第一列から第二列の $\rho B^{j-1}$ 倍を引く自己同型である。
+$j=1$ では $s<l$, $2s<m$ より $c$ の初項も元の重みの上界と最高部も保ち、新しい行列でも
+\eqref{eq:odd-shear-derivatives}が成り立つ。
+$j=2$ では $u=2$, $s\ge3$, $e=2$ である。
+このとき $d(vB)=s+1<l$ なので $c$ の初項は保たれる。
+この取り替えの直後、重み $(T,B,c,v)=(2,1,l,s)$ で
+最高部は \eqref{eq:odd-shear-cube} より $\kappa^{-1}cvT^3$ となる。
+実際この重みでは $cB=p_*v^2$ で計算でき、
+$M=\rho(p_*v^2/c)^2$ なので取り替え前の $T-M$ の重み二の部分は
+取り替え後の $T$ である。
+新しい $T$ の極は正なので一となる。
+新しい $B$ の指数は八以下である。実際、代入前の単項式は
+$T^iB^b c^r v^k$ で $im+2bs+rl+ks\le4m$ だから
+$2i+b+r\le8$ であり、$cB$ の消去で増えない。
+従って同じ三重根の議論で $3j-1\le8$ よりなお $j\le3$ となり、
+$e=1=j+(t-2j)s$ から $j=1,t=2$ に限られる。
+これは一次の列操作で消え、正値性に反する。
+以上、極を下げる操作の度に正値性が成り立つので、
+残るのは $u=3$, $t=3j-1$, $j=1,2$ の場合だけである。
+
+\smallskip\noindent\textbf{補助重みにおける三重根の条件。}
+$x=v^3/c$, $N=x^j/v$ と置く。$d(x)=s+1$, $e=d(N)$ で、
+$T/N$ の剰余は $\lambda\ne0$ である。変数 $y$ を用いて
+\[
+ J(y)=\frac{\kappa f(T=Ny)}{cvN^3},\qquad
+ B=x\left(p_*+\frac{[v]P}{v}+\frac{P(0)}{v^2}
+            -\frac1{v^3}+\frac{x^j}{v^3}y\right)
+\]
+と書く。$J=(y-\lambda)^3+R$ で $R$ の全係数は
+Laurent 多項式で重み $(s+1,s)$ が負である。
+$y_0=T/N$ とすれば \eqref{eq:odd-shear-derivatives}から
+\[
+               d(J^{(i)}(y_0))\le-(3-i)(s+e)\qquad (0\le i\le2).
+\]
+$y_* = \lambda-R''(y_*)/6$ を $\lambda$ からの反復で解く。
+反復は負の重みに関し収束し、各重み以上には有限個の項しかない。
+$J''(y_0)=6(y_0-\lambda)+R''(y_0)$ の評価と反復の縮小性から
+$d(y_*-y_0)\le-(s+e)$ なので Taylor 展開より
+\begin{equation}\label{eq:odd-shear-approx}
+             d(J(y_*))\le-3(s+e),\qquad d(J'(y_*))\le-2(s+e).
+\end{equation}
+$x,v$ の初項は代数独立なので、これらは Laurent 級数の各項への上界である。
+
+補助重みを $x^h v^r$ に対し $\alpha h+r$ とし、
+$\alpha>(s+1)/s$ で $J$ の全項が補助重み非正とする。
+このとき補助重み零の項だけで同じ反復、代入ができる。実際、有限回の反復では
+非正の重みの和が零になるには各重みが零でなければならず、
+各 Laurent 単項式の係数は十分多く反復すれば変わらない。
+従って零の部分だけを取った式でも
+\eqref{eq:odd-shear-approx}の二つの上界が必要である。
+$h\le0$ の項については元の重みの上界から非正性は自動的で、
+等号は $h=r=0$ に限る。
+
+\smallskip\noindent\textbf{$j=2$ の場合。}
+$s\ge3$, $e=s+2$ である。$T^i B^b c^a v^k$ の寄与は
+$B/x$ の冪と $y^i$ を除くと $x^h v^r$ で、
+\begin{equation}\label{eq:odd-shear-exps}
+ h=b+1-a+j(i-3),\qquad r=3a+k-1-i .
+\end{equation}
+\eqref{eq:odd-shear-support}から $i=0,1,2,3,4$ に対し
+$b\le5,4,2,1,0$ であり、$i=4$ なら $a=b=k=0$ である。
+$j=2$ では $h>0$ の項は $i=4$ のほかに
+$i=1,b=4$、$i=2,b=2$、$i=3,b=0$ および $i=3,b=1$ があり得るが、
+順に $k=0$ で $(h,r)=(1,-2)$、
+$k\le1$ で $(h,r)=(1,k-3)$、$k\le2$ で $(h,r)=(1,k-4)$、
+$k=0$ で $(h,r)=(2,-4)$ となる。$i=4$ では $(h,r)=(3,-5)$ である。
+従って $\alpha=3/2$ ではいずれも負である。
+$z=x^2/v^3$ とすれば $B/x$ の補助重み零の部分は $p_*+zy$ である。
+$h=r=0$ を与える項での $B$ の指数は $i=3,2,1,0$ の順に $0,1,3,5$ である。
+よって \eqref{eq:odd-shear-cube} より $J$ の補助重み零の部分は
+\[
+      y^3-3\lambda y^2 U+3\lambda^2 y U^3-\lambda^3 U^5,
+                \qquad U=1+zy/p_* .
+\]
+$y_* =\lambda+O(z)$ をこの部分で代入したとき、$z$ の係数は
+$(-3+9-5)\lambda^4/p_*\ne0$ である。
+$d(z)=2-s>-3(s+e)$ なので矛盾する。
+
+\smallskip\noindent\textbf{$j=1$ の場合。}
+$e=1$ である。元の重みで $b(s+1)\le m+3=3s+2$ より $b\le2$。
+式\eqref{eq:odd-shear-exps}と\eqref{eq:odd-shear-support}から
+$h>0$, $(s+1)/s\le -r/h\le5/2$ の候補は次に尽きる。
+$B/x$ の定数項以外は以下の補助重みでは常に負である。
+\[
+\begin{array}{c|c|c}
+ -r/h &(i,b,k) & (h,r)\\ \hline
+ 3/2 &(2,2,0)&(2,-3)\\
+ 2 &(1,2,0),(2,1,1),(3,0,2)&(1,-2)\\
+ 2 &(3,1,0)&(2,-4)\\
+ 5/2 &(4,0,0)&(2,-5)
+\end{array}
+\]
+第一行は $s=2$ なら元の最高部から消え、
+$s>2$ なら $\alpha=3/2$ で
+$J$ の重み零の部分が $(y-\lambda)^3+C(x^2/v^3)y^2$ となるため、
+\eqref{eq:odd-shear-approx}から $C=0$ である。
+
+次に $\alpha=2$, $z=x/v^2$ として、重み零の部分を
+\[
+             (y-\lambda)^3+zF(y)+z^2 C y^3,
+              \qquad \deg F\le3,\quad F(0)=0
+\]
+と書く。$d(z^2)=2-2s>-2(s+1)$ より、
+反復解における値と一階微分はともに $z^3$ で割れる。
+一次の係数から $F(\lambda)=F'(\lambda)=0$、
+従って $F(y)=A y(y-\lambda)^2$ である。
+値の二次係数より $C=0$、反復解の一次係数は $-A\lambda/3$ であるから、
+一階微分の二次係数は $-A^2\lambda^2/3$ となり $A=0$ である。
+これらの項は各々異なる $y$ 次数または $z$ 次数を持つので、
+対応する単項式そのものが消える。
+最後に $\alpha=5/2$ では、重み零の部分は
+$(y-\lambda)^3+\kappa(x^2/v^5)y^4$ である。
+$x^2/v^5$ の係数 $\kappa\lambda^4\ne0$ は
+$d(x^2/v^5)=2-3s>-3(s+1)$ に反する。
+\end{proof}

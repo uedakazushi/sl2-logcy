@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.58).
+"""Checks for the recognition section (sections 42 and 48, v0.59).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -1018,7 +1018,37 @@ def check_six_and_disks():
     print("cone chart, sextic coefficients, seven pole patterns and split disks")
 
 
+def check_split_elimination():
+    import sympy as sp
+    y, z, a, l, p = sp.symbols("y z a l p")
+    V=1+z*y/p
+    J=y**3-3*l*y**2*V+3*l**2*y*V**3-l**3*V**5
+    assert sp.expand(J.subs(y,l)).coeff(z,1)==l**4/p
+    K=(y-l)**3+z*a*y*(y-l)**2
+    assert sp.expand(K.diff(y).subs(y,l-z*a*l/3)).coeff(z,2)==-a**2*l**2/3
+    for s in range(2,51):
+        m=3*s-1
+        for j in [1,2]:
+            if j==2 and s==2: continue
+            e=j*(s+1)-s
+            candidates=set()
+            for i,b,c,k in product(range(5),range(6),range(7),range(12)):
+                if b*c or i*m+2*s*b+(2*s-1)*c+s*k>4*m:continue
+                if i*e+b*(s+1)+c*(2*s-1)+s*k>m+3*e:continue
+                h=b+1-c+j*(i-3)
+                r=3*c+k-1-i
+                if h<=0:continue
+                if j==2:
+                    assert 3*h+2*r<0
+                elif -2*r<=5*h:
+                    candidates.add((i,b,k))
+            if j==1:
+                assert candidates=={(2,2,0),(1,2,0),(2,1,1),(3,0,2),(3,1,0),(4,0,0)}
+    print("Split disks: both auxiliary weights and cubic identities verified")
+
+
 if __name__ == "__main__":
+    check_split_elimination()
     check_row_secants()
     check_conic_poles()
     check_six_and_disks()

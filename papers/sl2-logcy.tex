@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.58（研究草稿）}
+\date{2026年12月24日\quad v0.59（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -346,8 +346,8 @@ Ike \cite[(4.41)--(4.51)]{IkeClean} の清浄交叉の計算を用いる。
 （定理\ref{th:two-simple-poles}）。また無限遠の中心が双次数 $(1,1)$ ならば、
 軌道上二次の函数を用いて最大の極が二位の場合を除ける（定理\ref{th:conic-two}）。
 従って $B_p$ の標準次数 $2L+1$ で残る中心は点だけである。
-この次数で行比の展開に共役な二つの円板が残るのは
-$L=3$ の一型に限られる（系\ref{cor:odd-split}）。
+この次数で行比の展開が共役な二つの円板に分かれる場合は、
+係数の三重根条件により排除できる（定理\ref{th:odd-split-exclusion}）。
 共変な一円板での接触条件と最高次部の小さい成分については
 補題\ref{lem:contact-growth}と定理\ref{th:contact-component}で述べる。
 
@@ -651,6 +651,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/odd-disk}
 \input{sections/cone-six}
 \input{sections/cone-trace}
+\input{sections/odd-exclusion}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}
