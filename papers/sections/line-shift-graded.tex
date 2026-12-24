@@ -1,0 +1,130 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二つの極を含む環の随伴次数環}
+\label{subsec:line-shift-graded}
+
+定理\ref{th:line-shift-quadratic}(2) で $s=2$ の場合を考える。
+同定理での $c,X,u,v,U$ に添字 $0$ を付ける。$P(x)=p_2x^2+p_1x+p_0$ とすれば
+\[
+ v_0=\frac{1+c_0X_0}{d},\quad
+ U_0=\frac{P(c_0)-X_0}{d-1},\quad
+ u_0=\frac{X_0^3-X_0^2P((v_0-1)/X_0)}{d-1}.
+\]
+命題\ref{prop:line-ruling-shift}の証明より
+正則函数環は $c_0,d,X_0,v_0,U_0$ で生成される。
+$\alpha=p_1/(2p_2),\ \rho=\eta p_2$ とし、次のように正規化する。
+\[
+ \begin{gathered}
+ X=X_0/\rho,\qquad u=\eta u_0/\rho,\qquad
+ v=v_0+\alpha X_0,\qquad c=\rho(c_0+\alpha d),\\
+ a=\eta\rho^2,\qquad r=\eta\rho(p_0-p_2\alpha^2),\qquad
+ U=(c^2+r-aX)/(d-1).
+ \end{gathered}
+\]
+実際 $U=\eta\rho U_0+\rho^2(2\alpha c_0+\alpha^2(d+1))$ であり、
+生成元を $c,d,X,v,U$ に替えられる。また
+\[
+         dv=1+cX,\qquad u(d-1)=a X^3-(v-1)^2-rX^2 .
+\]
+以下、この節では $G=X-u$ と書く。これは同定理の $G_1/\rho$ である。
+体 $\C(u,v,G)$ の有理函数の重み $\omega$ を
+$u,v,G$ にそれぞれ $2,2,1$ を付けて計算し、分母があるときは
+分子と分母の最高重みの差を取る。これは直線次数とは別の重みである。
+$u_*,v_*$ の独立性は保たれ、$n_0=n/2$ とすれば
+$\nu(u)=\nu(v)=n_0,\ \nu(G)=n_0/2$ である。
+
+\begin{theorem}\label{th:line-shift-graded}
+次の正則函数を取る。
+\[
+ \begin{gathered}
+ T=vc-XU,\qquad A=T-rX+aG^2,\qquad B=d-A-a(2X-u)X,\\
+ C=c-a(2X-u)v,\qquad H=U-av^2+aGT .
+ \end{gathered}
+\]
+$z=v/u,\ h=aG^2/u-z^2-r$ とする。
+正則函数環の $\omega$ による随伴次数環は次の表の最高部で生成される。
+\[
+ \begin{array}{c|cc|cccccc}
+       &G&B&u&v&T&A&C&H\\ \hline
+ \omega&1&1&2&2&2&2&2&2\\
+ \text{最高部}&G&Gh&u&uz&-uz^2&uh&uhz&uhz^2
+ \end{array}
+\]
+特に重み $2m+\epsilon$（$\epsilon=0,1$）の斉次部分は
+\[
+  G^\epsilon u^m(h+z^2+r)^j z^l h^k,\qquad
+  0\le j\le m,\quad 0\le l\le 2(m-j),\quad
+  0\le k\le m+j+\epsilon
+\]
+の張る空間に等しい。
+\end{theorem}
+
+\begin{proof}
+$X=u+G$ なので表の上段の八つの函数で元の生成元をすべて表せる。
+定義式から
+\[
+ \begin{gathered}
+ XT=u-v(v-1),\qquad uB=GA+v-1,\qquad uC=vA-T,\\
+ XC=v(A+B)-1,\qquad XH=vC-T+aG(u+v)
+ \end{gathered}
+\]
+を得る。これらから各函数の最高部は表の通りである。
+
+\smallskip\noindent\textbf{最高部の関係式。}
+まず $u,G,z,h$ を独立変数と見て、表の最高部の生成する
+$\C[u,G,z,h]$ の部分環を $D$ とする。これは
+\[
+          u^iG^j h^k z^l,\qquad
+          i,j,k,l\ge0,\quad k\le i+j,\quad l\le 2i
+\]
+の張る空間である。実際、$i$ 個の $u$ と $j$ 個の $G$ に
+$h$ を一個ずつまで配り、さらに $u$ のみに $z$ を二個ずつまで配ればよい。
+表の文字で最高部を表して、この段階の関係式のイデアルは
+\[
+ \begin{gathered}
+ uT+v^2,\qquad uC-vA,\qquad uH-vC,\qquad
+ vC+TA,\qquad vH+TC,\qquad AH-C^2,\\
+ uB-GA,\qquad vB-GC,\qquad TB+GH
+ \end{gathered}
+\]
+で生成される。実際、同じ単項式への二通りの配り方は
+二因子の間で $h$ または $z$ を移す操作で互いに移る。
+$u$ 型の二因子の積では $h$ の総数が零、一、二の場合の
+配り方の関係が順に第一式、第二から第五式、第六式で尽くされる。
+$u$ 型と $G$ 型の二因子の間の移動には残りの三式を使う。
+単項式ごとに係数をまとめれば、これで任意の関係式が得られる。
+
+次に $h$ に実際の値を代入する。多項式環での核は
+$F=u(h+z^2+r)-aG^2$ の生成する主イデアルである。
+実際 $F$ は $h$ の原始一次式である。
+単項式の二つの次数 $k-i-j,\ l-2i$ に関して $F$ の最高次数はいずれも零で、
+積ではそれぞれ最高次数が加法的である。
+従って $FQ\in D$ なら $Q\in D$ となり、
+$D$ における追加の関係式は $A-T+ru-aG^2$ だけで生成される。
+
+\smallskip\noindent\textbf{重みを下げる書換え。}
+上の関係式の左辺を実際の函数で計算すると、次の恒等式を得る。
+\[
+ \begin{aligned}
+ uT+v^2&=u+v-GT, & uC-vA&=-T,\\
+ uH-vC&=-T+aG(u+v)-GH, & vC+TA&=A+C-BT,\\
+ vH+TC&=H-rv+aG(v-T), & TB+GH&=C+aG^2-rG+rv,\\
+ uB-GA&=v-1, & vB-GC&=1-T,
+ \end{aligned}
+\]
+\[
+ A-T+ru-aG^2=-rG,\qquad AH-C^2=-BH+aG(A+C)+H+r-aG .
+\]
+いずれも冒頭の五式と $A$ の定義による。例えば
+$X(AH-C^2)=-XBH+C+(A+B)(aG(u+v)-T)$ となり、
+$u(A+B)=XA+v-1,\ XC=v(A+B)-1,\ T(A+B)=A+C-vC$
+を使えば表示した式を得る。
+右辺の各項は表の重みで左辺より真に低い。
+任意の非零正則函数を八つの生成元の多項式で表し、
+その最高重みの部分が最高部への代入で消えるときは、
+この部分を先の斉次関係式の斉次多項式倍の和に書いて
+右辺で置き換える。非負整数の重みが下がるので、
+有限回で最高部が消えない表示を得る。これで生成の主張が従う。
+先の $D$ の単項式で $G$ の指数を
+$2j+\epsilon$、$u$ の指数を $m-j$ と書き、
+$G^2=u(h+z^2+r)/a$ を用いれば最後の表示を得る。
+\end{proof}

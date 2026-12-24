@@ -1,0 +1,150 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{四初項の超越次数が一の場合の指数幅}
+\label{subsec:line-fixed-width}
+超越次数一では初項の像はトーラスの中で余次元二であり、
+消滅の重複度を一つの因子の冪として取り出せるとは限らない。
+ここでは一次元部分群への制限と、その制限上で恒等的に消える因子の
+重みを同時に評価する。
+
+\begin{theorem}\label{th:line-fixed-width}
+定理\ref{th:line-fixed-initial}の設定で四初項の超越次数を一とする。
+$m,n,l,q,T$ を共通の最大公約数で割って同じ文字で表す。
+\[
+                     n\ge9l\qquad\text{または}\qquad q\ge181
+\]
+ならば定理\ref{th:line-fixed-initial}の三型のうち少なくとも一つの
+二項式関係が成立する。ここでは関係式の存在だけを主張する。
+\end{theorem}
+\begin{proof}
+全ての初項は定数倍を除き同一元の冪である。実際、同じ重みの
+単項式の比は次数零だから、非定数なら正次数の初項と代数独立になり、
+さらに $\gcd(n,l,q)=1$ から重み一の Laurent 単項式が取れる。
+従って重みの等しい二つの単項式が $\mathcal R$ で相異なれば、
+係数を調整して初項で消える二項式が得られる。
+重み $T$ 未満のこのような関係式があれば、
+命題\ref{prop:quadric-point-center}の証明末尾の整理により主張が従う。
+以下そのような関係式がないとして矛盾を導く。特に $n>l$ である。
+
+\smallskip\noindent\textbf{幅の判定。}
+前小節と同じ $U,V,x,y$ を使い、重みと差をそれぞれ
+\[
+      (n-q+\epsilon,\epsilon,l-\epsilon,q-\epsilon),\qquad
+      (1,1,-1,-1),\qquad 0\le\epsilon\le q
+\]
+とする。$(\alpha,\beta)\ne(0,0)$ を整数対で
+$d=(l\alpha-n\beta)/q\in\Z$ となるものとする。
+法 $q$ で $(\alpha,\beta)$ は $(n,l)$ の整数倍である。
+実際、$rn+sl\equiv1$ とすれば $r\alpha+s\beta$ 倍である。
+$g=\gcd(\alpha,\beta,d)$ と置き、
+\[
+             \delta=(\beta,d-\alpha,-\alpha,\beta+d)/g
+\]
+の正部分と負部分を両単項式の指数とする二項式 $F$ を、
+初項の持ち上げで消えるように取る。$\delta$ は重み、差、
+射影の次数 $(\alpha,0,\beta,0)$ を同時に消す原始ベクトルである。
+三つの行は独立であり、$F$ は既約である。
+$F$ の差を $e$、重みを $w_\epsilon=w_0+e\epsilon$ とすると
+\begin{equation}\label{eq:fixed-width-end}
+                    \max(w_0,w_q)\ge T .
+\end{equation}
+実際、$e\ge0$ なら $y^e F$、$e<0$ なら $V^{-e}F$ が
+差零で左辺の重みを持つ二項式となる。
+
+ここで三数の最大値と最小値の差を $\operatorname{diam}$ で表すと、
+\begin{equation}\label{eq:fixed-width-test}
+ \operatorname{diam}\left(0,\frac{\alpha}{n-q+\epsilon},
+                      \frac{\beta}{l-\epsilon}\right)
+           \le\frac qT
+       \quad\Longrightarrow\quad w_\epsilon<T .
+\end{equation}
+実際、前小節の $P_H$ を四変数に引き戻して $P$ とし、
+正規化後の重みを $W$ とする。初項の持ち上げでの重複度は
+トーラス束により同じ $K$ で、$W<TK$ は正規化後も成立する。
+$P=F^h P'$、$F\nmid P'$ と書く。持ち上げた点から
+$U,x$ を $t^\alpha U,t^\beta x$ と動かすと $P'$ は恒等的には消えない。
+実際、同じ $t$ 指数を持つ単項式の指数差は $\delta$ の整数倍なので、
+恒等的に消えれば各組の和が Laurent 環で $F$ で割れ、
+$F$ は座標因子を持たないから多項式環でも割れる。
+また重みと差が固定されているので、全ての $t$ 指数は法 $q$ で等しい。
+実際、$\epsilon=0$ での重みに差の $q$ 倍を足すと
+$(n,q,l-q,0)$ となる。従って左辺の幅の条件の下で、
+$t$ 指数の幅は高々 $q(W-hw_\epsilon)/T$ であるから、
+$t=1$ の消滅位数は高々 $(W-hw_\epsilon)/T$ である。
+一方 $F$ はトーラスで滑らかなのでこの消滅位数は $K-h$ 以上である。
+従って $w_\epsilon\ge T$ なら $TK\le W$ となって矛盾する。
+
+\smallskip\noindent\textbf{$n\ge9l$ の場合。}
+$p=T/l\ge10,\ t=q/l<1,\ D=q/p$ とする。$g_0=\gcd(l,q)\ge2$ なら
+$(\alpha,\beta)=(q/g_0,0)$ とする。対応する二項式は
+$x^{q/g_0}-\kappa V^{(l-q)/g_0}y^{l/g_0}$ で $w_0=\max(w_0,w_q)$。
+$n-q\ge T/2$ なので $\epsilon=0$ で式\eqref{eq:fixed-width-test}に反する。
+
+従って $l,q$ は互いに素である。
+$n=(q-a)l-bq$、$0\le q-a<q$ と書く。$q-a=0$ または $b\le0$ なら
+$B$ が $C,D_0$ の単項式の定数倍となる。$0<bq<l$ なら
+$BD_0^b$ と $C^{q-a}$ が同じ重み $T$ 未満を持つ。
+$a=1$ なら $m=(l-b-1)q$ である。従って
+\[
+       a\ge2,\quad b\ge2,\quad bt\ge1,\quad q=p+a-1+bt,\quad D>1 .
+\]
+$(\alpha,\beta)=(-a,1)$ では $w_0\ge n-q+al\ge T$ であるから、
+式\eqref{eq:fixed-width-test}を $\epsilon=0$ で使って
+\[
+       a>(D-1)(p-1-t),\qquad D<1+a/8,\qquad
+       bt-1<\frac{a(1+t)}{p-1-t}<a/4
+\]
+を得る。従って
+\[
+                   a\ge1+tD,\qquad a\ge D(1+1/b).
+\]
+実際、$a\ge3$ なら $D<1+a/8$ で十分であり、
+$a=2$ なら $t<3/4,\ D<5/4$ を使う。
+次に $(\alpha,\beta)=(q-a,1)$ として
+$\epsilon=\max(0,q+l-aT/q)$ と取る。
+第一の不等式から $\epsilon\le l-T/q$、第二から
+$\epsilon\le q-l/b$ である。よって幅の条件が成立するが、
+$d=b$ より
+\[
+              w_\epsilon=(q-a)l-\min(b,q-a)\epsilon
+                 \ge n+b(q-\epsilon)\ge T
+\]
+となって矛盾する。
+
+\smallskip\noindent\textbf{$n<9l,\ q\ge181$ の場合。}
+法 $q$ で $(n,l)$ の倍数は $q$ 個ある。
+一辺 $q$ の半開正方形を $5\times36$ 等分し、同じ長方形内の二点の差を取る。
+さらに $g$ で割れば $g=1$ で $|\alpha|<q/5,\ |\beta|<q/36$ となる。
+$r=n/l$ と置く。凸性と両端 $r=1,9$ での評価から
+$2(1+1/r)/5+2(1+r)/36\le1$ だから、式\eqref{eq:fixed-width-test}で
+$\epsilon=q/2$ として $w_{q/2}<T$ を得る。
+$U,x$ の指数から
+\[
+                |\alpha|<2T/l<20,\qquad |\beta|<2T/n<4 .
+\]
+
+$n<9q/8$ なら四つの重みが全て $q/2$ 以上で $T<9q/4$ だから
+$|\delta_i|\le4$ である。$(l-q)\alpha-(n-q)\beta$ は絶対値が
+$q$ 未満の $q$ の倍数なので零である。従って符号を選んで
+$\alpha>\beta>0$、$\delta=(\beta,-\beta,-\alpha,\alpha)$ とできる。
+式\eqref{eq:fixed-width-end}より $w_0=\alpha l\ge T$ で $\alpha\ge3$。
+$\epsilon=q/4$ とすれば $w_{q/4}\ge3w_0/4>9q/4>T$ であるが、
+幅は高々 $16/q<q/T$ となって矛盾する。
+
+$n\ge9q/8$ とする。$e\le0$ なら $\epsilon=0$ で $w_0\ge T$ であるが、
+幅の $T$ 倍は $2(r+2+1/r)(n/(n-q)+1)$ 未満である。
+$r\le2$ では高々 $2\cdot(9/2)\cdot10$、$r>2$ では高々
+$2\cdot(100/9)\cdot3$ なので矛盾する。
+$e>0$ なら符号を選んで $\beta\ge0$ とする。
+\[
+        2e=\beta+|d-\alpha|-|\alpha|-|\beta+d|
+\]
+より $\beta>0,\ d<0,\ \alpha>-\beta,\ e\le\beta$。
+実際、$d\ge0$ または $\alpha\le-\beta$ なら三角不等式で $e\le0$ となる。
+$\beta=1$ なら $\alpha\ge0$ で $w_q=n<T$ となるため $\beta\ge2$。
+そこで $\epsilon=q-\min(q/2,(n-l)/2)$ とする。
+$w_q\ge\beta n$ より $w_\epsilon\ge\beta T/2\ge T$ である。
+他方 $n-q+\epsilon\ge n/2$、
+$l-\epsilon\ge\min(l/2,T/2-q)\ge T/34$ だから、
+幅の $T$ 倍は $4(r+2+1/r)+3\cdot34<147$ 未満である。
+これで矛盾を得た。
+\end{proof}

@@ -1,0 +1,69 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{交換後の二次曲線と半分未満の重みの排除}
+\label{subsec:line-shift-small}
+\begin{theorem}\label{th:line-shift-small}
+定理\ref{th:line-shift-quadratic}の第二の場合には $s=2$ である。
+\end{theorem}
+\begin{proof}
+同定理の $u=Z',v=Y',G_1=X-\eta u$ を使う。$P(c)=p_2 c^2+p_1c+p_0$ と書き、
+\[
+      E(v)=p_2v(v-1),\qquad
+      \Phi(X,v)=X^3-p_0X^2-p_1(v-1)X-p_2(v-1)^2
+\]
+と置く。$b=1/s<1/2$ と仮定し、独立変数 $u,v,G_1$ に重み $1,1,b$ を付ける。
+$H=f$ のこの表示での最高重みを $W$、最高部の $G_1$ 次数を $k$ とすれば、
+定理\ref{th:line-shift-quadratic}の証明から
+\[
+                       0<W<bK,\qquad k\ge sK
+\]
+である。実際、同証明の分母 $u^R X^S$ の最高部は $u^{R+S}$ の定数倍である。
+
+\smallskip\noindent\textbf{二つの極の消去。}
+次の二元を取る。
+\[
+       B=\frac{u-E(v)}{X}-\frac1\eta,\qquad
+       S_1=\frac{\Phi(G_1,v)}u-\eta B .
+\]
+第一の元は定理\ref{th:line-shift-period}の証明で見たように正則である。
+第二の元でも $\Phi(X,v)/u=d-1$ と $X-G_1=\eta u$ から正則性が従う。
+ここで
+\[
+      H\in\C[G_1^{\pm1},u,v,B,S_1] .
+\]
+実際、右辺で $X$ を逆にすれば定理\ref{th:line-shift-exchange}の
+$u$ の負冪に関する整除性と $\Phi(X,v)/u$ の表示により $H$ を書ける。
+$u$ を逆にしても、$X$ の負冪に関する整除性から同様である。
+$G_1$ が単元なので、二つの開集合で全体を覆う。
+
+$XB=-E(v)-G_1/\eta$ であるから
+\[
+ \begin{split}
+      u S_1&=G_1 B+\Psi(v),\\
+      \Psi(v)&=G_1^3-p_0G_1^2+(p_2-p_1G_1)(v-1)+G_1/\eta .
+ \end{split}
+\]
+従って $B$ を消去して
+\[
+     (\eta u+G_1)(uS_1-\Psi(v))+G_1(E(v)+G_1/\eta)=0 .
+\]
+これは $v$ の二次式で、その最高係数 $p_2G_1$ は可逆である。
+従って $H$ は次の形に書ける。
+\[
+      H=\sum_{i\ge0} u^i A_i(G_1,S_1)
+            +v\sum_{i\ge0} u^i B_i(G_1,S_1),
+       \qquad A_i,B_i\in\C[G_1^{\pm1},S_1] .
+\]
+
+\smallskip\noindent\textbf{二つの係数の独立性。}
+$z=v/u$ とする。$B$ の最高部は $-p_2uz^2/\eta$ であり、
+$3b<1+b$ より $S_1$ の最高部は
+\[
+                   G_1 P_2(z),\qquad P_2(z)=-p_2z^2/\eta-p_1z
+\]
+である。上の表示の各単項式の最高部を取ると、$u,G_1$ の指数を固定するごとに、
+その係数は $P_2(z)$ の多項式と $z$ 倍の $P_2(z)$ の多項式の和になる。
+二つの多項式が非零なら次数の偶奇が異なり、異なる冪の相殺もない。
+従って $H$ の最高部の各項は $u^i G_1^j$ と $z$ の多項式の積で、
+$i\ge0,\ i+bj=W$ を満たす。特に $bk\le W$ であり、
+冒頭の $W<bK,\ k\ge sK$ に反する。
+\end{proof}

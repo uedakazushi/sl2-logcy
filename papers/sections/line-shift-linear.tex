@@ -76,3 +76,95 @@ $\omega$ の最高部の項 $x^p y^q S^k$ を一つ取ると
 最後に定理\ref{th:line-shift-quadratic}(1) の証明の反復微分から
 $4K/5<\omega\le(1-2/n)K$ となるので、偶数 $n$ は十二以上である。
 \end{proof}
+
+\begin{theorem}\label{th:line-shift-conic}
+定理\ref{th:line-shift-quadratic}の仮定の下で $L=1$ は起こらない。
+従って無限遠点が動くときは同定理の第二の場合に限る。
+\end{theorem}
+\begin{proof}
+$L=1$ と仮定し、定理\ref{th:line-shift-linear}の証明の
+$c,d,g,B,U,S$ を用いる。
+以下で $\omega$ は独立変数 $c,d,g$ に $2,2,1$ を付けた重みを表す。
+最高部はこれらを独立に保って取るものとし、実際の直線次数の
+初項 $C,D,g_*$ への代入とは区別する。
+$H=f$ の最高部の $g$ 次数を $k$ とすると、
+定理\ref{th:line-shift-large}より
+\[
+                     k>4W=2\omega(H).
+\]
+この不等式と矛盾する上界を、$g,S$ を固定した二次曲線から得る。
+
+\smallskip\noindent\textbf{二次曲線の分解。}
+$A_1=g+\ell a_1$ と置く。等式
+\[
+         \ell U=dS-cA_1+1-\ell(a_0+eg),\qquad B=S-\ell U
+\]
+から、環は $g,S,c,d$ で生成される。関係式は
+\[
+ \ell c^2+c(A_1d-g)+d\ell(a_0+eg)-(d-1)-d(d-1)S=0
+\]
+である。実際、$S$ に関する原始一次式であり、$c,d,g$ は独立である。
+従って $H$ を一意に
+\[
+        H=\sum_{j\ge0} h_j(g,S)d^j+
+                       c\sum_{j\ge0} b_j(g,S)d^j
+\]
+と書ける。$c,d$ についての全次数を $m$ とする。
+$V=2\ell c+A_1d-g$ とおくと
+\begin{gather*}
+      V^2=\Delta d^2+B_1d+C_1,\qquad
+      \Delta=A_1^2+4\ell S,\qquad C_1=g^2-4\ell,\\
+      B_1=-2g A_1-4\ell\big(\ell(a_0+eg)-1+S\big).
+\end{gather*}
+$r^2=\Delta$ として
+\[
+   \rho=(A_1+r)/2,\qquad \sigma=(A_1-r)/2,\qquad
+   T_\pm=\Delta d+B_1/2\pm rV
+\]
+と置く。$\rho\sigma=-\ell S$ であり、
+\[
+      T_+T_-=\Gamma=B_1^2/4-\Delta C_1,\qquad
+      d=\frac{T_++T_--B_1}{2\Delta},\quad
+      V=\frac{T_+-T_-}{2r}
+\]
+となる。
+
+\smallskip\noindent\textbf{Laurent 展開と二つの端。}
+$S$ の最高部は $cg/d$ なので $\Delta$ の最高部は $g^2$ である。
+重みに関する完備化で、$\Delta$ の平方根 $r$ のうち最高部が $g$ となるものを取る。
+実際、$\Delta/g^2-1$ は負の重みを持つので二項展開が使える。
+$\rho,\sigma,T_+$ の最高部は順に
+\[
+                    g,\qquad -\ell c/d,\qquad 2g^2d
+\]
+である。これらは代数独立である。また $\Gamma$ の最高部は
+$4\ell^2 e g^3$ であり、特に $\Gamma\ne0$ である。
+
+上の逆変換と $T_-=\Gamma/T_+$ により
+\[
+              H=\sum_{j=-m}^{m} L_j(\rho,\sigma)T_+^j,
+              \qquad L_j\in\C(\rho,\sigma)
+\]
+と展開できる。$b_{-1}=0$ とすると
+\[
+         (2\Delta)^m L_m=h_m(g,S)-\frac{\sigma}{\ell}b_{m-1}(g,S).
+\]
+実際、$d,c$ の $T_+$ の係数はそれぞれ $1/(2\Delta)$、
+$-\sigma/(2\ell\Delta)$ である。
+$\Delta$ は $S$ の一次式なので $\sigma\notin\C(g,S)$ であり、
+$m$ の定義から右辺は非零である。
+これは $\rho,\sigma$ の多項式で、その重みは非負である。
+最高部の独立性から異なる $j$ の項の間に相殺はないので
+\[
+              \omega(H)\ge \omega(L_m)+4m\ge 2m .
+\]
+一方、$\omega(H)$ を与える各項の最高部は
+$c/d$ の有理函数と $g^{\omega(H)-2j}d^j$ の積である。
+実際、$\rho,\sigma$ の重みは $1,0$ なので $L_j$ の最高部は
+$g^{\omega(L_j)}$ と $c/d$ の有理函数の積になる。
+従って $-m\le j$ から
+\[
+                k\le\omega(H)+2m\le2\omega(H)
+\]
+となり、冒頭の狭義不等式に反する。
+\end{proof}

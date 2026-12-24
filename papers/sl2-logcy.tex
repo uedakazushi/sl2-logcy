@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.83（研究草稿）}
+\date{2026年12月25日\quad v0.84（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -477,7 +477,10 @@ $J+2<D/3+k/2$ を得る
 さらに二つの任意の一次形式を固定する線形導分を使うと、
 四成分に共通する最高係数の表示が得られる
 （補題\ref{lem:line-finite}、定理\ref{th:line-all-cubic}、\ref{th:line-pencils}）。
-直線の無限遠点が動けば、両模型ともその軌跡は母線または双次数 $(1,1)$ の曲線であり、
+ここで両模型に共通の結論は、\textbf{四成分の最大直線次数を全同型で最小に取ると、
+一般の直線の無限遠点が固定される}ことである（定理\ref{th:line-fixed}）。
+その証明の第一歩として、もしこの点が動けば、
+その軌跡は母線または双次数 $(1,1)$ の曲線であり、
 $\C[f,Y]$ の全ての非定数元の最高部に標準次数の半分を超える重複度で現れる
 （定理\ref{th:line-curve}）。三次模型で二つの表示がともに全一次形式に成り立つなら、
 有限自由射と六次式の最初の差に制約がある
@@ -513,8 +516,16 @@ $t<L$ なら補助重みの次数環を被覆し二つの切断で比較する�
 $L=1$ では $g$ の初項の二乗、$L\le0$ では交換した座標の一次結合の初項の
 $s$ 乗が二次式を一次式で割ったものとなる。後者では $s\ge2$ であり
 $n\ge2s(s+1)$ が必要である（定理\ref{th:line-shift-quadratic}）。
-前者でも、一次の差を消す座標で二つの極を測ると $n\ge12$ を得る
+前者では、一次の差を消す座標で二つの極を測ると $n\ge12$ を得る
 （定理\ref{th:line-shift-linear}）。
+さらに二つの函数を固定した二次曲線を二次拡大上で分解する。
+Laurent 展開の一端で他端を評価すると、初項の重複度からの下界に反する
+（定理\ref{th:line-shift-conic}）。
+後者では、別の二次曲線により $s>2$ を除く。
+$s=2$ のときは八つの函数で随伴次数環を記述し、
+二次式を一方の変数で割った商の次数に応じ、二通りに最高部の次数を評価する。
+どちらも重複度の下界に反し、母線を排除できる
+（定理\ref{th:line-shift-small}、\ref{th:line-shift-graded}、\ref{th:line-fixed}）。
 
 一方、\textbf{双次数 $(1,1)$ の曲線中心は両模型で起こらない}。
 この結論には最大直線次数の最小化を要しない。
@@ -545,6 +556,13 @@ $z^2=yv^2+y^{2r}$ に非自明な加法群作用を得て矛盾する。
 （定理\ref{th:line-ruling-parity}、\ref{th:line-ruling-odd}）。
 有限降下後の分数次数には、先に述べた分母の極の比較を用いる。
 
+固定された無限遠点では、四初項が生成する環の超越次数は一または二である。
+二の場合、重みの低い関係式を三つの型に分け、
+その関係式を殺す局所冪零導分を二次錐上に得る。
+二つの場合にはその核を明示できる（定理\ref{th:line-fixed-initial}）。
+一の場合にも、直線次数の比または原始化した最小次数が大きければ、
+一次元部分群に沿う指数幅から三型のいずれかの関係式を得る
+（定理\ref{th:line-fixed-width}）。
 三次模型の有限自由射では、二つの軸でのノルムを計算すると一方で巻き数の絶対値が一となる。
 最大次数三十の配置では、重み $(5,3,4)$ の射影平面上の節曲線に続いて、
 斉次局所冪零導分の不変曲線の滑らかさと、重みを変えたときに現れる
@@ -1000,6 +1018,11 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/line-shift-large}
 \input{sections/line-shift-descent}
 \input{sections/line-shift-linear}
+\input{sections/line-shift-small}
+\input{sections/line-shift-graded}
+\input{sections/line-fixed}
+\input{sections/line-fixed-initial}
+\input{sections/line-fixed-width}
 \input{sections/line-cusp-next}
 \input{sections/involution}
 \input{sections/gaaction}

@@ -1,0 +1,58 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二通りの次数評価と無限遠点の固定}
+\label{subsec:line-fixed}
+\begin{theorem}\label{th:line-fixed}
+$B_p$ と $Y_h$ のいずれでも、周囲が $G=\mathrm{SL}_2(\C)$ と同型と仮定する。
+四つの行列成分の直線次数の最大値を全同型について最小に取れば、
+一般の $f,Y$ の値に対応する直線の無限遠点は固定される。
+すなわち最大直線次数の係数行列の定める
+$\A^2_{f,Y}\dashrightarrow Q$ は定値である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:line-positive}より各成分の直線次数は正である。最高次数の係数行列の射影像が
+曲面ならば $Q$ に稠密であり、$f$ の標準次数の最高部は
+その行列において非零となる。これは $\nu(f)=0$ に反する。
+従って像が動けばその閉包は曲線である。
+
+定理\ref{th:line-shift-quadratic}と定理\ref{th:line-shift-conic}、
+\ref{th:line-shift-small}により、曲線ならば $L\le0,\ s=2$ に限る。
+前小節の正規化を使い、ここでも $G$ は局所的に $X-u$ を表す。
+$\omega$ による $f$ の最高部を $P$、重みを $J'$ とする。
+定理\ref{th:line-shift-quadratic}の証明の重み $W$ と重複度 $K$ により
+\[
+                    0<J'=2W<K .
+\]
+実際、分母 $u_0^R X_0^S$ の最高部は $u_0^{R+S}$ の定数倍なので、
+分子から $f$ に戻しても重複度は変わらない。
+正規化の最高部は $u_0,v_0$ の可逆な一次変換と $G_1$ の定数倍であり、
+$G$ に関する根の重複度はやはり $K$ である。
+
+$z=v/u,\ w=G^2/u$ と置く。定理\ref{th:line-shift-quadratic}(2) より、
+零でない高々二次の多項式 $q(z)$ に対して
+\[
+                  G_*^2/u_*=q(v_*/u_*) .
+\]
+$J'=2m+\epsilon$、$\epsilon\in\{0,1\}$ とする。
+定理\ref{th:line-shift-graded}から
+\[
+ P=G^\epsilon u^m F(z,w),\qquad
+ F(z,w)=\sum b_{jlk}\, w^j z^l(aw-z^2-r)^k,
+ \quad b_{jlk}\in\C ,
+\]
+ただし $j\le m,\ l\le2(m-j),\ k\le m+j+\epsilon$ である。
+$u_*,v_*$ は独立で、$G_*\ne0$ において $G\mapsto G^2/u$ の微分は
+消えない。従って $\C[z,w]$ において
+\[
+                         (w-q(z))^K\mid F(z,w) .
+\]
+実際、$w=q(z)$ のまわりで展開した最初の非零係数は
+$z=v_*/u_*$ への代入で消えない。
+
+ここで $w$ を固定すると $F$ の $z$ 次数は
+$l+2k\le4m+2\epsilon=2J'$ で抑えられる。従って $\deg q=2$ なら
+$2K\le2J'$ となって矛盾する。次に $h=aw-z^2-r$ を固定する。
+多項式環の可逆な変換 $w=(h+z^2+r)/a$ の後には $F$ の $z$ 次数は
+$2j+l\le2m$ で抑えられる。$\deg q\le1$ なら今度は
+$h+z^2+r-aq(z)$ が $z$ の二次式なので $2K\le2m$ となる。
+これも矛盾し、曲線の可能性は尽きた。
+\end{proof}

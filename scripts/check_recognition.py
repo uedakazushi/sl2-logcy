@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.83).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.84).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -40,6 +40,7 @@
 34. Largest pole, conic bounds, shifted chart and cusp weights.
 35. Odd ruling obstruction, iterated poles and shifted exchanges.
 36. Terminal bounds, cover identities, reversed weights and the quadratic relations.
+37. The two conics, the final associated graded algebra and the fixed centre.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -2599,7 +2600,83 @@ def check_line_terminal():
     print("Ruling terminal bounds, cover, reversed weights and quadratic relations: OK")
 
 
+def check_line_fixed():
+    """Two conics, the eight generators and both degree bounds."""
+    ell, a0, a1, e, g, S, R = symbols('ell a0 a1 e g S R')
+    A1 = g+ell*a1
+    Delta = A1**2+4*ell*S
+    B1 = -2*g*A1-4*ell*(ell*(a0+e*g)-1+S)
+    C1 = g**2-4*ell
+    V = 2*ell*c+A1*d-g
+    eq = ell*c**2+c*(A1*d-g)+d*ell*(a0+e*g)-(d-1)-d*(d-1)*S
+    assert expand(V**2-Delta*d**2-B1*d-C1-4*ell*eq) == 0
+    gamma = expand(B1**2/4-Delta*C1)
+    assert Poly(gamma-4*ell**2*e*g**3, S, g).total_degree() <= 2
+    assert expand((Delta*d+B1/2)**2-Delta*V**2-gamma+4*ell*Delta*eq) == 0
+    p0, p1, p2, eta, v, G = symbols('p0 p1 p2 eta v G')
+    Phi = G**3-p0*G**2-p1*(v-1)*G-p2*(v-1)**2
+    E = p2*v*(v-1)
+    B = (u-E)/(eta*u+G)-1/eta
+    S1 = Phi/u-eta*B
+    Psi = G**3-p0*G**2+(p2-p1*G)*(v-1)+G/eta
+    assert cancel((eta*u+G)*(u*S1-Psi)+G*(E+G/eta)) == 0
+    a, r, alpha, rho = symbols('a r alpha rho')
+    rho = eta*p2
+    alpha = p1/(2*p2)
+    assert cancel((rho*(c+alpha*d))**2 + eta*rho*(p0-p2*alpha**2) - eta*rho*X
+                  - eta*rho*(p2*c**2+p1*c+p0-X) -
+                  (d-1)*rho**2*(2*alpha*c+alpha**2*(d+1))) == 0
+    X1 = u+G
+    d1 = 1+(a*X1**3-(v-1)**2-r*X1**2)/u
+    c1 = cancel((d1*v-1)/X1)
+    U = cancel((c1**2+r-a*X1)/(d1-1))
+    T = cancel(v*c1-X1*U)
+    A = T-r*X1+a*G**2
+    B = cancel(d1-A-a*(2*X1-u)*X1)
+    C = cancel(c1-a*(2*X1-u)*v)
+    H = cancel(U-a*v**2+a*G*T)
+    identities = [
+        X1*T-u+v*(v-1), u*B-G*A-v+1, u*C-v*A+T, X1*C-v*(A+B)+1,
+        X1*H-v*C+T-a*G*(u+v), u*T+v**2-u-v+G*T,
+        u*H-v*C+T-a*G*(u+v)+G*H, v*C+T*A-A-C+B*T,
+        v*H+T*C-H+r*v-a*G*(v-T), T*B+G*H-C-a*G**2+r*G-r*v,
+        v*B-G*C-1+T, A-T+r*u-a*G**2+r*G,
+        A*H-C**2+B*H-a*G*(A+C)-H-r+a*G,
+        X1*(A*H-C**2+B*H)-C-(A+B)*(a*G*(u+v)-T),
+        T*(A+B)-A-C+v*C, u*(A+B)-X1*A-v+1]
+    assert all(cancel(F) == 0 for F in identities)
+    z1 = v/u
+    h1 = a*G**2/u-z1**2-r
+    def leading(F):
+        num, den = cancel(F).as_numer_denom()
+        def top(P):
+            terms = Poly(P, u, v, G).terms()
+            m = max(2*i+2*j+k for (i,j,k), _ in terms)
+            return sum(b*u**i*v**j*G**k for (i,j,k), b in terms if 2*i+2*j+k == m)
+        return top(num)/top(den)
+    for F, symbol in zip([G,B,u,v,T,A,C,H],
+                         [G,G*h1,u,v,-u*z1**2,u*h1,u*h1*z1,u*h1*z1**2]):
+        assert cancel(leading(F)-symbol) == 0
+    # Independent semigroup check by iterated multiplication.
+    gens = [(0,1,k,0) for k in (0,1)] + [(1,0,k,l) for k in (0,1) for l in range(3)]
+    pieces = [{(0,0,0,0)}]
+    for J in range(1, 26):
+        terms = set()
+        for vec in gens:
+            wgt = 2*vec[0]+vec[1]
+            if wgt <= J:
+                terms.update(tuple(t+h for t,h in zip(m,vec)) for m in pieces[J-wgt])
+        m, eps = divmod(J, 2)
+        assert terms == {(m-j,2*j+eps,k,l) for j in range(m+1)
+                         for k in range(m+j+eps+1) for l in range(2*(m-j)+1)}
+        for i,j,k,l in terms:
+            assert l+2*k <= 2*J and j-eps+l <= 2*m
+        pieces.append(terms)
+    print("Fixed centre: both conics, lifted relations, symbols and degrees OK")
+
+
 if __name__ == "__main__":
+    check_line_fixed()
     check_line_terminal()
     check_line_ruling_chain()
     check_line_next()

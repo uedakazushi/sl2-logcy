@@ -1,0 +1,164 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{固定された無限遠点と四つの初項}
+\label{subsec:line-fixed-initial}
+直線次数についても命題\ref{prop:quadric-point-center}の三つの関係式が
+現れる。ここではさらに、これらの関係式が最高導分の核に入ることを示す。
+特に二つの型で、$f,Y$ の多項式の最高部が属する二変数多項式環が決まる。
+
+\begin{theorem}\label{th:line-fixed-initial}
+定理\ref{th:line-fixed}のように両模型で周囲が $G$ と同型であると仮定し、
+四つの行列成分の直線次数の最大値を全同型で最小に取る。
+定数行列の作用と転置により
+\[
+ \begin{pmatrix}\nu(a)&\nu(b)\\ \nu(c)&\nu(d_0)\end{pmatrix}
+       =\begin{pmatrix}m&n\\ l&q\end{pmatrix},
+ \qquad m>n\ge l>q>0,\qquad T=m+q=n+l
+\]
+とできる。四つの初項 $A,B,C,D_0$ が生成する環の超越次数は一または二である。
+
+超越次数が二ならば、必要に応じて各成分の次数を保つ行または列の剪断を施すと、
+次のいずれかの式 $R$ が $(A,B,C,D_0)$ で消える。ここで
+$\kappa\in\C^*$、指数は非負整数である。
+\begin{enumerate}
+\item $R=a-\kappa d_0^j$。
+\item $R=bd_0^i-\kappa c^j$、$0\le iq<l$。
+\item $R=c^u-\kappa d_0^v$、$2\le u<v$、$\gcd(u,v)=1$、$ul<T$。
+\end{enumerate}
+これらの座標に重み $m,n,l,q$ を付け、形式的な次数環を
+\[
+         \mathcal R=\C[a,b,c,d_0]/(ad_0-bc)
+\]
+とする。$\mathcal R$ には $R$ と全ての
+$H\in\C[f,Y]\setminus\C$ の最高部 $P_H$ を同時に殺す非零の
+斉次局所冪零導分 $\partial$ がある。さらに
+\[
+ \ker\partial=
+ \begin{cases}
+    \C[d_0,R] & \text{第二の場合で }i\ge1,\\
+    \C[c,d_0] & \text{第三の場合}
+ \end{cases}
+\]
+である。上に核を明示した二つの場合には $P_H$ はこの核の中で
+$R^{\lceil\mathrm{wt}(P_H)/(T-1)\rceil}$ で割れる。
+\end{theorem}
+\begin{proof}
+\smallskip\noindent\textbf{形式的な重みと直線次数。}
+定理\ref{th:line-fixed}より無限遠点は固定される。
+その左上成分だけを非零にし、必要なら転置する。
+補題\ref{lem:line-positive}と $ad_0-bc=1$ により次数についての主張を得る。
+$ad_0$ を含む項を消去した標準形を使うと、次数環は上記の $\mathcal R$ である。
+この重みは $a,b,c$ による Laurent 表示でも計算できる。
+実際、$d_0=bc/a$ を代入すると標準単項式は相異なる単項式に移る。
+
+$W=\mathrm{wt}(P_H)>0$ と置く。$\nu(H)=0$ だから
+$P_H(A,B,C,D_0)=0$ であり、$AD_0=BC$ と合わせて超越次数は二以下となる。
+$d_0=bc/a$ とした $P_H$ の $(A,B,C)$ での重複度を $K$ とすると、
+\begin{equation}\label{eq:line-fixed-weight}
+                         W\le (T-1)K
+\end{equation}
+である。実際、$a,b,c$ を独立変数とした三つの Euler 導分の
+$\nu$ の増分は高々 $T-1$ である。体積形式
+$\Omega\doteq da\wedge db\wedge dc/a$ の $d\log f,d\log Y,d\log Z$
+による係数の次数は一であり、例えば $a\partial_a H$ には
+$dH\wedge db\wedge dc$ と比較すればよい。$K$ 個の Euler 導分の
+適当な合成により最高部が初項への代入で消えなくなることから
+式\eqref{eq:line-fixed-weight}が従う。
+特に超越次数一では
+\begin{equation}\label{eq:line-fixed-weight-one}
+                         W\le(T-2)K
+\end{equation}
+と強められる。実際、正次数の初項のうち任意の二つは正の冪が定数倍を除き
+一致するため、上の外積で固定した二変数の微分の最高部は比例する。
+従って各 Euler 導分の増分の上界を一だけ下げられる。
+
+以下、超越次数を二とする。命題\ref{prop:quadric-point-center}の証明の
+「超越次数二での低い重みの関係式」と「関係式の整理」を適用する。
+そこで必要な $W<TK$ は式\eqref{eq:line-fixed-weight}から従い、
+剪断で最大値が下がらないことは今回も最小性による。
+従って三つの関係式のいずれかを得る。第三の場合は指数を原始化しておく。
+剪断は初項上でも可逆であり、以降は剪断後の座標で
+各 $H$ に対して $W,K$ を取り直す。
+
+\smallskip\noindent\textbf{一般軌道上の因子。}
+命題\ref{prop:line-ruling-plane}と同様に、十分大きい $N$ に対する
+$(fY)^N\partial_Z$ の最高導分を $\partial$ とする。
+標準形により増分が有界なので、これは $\mathcal R$ の非零の斉次局所冪零導分で、
+全ての $P_H$ を殺す。
+ここで
+\[
+             a=Ux,\qquad b=Uy,\qquad c=Vx,\qquad d_0=Vy
+\]
+と置く。第一の場合と第二の場合の $i=0$ では $h=0$、
+第二の場合で $i\ge1$ なら $h=\min(i,j)$、第三の場合は $h=u$ とする。
+この代入で $R=V^h Q$ と書くと、$Q$ は座標因子を持たない既約二項式である。
+実際、最初の二つの場合は $U$ に関する原始一次式で、
+第三の場合は $x^u-\kappa V^{v-u}y^v$ の指数差が原始的である。
+従って
+\[
+                   P_H(Ux,Uy,Vx,Vy)=Q^K P'
+\]
+と多項式環で書ける。これは三次元トーラス内の初項の像の閉包が
+$R=0$ であり、四次元トーラスからの射が自明な $\Gm$ 束であることによる。
+
+$h>0$ なら $P'$ は $V$ で割れる。実際、$U,V,x,y$ に重み
+$n-q,0,l,q$ を付け、別に次数 $1,1,-1,-1$ を与える。
+$P'$ の各単項式 $U^\alpha V^\beta x^r y^s$ は
+\[
+ \alpha+\beta=hK+r+s,\qquad
+ (n-q)\alpha+lr+qs=W-K\,\mathrm{wt}(R)<(n-q)K
+\]
+を満たす。最後の不等式は第二の場合には
+$T-\mathrm{wt}(R)=l-iq\le n-q$、第三の場合には
+$T-\mathrm{wt}(R)=n-(u-1)l<n-q$ による。
+従って $\alpha<K$、ゆえに $\beta>0$ である。
+
+一般の加法群軌道を多項式で径数表示すると、$U,V,x,y$ も径数の多項式に取れる。
+実際、第一行の最大公約元を $U$ として $x,y$ を互いに素に取れば、
+行列式零から第二行は $(x,y)$ の多項式倍である。
+$P_H$ は軌道上非零定数なので $Q$ は定数であり、
+$h>0$ なら $V$ も非零定数である。従って全ての場合で $\partial R=0$ となる。
+
+\smallskip\noindent\textbf{核の決定。}
+第三の場合には、同じ軌道上で $x^u-\kappa V^{v-u}y^v$ が非零定数である。
+$x,y$ がともに非定数なら、微分と互いに素性から $x^{u-1}$ が
+$y$ の微分を、$y^{v-1}$ が $x$ の微分を割り、次数が矛盾する。
+従って両方とも定数となり、$\partial c=\partial d_0=0$ である。
+$d_0$ を可逆にすると $\mathcal R$ は $\C[c,d_0^{\pm1},b]$ となるから、
+核はこの局所化では $\C[c,d_0^{\pm1}]$ である。
+$b=d_0=0$ 上で $c$ は自由なので局所化前の核は $\C[c,d_0]$ となる。
+
+第二の場合で $i\ge1$ なら $j\ge2$ である。
+$R$ を係数体 $k=\C(R)$ に入れた一般ファイバーでは
+$c,d_0$ が同時に消えないので $z=b/d_0=a/c$ が正則であり、座標環は
+\[
+             k[d_0,c,z]/(d_0^{i+1}z-R-\kappa c^j)
+\]
+となる。ここでは補題\ref{lem:line-ruling-ml}の議論を指数 $i+1$ で使う。
+詳しくは、$d_0,c,z$ に重み $-1,0,i+1$ を付ける。
+関係式は斉次で、$d_0^{i+1}z$ を含まない標準形により
+$\partial$ の最高導分 $\delta$ が非零の斉次局所冪零導分となる。
+その核には $k$ 上非定数の斉次元がある。
+斉次元は $d_0^a z^b P(c)$、$a,b\ge0$ の形に書ける。
+$\delta c=0$ なら因子閉性から全生成元が核に入るので、
+$d_0,z$ の少なくとも一方が核に入る。
+$z$ が核に入れば、代数閉包上の一般軌道で
+$R+\kappa c^j$ は $(i+1)$ 乗である。この多項式には相異なる単根が
+二つ以上あるので、互いに素な各一次因子も軌道上で $(i+1)$ 乗となる。
+二つの $(i+1)$ 乗の差が非零定数なら両方とも定数となり、矛盾する。
+
+従って $\delta d_0=0$ であり、$d_0$ を逆にすれば
+$\delta c=\gamma d_0^e$、$\gamma\in k^*$、$e\in\Z$ となる。
+$\delta z=\gamma\kappa j d_0^{e-i-1}c^{j-1}$ の正則性から
+$e\ge i+1$ である。実際、$d_0$ の負冪の係数は
+$R+\kappa c^j$ で割れなければならない。
+よって $\partial d_0$ は零でなければ負の重みを持ち、
+標準形の各項が $d_0$ で割れる。局所冪零性から $\partial d_0=0$ である。
+元の環で $d_0$ を可逆にすれば $\C[d_0^{\pm1},R,c]$ となり、
+$b=d_0=0$ 上で $R=-\kappa c^j$ は非定数だから、核は $\C[d_0,R]$ である。
+
+最後に、得られた二つの多項式環で $R$ は既約であり、
+トーラス上での $P_H$ の $R$ に沿う重複度は $K$ である。
+第三の場合は $c,d_0$、第二の場合は $d_0,R$ がその一般点で
+$\mathcal R$ の局所座標の一部となるから、核の中でも $R^K$ が $P_H$ を割る。
+式\eqref{eq:line-fixed-weight}で結論を得る。
+\end{proof}

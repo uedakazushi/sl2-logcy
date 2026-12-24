@@ -1,6 +1,6 @@
 # SL₂ の厳密 log CY 開部分の分類
 
-2026-12-25 / v0.83
+2026-12-25 / v0.84
 
 ## 研究固有の方針
 
@@ -60,13 +60,14 @@
 - **[定理48.348](papers/sections/line-norm.tex)**。三次模型で一成分 $a$ の初項が $\gamma R_0^{6s}$ なら、$a=0$ 上の同じ行の他成分のノルムは $Y=0$ の枝を分けて取ると $\beta^3t^{\pm1}$、$t=(f+2+Z)/2$。$f=0$ で $z=Z/Y$ を添加すると $\beta^2$。枝を合わせた平面上では $\beta^6$ となる。
 - **[定理48.349・補題48.350](papers/sections/line-thirty.tex)、[補題48.351](papers/sections/line-smooth.tex)、[定理48.352・系48.353](papers/sections/line-wall.tex)**。系48.344の等号配置で $l=c-b$、$B=(b+c)/2$ とすると、$l$ の十二乗根で規格化した $B$ と右下成分の展開における最初の非定数係数の添字は $2,3,4,6$ に限られる。重み $(5,3,4)$ の節曲線で上界十を得てから、斉次局所冪零導分の不変曲線の滑らかさと重みを変えたときに現れる尖点で八以上を排除した。
 - **[補題48.354](papers/sections/line-two-poles.tex)、[定理48.355・48.356](papers/sections/line-ruling-final.tex)、[定理48.357–48.359](papers/sections/line-ruling-powers.tex)**。両模型で二つの極における Laurent 係数の整除性と微分の次数を比較し、母線の整数型のうち分母が $c_*$ の場合と、双次数 $(1,1)$ の階数二を排除。母線の冪型では二変数の交換と三重被覆上の加法群作用により重根に絞り、次の相殺の初項まで決定した。
-- **[定理48.360で母線の冪型を排除](papers/sections/line-ruling-exclusion.tex)**。両模型で最大直線次数を全同型について最小化する。冪型なら平方根の二枝での消滅位数による下界 $7I/20$ と反復微分による上界 $W_0/3$ が $I\ge W_0>0$ に反する。母線で残るのは $U_*=\alpha c_*^{j+1}/d_*$ の整数型。この整数型を定理48.383以降でさらに絞る。
-- **[定理48.363](papers/sections/line-conic-one.tex)・[定理48.364](papers/sections/line-conic-roots.tex)で双次数 $(1,1)$ を両模型から排除**。最大直線次数の最小化は不要。[命題48.361](papers/sections/line-conic-pole.tex)の次数評価と、二重被覆上の不変曲面の二点における消滅位数を使う。重みが二以上でどの二つも互いに素なら、[補題48.351直後の別証](papers/sections/line-smooth.tex)で座標軸の外での滑らかさと不交性も得る。無限遠点が動く場合は母線に限る。
+- **[定理48.360で母線の冪型を排除](papers/sections/line-ruling-exclusion.tex)**。両模型で最大直線次数を全同型について最小化する。冪型なら平方根の二枝での消滅位数による下界 $7I/20$ と反復微分による上界 $W_0/3$ が $I\ge W_0>0$ に反する。この段階で母線に残るのは $U_*=\alpha c_*^{j+1}/d_*$ の整数型。この整数型を定理48.383以降でさらに絞る。
+- **[定理48.363](papers/sections/line-conic-one.tex)・[定理48.364](papers/sections/line-conic-roots.tex)で双次数 $(1,1)$ を両模型から排除**。最大直線次数の最小化は不要。[命題48.361](papers/sections/line-conic-pole.tex)の次数評価と、二重被覆上の不変曲面の二点における消滅位数を使う。重みが二以上でどの二つも互いに素なら、[補題48.351直後の別証](papers/sections/line-smooth.tex)で座標軸の外での滑らかさと不交性も得る。従って曲線中心の排除には母線だけを調べればよい。
 - **[定理48.365・系48.366](papers/sections/line-six.tex)**。三次模型の上の四候補すべてで最初の係数対の像の閉包は直線。添字六では共通因子は重み九のものに限り、両係数は $Y$ の非定数多項式である。
 - **[定理48.369](papers/sections/line-binary.tex)・[定理48.371](papers/sections/line-binary-next.tex)**。三次模型で一般二次曲面上の最高二元形式を同時に三通りに表示する。全一次形式の $\mathbb C(f)$ 有理根の和集合は高々二点。独立な二つの一次形式が生成する環の非定数元で取ればちょうど一点または二点。[定理48.372・系48.373](papers/sections/line-cusp.tex)で尖点を残す重みは全てに共通して $6N$ または $5\nu$。
 - **[定理48.383で平行移動なしの母線を排除](papers/sections/line-pole-next.tex)**。[定理48.374](papers/sections/line-ruling-pole.tex)の三つの場合のうち第三は[定理48.379・48.380](papers/sections/line-ruling-parity.tex)、第二は定理48.381で排除。第一の有限降下では補正項の次数が最後に終端の次数を超える段に戻ると、最高重みの下界が微分の上界に反する。
-- **[定理48.390](papers/sections/line-shift-descent.tex)・[定理48.391](papers/sections/line-shift-linear.tex)で動く無限遠点を二次式に限定**。両模型で最大直線次数を全同型で最小に取る。中心が曲線なら非零平行移動を要する母線で $q=J=2,\ j=1,\ t=1/2,\ 2\mid n$、最大直線次数 $2n$ は **24以上**。[命題48.375](papers/sections/line-ruling-shift.tex)の $L=\deg(P-A/\lambda)$ が $t$ を超えれば[定理48.388](papers/sections/line-shift-large.tex)で $L=1$、$Dg_*^2$ は $C,D$ の二次式。$L\le t$ なら[定理48.384–48.387](papers/sections/line-shift-next.tex)と定理48.389で $L\le0,\ p=1$。交換後の $G_1=X-\eta u$ に対し $\nu(G_1)=n/(2s),\ u_*(G_1)_*^s=Q_2(u_*,v_*),\ n\ge2s(s+1),\ s\ge2$。いずれも必要条件で、実現は未決。
-- **三次模型の型 (ii)**。[尖点と直線次数の間の重み](papers/sections/line-cusp-next.tex)を独立な二つの一次形式が生成する環全体で調べた。最後の重み $\rho_0>5/3$ は達成され、奇整数でなければ全ての最高係数の $f$ 指数が $[-\nu/3,-\nu/4]$ に入る。母線と固定点での非同型判定は未解決。
+- **[定理48.395で両模型の曲線中心を全て排除](papers/sections/line-fixed.tex)**。周囲が $G$ と同型なら、四成分の最大直線次数を全同型で最小化すると一般の直線の無限遠点は固定される。非零平行移動の後、[定理48.390](papers/sections/line-shift-descent.tex)の二次式のうち $L=1$ は [定理48.392](papers/sections/line-shift-linear.tex) の二次曲線上の Laurent 展開で排除。$L\le0$ は [定理48.393](papers/sections/line-shift-small.tex) で $s=2$ に絞り、[定理48.394](papers/sections/line-shift-graded.tex) の八生成元と二通りの次数評価で排除した。
+- **[定理48.396](papers/sections/line-fixed-initial.tex)・[定理48.397](papers/sections/line-fixed-width.tex)で固定点における初項を制約**。次数は $m>n\ge l>q>0,\ T=m+q=n+l$。初項環の超越次数が二なら重み $T$ 未満の三型のいずれかがあり、最高導分がその関係式を殺す。第二型の $i\ge1$ と第三型で核を決定。超越次数一でも $n\ge9l$ または原始化後の $q\ge181$ なら同じ三型のいずれかの関係式を得る。固定点の排除と (P) は未解決。
+- **三次模型の型 (ii)**。[尖点と直線次数の間の重み](papers/sections/line-cusp-next.tex)を独立な二つの一次形式が生成する環全体で調べた。最後の重み $\rho_0>5/3$ は達成され、奇整数でなければ全ての最高係数の $f$ 指数が $[-\nu/3,-\nu/4]$ に入る。固定点での非同型判定は未解決。
 - **[定理48.300・系48.301](papers/sections/minimal-double.tex)** により、$B_p$ または $Y_h$ が $G$ と同型なら、どの同型でも修正前の環の非定数元は標準次数四以上である。$B_p$ の例外面の標準次数は $D\ge3L+1$（$L=M-1$）。$L\ge5$ または最大極 $m\ge4$ なら $D\ge3L+2$。$B_p$ で $D=3L+1$、または $Y_h$ で $D=7$ なら最小標準次数はちょうど四。(P) は未解決。
 - **[定理48.295](papers/sections/unipotent-horizontal.tex)** で、非自明な線形加法群作用とその自己同型による共役の一般軌道上で一次以下の函数は、修正前の環では定数に限る。標準次数に制限はない。[両側からの作用の不変函数と係数の微分](papers/sections/unipotent.tex)、[零の上の二枝と補間](papers/sections/unipotent-vertical.tex)、異なる次数の交換を使う。行・列の作用にはさらに二次までの排除がある。
 - 三次排除の論理は [中心との交点](papers/sections/minimal-centre.tex)・[巡回被覆](papers/sections/minimal-cyclic.tex)・[極の不等式](papers/sections/minimal-log.tex)・[無限遠の点](papers/sections/minimal-point.tex)・[定理48.288](papers/sections/minimal-exchange.tex)で直線型に帰着し、[曲線中心の排除](papers/sections/minimal-line-centre.tex)、[二重点での反復微分](papers/sections/minimal-a8.tex)、三重点の二重平面で結ぶ。三次模型 $Y_h$ の名称は $G$ 上の函数の標準次数とは独立である。
@@ -75,7 +76,7 @@
 
 完全分類の残りはアフィン二列での (P) に集中する。例外型では個々の根を標識した曲線の有界性から一歩進み、全根での一への接触次数の等式を使うと悪い値の位置が消えた。二列でも、未知の同型の次数には上界がないので、次数ごとの候補の列挙より全ての次数に通用する切断の制約を優先する。
 
-1. (P) には $B_\varphi,Y_h$ の周囲を $G$ から区別すれば十分。両模型に共通の母線を優先する。[定理48.390](papers/sections/line-shift-descent.tex)の分子 $Q_2$ に対し、$L=1$ なら [定理48.391](papers/sections/line-shift-linear.tex) の $x,y$ の極を元の式で測り、最高部への移行で失う次数を抑える。$L\le0$ なら $u,X$ の二つの極の交点での消滅位数と $u_*(G_1)_*^s=Q_2(u_*,v_*)$ の両端を比較する。固定点では [最高二元形式](papers/sections/line-binary-next.tex) と [最後の重み](papers/sections/line-cusp-next.tex) の共通表示を比較する。両型共通かつ最大三十なら [系48.366](papers/sections/line-six.tex) の係数直線に横断的な最初の係数を調べる。[ノート](01_research_notes.md)の直線次数の節を参照。
+1. (P) には $B_\varphi,Y_h$ の周囲を $G$ から区別すれば十分。[定理48.395](papers/sections/line-fixed.tex) により両模型共通の固定点を優先する。[定理48.396](papers/sections/line-fixed-initial.tex) の超越次数二では核が判明した二場合で $R$ の次の次数と $d_0$ を比較し、残りの第一型と第二型 $i=0$ では一般ファイバーの導分を調べる。超越次数一では [定理48.397](papers/sections/line-fixed-width.tex) の幅の判定を $l<n<9l,\ q\le180$ に拡張し、低い関係式が複数あるときの重複度を評価する。三次模型では  [最高二元形式](papers/sections/line-binary-next.tex) と [最後の重み](papers/sections/line-cusp-next.tex) の共通表示を比較する。両型共通かつ最大三十なら [系48.366](papers/sections/line-six.tex) の係数直線に横断的な最初の係数を調べる。[ノート](01_research_notes.md)の直線次数の節を参照。
 2. 独立な検査として、$Y_h$ の七次での分岐、$B_p$ の最小切断の負定値部分、周期汎函数の直交補を使う。$M=4$ の単項式の例では順序付き被覆に埋め込み Lagrange 球面がなく、$Z_k$ の議論の直接適用はできない。
 3. 例外型の公表前の検証では、定理31.8の形式変形で境界支持の豊富束を保つこと、規格化した周期微分の単元性、定理31.11の特異曲線を吹いた後の負の交点数、定理31.12の同時解消と消滅周期、定理31.17の被覆変換の延長を重点的に点検する。[ノート](01_research_notes.md)の検証箇所を参照。
 4. その他の重点検証は整数係数の特殊化、ノルムの分岐点での評価、対数 BMY の局所寄与、定理40.14の等号、最小切断の数体への特殊化、命題48.293の円錐への移行、命題48.294の異なる次数での交換、補題48.298の初項、定理48.302の整数係数による移送、命題48.307の有限射の接続写像と管の次数、定理48.312の原始性、命題48.314の例外曲線の行列式、補題48.317の境界被覆、命題48.320の正規化上の巻き数、定理48.324の共役積、命題48.326の境界付き曲面の被覆、補題48.329の導分の持ち上げ、補題48.333の二軸の合同、定理48.332の行列式比較。組版と計算の再現手順は [README](README.md) を参照。公表前の重点点検は以下の通り。
