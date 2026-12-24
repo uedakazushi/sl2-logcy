@@ -1,0 +1,114 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{尖点を残す重みでの四つの核}
+\label{subsec:line-cusp}
+前の二元形式では $f=0$ における修正中心の方程式の最高部は
+$\alpha^5$ であった。$\beta^3$ も残る重みを取ると、二つの回転を使える。
+
+\begin{theorem}\label{th:line-cusp}
+三次模型 $Y_h$ で
+\[
+           \deg(f,Y,Z,X)=(0,6,8,10)
+\]
+とし、$\C(f)$ 上の代表の最小重みを用いる。このとき次数環は
+\[
+  A^{\{\pm1\}},\qquad
+  A=\C[f,\alpha,\beta,v]/(fv-\alpha^5+\beta^3),\qquad
+  \deg(\alpha,\beta,v)=(3,5,15)
+\]
+である。符号は $\alpha,\beta,v$ に同時に作用し、
+$Y,Z,X$ の最高部は $\alpha^2,\alpha\beta,\beta^2$ とする。
+
+$Y_h\simeq G$ なら、定理\ref{th:line-binary-roots}の $\mathcal W$ 全体で
+一つずつ $u\in\{f,v\}$ と $w\in\{\alpha,\beta\}$ を選んで、
+全ての最高部を $\C[u,w]$ に入れることができる。
+特に $u=f$ なら各最高部は $w^{2i}P(f)$（$i>0$）であり、
+$u=v$ なら各最高部は
+\[
+           w^i v^j\prod_\ell(v-c_\ell w^{15/\deg w}),
+          \qquad c_\ell\in\C^*
+\]
+の非零定数倍である。
+\end{theorem}
+\begin{proof}
+$Z^2=XY+f(f+4)$ の標準形を取れば、補題\ref{lem:line-binary-cone}と同様に
+各元の最高部が求まる。$P_1/f,P_2/f,K/f^2$ は
+$\alpha v,\beta v,v^2$ を与え、従って右辺の生成元が全て持ち上がる。
+逆に $f^m g\in R$ となる最小の $m$ が正ならば、
+$f=0$ での制限は補題\ref{lem:cubic-graded}の $F^m H$ である。
+重み $3,5$ でのこの積の次数は $15m+\deg H$ であり、$g$ の重み以下である。
+$H$ の各項ごとに $F^2,\alpha F,\beta F$ と偶次数の単項式を用いて
+補題\ref{lem:line-binary-cone}と同じ持ち上げを行えば、
+重みを増やさずに $m$ を下げられる。これで次数環の主張を得る。
+
+$\mathcal W$ の任意の二元に対し、補題\ref{lem:line-binary-facet}の証明と
+同じ線形導分を取る。次数零部分は $\C[f]$ で、導分による $f$ の像はここに
+入らないから、最高導分は正次数の非零斉次局所冪零導分となる。
+これは $A$ 上の同じ性質を持つ導分 $\delta$ に持ち上がる。
+実際、超曲面の特異点は原点だけなので正規であり、符号による商は
+$\alpha=\beta=v=0$ の直線以外でエタールである。
+従って導分は余次元二で延長し、一般軌道は像の直線を避け、
+各変数の平方の軌道次数で持ち上げの次数が抑えられる
+（定理\ref{th:line-ten}の証明）。
+
+\smallskip\noindent\textbf{一変数の回転。}
+$\delta$ が $\alpha,\beta$ の両方を殺せば積 $fv$ も殺し、矛盾する。
+$\delta\alpha\ne0$ なら $\delta\alpha$ は $\alpha$ で割れないから
+$\deg\delta\equiv-3\bmod 5$ である。従って $\delta\beta,\delta f,\delta v$ は
+いずれも $\alpha^4$ で割れる。同様に $\delta\beta\ne0$ なら
+$\delta\alpha$ は $\beta^2$ で割れる。両方が動くと一般軌道上で
+$\alpha,\beta$ の次数が互いに他方より大きくなるので不可能である。
+
+固定された方を $w$、動く方を $p$ とし、$p=\alpha$ なら $e=5$、
+$p=\beta$ なら $e=3$ とする。重みによる回転のうち $p$ だけを
+原始 $e$ 乗根倍するものは加法群作用を正規化する。
+一般軌道において $p$ の根は全て回転の固定点であり、根があるので
+その軌道自体が保たれる。回転は軌道上非自明だから固定点は一つしかなく、
+またそこで他の三変数の微分が消えるから $p$ の根は単純である。
+従って $p$ は軌道上の一次座標である。$f,v$ はともに $p^e$ の多項式で、
+積が $p^e$ に関して一次だから、一方は定数である。
+一般軌道の稠密性より $(\delta f)(\delta v)=0$ である。
+
+固定された方を $u$ とすると、$u$ を可逆にした環は
+$\C[u^{\pm1},w,p]$ で、核は $\C[u^{\pm1},w]$ である。
+$u=0$ 上でも $w$ は超越的だから、元の環での核は $\C[u,w]$ となる。
+従って任意の二つの最高部は四つの環の一つにともに属する。
+
+\smallskip\noindent\textbf{選択の統一。}
+$A$ の元は $\C[\alpha,\beta]$ 上、$1$ と $f,v$ のそれぞれの正冪により
+一意に展開される。$f$ の正冪が現れる最高部と $v$ の正冪が現れる最高部は
+共存できず、同様に係数に $\alpha$ が現れるものと $\beta$ が現れるものも
+共存できない。これで同時に $u,w$ を選べる。
+各最高部の重みは補題\ref{lem:line-positive}から正である。
+\end{proof}
+
+\begin{corollary}\label{cor:line-cusp-extremes}
+定理\ref{th:line-cusp}の重みを $W$ と書く。三次模型が $G$ と同型なら、
+$\mathcal W$ 全体で同じ符号 $\epsilon\in\{1,-1\}$ により、
+次のいずれか一方が同時に成り立つ。$n_g=2N(g)$ とし、
+$P_g$ は元ごとに変わる非零多項式とする。
+\[
+\begin{array}{lll}
+ W(g)=3n_g\ge5\nu(g),&
+ G_g=\alpha^{n_g}P_g(f^\epsilon),\\[2pt]
+ W(g)=5\nu(g)\ge3n_g,&
+ \operatorname{in}_\nu g=(Z^2/Y)^{\nu(g)/2} P_g(f^\epsilon),&
+ 2\mid\nu(g).
+\end{array}
+\]
+ここで $G_g$ は変数を取り替える前の二元形式である。
+\end{corollary}
+\begin{proof}
+標準形で $Y^iZ^kX^j$（$k=0,1$）の指数を
+$(A,B)=(2i+k,2j+k)$ と書くと
+\[
+       n_g=\max(A+B),\qquad \nu(g)=\max B,\qquad
+       W(g)=\max(3A+5B).
+\]
+実際、$X=(Z^2-f(f+4))/Y$ の代入で $Z^B$ の係数には $Y^{i-j}$ が付き、
+$B$ を固定しても異なる項は相殺しない。
+前定理で $w=\alpha$ なら $W$ の最高部には必ず $B=0$ の項がある。
+実際、$\beta=0$ で $v=\alpha^5/f$ となり、$v$ の異なる冪は
+$f$ の異なる冪を与える。このとき $3(A+B)=W$ は $B=0$ でのみ可能である。
+$w=\beta$ なら同様に $\alpha=0$ で $v=-\beta^3/f$ となり、
+$5B=W$ は $A=0$ でのみ起こる。符号は $u=f$ のとき正、$u=v$ のとき負である。
+\end{proof}

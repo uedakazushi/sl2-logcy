@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.76).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.80).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -37,6 +37,7 @@
 31. Line filtrations, generators of the semigroups and sixth-degree truncation.
 32. Plane invariants, degrees of pencils, pair dimensions and first sextic differences.
 33. Curve descent, axial identities, the auxiliary nodal curve and seven indices.
+34. Largest pole, conic bounds, shifted chart and cusp weights.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -2402,7 +2403,48 @@ def check_line_poles():
     print("two poles, exchanges, square-root bounds and four lifts: OK")
 
 
+def check_line_next():
+    """Finite tests, independent of existence of the actions or of a model."""
+    # Standard monomials at the largest pole after dU=Z.
+    table = set()
+    for v, m, i in product(range(10), range(-10, 11), range(14)):
+        r = m + max(0, m) + i
+        if r > 0:
+            a, b = v + max(0, m), i + max(0, m)
+            assert 2*b >= r and a+b >= r
+            assert (r, a, b) not in table
+            table.add((r, a, b))
+    for j, r, s0 in product(range(1, 10), range(1, 15), range(1, 10)):
+        for p0 in range(1, (j+1)*s0):
+            h = min(j*s0, (j-1)*s0+p0)
+            if (s0-1)*h < s0 and s0 > 1:
+                assert j == p0 == 1
+            for b in range((r+1)//2, r+6):
+                assert ((j+1)*s0-p0)*r + 2*p0*b + 2*s0*(max(0, r-b)-r) >= h*r
+    # Two-point estimates. The exceptional quadratic needs the kernel argument.
+    for q0 in range(2, 49):
+        for r in range(1, (q0+1)//2+1):
+            for t0 in range(1, 8*r+1):
+                u0 = 8*(q0+1+r)-t0
+                assert (8*r+t0)*u0 <= 64*r*min(3*q0, 2*q0+2*r)
+                if q0 % 2 == 0 and q0 > 2:
+                    assert (16*r+t0)*u0 <= 256*r*q0
+    for s0 in range(2, 40):
+        for ell in range(1, 11):
+            b = Fraction(2*s0*ell-1, s0*ell)
+            h = 2*s0+1-b
+            assert ell*h >= (2*s0-1)*(b-1+Fraction(1, s0))
+    # Shifted chart (lambda rescaled to 1), and simultaneous cusp weights.
+    P, X0 = symbols('P X0')
+    U = (P-X0)/(d-1)
+    assert cancel((1+c*(P+U))/d - ((1+c*X0)/d + c*U)) == 0
+    for i, j, k in product(range(20), range(20), [0, 1]):
+        assert 6*i+10*j+8*k == 3*(2*i+k)+5*(2*j+k)
+    print("largest pole, two conic bounds, shifted chart and cusp: OK")
+
+
 if __name__ == "__main__":
+    check_line_next()
     check_line_poles()
     check_line_descent()
     check_line_wall()
