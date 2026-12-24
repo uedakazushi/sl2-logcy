@@ -1,0 +1,320 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{五つの退化値の重み}
+\begin{theorem}\label{th:five-residual}
+$D_5$ 型が実現するなら、式\eqref{eq:collision-integral}の向きを
+定理\ref{th:remaining}のように取って
+\[
+ 2\le p\le5,\qquad e=2p+1,\qquad
+ (w_1,w_2,w_3,w_4,w_5)=(3/2,1,1,1,1)
+\]
+である。$p=2$ は同定理の第一の場合、$p\ge3$ は第二の場合である。
+零での巡回は全て正で、長さは $1,2,2$ であり、
+長さ二の二巡回は同じ先頭項の組をもつ。
+\end{theorem}
+
+\begin{proof}
+まず可能な重みを絞る。定理\ref{th:collision-bmy}の証明で使った
+$W=\sum_i w_i$ は式\eqref{eq:collision-wsum}から一以上である。
+式\eqref{eq:slope-identity}の左辺は $4(W+\Delta)$ 以上、従って六以上なので $T>0$ である。
+実際、等号で $T=0$ なら $r_0=5$ かつ全ての $w_i$ が $1/5$ となるが、
+長さ一の正の巡回では $2w_i$ は整数である。
+従って前定理の証明より $2\le B\le\sqrt5$、すなわち $B=2,\ r_0\le3$ で、式\eqref{eq:collision-short}は
+\begin{equation}\label{eq:five-short}
+ 6w_1+4w_2+2w_3+(2+m)\Delta\le5(r_0+1)\le20
+\end{equation}
+となる。$m=0$ なら左辺の $\Delta$ の係数は $12/5$ に取れる。
+
+\smallskip\noindent\textbf{先頭項の一致する二本。}
+$a_i<e/2$ の二本なら補題\ref{lem:collision-norm}から
+長さ二の正の二巡回と長さ一の正の一巡回である。
+前者の共通の重みを $w$、後者の重みを $u$ とする。
+$e$ が偶数なら $w$ は正の半奇整数で $u$ は非負整数、
+奇数なら $w$ は正の整数で $u$ は正の半奇整数である。
+式\eqref{eq:five-short}の最初の三項は
+$12w+6\max(0,u-w)$ である。
+$e$ が偶数なら $(2+m)\Delta$ は、$m=0$ の係数の改良を使えば
+真に二より大きく、$w=1/2,\ u=0,1,2$ に限る。
+奇数なら $w=1,\ u=1/2,3/2$ に限る。
+
+$a_i=e/2$ の二本なら補題\ref{lem:collision-balanced}により
+$e$ は偶数で、平衡な枝（$w_i=0$ の枝）が三本または四本あり、
+負の巡回が少なくとも二つある。
+四本全てが負なら $r_0=1$ であり、
+式\eqref{eq:collision-wsum}から $w_1=W\ge3/2$ なので
+式\eqref{eq:five-short}に反する。
+平衡な四本の中に正の二本 $i,j$ がある場合も除ける。
+実際、$e_i-e_j,e_i+e_j$ にそれぞれ命題\ref{prop:collision-twin}の
+証明を適用できる。二つの根は直交するので、
+対応する二成分の差の台は互いに素である
+（補題\ref{lem:collision-balanced}の証明と同じ）。
+一方の組の正側の成分を $\Gamma$ とすると
+式\eqref{eq:collision-gram}より
+$\beta_{\Gamma i}-\beta_{\Gamma j}=1,\ \beta_{\Gamma i}+\beta_{\Gamma j}=0$ となる。
+しかし負の巡回の存在から $m_\Gamma$ は偶数であり、両座標は整数である。
+
+従って平衡な枝は三本である。残る二本が長さ二の巡回なら
+$r_0=2$ で、式\eqref{eq:five-short}より $w_1=w_2=1/2$ となって
+$W\ge3/2$ に反する。よって残る二本は長さ一であり、
+$(w_1,w_2)=(1,1),(2,1)$ だけが残る。
+
+\smallskip\noindent\textbf{係数の位数。}
+$\eta=e/2-p$ とする。定理\ref{th:remaining}の第一の場合は
+$5e/2-W=M\le e+(e-1)/2$ なので $W\ge e+1/2$ となる。
+従って $e=5,\ W=11/2,\ (w,u)=(1,3/2)$ に限る。
+このとき $2\le\ell\le p,\ p+\ell<e$ から $p=\ell=2$ である。
+
+第二の場合には
+\[
+ \eta\ge w_1,\qquad 3\eta-W>-2,\qquad 5\eta>W
+\]
+が同時に成り立つことはない。実際、$v=\ord_0$ として
+$X^2-4t^e$ による除法から
+$v(P_i^{\mathrm c})\ge\sum_{j=1}^{3-i}a_j$ である。
+第一の条件からこれは $(3-i)p$ 以上であり、
+式\eqref{eq:weight-a}の $a$ は $p$ である。
+式\eqref{eq:slope-coeff}より
+\[
+ 2v(\beta)\ge2p+3\eta-W,\qquad 2v(d)\ge4p+5\eta-W
+\]
+なので、残り二条件から $v(\beta)\ge p,\ v(d)>2p$ となり、
+命題\ref{prop:weight}に反する。
+候補を比較するときは $\eta$ が、偶数 $e$ のとき正の整数、
+奇数 $e$ のとき正の半奇整数であることを使う。
+例えば $(w,u)=(1,3/2)$ で $\eta\ge3/2$ なら $3\eta-W\ge-1$ であり、
+整数への丸めが必要になる。従って偶数 $e$ では $\eta=1$ で $(w,u)=(1/2,2)$ または
+$(w_i)=(2,1,0,0,0)$、奇数 $e$ では $\eta=1/2$ で
+$(w,u)=(1,1/2),(1,3/2)$ だけが残る。
+
+\smallskip\noindent\textbf{偶数の排除。}
+$e$ が偶数のとき
+\[
+ F(t,\epsilon\,2t^{e/2})=t^p(t^{\eta}b-\epsilon d)^2
+ \qquad (\epsilon=\pm1)
+\]
+である。$(w,u)=(1/2,2)$ なら全ての $w_i$ は正なので両辺の位数は
+$M=5e/2-4$ のはずだが、$p$ と偶奇が異なって矛盾する。
+
+$(w_i)=(2,1,0,0,0)$ では $M=5e/2-3\equiv p\bmod 2$ である。
+$\Phi(t,x)=t^{-M}F(t,t^{e/2}x)$ と置くと
+$\Phi(0,x)$ は三次である。負の二つの巡回は $x=2,-2$ に向かうので、
+どちらかの $\epsilon\,2$ はこの三次式の単根で、負の巡回に対応する。
+その根を $x(t)$ と書く。
+$x(t)\not\equiv\epsilon\,2$ なら $v(x(t)-\epsilon\,2)=v(\Phi(t,\epsilon\,2))$
+は偶数である。従って $x(t)^2-4$ は Laurent 級数体で平方となり、
+二直線の方向が区別できるため巡回は正となってしまう。
+
+$x(t)\equiv\epsilon\,2$ の場合、$\lambda=\epsilon t^{e/2}$ とすると
+$Ad=\lambda b$ であり、平行な二直線は
+$V=Y+\lambda Z/A$ についての二次式 $AV^2-bV+P(t,2\lambda)$ の根で定まる。
+この判別式について
+\[
+ F_X(t,2\lambda)=4\lambda P(t,2\lambda)-bd
+ =-\frac{\lambda}{A}\bigl(b^2-4A P(t,2\lambda)\bigr).
+\]
+左辺の位数は $M-e/2$ なので、判別式の位数 $M-e+p$ は偶数であり
+この場合も巡回が正となる。これで偶数は全て除かれた。
+
+\smallskip\noindent\textbf{奇数の場合の上界。}
+$(w,u)=(1,1/2)$ は以下の補題\ref{lem:five-half}で排除する。
+$(w,u)=(1,3/2)$ で第二の場合とする。
+$v(F(t,0))=5p-3$ であり、
+\[
+ v(P_2^{\mathrm c})\ge p-1,\quad
+ v(P_1^{\mathrm c})\ge 2p-1,\quad
+ v(P_0^{\mathrm c})\ge3p-2,\quad
+ v(\beta)\ge p-2,\quad v(d)\ge2p-1
+\]
+である。従って $F(t,0)$ の最低次は $Cb^2$ からしか来ず、
+$v(\beta)=p-2$ である。$\bar\beta=0$ なので $p\ge3$ となる。
+命題\ref{prop:weight-two}で
+$a=p-4/3,\ \rho=p-2,\ \tau=2/3$ と取る。
+$2a<v(d)$ であり、最小値 $3p-4$ を与えるのは $i=3$ だけである。
+よって $\varepsilon=p-6+4/p<1/3$ となり、$p\le5$ を得る。
+\end{proof}
+
+\begin{lemma}\label{lem:five-half}
+$r=5,\ e=2p+1$ で定理\ref{th:remaining}の第二の場合とする。
+$w_i$ が $1,1,1,1,1/2$ となることはない。
+\end{lemma}
+\begin{proof}
+$v=\ord_0$ とし、$F_j$ を $X^j$ の係数とする。
+根の位数は $p-1/2$ が四つと $p$ が一つである。従って
+\[
+ v(F_0)=5p-2,\quad v(F_1)=4p-2,\quad
+ v(F_2)\ge3p-1,\quad v(F_3)\ge2p-1,\quad v(F_4)\ge p.
+\]
+第二の等号は最小位数を与える積が一つだからである。除法から
+$v(P_i^{\mathrm c})\ge3p-1,2p-1,p$（順に $i=0,1,2$）を得る。
+式\eqref{eq:slope-coeff}によれば $v(\beta)\ge p-1,\ v(d)\ge 2p-1$ である。
+式\eqref{eq:collision-integral}で $F_0$ の最小位数は $Ad^2$ だけから、
+$F_1$ の最小位数は $-bd$ だけから来る。よってともに等号である。
+
+命題\ref{prop:weight-two}で
+$a=p-2/3,\ \rho=p-1,\ \tau=1/3$ と取る。
+$2a<v(d)$ であり、上の下界から最小値 $3p-2$ を与えるのは
+$i=3$ だけである。$v(\beta)=\rho$ なので同命題から
+$\varepsilon=p-3+1/p<1/3$、従って $p=2$ である。
+
+式\eqref{eq:line-pfaffian}では $k=1,\ \bar H_*=0$、
+$\bar Q=Z^2-d_0Z$、$d_0=(t^{-3}d)(0)\ne0$ である。
+$Z\ne0$ に限れば同式は $G$ を与える。実際、第一、三、四式だけでよく、
+$t=X=0$ 上では $Y=W=0,\ Z=d_0$ で $T$ を自由とする直線となる。
+三式の $Y,W,Z$ による微分はここで独立である。
+それ以外は既に $G$ と一致するので双方で余次元二の集合を除いた
+正規アフィン模型の比較により主張が従う。
+この直線の閉包を $\Gamma_*$ とすると $t,X$ は横断座標で
+$m_{\Gamma_*}=1$、$u=2$ である。
+
+ここで各成分 $\Gamma$ に対し $m=m_\Gamma$、
+$B_\Gamma=\sum_{(a,b)\in V_\Gamma}b$ とすると、
+\begin{equation}\label{eq:five-norm}
+ p m=e(3m/2-B_\Gamma)-2\sum_i w_i\beta_{\Gamma i}.
+\end{equation}
+実際、補題\ref{lem:collision-norm}の $h$ の横断面上のノルムに
+定理\ref{prop:special-cost}の証明と同じ重みを付ける。
+$\lambda,\mu$ の重みを $x,e-x$ とし、$x$ を零から $e$ まで動かす。
+初期値は零で、初期傾きは $4m-B_\Gamma$ である。
+これは $t=0$ で $h=\lambda^2 Z$ かつ $YZ=-\bar H(X)$、
+$\ord_0\bar H=2$ であることによる。
+最終値は $h\iota(h)=AF$ から $pm$ である。
+重み $a_i,e-a_i$ での傾きの減少量への寄与はそれぞれ
+$b_{\Gamma i},m-b_{\Gamma i}$ である。
+ここで $\lambda_i\sim X_i$ を選んだ。この傾きの計算は
+$N=5$ で全ての $0<a_i<e/2$ に対して使える。
+詳しくは根を分離する $t=w^Q$ の後、横断面上のノルムから
+$\prod_i(\lambda-\lambda_i)^{b_{\Gamma i}}(\lambda-\mu_i)^{m-b_{\Gamma i}}$
+を割ると、補題\ref{lem:collision-norm}と同じく
+残る因子の台は $\lambda\mu=w^{Qe}$ の垂直二素因子に限られる。
+その $Qe$ 乗は単元と $\lambda,\mu$ の整数冪の積である。
+実際、$\lambda,\mu$ の主因子はそれぞれの垂直素因子の $Qe$ 倍であり、
+この面は正規である。従って残る因子の重みは $x$ の一次式となり、
+傾きの変化は上記の積だけから来る。従って
+\[
+ pm=e(4m-B_\Gamma)
+   -\sum_i\bigl((e-a_i)b_{\Gamma i}+a_i(m-b_{\Gamma i})\bigr)
+\]
+となり、式\eqref{eq:five-norm}を得る。
+
+$\Gamma_*$ では $\sum_i w_i\beta_{\Gamma_*i}=-9/4$ であり、
+$\sum_iw_i=9/2$ より全ての $\beta_{\Gamma_*i}$ が $-1/2$ である。
+他の任意の成分と $\Gamma_*$ に式\eqref{eq:collision-gram}を用いると
+$B_\Gamma=3m/2-\sum_i\beta_{\Gamma i}$ を得る。
+従って式\eqref{eq:five-norm}は
+\[
+ 2m=\sum_i(5-2w_i)\beta_{\Gamma i}
+\]
+となる。位数 $p-1/2$ の四根は長さ二の正の二巡回である。
+命題\ref{prop:collision-twin}の二成分のうち正側を取ると $m$ は偶数で
+$\beta_\Gamma=(a+1,a+1,a,a,b)$（$a,b\in\Z$）である。
+実際、二成分の方向と $m$ は同じで、式\eqref{eq:collision-gram}から
+$\beta_{\Gamma_+}\cdot(\beta_{\Gamma_+}-\beta_{\Gamma_-})=2$ となる。
+従って $2m=6(2a+1)+4b$ となり矛盾する。
+\end{proof}
+
+\begin{corollary}\label{cor:five-three}
+定理\ref{th:five-residual}の $p=2$ は起こらない。
+また無限遠の巡回は一つで $\Delta=1/2,3/2$ に限る。
+\end{corollary}
+\begin{proof}
+$p=2$ なら第一の場合であり、$\bar\alpha=1,\ \bar\beta\ne0$ である。
+命題\ref{prop:lineend}の証明の $Y\ne0$ の議論により、
+式\eqref{eq:deeper-model}は $t=X=0,\ Y=\bar\beta,\ Z=0$ で
+$W$ を自由とする直線を与える。実際、二式の $Y,Z$ による微分は独立であり、
+$Y\ne0$ では正規アフィン模型の比較が使える。
+この直線の閉包を $\Gamma_*$ とすると $m_{\Gamma_*}=1,\ u=0$ である。
+式\eqref{eq:five-norm}はこの場合にも同じ証明で成り立ち、
+$\sum_iw_i\beta_{\Gamma_*i}=11/4$ だから
+全ての $\beta_{\Gamma_*i}$ は $1/2$ である。
+式\eqref{eq:collision-gram}より他の各成分では
+$B_\Gamma=m_\Gamma/2-\sum_i\beta_{\Gamma i}$ であり、
+式\eqref{eq:five-norm}から
+\[
+ -3m_\Gamma=\sum_i(5-2w_i)\beta_{\Gamma i}
+\]
+となる。命題\ref{prop:collision-twin}で得る正側の成分について
+$m_\Gamma=2P,\ \beta_\Gamma=(b,a+1,a+1,a,a)$ と書く。
+ここで $P,a,b$ は整数で、$A=2a+1$ と置けば上式は $-3P=3A+b$ である。
+一方、式\eqref{eq:collision-gram}の対角項は
+$A^2+b^2=P^2+1$ を与え、$b\equiv P\bmod2$ となるから矛盾する。
+
+無限遠で $m=3$ なら $n=2$ より $k$ が奇数で、$\Delta=k-e$ は正の偶数である。
+式\eqref{eq:five-short}から $15+5\Delta\le20$ となり矛盾する。
+従って $m=0$ であり、同式の改良により $15+(12/5)\Delta\le20$ となるから、
+正の半奇整数 $\Delta$ は $1/2,3/2$ に限る。
+\end{proof}
+
+\subsection{付値の傾きの幅による排除}
+\begin{theorem}\label{th:five-none}
+$D_5$ 型の厳密な開部分は存在しない。
+\end{theorem}
+\begin{proof}
+定理\ref{th:five-residual}と系\ref{cor:five-three}より
+$p=3,4,5$ のいずれかであり、特に $e=2p+1\ge7$ である。
+式\eqref{eq:line-pfaffian}では $k=1,\ \bar Q=Z^2,\ \bar M=0$ となる。
+実際、$\gamma=t,\ v(\delta)\ge p-1,\ v(P_0)\ge2p-2$、
+$v(H(t,0))\ge2p-1$ である。従って $G_0$ 上で
+\[
+ XW=-Y^2,\qquad XT=-Z^3 .
+\]
+$YZ=-\bar H(X)$、$\ord_0\bar H=2$ なので、
+全ての局所枝の方向 $u$ は
+\begin{equation}\label{eq:five-interval}
+ \tfrac12\le u\le\tfrac53
+\end{equation}
+を満たす。
+
+$G_0$ が $\Gamma$ の一般点で滑らかならば、さらに
+\begin{equation}\label{eq:five-inside}
+ \tfrac23\le u\le\tfrac32
+\end{equation}
+である。実際、$u$ の既約分母を $l$ とすると $m_\Gamma=l k_\Gamma$ である。
+$B_\Gamma=m_\Gamma u$ であり、式\eqref{eq:five-norm}に
+式\eqref{eq:collision-gram}の対角項と $\sum_i w_i^2=25/4$ を使うと
+\[
+ \left|e(u-1)-\tfrac12\right|
+ =\frac{2|\beta_\Gamma\cdot w|}{m_\Gamma}
+ \le \frac52\sqrt{1+\frac{4}{l^2 k_\Gamma}} .
+\]
+$l\ge4$ なら右辺は $5\sqrt5/4<17/6$ であり、
+$u<2/3$ では左辺が $17/6$ より大きく、
+$u>3/2$ でも左辺が三より大きい。
+$l\le3$ で式\eqref{eq:five-interval}の中にあり
+式\eqref{eq:five-inside}を満たさないのは $1/2,5/3$ だけであるが、
+どちらも左辺が四以上、右辺が $5\sqrt2/2$ 以下なので除かれる。
+
+全ての方向の最小値を $a$、最大値を $b$ とする。
+命題\ref{prop:collision-twin}から滑らかな成分が存在する。
+定理\ref{th:collision-gram}の証明で見たように、
+滑らかな成分の方向は節点の二方向の間にもその端にも来ない。
+従って $a,b$ の少なくとも一方は滑らかな成分の方向であり、
+式\eqref{eq:five-interval}、\eqref{eq:five-inside}から $b-a\le1$ となる。
+
+一方、$a_0^+=3$ より定理\ref{th:collision-gram}の $E$ には四成分がある。
+ベクトル $\beta_\Gamma$ は三つの巡回上で一定だから、同定理の階数の比較より
+$\sum_\Gamma c_\Gamma\beta_\Gamma=0$ を満たす非零の実係数があり、
+$\sum_\Gamma c_\Gamma m_\Gamma=1$ と規格化できる。
+\[
+ L(x)=\sum_\Gamma c_\Gamma\sum_{(a',b')\in V_\Gamma}
+           a'\mathbf1_{b'/a'>x}
+\]
+と置いて式\eqref{eq:collision-gram}を両側で縮約すれば
+\[
+ 0=\frac{1-(b-a)}4+\sum_\Gamma k_\Gamma c_\Gamma^2
+       +\int_a^b(L(x)-1/2)^2\,dx .
+\]
+実際、距離項は $-\int_a^b L(x)(1-L(x))\,dx$ である。
+従って $b-a=1$、滑らかな成分の係数は全て零で、
+開区間上で $L(x)$ はほとんど至る所 $1/2$ である。
+しかし滑らかな成分が与える端の方向を節点の枝は持たないので、
+その端の近くで $L(x)$ は一または零となる。これは矛盾である。
+\end{proof}
+
+\begin{corollary}\label{cor:D-complete}
+単元階数一の輪型で一般点上の境界直交格子が $D$ 型である厳密な開部分は、
+定理\ref{th:all-fricke}の $D_4$ 型の五次元族で尽くされる。
+同型は定理\ref{th:fricke}で判定でき、周囲に延長する。
+\end{corollary}
+\begin{proof}
+定理\ref{th:collision-bmy}で階数六以上、定理\ref{th:five-none}で階数五を除き、
+定理\ref{th:all-fricke}を適用する。
+\end{proof}

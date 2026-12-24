@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.66).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.67).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -28,6 +28,7 @@
 22. Even degree, the first denominator and the two inverse configurations.
 23. Cartier exponents, coefficient gaps and bounded multipliers.
 24. Cone weights, edge exponents, reversed polynomials and the last two rank-six cases.
+25. Rank five: endpoint weights, two scaling exponents, slope bounds and Gram identity.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -1806,7 +1807,62 @@ def check_minimal_and_rank():
     print("Cone weights, reversed polynomials, rank and last two weights:", rows, "cone cases")
 
 
+def check_five():
+    """Check the endpoint inequalities and the contraction of the Gram matrix."""
+    F = Fraction
+    half = F(1, 2)
+    cases = set()
+    for parity in (0, 1):
+        # Positive cycles 2, 2, 1. Minimize the Delta-term over m and Delta.
+        cost = F(6, 5) if parity else F(12, 5)
+        for i, j in product(range(1, 13), range(13)):
+            if i%2 == parity or j%2 != parity:
+                continue
+            w, u = i*half, j*half
+            if 12*w+6*max(0, u-w)+cost <= 20:
+                cases.add((parity, w, u))
+    assert cases == {(1, 1, half), (1, 1, 3*half), (0, half, 0),
+                     (0, half, 1), (0, half, 2)}
+    # The other possibility after the parity obstruction for four balanced roots.
+    assert {(a,b) for a in range(1,10) for b in range(1,a+1)
+            if 6*a+4*b+F(12,5) <= 20} == {(1,1), (2,1)}
+    residual = set()
+    for parity, w, u in cases | {(0, 0, 1), (0, 0, 2)}:
+        W = 4*w+u if w else u+1
+        for i in range(1, 12):
+            eta = i*half
+            if i%2 != parity or eta >= W:
+                continue
+            if eta >= max(w, u) and 3*eta-W > -2 and 5*eta > W:
+                continue
+            residual.add((w, u, eta))
+    assert residual == {(half, 2, 1), (0, 2, 1), (1, half, half), (1, 3*half, half)}
+    for P in range(2, 41):
+        for tau, rho, residue in [(F(1,3), P-1, P-3+F(1,P)),
+                                  (F(2,3), P-2, P-6+F(4,P))]:
+            a, sigma = rho+tau, P-tau
+            assert (rho*sigma-tau*(a+4*sigma))/P == residue
+            assert (residue < F(1,3)) == (P <= (2 if tau == F(1,3) else 5))
+    for e in (7,9,11):
+        for m in range(1,101):
+            for b in range((m+1)//2, 5*m//3+1):
+                slope = F(b,m)
+                if (e*(slope-1)-half)**2 <= 25*(F(1,4)+F(1, slope.denominator**2)):
+                    assert F(2,3) <= slope <= F(3,2)
+    v = symbols("v0:4")
+    h = symbols("h0:3")
+    d = [0, h[0], h[0]+h[1], sum(h)]
+    total = sum(v)
+    distance = sum(v[i]*v[j]*(d[j]-d[i]) for i,j in combinations(range(4), 2))
+    norm = total**2/4-distance
+    completed = total**2*(1-sum(h))/4+sum(
+        h[i]*(sum(v[i+1:])-total/2)**2 for i in range(3))
+    assert expand(norm-completed) == 0
+    print("Rank five: endpoint weights, two scaling exponents, slope bounds and Gram identity.")
+
+
 if __name__ == "__main__":
+    check_five()
     check_minimal_and_rank()
     check_cartier()
     check_even_disc()
