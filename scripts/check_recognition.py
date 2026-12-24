@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.61).
+"""Checks for the recognition section (sections 42 and 48, v0.62).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -23,6 +23,7 @@
 17. Three finite tables for nonconstant leading coefficients of large poles in degree seven.
 18. Graph components, mixed tangents and local ramification for pole order sixteen.
 19. Scaling identities for short orbits and the small pole pairs.
+20. Odd degree, quartic invariant, genus, auxiliary weights and repeated roots.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -1476,7 +1477,129 @@ def check_mixed_faces():
     print('Mixed tangents for three additional pole configurations checked')
 
 
+def check_negative_exponent():
+    """Negative first Laurent exponent. Support bounds and the auxiliary substitutions."""
+    from itertools import product
+    from math import comb
+    from sympy import symbols, expand
+    y,w,u,t,l,p = symbols('y w u t l p')
+    assert [(h,m,L) for h,m in [(2,5),(2,7),(2,9),(3,8)]
+            for L in range(3,6) if 3*h<=m and L*h<=m+1<=(L+1)*h
+            and (m!=9 or L==3)]==[(2,7,3),(2,7,4)]
+    for L in (3,4):
+        W=9*L-1
+        for a in (3,4):
+            pairs=[(j,r) for j,r in product(range(1,(W//4+1)//L+1),range(13))
+                   if L*r+L-3>=a*(L*j-1) and 0<2*r-5*j<2*(a-1)]
+            assert pairs==([(1,3),(1,4),(2,6)] if a==3 else [(1,3),(1,4),(1,5),(2,7)])
+        assert ((2*W)//7+1)//L==2
+        for j in (1,2):
+            base={}
+            face={}
+            for i,q,b,k in product(range(W//7+1),range(W//4+1),range(W//5+1),range(W//2+1)):
+                d=7*i+4*q+5*b+2*k
+                if b*q or d>W: continue
+                if d==W and not (i==L and b==1 and k==L-3 or i==5): continue
+                h=q+1-b+j*(i-L)
+                r=4*b+k-i-1
+                if 3*h+2*r>0 or (3*h+2*r==0 and h!=0): continue
+                if h==r==0:base[i]=q
+                if h>0 and -j*r<=4*h:
+                    assert (i,h,r) not in face
+                    face[i,h,r]=q
+            assert base=={i:max(0,j*(L-i)-1) for i in range(L+1)}
+            expected={(i,1,-2) for i in range(1,L+1)}|{(i,2,-4) for i in range(3,L+1)}
+            if j==1:
+                expected|={(i,1,-3) for i in range(2,L+1)}|{(i,1,-4) for i in range(3,L+1)}
+                if L==4:expected|={(4,2,-5),(5,2,-6)}
+            elif L==4:expected.add((5,3,-6))
+            assert set(face)==expected
+            if j==2:
+                for (i,h,r),q in face.items():
+                    assert q+2*i-h==2*L-1
+                expr=sum(comb(L,i)*(-l)**(L-i)*u**q*(u**2*t)**i for i,q in base.items())
+                assert expand(expr-u**(2*L-1)*((t-l)**L+(u-1)*t**L))==0
+    F=(3*l**2*y**2-2*l**3*y-l*y**3)/p
+    assert F.subs(y,l)==0 and F.diff(y).subs(y,l)==l**3/p
+    print("First Laurent exponent -2. Reduction, supports and coefficient identities verified.")
+
+
+def check_odd_genera():
+    """Endpoints of the full Hurwitz bound, including the poles."""
+    from math import gcd
+    hits = set()
+    for L in range(3, 100):
+        for h,m,e in [(1,9,1),(1,9,10),(2,9,5),(1,10,1),(1,10,11),(3,8,3)]:
+            for r in (0,1) if e == 1 else (0,):
+                g2 = 2+(L-1)*((L+1)*m+e+2*m*r)-gcd(L,e)-gcd(L,m)
+                if g2 <= 8*L**2:
+                    hits.add((h,m,e,r,L,g2))
+    assert hits == {(1,9,1,0,3,72),(3,8,3,0,3,68),(3,8,3,0,4,126)}
+    print("Full genus bounds for poles 9, 10 and (h,m)=(3,8) checked")
+
+
+def check_odd_changes():
+    """Check the weight interchange, the quartic and the two local expansions."""
+    from sympy import symbols, expand, diff, solve, factorial, binomial
+    from itertools import product
+    for m in range(3,11):
+        for q in range(1,(m-1)//2+1):
+            for e in range(1,3*m-q):
+                K=3*m-q-e
+                for a in range(2,2*m//e+1):
+                    for i in range(1,min(K,a*e)):
+                        # (L+1)ae <= L(e+i-m+q)+m+1 is affine in L.
+                        intercept=m+1-a*e
+                        slope=e+i-m+q-a*e
+                        if slope<=0 and 3*slope+intercept<0: continue
+                        assert a==2 and q>=3 and m-q+2<=e<=m-1
+                        assert i>e+m-q and 3*(2*e-i)<2*(q+1) and 3*i>2*(2*m-1)
+    for n in range(3,11):
+        D=2*n-1
+        coeff=symbols('c0:'+str(n+1))
+        def falling(m,r):
+            return factorial(m)/factorial(m-r) if m>=r else 0
+        def term(i,j):
+            r=D-1
+            return sum((-1)**t*binomial(r,t)*falling(i,t)*falling(D-i,r-t)
+                       *falling(j,r-t)*falling(D-j,t) for t in range(r+1))
+        h=[sum(coeff[i]*coeff[j]*term(i,j) for i,j in product(range(n+1),repeat=2)
+               if i+j==D-1+k) for k in range(3)]
+        J=expand(4*h[0]*h[2]-h[1]**2)
+        A,B,C=coeff[-3:]
+        scale=J.coeff(C,2).coeff(B,2)
+        assert scale!=0 and expand((n-1)*J-scale*C**2*((n-1)*B**2-2*n*C*A))==0
+    y,z,k,A,C,l=symbols('y z k A C l')
+    for r,L in product((1,3),(3,4)):
+        allowed={i for i,j in product(range(7),range(10))
+                 if r*i+2*j==(r+1)*L-1 and 7*i+4*j<=9*L-1}
+        assert allowed==({1,3,5} if r==3 and L==4 else {1,3})
+        eps=int(r==3)
+        B=1+(eps*y-k)*z/2+(k**2-eps*y*y)*z*z/8
+        assert all(expand(B*B+k*z*B-1-eps*z*y).coeff(z,i)==0 for i in range(3))
+        J=(B*(y**3+3*l**2*y)-3*l*y**2-l**3 if L==3 else
+           y**4+6*l*l*y*y+l**4-4*l*B*(y**3+l*l*y))
+        J=expand(J+z*(A*y+C*y**3+(y**5 if 5 in allowed else 0)))
+        F=J.coeff(z,1)
+        F=expand(F.subs(solve([F.subs(y,l),diff(F,y).subs(y,l)],(A,C))))
+        assert expand(diff(F,y,2).subs(y,l))==(4*l**3 if 5 in allowed else 0)
+        if r==1: assert F==0 and expand(J.coeff(z,2).subs(y,l))!=0
+    for h,p in [(2,2),(3,1)]:
+        q=p*h-1
+        for L in range(3,38):
+            options={(r,t) for r,t in product(range(1,p+1),range(1,6))
+                     if 0<h*t-q<r*h and 0<=h*(L*t+L-p-2*r*(L-1))<=(p+2)*h-1}
+            assert options==({(1,1)} if p==1 else {(1,2),(2,3)} if L==3 else {(2,3)})
+            D0=symbols('D0')
+            top=sum(binomial(L-p,j)*k**j*D0**(j-1)*y**(L+2-j) for j in range(L-p+1))
+            assert expand(D0*top-y**(p+2)*(y+k*D0)**(L-p))==0
+    print("Weights through m=10, quartic, quadratic root and shear coefficients verified.")
+
+
 if __name__ == "__main__":
+    check_odd_changes()
+    check_odd_genera()
+    check_negative_exponent()
     check_mixed_faces()
     check_short_polar()
     check_graph_faces()

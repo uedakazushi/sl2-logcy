@@ -1,0 +1,362 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{一円板での切断の種数と最初の係数}
+\begin{proposition}\label{prop:odd-full-genus}
+定理\ref{th:odd-sign}の仮定の下で
+$H/Q=\eta^e R(Y)$ と書き、$R(0)\ne0$ とする。
+すなわち $h=1$ のとき $A=0$ なら $\eta^m$ を前の冪に吸収して $e=m+1$ とする。
+$r=\deg R\le1$ とすると
+\[
+ 2+(L-1)\big((L+1)m+e+2mr\big)
+           -\gcd(L,e)-\gcd(L,m)\ \le\ 2g_a\ \le\ 8L^2 .
+\]
+ここで $g_a$ は $a,f$ を一般の値に固定した曲線の正規化の種数の和である。
+特に $m\le9$ で、$m=9$ なら $h=e=1,\ L=3$ である。
+$h>1,\ m=8$ なら $h=3,\ L=3,4$ に限る。
+\end{proposition}
+\begin{proof}
+$Y=\eta^m$ と規格化する。定理\ref{th:cone-section-genus}の証明と同様に
+修正前の三次元空間で $(f,af^m)$ の値を $(0,\lambda)$ から一般の近い値に動かす。
+$\lambda$ は一般の非零定数とする。特殊曲線の滑らかな部分のコンパクトな
+境界付き曲面は近くの曲線にも埋め込めるので、特殊曲線
+\[
+                  Y^e R(Y)^m Q^m=\lambda
+\]
+の種数の和は $g_a$ 以下である。上界は双次数 $(D,D)$ から従う。
+
+$V=Z/Y,\ \rho^m=\lambda$ と置くと、特殊曲線は
+\[
+       Y=u^m,\qquad p(V)=u^m+\frac{\rho}{u^{Lm+e}R(u^m)}
+\]
+で表される。実際、$\gcd(e,m)=1$ より $u^m=Y,\ u^e=\rho/(R Q)$ から
+$u$ が復元できる。右辺の有理函数の次数は $(L+1)m+e+mr$ で、
+$p$ の各有限臨界値の逆像は一般の $\rho$ では全て単純である。
+実際、臨界値を $c$ とすれば $\rho=(c-u^m)u^{Lm+e}R(u^m)$ の一般ファイバーである。
+従って $u$ への次数 $L$ の射影で、有限臨界値からの分岐次数は
+$(L-1)((L+1)m+e+mr)$ となる。さらに右辺の $d$ 位の極では
+局所的に $V^{-L}$ と底の局所座標の $d$ 乗が単元倍を除いて等しいから、
+正規化での寄与は $L-\gcd(L,d)$ である。
+零と無限遠での極の位数は $Lm+e,m$、他には $mr$ 個の単純極がある。
+Hurwitz 公式を各成分で足せば下界を得る。
+
+$m\ge9$ なら系\ref{cor:odd-small}より $m=9,10$ で、
+$e=1,m+1$ または $(m,e)=(9,5)$ である。
+下界で $\gcd(L,e)\le e,\ \gcd(L,m)\le L$ を使うと
+$2g_a\ge 2+9(L^2-1)+(L-2)e-L\ge8L^2$ となり、
+両方が等号なら $m=9,\ L=3,\ e=1,\ r=0$ である。
+$h>1,\ m=8$ なら $h=3,\ e=3$ で
+$3L-9\le\gcd(L,3)+\gcd(L,8)$、従って $L=3,4$ に限る。
+\end{proof}
+
+以下、$B_p\simeq G,\ D=2L+1$ とし、命題\ref{prop:odd-disk}の順序で
+$\phi=0,\ h>1$ とする。定理\ref{th:odd-split-exclusion}により一円板である。
+$z$ の最初の非零項の指数を $\beta$ とする。
+$\beta<m-h$ で、$h$ 未満の係数は定数で共変性から零なので $\beta\ge h$ である。
+$e=(m+1)/h$ とすれば、定理\ref{th:odd-sign}より
+\[
+ Y\doteq\eta^m,\qquad H\doteq\eta^e Q,\qquad C=[\zeta^L]H\doteq\eta^{L+e} .
+\]
+$\doteq$ は非零定数倍を除く等式を表す。
+
+\begin{lemma}\label{lem:odd-first-term}
+最初の係数 $\psi_\beta$ は $\eta,\eta^2,\eta^{-2}$ のいずれかの定数倍であり、
+順に $\beta=h,2h,m-2h$ となる。
+負の指数では $(h,m)=(2,7),\ L=3,4$ に限る。
+\end{lemma}
+\begin{proof}
+$y=\sigma^h\eta,\ z=\sigma^\beta w$ と置き、
+$\sigma^{Dm}f$ の最低次項を $\sigma^b P(\eta,w)$ と書く。
+$P$ の $\eta$ 次数は $D$ 以下であり、分母を払った $w-\psi_\beta$ の
+$L$ 乗がこれを割る。従って既約分子・分母の次数は二以下である。
+命題\ref{prop:odd-leading}から $\psi_\beta$ は Laurent 多項式である。
+$\gcd(h,m)=1,\ m\ge5$ と共変性から指数は一つで、
+$h\le\beta<m-h$ より $0,-1$ は除かれる。
+
+$\psi_\beta=\kappa\eta^{-2}$ なら $\beta=m-2h$ なので、
+前命題と系\ref{cor:odd-small}から $(h,m)=(2,7)$ だけが残る。ここが最初の分母の位置である。命題\ref{prop:odd-leading}の証明で
+式\eqref{eq:odd-first-den}の後に示したように、分母の次数二で
+$\deg_wP>L$ なら $h=1$ である。従って
+\[
+               P=(\eta^2 w-\kappa)^L R(\eta),\qquad \deg R\le1 .
+\]
+最高係数が $C$ に一致するので $L\le e\le L+1$ となる。
+$e=4$ なので結論を得る。
+\end{proof}
+
+\begin{proposition}\label{prop:odd-double}
+$\beta=2h$ は起こらない。
+\end{proposition}
+\begin{proof}
+$3h<m$ より、やはり $(h,m)=(2,7)$ に限る。
+前補題の表示で $P=(w-\kappa\eta^2)^L R(\eta,w)$ とすると
+$\deg_\eta R\le1$ だから $w=\kappa\eta^2$ は正確に $L$ 重の根である。
+この根の $L$ 次 Taylor 係数はその後も変わらず $C$ になるので
+\[
+ b=Dm+1-L(2m-3h)=m+1+3Lh .
+\]
+実際、$w=\psi_\beta+\cdots+\sigma^{2m-3h}\zeta$ を代入すると
+$\zeta^L$ の最初の項がこの係数で決まる。
+従って $ad_0$ を含まない $f$ の標準次数 $D$ の代表において、各項の
+重み $(m,m-h,m-2h,m-3h)$ は $Dm-b$ 以下である。
+定理\ref{th:pole-width}の証明と同様に異なる単項式の最高部は相異なる。
+
+$(a,b,c,d_0)$ の極の位数は $(7,5,3,1)$ である。
+以下 $b$ は再び行列成分を表す。$u=a,b,c,d_0$ について
+$r_u=d(u)$ とすれば $S$ 上の切断は
+\[
+                 (uf^{r_u})|_S\doteq Y^{j_u}Q^{r_u},
+                 \qquad (j_a,j_b,j_c,j_{d_0})=(4,3,2,1).
+\]
+これは $H\doteq\eta^4 Q$ と $z$ の初項から従う。
+命題\ref{prop:equal-row-beta}の終結式の計算をこの指数に適用する。
+同じ行または列の $u,u'$ に対し $r=r_u>s=r_{u'}$ として、
+$P_u=Lr+j_u,\ E(u,u')=I(u,u')-sP_u$ と置く。
+ここで $I$ は同命題の $L_+$ での交叉重複度である。
+式\eqref{eq:equal-row-resultant}の証明で $E_p$ の各直線の座標を
+$W$ とすれば、$u$ の $W$ 次数は $r$、最高係数は $p^{P_u}$ の定数倍である。
+狭義変換の交叉の台は同じなので終結式の定数項も $p^{I(u,u')}$ の定数倍である。
+従って式\eqref{eq:equal-row-width}と同様に、$u,u'$ を固定した
+一般の直線上の $f$ の次数 $D_{u,u'}$ は
+\[
+ D_{u,u'}\ge L\bigl(\max(0,\Delta,E(u,u'))-\min(0,\Delta,E(u,u'))\bigr),
+ \qquad \Delta=rj_{u'}-sj_u .
+\]
+
+$x=E(a,c)$ と置く。命題\ref{prop:equal-row-beta}の最後の長さの加法性より
+\[
+ E(a,b)=-x,\qquad E(b,d_0)=1+x,\qquad E(c,d_0)=2-x .
+\]
+実際、各成分 $u$ に対して隣り合う二つの交叉数 $I$ の和が $8P_u$ である。
+$(b,d_0)$ では $\Delta=2$ であるから $D_{b,d_0}\le2L+1$ より $x\le1$。
+一方、$D_{c,d_0}\le 2L-1$ である。
+実際、第一行の指数の和が $D-1$ 以上の単項式は重みが少なくとも
+$5(D-1)=10L$ で、上界 $7D-(8+6L)=8L-1$ を超える。
+従って $2-x\le1$ であり $x=1$ を得る。
+
+いま $d_0$ は $E_p=\A^2_{v,W}$ 上で $W$ の一次式である。
+$p(v)\ne0$ の上で $d_0=0$ を解いたときの $b$ の値は
+終結式の定数項を用いると
+\[
+           b(v,W(v))\doteq p(v)^{I(b,d_0)-5P_{d_0}}
+                        =p(v)^{E(b,d_0)-2}=1 .
+\]
+よって $G$ でこのグラフの閉包は $d_0=0,\ b=\mathrm{const}\ne0$
+なる直線である。$E_p$ は閉なのでこの全直線を含む。
+$v$ はそこで非定数多項式だから、$p$ の根 $v_0$ の上にも点がある。
+$d_0$ の一次係数はそこで零になるので、今度は $v=v_0$ の $W$ 直線全体で
+$d_0=0$ である。その上で $b$ は単元、従って定数であり、交点での値から
+先ほどの直線と同じ直線に写る。一方では $v$ が非定数、他方では定数となり、
+閉埋め込みに反する。
+\end{proof}
+
+\begin{proposition}\label{prop:odd-negative}
+$\beta=m-2h$ で最初の係数が $\kappa\eta^{-2}$ となる場合も起こらない。
+従って $\beta=h$ で、$\psi_h$ は $\eta$ の非零定数倍である。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:odd-first-term}より $(h,m)=(2,7),\ L=3,4$ である。
+\smallskip\noindent\textbf{列操作と重根。}
+$v$ をここでは例外面の座標から離れて $v=d_0$ と書く。 $a,b,c,v$ の極の位数は $7,5,4,2$ であり、
+$b,v$ の初項は代数独立である。実際、$\sigma$ での先頭係数は
+$\eta,\kappa/\eta$ なので $b^2/v^5$ の剰余が非定数である。
+上記の最低次係数を行列に戻すとこの重みでの $f$ の最高部は
+\[
+             b(bv-\kappa a)^3\quad(L=3),\qquad
+             a(bv-\kappa a)^4\quad(L=4)
+\]
+の非零定数倍である。実際、$a=\sigma^{-7}, b=\sigma^{-5}\eta,
+c=\sigma^{-4}w$ とし、$v$ の最高部を $\sigma^{-2}\eta w$ と置けばよい。
+$bc$ を消した表示の各単項式の最高部は相異なるため、この代入は最高部を決定する。
+
+$A=a-bv/\kappa,\ B=c-v^2/\kappa$ と置き、
+以下、$Av-bB=1$ を保つ操作の後もこの記号を用いる。
+$s=L-3$ とし、$\epsilon$ は $L=3$ なら零、$L=4$ なら $\kappa$ とする。
+$f$ の定数倍を調整すると、$A,B,b,v$ にもとの重み $7,4,5,2$ を置いたとき
+\begin{equation}\label{eq:odd-neg-top}
+         W=9L-1,\qquad f_{\mathrm{top}}=bv^s A^L+\epsilon A^5 .
+\end{equation}
+一方 $d(A)<7$ である。$T=A-P(v)$、$\deg P\le3$ とし、初めは $P=0$ とする。
+$e=d(T)$ は定理\ref{th:orbit-linear}により正である。
+$bB=vT+vP-1$ で $B$ を消去し、$f\in\C[b^{\pm1},v,T]$ と見る。
+定理\ref{th:odd-split-exclusion}の証明と同じく、第二列を固定する導分の
+増分は高々 $5+2$ である。従って
+\begin{equation}\label{eq:odd-neg-bounds}
+        d(\partial_T^i f)\le 2i-1\qquad(i\ge0).
+\end{equation}
+$T$ の重みを $e<7$ に下げた最高部は
+\begin{equation}\label{eq:odd-neg-high}
+                      bv^s(T-M)^L,\qquad M=\operatorname{in}(T)
+\end{equation}
+となる。実際、$i>L$ の項は重み $W-i(7-e)<2L-1+Le$ 以下、
+$T^L$ の係数の最高部は $bv^s$ のままである。
+真の $T$ のまわりで Taylor 展開した $i<L$ の項は
+式\eqref{eq:odd-neg-bounds}により $2i-1+ie<2L-1+Le$ 以下となる。
+$T^{L-1}$ の係数から $M$ は $b,v$ の Laurent 多項式である。
+ある $e_0>e$ で既に最高部が $bv^s T^L$ の場合もこの議論を使える。
+
+\smallskip\noindent\textbf{極の引き下げ。}
+$f$ は $bB$ を含まない表示にしておく。
+$P=0$ のときは $B$ を $vT/b$ に替えた各項の最高部が相異なるため、
+式\eqref{eq:odd-neg-high}の $T$ に関する定数項は $b,v$ の多項式となる。
+従って $M$ も多項式で、重みから $b,v,v^2,v^3$ の定数倍に限る。
+$b$ の項は第一列から第二列の定数倍を引いて消し、
+$v$ の冪は $P$ に移す。これらは式\eqref{eq:odd-neg-top}を保つ。
+
+$P\ne0$ となったら $u=1+\deg P,\ p_*=[v^{u-1}]P$ と置くと
+$e<2(u-1)$ であり $d(B)=2u-5>0$ から $u=3,4$ である。
+$B$ を $p_*v^u/b$ に替えた最高部も相異なる。
+$M$ に $b$ の負冪が現れ、その最低冪の項を $\lambda b^{-j}v^t$ とすると、
+$bv^s M^L$ の対応する項と式\eqref{eq:odd-neg-top}から
+\[
+              Lj-1\le\lfloor W/4\rfloor,\qquad
+              Lt+s\ge u(Lj-1) .
+\]
+従って $j\le2,\ t\ge uj-1$ であり、$v$ の負冪もない。
+$0<e=2t-5j<2(u-1)$ から
+\[
+\begin{array}{c|cc}
+      & j=1&j=2\\\hline
+ u=3&t=3,4&t=6\\
+ u=4&t=3,4,5&t=7
+\end{array}
+\]
+を得る。$j=1,2$ の二項は重みの偶奇が異なるので混在しない。
+多項式部分があれば上と同様に消す。$b$ の項が負冪と混在するときは
+$u=4,\ e=5$ に限るため、$B$ から $v$ の定数倍を引いても初項は変わらない。
+
+$j=1,\ t=u,u+1$ の項は $A,b$ からそれぞれ
+$\rho v^{t-u}B,\rho v^{t-u+1}$ を引く行操作で消す。
+これも $b$ の初項と式\eqref{eq:odd-neg-top}を保つ。
+$u=3,\ j=2,\ t=6$ なら $e=2,\ d(B)=1$ であり、
+$A,b$ から $\rho B^2,\rho vB$ をそれぞれ引く。
+重み $(T,B,b,v)=(2,1,5,2)$ で $bB=p_*v^3$ として計算すると
+取り替え前の $T-M$ は取り替え後の $T$ となる。
+よってこの重みでの最高部は $bv^s T^L$ となり、新たな $e$ は一である。
+取り替え後の $B$ の指数は $\lfloor 2W/7\rfloor$ 以下である。
+実際、もとの $T^iB^q b^r v^k$ に対して
+$7i+4q+5r+2k\le W$ から $2i+q+r\le 2W/7$ であり、
+$bB$ を消す操作は $B$ の指数を増やさない。
+従って再び式\eqref{eq:odd-neg-high}を使うと
+$Lj-1\le\lfloor 2W/7\rfloor$ より $j\le2$ のままで、
+$e=1$ から $j=1,t=3$ しかなく、行操作で消せる。
+各操作で $e$ は正のまま減少するので、残る可能性は
+\[
+       u=4,\qquad t=4j-1,\qquad j=1,2
+\]
+に限られ、この場合は式\eqref{eq:odd-neg-top}が保たれている。
+
+\smallskip\noindent\textbf{補助重み。}
+$x=v^4/b,\ N=x^j/v,\ M=\lambda N,\ e=3j-2$ と置く。
+形式変数 $y$ を用い、
+\[
+ J(y)=\frac{f(T=Ny)}{bv^sN^L},\qquad
+ B=x\left(\frac{P(v)}{v^3}-\frac1{v^4}+\frac{x^j}{v^4}y\right)
+\]
+とする。$x,v$ の重みは $(3,2)$ であり、
+$J=(y-\lambda)^L+R$、$R$ の全係数は重みが負の Laurent 多項式である。
+$y_0=T/N$ として式\eqref{eq:odd-neg-bounds}より
+\[
+           d(J^{(i)}(y_0))\le-(L-i)(2+e)\quad(0\le i<L).
+\]
+$\lambda$ から $y_*=\lambda-R^{(L-1)}(y_*)/L!$ を反復すれば、
+低い重みへの完備化で $J^{(L-1)}(y_*)=0$、
+$d(y_*-y_0)\le-(2+e)$ を得る。従って $y_*$ にも同じ微分の上界が成り立つ。
+
+$x^h v^r$ に補助重み $\alpha h+r,\ \alpha>3/2$ を与える。
+$J$ の各項の補助重みが非正なら、零の部分だけを取っても反復と微分の上界は
+保たれる。これは定理\ref{th:odd-split-exclusion}と同じく、
+非正の重みの和が零となるには全項が零でなければならないことによる。
+補助重み零の部分を $J_0(z,y)$ とし、
+ここで $z=x^a/v^b$ は $\alpha=b/a$ の既約表示で得る単項式とする。
+反復解の補助重み零の部分を $\xi(z)$ と書けば $\xi(0)=\lambda$、
+\begin{equation}\label{eq:odd-neg-jet}
+  (2b-3a)q<(L-i)(2+e)
+  \quad\Longrightarrow\quad
+  [z^q]\partial_y^i J_0(z,\xi(z))=0\qquad(0\le i<L).
+\end{equation}
+
+補助重みの列挙を記す。$T^i B^q b^l v^k$ の寄与は
+$y^i(B/x)^q x^h v^r$ で
+\[
+                 h=q+1-l+j(i-L),\qquad r=4l+k-i-1.
+\]
+$B/x$ の項は $\alpha\le4/j$ で全て補助重みが非正である。
+$h\le0$ の場合には $h=r=0$ だけが補助重み零になり得る。
+$h>0$ で $3/2<-r/h\le4/j$ を満たす項は次に限る。
+\[
+\begin{array}{c|r|c|c|c}
+ j&-r/h& h&i\ (L=3)&i\ (L=4)\\\hline
+ 1,2&2&1&1,2,3&1,2,3,4\\
+ 1,2&2&2&3&3,4\\
+ 2&2&3&-&5\\
+ 1&5/2&2&-&4\\
+ 1&3&1&2,3&2,3,4\\
+ 1&3&2&-&5\\
+ 1&4&1&3&3,4
+\end{array}
+\]
+実際、$q l=0,\ 7i+4q+5l+2k\le9L-1$ を課し、
+等号なら式\eqref{eq:odd-neg-top}の二項だけを使う。
+$h,i,r$ が決まれば $q,l,k$ は一意に定まる。
+
+\smallskip\noindent\textbf{$j=1$ の場合。}
+まず $\alpha=2$ では
+\[
+ J_0=(y-\lambda)^L+z F(y)+z^2 H_2(y),
+ \qquad y\mid F,\quad y^3\mid H_2,\quad \deg F,\deg H_2\le L .
+\]
+式\eqref{eq:odd-neg-jet}により $z^3$ を法として
+$J_0=(y-\xi(z))^L$ と最高係数の積に等しい。
+従って $F=A y(y-\lambda)^{L-1}$ であり、
+$\xi'(0)=-A\lambda/L$ である。二次の係数の比較から
+$(y-\lambda)^{L-2}$ が $H_2$ を割る。
+ゆえに $H_2=0$ となり、$(y-\lambda)^{L-2}$ の係数から
+$\binom{L}{2}\xi'(0)^2=0$、従って $A=0$ となる。
+これらの項は $(h,i,r)$ ごとに一項なので、もとの表示から消える。
+
+$\alpha=5/2$ では現れ得る追加項は $L=4$ で $zy^4$ の定数倍だけであり、
+$y=\xi(z)$ で一次係数を比較すれば消える。
+$\alpha=3$ では $z$ の係数は次数 $L$ 以下で $y^2$ で割れ、
+式\eqref{eq:odd-neg-jet}の $q=1,\ i\le L-2$ から
+$(y-\lambda)^{L-1}$ でも割れる。従って零である。
+$L=4$ なら残る二次係数は $\epsilon y^5$ であり、
+$\xi'(0)=0$ だから値を代入すれば $6<12$ により矛盾する。
+
+$L=3$ で $\alpha=4$ とすると、$U=1+zy/p_*$ として
+\[
+         J_0=y^3-3\lambda y^2+3\lambda^2 yU-\lambda^3 U^2
+                          +C z y^3 .
+\]
+実際、$h=r=0$ の項での $B$ の指数は $i=3,2,1,0$ の順に $0,0,1,2$ となる。
+$z$ の一次係数は
+$(3\lambda^2 y^2-2\lambda^3 y)/p_*+Cy^3$ である。
+これは式\eqref{eq:odd-neg-jet}から $y=\lambda$ で二重に消えなければならないが、
+値から $C=-\lambda/p_*$ とすると微分は $\lambda^3/p_*\ne0$ となる。
+
+\smallskip\noindent\textbf{$j=2$ の場合。}
+$\alpha=2,\ U=1+z^2 y/p_*$ とする。
+$h=r=0$ での $B$ の指数は $i=L$ なら零、$i<L$ なら $2(L-i)-1$ である。
+よって $t=y/U^2,\ w=zU$ と置くと
+\[
+ \frac{J_0}{U^{2L-1}}=
+ (t-\lambda)^L+wF(t)+w^2\left(H_2(t)+\frac{t^{L+1}}{p_*}\right)
+                       +w^3\epsilon t^5 .
+\]
+ここで再び $t\mid F,\ t^3\mid H_2,\ \deg F,\deg H_2\le L$ である。
+実際、$h=r=0$ の項からは $(t-\lambda)^L+(U-1)t^L$ を得て、
+$U-1=w^2t/p_*$ である。他の項は表の最初の三行で、$B$ の指数は
+$2(L-i)+h-1$ だから $w^h t^i$ に移る。
+
+式\eqref{eq:odd-neg-jet}は $J_0\in(z^6,y-\xi(z))^L$ を意味する。
+上の変数変換は $(0,\lambda)$ で可逆だから、
+右辺も $(w^6,t-\tau(w))^L$ に入る。ここで $y=\xi(z)$ の像を
+$t=\tau(w)$ と書いた。$w^4$ を法として右辺は
+$(t-\tau(w))^L$ と単元の積である。
+一次係数から $F=A t(t-\lambda)^{L-1}$、
+$\tau'(0)=-A\lambda/L$ となる。
+$L=4$ では三次係数は $t=\lambda$ で消える必要があり、
+$\epsilon\lambda^5\ne0$ に反する。
+$L=3$ では三次係数が零なので $-\tau'(0)^3=0$。
+従って二次係数は $(t-\lambda)^2$ で割れるはずだが、
+$t^3$ と一次式の積であるから不可能である。
+これで負の指数が全て除かれた。
+\end{proof}

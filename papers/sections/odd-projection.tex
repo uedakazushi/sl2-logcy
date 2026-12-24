@@ -1,0 +1,411 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二倍の近くでの射影と定数項のある一円板}
+\begin{lemma}\label{lem:odd-long-projection}
+補題\ref{lem:short-orbit}の射影について
+$2L\le N=\deg(\pi|_{\Gamma_p})\le2L+1$ とする。
+このとき $N=2L$ であり、底の座標を選べば
+\[
+                 \pi=w-\lambda Y,\qquad w=(Z+1)/Y,\quad \lambda\in\C^\times
+\]
+となる。
+\end{lemma}
+\begin{proof}
+$\pi$ が全射でなければ、補題\ref{lem:quadric-horizontal}の証明により
+$\pi$ を正則函数に取ると、これは非零の局所冪零導分の不変量である。
+その多項式代表の最小の通常次数 $b_0$ は $Lb_0\le N$ を満たす。
+一次なら補題\ref{lem:short-orbit}の計算で $N\le L+2$ なので、二次に限る。
+通常次数での最高部を二次錐の二重被覆に移すと、これは一次式の四乗である。
+実際、補題\ref{lem:quadric-immobile}の証明と同様、最高部の導分の一般軌道を
+$(P^2,Q^2,PQ)$ で多項式表示すれば、この四次式は軌道上で非零定数である。
+独立な二つの一次因子があれば $P,Q$ は共に定数となってしまう。
+従って $Z+1/2$ を中心に二次形式を保つ線形変換を施せば、
+定数倍と定数項を除いて
+\[
+                \pi=X^2+\rho Y+\tau Z+\epsilon X
+\]
+と書ける。実際、二重被覆の二変数の行列式一の変換は、
+その対称二乗で $XY-(Z+1/2)^2$ を保つ。
+$\rho\ne0$ なら $\pi=c$ は $X\ne0$ で $Z$ の二次式となり、判別式は
+\[
+            (\rho+\tau X)^2-4\rho X(X^2+\epsilon X-c)
+\]
+である。一般の $c$ でこれは単根のみを持つ三次式である。
+実際、零は根でなく、他の重根は $c$ を $X$ の有理函数に解いたときの臨界点である。
+よって一般ファイバーの種数は一である。
+$\rho=0$ なら $\tau\ne0$ で一般ファイバーは $\C^\times$、
+$\tau=0$ で一般ファイバーは可約であり、いずれも矛盾する。
+
+そこで $\pi$ を全射とし、補題\ref{lem:quadric-horizontal}の証明と同じく
+一般ファイバー $F$ の二つの射影 $v,w$ の次数を $e_1>e_2$ とする。
+$e_1=1$ なら $N\le L+1$ なので、$e_1\ge2$ である。
+$F$ の閉包は $(\infty,\infty)$ を通る。
+実際、通らなければ $N=(L+1)e_1+e_2>2L+1$ となる。
+同補題の $j>b$ の場合を先に除く。
+このとき $e_1+e_2=(L+2)u,\ u\ge1$ であり、
+\[
+  N\ge Le_1-(L+1)u+1\ge \frac{L^2-2}{2}u+\frac L2+1 .
+\]
+従って $L=3,\ u=1,\ (e_1,e_2)=(3,2)$ である。
+$F\simeq\A^1_t$ の無限遠で $v,w$ は共に一位の極、
+$Y=1/(w-v)$ は三位の極を持つ。
+実際、$1/w-1/v$ の位数は $b=5$ である。
+$w$ の残る一つの単純極を $t=0$ とすれば、そこで $v$ は有限で $Y$ は単純零を持つ。
+
+$F$ の閉包の双次数 $(2,3)$ の方程式は
+\[
+             P_F(v,w)=1+(w-v)R_F(v,w),\qquad
+             \deg_v R_F\le1,\quad \deg_w R_F\le2
+\]
+に規格化できる。対角線との交点が $(\infty,\infty)$ だけだからである。
+異なる一般ファイバー $F'$ に対し $Y^2 P_{F'}|_F$ は $t\ne0$ で零も極もない。
+ここでは $v$ の極でも $Yv$ が単元なので、斉次化した方程式で評価できる。
+$t=0$ では単純極を持つ。実際、$w^3$ の係数はその点で非零である。
+よってこの函数は $1/t$ の非零定数倍となる。
+ところが $R=R_{F'}-R_F$ とすると、$F$ 上で
+\[
+          Y^2 P_{F'}=Y^2(P_{F'}-P_F)=Y R(w,w)-[v]R(v,w)
+\]
+であり、右辺第一項は非零なら無限遠で少なくとも三位の極を持ち、
+第二項は $w$ の二次以下である。第一項が零でも $1/t$ の非零定数倍にはならない。
+
+残る $j\le b$ では $N\ge Le_1$ より $e_1=2$ である。
+従って $e_2=1$ であり、閉包は $w$ に関するグラフとなる。
+$1/w-1/v$ の無限遠での位数は $b=3$ であり、$w$ は一位の極を持つ。
+従って $v$ も一位の極を持ち、$Y$ の極の位数は一である。
+$Y$ は $w$ の有限部で正則なので、$F$ は $Y=a_F w+b_F,\ a_F\ne0$ で与えられる。
+$w$ の有限部は $(w,Y)$ を座標とするアフィン平面であり、異なる一般ファイバーが
+交わらないことから $a_F$ は一定である。従って底の座標を選べば
+$\pi=w-\lambda Y,\ \lambda=1/a_F$ となる。
+実際この函数も一般ファイバーが既約なので、底の間の写像は一次である。
+$\Gamma_p$ に制限すると $v+1/p(v)-\lambda p(v)$ であり、次数は $2L$ となる。
+\end{proof}
+
+\begin{proposition}\label{prop:odd-constant-disk}
+$B_p\simeq G,\ D=2L+1$ とし、命題\ref{prop:odd-disk}で $\phi\ne0$ とする。
+このとき $N=\deg_\zeta H$ は $L$ または $L+1$ であり、$m\le10$ である。
+$N=L+1$ なら全ての中心は多項式である。
+\end{proposition}
+\begin{proof}
+$\alpha,\beta\ge g,\ \alpha+\beta<m$ より $m/g\ge3$ である。
+$N>L$ とし、分母が最初に現れる指数があればそこでの初項の次数を $K$ とする。
+命題\ref{prop:odd-disk}の証明と同じく、その最高係数の次数は $N$ 以上で、
+$I_K$ と共役な円板の評価から $(m/g)N\le D$ となり矛盾する。
+従って全ての中心が多項式であり、命題\ref{prop:equal-row}の証明の
+原点での留数の議論から $g=1,\ \C(S)=\C(\eta,\zeta)$ を得る。
+$f/\sigma$ の剰余を $H$、その $\zeta^N$ 係数を $C$ と書く。
+$I_r(H)\ne0,\ 2r\ge D$ なら補題\ref{lem:translation-form}と
+命題\ref{prop:odd-disk}の証明の評価から
+\[
+      m\deg I_r(H)\le 2D,\qquad
+      (h+m-1)\deg I_r(H)\le 2(Dm+1-rk).
+\]
+特に $m\deg C\le D$ である。
+$L+1<N<2L$ なら補題\ref{lem:short-orbit}から $N=L+2$ で射影は $X$、
+定理\ref{th:twice-row}の証明から $\deg C\ge N-1$ であり不可能である。
+
+$N\ge2L$ なら前補題より $N=2L,\ t=\pi=w-\lambda Y$ と取れる。
+$r=N$ の第二の評価から
+\[
+        (h+m-1)\deg C\le m+1-2L(m-h)<h+m-1
+\]
+なので $C$ は定数である。$t$ は $\eta$ の一次分数式であり、
+留数が $dY\wedge dt$ の定数倍なので $Y=\kappa\zeta/t'+B(\eta),\ \kappa\ne0$ と書ける。
+一般の $t$ で $H$ は
+\[
+             Y^L\big(Y-p(t+\lambda Y-1/Y)\big)
+\]
+の $\C(\eta)^*$ 倍である。$t\to\infty$ で $Y=tU$ として
+$t^{2L}$ で割ると、表示した式は $-p_L U^L(1+\lambda U)^L$ に係数ごとに収束する。
+従って $Y$ の根のうち $L$ 個は $-t/\lambda$ に漸近し、残りは $o(t)$ である。
+定理\ref{th:twice-row}の証明の根の差の式より
+$I_{N-1}(H)$ は $C^2(t')^2 t^2$ の非零定数倍に漸近する。
+ここでは $2(N-1)\ge D$ であり、$I_{N-1}(H)$ は多項式だから
+$t$ は一次多項式で、$\deg I_{N-1}(H)=2$ となる。すると
+\[
+             2(h+m-1)\le Dm+1-(2L-1)k=2m+1-(2L-1)(m-h)
+\]
+となり $h\ge2$ に反する。
+以上で $N<2L$ が分かったので、定理\ref{th:short-polar}より $m\le10$ である。
+\end{proof}
+\subsection{四次不変式と二つの展開変数の交換}
+\begin{lemma}\label{lem:odd-quartic}
+$D=2N-1,\ N\ge2$ とする。次数 $D$ 以下の多項式の係数の斉次四次式 $J_4$ で
+\[
+ J_4(\lambda P(b+tz))=\lambda^4t^{2D}J_4(P),\qquad
+ J_4(P)=p_N^2 I_{N-1}(P)\quad(\deg P\le N)
+\]
+を満たすものがある。ここで $p_i=[z^i]P$ とする。
+\end{lemma}
+\begin{proof}
+$B(x,z)=x^D P(z/x)$ と置き、$B(x,z)B(x',z')$ に
+$(\partial_x\partial_{z'}-\partial_z\partial_{x'})^{D-1}$ を施して
+$(x',z')=(x,z)$ と置く。得られる二次形式の対称行列の行列式を定数倍すればよい。
+実際、両方の変数対に同じ線形変換を施すと、括弧内の微分作用素から
+行列式が一つずつ現れ、二次形式の行列式からさらに二乗が現れる。
+$\deg P\le N$ のとき変換則から候補は
+$p_N^2p_{N-1}^2,\ p_N^3 p_{N-2}$ の線形結合に限られ、
+平行移動不変性から係数比は $1:-2N/(N-1)$ となる。
+第二項は実際に現れる。
+二次形式の $z^2$ 係数には $p_N^2$ が、$x^2$ 係数には $p_Np_{N-2}$ が
+非零係数で現れ、$xz$ 係数は $p_N p_{N-1}$ の定数倍だからである。
+ここで $p_Np_{N-2}$ に寄与する二項は $D-1$ が偶数なので同符号となる。
+\end{proof}
+
+\begin{theorem}\label{th:odd-constant-exact}
+命題\ref{prop:odd-constant-disk}の条件で $N=L$ である。
+\end{theorem}
+\begin{proof}
+$N=L+1$ と仮定する。前命題により中心は全て多項式で $g=1$ である。
+射影は補題\ref{lem:short-orbit}の $w$ なので、$w$ は $\eta$ の一次分数式であり、
+一般ファイバー上で $H$ は
+\[
+                     Y^{L+1}-Y^L p(w-1/Y)
+\]
+の $\C(\eta)^*$ 倍となる。定理\ref{th:twice-row}の証明の通り、
+$Y=\kappa\zeta/w'+B(\eta)$ であり、
+$w\to\infty$ では $I_{N-1}(H)$ が $C^2(w')^2 w^{2L}$ の非零定数倍に漸近する。
+$H$ 自身の次数は $N$ なので、この式は多項式である。
+$w$ が有限点に極を持つと $\deg C\ge L+2$ となり $m\deg C\le D$ に反する。
+従って $w$ は一次多項式であり、
+$\deg J_4(H)=4\deg C+2L$ である。
+
+$T=1/a,\ R(T,y,z)=a^{-D}f$ と置く。$J_4(R)$ の $y$ 次数は $4D$ 以下であり、
+補題\ref{lem:odd-quartic}から、$T=\sigma^m,\ y=\phi+\sigma^h\eta$ の代入後の初項は
+$\sigma^{4(Dm+1)-2Dk}J_4(H)$ である。共役な円板の評価により
+\[
+                  m(4\deg C+2L)\le4D .
+\]
+よって $m\le4$ であり、$m=4$ なら $C$ は定数である。
+
+\smallskip\noindent\textbf{極の小さい成分。}
+$m=3$ なら $\alpha=\beta=1<h$ なので $b,d_0$ の極はそれぞれ二位と一位で、
+$b$ の初項は $d_0^2$ の非零定数倍となる。
+第一行から第二行の適当な $d_0$ 倍を引けば第二列の両成分が単純極となり、
+定理\ref{th:two-simple-poles}に反する。
+$m=4,\ \alpha=2$ でも $\beta=1<h$ なので同じ議論が適用できる。
+従って $m=4,\ \alpha=1$ である。
+
+\smallskip\noindent\textbf{第一の比を局所変数にする。}
+$\phi$ の一次係数を $c_1\ne0$ とする。次の表示で $\tau,\theta$ を導入する。
+\[
+         y=\phi(\tau),\qquad T=\sigma^4=\tau^4+\tau^{h+3}\theta .
+\]
+ここで $\sigma/\tau$ の定数項を一に選ぶ。すると
+\[
+    \eta=\frac{\phi(\tau)-\phi(\sigma)}{\sigma^h}
+             =-\frac{c_1}4\theta+O(\tau)
+\]
+となり、$\sigma/\tau,\eta$ は共に $\C[\theta][[\tau]]$ に入る。
+従って $z$ の表示を
+\[
+           z=\sum_{i<k}\tau^i u_i(\theta)+\tau^k\xi
+\]
+と変更でき、$u_i$ は多項式、$\xi$ の剰余は $\zeta$ と $\theta$ の多項式の和である。
+$R$ の初項は $\tau^{8L+5} H_*(\theta,\xi)$ となる。
+$w$ は $\theta$ の一次式に変わり、$Y$ は $\xi$ の一次式でその最高係数は定数である。
+従って $H_*$ の $\xi^N$ 係数は非零定数のままであり、
+根の差の式から $\deg_\theta I_{N-1}(H_*)=2L$ である。特に
+\begin{equation}\label{eq:odd-constant-high}
+ \deg_\theta[\xi^L]H_*\ge L\quad\text{または}\quad
+ \deg_\theta[\xi^{L-1}]H_*\ge 2L
+\end{equation}
+である。
+
+前の各 $u_r$ が $d\deg u_r\le r$ を満たし、$d\le h+3$ とする。
+$i$ 次以降を $\tau^i x$ で置き換えた $R$ の各 $\tau^v$ 係数は
+$(\theta,x)$ の重み $(d,i)$ で $v$ 以下となる。
+実際、$T$ で初めて $\theta$ が現れるのは $h+3$ 次であり、$y$ には現れない。
+初項を $\tau^{W_i}P_i$ とすれば、$i<k$ に対し
+\[
+        W_i\le 8L+5-N(k-i)=N(h+i)-3,\qquad
+                 (x-u_i)^N\mid P_i .
+\]
+よって $Nd\deg u_i\le N(h+i)-3$ である。
+最初の非定数の $u_i$ には $d=h+3$ を使えるので、必ず $i\ge4$ となる。
+特に $\beta=2$ ならその係数は定数で、行列の左下の成分
+$c$ の初項は $d_0^2$ の定数倍となり、今度は列操作で定理\ref{th:two-simple-poles}に反する。
+
+$d=4$ とすると $h+i<8$ なので、帰納的に全ての $u_i$ が一次以下と分かる。
+従って $H_*$ の各項の重み $(4,k)$ は $8L+5$ 以下である。
+$h=2$ なら $k=6$ なので式\eqref{eq:odd-constant-high}の二つの可能性は
+それぞれ $10L,\ 14L-6$ 以上の重みを要し、矛盾する。
+$h=4$ なら $k=4$ で非定数の $u_i$ がなく、重み $(7,4)$ が使えるため同様である。
+$h=3$ なら $k=5$ なので第二の可能性はなく、第一から $9L\le8L+5$、
+すなわち $L\le5$ を得る。さらに $u_4$ が定数なら重み $(6,5)$ で矛盾する。
+
+\smallskip\noindent\textbf{最後の一次式。}
+従って $h=3,\ k=5,\ L\le5$ で $u_4$ は一次である。
+$P_4$ は重み $(6,4)$ で $W_4\le7L+4$ であり、
+$(x-u_4)^N$ を除いた商の重みは $7L+4-6N=L-2<4$ 以下なので商は定数である。
+従って $W_4=7L+4$ である。実際、$x=u_4+\tau\xi$ を代入したとき
+$\xi^N$ の初項の位数は $W_4+N=8L+5$ である。
+$\tau^{W_4+1}$ の係数を $P'$ とすると、$(x-u_4)^L$ が $P'$ を割る。
+実際、$0\le r<L$ で $\xi^r$ の $\tau^{W_4+1+r}$ の係数が消えるためである。
+商の重みは $7L+5-6L=L+5$ 以下であり、
+これに $x=u_4$ を代入したものが $[\xi^L]H_*$ に等しい。
+従ってその次数は $(L+5)/4<L$ であり、式\eqref{eq:odd-constant-high}に反する。
+\end{proof}
+\subsection{二つの重みの和と定数項の排除}
+\begin{lemma}\label{lem:odd-weight-interchange}
+$L\ge3,\ 1\le q,\ 2q+1\le m\le10,\ D=2L+1$ とする。
+$\mathcal R\in\C[[\tau,U,V]]$ に対し、正整数 $e,K$ と次の代入を考える。
+\[
+  e+K=3m-q,\qquad U=\tau^e u,\qquad
+  V=\sum_{1\le i<K}\tau^i b_i(u)+\tau^K x,\qquad b_i\in\C(u).
+\]
+このとき $\mathcal R$ の初項が $\tau^{Dm+1}P(u,x)$ で
+\[
+           \deg_x P=L,\qquad C_*=[x^L]P\in\C[u],\qquad \deg C_*\ge L
+\]
+を満たすことはない。
+\end{lemma}
+\begin{proof}
+そのような表示を仮定する。$u$ の重みを初め $E=e$ とし、
+必要に応じて $E$ を下げる。常に
+\[
+            \delta_E=L(E+K)-Dm-1>0
+\]
+を保つ。初めは
+\[
+     \delta_e=L(m-q)-m-1,\qquad
+     \frac{\delta_e}{L}\ge m-q-\frac{m+1}{3}\ge\frac{q+1}{3}
+\]
+である。各 $i$ について $b_i$ が多項式で $E\deg b_i\le i$ なら、
+$\mathcal R$ の代入後の各 $\tau^v$ 係数は重み $(E,K)$ で $v$ 以下である。
+これは $C_*$ により $Dm+1\ge L(E+K)$ を意味して矛盾する。
+
+従って最初にこの条件を破る指数 $r<K$ を取り、
+$V$ の $r$ 次以降を $\tau^r w$ に替えた初項を $\tau^W P_r(u,w)$ と書く。
+$P_r$ は多項式であり、
+\[
+ \deg_{(E,r)} P_r\le W\le Dm+1-L(K-r)=L(E+r)-\delta_E,\qquad
+                          (w-b_r)^L\mid P_r .
+\]
+ここで右の整除性は $\C(u)[w]$ で考える。
+実際、完全な中心に関して展開してから
+$x=\tau^{r-K}(w-b_r-O(\tau))$ を代入すると、$x^L$ の項が上界を与え、
+低い冪は初項に寄与できない。異なる冪の先頭部は相殺しない。
+また $b_r$ の重複度が正確に $L$ なら
+\[
+             C_*=\left.\frac{P_r}{(w-b_r)^L}\right|_{w=b_r}
+\]
+である。実際、$w=b_r+O(\tau)+\tau^{K-r}x$ に戻すと、この値は
+$x^L$ の係数の位数 $W+L(K-r)$ での非零係数になるためである。
+
+$b_r$ が分母を持てば、分母を払った原始一次式の $L$ 乗が $P_r$ を割り、
+その重みは $L(E+r)$ 以上となって矛盾する。従って $a=\deg b_r$ に対して
+$aE>r$ である。
+
+\smallskip\noindent\textbf{一次式での交換。}
+初めの重み $E=e$ で $a=1$ なら $r<e$ であり、$r$ より前の係数は定数である。
+これらをまとめて $A(\tau)$ とし、$u'= (V-A)/\tau^r$ と取る。
+$u'$ の剰余は $b_r(u)$ である。一次式の傾きを $\lambda\ne0$ とすると、
+$\tau$ の次数ごとに逆に解いて
+\[
+ U=\sum_{j=e}^{K'-1}\tau^j c_j(u')+\tau^{K'}x',
+ \qquad K'=K+e-r,\qquad
+ x'\bmod\tau=-x/\lambda+c_{K'}(u')
+\]
+と書ける。各 $c_j$ は有理函数である。
+これは $u'=b_r(u)+O(\tau)+\tau^{K-r}x$ で $x$ の現れる次数まで
+逐次係数を比較すれば従う。従って $(V-A,U)$ を新しい二変数とし、
+$(e,K)$ を $(r,K')$ に替えても、初項の仮定は保たれる。
+$C_*$ は変数の一次変換と非零定数倍しか受けないからである。
+新しい従属変数の展開は以前の $e$ 次から始まり、新しい第一の重みより大きい指数しかない。
+よってこの交換は高々一回で済む。以下、交換後も同じ記号を使う。
+
+\smallskip\noindent\textbf{二次以上の係数。}
+$a\ge2$ とする。重複度が正確に $L$ なら、商に $w=b_r$ を代入した次数が
+$L$ 以上なので、商の重みは $L\min(E,r/a)$ 以上である。
+従って
+\[
+ W\ge L(aE+r/a)>L(E+r)
+\]
+となる。よって重複度は少なくとも $L+1$ であり、
+\begin{equation}\label{eq:odd-overweight}
+        (L+1)aE\le W\le Dm+1-L(K-r)\le (2L+1)m+1-L
+\end{equation}
+である。特に $aE<2m-1$ となる。
+
+初回は $E=e$ が整数であるから $ae\le2m-2$ であり、
+$r\le ae-1$ を同じ式に入れると
+\[
+          (L-a)e\ge L(m-q+1)-m-1 .
+\]
+右辺は正であり、$a(m-q+1)>m+1$ なので $e\ge m-q+2$ である。
+$m\ge2q+1,\ q\le4$ より $3(m-q+2)>2m-2$ だから
+$a=2,\ e\le m-1,\ q\ge3$ に限る。さらに
+\[
+         r\ge e+m-q+\frac{2e-m-1}{L}>e+m-q .
+\]
+ここで $E'=r/2$ に重みを下げれば
+\[
+ E'\ge m-q+\tfrac32,\qquad
+ e-E'\le q-\tfrac52<\frac{q+1}{3}\le\frac{\delta_e}{L}
+\]
+となる。従って $\delta_{E'}>0$ であり、$r$ 次までの全ての係数は新しい重みの条件を満たす。
+次の違反は $r$ より後にしか起こらず、その次数は少なくとも三である。
+ところが $3E'\ge 3(m-q+3/2)>2m-1$ なので
+式\eqref{eq:odd-overweight}に反する。
+\end{proof}
+
+\begin{theorem}\label{th:odd-no-prefix}
+$B_p\simeq G,\ D=2L+1$ とする。命題\ref{prop:odd-disk}の順序で $\phi=0$ である。
+\end{theorem}
+\begin{proof}
+$\phi\ne0$ とすれば命題\ref{prop:odd-constant-disk}と
+定理\ref{th:odd-constant-exact}より $m\le10,\ N=L$ である。
+このとき $C=[\zeta^L]H$ は次数 $L$ 以上の多項式である。
+実際、初めて分母が現れる段階の初項の次数が $L$ より大きければ
+命題\ref{prop:odd-constant-disk}の証明と同じく
+$(m/g)L\le D$ となって矛盾する。次数が $L$ なら最高係数は $C$ であり、
+分母の $L$ 乗で割れる。分母が全くなければ $g=1$ であり、射影が $Y$ なので
+定理\ref{th:twice-row}の証明で $Y$ の有限の零を使えばよい。
+
+$q=\min(\alpha,\beta)$ と置く。$2q+1\le m$ であり、
+$R(T,y,z)=a^{-D}f,\ T=\sigma^m$ は三変数の多項式である。
+以下、先頭の定数項の位数が小さい方の比を使って変数 $\tau$ を取り、
+前補題の形に帰着する。
+
+\smallskip\noindent\textbf{$\alpha\le\beta$ の場合。}
+$\phi$ の先頭係数を $c_\alpha$ とする。
+\[
+ y=\phi(\tau),\qquad T=\tau^m+\tau^{h+m-\alpha}u,\qquad
+                      \sigma/\tau\equiv1\bmod\tau
+\]
+とすると、二項展開から $\eta=(\phi(\tau)-\phi(\sigma))/\sigma^h$ の剰余は
+$-\alpha c_\alpha u/m$ となる。
+従って $z$ は $k$ 次未満まで $u$ の有理函数を係数に持ち、
+$k$ 次の係数は $\zeta$ と $u$ の有理函数の和である。
+$\mathcal R=R(\tau^m+U,\phi(\tau),V)$ に
+$e=h+m-\alpha,\ K=k$ で前補題を適用できる。
+実際、最後の独立変数を $x$ とすると、その剰余は上記の $k$ 次係数であり、
+初項の $x^L$ 係数は $C$ に $u$ の非零定数倍を代入したものである。
+
+\smallskip\noindent\textbf{$\beta<\alpha$ の場合。}
+$z$ の $h$ 次未満の部分を $\chi(\sigma)$ とし、その先頭係数を $c_\beta$ とする。
+$\beta<\alpha<h$ である。今度は
+\[
+ z=\chi(\tau),\qquad y=\phi(\tau)+\tau^h u,\qquad
+                    \sigma=\tau(1+\tau^{h-\beta}v)
+\]
+と置いて $v$ を解く。このとき
+$\eta=(y-\phi(\sigma))/\sigma^h=u+O(\tau)$ であり、方程式
+\[
+       0=\frac{\chi(\sigma)-\chi(\tau)}{\tau^h}
+           +\sum_{h\le j<k}\frac{\sigma^j}{\tau^h}\psi_j(\eta)
+           +\frac{\sigma^k}{\tau^h}\zeta
+\]
+の第一項は $\beta c_\beta v+O(\tau)$ となる。
+他の項の定数項は $v$ に依存しないので、$v$ は次数ごとに一意に解け、
+$\zeta$ は $k-h$ 次で初めて現れ、その係数は $-1/(\beta c_\beta)$ である。
+これは $k=h$ でも同じである。
+従って $T-\tau^m$ の $K=m+k-\beta$ 次未満の係数は $u$ の有理函数で、
+$K$ 次係数は $-m\zeta/(\beta c_\beta)$ と $u$ の有理函数の和となる。
+$\mathcal R=R(\tau^m+V,\phi(\tau)+U,\chi(\tau))$ に $e=h$ とこの $K$ を使えば、
+初項の $x^L$ 係数は $C(u)$ の非零定数倍である。
+
+いずれの場合も $\sigma/\tau$ の剰余は一で、独立な変数の剰余の変換は双有理なので、
+$\tau$ に関する初項の位数は $Dm+1$ のままである。
+また $e+K=3m-q$ であり、前補題に反する。
+\end{proof}

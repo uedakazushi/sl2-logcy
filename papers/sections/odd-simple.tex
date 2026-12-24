@@ -1,0 +1,589 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{比例する行比と単純極}
+\begin{proposition}\label{prop:odd-simple-ratio}
+系\ref{cor:odd-small}の $(h,m)=(2,7),(3,8)$ で、$n=m-h$ とする。
+定数行列による規格化の後に
+\[
+                z=y+\sigma^n\kappa/\eta+O(\sigma^{n+1}),
+                \qquad \kappa\ne0
+\]
+となることはない。
+\end{proposition}
+\begin{proof}
+この証明では $p=(m+1)/h-2$ と置き、中心を定める多項式の方は
+$p_{\mathrm{c}}$ と書く。$(h,p)=(2,2),(3,1)$ で、
+$q=m-2h=ph-1,\ n=q+h$ である。
+$x=c-b,\ v=d_0$ と置く。$d(x)=h,\ d(v)=q$ であり、
+$R=Q/s,\ s=\operatorname{in}(f)$ とすれば
+\[
+             \operatorname{in}(x)\doteq YR^h,\qquad
+             \operatorname{in}(v)\doteq Y^pR^q .
+\]
+実際、$\sigma$ での先頭係数は $\kappa/\eta,\eta^2$ だから
+定理\ref{th:odd-sign}から従う。指数の行列式は単元なので両者は代数独立である。
+
+\smallskip\noindent\textbf{共役作用と最高部。}
+\[
+      B=b-xv/\kappa,\qquad A=(B(B+x)+1)/v
+\]
+と置く。これは $x,v$ を保つ自己同型である。一般に
+$B$ と $B+x$ に $vU(x,v)$ を加えれば $A$ は多項式で変わり、
+逆変換は符号を変えればよい。$d(B)<n$ である。
+$x,v$ を固定した $\partial_B$ は体積形式
+$v^{-1}dx\wedge dv\wedge dB$ から増分が $h$ 以下で、その最高部は
+$Y,R$ を固定する $c_0\operatorname{in}(x)\partial_Z$（$c_0\in\C^*$）である。
+実際、体積形式の最高部は $d\log s\wedge d\log Y\wedge dZ$ の定数倍、
+従って $d\log R\wedge d\log Y\wedge dZ$ の定数倍であり、
+$\partial_B$ との縮約は $v^{-1}dx\wedge dv$ である。
+ここで $x,v$ の初項も同じ文字で表すと
+\begin{equation}\label{eq:odd-simple-deriv}
+ d(\partial_B^i f)\le ih-1,\qquad
+ \operatorname{gr}_{ih-1}(\partial_B^i f)
+              =R^{-1}(c_0 x)^i\partial_Z^i Q(Y,Z).
+\end{equation}
+特に $i=L$ の右辺は $vx^{L-p}$ の非零定数倍である。
+
+まず $a,b,x,v$ に重み $m,n,h,q$ を置き、
+$av$ を含まない表示で $f$ の最高部を取る。
+$a=\sigma^{-m},\ b=\sigma^{-n}\eta,\ x=\sigma^{-h}w$ で
+$v$ の最高部を $\sigma^{-q}\eta^2$ としたとき、各単項式の最高部は相異なる。
+$\sigma^{Dm}f$ の最低次係数は命題\ref{prop:odd-leading}の証明から
+\[
+             \eta^{p+2}(\eta w-\kappa)^L
+       \quad\text{または}\quad
+             (\eta w-\kappa)^{L+1}
+\]
+の非零定数倍である。実際、選んだ根の重複度が正確に $L$ なら
+最低次数は $(L+1)m+1$ で、$(\eta w-\kappa)^L$ で割った商の
+重み $(h,n)$ は $m+1$ 以下かつ $1$ に法 $m$ で合同であり、
+候補は $\eta^{p+2}$ のみである。重複度がより大きい場合は同命題の証明による。
+従って $A,B,x,v$ にもとの重み $m,n,h,q$ を置き、
+$A$ を消した表示で、重みの上界と最高部は定数倍を除いて
+\begin{equation}\label{eq:odd-simple-original}
+ \begin{array}{ll}
+ mL-1:& v x^{L-p} B^L(1+\kappa B/(xv))^{L-p},\\
+ mL:& v^{-L}(B+xv/\kappa)^{L-1} B^{L+1}.
+ \end{array}
+\end{equation}
+ここでは $Av=B^2$ が最高部での関係である。
+
+第二の場合、$d(B)=n-1$ ならこの重みに下げた最高部で
+$B^{L+1}$ の係数は $x^{L-1}/v$ の非零定数倍である。
+実際、$B^{L+1}$ の項の重みは $mL-L-1=L(h+n-1)-1$ で、
+より高い冪はこれより低く、真の $B$ での Taylor 展開の $L$ 次以下の項は
+式\eqref{eq:odd-simple-deriv}で抑えられる。よってこの最高部は
+$M=\operatorname{in}(B)$ を $L$ 重根に持ち、$L$ 次微分の式から
+$M$ は $x,v$ の Laurent 多項式である。
+分母を払った原始一次式の $L$ 乗が最高部を割るので、
+$B^{L+1}$ の係数から $M$ は $x$ の負冪を含まない。
+重み $n-1$ の $x^i v^j$（$i\ge0,\ j\in\Z$）で $j\le0$ の場合は
+$M$ が $x$ の高冪を含み得るが、$B^{L+1}$ の係数に関し
+$v$ の負冪も次の通り除ける。
+$Av$ を消した表示で $A$ を $(B^2+xB+1)/v$ に置き換えると、
+$d(B)=n-1>h$ なので $A$ の最高部は $B^2/v$ となり、各単項式は区別される。
+よって最高部の $B$ に関する定数項も一次係数も $v$ の多項式である。
+$M$ に $v$ の負冪があれば $L$ 重根の条件からこれは不可能である。
+実際、最高部を $(B-M)^L(c x^{L-1} B/v+E)$ と書くと、
+定数項より $\ord_v E\ge-L\ord_v M$ で、一次係数が負の位数を持つ。
+従って $M$ は多項式で、可能なのは $(h,p)=(3,1)$ での $v^2$ の定数倍、
+または $(h,p)=(2,2)$ での $x^2$ の定数倍である。
+前者は $B$ から引く自己同型でもとの重みで最高部を保つ。
+後者は直ちに次の $P$ に移す。
+
+\smallskip\noindent\textbf{極の引き下げ。}
+$T=B-P(x)$ と置き、直前の $x^2$ の場合を除き初めは $P=0$ とする。
+以下では $\deg P\le p$、第二の場合は $u=d(T)<n-1$ であり、$u>0$ は
+定理\ref{th:orbit-two-constant}による。重み $(x,v,T)=(h,q,u)$ での
+$f\in\C[x,v^{\pm1},T]$ の最高部は定数倍を調整して
+\begin{equation}\label{eq:odd-simple-main}
+                    vx^{L-p}(T-M)^L,\qquad M=\operatorname{in}(T)
+\end{equation}
+となる。実際、$i>L$ の項は式\eqref{eq:odd-simple-original}により
+$mL-1-i(n-u)$ 以下（第二の場合はこれに一を足したもの以下）で、
+いずれも $L(h+u)-1$ より低い。真の値で Taylor 展開しても同じ上界を使え、
+$i\le L$ では式\eqref{eq:odd-simple-deriv}による。
+$T^{L-1}$ の係数より $M$ は Laurent 多項式で、定数項より $x$ の負冪を含まない。
+
+$P=0$ なら $A$ の形式的な最高部は $(T^2+xT)/v$ の最高部である。
+$Av$ を消した各単項式の最高部は一次独立である。
+実際、負の $v$ 指数ごとに共通因子を除けば $x,T$ の異なる単項式が残る。
+従って最高部の定数項は多項式であり、$M$ も多項式である。
+$M$ の $v$ で割れる項は上述の自己同型で消し、
+$x$ だけの項は $P$ に移す。重みが $n$ 未満なので $\deg P\le p$ で、
+式\eqref{eq:odd-simple-original}は保たれる。
+$P$ の先頭項が $-x$ のときは転置して $x$ の符号を変え、$P=0$ に戻す。
+いずれも $u$ は真に減る。
+
+$P\ne0$ となれば $r=\deg P,\ \alpha=[x^r]P$ とし
+\[
+ u<rh,\qquad D_0=\alpha(\alpha+\mathbf{1}_{r=1})\ne0 .
+\]
+$A$ の最高部は $D_0 x^{2r}/v$ で、$Av$ を消した表示で
+$A^a T^i x^j v^s$（$as=0$）の最高部は相異なる。
+$M$ の $v$ 指数の最小値が $-l<0$ で、対応する項が
+$\lambda x^t/v^l$ なら、式\eqref{eq:odd-simple-main}の定数項から
+\[
+      a=Ll-1,\qquad j=Lt+L-p-2ra\ge0,\qquad ma+hj\le mL
+\]
+が必要である。従って $l=1$ であり、$0<ht-q<rh$ と合わせると
+\[
+   (h,p,r,t)=(2,2,1,2),\ (2,2,2,3),\ (3,1,1,1)
+\]
+だけである。多項式部分は上と同様に消せる。
+第一の場合は $u=1$ であり、$M$ は $A$ の初項の定数倍である。
+これを $T$ から差し引けば行列成分の非定数一次式が極を持たず矛盾する。
+$u$ が正であるため、残りは
+\[
+          r=p,\quad t=2p-1,\quad u=(p-1)h+1,\quad
+          M=\lambda N,\qquad N=x^{2p-1}/v
+\]
+である。
+
+\smallskip\noindent\textbf{補助重みの零の部分。}
+$x,v$ に補助重み $1,p-1$ を置く。$T$ に $p$、$A$ に $p+1$ を置けば
+$Av=(T+P)(T+P+x)+1$ と両立する。
+上の $A^aT^i x^jv^s$ の補助重みを $G$ とすると
+\[
+ \begin{aligned}
+   hG+(h-1)(a+i+s)&\le mL,\\
+   hG-(h-1)(a+i-s)&\le(ph+1)L-1 .
+ \end{aligned}
+\]
+左辺はそれぞれもとの重みおよび式\eqref{eq:odd-simple-main}の重みである。
+和を取ると $G\le G_0=(p+1)L-1$ である。従って
+式\eqref{eq:odd-simple-original}の第二の場合は起こらない。
+実際、第二の最高部には $A^L$ の項があり、その補助重みは $G_0+1$ である。
+よって第一の不等式の右辺は $mL-1$ となり、$G=G_0$ では
+\[
+                   L-1\le a+i-s\le a+i+s\le L+1
+\]
+を得る。
+
+独立変数 $y_1$ に対し
+\[
+  J(y_1)=\frac{f(T=Ny_1)}{vx^{L-p}N^L},\qquad z_1=x^{p-1}/v
+\]
+とする。全ての係数の補助重みは非正である。補助重み零の部分を
+$J_0(y_1,z_1)$ と書く。そこで $A$ は
+\[
+ \frac{D_0x^{2p}}v\,U,\qquad
+ U=1+c_1z_1y_1+D_0^{-1}z_1^2y_1^2,\qquad
+ c_1=(2\alpha+\mathbf{1}_{p=1})/D_0
+\]
+に置き換わる。$A^aT^ix^jv^s$ の寄与は
+$z_1^{a+i-s-L+1}y_1^iU^a$ の定数倍である。
+$s>0$ なら $s=1,\ i=L,\ a=0$ で、寄与は $y_1^L$ である。
+$s=0,\ a+i=L-1$ なら式\eqref{eq:odd-simple-main}から寄与の和は
+\[
+       \sum_{i=0}^{L-1}\binom Li(-\lambda)^{L-i}y_1^i U^{L-1-i}.
+\]
+$s=0,\ a+i=L+1$ の項はもとの重み $mL-1$ である。
+式\eqref{eq:odd-simple-original}の第一式で括弧内の二項展開の
+第 $j$ 次（$1\le j\le L-p$）に $T^2/v=A$ を用いて
+\[
+           \binom{L-p}{j}\kappa^j A^{j-1}T^{L+2-j}x^{L-p-j}
+\]
+を得る。残る $a+i=L$ の係数は指定しなくてよい。
+ゆえに $w=y_1/U,\ \tau=z_1U$ と変数を替えると
+\begin{equation}\label{eq:odd-simple-aux}
+ \frac{J_0}{U^{L-1}}
+   =(w-\lambda)^L+\tau P_1(w)+\tau^2 P_2(w),\qquad
+ P_2(w)=D_0^{-1}w^{p+2}(w+\kappa D_0)^{L-p}
+\end{equation}
+となる。実際、$y_1^L/U^{L-1}=Uw^L$ から
+$D_0^{-1}w^{L+2}$ が $P_2$ に寄与し、上の和で二項展開が完成する。
+この変数変換は $(\lambda,0)$ の近傍で形式的に可逆である。
+
+\smallskip\noindent\textbf{中心化と接錐。}
+$J=(y_1-\lambda)^L+$（もとの $x,v$ の重み $(h,q)$ で負の係数の項）
+である。$J^{(L-1)}(y_*)=0$ を $\lambda$ からの逐次代入で解く。
+定理\ref{th:odd-split-exclusion}の式\eqref{eq:odd-shear-approx}と同様に、
+$y_0=T/N$ を真の値として式\eqref{eq:odd-simple-deriv}より
+\[
+ d(y_*-y_0)\le-(h+u),\qquad
+ d(J^{(i)}(y_*))\le-(L-i)(h+u)\qquad (0\le i<L)
+\]
+となる。実際、後者はまず $y_0$ で成り立ち、$L-1$ 階微分の一次項の
+係数が単元なので前者を得て、Taylor 展開で $y_*$ に移せる。
+この反復では補助重みは全て非正であり、補助重み零の項だけを取っても
+同じ反復と評価を使える。各 Laurent 単項式の係数は有限段階で決まり、
+$x,v$ の初項が代数独立であるためである。
+$y_*$ の補助重み零の部分を $\bar y(z_1)$ とすると、
+$d(z_1)=-(h-1)$ で $(h+u)/(h-1)\ge2$ だから
+\[
+          J_0\in\big(y_1-\bar y(z_1), z_1^2\big)^L,\qquad
+          \partial_{y_1}^{L-1}J_0(\bar y,z_1)=0.
+\]
+変数変換後、このイデアルの冪は
+$(w-\lambda-b\tau,\tau^2)^L$ となる（$b$ はある定数）。
+従って式\eqref{eq:odd-simple-aux}の $(w-\lambda,\tau)$ に関する
+$L$ 次部分は $(w-\lambda-b\tau)^L$ である。
+$\tau$ 次数が二以下で $L\ge3$ だから $b=0$ となり、
+$(w-\lambda)^L\mid P_1$ および $(w-\lambda)^{L-1}\mid P_2$ が必要である。
+$\lambda\ne0$ なので $p=2$ は除かれ、$p=1,\ \lambda=-\kappa D_0$ に限る。
+
+このとき $P_2$ の根の重複度は正確に $L-1$ である。
+$y_1=\bar y(z_1)+z_1^2 t$ と置けば
+$z_1^{-2L}J_0$ の $z_1=0$ での値は
+$(t+b_0)^{L-1}(t+b_0+b_1)$、$b_1\ne0$ となる。
+実際、$w-\lambda=z_1^2(t+b_0)+O(z_1^3)$、
+$\tau=z_1+O(z_1^2)$ による。
+$t^{L-1}$ の係数は零であるから $t^{L-2}$ の係数は非零であり、
+$J^{(L-2)}(y_*)$ の補助重み零の部分には $z_1^4$ の項がある。
+その重みは $-4(h-1)=-2(h+u)$ である。
+
+一方、式\eqref{eq:odd-simple-deriv}から
+\[
+       (xN)^L J\left(y_0+\frac{t}{xN}\right)
+\]
+の重み零の部分は $Q(Y,Z+c_0t)$ の定数倍である。
+実際、$x^L/(vx^{L-p})=x^p/v\doteq R$ は初項での等式である。
+$y_0$ を $y_*$ に替える操作はこの多項式を $t^{L-1}$ の係数が
+消えるように平行移動する。$Q=Y^L(p_{\mathrm{c}}(Z/Y)-Y)$ で $L\ge3$ なので、
+移動後の $t^{L-2}$ 係数は $Y^2$ の定数倍（零を許す）となる。
+従って $J^{(L-2)}(y_*)$ の重み $-2(h+u)$ の部分は
+$Y^2/(xN)^2$ の定数倍である。$Y\doteq v^h/x^q$ の補助重みは
+$1-h$、$xN$ の補助重みは $p+1$ であるから、
+この部分に補助重み零の項はなく、矛盾する。
+\end{proof}
+\begin{proposition}\label{prop:odd-cubic-ratio}
+$(h,m)=(2,7)$ で、定数行列による規格化の後に
+$z=y+\kappa\sigma^6\eta^3+O(\sigma^7),\ \kappa\ne0$ となることはない。
+\end{proposition}
+\begin{proof}
+最初の分母の次数を $b_0$、その位置を $j$ とする。
+命題\ref{prop:odd-leading}の証明からそのような分母が存在し、
+$j>6$ である。共変性より $j+2b_0$ は七の倍数で、$j<12$ だから
+$b_0=1$ は不可能である。同命題の式\eqref{eq:odd-first-den}の後の議論より
+この段階で $K=L$ である。従って $C\doteq\eta^{L+4}$ は
+$\eta^{b_0L}$ で割れ、$L\le4$ となる。
+
+$x=c-b,\ v=d_0$ とする。$a,b,x,v$ に重み $7,5,1,3$ を置き、
+$av$ を消した表示での $f$ の最高重みを $W$ とする。
+$a=\sigma^{-7},\ b=\sigma^{-5}\eta,\ x=\sigma^{-1}w$ とし、
+$v$ の最高部を $\sigma^{-3}\eta^2$ とすれば異なる単項式の最高部は相異なる。
+$\sigma^{-W}$ の係数は $(w-\kappa\eta^3)^L$ で割れるから
+$w$ 次数が $L$ 以上となる。$x$ の重みは他の成分の最大重みより六小さいので
+\[
+               W\le 7D-6L=8L+7<7(L+2).
+\]
+よって $a=(1+b(b+x))/v$ で $a$ を消した表示で
+\begin{equation}\label{eq:odd-cubic-den}
+               f\in v^{-L-1}\C[x,v,b].
+\end{equation}
+
+ここで $b$ から $P\in\C[x^{\pm1},v]$ を引いて $d(b-P)\le-1$ とできる。
+実際、$x,v$ の $\sigma$ での先頭項は
+$\kappa\sigma^{-1}\eta^3,\ \sigma^{-3}\eta^2$ である。
+これらを括り出した後の $\sigma^i$ の係数は $0\le i\le5$ で
+Laurent 多項式かつ $\eta$ の最高指数は $i/2$ 以下である。
+$x$ では命題\ref{prop:odd-leading}の $2\deg_\infty\psi_{6+i}\le6+i$、
+$v$ では $v=(1+b^2+bx)/a$ による。従ってこの評価は整数冪の積でも保たれる。
+
+$b$ の $\sigma^{-\ell}$ の項を $\ell=5,4,\ldots,0$ の順に消す。
+帰納的にその各単項式 $\sigma^{-\ell}\eta^r$ には
+\[
+             r\le 1+(5-\ell)/2,\qquad 2r+\ell\equiv0\pmod 7
+\]
+が成り立つ。後者は共変性であり、$\ell=0$ では特に $r\le0$ となる。
+よって常に $r\le3\ell$ である。
+$j=(3\ell-r)/7$ は非負整数なので $x^{\ell-3j}v^j$ の定数倍を引いて消せる。
+後続項の評価は直前の積の性質から保たれる。これで $P$ を得た。
+
+$R=Q/s,\ s=\operatorname{in}(f)$ とし、初項も同じ文字で書くと
+$x\doteq YR,\ v\doteq Y^2R^3$ である。
+$x,v$ を固定する $\partial_b$ の増分は一で、最高部は
+$Y,R$ を固定する $c_0x\partial_Z,\ c_0\ne0$ である。
+これは体積形式 $v^{-1}dx\wedge dv\wedge db$ の最高部が
+$d\log R\wedge d\log Y\wedge dZ$ の非零定数倍であることから従う。
+$U=b-P$ と置くと $\partial_b U=1$ だから $d(U)=-1$ であり、
+\[
+               \operatorname{in}(U)=x^{-1}(c_0^{-1} Z+g(Y))
+\]
+となる。実際、微分して得る積分定数は次数零の $\C(Y,R)$ の元なので
+$g\in\C(Y)$ である。よって $x,v,U$ の初項は代数独立である。
+
+式\eqref{eq:odd-cubic-den}に $b=U+P$ を代入し最高部を取れば
+\[
+       s\in v^{-L-1}\C[x^{\pm1},v,\operatorname{in}(U)] .
+\]
+ところが $R\doteq v/x^2,\ Y\doteq x^3/v$ であり、
+$x,\operatorname{in}(U)$ を独立に固定して $v=0$ での極を測ると
+\[
+                s=R^{-1}Y^L\big(p(Z/Y)-Y\big)
+\]
+は少なくとも $L+2$ 位の極を持つ。実際、$Z/Y$ が有界なら括弧内は
+一位の極を持ち、極を持つなら $p(Z/Y)$ の極は $L$ 位以上である。
+これは上の包含に反する。
+\end{proof}
+
+\begin{theorem}\label{th:odd-unit-first}
+$B_p\simeq G,\ D=2L+1$ とする。命題\ref{prop:odd-disk}の順序で
+必ず $\phi=0,\ h=1,\ N=L$ である。また $m\le9$ で、
+$m=9$ なら $L=3,\ H/Q\doteq\eta$ である。
+\end{theorem}
+\begin{proof}
+定理\ref{th:odd-no-prefix}により $\phi=0$、命題\ref{prop:odd-leading}より $N=L$ である。
+$h>1$ なら命題\ref{prop:odd-double}と命題\ref{prop:odd-negative}により
+補題\ref{lem:odd-difference}の表に帰着する。
+命題\ref{prop:odd-five}で五位の場合を除き、
+命題\ref{prop:odd-difference-two}で二位の分母を、
+命題\ref{prop:odd-simple-ratio}で一位の分母を、
+命題\ref{prop:odd-cubic-ratio}で三次の項を除いたので矛盾する。
+残る数値の主張は命題\ref{prop:odd-full-genus}である。
+\end{proof}
+
+\subsection{一次の項から始まる場合の二つの比}
+\begin{proposition}\label{prop:odd-unit-second}
+定理\ref{th:odd-unit-first}の下で
+\[
+      4\le m\le9,\qquad
+      z=\kappa\sigma^\beta\eta^\beta+O(\sigma^{\beta+1}),
+       \qquad\beta=1,2,\quad\kappa\ne0 .
+\]
+$\beta=2$ なら $m\ge5$ であり、定理\ref{th:odd-sign}の $A,B$ の一方は零である。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:odd-first-term}の最初の次数の議論は $h=1$ でも使える。
+$\psi_\beta$ の指数は $-2$ 以上二以下で、その差は $m$ の倍数である。
+既約分子・分母の次数が二以下だから、異なる指数が二つあればその差は二以下である。
+従って $m\ge3$ より単項式であり、負なら $\beta=m-2$、指数は $-2$ である。
+これは定理\ref{th:contact-component}の証明の列操作で $c,d_0$ を
+同時に単純極にできるので除かれる。
+
+$m=3$ なら $\beta=1$ であり、規格化して $\psi_1=\eta$ とする。
+$\psi_2$ に分母があれば命題\ref{prop:odd-leading}の証明により
+その次数は二以下である。実際、$K=L$ では $bL\le\deg C\le L+4$ である。
+従って $\psi_2=\lambda\eta^2+\kappa'/\eta$ となる。
+$\kappa'=0$ なら $c-b-\lambda d_0$ が極を持たず、そうでなければ
+命題\ref{prop:equal-row}の証明の最後の自己同型で極を全て一位以下にできる。
+いずれも不可能である。
+
+\smallskip\noindent\textbf{追加の垂直因子。}
+以下 $\beta=2$ とする。$Y=\eta^m$ とし、
+$H=\eta R(Y)Q$ と書く。$R$ は一次以下である。
+$R$ の零で零以外のものがあればそれを $\rho$ とし $P=p-\rho$ と置く。
+なければ以下の $P$ の因子を省き、対応する指数を零とする。
+$\delta=\ord_0R$ とし、$u=a,b,c,d_0$ の順に
+$r_u=m,n=m-1,l=m-2,q=m-3$ と書く。
+切断は $Y R(Y)^{r_u}Q^{r_u}$ の定数倍であるから
+$E_p$ 上の $W$ の最高係数は
+\[
+             p^{M_u}P^{r_u},\qquad M_u=(L+\delta)r_u+1
+\]
+の定数倍である。命題\ref{prop:odd-double}に倣い、同じ行または列の
+$u,u'$ で $r=r_u>s=r_{u'}$ として
+\[
+ E(u,u')=I(u,u')-s M_u,\qquad F(u,u')=I_\rho(u,u')-rs
+\]
+と置く。$I_\rho$ は $Y=\rho$ での交叉重複度で、この因子がない場合は
+$F=0$ とする。式\eqref{eq:equal-row-resultant}の吹き上げの議論で、
+新しい曲線に中心のイデアルを制限すると $(p(v)-\rho)$ となる。
+従って $W$ の終結式を $v$ について原始化すると
+$\tau^r,\xi^s,1$ の係数は順に定数倍を除いて
+\[
+                   U,\qquad p^{r-s}U,\qquad p^E P^F U
+\]
+であり、それぞれ $D_{u,u'}$ 次以下の多項式である。
+$x=E(a,c),\ w=F(a,c)$ とすれば行列式による長さの加法性から
+\[
+\begin{array}{c|rrrr}
+  &(a,b)&(a,c)&(b,d_0)&(c,d_0)\\\hline
+ E&-x&x&1+x&2-x\\
+ F&-w&w&w&-w
+\end{array}
+\]
+である。実際、$u$ に隣接する二つの $I$ の和は $(m+q)M_u$、
+追加の因子があれば二つの $I_\rho$ の和は $(m+q)r_u$ である。
+
+第二、第三の組では $r-s=2$ なので $\deg U\le1$ となる。
+$p,P$ は互いに素だから $x,w\ge0,\ 1+x+w\le2$ となる。
+一方、命題\ref{prop:odd-double}と同じ $L$ 次 Taylor 係数の議論で
+$f$ の重み $(m,m-1,m-2,m-3)$ は $(2m-3)L-1$ 以下である。
+よって第一行の次数は $2L-1$ 以下である。
+最後の組で $x=0$ なら定数項 $p^2P^{-w}U$ は多項式なので
+次数が $2L$ 以上となり、これに反する。従って $x=1,\ w=0$ である。
+$m=4$ なら $q=1$ なので、$d_0=0$ 上の $b$ は
+$p^{E(b,d_0)-2}P^{F(b,d_0)}$ の定数倍、従って定数であり、
+命題\ref{prop:odd-double}の直線の議論に反する。
+
+\smallskip\noindent\textbf{原始化後の最高係数。}
+命題\ref{prop:equal-row-squarefree}と同じ一般の $u,b',c'$ に対する
+原始終結式を $P_b,P_c$、それぞれの $\tau^m$ 係数を $U_b,U_c$ とする。
+最高係数と原始化前の定数項はやはり不変である。
+$P_b(v;0,\tau),P_c(v;0,\tau)$ はそれぞれ原始のままである。
+実際、前者では $t$ を固定して $s$ を変えれば $(\xi,\tau)$ の
+原点を通る一般直線への制限になる。新たな共通因子の候補は定数項を割る
+有限個に限られ、各候補の根で零でない多項式は一般直線上でも零にならない。
+後者は $s,t$ を交換すればよい。
+従って $b'c'=-1$ による相反性の比例定数は非零定数であり、
+\[
+       U_b\doteq p U_c,\qquad \deg U_c\le1.
+\]
+$\deg U_c=1$ なら $\xi^n,\xi^l$ の係数が共に $v$ 次数 $2L+1$ に達する。
+同命題の無限遠での斉次性の議論により、$v^{2L+1}$ の係数は
+それぞれ $n,l$ 次斉次式で、$\xi=0$ への制限は非零である。
+相反性から $n+l=m$ となり矛盾する。よって $U_c$ は非零定数である。
+
+いま $P$ に根があればその上で $P_c(v;0,\tau)$ の
+最高係数も定数項も消えない。しかし $u$ の $W$ の最高係数は消えるので、
+$u=0$ の根の一つは無限遠へ行く。その根で $c'$ は有界かつ零から離れ、
+$b'$ も同様である。命題\ref{prop:equal-row-squarefree}の一般の階数一方向による
+矛盾を得る。これで追加の因子も排除できた。
+\end{proof}
+
+\subsection{一次分数変換との接触と極の上界}
+\begin{theorem}\label{th:odd-final-poles}
+$B_p\simeq G,\ D=2L+1$ とする。行列成分の極の最大位数は
+\[
+                       4\le m\le \min(8,L+2)
+\]
+を満たす。より詳しく、$m\ge5$ で定理\ref{th:contact-component}の成分が
+双次数 $(1,1)$ なら、定理\ref{th:odd-sign}の $B$ は非零で
+$(m+2)L\ge m(m-1)$ である。
+\end{theorem}
+\begin{proof}
+定理\ref{th:odd-unit-first}と命題\ref{prop:odd-unit-second}から出発する。
+$m\ge5$ として定理\ref{th:contact-component}を使う。
+双次数の和が三なら既に $L\ge m-2$ である。
+残りの $(1,1)$ の場合、そのグラフを定数行列の操作で $z=y$ にする。
+実際、原点を固定する一次分数変換は列操作と対角変換で実現でき、
+行比を $y/(1-\lambda y)$ にするとき $z$ の変化は $2m$ 次からである。
+$\sigma$ は剰余が定数の単元倍、$\eta$ も剰余で定数倍されるだけで、
+$H/Q=\eta(A+B\eta^m)$ の二係数の消滅は変わらない。
+従って $Z_*(y)=y+O(y^{m+1})$ としてよい。
+以下 $Y=\eta^m$ と規格化する。
+
+$x=c-b,\ v=d_0,\ q=m-2,\ n=m-1$ と置く。
+$x$ は極を持つので $z-y$ の最初の非零項の指数 $j$ は $m$ 未満である。
+対角部分が消えることと共変性より、ここで初めて分母が現れ、
+$\psi_j$ は負冪だけからなる。分母の次数を $l$ とすると
+命題\ref{prop:odd-leading}より $l\le 2$ または $lL\le L+m+1$ である。
+よって $l<m$ であり、$j=m-l,\ \psi_j=\kappa\eta^{-l}$ となる。
+
+\smallskip\noindent\textbf{最高係数の大きい場合。}
+$a=\sigma^{-m},\ b=\sigma^{-n}\eta,\ x=\sigma^{-l}w$ として
+$f=\sigma^{-W}(P+\sigma P_1+\cdots)$ と展開する。
+$v=\sigma^{-q}\eta^2+\sigma^{1-l}\eta w+\sigma^m$ である。
+$av$ を消した表示で、各単項式の最高部は相異なる。
+$w=\kappa\eta^{-l}$ の重複度が $L$ なら $W=L(m+l-1)-1$ である。
+このとき $C$ は $P$ のこの根での $L$ 次 Taylor 係数である。
+$w$ の次数が $L$ 以上の項では、$x$ の因子を $L$ 個除いた重みは
+$mL-1$ 以下だから、$\eta$ の指数は $2(mL-1)/q$ 以下である。
+実際、$a,b,v$ の最高部で $\eta$ の指数は重みの $2/q$ 倍以下である。
+従って $\deg C\le 2(mL-1)/q$ となる。
+
+重複度が $L$ を超えるなら命題\ref{prop:odd-leading}の証明より
+$l=1,\ W=mL,\ P\doteq(\eta w-\kappa)^{L+1}$ である。
+今度は $P_1$ の $L$ 次 Taylor 係数に $\eta^{L+1}\psi_m$ の定数倍を加えて
+$C$ を得る。$v$ の最高部以外は重みを少なくとも $q\ge3$ 下げるので、
+$P_1$ にも上と同じ評価が使える。$\psi_m$ は対角部分が消え、
+共変性より無限遠で有界である。従って $B\ne0$ ならどちらの場合も
+\[
+                    L+1+m=\deg C\le 2(mL-1)/(m-2),
+\]
+すなわち $(m+2)L\ge m(m-1)$ である。これは $L\ge m-2$ を与える。
+
+\smallskip\noindent\textbf{最高係数の小さい場合。}
+以下 $B=0$ と仮定して矛盾を導く。$s=\operatorname{in}(f),\ R=Q/s$ と置く。
+$\deg C=L+1$ から $l\ge2$ なら最初の分母で $K>L$ を要し、
+命題\ref{prop:odd-leading}の証明で $l=2,\ L=3$ となる。
+この場合 $P\doteq w(\eta^2w-\kappa)^3$ である。
+実際、残りの因子は $w$ の一次式で、$\eta$ の重みを一、$w$ の重みを
+$m-2$ とすると重みが $m-2$ 以下である。$w=\kappa/\eta^2$ での値が
+$\eta^{-2}$ の定数倍なので定数項は零である。
+
+初項も同じ記号で書けば $v\doteq YR^q,\ x\doteq R^l$ である。
+$x,v$ を固定する $\partial_b$ の最高部は命題\ref{prop:odd-cubic-ratio}と同様に
+$c_0 x\partial_Z$、$c_0\ne0$ である。
+以下、$x,v$ を固定する変数 $T$ で
+\[
+          \operatorname{gr}_{1}\partial_T=c_1R\partial_Z,\qquad
+          d(T)\ge-1,\qquad
+          \operatorname{gr}_{L-1}(\partial_T^L f)\doteq R^{L-1}
+\]
+を使う。第二式は $\partial_T T=1$、第三式は $s=Q/R$ から従う。
+
+\smallskip\noindent\textbf{$l=1$ の場合。}
+$T=b-P_0(x,v)$ とし、初めは $P_0=xv/\kappa$ とする。
+初項が相殺されて $u=d(T)<n$ であり、上の微分の式が成り立つ。
+$f$ を $a=(1+b(b+x))/v$ で書き換えて
+$\C[x,v^{\pm1},T]$ の元と見る。重み $(x,v,T)=(1,q,n)$ での
+上界は $mL-1$ または $mL$ であり、$P_0$ に重み $n$ 未満の多項式を
+加えてもこの上界は変わらない。
+
+$u\ge0$ の間は $M=\operatorname{in}(T)$ が $x,v$ の多項式であることを示す。
+まず $W=mL,\ u=n-1$ なら、命題\ref{prop:odd-simple-ratio}の
+式\eqref{eq:odd-simple-original}第二の場合と全く同じ最高部
+$v^{-L}(T+xv/\kappa)^{L-1}T^{L+1}$ が定数倍を除いて得られる。
+重みを下げた最高部で $T^{L+1}$ の係数は $x^{L-1}/v$ の定数倍である。
+同命題の分母を払う議論が適用できる。実際、$u>1=d(x)$ で、
+$T$ への変更は $x,v$ を保つ自己同型だから、
+最高部の定数項と一次係数は $v$ の多項式であり、$L$ 重根の条件と
+$L$ 次微分の式から $M$ は多項式である。これを $P_0$ に加えておく。
+
+それ以外では $i>L$ の項は $W-i(n-u)<L(1+u)-1$ 以下である。
+真の $T$ のまわりで Taylor 展開し、$d(\partial_T^i f)\le i-1$ と
+$L$ 次微分の式を使うと、最高部は
+\[
+                         x^{L-1}(T-M)^L
+\]
+の定数倍である。従って $M$ は Laurent 多項式で、定数項より $x$ の負冪はない。
+$v$ の負冪については、もとの $a$ の次数が高々 $L$ であり、
+$a^L$ の係数は存在すれば定数であることを使う。実際、重みは $mL$ 以下である。
+従って $v^{-L}$ より低い冪はなく、$v^{-L}$ の $T$ に関する定数項は
+\[
+                 \big(1+P_0(x,0)(P_0(x,0)+x)\big)^L
+\]
+の定数倍または零である。$M$ の $v$ に関する位数が $-1$ なら
+最高部の $v^{-L}$ の定数項の $x$ 次数は $L-1$ に法 $L$ で合同となり、
+この完全冪の最高次数と一致しない。これで $M$ は多項式となる。
+$M$ を $P_0$ に加えて $u$ を下げ、$u=-1$ に至る。
+
+\smallskip\noindent\textbf{$l=2$ の場合。}
+$t^2=x/\kappa$ とし $b/(tv)$ の剰余が一となる平方根を取る。
+$t$ の初項は $R$ の定数倍である。
+$T=a-t^2v-P_0$ とし、$P_0$ は $b$ について一次以下の $b,x,v$ の多項式で、
+重み $(n,2,q)$ が $m$ 未満のものとする。初めは $P_0=0$ である。
+$u=d(T)<m$ であり、命題\ref{prop:odd-difference-two}と同じく
+$\partial_T=v(2b+x-v(P_0)_b)^{-1}\partial_b$ である。
+従ってこの場合も上の微分の式が成り立つ。
+
+$P$ の式より、もとの重み $(m,n,2,q)$ での $f$ の最高部は
+$x(a-xv/\kappa)^3$ の定数倍である。命題\ref{prop:odd-difference-two}と同じく
+$b^2+\kappa t^2 b=t^2v^2+v(P_0+T)-1$ から $b/(tv)$ を展開する。
+$t,v$ の重みは $1,q$ で、$b$ の $T^i$ 係数は重み $n-mi$ 以下、
+$f$ の $T^i$ 係数は $3m+2-mi$ 以下である。
+従って $u\ge0$ なら $i>3$ の項の重みは $2+3u$ 未満で、
+微分の評価により最高部は
+\[
+                     t^2(T-M)^3,\qquad M=\operatorname{in}(T)
+\]
+の定数倍である。$b$ を一次以下にした各単項式は $b=tv$ で区別されるから、
+これは $\C[t^2,v,tv,T]$ に属する。従って $M$ は $t,v$ の Laurent 多項式で、
+定数項より負冪はない。さらに $t$ の奇数冪で $v$ を含まない項は
+$T^2$ 係数に現れ得ないので、$M\in\C[t^2,v,tv]$ である。
+これを $x,v,b$ に戻して $P_0$ に加え、やはり $u=-1$ まで下げられる。
+
+\smallskip\noindent\textbf{最後の極。}
+両場合で $u=-1$ のとき、微分の式から
+\[
+             \operatorname{in}(T)=R^{-1}\big(c_1^{-1}Z+g(Y)\big),
+                       \qquad g\in\C(Y)
+\]
+となる。従って $R,v,\operatorname{in}(T)$ は代数独立である。
+第一の場合は Laurent 多項式表示、第二の場合は $b$ を一次以下にして
+$b=tv$ とする表示から $s\in\C[R,v^{\pm1},\operatorname{in}(T)]$ を得る。
+しかし $v,\operatorname{in}(T)$ を固定して $R=0$ を見ると、
+$Y\doteq v/R^q$ により
+\[
+                    s=R^{-1}Y^L(p(Z/Y)-Y)
+\]
+は極を持つ。実際、括弧内で相殺が起きるとしても、
+$p(Z/Y)$ の最高部と $Y$ の極が一致する必要がある。
+$Z/Y=(c_1 R\operatorname{in}(T)-c_1g(Y))/Y$ の極があれば、
+その位数は $q$ の正の倍数だから一致は起こらない。これで矛盾した。
+
+以上から $L\ge m-2$ を得る。命題\ref{prop:odd-full-genus}によれば
+$m=9$ では $L=3$ が必要なので、これも不可能である。
+\end{proof}

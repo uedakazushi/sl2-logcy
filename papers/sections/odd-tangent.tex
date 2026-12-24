@@ -1,0 +1,205 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二つの行比の差に現れる最初の項}
+\begin{lemma}\label{lem:odd-difference}
+命題\ref{prop:odd-negative}の下で、定数行列で規格化して
+\[
+            z=y+\sigma^j\psi_j(\eta)+\cdots,\qquad h<j<m,\quad\psi_j\ne0
+\]
+とすると、二次の項を除いた後の可能性は次の通りである。
+\[
+\begin{array}{c|c|c|l}
+(h,m)&j&\psi_j\text{（定数倍を除く）}&\text{必要条件}\\\hline
+(2,5),(2,7),(3,8)&m-h&\eta^{-1}&\\
+(2,7)&3&\eta^{-2}&L=3,4\\
+(2,7)&6&\eta^3&L=3,4
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+$h>1$ としている。$c-b$ は極を持つので $j<m$ である。
+二次項は第一列に第二列の定数倍を加えて除ける。実際、$y$ は
+$y/(1+\lambda y)$ に変わり、$z$ の変化は $2m$ 次以後である。
+$\sigma$ も単元倍されるが、$\eta$ の剰余と $h$ は変わらない。
+変換後にも命題\ref{prop:odd-leading}と定理\ref{th:odd-sign}を適用する。
+
+多項式の項は共変性と次数の上界から $h$ の倍数の指数でだけ現れ、
+$j<m$ では $\eta^{j/h}$ の定数倍である。
+最初の分母を持つ係数の指数を $i$、分母を $\eta^b$ とする。
+命題\ref{prop:odd-leading}の証明から分母は必ず現れ、その段階の次数が
+$L$ を超えれば $b=1,\ i=m-h$ である。次数が $L$ なら
+$bL\le L+e$ なので $b\le2$ で、$b=2$ なら $L\le e$ である。
+また $i\equiv-bh\bmod m$ である。
+$i<m$ で多項式部分が同時に現れるには $m\mid b+i/h$ が必要だが、
+$m\ge5,\ b+i/h\le2+(m-1)/2<m$ である。
+従って二次項を除いた後 $j<m$ で最初の分母に先行できるのは
+$(2,7)$ の $j=6$ だけであり、そのとき $6<i<12$ より $b=2,\ i=10$ となる。
+これと命題\ref{prop:odd-full-genus}を合わせれば表を得る。
+\end{proof}
+
+\begin{proposition}\label{prop:odd-five}
+$(h,m)=(2,5)$ は起こらない。
+\end{proposition}
+\begin{proof}
+前補題より $z=y+\sigma^3\kappa/\eta+\cdots$ である。
+定理\ref{th:odd-sign}の証明で負の指数を除いた議論を使うが、
+ここでは正の指数 $e=3$ によって最後の方向の数え方が変わる。
+$a,b,c,d_0$ の極は $5,3,3,1$ で、対応する切断は定数倍を除いて
+\[
+                   Y^3Q^5,\quad Y^2Q^3,\quad Y^2Q^3,\quad YQ .
+\]
+命題\ref{prop:odd-double}と同じ終結式の記号 $E$ を使うと、
+$x=E(a,c)$ に対し $E(a,b)=-x,\ E(b,d_0)=1+x,\ E(c,d_0)=1-x$ である。
+$(a,b),(a,c)$ で $\Delta=1$ なので幅の評価から $|x|\le1$ となる。
+$t=d_0$ の $W$ の係数は $p^{L+1}$ の非零定数倍だから、$p\ne0$ で
+$b(v,0)\doteq p^{E(b,d_0)-1}=p^x$ である。
+$x=0$ は命題\ref{prop:odd-double}の最後の直線の議論に反するので、
+必要なら転置して $b(v,0)\doteq p,\ c(v,0)\doteq1/p$ とする。
+
+ここで定理\ref{th:odd-sign}の証明の $j=h+1$ の計算を適用する。
+実際、最初の分母での根の重複度が $L$ なら
+$a^{-D}f$ の重み $(5,2,3)$ での最低次数は $5(L+1)+1$ である。
+従って $f(a,b,-1/b,0)$ の $a$ 次数は $L-1$ 以下となり、一般の $b$ で
+相異なる $L$ 点があることに反する。残る重複度 $L+1$ なら
+最低部は $(y(z-y)-\kappa/a)^{L+1}$ の定数倍となる。
+式\eqref{eq:odd-ordinary}の証明はこの最低部と次の段階の位数のみを使うので、
+同じく平面曲線 $f_t=0$ の全次数は高々 $2L$、方向を与える $G_t$ の
+$t$ 次数は高々 $L+1$ で、式\eqref{eq:odd-slope-limit}も成り立つ。
+$t=0$ の表示から、一般の $t$ では $v=\infty$ と $p$ の各根における
+方向の重複度はそれぞれ $L$ と根の重複度であり、全次数は $2L$ となる。
+
+今度は $b,c$ の $t^3$ の係数は共に同じ非零定数と
+$p^{2-3}=1/p$ との積である。これは $W$ の最高係数を比較すれば分かる。
+従って $p$ の各根での方向は $t=0$ では $[0:1]$、$t=\infty$ では
+$[1:1]$ となり、全て非定数である。
+一方、式\eqref{eq:odd-slope-limit}より重複度込みで少なくとも $L+1$ 個の方向が
+$t=\infty$ で $[1:1]$ に近づくので、$v=\infty$ での方向も
+$t=0$ の $[1:0]$ から変わる。従って方向の次数の重み付き和は
+$2L$ 以上となり、$\deg_t G_t\le L+1$ に反する。
+\end{proof}
+
+\begin{proposition}\label{prop:odd-difference-two}
+補題\ref{lem:odd-difference}の $j=3,\ \psi_j=\kappa/\eta^2$ は起こらない。
+\end{proposition}
+\begin{proof}
+$(h,m)=(2,7),\ L=3,4$ である。$x=c-b,\ v=d_0$ とする。
+$a,b,x,v$ の重みはそれぞれ $7,5,4,3$ である。
+命題\ref{prop:odd-leading}の証明で分母の次数が二なので $K=L$ となり、
+$y=\sigma^2\eta,\ z=y+\sigma^3 w$ と置いたときの
+$\sigma^{Dm}f$ の最低次係数は $\eta^{4-L}(\eta^2 w-\kappa)^L$ の定数倍である。
+従って $f$ の最高部は定数倍を除き
+\[
+          b(a-xv/\kappa)^3\quad(L=3),\qquad a(a-xv/\kappa)^4\quad(L=4)
+\]
+で、重みの上界は $9L-1$ である。
+実際、$b^2=av-bx-1$ で $b$ の次数を一以下にした各単項式の
+最高部は、$a,b,x,v$ を順に
+$\sigma^{-7},\sigma^{-5}\eta,\sigma^{-4}w,\sigma^{-3}\eta^2$ に替えると相異なる。
+
+\smallskip\noindent\textbf{平方根と一つの重根。}
+$x,v$ の初項は代数独立である。$t^2=x/\kappa$ とし、
+$b/(tv)$ の剰余が一となる平方根を完備化で取る。
+\[
+ T=a-xv/\kappa-P,\qquad P\in\langle b,x,v,v^2\rangle_{\C}
+\]
+とし、初めは $P=0$ とする。$e'=d(T)<7$ で、第二行を固定する軌道上で
+$T$ は一次なので定理\ref{th:orbit-linear}から $e'>0$ である。
+$t,v$ を固定した微分で
+\[
+ \partial_T=\frac{v}{2b+x-vP_b}\,\partial_b,\qquad
+         d(\partial_T^i f)\le 2i-1 .
+\]
+実際、体積形式は $v^{-1}dx\wedge dv\wedge db$ の定数倍なので、
+$\partial_b$ の増分は $d(x)=4$ 以下である。これは分数体でも成り立ち、
+分母の極は五位である。$P_b$ は $x,v$ を固定した微分を表す。
+
+$t,v$ に重み $2,3$ を置く。$b$ は
+\begin{equation}\label{eq:odd-root-b}
+       b^2+\kappa t^2 b=t^2v^2+v(P+T)-1
+\end{equation}
+から、$b/(tv)=1+\cdots$ と低い重みに向かって展開できる。
+$b$ の $T^i$ の係数の重みは $5-7i$ 以下であり、
+$T$ に $e'<7$ を与えれば級数は収束する。これは式を $t^2v^2$ で割り、
+$T/(t^2v)$ と他の負の重みの項について逐次解けば分かる。
+従って展開した $f$ の $T^i$ の係数は重み $9L-1-7i$ 以下であり、
+$i=L$ の係数の最高部は、定数倍を調整すると
+$U=t^{L-2}v$ である。実際、もとの最高部で $P$ を無視し、$T^L$ を除いた後
+$T=0,\ b=tv$ と置けばよい。
+
+$T$ の重みを $e'$ に下げる。$i>L$ の項の重みは
+$L(e'+2)-1$ 未満であり、真の $T$ のまわりに展開したときの $i<L$ の項も
+微分の評価からこの値未満である。従って最高部は
+\[
+                   U(T-M)^L,\qquad M=\operatorname{in}(T)
+\]
+である。$T^{L-1}$ の係数から $M$ は $t,v$ の Laurent 多項式である。
+他方、$T$ への置換後も $b$ の次数を一以下にしておくと、
+$b$ を $tv$ で置き換えた各単項式の最高部は $t$ の指数の偶奇により区別される。
+従って最高部は $t,v,T$ の多項式で、$UM^L$ より $M$ も多項式である。
+重み七未満の正次数の項は $t,v,t^2,tv,t^3,v^2$ に限る。
+$v,t^2,tv,v^2$ は $P$ に移せる。この操作はもとの重みでの最高部を保ち、
+式\eqref{eq:odd-root-b}で $b^2$ を消す操作も重みを増やさない。
+よって有限回で
+\[
+        M=\lambda t^r,\qquad r=1,3,\qquad e'=2r,\qquad\lambda\ne0
+\]
+に至る。
+
+\smallskip\noindent\textbf{二つの変数を同じ重みで見る。}
+ここから $y,z$ は補助変数として
+\[
+      J(y)=\frac{f(T=t^r y)}{Ut^{rL}},\qquad z=t/v
+\]
+と書く。$J$ の最高部は $(y-\lambda)^L$ である。
+$t,v$ に共に補助重み一を置くと、$J$ の全ての項の補助重みは非正となる。
+実際、$b/(tv)$ の展開では式\eqref{eq:odd-root-b}の $vP/(t^2v^2)$ の各項は
+補助重みが負で、$vT/(t^2v^2)$ も非正である。
+さらに $f$ の各単項式で一旦 $b=tv$ とすると、割り算後の $v$ の指数は
+$-1$ 以上である。$t^i v^j$ について $3j+2i<0,\ j\ge-1$ なら
+$i+j\le0$ で、等号は $j=-1,\ i=1$ の場合だけである。
+
+補助重み零の部分での $b/(tv)$ を $B$ と書くと
+\[
+      B^2+\kappa z B=1+\epsilon z y,\qquad
+      B(0)=1,\qquad \epsilon=\begin{cases}0&r=1,\\1&r=3.\end{cases}
+\]
+従って $J$ の補助重み零の部分 $J_0$ は
+\[
+ \begin{cases}
+ B(y^3+3\lambda^2 y)-3\lambda y^2-\lambda^3+zP_1(y)&L=3,\\
+ y^4+6\lambda^2 y^2+\lambda^4-4\lambda B(y^3+\lambda^2 y)+zP_1(y)&L=4 .
+ \end{cases}
+\]
+実際、$(y-\lambda)^L$ を与える各項で、$T=t^r y$ を代入する前に
+$b=tv$ としたときの $t$ の指数は $L-2+r(L-i)$（$i$ は $T$ の指数）で、
+奇数なら $b$ が一つ含まれ、偶数なら含まれない。残りの $zP_1$ は
+$b,v$ を両方とも含まない項 $T^i x^j$ に対応し、
+\[
+        ri+2j=(r+1)L-1,\qquad 7i+4j\le 9L-1 .
+\]
+よって $P_1=A_1y+A_3y^3$ に、$r=3,\ L=4$ のときだけ $y^5$ を足したものである。
+最後の係数はもとの最高部から一に確定する。
+
+真の値 $y_0=T/t^r$ で $d(J^{(i)}(y_0))\le-(L-i)(2+2r)$ である。
+命題\ref{prop:odd-negative}の式\eqref{eq:odd-neg-jet}と同じ反復を用いる。
+ここでも級数の各重みに有限個の項しかなく、最高部を除く項が全て負の重みなので、
+$J^{(L-1)}$ の零点への反復は収束し、補助重み零の部分を取る操作と両立する。
+$z$ の重みは $-1$ だから $\xi(0)=\lambda$ を満たす級数で
+\[
+           J_0\in (z^{2+2r},y-\xi(z))^L
+\]
+となる。特に $z^3$ を法として $(y-\xi(z))^L$ の倍数である。
+
+$J_i^*=[z^i]J_0$ とし、
+$B=1+(\epsilon y-\kappa)z/2+(\kappa^2-\epsilon^2 y^2)z^2/8+\cdots$
+を代入する。$J_1^*$ は $(y-\lambda)^{L-1}$ で割れる。
+$r=1$ なら $J_1^*$ は $y,y^3$ の線形結合なので零である。
+従って $\xi'(0)=0$ だが、$J_2^*(\lambda)\ne0$ となり矛盾する。
+$r=3$ なら $J_1^*(\lambda)=(J_1^*)'(\lambda)=0$ で $A_1,A_3$ を消去すると、
+$L=4$ では $(J_1^*)''(\lambda)/2=2\lambda^3\ne0$ である。
+$L=3$ では $(J_1^*)''(\lambda)=0$ なので $\xi'(0)=0$ となり、
+$J_2^*$ は $(y-\lambda)^2$ で割れなければならない。しかし
+\[
+       J_2^*=(\kappa^2-y^2)(y^3+3\lambda^2y)/8
+\]
+は $\lambda\ne0$ で二重には消えない。これで結論を得る。
+\end{proof}
