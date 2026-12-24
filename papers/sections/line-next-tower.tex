@@ -1,0 +1,290 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{第三型における有限降下と単項式表示}
+\label{subsec:line-next-tower}
+
+第三型の $R_*^a=\lambda t_*^b$ は、$R$ の取り方により解消することがある。
+以下では $v\ge u+2$ とし、$c,d$ の多項式から作る関係式を同時に扱う。
+鍵となるのは $R$ とその $c$ 微分の次数差である。
+$\xi=b/d,\ M=n-q,\ g_1=\gcd(l,q)$ とする。
+
+\begin{theorem}\label{th:line-next-tower}
+第三型で $v\ge u+2$ とする。次の手続きにより高々 $l-2$ 段で第一の場合に到達する。
+\[
+ P_0=c,\quad U_0=1,\quad w_0=l,\quad a_0=u,\qquad
+ P_1=c^u-\kappa d^v .
+\]
+第 $k$ 段（$k\ge1$）では次の記号を使う。
+\[
+ \begin{aligned}
+ R&=P_k,\quad U=U_k=\deg_c P_k=\prod_{h<k}a_h,\quad w=w_k=\nu(P_k),\\
+ g&=g_k=\gcd(q,w_0,\ldots,w_{k-1}),\qquad
+ \Gamma_k=\Z_{\ge0}q+\sum_{h<k}\Z_{\ge0}w_h,\\
+ \tau&=\tau_k=\nu(\partial_c P_k)=\sum_{h<k}(a_h-1)w_h,\qquad
+ \chi=\tau-q,\qquad E=\tau-Uq .
+ \end{aligned}
+\]
+ここで $E\ge g_1$、$\chi<M$、$w\ge\tau+2$ であり、
+$d_*=t_*^{q/g}$、$(P_h)_*=\gamma_h t_*^{w_h/g}$（$h<k$）と取れる。
+$\gamma_h$ および以下の $\lambda$ は非零定数とする。
+
+\begin{enumerate}
+\item 次の形が得られれば停止する。第一行から第二行の多項式倍を引いた後、
+\[
+  \xi_*=\lambda t_*^B R_*^p,\qquad
+  p\ge1,\quad \chi-w<Bg\le\chi,\quad Bg\notin\Gamma_k,\quad w>\tau .
+\]
+\item それ以外では $a=a_k=g/\gcd(g,w)$ として
+\[
+ R_*^a=\lambda t_*^{aw/g},\qquad
+ (a-1)w<M-\chi .
+\]
+重み $aw$ の唯一の標準単項式
+\[
+ L=d^j\prod_{h<k}P_h^{i_h},\qquad 0\le i_h<a_h,\quad j\ge0
+\]
+を取り、$R_*^a=\lambda' L_*$ と書く。
+このとき $j+\sum_{h<k}i_h U_h\ge aU$ であり、
+$P_{k+1}=P_k^a-\lambda' L$ として続ける。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\smallskip\noindent\textbf{$c,d$ だけを使う列。}
+まず $\chi<M$ や原点での位数を課さず、
+$t_*,(P_k)_*$ が代数的従属である限り第二の操作を続ける。
+$g_0=q,\ \tau_0=0,\ D_h=w_h-\tau_h$ とする。
+各段で $P_k$ は $c$ に関してモニック、$g_{h+1}=g_h/a_h$、
+$U_k=q/g_k$ であることを以下の帰納法で確かめる。
+初段の微分は $\partial_c P_1=u c^{u-1}$ であり、
+$D_1<l=D_0$ である。
+
+各 $h<k$ の指数を $0\le i_h<a_h$ とし
+\[
+              d^j\prod_{h<k}P_h^{i_h}\,R^s
+                        \quad(j,s\ge0)
+\]
+を使う。これらは $c$ に関する次数とモニック性から $\C[c,d]$ の基底となる。
+$\sum_{h<k}i_h w_h$ は法 $q$ で $g$ の倍数の全剰余類を一度ずつ与える。
+実際、二つの表示の一致を最後の指数から順に法 $g_{k-1},\ldots,g_1$ で調べ、
+最後に法 $q$ で $i_0$ を比較すればよい。個数は $U=q/g$ である。
+従って $g$ の倍数で $\chi=\tau-q$ を超える数は $s=0$ の標準単項式の
+重みとして一意に現れる。剰余を合わせた後に残る $q$ の倍数は $-q$ より大きいからである。
+
+独立変数 $\xi,R,d$ で体積形式を書くと定数倍を除き
+$(\partial_c R)^{-1}d\xi\wedge dR\wedge dd$ である。
+従って $c,d$ を固定し $b$ を $d$ に送る線形導分 $\partial_\xi$ の
+直線次数の増分は高々 $w+q-\tau-1=q+D_k-1$ である。
+補題\ref{lem:line-finite}から $D_k\ge2-q$、特に $w>\chi$ である。
+$t_*,R_*$ が従属なら、両者は正次数の斉次元だから $R_*^a=\lambda t_*^{aw/g}$
+であり、上の剰余表示により $L$ が取れる。
+ここでは $E_1\ge g_1$、$\tau_{h+1}\ge\tau_h$ より $\chi>0$ を使った。
+実際 $E_1=((u-1)v-u^2)g_1\ge g_1$ は
+$u=2$ なら $v\ge5$、$u\ge3$ なら $v\ge u+2$ による。
+
+$P_{k+1}$ を作ると $\deg_c L\le U-1$ なのでモニック性が保たれ、
+$w_{k+1}<aw$ となる。$\partial_c L$ の各項の次数は
+$aw-D_h<aw-D_k$（$h<k$）である。従って
+\[
+ \tau_{k+1}=\tau+(a-1)w,\qquad
+ D_{k+1}=D_k-(aw-w_{k+1})<D_k .
+\]
+$t_*$ の $a$ 乗根を取って初項の表示も延ばせる。
+以上より整数 $D_k$ は下に有界で真に減少し、有限の段 $s$ で
+$t_*,(P_s)_*$ は代数的独立となる。
+
+\smallskip\noindent\textbf{次数差の下界。}
+$D_s\le1$ と仮定し、$\rho=q+\min(0,D_s)$ とする。
+$2\le\rho\le q$ であり、
+\[
+                      w_h> U_h\rho\qquad(0\le h\le s).
+\]
+実際 $h=0$ は明らかで、$h\ge1$ なら
+\[
+ w_h-U_h q=E_1+\sum_{1\le i<h}(a_i-1)(w_i-U_i q)+D_h
+       \ \ge\ E_1+(U_h-u+1)\min(0,D_s)>U_h(\rho-q)
+\]
+と帰納できる。最後の段では標準単項式の初項は互いに独立である。
+実際、$P_s$ の指数は代数的独立性で区別でき、残りは法 $q$ での剰余と
+重みで区別できる。従って
+\[
+             0\ne A\in(c,d)^N\quad\Longrightarrow\quad \nu(A)\ge N\rho ,
+\]
+しかも $\deg_c A>0$ なら不等号は厳密である。
+これを見るため $m'=\deg_c A$ とする。標準表示の $c$ 次数 $m'$ の積は
+$d$ の冪を除いて一通りで、モニック性によりその係数は $A$ の
+$c$ に関する最高係数である。これは $d^{\max(0,N-m')}$ で割れるから、
+この部分だけで重みは $m'\rho+q\max(0,N-m')$ 以上となり、
+$m'>0$ ならこの値を超える。低い $c$ 次数に書き換える際に
+原点での位数が保たれる必要はない。
+
+一方、$H\in\C[f,Y]\setminus\C$ の $\xi$ 次数を $N$ とすれば
+補題\ref{lem:line-positive}より $N>0$ である。
+定理\ref{th:line-next-rings}の第三の場合の証明より
+$A=\partial_\xi^N H/N!$ は $(c,d)^N$ に属する。
+$\nu(H)=0$ と増分の評価から
+$\nu(A)\le N(q+D_s-1)\le N\rho$ となる。
+従って $A$ は $d$ のみの式であり、$d^N$ の定数倍に限られる。
+すると $\C[f,Y]$ の $\xi$ 次数による各次数商の次元は高々一である。
+これは $i+j\le r'$ なる独立な単項式 $f^i Y^j$ の個数が $r'$ の二次式で、
+それらの $\xi$ 次数が高々 $r'\max(\deg_\xi f,\deg_\xi Y)$ であることに反する。
+従って $l=D_0>D_1>\cdots>D_s\ge2$、特に $s\le l-2$ である。
+
+\smallskip\noindent\textbf{原点での位数と次数環。}
+以上の列に沿って $E_k=\tau_k-U_k q\ge g_1$ が成り立つ。
+実際 $w_k-U_k q=E_k+D_k>0$ であり
+$E_{k+1}=E_k+(a_k-1)(w_k-U_k q)$ である。
+従って $w_h-U_h q\ge2g_{h+1}$（$h\ge1$）であり、
+$h=0$ でも $l-q\ge2g_1$ である。
+補正単項式の $J=j+\sum_{h<k}i_h U_h$ に対し
+\[
+  aw-qJ=\sum_{h<k}i_h(w_h-U_hq)\le E_k+q,\qquad
+  a(w-Uq)>E_k .
+\]
+従って $J>aU-1$、すなわち $J\ge aU$ である。
+これで $P_h\in(c,d)^{U_h}$ も帰納的に従う。
+
+$d,P_h,R,\xi$ にそれぞれ $q,w_h,w,M$ を付ける。
+積では $P_h^{a_h}$ を $P_{h+1}$ とより早い単項式の和に書き換える。
+総 $c$ 次数は後者では真に下がり、前者では同じだが
+$(i_0,\ldots,i_{k-1})$ が辞書式で下がる。重みは上がらず、
+最高部では $P_{h+1}$ が消える。
+$d=t^{q/g},\ P_h=\gamma_h t^{w_h/g}$ の代入で最高部の積を表せる。
+これは初段では $\gamma_0^u=\kappa$、各更新では $\lambda'$ の選び方による。
+標準単項式は相異なる単項式に移るので重みは積に関して加法的である。
+ここで $t,\xi,R$ は独立変数である。
+
+行列式一の環での次数環は
+\begin{equation}\label{eq:line-tower-ring}
+ \C\big[t^{q/g},\,\xi t^{q/g},\,
+       \xi^e t^{w_h/g}\ (h<k,\ 0\le e\le U_h),\,
+       \xi^e R\ (0\le e\le U)\big] .
+\end{equation}
+これを確かめる。$\xi$ 次数 $b'$ の最高係数は $(c,d)^{b'}$ に入る。
+上の書き換えでは $d,P_h,R$ に順に $1,U_h,U$ を与えたときの次数は
+下がらない。これは各更新での $L$ の条件と $v>u$ による。
+従って $\xi$ の各因子を式\eqref{eq:line-tower-ring}の範囲内で配れる。
+
+各 $\xi^e P_h$ の持ち上げは、$\xi$ についての最高項がその式そのもので、
+残りの重みが $eM+w_h$ より少なくとも $M+q+D_h$ だけ低いものに取れる。
+実際、$\xi d=b,\ \xi c=a_{\mathrm{mat}}-1/d$ と書く。
+ここで $a_{\mathrm{mat}}$ は行列の左上成分である。
+$c\xi$ を $a_{\mathrm{mat}}$ に置き換えた誤差の重みの差は
+$T=M+q+l$ である。$P_{h+1}$ を作るには $P_h^{a_h}$ と補正単項式に
+それぞれ同じ数の $\xi$ を配り、既に作った持ち上げを引き合わせる。
+直前の誤差の差は少なくとも $M+q+D_h$ で、主項の打消しにより
+$a_hw_h-w_{h+1}=D_h-D_{h+1}$ だけ失う。初段の $d^v$ には誤差はない。
+これで帰納法が成立し、$M+q+D_k\ge M+2>0$ である。
+$\xi$ 次数を下げる帰納法と最高単項式の独立性により表示を得る。
+
+\smallskip\noindent\textbf{微分と重複度。}
+$\nu(\partial_c P_h)=\tau_h$ は形式的な重みについても成り立ち、
+その最高部は初項で消えない。実際、上の微分の比較で最高部を与えるのは
+前の微分と $a_hP_h^{a_h-1}$ の積であり、常に標準単項式である。
+体積形式は定数倍を除き
+$(\partial_c R)^{-1}d\xi\wedge dR\wedge dd$ である。
+従って独立変数 $\xi,R,d$ の対数微分を使うと
+\[
+                 S=M+w-\chi,\qquad W\le(S-1)K
+\]
+を得る。ここで $W,K$ は命題\ref{prop:line-next-cost}と同様に取る。
+Euler 導分が最高部で独立に働くことを詳しく確認する。
+$E_h'=P_h(\partial_c P_h)^{-1}\partial_c$ とし、$H_h$ は $P_h,\xi$ を固定する
+$d$ の Euler 導分とする。$E_h'$ は $i<h$ に対し $P_i$ の重みを
+$D_i-D_h>0$ だけ下げる。$H_0$ は $c$ を固定し、帰納的に
+\[
+           H_{h+1}=H_h-\frac{H_h P_{h+1}}{E_h' P_{h+1}}E_h'
+\]
+である。$H_h$ が $i<h$ の $P_i$ の最高部に $w_i/q$ 倍で働けば、
+補正単項式の重みは $a_hw_h$ だから分数の最高部は $-w_h/q$ である。
+実際、分母の最高部は $a_hP_h^{a_h}$、分子の最高部は
+$-(a_hw_h/q)\lambda' L$ で、$h<k$ なら両単項式は最高部で一致する
+（係数 $\lambda'$ を含める）。$h=0$ は $\lambda' L=\kappa d^v$ とする。
+従って $H_k$ は $t$ の Euler 導分の $g/q$ 倍となる。
+$E_k'$ と $\xi$ の Euler 導分は残る二方向を与える。
+以上の計算は分数体での重みについて行っている。
+命題\ref{prop:line-next-cost}の重複度の議論が適用できる。
+
+\smallskip\noindent\textbf{二つの特異な面。}
+ここからは、先に構成した列を最初からたどり、
+各段で $\chi<M$ を示すか、その前に第一の場合を得て止める。
+初段では $ul<T$ による。今の段で $\chi<M$ とする。
+
+式\eqref{eq:line-tower-ring}の指数を $(x,y,z)$ とすると、
+指数錐は非負の八分空間と
+\[
+                     x-(q/g)y+U(q/g)z\ge0
+\]
+との交わりである。実際 $d,\xi d,R,\xi^U R$ の四射線だけでこの錐を張る。
+$h<k$ で $a_h=1$ の生成元は不要である。$P_h$ は
+$P_{h+1}$ と補正単項式の和で、最高部は後者になり $\xi$ も配れるからである。
+この除去は $h$ の昇順に行える。
+$d$ の零点集合の二成分は $x=0$ と表示の左辺が零の面に対応する。
+どちらの付値も原始的である。実際 $d$ を逆にすれば
+$\C[t^{\pm1},\xi,R]$ となる。どちらも正の値は二以上である。
+前者では $q/g\ge u$ と $w_h>q$、後者では $q/g\ge u$ と
+$(w_h-U_hq)/g\ge2$（$a_h>1$）を使う。
+従って補題\ref{lem:line-next-charts}と同じく両成分は特異で、作用で保たれる。
+
+定理\ref{th:line-next-cyclic}と同じ最高導分を取り、
+補題\ref{lem:line-next-lift}を $L=1,\ p=e=0$ で使う。
+持ち上げは $t$ を殺す。従って初項の点では補題\ref{lem:line-next-orbits}の
+第一の場合となる。各最高部はそこで消える同一の既約斉次不変式 $F$ の
+$K$ 乗で割れる。全ての重みが正だから $\mathrm{wt}(F)<M+w$ であり、
+$\xi,R$ の混合項はなく、少なくとも一方は次数一以下である。
+
+\smallskip\noindent\textbf{停止か更新か。}
+$F$ が $\xi$ を含めば $b'=\deg_\xi F$ とする。
+$\C(t)$ 上で両変数を含む場合は一方について一次でその係数は定数だから、
+$F$ は平面の座標であり不変式は全て $\C(t)[F]$ に入る。
+$\xi$ だけなら $\xi$ 自身が不変である。
+従って最高部の $\xi$ 次数は $b'K$ 以上で最高係数は $R$ を含まない。
+指数錐の不等式から
+\[
+          nb'K\le W,\qquad S=M+q+D_k=n+D_k<2n
+\]
+なので $b'=1,\ D_k>0$ を得る。よって $\xi_*$ は
+$t_*^B R_*^p$ の定数倍の和で、$pw<S$ から $Bg>\chi-w$ である。
+$Bg\in\Gamma_k$ の項は $c,d$ の多項式で表せるから剪断で引ける。
+全て消えれば最大次数の最小性に反する。
+残りは $Bg\le\chi$ なので長さ $w$ の半開区間に一項だけで、
+$M>\chi$ より $p\ge1$ である。これで第一の場合を得る。
+
+$F$ が $\xi$ を含まなければ、$R_*^a=\lambda t_*^{aw/g}$ で、
+$aw=\mathrm{wt}(F)\le S-1$ である。従って
+$\chi_{k+1}=\chi+(a-1)w<M$ となり、第二の場合として次へ進める。
+このとき $t_*,R_*$ は従属なので $k<s$ である。
+従って遅くとも $s$ 段目で第一の場合に到達する。
+\end{proof}
+
+\begin{corollary}\label{cor:line-next-stop}
+定理\ref{th:line-next-tower}で、$c,d$ だけを使う列のうち
+$t_*,R_*$ が独立になるか、従属で $\tau_{k+1}\ge n$ となる最初の段が
+第一の場合に到達する段である。従属で止まるとき
+\[
+              1\le p<a_k,\qquad g_k\nmid M
+\]
+であり、四初項の超越次数は一である。独立で止まれば超越次数は二である。
+どちらでも剪断後の関係式は
+\[
+    d_*^{J-1} b_*=\lambda'\Big(\prod_{h<k}(P_h)_*^{i_h}\Big) R_*^p,
+    \qquad 0\le i_h<a_h,\qquad 0\le(J-1)q<w
+\]
+と書ける。
+\end{corollary}
+\begin{proof}
+第二の場合で進むとき必ず $\tau_{k+1}<n$ である。
+第一の場合で $t_*,R_*$ が従属とする。もし $p\ge a_k$ なら
+$R_*^{a_k}$ を $t_*$ の冪で置き換えると係数の重みが
+$Bg+a_kw>\chi$ となり、$\Gamma_k$ に入る。従って $\xi_*$ 全体が
+$c,d$ の多項式の初項となり、さらに剪断して最大次数を下げられ矛盾する。
+ゆえに $p<a_k$ であり、
+$M=Bg+pw\le\chi+(a_k-1)w=\tau_{k+1}-q$ となる。
+また $g_k\mid M$ なら $g_k\mid pw$ となり $a_k\mid p$ に反する。
+従属の場合は四初項が同一の変数の有理冪の定数倍となり、
+独立の場合は $\xi_*$ が $t_*$ と独立である。
+剪断前に戻しても、除いた項の係数の重みは $\Gamma_k$ に属するので、
+独立の場合に残した $R_*^p$ の項を消すことはない。
+
+最後に法 $q$ で剰余を合わせ $Bg=\sum i_hw_h-Jq$ と書く。
+$Bg\notin\Gamma_k$ より $J\ge1$ であり、
+$\sum i_h w_h\le\tau$ と $Bg>\tau-q-w$ から $(J-1)q<w$ である。
+\end{proof}

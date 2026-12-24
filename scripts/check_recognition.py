@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.86).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.87).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -43,6 +43,7 @@
 37. The two conics, the final associated graded algebra and the fixed centre.
 38. Axis quotients, the two boundary charts and the cyclic-cover shears.
 39. Lifts after the first relation, toric faces, exponent bounds and shears.
+40. Successive plane relations, a polynomial arc and orders at the origin.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -2786,7 +2787,64 @@ def check_next_rings():
     print("Three graded rings: lifts, faces, inequalities, single terms OK", cases, kept)
 
 
+def check_next_tower():
+    """Check the plane recursion, weights, capacities and derivative formula."""
+    from math import gcd as integer_gcd
+    # Two corrections on a plane polynomial arc. This tests the algebra only.
+    P1 = c**2-d**5
+    P2 = P1**2-4*c*d**4
+    P3 = P2-8*d**6
+    arc = {d:t**4, c:t**10+t**3+t+1}
+    def weight(P):
+        return Poly(expand(P.subs(arc)),t).degree()
+    assert [weight(P) for P in (P1,P2,P3)] == [13,24,23]
+    assert [weight(P.diff(c)) for P in (P1,P2,P3)] == [10,23,23]
+    assert weight(P3-4*c*P1) < 23
+    # At the next attempted correction ord_0 would fail: D=0, excluded by
+    # the two-variable dimension argument in the threefold problem.
+    assert min(sum(ex) for ex in Poly(P3-4*c*P1,c,d).monoms()) == 3
+    counts = [0,0,0]
+    def visit(q0,g,pieces,r,depth):
+        # Each piece gives (weight, c-degree, radix) for an earlier polynomial.
+        U = q0//g
+        tau = sum((a-1)*w for w,_,a in pieces)
+        E = tau-U*q0
+        residues = {}
+        for index in product(*(range(a) for _,_,a in pieces)):
+            value = sum(i*w for i,(w,_,_) in zip(index,pieces))
+            cap = sum(i*m for i,(_,m,_) in zip(index,pieces))
+            assert value % q0 not in residues
+            residues[value % q0] = (value,cap)
+        assert set(residues) == set(range(0,q0,g))
+        assert E >= q0//pieces[0][2]
+        for w in range(tau-q0+2,r):
+            gp = integer_gcd(g,w)
+            a = g//gp
+            value,cap = residues[(a*w)%q0]
+            j,rem = divmod(a*w-value,q0)
+            assert not rem and j >= 0
+            if w <= tau+1:
+                rho = q0+min(0,w-tau)
+                assert w > U*rho and all(z > m*rho for z,m,_ in pieces)
+                counts[0] += 1
+                continue
+            assert cap+j >= a*U and w-U*q0 >= 2*gp
+            assert tau+(a-1)*w-a*U*q0 == E+(a-1)*(w-U*q0)
+            counts[1 if a == 1 else 2] += 1
+            if depth and (a > 1 or w == r-1):
+                visit(q0,gp,pieces+[(w,U,a)],a*w,depth-1)
+    for u0 in range(2,7):
+        for v in range(u0+2,11):
+            if integer_gcd(u0,v) != 1:
+                continue
+            for g in range(1,6):
+                visit(u0*g,g,[(v*g,1,u0)],u0*v*g,1)
+    assert min(counts) > 0
+    print("Successive plane relations: arc, residues and capacities OK", counts)
+
+
 if __name__ == "__main__":
+    check_next_tower()
     check_next_rings()
     check_fixed_kernel()
     check_line_fixed()
