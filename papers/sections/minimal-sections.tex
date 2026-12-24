@@ -1,0 +1,263 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二つの修正に共通する最小次数の切断}
+\label{subsec:minimal-sections}
+定理\ref{th:two-modification-bound}の $B_p$ または $Y_h$ が $G$ と同型であるとし、
+一つの同型を固定する。修正前の環を $R$、修正前の面を $S=(f=0)$ とする。
+次の二つの次数 $\nu$ のいずれかを使う。
+\[
+\begin{array}{c|c|c}
+ \nu & c_\nu & \mu_\nu\\ \hline
+ \deg_G &2&\min_{H\in R\setminus\C}\deg_G H\\
+ \deg_v &1&\min_{H\in R\setminus\C}\deg_v H
+\end{array}
+\]
+$\deg_v$ は一行または一列を固定する標準加法群の一般軌道上の次数であり、
+固定する行を $(a,b)$ とすれば $v=c/a$ と取れる。定理\ref{th:orbit-two-constant}
+より $\mu_\nu\ge3$ である。
+
+\begin{proposition}\label{prop:cone-cartier}
+$g\in\C[G]$ が $S$ に沿い $m>0$ 位の極を持つとする。このとき
+\[
+  \mu_\nu+c_\nu\ \le\
+    \begin{cases}
+      \dfrac{2L+1}{LM}\left(\nu(f)+\nu(g)/m\right)&(B_p),\\[4pt]
+      \dfrac{14}{15}\left(\nu(f)+\nu(g)/m\right)&(Y_h).
+    \end{cases}
+\]
+特に両模型で $\nu(f)\ge\mu_\nu+c_\nu$ であり、$Y_h$ では $\deg_v f\ge5$ である。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:cartier-degree}と定理\ref{th:cartier-degree}の議論から、
+標数 $\ell$ で $F$ が $G$ と修正前の両方で正則ならば、
+$\mathcal C(F\Omega)=F'\Omega$ の係数は両方で正則で、
+$F'\ne0$ のとき
+\[
+                \ell \nu(F')\le \nu(F)-c_\nu(\ell-1)
+\]
+である。実際、$Y_h$ の修正前は滑らかな三次元二次超曲面であり、
+定理\ref{th:relative-cubic}の $\Omega\doteq(du/u)\wedge d\log x\wedge dT$
+を用いれば、$S$ の一般点で全く同じ計算になる。
+$S$ の頂点での条件は正規性によって補われる。
+標準次数 $O(\ell)$ の入力しか使わないので、出力の標準次数は有界である。
+従って $F'|_S$ が非定数なら、十分大きい標数への還元で $\nu(F')\ge\mu_\nu$
+としてよい。定理\ref{th:cartier-degree}の有限行列で $\nu<\mu_\nu$ を課せばよいからである。
+$Y_h$ での分母 $u^q$ の検査は
+$xX=T^2-u(u+4)$ によって $xX$ を含まない単項式で表示し、
+$u$ の指数が $q$ 未満の係数を零とすればよい。
+$B_p$ では同定理で使った入力をそのまま使えば第一式を得る。
+
+$Y_h$ で $\widehat A=f^m g,\ A=\widehat A|_S$ とする。
+二次錐の被覆を $x=\alpha^2,\ T=\alpha\beta,\ X=\beta^2$ と書く。
+留数は定数倍を除き $d\alpha\wedge d\beta$ に引き戻される。
+この被覆は一般点でエタールなので、留数の Cartier 作用素も
+この二変数で計算できる。補題\ref{lem:cubic-graded}の証明から
+$A$ は被覆上で $(\alpha^5-\alpha^3 h(\beta/\alpha))^m$ で割れる。
+従って重み $(3,5)$ での最高部は
+\[
+          \alpha^a\beta^b P(\beta^3/\alpha^5),\qquad
+          P(0)\ne0,\quad n=\deg P\ge m,\quad a\ge5n,\quad b\ge0
+\]
+である。$a+b$ は偶数である。
+
+\smallskip\noindent\textbf{出力の指数の選択。}
+$r,s\ge1,\ r+s\ge4$ で和が偶数の整数を選び
+\[
+ \lambda=\frac{3r+5s}{3a+5b},\qquad
+ \theta=\frac{as-br}{3a+5b},\qquad
+ r=a\lambda-5\theta,\quad s=b\lambda+3\theta
+\]
+とする。$0<\theta<n\lambda\le14/15$ とできることを示す。
+$T_0=(a+b)/n$ と置く。$5\le T_0<7$ では $a>3b$ なら $(3,1)$、
+$a\le3b$ なら $(2,2)$ を取る。前者では $a-5n<2n$、
+後者では $b\ge5n/3$ なので上の式から従う。
+$T_0\ge7$ では $N$ を $4$ 以上かつ $(T_0-2)/3$ より大きい最小の偶数とする。
+\[
+         \frac{b}{a+b}<\frac{s}{N}<\frac{b+3n}{a+b-2n}
+\]
+の両端の差は $3/(T_0-2)$ 以上で、右端は $1$ 以下である。
+よってこの範囲に整数 $s$ を取れ、$r=N-s$ とすれば $0<\theta<n\lambda$。
+また $N=(a+b)\lambda-2\theta$ より
+$n\lambda<N/(T_0-2)\le4/5$ である。
+
+\smallskip\noindent\textbf{被覆上での係数。}
+$i=\lfloor\lambda\ell\rfloor-C$ とする。$C$ は十分大きな固定整数である。
+$ni<\ell$ より命題\ref{prop:cartier-nonconstant}の微分漸化式で
+$\lfloor\theta\ell\rfloor-n\le j\le\lfloor\theta\ell\rfloor-1$ の範囲に
+$[T^j]P^i\ne0$ なる $j$ がある。この項に掛ける単項式の指数を
+\[
+       U=r\ell-1-ai+5j,\qquad V=s\ell-1-bi-3j
+\]
+とすれば、両者は非負かつ有界である。実際 $U$ は $aC$ と有界な差しかなく、
+$V=b(\lambda\ell-i)+3(\theta\ell-j)-1$ である。
+$U+V$ は偶数なので $\alpha^U\beta^V$ は $R$ の有界次数の単項式 $B$ で持ち上がる。
+$F=\widehat A^i B$ とすれば留数の出力には $\alpha^{r-1}\beta^{s-1}$ が現れる。
+ゆえに $\mu_\nu+c_\nu\le\lambda(m\nu(f)+\nu(g))$ となり、第二式が従う。
+標準次数なら最大極の行列成分、軌道次数なら固定する行の成分を $g$ に取る。
+前者で $m\ge2$、後者で $\nu(g)=0$ であるから、整数に丸めて結論を得る。
+\end{proof}
+
+以下では両方の $S$ を
+\[
+   XY=Z(Z+\varepsilon),\qquad
+   w=(Z+\varepsilon)/Y,\quad X=Yw^2-\varepsilon w,\quad Z=Yw-\varepsilon
+\]
+と書く。$B_p$ では $\varepsilon=1$、$Y_h$ では $\varepsilon=0$ で
+$(X,Y,Z)=(X,x,T)$ とする。
+
+\begin{theorem}\label{th:minimal-quadric-normal}
+両模型について $H\in R\setminus\C$ が $\nu(H)<\mu_\nu+c_\nu$ を満たすとする。
+すなわち標準次数では最小値またはその一つ上、軌道次数では最小値を取る。
+$S$ の自己同型と値のアフィン一次変換を許すと、$A=H|_S$ は次のいずれかである。
+\[
+                 P(Y),\qquad Z,\qquad X+Y^2+cY
+                 \qquad(P\in\C[Y]\setminus\C,\ c\in\C).
+\]
+ここで用いる自己同型は修正の中心を保つとは限らない。
+一般ファイバーは順にアフィン直線の非交和、$\Gm$、一点を除いた楕円曲線である。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:cone-cartier}から $\nu(f)>\nu(H)$ なので $A$ は非定数である。
+$S$ の任意の自己同型で変換した座標 $X,Y,Z$ で $w=(Z+\varepsilon)/Y$ とする。
+$dY\wedge dw$ は留数形式の非零定数倍である。実際、滑らかな部分で二つの形式の比は可逆であり、正規性により全体で可逆となる。$S$ の単元は
+$X=Yw^2-\varepsilon w,\ Z=Yw-\varepsilon$ で平面へ引き戻せば定数となる。
+$H$ には変換を施さず、以後の計算に用いる $X,Y,Z$ は $R$ に任意に持ち上げる。
+
+\smallskip\noindent\textbf{最高項に対する制限。}
+十分大きな標数 $\ell$ で、$0\le i\le\ell$ と有界次数の単項式 $B$ を選び、
+$A^iB$ の最高重み部分に
+\begin{equation}\label{eq:minimal-cartier-target}
+                   Y^{u\ell-1}w^{v\ell-1},\qquad u\ge2,\quad v\ge1
+\end{equation}
+を非零係数で出すことはできない。実際、式\eqref{eq:cartier-residue}より
+対応する出力の制限は非定数であるが、$\nu(H^i B)\le(\mu_\nu+c_\nu-1)\ell+O(1)$
+かつ標準次数は $O(\ell)$ であり、命題\ref{prop:cone-cartier}の冒頭の評価に反する。
+ここで重みは $Y,w$ に対する任意の正の重みである。
+最高項 $Y^U w^V$ の $B$ は $0\le V\le2U$ であれば
+命題\ref{prop:cartier-nonconstant}の末尾と同様に取れる。
+特に $A$ の唯一の最高項が $Y^a w^b$ の定数倍で $0<b<2a$ ならば
+$(a,b)=(1,1)$ に限る。さもなければ $i=\ell-1,\ U=a-1,\ V=b-1$ で
+式\eqref{eq:minimal-cartier-target}が成立する。
+
+\smallskip\noindent\textbf{全次数の簡約。}
+$S$ の自己同型で $A$ の $X,Y,Z$ での全次数 $d$ を最小にしておく。
+$Z+\varepsilon/2$ を非対角成分とし対角成分を $X,Y$ とする対称行列への
+$\mathrm{SL}_2$ の合同変換を用いる。$d=1$ なら二元二次形式の分類で
+$Y$ または $Z$ とできる。$d\ge2$ とする。次数環で
+$X=P_0^2,\ Z=P_0Q_0,\ Y=Q_0^2$ と書き、最高部の二元形式の一根を
+$[1:0]$ としてその重複度を $h$ とする。
+重み $(N,1),\ N>2d$ では最高項が $Y^d w^{2d-h}$ の定数倍である。
+従って $h=2d$、すなわち全次数の最高部は $Y^d$ の定数倍である。
+
+重み $(N,1)$ の $N$ を正の範囲で小さくする。
+補題\ref{lem:cartier-weight}での標準単項式の比較により、
+最高項の指数は $0\le b\le2a,\ a\le d$ にある。
+$w$ の最大次数が零なら $A=P(Y)$、一なら $A=P(Y)+cZ,\ c\ne0$ となる。
+後者は $w\mapsto w+T(Y)$ により $Z$ に帰着する。実際これは
+$Z\mapsto Z+YT,\ X\mapsto X+(2Z+\varepsilon)T+YT^2$ で与えられる自己同型である。
+最大次数が二以上なら、唯一の最高項として許されるのは
+$Y^d$ と $Y^e w^{2e}$（$1\le e<d$）だけである。
+実際、$N$ が十分小さいときの指数は $b=2a$ を満たし、
+この項が $(1,1)$ および残りの $b=2a$ の項を支配する。
+従って両者が等重みとなるとき、最高部は
+\[
+ Y^d F(w^b/Y^a),\qquad
+ n=\gcd(d-e,2e),\quad a=(d-e)/n,\quad b=2e/n,
+ \qquad F(0)\ne0,\quad\deg F=n
+\]
+となる。
+
+\smallskip\noindent\textbf{辺の傾き。}
+$d/e=r/t$ を既約表示する。$t=1$ で $r$ が奇数なら $b=1$ であり、
+$F$ の根 $\alpha$ に対し $w\mapsto w+\alpha Y^a$ とすると次数が下がる。
+実際、このとき $a=(r-1)/2$ で、重み $(1,a)$ は上の辺を与える。
+代入後は $Y^d$ が消え、$Y$ の指数が全て $d$ 未満となる。
+$Y,w$ 表示での $Y$ の次数は標準単項式の比較から $X,Y,Z$ での全次数に等しい。
+これは最小性に反する。
+
+次に $t\ge2$ または $t=1,\ r\ge4$ 偶数とする。
+\[
+              \lambda=\frac{3}{2d}+\frac1{2e},\qquad
+              n\lambda=\gcd(r-t,2)\left(\frac3{2r}+\frac1{2t}\right)<1.
+\]
+実際、最大公約数が二なら $t\ge3,\ r\ge5$ である。
+十分大きな固定整数 $C$ に対し $i=\lfloor\lambda\ell\rfloor-C$ と置く。
+$0<1/b<n\lambda$ なので、命題\ref{prop:cartier-nonconstant}の
+微分漸化式により
+\[
+       \lfloor\ell/b\rfloor-n\le k\le\lfloor\ell/b\rfloor-1,
+       \qquad [T^k]F(T)^i\ne0
+\]
+とできる。$U=2\ell-1-di+ak,\ V=\ell-1-bk$ と置けば、
+$d\lambda=2+a/b$ より $U=dC+O(1),\ 0\le V<b(n+1)$ である。
+従って $0\le V\le2U$ となり、式\eqref{eq:minimal-cartier-target}の
+$(u,v)=(2,1)$ を得て矛盾する。
+
+\smallskip\noindent\textbf{比が二の辺。}
+$d=2e$ とすると最高部は $Y^{2e}F(w^2/Y),\ \deg F=e$ である。
+$e\ge2$ と仮定し、$i=\lfloor 7\ell/(4e)\rfloor-C$ と置く。
+$P(T)=T^e F(1/T)$ とすると
+\[
+       \lfloor\ell/4\rfloor-e\le j\le\lfloor\ell/4\rfloor-1,
+       \qquad [T^j]P(T)^i\ne0
+\]
+となる $j$ が存在する。実際、区間内で全て零であれば
+$P(P^i)'=iP'P^i$ の係数比較で次数 $\ell-1$ まで零が続く。
+$J=P^i\bmod T^\ell$ は非零定数項を持ち、
+$\deg J\le\ell/4$ で $PJ'=iP'J$ を満たす。
+この等式は $T^{\ell-1}$ を法として成立し、両辺の次数から多項式として成立する。
+各根で対数微分の留数を取ると $\deg J\equiv ie\bmod\ell$ である。
+ところが $ie=7\ell/4+O(1)$ なので矛盾する。
+この $j$ を用い
+\[
+           U=2\ell-1-ei-j,\qquad V=3\ell-1-2(ei-j)
+\]
+と置くと、両者は有界で $C$ が十分大きければ $V\ge0$、
+かつ $2U-V=\ell-1-4j\ge0$ である。
+従って式\eqref{eq:minimal-cartier-target}の $(u,v)=(2,3)$ が得られ矛盾する。
+
+残る $e=1$ のときは $Y^2,X$ の一次結合に $Y,Z,1$ の一次結合を加えた形である。
+$w$ の定数移動で $Z$ の項を消し、$Y$ と $X$ の逆向きの拡大および
+値のアフィン一次変換により最後の形を得る。
+最初の二つの一般ファイバーの記述は方程式から明らかである。
+最後の形では一般値 $\tau$ に対し
+$(2Z+\varepsilon)^2=\varepsilon^2+4Y(\tau-Y^2-cY)$
+となり、右辺は分離的な三次式である。
+\end{proof}
+
+\begin{corollary}\label{cor:minimal-quadric-sim}
+$\nu(H)<\mu_\nu+c_\nu$ を満たす $H\in R$ の有限個の元と定数が
+$S$ 上に張る空間を $U$ とする。標準次数なら該当する元の制限全体も取れる。
+一つの自己同型を使い、同時に
+\[
+             U\subset\C[Y]+\C Z\qquad\text{または}\qquad
+             U\subset\langle 1,Y,Z,X,Y^2\rangle
+\]
+とできる。
+\end{corollary}
+\begin{proof}
+定数だけなら明らかなので非定数元があるとする。前定理の証明で $d$ を一般の元の全次数、すなわち $U$ の元の全次数の最大値とし、
+これを最小化する。$d=1$ なら第二の包含が成り立つ。
+$d\ge2$ なら全次数 $d$ の斉次部は全て同じ一次式の $2d$ 乗に比例する。
+実際、異なる二つの冪の一般の一次結合は純冪にならない。
+よって座標を取り替え、前定理の証明で一般の元について $Y^d$ を最高部にできる。
+ある項が一般の元に現れなければ全ての元でその係数が零である。
+従って $w$ の次数が一以下なら第一の包含が、$d=2,\ e=1$ なら第二の包含が従う。
+また $n\lambda<1$ および $d=2e,\ e\ge2$ は一般の元だけで矛盾する。
+
+残る $d/e$ が三以上の奇数の場合、上の辺の重みでの次数 $d$ の部分の空間を考える。
+それが一次元なら全ての元で同じ根を使って次数を下げることができる。
+二次元以上なら、$Y^d$ の係数を消した非零の辺の部分は $Y^e w^{2e}$ のみに限る。
+実際、辺の内点の項があれば、$Y$ の重みを少し大きくすると内点が唯一の最高項となる。
+辺の内点は $(1,1)$ を含まず、これは前定理の最高項の制限に反する。
+反対端についても同様なので、最高部 $Y^d$ と $Y^e w^{2e}$ を持つ二元がある。
+それらの持ち上げを $H_1,H_2$ とし、
+\[
+ i=\lfloor3\ell/(2d)\rfloor-2,\qquad j=\lfloor\ell/(2e)\rfloor-1
+\]
+と置く。$i+j\le\ell$ であり、
+$H_1^iH_2^j$ の制限の最高項に足すべき指数は
+$U_0=2\ell-1-di-ej,\ V_0=\ell-1-2ej$ となる。
+両者は一様有界で $V_0\ge0,\ 2U_0-V_0=3\ell-1-2di\ge0$ である。
+従って式\eqref{eq:minimal-cartier-target}の $(2,1)$ が得られ、
+$\nu$ が $(\mu_\nu+c_\nu-1)\ell+O(1)$ 以下、標準次数が $O(\ell)$ であることに反する。
+\end{proof}

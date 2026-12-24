@@ -1,0 +1,237 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{修正前の切断の二次コホモロジー}
+\label{subsec:minimal-fibres}
+前小節の記号を使う。$H$ を $S$ に制限する前にも、標準次数または軌道次数の
+最小性は切断の幾何を制限する。このためにまず修正前の体積形式を使う。
+
+\begin{lemma}\label{lem:affine-count}
+$H\in R\setminus\C,\ \nu(H)<\mu_\nu+c_\nu$ とし、
+$W=(H=\tau)\subset\operatorname{Spec}R$ とする。
+有限生成 $\Z$ 整域に同型と $H$ のデータを広げ、適当な開稠密集合に制限すれば、
+剰余体が素体 $\mathbb F_\ell$ である各閉点で、全ての $\tau\in\mathbb F_\ell$ に対して
+\[
+                      \#W(\mathbb F_\ell)\equiv0\pmod\ell
+\]
+が成り立つ。切断の滑らかさは仮定しない。
+\end{lemma}
+\begin{proof}
+修正前の消えない体積形式を $\omega=f\Omega$ とする。
+固定した有限個の $g\in R$ に対して
+\[
+           \mathcal C\big((H-\tau)^{\ell-1}g\omega\big)=0
+\]
+となる。実際、入力を $\Omega$ の倍数で書けば係数の $\nu$ は
+$(\mu_\nu+c_\nu-1)(\ell-1)+O(1)$ 以下、標準次数は $O(\ell)$ である。
+従って命題\ref{prop:cone-cartier}の冒頭の議論で出力は $\Omega$ の定数倍である。
+一方、入力は修正前に正則なので出力も正則であり、$S$ に沿う単純極は生じない。
+この議論は $\tau$ について一様である。
+
+$\mathbb F_\ell$ 上の $n$ 変数多項式環の次数 $K$ 以下の部分を $V_K$ とし、
+$B$ を次数 $K$ 以下の多項式とする。$dz=dz_1\wedge\cdots\wedge dz_n$ と書き
+\[
+              T_B(g)\,dz=\mathcal C(B^{\ell-1}g\,dz)
+\]
+とすると、これは $V_K$ の線形自己準同型を与える。対角係数を足せば
+\begin{equation}\label{eq:affine-count}
+ \operatorname{Tr}(T_B|V_K)
+ =\sum_{|I|\le K}[z^{(\ell-1)(I+\mathbf 1)}]B^{\ell-1}
+ =(-1)^n\sum_{z\in\mathbb F_\ell^n} B(z)^{\ell-1}
+ \quad\text{in }\mathbb F_\ell .
+\end{equation}
+実際、一変数の冪和は指数が $\ell-1$ の正の倍数のときだけ $-1$、ほかは零である。
+和に必要な単項式は次数から全てこの有限範囲に入る。
+$B_p$ の場合は $n=3,\ B=H-\tau$ で $V_K$ の基底を最初の $g$ として取ればよい。
+
+$Y_h$ の場合は $n=4,\ q=xX-T^2+u(u+4)$ として、
+$H-\tau$ の多項式代表 $B$ を取り、$K\ge\deg B+2$ とする。
+$\omega$ は $dz/q$ の留数の非零定数倍である。従って $T_{qB}$ の像は
+$qV_{K-2}$ に入る。実際、
+\[
+  T_{qB}(g)\frac{dz}{q}
+     =\mathcal C\left(B^{\ell-1}g\frac{dz}{q}\right)
+\]
+の留数は最初の消滅により零である。
+また $T_{qB}(qg)=qT_B(g)$ だから
+$\operatorname{Tr}(T_{qB}|V_K)=\operatorname{Tr}(T_B|V_{K-2})$ である。
+式\eqref{eq:affine-count}を引き算すると $q=0$ 上で $B^{\ell-1}$ の和は零となる。
+$q=0$ は $\ell>2$ で $\mathrm{SL}_2$ に同型で、点数は $\ell(\ell^2-1)$ だから結論を得る。
+\end{proof}
+
+\begin{theorem}\label{th:minimal-fibres}
+補題\ref{lem:affine-count}の $W$ が滑らかな複素アフィン曲面であるとする。
+$H^2(W,\Q)$ は純粋な型 $(1,1)$ で、代数的な因子の類で生成される。
+任意の滑らかな射影コンパクト化 $T$ で $p_g(T)=0$ であり、
+境界 $B=T\setminus W$ が単純正規交叉なら、各連結成分上で境界の双対グラフは木で、
+\[
+                        H^1(T,\Q)\longrightarrow H^1(B,\Q)
+\]
+は同型である。
+\end{theorem}
+\begin{proof}
+\smallskip\noindent\textbf{数体への特殊化。}
+$\tau$ と滑らかな射影単純正規交叉対 $(T,B)$ も含めて広げる。
+有限生成整域を局所化し、幾何的な連結成分、境界の成分と交点を標識してよい。
+滑らかで固有な各層の閉包の Betti 数、制限写像の階数、$p_g$ は標数零で
+保つことができる。実際、前二者には滑らかな固有族の局所系を、
+後者にはコホモロジーと基底変換を使う。
+境界の $H^1(B)$ に対しては交点を標識した正規化完全列を使えば、
+グラフと各成分からなる局所系、および $H^1(T)$ からの制限写像を比較できる。
+従って一般ファイバー上の閉点を一つ選んで数体上でこれらを調べればよい。
+補題\ref{lem:affine-count}の開集合の中で選ぶので、その数体の任意の有限拡大の
+十分大きな次数一の素点で同じ合同式が使える。
+
+\smallskip\noindent\textbf{トレースの大きさ。}
+補助素数 $l$ を固定し、ここでは幾何的な $\Q_l$ 係数のエタールコホモロジーを用いる。
+$W$ のアフィン性と双対性で $H_c^i(W)=0$（$i<2$）である。
+$V=H_c^2(W)$ とすると
+\[
+ 0\longrightarrow H^1(B)/H^1(T)\longrightarrow V
+    \longrightarrow \ker(H^2(T)\to H^2(B))\longrightarrow0 .
+\]
+ここで $H^1(T)\to H^1(B)$ は単射であり、$H^0(T)\to H^0(B)$ は同型である。
+良い還元で $V$ 上の幾何的 Frobenius のトレースを $a_\ell$ と書く。
+このトレースは整数で、固有値の複素絶対値は高々 $\ell$ である。
+実際、$H^1(B)$ はグラフの一次と滑らかな射影曲線の一次からなり、
+$H^2(B)$ は成分ごとに一つの Tate 類からなる。従って標識を保つ数体上で、
+滑らかな射影多様体の Weil 予想\cite[Théorème 1.6]{DeligneWeilI}と
+上の完全列から主張が従う。$H_c^3(W)$ は $H^2(B)$ の商と $H^3(T)$ からなり、
+後者は強 Lefschetz 定理により $H^1(T)(-1)$ である。
+従って三次と四次のトレースは $\ell$ の倍数である。
+点数のトレース公式と補題\ref{lem:affine-count}より
+\[
+       a_\ell/\ell\in\Z,\qquad |a_\ell/\ell|\le b:=\dim V
+\]
+を得る。
+
+\smallskip\noindent\textbf{重みと Hodge 型。}
+$l>2b$ と取り、$V(1)$ の安定格子の $l$ を法とする作用が自明になるよう
+数体を有限拡大する。次数一の良い素点では $a_\ell/\ell\equiv b\bmod l$ だから
+$a_\ell=b\ell$ である。従って全ての固有値が $\ell$ であり、
+絶対値が $1$ または $\sqrt{\ell}$ となる左端の空間は零である。
+特に境界のグラフに閉路はなく、一次の制限は同型である。
+
+さらに次数一の素点は素イデアルのうち密度一を占める。
+Chebotarev の密度定理とトレースの連続性により $V(1)$ の指標は恒等的に $b$、
+従ってその半単純化は自明である。$H^2(T)$ の残りの商は $H^2(B)$ に入るから、
+$H^2(T)(1)$ の半単純化も自明となる。$l$ の上の分解群に制限し、
+滑らかな射影多様体の Hodge--Tate 分解
+\cite[Corollary 1.8]{ScholzeHT}を用いる。
+Hodge--Tate 重みは部分商を通じて重複度を込めて加法的なので、
+$H^2(T)$ には型 $(1,1)$ に対応する重みしか現れない。従って $p_g(T)=0$ である。
+この議論では通常還元の存在を仮定していない。
+
+複素数体に戻り、混合 Hodge 構造の完全列から
+$H_c^2(W)$ は $H^2(T)$ の部分として純粋な型 $(1,1)$ であり、
+双対性により $H^2(W)$ も同様である。
+$H^2(T)\to H^2(W)$ の余核は重み三以上なので零であり、
+Lefschetz の $(1,1)$ 定理で因子類による生成を得る。
+$p_g$ の消滅は滑らかな射影曲面の双有理不変性によりコンパクト化によらない。
+\end{proof}
+
+\begin{corollary}\label{cor:minimal-open}
+同じ $H$ の一般値 $\tau$ に対し $V=(H=\tau)\subset G$ とする。
+$H^2(V,\Q)$ の重み二の部分は因子類で生成され、これを除いた商は
+定理\ref{th:minimal-quadric-normal}の三つの場合で順に
+\[
+            0,\qquad\Q(-2),\qquad H^1(E_\tau,\Q)(-1)
+\]
+である。$E_\tau$ は第三の場合の一般の曲線の滑らかな射影完備化である。
+\end{corollary}
+\begin{proof}
+$C=W\cap S$ とする。一般の $\tau$ では $W,C$ は滑らかで、二次錐の頂点を避け、
+中心とは横断的に交わるか交わらない。中心との交点を吹き上げた曲面を
+$\widetilde W$ とすれば $V$ はそこから $C$ の狭義変換を除いたものである。
+三次模型でも $x=0$ で中心上にあるのは頂点だけなので
+定理\ref{th:relative-cubic}の $x\ne0$ のチャートが使える。
+$W$ はアフィン曲面だから $H^3(W)=0$ であり、点の吹き上げでもこれは変わらない。
+従って Gysin 列は
+\[
+ H^0(C)(-1)\longrightarrow H^2(\widetilde W)
+       \longrightarrow H^2(V)\longrightarrow H^1(C)(-1)\longrightarrow0
+\]
+となる。前定理と点の吹き上げ公式から結論を得る。
+\end{proof}
+\subsection{最小次数の函数の無限遠における有理曲線の木}
+\begin{theorem}\label{th:minimal-tree}
+$G$ と同型な定理\ref{th:two-modification-bound}の修正について、
+修正前の環 $R$ の非定数元の最小標準次数を $\mu$ とする。
+$H\in R,\ d=\deg_G H\in\{\mu,\mu+1\}$ とする。
+$G$ の射影二次超曲面閉包の無限遠 $\mathbb P^1\times\mathbb P^1$ 上で、
+$H$ の最高部が切り出す曲線の被約化を $C$ とする。
+すると $C$ の各成分は有理曲線であり、その成分と特異点を頂点として
+各特異点での各枝を辺とする二部グラフは木である。
+\end{theorem}
+\begin{proof}
+定理\ref{th:orbit-two-constant}より $\mu\ge3$ である。
+定理\ref{th:cartier-degree}の特殊化の議論を用いる。
+両模型とも修正前の滑らかな三次元多様体上で $\Omega$ は $S$ に沿って
+単純極を持ち、それ以外に零も極も持たない。
+$\deg_G g=d-2$ なる行列成分の単項式 $g$ を考え、
+十分大きな標数 $\ell$ で
+\[
+            \mathcal C(H^{\ell-1}g\Omega)=g'\Omega
+\]
+とする。$g$ は $S$ で極を持ってよい。有限個の $g$ について
+入力の極の位数は一様有界なので、$\ell$ が十分大きければ
+$S$ の一般点で入力の指数は $-\ell-1$ より大きい。
+従って出力は高々単純極である。$G$ と修正前の多様体の両方で
+$g'$ は正則となる。式\eqref{eq:cartier-degree}の無限遠での計算により
+$\ell\deg_G g'\le d(\ell-1)+d-2-2(\ell-1)=(d-2)\ell$ であり、
+$d-2<\mu$ から $g'$ は定数である。
+ここで低次数の交わりの特殊化には、どちらの $R$ でも
+固定した共通分母 $f^q$ を払い $R/(f^q)$ における有限個の像の階数を保てばよい。
+例えば多項式表示における固定した Gröbner 基底での剰余を取って、
+基底と剰余の計算で必要な有限個の係数を可逆にする。
+
+$t=1/a,\ y=b/a,\ z=c/a$ の座標で $H,g$ の最高部をそれぞれ
+$F(y,z),B(y,z)$ とする。$\Omega=-t^{-3}dt\wedge dy\wedge dz$ だから
+入力の $t^{-d\ell-1}$ の係数から出力の $t^{-d-1}$ の係数が決まる。
+$d\ge3$ および $g'$ が定数であることから、この係数は零である。ゆえに
+\[
+                       \mathcal C(F^{\ell-1}B\,dy\wedge dz)=0 .
+\]
+行列成分の最高部は $1,y,z,yz$ なので $B$ として双次数
+$(d-2,d-2)$ の任意の切断が使える。$C$ の被約方程式を $Q$ とし
+その双次数を $(h,k)$ とする。$h,k$ は共に正である。
+$B=(F/Q)B_0$ として $(F/Q)^\ell$ を括り出すと、
+双次数 $(h-2,k-2)$ の任意の $B_0$ について
+$\mathcal C(Q^{\ell-1}B_0\,dy\wedge dz)=0$ となる。
+$B_0=y^{i-1}z^{j-1}$ と取れば
+\[
+       [y^{i(\ell-1)}z^{j(\ell-1)}]Q^{\ell-1}=0
+             \qquad(1\le i<h,\quad 1\le j<k).
+\]
+
+正規化の各成分、特異点とその逆像を含めて定義環を取り、
+幾何的既約性、正規化の滑らかさと種数、特異点での枝の対応が保たれるように
+開集合に縮める。実際、正規化の有限射と指定した特異点の外での逆写像を
+広げ、各特異点の逆像の台を与える有限個の相異なる切断を保てばよい。
+この開集合の $\Q$ 上の一般ファイバーの閉点を取り、数体に特殊化する。
+以下この数体を有限拡大し、そこで完全分解する十分大きな素数 $\ell$ を取る。
+すると上の係数の消滅から
+\[
+                         \# C(\mathbb F_\ell)\equiv1\pmod\ell
+\]
+が従う。実際、$\mathbb P^1(\mathbb F_\ell)^2$ で $1-Q^{\ell-1}$ を足す。
+一変数で斉次次数 $h(\ell-1)$ の単項式を $[1:y]$ と $[0:1]$ で足すと、
+端の二項では和は零、内点では指数が $\ell-1$ の倍数のときだけ $-1$ である。
+二変数で残るのはちょうど上で消えた係数である。
+
+$C$ は両次数が正なので連結である。実際、成分が交わらない二群に分かれるなら、
+交点数零から両群が同じ射影のファイバーの和になってしまう。
+成分数を $s$、各正規化の種数を $g_i$、特異点 $P$ の枝数を $r_P$ とすると、
+グラフの第一 Betti 数は $\beta=1-s+\sum_P(r_P-1)$ である。
+各正規化について有限体上の曲線の Weil の定理\cite[Theorem 11.1]{MilneJac}により、
+その Jacobian の Tate 加群上の Frobenius のトレース $a_i$ を用いて
+\[
+ \# C(\mathbb F_\ell)=s(\ell+1)-\sum_i a_i-\sum_P(r_P-1),
+            \qquad |a_i|\le2g_i\sqrt{\ell}.
+\]
+従って $\sum_i a_i+\beta\equiv0\bmod\ell$ となり、
+$\ell$ が十分大きければ整数として $\sum_i a_i+\beta=0$ である。
+初めに素数 $N>2\sum_i g_i+\beta$ を取り、数体を各 Jacobian の
+$N$ 等分点を全て含む有限 Galois 拡大にしておく。
+Chebotarev の定理により完全分解する素数は任意に大きく取れる。
+良い還元で $\ell\ne N$ なら $a_i\equiv 2g_i\bmod N$ だから、
+$2\sum_i g_i+\beta=0$ を得る。これで両方の主張が従う。
+\end{proof}

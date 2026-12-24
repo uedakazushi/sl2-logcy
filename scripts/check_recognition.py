@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.65).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.66).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -27,6 +27,7 @@
 21. Fixed second row, contact and the auxiliary weight for a quadratic graph.
 22. Even degree, the first denominator and the two inverse configurations.
 23. Cartier exponents, coefficient gaps and bounded multipliers.
+24. Cone weights, edge exponents, reversed polynomials and the last two rank-six cases.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -1757,7 +1758,56 @@ def check_cartier():
     print("Cartier: checked", count, "weight triples and 12 modular powers.")
 
 
+def check_minimal_and_rank():
+    """Small exact checks of sections 40 and 48. Not a proof of the geometric steps."""
+    from math import gcd as integer_gcd
+    F = Fraction
+    rows = 0
+    for n in range(1, 9):
+        for a in range(5*n, 25*n+1):
+            for b in range(a%2, 25*n-a+1, 2):
+                if a+b < 7*n:
+                    r, j = (3, 1) if a > 3*b else (2, 2)
+                else:
+                    N = 4
+                    while 3*n*N <= a+b-2*n:
+                        N += 2
+                    j = b*N//(a+b)+1
+                    r = N-j
+                    assert j*(a+b-2*n) < (b+3*n)*N
+                lam, theta = F(3*r+5*j, 3*a+5*b), F(a*j-b*r, 3*a+5*b)
+                assert r > 0 and j > 0 and (r+j)%2 == 0 and r+j >= 4
+                assert 0 < theta < n*lam <= F(14, 15)
+                assert a*lam-5*theta == r and b*lam+3*theta == j
+                rows += 1
+    for r in range(3, 151):
+        for j in range(1, r):
+            if integer_gcd(r, j) == 1 and (j > 1 or r%2 == 0):
+                assert integer_gcd(r-j, 2)*(F(3, 2*r)+F(1, 2*j)) < 1
+    ell = 1009
+    for e in range(2, 11):
+        i = 7*ell//(4*e)-4
+        for poly in ({0: 1, e: 1}, {0: 1, 1: 4, e: 5}):
+            top = ell//4
+            coeff = [1]+[0]*(top-1)
+            for _ in range(i):
+                for k in range(top-1, 0, -1):
+                    coeff[k] = sum(c*coeff[k-h] for h,c in poly.items() if h <= k)%ell
+            j = next(h for h in range(top-e, top) if coeff[h])
+            U, V = 2*ell-1-e*i-j, 3*ell-1-2*(e*i-j)
+            assert 0 <= V <= 2*U
+    v = x+3
+    assert all(i > 0 for i in Poly((v**2-1-v)*(5*v**2-22)-2*(1+2*v)*(v**2-1), x).all_coeffs())
+    for e in (5, 7):
+        P = (e-1)//2
+        sigma, M = F(e, 2)-1, 3*e-5
+        assert 2*sigma >= P and 3*sigma >= P+F(P, 2) and 4*sigma >= 2*P
+        assert M-e-P >= P and M-P > 2*P
+    print("Cone weights, reversed polynomials, rank and last two weights:", rows, "cone cases")
+
+
 if __name__ == "__main__":
+    check_minimal_and_rank()
     check_cartier()
     check_even_disc()
     check_odd_exact()

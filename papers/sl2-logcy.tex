@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.65（研究草稿）}
+\date{2026年12月24日\quad v0.66（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -40,13 +40,13 @@
 $D,E$ 型では根の周期が単元の取り替えを有限個に制限する。
 特に $D_4$ 型では単元の次数に制限を設けず、全ての開部分を
 Fricke 三次曲面の五次元族で分類し、同型が周囲に延長することを示す。
-$D_r$ 型（$r\ge5$）では、二重切断の分岐値は有限部分では除いた零ファイバーでのみ衝突し、
-分岐値の差の平方の零点の重複度は五以上、同じ点で零に集まる退化値は
-五つ以上となる。さらに根の周期の対数微分を用いて、$r\ge6$ ではこの重複度が
-$49$ 以下であることを示す。
+$D_r$ 型では、零ファイバーの横断面の交点数、根の周期と
+判別曲線の対数 Chern 数を比較して $r\ge6$ を全て排除する。
+残る $D_5$ 型が実現すれば、二重切断の分岐値は有限部分では除いた零ファイバーでのみ衝突し、
+そこに五つの退化値が全て集まる。
 標準射影二次曲面の無限遠に対する付値を用いると、$D_r$ ($r\ge5$) と $E$ 型では
 単元の素方程式の次数がどの座標でも四以上であり、最高次部の対数標準閾値は $2/d$ 未満となる。
-$D_r$ 型では開部分全体に対し各階数で有界な方程式と同型条件が得られる。
+$D_5$ 型には開部分全体に対する有界な方程式と同型条件が得られる。
 可約ファイバーを持つ場合の表示と同型判定、二列の中心曲線からの復元も与える。
 二列のアフィン化の同型を有限回の交換と係数比較で判定し、非アフィンな候補を三系列に分類する。
 具体族では厳密性を判定し、
@@ -79,6 +79,9 @@ $D_r$ 型では開部分全体に対し各階数で有界な方程式と同型�
 この二値の場合に残る実現問題は、一列の長さが一、他列の長さが $M\ge4$ の修正に限られる。
 正標数での留数と Cartier 作用素を用い、この修正が実現すれば
 例外面の方程式の標準次数が $2M+1$ 以上となることを示す。
+両方の修正で、周囲が $\mathrm{SL}_2$ と同型ならば、
+修正前の環の最小標準次数およびその一つ上の函数を二次曲面に制限すると、
+一般ファイバーは直線の非交和、乗法群、または一点を除いた楕円曲線に限られる。
 また同一の開部分に付随する加法群作用が、表示の交換で線形化できなくなる例を与える。
 \end{abstract}
 
@@ -390,6 +393,24 @@ $2L+1$ 以上となる（定理\ref{th:cartier-degree}）。
 その一般切断に現れる負定値格子を射影完全交叉の負指数と比較すると、
 $M$ が大きいとき $D$ は $M^{4/3}$ の正定数倍以上となる（定理\ref{th:cartier-lattice}）。
 
+ここで次数の上界は仮定できない。そこで二つの修正に共通する
+最小次数の函数 $H$ を、次数に依存しない形で調べる。
+標準次数なら最小値の一つ上まで、加法群の一般軌道上の次数なら最小値で、
+修正前の二次曲面 $XY=Z(Z+\varepsilon)$ への制限は自己同型と値の一次変換で
+\[
+ P(Y),\qquad Z,\qquad X+Y^2+cY
+\]
+のいずれかになる。有限次元の空間に対しては同時に座標を選ぶこともできる
+（定理\ref{th:minimal-quadric-normal}、系\ref{cor:minimal-quadric-sim}）。
+これは二次曲面上の自己同型を修正に持ち上げる主張を含まない。
+さらに修正前の滑らかな切断では、Cartier 作用素の消滅から有限体上の点数の合同を得る。
+Deligne の固有値の評価\cite{DeligneWeilI}と
+Hodge--Tate 分解\cite{ScholzeHT}を順に用いて、
+この合同が二次コホモロジーの因子類による生成を強制することを示す
+（定理\ref{th:minimal-fibres}）。修正後の切断で増える高い重みの部分は
+上記の三形から決まり、標準次数の最高部の被約曲線は有理曲線の木になる
+（系\ref{cor:minimal-open}、定理\ref{th:minimal-tree}）。
+
 $Y_h$ では任意の標準次数 $D$ に対し、行列の一成分を固定した平面で
 例外面の方程式の等位曲線の種数を調べる。修正前の二次錐とその重み付き極限への
 二段階の特殊化により、各成分の極の位数 $m$ は $2m\le(D-1)^2$ を満たし、
@@ -508,7 +529,15 @@ $G$ の体積形式が滑らかな点で消えてしまうことを示す。
 定理\ref{prop:special-cost}では水平境界の交叉行列の逆行列から
 特殊化した直線の次数を下から評価し、分裂被覆上のノルムと合わせて有限非零の衝突を排除する。
 従って規格化した退化値の方程式と平方条件による判定が開部分全体に使える。
-輪型全体の分類、特に残る $D_r$ ($r\ge5$) や $E$ 型の実現は未解決である。
+零での衝突に対しては二つの横断面上にある点を結ぶ直線が
+同じ特異円錐曲線に含まれる条件を使う。これにより、各特異直線への
+特殊化の重複度からなるベクトルの内積が決まり、退化値の発散を排除できる
+（定理\ref{th:collision-gram}）。さらに整数係数の不変部分と分裂座標のノルムから、
+先頭項が等しい枝の本数を制限する。判別曲線と境界に対する
+Langer の対数 Bogomolov--Miyaoka--Yau 不等式\cite[Theorem~0.1]{LangerOrbifold}
+を、枝の分離に必要な吹き上げの重複度で書き直し、
+根の周期の接触次数と比較すると $r\ge6$ を排除できる
+（定理\ref{th:collision-bmy}）。$D_5$ と $E$ 型の実現は未解決である。
 
 \subsection{先行研究との関係}
 Poloni \cite[Theorem 1.1(2), §3]{Poloni} は $\A^n$ ($n\ge3$) で
@@ -629,6 +658,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/weight}
 \input{sections/logslope}
 \input{sections/special-cost}
+\input{sections/collision-gram}
 \input{sections/bounded}
 \input{sections/ambient}
 \input{sections/plane-toric}
@@ -721,6 +751,8 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/odd-exact}
 \input{sections/even-disc}
 \input{sections/cartier-degree}
+\input{sections/minimal-sections}
+\input{sections/minimal-fibres}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}
