@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.80).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.81).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -38,6 +38,7 @@
 32. Plane invariants, degrees of pencils, pair dimensions and first sextic differences.
 33. Curve descent, axial identities, the auxiliary nodal curve and seven indices.
 34. Largest pole, conic bounds, shifted chart and cusp weights.
+35. Odd ruling band, iterated pole bounds and the second shifted exchange.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -2443,7 +2444,68 @@ def check_line_next():
     print("largest pole, two conic bounds, shifted chart and cusp: OK")
 
 
+def check_line_ruling_chain():
+    """Finite checks complementary to Theorems 48.379, 48.381 and 48.383."""
+    for den in range(2, 101):
+        candidates = {k for k in range(3, 2*den+5, 2)
+                      if 2*den**2 + (k-2)*(den-1) < 2*k*den
+                      and (den-1)*(k+1) < 2*den**2}
+        if den >= 4:
+            assert (4*den**2-3*den+1)*(3*den-2) > (4*den+2)*den*(2*den-1)
+            candidates.remove(2*den+1)
+        expected = {2*den-1}
+        if den <= 3:
+            expected.add(2*den+1)
+        if den >= 6:
+            expected.add(2*den-3)
+        assert candidates == expected
+    for r, step in product(range(2, 20), range(1, 21)):
+        for b in range(2, 2*step+1, 2):
+            wall = Fraction(2*b, 2*r*step-b)
+            assert (wall < Fraction(2, r-1)) == (b < 2*step)
+            assert (2*r+1)*step-b > 1
+    for m, e, i, ell in product(range(1, 16), range(6), range(8), range(10)):
+        now = max(0, (m+1)*e+m*i, m*i-ell)
+        prev = max(0, m*e+(m-1)*i, (m-1)*i-ell)
+        assert m*now >= (m+1)*prev
+        assert m*max(0, m*i-ell) >= (m+1)*max(0, (m-1)*i-ell)
+    for m, j in product(range(2, 31), range(1, 101)):
+        val = Fraction(j, 101)
+        assert (2*m-2+val)*(1+val) >= 2*(m+1)*val
+    y, pole = symbols("y pole")
+    for J in range(2, 10):
+        Q = J+1
+        phi = X**Q - sum((i+1)*(y-1)**i*X**(J-i) for i in range(J+1))
+        E = (J+1)*y*(y-1)**(J-1)
+        assert cancel(phi.subs(X, 0)-(1/y-1)*E) == 0
+        assert cancel((y-1)+y*phi.subs(X, 0)/pole-(y-1)*(pole-E)/pole) == 0
+        if J >= 4:
+            for den in range(2, 101):
+                for num in range(den//Q+1, den):
+                    val = Fraction(num, den)
+                    if val.denominator != den or (den-1)*val*(Q-val) >= den:
+                        continue
+                    h = Q-1/val
+                    assert 0 < h <= 1
+                    if h.numerator == 1:
+                        assert den == Q*num-1
+    # Bounds at X=0 in the affine changes over C[u].
+    for J in range(4, 12):
+        assert Fraction(1, J+1)+Fraction(6, 5*J) <= Fraction(1, 2)
+        for deg in range(J, 81):
+            for r in range(1, deg//J+1):
+                for a in range(deg//2+1, deg-r+1):
+                    assert 5*deg*(a+r) <= 6*a*(deg+r)
+    # Columns of the three monomials in Corollary 48.382, without R_0.
+    for L in range(3, 80):
+        for cols in (((1, 1), (2, 0), (0, 3)),
+                     ((1, 1, 1), (0, 2, 1), (L, 0, 0))):
+            assert all(min(row) == 0 for row in zip(*cols))
+    print("ruling band through s=100, pole chain and shifted exchanges OK")
+
+
 if __name__ == "__main__":
+    check_line_ruling_chain()
     check_line_next()
     check_line_poles()
     check_line_descent()
