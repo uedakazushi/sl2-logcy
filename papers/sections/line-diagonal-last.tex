@@ -1,0 +1,388 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{対角成分の二次補正と二つの根}
+\label{subsec:line-diagonal-last}
+
+\begin{theorem}\label{th:line-diagonal-norm}
+定理\ref{th:line-diagonal-low}の仮定の下で、任意の
+$\lambda\in\C$、$a,b\in\C[X]$ に対し
+\[
+              \nu(v-\lambda T^2-aT-b)/x>2
+\]
+である。従って $\delta<2/3$ である。さらに $\delta\ge1/2$ かつ
+$\phi\ge2$ なら $\xi\pi(0,\xi)/d_0(0,\xi)$ の三次係数は非零である。
+\end{theorem}
+\begin{proof}
+$\lambda$ を固定し、$B=v-\lambda T^2-aT-b$ の次数 $e=\nu(B)/x$ を最小とする。
+$e\le2$ と仮定する。$V_0=2+\epsilon>2\epsilon$ と $X_*,T_*$ の独立性から
+$\deg a=2,\ \deg b\le3$ である。
+体積形式は定数倍を除き $dX\wedge dT\wedge dB/v$ だから
+$1+\epsilon+e-V_0=e-1\ge 1/x$、特に $1<e\le2$ となる。
+
+非定数 $G\in\C[f,Y]$ に対し $C=v^M G\in\C[X,T,B]$ とする最小の非負整数を
+$M$、重み $(1,\epsilon,e)$ での $C$ の最大重みを $W$ とする。
+次の下界を示す。
+\begin{equation}\label{eq:line-diagonal-norm}
+          W\ge\frac{\epsilon(10+3e-e^2)}{2(\epsilon+2-e)}M .
+\end{equation}
+$M>0$ の場合に $v=0$ での表示
+$C=\Pi(X,T+P(X))^M C_0(X,T)$、$s=\deg_T C_0$ を使う。
+まず $\lambda\ne0$ とし、不定元 $\eta$ を用い $B=\eta X^e$ として
+\[
+                   \lambda T^2+aT+b+\eta X^e=0
+\]
+の二根 $T_1,T_2$ を $X^{-1/x}$ の Laurent 級数で取る。
+以下、極の次数は $X$ について測る。$a$ が二次なので $T_1$ は極の次数が
+一以下、$T_2=-a/\lambda-T_1$ は二である。
+$T_1$ には $\eta=0$ での根に加え、$\eta$ の一次の項が極の次数 $e-2$ で現れ、
+$\eta$ の $j$ 次の項は $j\ge1$ なら極の次数 $2+j(e-4)$ 以下である。
+これは平方根の二項展開で直ちに分かる。
+
+$T_1+P$ の極の次数は二だから対応する $\Pi$ の極の次数は六である。
+$z=T_2+P$ の場合、$\eta$ に依存しない部分が正の極を持てば
+その次数は一以上の整数であり、$\Pi=zP_0(z)+zX-1$ の三次項が支配する。
+正の極がなければ $z$ の極の次数は $e-2$ 以上零以下であり、$zX$ が支配する。
+従って第二の根での $\Pi$ の極の次数は $e-1$ 以上である。
+
+$C_0(X,T_i)$ の極の次数を $s_i$ とする。
+$\eta$ の $s$ 次の係数のうち最高の極を調べる代わりに、
+まず $T_1$ を $\eta=0$ での根の周りで展開する。
+その根の周りでの $C_0$ の Taylor 係数を $c_j$ とすると、
+$j$ 次の項の最高係数は $\eta^j$ の定数倍なので異なる $j$ では消え合わず、
+$c_s$ は非零多項式だから $s_1\ge(e-2)s$ である。
+一方、二根での値の積は $X,B$ の多項式で、その $B^s$ の係数は
+$\lambda^{-s}c_s^2$ である。実際 $T_1+T_2=-a/\lambda$、
+$T_1T_2=(b+B)/\lambda$ を用いればよい。
+従って $s_1+s_2\ge es$ となる。
+$C$ の極の次数は第一の根で $W$ 以下、第二の根で $2W/\epsilon$ 以下なので
+\[
+        W\ge6M-(2-e)s,\qquad
+        (1+2/\epsilon)W\ge(5+e)M+es .
+\]
+第一式に $e$、第二式に $2-e$ を掛けて足せば
+式\eqref{eq:line-diagonal-norm}が得られる。
+
+$\lambda=0$ でも同じ下界が使える。このとき
+定理\ref{th:line-diagonal-reduction}から $e>\epsilon$ であり、
+$v=0$ 上で $B=-aT-b$ は $T$ に関して一次だから
+$3M+s\le W/\epsilon$ である。$T=-(b+\eta X^e)/a$ を代入すると
+第一の根と同じ評価 $W\ge6M-(2-e)s$ を得る。従って
+\[
+      W\ge \frac{\epsilon(12-3e)}{\epsilon+2-e} M .
+\]
+$2(12-3e)-(10+3e-e^2)=(2-e)(7-e)\ge0$ より十分である。
+
+ここで $1,T_*,B_*$ は $\C[X_*]$ 上一次独立となる。
+実際、斉次関係に $B_*$ が現れれば、それについて解くと
+$X_*^{e}$ または $X_*^{e-\epsilon}T_*$ のうち指数が整数のものの一次結合となる。
+$e-\epsilon>-1$ より多項式で補正でき、最小性に反する。
+従って初項の関係式があればその重みは $2\min(e,\epsilon)$ 以上である。
+$e<\epsilon,\ e<3/2$ の場合は、重み $e+\epsilon$ 未満で可能な
+$T,B$ の全次数二以上の項は $B^2$ のみであり、$2e$ は整数でないから
+$2e-\epsilon=1$ が必要となる。
+
+関係式の重みの下界 $d$ を次のように取る。
+\[
+   d=\begin{cases}
+      2\epsilon &(\epsilon\le e),\\
+      2e &(e<\epsilon,\ e\ge3/2\ \text{または}\ e<\epsilon,\ \epsilon=2e-1),\\
+      e+\epsilon &(\text{その他}).
+   \end{cases}
+\]
+定理\ref{th:line-diagonal-reduction}と同じ重複度評価から
+$W>V_0M$ なら $W-V_0 M<(e-1)W/d$ である。
+$W=V_0M$ でも $W>0$ だから同じ不等式が成り立つ。
+従って $M>0$ であり、式\eqref{eq:line-diagonal-norm}と合わせると
+\[
+ F_d:=\epsilon(10+3e-e^2)(d+1-e)-2(\epsilon+2-e)d(\epsilon+2)<0 .
+\]
+しかし各場合で $F_d\ge0$ となることを確かめる。
+
+$\epsilon=e$ では三式とも $e(3-e)(e-1)(e+2)$ となる。
+$d=2\epsilon$ では $F_d/\epsilon$ が $\epsilon$ に関し凹で、
+$\epsilon=1$ で $(3-e)(2-e)(e-1)$ となる。
+$d=2e,\ e\ge3/2$ では $F_d$ は $\epsilon$ に関し凹で、
+$\epsilon=2$ で $2(e-1)(9e-e^2-10)>0$ となる。
+$d=2e,\ \epsilon=2e-1,\ e<3/2$ では
+$F_d=(e-1)(e+1)(10-3e-2e^2)>0$ である。
+最後に $d=e+\epsilon$ では $F_d$ の $\epsilon$ による二階微分は
+$-2(6\epsilon+e^2-3e-2)<0$、$\epsilon=2$ での値は
+$2(e-1)(e+2)$ である。これでいずれも矛盾する。
+
+最後に $h_0=X^{-1},\ \xi=(T+c)/X^2$ とし、定理\ref{th:line-diagonal-low}の
+$v/X^4=p+\xi\pi/d_0$ を使う。$\delta\ge2/3$ なら $\phi\ge3\delta\ge2$ で、
+$\xi\pi/d_0$ の展開で重み $(1,\delta)$ が二未満の項は
+$\xi,\xi^2,h_0\xi$ に限られる。$\delta\ge1/2,\ \phi\ge2$ で三次係数が
+零の場合も同じである。これらに $X^4$ を掛けると
+$\lambda T^2+aT+b$ となり、引いた後の次数が $2x$ 以下であることが矛盾する。
+\end{proof}
+
+\begin{theorem}\label{th:line-diagonal-contact}
+定理\ref{th:line-diagonal-low}の記号で $\beta=\lc(P)$ と置く。
+このときある $a\ne0$ により
+\[
+     \frac{\xi\,\pi(0,\xi)}{d_0(0,\xi)}
+                =a\xi(\xi+\beta)+O(\xi^3)
+\]
+となる。従って $d_0(0,\xi)$ は定数倍を除き
+$(\xi+\beta)^2+\lambda\xi^2$ の形である。
+\end{theorem}
+\begin{proof}
+$h_0=X^{-1},\ \xi=(T+c)/X^2,\ \mu=v/X^4,\ t=\xi+\beta$ と書く。
+$\pi(0,\xi)=\kappa t^3$ である。
+原点で正則な有理函数 $F(h_0,\xi)$ で、
+$F(0,\xi)$ が定理の左辺と二次まで一致し、
+\[
+          p=\mu-F(h_0,\xi),\qquad \phi=-\nu(p)/x\ge3\delta
+\]
+となるものを考える。定理\ref{th:line-diagonal-low}により存在する。
+体積形式は定数倍を除き $X^6dX\wedge d\xi\wedge dp/v$ であるから
+$3-\phi\ge1/x$ である。従って $\phi$ が最大のものを取れる。
+$g=F(0,\xi)$ は原点で単純零を持つ。
+$g$ が $a\xi t$ と二次まで一致するような定数 $a$ は存在しないと仮定する。
+
+\smallskip\noindent\textbf{二点での位数。}
+非定数 $G\in\C[f,Y]$ に対し $C=v^M G\in\C[X,T,v]$ となる最小の
+非負整数 $M$ を取り、補助重み $(1,2,4)$ での $C$ の最大重みを $D$ とする。
+定理\ref{th:line-diagonal-small}と同じく、$C$ を $X,\xi,p$ で表し
+重み $(1,-\delta,-\phi)$ での最大重みを $W$ とする。
+\[
+        E=D/2-2M,\qquad \eta=D-W,\qquad Z=W-(4-\delta)M
+\]
+と置く。$D\ge6M$、$D>0$ だから $E\ge M,\ E>0$ であり、
+$Z=2E+\delta M-\eta\ge0$ である。次を示す。
+\begin{equation}\label{eq:line-diagonal-contact}
+       \eta\le\phi(E/2+M/c_1),\qquad
+       c_1=\begin{cases}
+             3 &(3\delta\le\phi<4\delta),\\
+             4 &(\phi\ge4\delta).
+            \end{cases}
+\end{equation}
+
+$X^{-D}C$ の $h_0$ の零次の項を $L(\xi,\mu)$ とする。
+これは非零であり、重み $(1,2)$ は $D/2$ 以下である。
+$[v^i]C$ は $i<M$ なら $\Pi^{M-i}$ で割れるので、
+$[\mu^i]L$ は $t^{3(M-i)}$ で割れる。
+すなわち $(t,\mu)$ の重み $(1,3)$ による $L$ の最低重みは $3M$ 以上である。
+一方、$\eta$ は $L(\xi,p+g(\xi))$ の重み $(\delta,\phi)$ による最低重み以下である。
+
+$\ell=c_1-1$ とし、$\xi t^\ell/g(\xi)$ の $\ell-1$ 次までの打ち切りを
+$b(\xi)$ とする。すると $\xi t^\ell/b$ は $g$ と $\ell$ 次まで一致する。
+$t$ の共通因子を消してこれを
+\[
+      g_\sigma=\xi t^\sigma/b_\sigma,\qquad
+      \deg b_\sigma\le\sigma-1,\qquad b_\sigma(0)b_\sigma(-\beta)\ne0
+\]
+と書く。仮定より $\sigma=1$ はないので $2\le\sigma\le\ell$ となる。
+原始一次式 $A=b_\sigma\mu-\xi t^\sigma$ で最大限に割り
+$L=A^r L_1$ と置く。$A$ の補助重み $(1,2)$ は $\sigma+1$、
+$(t,\mu)$ での最低重みは $\sigma$ だから、$L_1$ の補助重みは
+$d=D/2-(\sigma+1)r$ 以下、最低重みは $3M-\sigma r$ 以上である。
+特に $3M-\sigma r\le3d/2$ であり、$\sigma=2$ なら $r\le3E/5$ となる。
+
+非零の多項式
+\[
+              b_\sigma^{\lfloor d/2\rfloor}L_1(\xi,g_\sigma)
+\]
+の次数は $(\sigma+1)d/2$ 以下である。実際、$\xi^i\mu^j$ の寄与は
+$i+2j+(\sigma-1)\lfloor d/2\rfloor$ 次以下である。
+$t=0$ で $g_\sigma$ は $\sigma$ 位で消えるので、この多項式の同点での位数は
+$(\sigma/3)(3M-\sigma r)$ 以上である。従って $\xi=0$ での位数は
+\[
+        \frac{\sigma+1}{2}d-\sigma M+\frac{\sigma^2}{3}r
+        =\begin{cases}
+            3E/2+M-19r/6 &(\sigma=2),\\
+            2E+M-5r &(\sigma=3)
+         \end{cases}
+\]
+以下である。$p=g_\sigma-g$ の位数は $c_1$ 以上であり、
+$\phi\ge c_1\delta$ であるから、代入前の $L_1$ の最低重みは
+上式の $\phi/c_1$ 倍以下となる。$A$ の最低重みは $\phi$ 以下である。
+従って $\sigma=\ell$ なら $r$ の係数は負であり、
+$\ell=3,\ \sigma=2$ でも
+\[
+      \eta/\phi\le 3E/8+M/4+5r/24\le E/2+M/4 .
+\]
+これで式\eqref{eq:line-diagonal-contact}を得た。
+
+\smallskip\noindent\textbf{初項の関係の幅。}
+$v=0$ での $p$ の $\xi$ 微分が原点で非零なので、
+式\eqref{eq:line-small-ambient}の代入により
+\[
+           W\ge6M\quad(\phi\le2),\qquad
+           \eta\le\phi(E-M)\quad(\phi>2)
+\]
+となる。$M=0$ でも後者は式\eqref{eq:line-diagonal-contact}から従う。
+$Z>0$ なら定理\ref{th:line-diagonal-small}と同じく
+$X_*,\xi_*,p_*$ の関係イデアルを生成する既約斉次式
+$J\in\C[X^{\pm1},\xi,p]$ があり、最高部での重複度を $K$ として
+\[
+          Z<(3-\phi)K,\qquad (i\delta+j\phi)K\le\eta
+\]
+が $J$ の各項 $X^a\xi^i p^j$ について成り立つ。
+$J$ は $p$ を含むので $2E+\delta M=Z+\eta<3\eta/\phi$ となる。
+$Z=0$ でも $\eta=2E+\delta M>0$ と $\phi<3$ からこの不等式は成り立つ。
+従って $\phi>2$ なら
+\[
+          2E+\delta M<\min(3E-3M,\,3E/2+M)
+\]
+を要し不可能である。
+
+よって $\phi\le2$ であり、$Z\ge(2+\delta)M$ となる。
+$M=0$ でも式\eqref{eq:line-diagonal-contact}から $Z>0$ となる。
+同式に $2E=Z+\eta-\delta M$ を代入すると
+\[
+        (4-\phi)\eta\le\phi\bigl(Z+(4/c_1-\delta)M\bigr).
+\]
+従って
+\[
+          i\delta+j\phi<
+          A:=\frac{(2+4/c_1)\phi(3-\phi)}{(2+\delta)(4-\phi)} .
+\]
+$c_1=4$ で $\phi\ge1$ なら $A<\phi$ となり矛盾する。
+$c_1=4$ で $\phi<1$ なら $A<1$ かつ $A<9\phi/8$ である。
+実際 $\phi(3-\phi)/(4-\phi)$ は $0\le\phi\le1$ で増加する。
+よって $J$ は $p$ について一次であり、項ごとの $X$ 指数の差は整数だから
+全項の $X$ 指数が同じである。既約性から $p_*$ は $\xi_*$ の非負整数冪の定数倍となる。
+
+$c_1=3$ では $A<5\phi/4$ だから、$J$ は $p$ について一次で、
+$A-\phi<\phi/4<\delta$ より $p$ の係数は $X$ の単項式の定数倍である。
+従って $p_*$ は $X_*^a\xi_*^i$ の一次結合となる。
+各項で $a=i\delta-\phi<A-\phi<1$ だから $a\le0$ である。
+いずれの場合も $p_*$ は $h_{0*},\xi_*$ の多項式であり、
+$h_{0*}$ を含まない項は $\phi\ge3\delta$ により $\xi_*$ の三次以上である。
+この多項式を $F$ に加えれば二次までの係数を保ったまま $\phi$ が増える。
+これは最大性に反する。
+\end{proof}
+
+\begin{theorem}\label{th:line-diagonal-double}
+定理\ref{th:line-diagonal-low}の $Q$ に対し
+\[
+         d_0(0,\xi)\sim(\xi+\beta)^2,\qquad w<2\epsilon .
+\]
+特に同定理の $\phi$ は $3\delta$ より真に大きい。
+\end{theorem}
+\begin{proof}
+前定理の記号を使い、$F_0=\xi\pi/d_0$ とする。
+まず $F(0,\xi)$ が
+\[
+                 a\xi(\xi+\beta)+b\xi^3+O(\xi^4),\qquad ab\ne0
+\]
+の形である場合を調べる。$F$ は原点で正則な有理函数で、
+$\phi=-\nu(\mu-F)/x\ge3\delta$ とする。前定理の三次まで合わせる曲線は
+必ず $\sigma=3$ となる。実際、$\xi(\xi+\beta)^3/F(0,\xi)$ の二次までの
+打ち切りは $(\xi+\beta)^2/a$ に $\xi^2$ の非零定数倍を加えたものである。
+従って $-\beta$ で零にならない。
+
+$\phi\ge4\delta$ なら前定理の $c_1=4$ の証明がそのまま使える。
+このとき $p_*$ は $\xi_*$ の四次以上の冪に比例し、三次までの係数を
+変えずに $\phi$ を増やせる。$3\delta\le\phi<4\delta$ なら、
+同じ $\sigma=3$ の曲線に制限し、$L_1$ の位数の上界に
+$\phi/4$ の代わりに $\delta$ を掛けると
+\[
+          \eta\le r\phi+\delta(2E+M-5r)\le\delta(2E+M)
+\]
+となる。
+
+後者の範囲で $\phi>2$ と仮定すると $\delta>1/2$ である。
+$X^4 F$ の展開から $h_0,\xi,\xi^2,h_0\xi$ に対応する部分を取り、
+$v$ から引いたものを $B$ とする。引いた量は $\lambda T^2+a_1T+b_1$、
+$a_1,b_1\in\C[X]$ である。$3\delta<2<\phi$ であり、
+$h_0\xi^2$ の重みは $1+2\delta>3\delta$ だから
+\[
+        B_*\sim T_*^3/X_*^2,\qquad e=\nu(B)/x=4-3\delta .
+\]
+定理\ref{th:line-diagonal-norm}の重み $(1,\epsilon,e)$ での最大重みを
+$W_B$ とする。$v=0,\ B=\zeta X^e$（$\zeta$ は不定元）の小さい方の根で
+$T$ の極の次数は一以下である。実際、$\deg a_1=2,\ \deg b_1\le3$、
+$2<e<5/2$ であり、$\lambda=0$ でも同様である。
+第一の根での評価 $W_B\ge6M+(e-2)s$ が使えるので $W_B\ge6M$ となる。
+一方、初項の関係式は $X^2B-\gamma T^3$ であり、
+$X_*,T_*$ の独立性と原始性からこれが関係イデアルを生成する。
+その重みは $3\epsilon$ なので
+\[
+       W_B-(4-\delta)M<(e-1)W_B/(3\epsilon)
+\]
+を得る。従って $6/(2-\delta)<4-\delta$ が必要となるが、
+$\delta>1/2$ に反する。
+
+ゆえに $\phi\le2$ である。$Z\ge(2+\delta)M$ であり、
+$M=0$ でも $\eta\le2\delta E$ より $Z>0$ である。
+$\eta\le\delta(2E+M)$ に $2E=Z+\eta-\delta M$ を代入し、
+前定理と同じく $J$ の各項について
+\[
+      i\delta+j\phi<
+       A'=\frac{3\delta(3-\phi)}{(2+\delta)(1-\delta)}
+            \le\frac{9\delta}{2+\delta}<\frac92\delta
+\]
+を得る。従って $J$ は $p$ について一次であり、その係数は
+$\xi$ について一次以下である。$0<\delta<1$ よりその係数は単項式である。
+もし $\xi$ で割れれば、既約性から $\xi,p$ の両方を含まない項が必要となり、
+$\delta+\phi$ は正整数である。$4\delta\le\delta+\phi<A'$ より
+$\delta<1/4$ なので、この整数は一である。しかし $\phi=1-\delta$ なら
+$A'=3\delta/(1-\delta)<1$ で矛盾する。
+よって $p_*$ は $X_*^a\xi_*^i$ の一次結合となり、
+$a=i\delta-\phi<3\delta/2<1$ より $a\le0$ となる。
+以上から $\phi>3\delta$ なら三次までの係数を保って $\phi$ を増やせる。
+$3-\phi\ge1/x$ で $\phi$ は離散的だから、この場合は存在しない。
+
+最後に $F_0$ について $\phi=3\delta$ なら、
+$F=F_0+b'\xi^3$ として三次係数を非零に取る。
+$p$ の次数がさらに下がれば $(\mu-F_0)_*\sim\xi_*^3$ である。
+そうでなければ上の結果から、やはり $(\mu-F_0)_*$ は
+$h_{0*}^i\xi_*^j$、$i+j\delta=3\delta$、$i,j\ge0$ の一次結合である。
+$\mu-F_0=-\mu Q/D_0$、$\mu_*\sim\xi_*$ より
+$Q_*$ に対応する各項は $X_*^{4-i}\xi_*^{j-1}$ の定数倍である。
+$j=3$ なら $T_*^2$、$j=2$ なら $i=\delta$ で不可能、
+$j=1$ なら $i=1$ で $X_*^3$ になる。
+$j=0$ なら $i=1$ であり、$u_*T_*\sim X_*^4$ より $X_*u_*$ の定数倍である。
+全て重み $2\epsilon<4$ の多項式で消せるため、$Q$ の最小性に反する。
+従って $F_0$ について $\phi>3\delta$ であり、その $h_0=0$ での三次係数は零である。
+前定理の表示から結論を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:line-diagonal-slope}
+定理\ref{th:line-diagonal-low}の残る場合には
+\[
+                  \sqrt7-1<\epsilon<2,\qquad 0<\delta<3-\sqrt7
+\]
+が必要である。
+\end{corollary}
+\begin{proof}
+前定理により $F_0(0,\xi)$ は二次式、$\phi>3\delta$ である。
+$F_0$ は $\xi$ で割れ、$h_0\xi^2$ と $h_0^2\xi$ の重みは $3\delta$ より大きい。
+従って $X^4 F_0$ の $\xi,\xi^2,h_0\xi$ に対応する項を引けば、
+ある定数 $\lambda$ と $X$ の多項式 $a,b$ に対し
+\[
+        B=v-\lambda T^2-aT-b,\qquad
+        2<e=\nu(B)/x<4-3\delta=3\epsilon-2
+\]
+を得る。下界は定理\ref{th:line-diagonal-norm}による。
+この $\lambda$ のまま $a,b$ で $e$ を最小にする。
+
+$\epsilon\le\sqrt7-1<5/3$ と仮定する。
+$4/3<\epsilon$、$2<e<3$ なので
+$\deg a=2,\ \deg b\le3$ である。定理\ref{th:line-diagonal-norm}の
+第一の根の議論で $e-2<1$ だから、前定理と同じく $W_B\ge6M$ である。
+$W_B>(2+\epsilon)M$ なので初項の既約関係式が存在し、
+その重みを $d$ とすれば
+\[
+             6\left(1-\frac{e-1}{d}\right)<2+\epsilon
+\]
+が必要である。実際、$d\ge e$ だから重複度の評価から $M>0$ とこの式が従う。
+
+$d\ge 2e$ なら左辺は $3+3/e$ 以上で四を超える。
+$d\ge3\epsilon$ でも左辺は $6/\epsilon\ge2+\epsilon$ より大きい。
+従って $d<\min(2e,3\epsilon)$ であり、関係式は $B$ について一次、
+$T$ について二次以下である。$1,T_*,B_*$ は $\C[X_*]$ 上一次独立である。
+実際 $e>\epsilon$ だから一次関係があれば多項式でさらに補正できる。
+
+$TB$ の項があれば、$1<\epsilon<2$ なので $B$ の項と共存できない。
+既約性より $TB$ の係数は定数であるか、他方に $X$ を含まない
+$T^j$（$j\le2$）が必要となるが、後者は $e+\epsilon>2\epsilon$ に反する。
+さらに $T$ で割れない項から $e+\epsilon$ は整数で、$3<e+\epsilon<5$ より
+$d=e+\epsilon=4$ である。このとき左辺は $3(1+\epsilon)/2>2+\epsilon$ である。
+
+残るのは $B$ の項と $T^2$ の項がある場合である。
+$0<2\epsilon-e<2$ は整数なので $e=2\epsilon-1$ となる。
+$d\ge2\epsilon$ より左辺は $6/\epsilon$ 以上であり、やはり矛盾する。
+\end{proof}

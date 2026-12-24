@@ -120,9 +120,38 @@ def new_endpoints():
     print("diagonal bounds and first jump endpoints")
 
 
+def norms_and_groups():
+    count = 0
+    for i, j in product(range(101, 201), range(101, 200)):
+        e, epsilon = F(i, 100), F(j, 100)
+        d = (2*epsilon if epsilon <= e else 2*e if 2*e >= 3 or epsilon == 2*e-1
+             else e+epsilon)
+        assert epsilon*(10+3*e-e**2)*(d+1-e) >= 2*(epsilon+2-e)*d*(epsilon+2)
+        assert 2*(12-3*e) >= 10+3*e-e**2
+        count += 1
+    print("quadratic norm:", count, "rational pairs")
+    # Monomial Phi, Psi on a diagonal cyclic cover, including negative degrees.
+    from math import gcd
+    count = 0
+    for g, w, k, e, j in product(range(1, 10), range(1, 10), range(1, 6),
+                                  range(-6, 7), range(6)):
+        # t_* = t^g, R_* = t^w X^k, Q_* = t^e X^j.
+        # Compute the order in the lattice quotient directly.
+        order = next(b for b in range(1, g*k+1)
+                     if (b*j) % k == 0 and (b*e - b*j//k*w) % g == 0)
+        a = gcd(g, w)
+        b = a//gcd(a, e)
+        v = next(v for v in range(g//a) if (b*e-v*w) % g == 0)
+        deg_phi, power_psi = k*g//a, b*j-k*v
+        assert order == b*(deg_phi//gcd(deg_phi, power_psi))
+        count += 1
+    print("monomial field indices:", count, "lattice quotients")
+
+
 if __name__ == "__main__":
     diagonal()
     third()
     mixed()
     plane_chain()
     new_endpoints()
+    norms_and_groups()

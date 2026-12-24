@@ -1,0 +1,68 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{補正ごとの拡大次数と次数群}
+\label{subsec:line-field-index}
+
+定理\ref{th:line-field-plane}の $E=[L_0:K_0]$ を各段に分ける。
+体 $F$ の斉次元の次数群を $\Lambda(F)$、次数零の部分体を $F^{(0)}$ と書く。
+$I$ は同定理の表の位数、$m_0$ は $\mu_I$ の $X$ 上の作用の像の位数とする。
+
+\begin{theorem}\label{th:line-field-index}
+$Q_*=t^e H(X)\ne0$ を $L_0$ の斉次元とする。有理函数 $H$ も許す。
+\[
+  b=\frac{a_0}{\gcd(a_0,e)},\qquad ig+jw=be,\qquad
+  \Psi(X)=\frac{H(X)^b}{A(X)^iB(X)^j}
+\]
+とすれば
+\begin{equation}\label{eq:line-field-index}
+   [K_0(Q_*):K_0]
+      = b\,[\C(\Phi,\Psi):\C(\Phi)] .
+\end{equation}
+特に有理性の判定は $a_0\mid e$ および $\Psi\in\C(\Phi)$ であり、
+$b$ 乗で $K_0$ に入るための必要十分条件は $\Psi\in\C(\Phi)$ である。
+
+定理\ref{th:line-field-chain}の $i<r$ に対して
+$a_i=\gcd(a_{i-1},z_i)$、$K_i^{(0)}=k_i$ と置くと
+\[
+ \begin{gathered}
+      h_i=\frac{a_{i-1}}{a_i}[k_i:k_{i-1}],\qquad
+      a_{r-1}=I/m_0,\quad k_{r-1}=\C(X^{m_0}),\\
+      E=\frac{a_0}{I/m_0}\,[\C(X^{m_0}):\C(\Phi)] .
+ \end{gathered}
+\]
+各段の次数群が与える制限として
+\begin{equation}\label{eq:line-field-gaps}
+     S+\delta_i\ \ge\
+         a_{r-1}\left\lceil\frac{2}{a_{r-1}}\right\rceil-1
+                +\sum_{j=i}^{r-2}a_{j+1}\qquad (i<r)
+\end{equation}
+が成り立つ。特に $a_{r-1}\ge2$ で $E>1$ なら
+\[
+      C\ \ge\ (1-1/E)(a_{r-1}-1),
+\]
+$\alpha\ne q$ なら不等号は厳密である。
+\end{theorem}
+\begin{proof}
+$K_0=\C(\Phi,V)$ で $V$ は次数 $a_0$ であった。
+$Q_*^b$ を添加すると、$Q_*^b=t_*^i R_*^j\Psi$ だから
+$\C(\Phi,\Psi)(V)$ となる。$V$ は $X$ と独立なのでこの拡大の次数は
+式\eqref{eq:line-field-index}の右辺の第二因子である。
+さらに $Q_*$ を添加すると次数は $b$ となる。
+実際 $1,Q_*,\ldots,Q_*^{b-1}$ は次数が法 $a_0$ で相異なるため、
+$V$ の多項式に分母を払って比較すれば一次独立である。
+新たな次数群は $\gcd(a_0,e)\Z$ である。
+この正の生成元の次数を持つ $V,Q_*$ の Laurent 単項式を取れば、
+新しい体はその元と $\C(\Phi,\Psi)$ で生成され、後者が次数零の体である。
+この議論を各段で繰り返すと $h_i$ の表示が従う。
+
+$L_0=\C(t,X)^{\mu_I}$ で、$X$ を固定する部分群は位数 $I/m_0$ である。
+従って不変な斉次元の次数はその倍数であり、逆にその各倍数で
+$t$ の冪に $X$ の適切な冪を掛けて不変にできる。次数零の不変体は
+$\C(X^{m_0})$ となる。これで最終段の二つの等式を得る。
+
+最後に $S+1=q+w-\tau$ は $a_0$ の倍数である。
+$\delta_i=z_i-\sum_{j<i}(h_j-1)z_j$ は $a_i$ の倍数であるから、
+正整数 $S+\delta_{r-1}$ は法 $a_{r-1}$ で $-1$ に等しい。
+また $\delta_j-\delta_{j+1}$ は $j+1<r$ なら $a_{j+1}$ の正の倍数である。
+これらを足せば式\eqref{eq:line-field-gaps}を得る。
+最後は式\eqref{eq:line-field-budget}に代入すればよい。
+\end{proof}
