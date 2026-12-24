@@ -1,0 +1,78 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{一次の差を消す座標と二つの極}
+\label{subsec:line-shift-linear}
+\begin{theorem}\label{th:line-shift-linear}
+定理\ref{th:line-shift-quadratic}(1) の場合には $n\ge12$ である。
+\end{theorem}
+\begin{proof}
+$L=1$ と仮定する。定理\ref{th:line-shift-large}より
+$q=J=2,\ t=1/2$ である。同定理とその証明の記号を用いる。
+既に $d,g,A$ を $\lambda$ で割ったものとする。
+$g$ の定数項を調整して $P-A=\ell c$ とし、
+$U$ を定数倍すれば、環の生成元を $c,d,g$ と
+\[
+          B=\frac{c(g-\ell c)-1}{d},\qquad
+          U=\frac{c^2+a_1c+a_0+eg}{d-1},\qquad \ell e\ne0
+\]
+に取れる。この調整で $g_*$ は変わらない。
+
+\smallskip\noindent\textbf{二つの極の分離。}
+\[
+       y=d-1,\qquad x=cy+\ell ed,\qquad S=B+\ell U
+\]
+と置く。逆に
+\begin{gather*}
+ c=\frac{x-\ell e}{y}-\ell e,\qquad
+ U=\frac{edS+P_3(c)}{x},\\
+ g=\frac{yU-c^2-a_1c-a_0}{e},\qquad
+ P_3(c)=c^3+(a_1+\ell e)c^2+a_0c+e
+\end{gather*}
+であるから $H=f$ は $x,y$ にのみ負冪を許す $x,y,S$ の
+Laurent 多項式である。$m,r>0$ に対して
+\[
+ \begin{array}{ll}
+ {}[y^{-m}]H & \text{は } (x-\ell e)^m \text{ の倍数},\\
+ {}[x^{-r}]H & \text{は } E(y,S)^r \text{ の倍数},\\
+ E(y,S)&=y^3\big(e(y+1)S+P_3(-\ell e(y+1)/y)\big)
+ \end{array}
+\]
+が他方の変数の負冪を許して成立する。
+実際、第一式では $y$ の分母は $c$ の代入からのみ生じる。
+第二式では $y$ を可逆にすると $x$ の分母を持つ生成元は
+$B$ を $S$ で置き換え、$g$ を消去した後の $U$ だけであり、
+その $x^{-1}$ の係数は $E/y^3$ である。
+
+\smallskip\noindent\textbf{最高部の両端。}
+$c,d,g$ の重み $2,2,1$ に関して $x,y,S$ の最高部は
+それぞれ $cd,d,cg/d$ である。
+これらの間の変換は有理的に可逆なので、$x,y,S$ の重み $4,2,1$ で
+測った $H$ の最高重みは $\omega=2W$ である。
+
+$H$ の $x,y$ での極の最大位数をそれぞれ $R,M$ とする。
+$R>0$ なら $x^R y^M H$ の $x=0$ への制限は非零で、$E^R$ の倍数である。
+実際、$E(0,S)\ne0$ なので $y$ の可逆化を外せる。
+同様に $M>0$ なら $y=0$ への制限は $(x-\ell e)^M$ の非零多項式倍である。
+$E$ の最高部は $e y^4S$ だから
+\[
+       \omega+4R+2M\ge\max(9R,4M),\qquad R\le2\omega .
+\]
+ここで極の位数が零に対応する下界は自明である。
+
+一方、$I$ の重みでは $x,y,S$ の最高部は
+\[
+      c(d-1),\qquad d-1,\qquad
+      \frac{cg}{d}+\frac{\ell c^2}{d(d-1)}
+\]
+で、重みはそれぞれ $1,0,2$ である。
+この変換も有理的に可逆である。両変換で $S$ の最高部は
+$\C(c,d)$ 上 $g$ の一次式だから、
+$\omega$ と $I$ の最高部の $S$ 次数はそれぞれ従来の $g$ 次数に等しい。
+従って $\omega$ の最高部の $S$ 次数を $k$ とすれば、
+定理\ref{th:line-shift-large}より $I$ の最高部の $S$ 次数は $k$ 未満である。
+$\omega$ の最高部の項 $x^p y^q S^k$ を一つ取ると
+\[
+       3\omega\ge I>p+2k\ge -2\omega+4K .
+\]
+最後に定理\ref{th:line-shift-quadratic}(1) の証明の反復微分から
+$4K/5<\omega\le(1-2/n)K$ となるので、偶数 $n$ は十二以上である。
+\end{proof}

@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.82).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.83).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -39,6 +39,7 @@
 33. Curve descent, axial identities, the auxiliary nodal curve and seven indices.
 34. Largest pole, conic bounds, shifted chart and cusp weights.
 35. Odd ruling obstruction, iterated poles and shifted exchanges.
+36. Terminal bounds, cover identities, reversed weights and the quadratic relations.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -2445,7 +2446,7 @@ def check_line_next():
 
 
 def check_line_ruling_chain():
-    """Finite checks complementary to Theorems 48.379–48.386."""
+    """Finite checks complementary to Theorems 48.379–48.387."""
     r, den, alpha, gamma, P0, V, y, w, T = symbols("r den alpha gamma P0 V y w T")
     odd = 2*r+1
     bound = 2*den**2+(odd-2)*(den-1)
@@ -2535,7 +2536,71 @@ def check_line_ruling_chain():
     print("odd restriction, pole chain and shifted descent OK")
 
 
+def check_line_terminal():
+    """Ruling poles, cyclic cover, weight reversal and the last numerator."""
+    for m in range(3, 35):
+        for r in range(1, m - 1):
+            k = m - r
+            for ell in (0, Fraction(1, 2*m), Fraction(1, m)):
+                for s in (m, m + 1, 2*m + 3):
+                    z0 = Fraction(1, s)
+                    lower = 1 - Fraction(r, m+1) - Fraction(k-1, m) - ell
+                    lower -= (1-z0)*(Fraction(1, m)-ell)
+                    assert lower == Fraction(r, m*(m+1)) + z0*(Fraction(1,m)-ell)
+                    assert lower >= Fraction(1, (s-1)*m*(m+1))
+    ell, w, g = symbols('ell w g')
+    for J in range(2, 11):
+        phi = 1+z**J
+        for L in range(1, J):
+            cover = w*(g-ell*z**L*w**L)/phi
+            assert cancel(z**(J-L)*cover + ell*w**(L+1)
+                          - w*(z**(J-L)*g + ell*w**L)/phi) == 0
+            if J == 2:
+                assert cancel(cover*(g+ell*z*w)+ell**2*w**3
+                              - w*(g**2+ell**2*w**2)/phi) == 0
+        if J >= 3:
+            assert Fraction(J**2-2, 2*J*(J+1)) >= Fraction(1, 4)
+    for p0 in range(3, 75):
+        for r in range(1, p0//2+1):
+            a = p0-r
+            for delta in range(1, r):
+                b = p0-delta
+                estimate = 1-Fraction(1, 3*a)-Fraction(3*p0-1, 6*b)
+                assert estimate >= Fraction(b-r, a+b)
+                if delta >= Fraction(1, 3)+Fraction((3*r+1)*r, 3*(p0+r)):
+                    continue
+                assert 2*delta <= r
+                assert r*r*(2*p0-r+delta-1)-p0*delta*(r-delta+1)-Fraction(p0*r*r,2) > 0
+                if (r-delta)*(a-delta) < r+delta:
+                    assert (p0, r, delta) == (4, 2, 1)
+    assert Fraction(5,8) < Fraction(7,11)
+    assert Fraction(21*(58-12), 9*58-26*12) == Fraction(23,5) > Fraction(9,2)
+    e, a1, a0 = symbols('e a1 a0')
+    y1 = d-1
+    x1 = c*y1+ell*e*d
+    U1 = (c**2+a1*c+a0+e*g)/y1
+    B1 = (c*(g-ell*c)-1)/d
+    S1 = B1+ell*U1
+    P3 = c**3+(a1+ell*e)*c**2+a0*c+e
+    assert cancel(x1*U1-e*d*S1-P3) == 0
+    E1 = cancel(y1**3*(e*d*W+P3.subs(c,-ell*e*d/y1)))
+    assert expand(E1.subs(d,1)) == -(ell*e)**3
+    assert Poly(E1,d,W).coeff_monomial(d**4*W) == e
+    for R, M in product(range(51),range(100)):
+        omega = max(5*R-2*M, 2*M-4*R)
+        assert R <= 2*omega
+    for s0 in range(2, 41):
+        b = Fraction(1, s0)
+        assert b-b/(1+b) == Fraction(1, s0*(s0+1))
+        for R in range(9):
+            for i in range(10):
+                for l in (max(0, 2*(R-i)), 2*R+1):
+                    assert 3*b*R+(Fraction(1,2)-b)*l+(1-b)*i >= (1+b)*R+b*i
+    print("Ruling terminal bounds, cover, reversed weights and quadratic relations: OK")
+
+
 if __name__ == "__main__":
+    check_line_terminal()
     check_line_ruling_chain()
     check_line_next()
     check_line_poles()

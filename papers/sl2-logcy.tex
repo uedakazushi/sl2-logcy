@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.82（研究草稿）}
+\date{2026年12月25日\quad v0.83（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -496,16 +496,25 @@ $\C[f,Y]$ の全ての非定数元の最高部に標準次数の半分を超え�
 反復微分から得る上界 $1/3$ が矛盾する。
 母線の整数型には代入後の最大の極の係数と、異なる二点での極から
 初項の制約を得る（定理\ref{th:line-ruling-pole}、命題\ref{prop:line-ruling-shift}）。
-平行移動が不要なら次の次数は整数で、分母が異なる一次式に替わることはなく、
-同じ分母を順に払うと補正した次数が正整数のまま一まで下がる。
-続く一段は必ず分数次数であり、三つの初項は必ず代数従属である
-（定理\ref{th:line-pole-next}、系\ref{cor:line-pole-independent}）。
-平行移動を要し $L=\deg(P-A/\lambda)\le t$ なら、
-交換後の一般ファイバーの周期と標準次数から下端の等号を除き、
-さらに二変数のアフィン変換を反復して正整数の無限降下を導くことで、
-$J=j+1=2$ と $t=p/(3p-1)$ を得る
-（定理\ref{th:line-shift-exchange}、\ref{th:line-shift-period}、
-\ref{th:line-shift-two-exchanges}）。
+平行移動が不要なら、同じ分母を順に払うと補正した次数は正整数のまま一まで下がる。
+続く分数次数では、補正項の次数が最後に終端の次数を超える段に戻り、
+分母の極の評価と二つの重みを比較すると矛盾する
+（定理\ref{th:line-pole-next}、\ref{th:line-pole-terminal}）。
+
+従って両模型で最大直線次数を最小にしたとき、無限遠点が動けば
+\textbf{非零の平行移動を要する二次式で $q=J=2,\ t=1/2$ に限る}。
+実際、$L=\deg(P-A/\lambda)\le t$ なら、
+交換後の一般ファイバーの周期と二変数のアフィン変換による降下で
+$t=p/(3p-1)$ とし、二つの極の交点と単項式の指数の幅から $p=1$ を得る
+（定理\ref{th:line-shift-period}、\ref{th:line-shift-two-exchanges}、
+\ref{th:line-shift-descent}）。
+$t<L$ なら補助重みの次数環を被覆し二つの切断で比較することで $L=1$ に絞る
+（定理\ref{th:line-shift-large}）。
+$L=1$ では $g$ の初項の二乗、$L\le0$ では交換した座標の一次結合の初項の
+$s$ 乗が二次式を一次式で割ったものとなる。後者では $s\ge2$ であり
+$n\ge2s(s+1)$ が必要である（定理\ref{th:line-shift-quadratic}）。
+前者でも、一次の差を消す座標で二つの極を測ると $n\ge12$ を得る
+（定理\ref{th:line-shift-linear}）。
 
 一方、\textbf{双次数 $(1,1)$ の曲線中心は両模型で起こらない}。
 この結論には最大直線次数の最小化を要しない。
@@ -534,7 +543,7 @@ $z^2=yv^2+y^{2r}$ に非自明な加法群作用を得て矛盾する。
 もとの環の曲線に制限する。正則性が要求する消滅位数が
 極の評価と両立せず、最初の分数次数は全て排除される
 （定理\ref{th:line-ruling-parity}、\ref{th:line-ruling-odd}）。
-有限降下の後に生じる分数次数の排除は残る。
+有限降下後の分数次数には、先に述べた分母の極の比較を用いる。
 
 三次模型の有限自由射では、二つの軸でのノルムを計算すると一方で巻き数の絶対値が一となる。
 最大次数三十の配置では、重み $(5,3,4)$ の射影平面上の節曲線に続いて、
@@ -988,6 +997,9 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/line-ruling-parity}
 \input{sections/line-pole-next}
 \input{sections/line-shift-next}
+\input{sections/line-shift-large}
+\input{sections/line-shift-descent}
+\input{sections/line-shift-linear}
 \input{sections/line-cusp-next}
 \input{sections/involution}
 \input{sections/gaaction}

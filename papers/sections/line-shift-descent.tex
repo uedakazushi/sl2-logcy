@@ -1,0 +1,398 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二次式のときの降下と二つの極の同時評価}
+\label{subsec:line-shift-descent}
+
+\begin{theorem}\label{th:line-shift-descent}
+定理\ref{th:line-shift-two-exchanges}で $p=1$ である。
+従って $L\le t$ なら $q=J=2,\ t=1/2$ に限る。
+\end{theorem}
+\begin{proof}
+$p\ge2$ とし、定理\ref{th:line-shift-two-exchanges}の記号と降下を使う。
+$J=2$ であり、$r=p-\tau_0$ は $1\le r\le p/2$ を満たす。
+$\tau_{-1}=p$ から $\tau_{i-1}$ まで $p/2$ 以上の整数で狭義減少し、
+各段階で同定理の初項の関係が成立しているとする。
+$i\ge1$ で同様に $T_i$ を選び、
+\[
+     T=T_{i-1},\quad V=T_i,\quad a=\tau_{i-1},\quad
+     p-a<b=\nu(V)/n_0<\tau_{i-2}
+\]
+とする。重み $1,a,b$ による $N=u^R X^S f$ の最高重みを $I$、
+$W=I-R-pS$ とする。次の二つの評価を使う。
+\begin{equation}\label{eq:shift83-bound}
+   I\ge\min(a,b)(3R+S),\qquad
+   I\ge \frac{2a(p+r)}{a+r}S .
+\end{equation}
+第一式は $R>0$ なら定理\ref{th:line-shift-exchange}の
+二つの極の交点での計算による。$u=0$ で $\Phi^R$ で割った商は
+全次数 $S$ 以上で、この全次数は可逆なアフィン変換で変わらない。
+第二式は前の降下の $X=0$ 上での計算であり、$a=p/2$ でも
+$b>p-a>\deg A_i'$ が使える。これより $R=0$ でも第一式は成立する。
+
+\smallskip\noindent\textbf{降下が続く範囲。}
+$\mu=\min(a,b)$ とすれば
+\[
+    \frac WI\ge \frac12-\frac{r(p-a)}{2a(p+r)}-\frac1{3\mu} .
+\]
+$b\le a$ なら $r/(p+r)\le1/3,\ p-a\ge1$ より
+$W/I\ge(a+b-p)/(2b)$ である。
+$b>a,\ i\ge2$ なら $p-b>r$ であり、式\eqref{eq:shift83-bound}の
+第一式の $S$ も使って
+\[
+  2a\left(1-\frac WI\right)
+   \le \frac23+\frac{(p-1/3)(a+r)}{p+r}
+   =a+\frac13+\frac{(r+1/3)(p-a)}{p+r}
+   \le a+r
+\]
+となる。最後に $a\ge p/2,\ r\ge1$ を使った。
+従ってこのときも $W/I\ge(a+b-p)/(2a)$ である。
+
+定理\ref{th:line-shift-two-exchanges}の反復微分による判定から
+$b$ は整数で、最小性により $b<a$、
+$V_*$ は $T_*/u_*^{a-b}$ の非零定数倍に取れる。
+最高部の根 $V_*$ の重複度を $K$ とすれば
+$aK\le I<2bK$ なので、$b>a/2$ である。
+従って
+\[
+ b>p-a+aW/I
+ \ge\frac p2+\frac{p(p-a)}{2(p+r)}-\frac{a}{3b}
+ >\frac p2-\frac13 .
+\]
+整数性から $b\ge p/2$ が従う。これで同じ降下を継続できる。
+従って最初の $i=1$ で $b>a$ が必要である。以下この場合に限る。
+
+\smallskip\noindent\textbf{最初に次数が逆転する場合。}
+$a=p-r,\ T=X-A_0(u),\ V=v-D_1(u)T-C_1(u)$ である。
+$S>0$ なら $X=0$ で $N$ は $v$ 次数が $2S$ 以上なので、$V$ 次数も $2S$ 以上である。
+また $u=0$ での $\Phi$ は $T^3,V^2$ の項を持つ。従って
+\[
+       I\ge2bS,\qquad I\ge\max(3a,2b)R+aS .
+\]
+特に
+\begin{equation}\label{eq:shift83-ratio}
+ \frac WI\ge 1-\frac1{3a}-\frac{p-1/3}{2b} .
+\end{equation}
+$a=1$ なら $p=2$ である。$1<b\le3/2$ では
+$I\ge3S,\ I\ge3R+S$ より $W/I\ge1/9\ge(b-1)/(3b)$、
+$3/2<b<2$ では
+$W/I\ge1-3/(2b)+1/(4b^2)>(b-1)/(3b)$ となる。
+後者は $(4b-1)(2b-3)>0$ である。従って反復微分より
+$I<3bK$ であり、$V$ 指数の合同から $b$ の既約分母は高々二である。
+これで $b=3/2$ を得る。この場合は最後に扱う。
+
+以下 $a\ge2$ とする。
+$W/I\ge1/3-1/(3a)>0$ なので $W<(b-r)K$ が成立する。
+$\Delta=b-a\ge1/2$ なら式\eqref{eq:shift83-ratio}から
+$W/I\ge(b-r)/(2b)$ である。実際 $(3a-2)\Delta\ge a$ を使えばよい。
+$0<\Delta<1/2$ なら $W/I\ge(b-r)/(3b)$ である。
+実際、$a>r$ なら同じ式で $(a-r-1)/2+(2-1/a)\Delta>0$ を使い、
+$a=r$ なら $W/I\ge1/3-1/(3a)$ で十分である。
+後者の場合には $I<3bK$ より分母が高々二となり矛盾する。
+前者の場合にも $I<2bK$ より $b$ は整数である。
+
+$\delta=p-b$ と置くと $1\le\delta<r$ である。
+さらに式\eqref{eq:shift83-ratio}から $W/I\ge(b-r)/(a+b)$ である。
+これは $3ap\Delta\ge(a+2\Delta)(2a+\Delta)$ で、
+$p\ge a+\Delta+1,\ a\ge2,\ \Delta\ge1$ より従う。
+従って $I<(a+b)K$ であり、$V_*/u_*^b$ は $T_*/u_*^a$ の多項式である。
+実際、$V$ 次数は $2K$ 未満、最高係数の $T$ 次数は $(I-bK)/a<K$ 以下である。
+また $W/I\ge (a-1)/(3a)$ と $W<(a-\delta)K$ から $I<3aK$ となり、
+この多項式の次数は高々二である。一次以下なら最小性に反する。
+従って $N$ の最高部は
+\[
+        (u^{2a-b}V-\alpha T^2-\beta u^a T-\gamma u^{2a})^K B,
+                     \qquad \alpha\ne0
+\]
+と書ける。定数項と一次項は $C_1,D_1$ に吸収できるが、その必要はない。
+
+\smallskip\noindent\textbf{数値の制約。}
+この後は $I,R,S,W$ を全て $K$ で割った数を同じ記号で表す。
+$M=I-2a$ と置く。$W<a-\delta$ と先の下界から
+\[
+ \delta<\frac13+\frac{(r+1/3)r}{p+r}\le\frac r3+\frac49 ,
+ \qquad 0\le M<r .
+\]
+実際、第二の不等式には
+$W/I\ge1/2-r^2/(2a(p+r))-1/(3a)$ と
+$(2+r/a)(r^2/(p+r)+2/3)\le r+2\delta$ を使う。
+特に $\delta\le r/2$ であり、$R\le I/(3a)<1$ より
+\begin{equation}\label{eq:shift83-S}
+                      pS>a+\delta+M-1 .
+\end{equation}
+
+\smallskip\noindent\textbf{重みを上げたときの台。}
+$u,T,V$ に新しい重み $1,p,p+r$ を付け、$N$ の最高重みを $CK$ とする。
+元の最高部に $T$ 指数が $2K$ 以上の項があるから
+$C\ge I+2r=2p+M$ である。
+新しい最高部を $u=1$ に制限して非零多項式 $H(T,V)$ を得る。
+$N\in(X,u-E(v))^{SK}$ なので
+\[
+              H\in(T-t_0,(V-v_0)^2)^{SK},
+                    \qquad t_0v_0\ne0 .
+\]
+実際 $X$ の最高部は $T$ と $u^p$ の非零定数倍の和、
+$v$ の最高部は $V$ と $u^r T$ の非零定数倍の和である。
+この二式と $u$ で重みを保つ可逆な変換を得るから、
+$X,v,u$ 座標で $X^j$ の係数の整除性を使えばよい。
+
+$H(t,zt)$ の $t^{lK}$ の係数を $H_l(z)$ とする。
+$H_l$ に $z^{kK}$ の項があれば、両方の重みを比較して
+\[
+           pl+rk\le C,\qquad rl+\delta k\ge C-I,\qquad 0\le k\le l .
+\]
+$z_0=v_0/t_0$ における非零な $H_l$ の消滅位数の最小を $hK$ とする。
+この最小値を取る $l$ では $k$ の幅が $h$ 以上である。
+またそのような $l$ の最大値と最小値の差を $D$ とすると
+\[
+                         S\le D+h/2 .
+\]
+実際、$H(t,zt)$ の $(z-z_0)^{hK}$ の係数は非零で、
+上のイデアルの表示から $t_0$ で少なくとも $SK-\lfloor hK/2\rfloor$
+次消える。$V-v_0=t(z-z_0)+z_0(t-t_0)$ と展開すればよい。
+$t_0$ が非零なのでこの消滅位数は $DK$ 以下である。
+
+幅が $h$ 以上であることから
+\[
+ \frac{C-I+\delta h}{r+\delta}\le l\le\frac{C-rh}{p},
+ \qquad
+ (p\delta-r^2)l\le(\delta-r)C+rI-r\delta h .
+\]
+後者は $k$ の下界 $(C-I-rl)/\delta$ に $h$ を加えて
+上界 $(C-pl)/r$ と比較したもの。いずれも $C$ を下界 $2p+M$ に
+置き換えて $D$ を上から評価できる。実際、最初の上下界の差は
+$C$ とともに減少し、最後の不等式が追加の上界ならその上界は減少し、
+追加の下界ならその傾きは $(r-\delta)/(r^2-p\delta)>1/p$ である。
+従って $D$ は
+\[
+ \frac{2r+\delta h}{r+\delta}\le l\le 2+\frac{M-rh}{p},
+ \qquad (p\delta-r^2)(l-2)\le\delta(M-rh)
+\]
+を満たす区間の長さ以下である。
+
+\smallskip\noindent\textbf{幅の評価の帰結。}
+まず $h\le M/r$ とする。上の区間の最初の二つの端だけを使えば、
+$D+h/2$ は $h$ の一次式で上から抑えられるので、両端での評価から
+\begin{equation}\label{eq:shift83-width}
+ S\le\frac{2\delta}{r+\delta}
+        +M\max\left(\frac1p,\frac{r-\delta}{2r(r+\delta)}\right).
+\end{equation}
+$h>M/r$ が可能なのは $p\delta>r^2$ の場合だけである。
+このとき区間の上端は $2-\delta(rh-M)/(p\delta-r^2)$ となる。
+再び $D+h/2$ を両端で評価する。左端は式\eqref{eq:shift83-width}で抑えられ、
+右端は区間の長さが零になるところなので、追加の可能性は
+\[
+                 S\le\frac{p\delta-r^2+(r+\delta)M/2}{p\delta+r^2}
+\]
+だけである。これは式\eqref{eq:shift83-S}に反する。実際、分母を払うと
+\[
+\begin{split}
+ &(a+\delta+M-1)(p\delta+r^2)-p(p\delta-r^2+(r+\delta)M/2)\\
+ &\quad\ge r^2(2p-r+\delta-1)-p\delta(r-\delta+1)-prM/2>0
+\end{split}
+\]
+である。ここで $r\le p/2,\ \delta\le r/2,\ M<r$ を使った。
+
+式\eqref{eq:shift83-width}で最大値の第二項が第一項より大きければ
+$p(r-\delta)>2r(r+\delta)$ であり、
+$M<r$ から $S<1/2+\delta/(r+\delta)$ となる。
+しかし $p(r-\delta)>2(r+1-\delta)(r+\delta)$ より
+$(a+\delta-1)/p>1/2+\delta/(r+\delta)$ であり、矛盾する。
+第一項が最大ならば式\eqref{eq:shift83-S}と合わせて
+\[
+                   (r-\delta)(a-\delta)<r+\delta
+\]
+となる。$r\ge6$ では左辺は $r^2/4$ 以上、右辺は $3r/2$ 以下である。
+$r=3,4,5$ でも $\delta<r/3+4/9$ と $a\ge r$ から順に矛盾する。
+残りは $r=2,\ \delta=1$ で、$\delta<1/3+(r+1/3)r/(p+r)$
+から $p<5$、すなわち $p=4$ に限る。
+
+\smallskip\noindent\textbf{例外の重み。}
+$p=4,\ a=2,\ b=3$ である。
+$I\ge6R+2S,\ I\ge6S$ と $W<1$ より
+\[
+                 I<9/2,\qquad S>(5I/2-3)/11\ge7/11 .
+\]
+今回は $t_1^2=t_0,\ z_1t_1^3=v_0$ として $H(t^2,zt^3)$ を用いる。
+$t^{jK}$ の項があれば $2j\le C,\ C-j\le I$ である。
+従って $j$ の幅は $I-C/2\le M/2$ である。
+$z=z_1$ での最初の非零係数の次数を $h'K$ とすれば、
+先と同じ消滅位数の議論から $S\le M/2+h'/2$ である。
+一方 $H(T,V)$ は $(V^2-z_1^2 T^3)^{h'K}$ で割れる。
+実際、$T=t^2,\ V=z_1t^3$ はこの既約曲線の径数表示で、
+定義式を $T=t^2,\ V=zt^3$ で引き戻せば $z=z_1$ で単純に消える。
+$T,V$ の重みが $4,6$ なので $12h'\le C\le2I<9$ であり、
+$M<1/2$ と合わせて $S<5/8<7/11$ となる。
+
+\smallskip\noindent\textbf{$p=2$ での二通りの制限。}
+最後に $p=2,\ r=a=1,\ b=3/2$ とする。
+再び $I,R,S,W$ は $K$ で割った値を表す。
+$W/I\ge1/9$ かつ $W<1/2$ より $I<9/2$ である。
+$V$ 指数の合同より、もとの最高部には $V$ 指数が $2K$ 以上の項がある。
+新しい重み $1,2,3$ と上記の $C,H,t_0,v_0$ を使えば
+\[
+               C\ge I+3,\qquad C\ge6R+2S .
+\]
+実際、第一式は $V$ の重みの増加分から従う。
+第二式は $u=0$ への制限の全次数による。
+また $H$ の各単項式 $T^i V^j$ では
+\[
+               2(C-I)K\le 2i+3j\le CK
+\]
+である。これは $u$ の指数が $CK-2i-3j$ となるためである。
+
+$t_1^2=t_0,\ z_1t_1^3=v_0$ とし、$V^2-z_1^2 T^3$ で割り切れる
+最大回数を $hK$ とする。まず $T=t^2,\ V=zt^3$ と置く。
+先の例外の重みと同様、$z=z_1$ での最初の非零係数は $hK$ 次にあり、
+$t$ 指数の幅が $(2I-C)K$ 以下だから
+\[
+                         S\le 2I-C+h/2
+\]
+となる。一方、$H=(V^2-z_1^2T^3)^{hK}H'$ と書くと、$H'$ は
+$T-t_0,V-v_0$ に重み $1,1/2$ を付けた最低重みが
+$(S-h/2)K$ 以上である。実際、$V^2-z_1^2T^3$ の最低重みは $1/2$ で、
+積の最低重みは加法的である。
+
+今度は $H'(t,zt)$ を用いる。$t^{lK}z^{kK}$ の各項で
+\[
+        2(C-I)-6h\le 2l+k\le C-6h,\qquad 0\le k\le l .
+\]
+$z=v_0/t_0$ での最初の非零係数の次数を $h'K$ とすれば、
+これに寄与する各 $l$ で $k$ の幅が $h'$ 以上だから
+\[
+        \frac{2(C-I)-6h+h'}3\le l\le\frac{C-6h-h'}2 .
+\]
+従って先の消滅位数の議論から
+\[
+         S-h/2\le 2I/3-C/6-h-5h'/6+h'/2
+                  \le 2I/3-C/6-h .
+\]
+二つの評価を足せば $12S\le16I-7C$ である。
+$C\ge I+3$ から $12S\le9I-21$ となる。
+また $R>I-2S-1/2$ より $C>6I-10S-3$ だから
+$58S>26I-21$ である。合わせれば $I>23/5$ となり
+$I<9/2$ と矛盾する。これで全ての場合が排除された。
+\end{proof}
+
+\subsection{曲線中心の二次式とその次の初項}
+\label{subsec:line-shift-quadratic}
+\begin{theorem}\label{th:line-shift-quadratic}
+両模型で周囲が $G$ と同型であると仮定し、行列成分の直線次数の最大値を
+全同型で最小に取る。無限遠点が動くなら、その軌跡は母線で、
+定理\ref{th:line-ruling-integral}、命題\ref{prop:line-ruling-shift}の記号で
+\[
+ \lambda\ne0,\qquad q=J=2,\quad j=1,\quad t=1/2,\quad L\le1,\quad 2\mid n .
+\]
+$d,g,A$ を $\lambda$ で割り、$C=c_*,\ D=d_*$ とする。
+\begin{enumerate}
+\item $L=1$ なら $n\ge8$ で、ある二次斉次式 $Q_2$ に対し
+$g_*^2=Q_2(C,D)/D$ である。
+\item $L\le0$ なら定理\ref{th:line-shift-exchange}の $X,u=Z',v=Y'$ に対し
+$X_*^2=\theta D,\ X_*=\eta u_*$（$\theta,\eta\in\C^*$）である。
+$G_1=X-\eta u$ とすると、ある整数 $s\ge2$ と二次斉次式 $Q_2$ に対して
+\[
+       \nu(G_1)=n/(2s),\qquad
+       (G_1)_*^s=Q_2(u_*,v_*)/u_*,\qquad
+       2s\mid n,\qquad n\ge 2s(s+1) .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+定理\ref{th:line-curve}、\ref{th:line-conic-roots}で母線に限られ、
+定理\ref{th:line-ruling-exclusion}で整数型となる。
+定理\ref{th:line-pole-terminal}より非零平行移動が必要であり、
+定理\ref{th:line-shift-large}、\ref{th:line-shift-descent}から共通の結論を得る。
+
+$L=1$ のとき定理\ref{th:line-shift-large}の $W,I,k,K$ を使う。
+$k\le I$ で、等号なら $g$ 指数 $k$ の項は重み $I$ の部分に現れるので
+同定理に反する。従って反復微分より
+\[
+          K/3\le k/6<I/6\le W\le(1/2-1/n)K .
+\]
+これより $n\ge8$ であり、$I<3K$ でもある。
+最高部で $d=1$ とし $c,g$ の多項式と見る。$g$ 指数は二を法として一致するので、
+最低の $g$ 冪を除いて $g^2$ の多項式となる。その次数は $2K$ 未満だから
+重複度 $K$ の根 $g_*^2/D$ は $C/D$ の有理函数である。
+既約分母の $K$ 乗は最高係数を割るが、その $c$ 次数は $I-k<K$ である。
+既約分子の $K$ 乗は最低係数を割り、その次数は $I$ 以下である。
+これで第一の主張が従う。
+
+\smallskip\noindent\textbf{二つの極を保つ重み。}
+$L\le0$ とする。$X_*,u_*$ の表示は定理\ref{th:line-shift-exchange}と
+$u_*=X_*^3/D$ による。$n_0=n/2$ とすると
+$\nu(u)=\nu(v)=\nu(X)=n_0$ で $u_*,v_*$ は独立である。
+$u,v$ を固定する $G_1$ 微分の増分は $-1$ 以下なので
+$b=\nu(G_1)/n_0$ は $0<b<1$ を満たす。既約分母を $s$ とする。
+定理\ref{th:line-shift-two-exchanges}と同じく
+\[
+ N=u^R X^S f\in (u,\Phi(X,v))^R\cap(X,u-E(v))^S
+\]
+と取る。$u,v,G_1$ の重み $1,1,1$ と $1,1,b$ での $N$ の最高重みを
+$I_0,I$、それぞれから $R+S$ を引いた値を $W_0,W$ とする。
+$u=0$ への制限で $I_0\ge3R+S$ であり、
+$X=0$ への制限で $v$ 次数を見れば $I_0\ge I\ge2S$ となる。
+ここでも極の位数が零なら対応する評価は自明なものだけを使う。
+特に $W_0\ge2R$ で、$R=0$ でも $W_0>0$ である。
+
+重み $I_0$ の部分の $G_1$ の最低指数を $K_0$ とする。
+この部分は $(X,v^2)^S$ に属し、$G_1^{K_0}$ で割っても同じである。
+実際、最初の主張は $X$ の各係数の整除性から従い、後者は
+$X,v,u$ に重み $1,1/2,0$ を付けたとき $G_1$ の最低重みが零だからである。
+従って $I_0\ge K_0+S$ である。ゆえに
+\[
+          W_0\ge\max(2R,K_0-R)\ge 2K_0/3,\qquad
+          W\ge W_0-(1-b)K_0\ge bK_0-R .
+\]
+$W\ge0$ であり、$W=0$ なら $b\le1/3$ である。
+$W>0$ なら重み $I$ の部分で $G_1$ の最高指数を $k$、
+根 $(G_1)_*$ の重複度を $K$ として
+\[
+          W\le(b-1/n_0)K,\quad k\ge sK,\quad W_0\ge W+(1-b)k .
+\]
+定理\ref{th:line-pole-next}の二段の比較と同じく
+$2/3\le W_0/K_0<1-b+b/s$ を得る。従って $b\le1/2$ である。
+実際 $s=2$ なら明らかで、$s\ge3$ なら $b<1/2$ となる。
+
+今度は $u,X,v$ に重み $2/3,2/3,1$ を付けて最高重みを $A'$ とする。
+$u=0$ で $\Phi^R$ を除いた商は全次数 $S$ 以上なので $A'\ge2R+2S/3$
+である（$R=0$ では $A'\ge2S$ を使う）。最高部は
+\[
+             (u,X^3-p_2 v^2)^R\cap (X,v^2)^S
+\]
+に属する。ここで $p_2$ は $P$ の最高係数で、第一のイデアルについては
+$u$ の各係数を、第二については $X$ の各係数を見ればよい。
+この最高部で $u$ の最低指数を $i$ とし、$u^i$ の係数の $v$ 次数を $l$ とする。
+第一のイデアルから $l\ge2(R-i)$ が従う。
+$v^l$ の係数は $u,X$ の次数 $D'=3(A'-l)/2$ の非零斉次式で、
+$u^i X^{\max(0,S-\lfloor l/2\rfloor)}$ で割れる。
+従って $G_1=X-\eta u$ で割れる回数は $D'-i-S+l/2$ 以下である。
+この取り替えは重み $A'$ を保つから、$G_1$ の最低冪を取れば
+\[
+ \begin{split}
+ I&\ge l+bD'+(1-b)(i+S-l/2)\\
+  &\ge S+3bR+(1/2-b)l+(1-b)i\ \ge\ S+(1+b)R .
+ \end{split}
+\]
+以上で $W\ge bR$ となり、$I\ge2S,\ I>0$ と合わせて $W>0$ が従う。
+
+\smallskip\noindent\textbf{初項の方程式。}
+二段の比較より $k\le K_0$ である。従って
+\[
+        R<K,\qquad bsK\le bk\le W+R<(1+b)K,\qquad
+        I\le2(W+R)<3K .
+\]
+$bs$ は正整数なので $b=1/s$ である。また
+$K\le W+R\le(1+1/b)W$ と微分の上界より
+$1/n_0\le b-b/(1+b)=1/(s(s+1))$ を得る。
+
+重み $I$ の部分で $u=1$ とし、最低の $G_1$ 冪を除く。
+$k<2sK$ なので第一の場合と同様に $(G_1)_*^s/u_*$ は
+$v_*/u_*$ の有理函数で、分子の次数は高々二である。
+この最高部は $(u,v^2)^S$ に属する。実際、$u$ を $X$ に替えると
+$u=(X-G_1)/\eta$ の最高部は $X/\eta$ で、
+$X$ の係数ごとの第二の整除条件で使う $-G_1/\eta-E(v)$ の最高部は
+$-p_2v^2$ である。従って $G_1^k$ を含む項の $v$ 指数 $l'$ は
+\[
+              K+l'/2\le bk+l'/2\le I-S=W+R<(1+b)K
+\]
+を満たし、$l'<K$ である。既約分母の $K$ 乗がこの係数を割るので
+分母は定数となる。斉次化すれば結論を得る。
+\end{proof}

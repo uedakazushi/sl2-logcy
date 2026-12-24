@@ -259,3 +259,86 @@ $(dT(d))^{-1}dc\wedge dd\wedge dg$ である。対数微分の基底で
 その次数は一であり、三初項が従属なので分子の次数は $2n+\nu(g)$ より
 真に小さい。従って $1<\nu(g)-(m-1)n$ である。
 \end{proof}
+
+\begin{theorem}\label{th:line-pole-terminal}
+定理\ref{th:line-ruling-integral}で最小値を与える $\lambda$ に零は含まれない。
+\end{theorem}
+\begin{proof}
+零が最小値を与えるとする。定理\ref{th:line-ruling-pole}の第二、第三の場合は
+定理\ref{th:line-pole-next}、\ref{th:line-ruling-odd}で既に除かれている。
+第一の場合に定理\ref{th:line-pole-next}の記号を使い、最後の一段で
+\[
+        m=h+1\ge3,\quad g=g_m,\quad z=z_m,\quad t=m-1+z
+\]
+と置く。$0<z<1$ で、その既約分母 $s$ は $m$ 以上である。
+各 $B_i$ の最高部は $\alpha_i c^{L_i}$ であり、
+$L_i=i-1+z_{i-1},\ \alpha_i\ne0$ である。$z_{m-2}=2,\ z_{m-1}=1$ かつ
+ここまでは正整数の狭義減少列だから $L_i\ge m,\ L_{m-1}=L_m=m$ である。
+さらに $j>z_1\ge m-1$ より $L_1=j+1>m$ である。そこで
+\[
+       r=\max\{i\le m:L_i>m\},\qquad k=m-r
+\]
+と取る。$1\le r\le m-2$ である。
+
+$H=f$ を $c,d^{\pm1},g$ で表し、重み $1,1,t$ と $1,0,m$ による
+最高重みをそれぞれ $W,I$ とする。$I=0$ なら $H$ は $d$ のみの
+Laurent 多項式であり、$d=0$ でも正則だから多項式である。
+$\nu(H)=0$ に反するので $I>0$ である。$W>0$ なら
+定理\ref{th:line-pole-next}の反復微分と指数の合同より、最高部の根の
+重複度 $K$ に対して $W<zK,\ sK\le\deg_g H\le I/m$ を得る。
+従って $W=0$ も含め
+\begin{equation}\label{eq:line-terminal-upper}
+       W<\frac{zI}{sm}<\frac{I}{(s-1)m(m+1)} .
+\end{equation}
+
+\smallskip\noindent\textbf{補正項の次数が最後に $m$ を超える段。}
+$g$ を $g_{m-1}$ または $x=g_r$ に替えても、それらに重み $m$ を
+付ければ $I$ は変わらない。実際
+\[
+              g=d^k x-\sum_{i=r+1}^{m}d^{m-i} B_i
+\]
+はこの重みの最高部でも $d$ を逆にして可逆である。
+まず $g_{m-1}$ の表示を使う。$R=R_{m-1}>0$ なら $d^{-R}$ の係数は
+$Z=g_{m-1}+A_{m-1}(c,0)$ として、前と同様に
+$v+(m-1)b\ge R,\ b\ge R/m$ を満たす $c^v Z^b$ の和である。
+その最高部で $Z=g_{m-1}+\alpha_{m-1}c^m$ と代入しても零にならない。
+従って $I\ge(m+1)R/m$ であり、$R=0$ の場合も含め、極の比較から
+\[
+                  R_{r-1}\le rR/m\le rI/(m+1)
+\]
+となる。
+
+次に $x$ の表示で重み $I$ の項 $c^v d^{-l}x^a$ を取る。
+$[d^{-l}]H$ は $(x+B_r(c,0))^{\max(0,l-R_{r-1})}$ で割れ、
+$L_r>m$ だからこの因子の最高部は $c$ の冪の定数倍である。
+従って $v\ge L_r(l-R_{r-1})$ であり、$v+ma=I$ と合わせて
+\[
+                  l+(k-1)a\le R_{r-1}+(k-1)I/m
+\]
+を得る。
+
+\smallskip\noindent\textbf{二つの重みの比較。}
+重み $I$ の部分に $c=1$ を代入したものを $F(d,g)$ とする。
+斉次性により各項の $c$ 指数は復元できるので $F\ne0$ である。
+$x$ の表示での $d,x$ の重み $1,1-k$ による最低重みは
+$-R_{r-1}-(k-1)I/m$ 以上である。これは $d,g+\alpha_m$ の重み $1,1$ による
+最低重みに等しい。実際、最高部を取って $c=1$ とした関係は
+\[
+          (g+\alpha_m)/d=d^{k-1}x-\alpha_{m-1}
+                      -\sum_{i=r+1}^{m-2}\alpha_i d^{m-i-1}
+\]
+で、重み零の部分で可逆な平行移動となる。
+
+$F=(g+\alpha_m)^\ell F_1,\ F_1(d,-\alpha_m)\ne0$ と書く。
+従って $F_1(d,-\alpha_m)$ の $d$ の最低指数は
+$-R_{r-1}-(k-1)I/m-\ell$ 以上である。一方、$d,g$ の重み $1,z-1$ での
+最高重みは $F$ と $F_1$ で等しい。$\deg_g F_1\le I/m-\ell$ なので、
+この特殊化で残る項を一つ使い、もとの $c$ 指数を戻すと
+\[
+ \begin{split}
+ W&\ge I-R_{r-1}-(k-1)I/m-\ell-(1-z)(I/m-\ell)\\
+  &= rI/m-R_{r-1}+z(I/m-\ell)\ \ge\ \frac{rI}{m(m+1)} .
+ \end{split}
+\]
+これは式\eqref{eq:line-terminal-upper}に反する。
+\end{proof}
