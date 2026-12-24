@@ -2352,6 +2352,53 @@ def check_line_poles():
                 top = sum(t for t in terms if weight(t) == w)
                 correction = la*U**3*r/L if h == F(3, 2) and lead == r**3/L else 0
                 assert (top-L**4*(lead+correction)).expand() == 0
+    # The two branches at auxiliary weight (3,4,1) on (c,d,U).
+    for s in range(1, 161):
+        for j in range(s, 2*s):
+            assert s*(3*s-j) >= 2*j
+    for I in range(1, 110):
+        for q in range(I//3+1):
+            for h in range((I-3*q)//2+1):
+                jmax = min(3*h-2*q, I-3*q-2*h)
+                if jmax < 0:
+                    continue
+                assert 5*(jmax+h) <= 4*I-14*q and 2*h <= I-3*q
+            assert 40*q + 2*(4*I-14*q) + 5*(I-3*q) <= 13*I
+    for r0 in range(2, 96):
+        for q in [2*r0-1, 2*r0, 2*r0*r0+2*r0, 2*r0*r0+2*r0+1]:
+            C = F(r0, q) + F(r0, q+2*r0)
+            assert C < 1 and C <= F(2*r0, q+1) and C*(q+r0) >= 2*r0
+            if q >= 2*r0*r0+2*r0:
+                eps = F(2*r0**2, q*q-2*r0**2)
+                assert eps*q < 1
+                assert (2+eps)*(q-1-r0) < 2*(q-r0)
+    for q in range(2, 257):
+        C = F(1, q) + F(1, q+2)
+        eps = F(2, q*q-2)
+        assert q+1-(q+1)*C == q-1-F(2, q*(q+2))
+        assert eps*(q-1) <= 1
+        if q >= 3:
+            assert 1-C >= F(2*q-1, 2*q+5)
+        assert 1-C == 1-F(2, 1)/(q+1-F(1, q+1))
+        assert (2+eps)*(q-1-F(1, q+1)) == 2*(q-1)
+    print("conic: bounds at the two thresholds OK")
+    # The pole before the substitution cannot be counted twice.
+    y, c0, g0 = sy.symbols("y c0 g0")
+    for j in range(1, 8):
+        z0 = g0+c0**(j+1)
+        a0 = (1+c0**(j+2))/y+c0*z0/y**2
+        assert a0.expand().coeff(y, -1) == 1+c0**(j+2)
+        for M in range(1, 4):
+            h0 = (a0**M*(z0/y)**2).expand()
+            for r1 in range(1, 2*M+3):
+                assert sy.cancel(h0.coeff(y, -r1)/z0**max(0, r1-M)).is_polynomial(g0, c0)
+    for J in range(2, 96):
+        q = J*J+J
+        for t in range(1, J):
+            assert F(J*t, t*(q+1)-J) < F(1, J)
+            assert F(J*t+1, J-1) <= t+(1 if t<J-1 else 2)
+    print("ruling: initial pole, corrected divisibility and shift threshold OK")
+    print("ruling: two branches, Laurent width and rational slopes OK")
     print("two poles, exchanges, square-root bounds and four lifts: OK")
 
 

@@ -1,0 +1,126 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{平方根の二つの枝による母線の冪型の排除}
+\begin{theorem}\label{th:line-ruling-exclusion}
+両模型で周囲が $G$ と同型であると仮定し、行列成分の直線次数の最大値を
+全ての同型について最小に取る。このとき無限遠点の軌跡が母線ならば、
+命題\ref{prop:line-ruling-second}の第一の場合で
+$U_*=\alpha c_*^{j+1}/(d_0)_*$ に限る。
+\end{theorem}
+\begin{proof}
+定理\ref{th:line-ruling-integral}より第二の場合を排除すればよい。
+この場合には系\ref{cor:line-ruling-pinch}、
+定理\ref{th:line-ruling-third}により
+\[
+ ad=c^3+\lambda cU+\mu c+\eta U+\xi,\qquad
+ V=dU^2-c^2,\qquad V_*=\alpha L_*^3,\qquad L=c/U,\quad\alpha\ne0
+\]
+とできる。$L_*,U_*$ は独立でともに直線次数 $e$、$d_*=L_*^2$ である。
+$H=f$ とし、$a,d,c,U$ の重み $4,2,2,1$ による最高重みを $W_0$、
+補助重み $5,4,3,1$ による最高重みを $I$ とする。
+いずれの重みについても $a$ を消去して $c,d^{\pm1},U$ の多項式で計算でき、
+最高部は $c,d,U,c^3/d$ の多項式となる。実際、$ad$ を含む項を全て除いた
+標準形の各単項式は $a=c^3/d$ の代入で相異なる単項式に移る。
+特に $I\ge W_0>0$ である。
+
+\smallskip\noindent\textbf{平方根を取った展開。}
+直線の無限遠での Laurent 級数体で $D^2=d,\ D_*=L_*$ となる枝を取る。
+次の函数を使う。
+\[
+ X=\frac{D}{U^2},\qquad s=\frac{c}{DU},\qquad
+ T=\frac{V}{D^3}=\frac{1-s^2}{X},\qquad R=D^2(T-\alpha).
+\]
+従って $\nu(X)=-e,\ s_*=1,\ T_*=\alpha$ であり、
+$\tau=\nu(R)/e<2$ である。$D,U$ を固定した $R$ 微分の直線次数の増分は
+$-1$ 以下である。実際、
+\[
+       \Omega\doteq d^{-1}\,dc\wedge dd\wedge dU
+             \doteq c^{-1}\,dD\wedge dU\wedge dR
+\]
+で、$dD\wedge dU$ の係数の次数は対数微分の基底で $2e$ 以下である。
+この評価は $D$ を添加しても成立する。$2D\,dD=dd$ であり、
+Laurent 級数に対する底の二変数および直線の変数の対数微分は
+次数を増やさないからである。
+
+$H$ の補助重み $i$ の部分を $U^i F_i(s,X)$ と表す。
+実際、$c^j d^l U^p$ には $i=3j+4l+p$、
+$F_i$ の単項式 $s^jX^k$、$k=j+2l$ が対応する。
+$s=\sqrt{1-XT}$ を定数項一で展開し、
+$T=\alpha+R/D^2$ として $D,U,R$ の重み $1,1,h$ による
+$H$ の最高重みを $W_h$ と書く（$1\le h<2$）。
+この展開では
+\[
+ U^i X^a(T-\alpha)^b
+     =U^{i-2a}D^{a-2b}R^b,\qquad
+ \mathrm{wt}=i-a-(2-h)b .
+\]
+$a$ は下に有界であり、各 $a$ に対して $b$ は有限個しかない。
+また右辺の指数から $i,a,b$ が復元できるので、異なる $i$ の間に相殺はない。
+展開前の単項式に対して $a=k+n,\ 0\le b\le n$（$n\ge0$）だから
+\[
+      i-a+b\le i-k=2j+2l+p\le W_0 .
+\]
+従って最高部を $H_h'$ とすれば
+\begin{equation}\label{eq:line-ruling-wall}
+           W_h+(3-h)\deg_R H_h'\le W_0 .
+\end{equation}
+
+\smallskip\noindent\textbf{二点での消え方による下界。}
+$F=F_I$ と書く。補助重みの最高部が $c,d,U,c^3/d$ の多項式であることから
+$F$ は各単項式 $s^j X^k$ が
+\[
+          j,k\ge0,\qquad j\le3k,\qquad j+2k\le I,\qquad
+          j\equiv k\pmod 2
+\]
+を満たす多項式である。実際 $j+3l\ge0$ であり、$k=j+2l$ である。
+$F(\sqrt{1-XT},X)$ の $(X,T)=(0,\alpha)$ での消え方の位数を $v$ とすれば、
+上の展開から $W_h\ge W_1\ge I-v$ である。
+
+ここで $Q=1-s^2-\alpha Xs$ とし、$F=Q^q B$ と $Q$ を全て取り出す。
+$Q$ は $X$ に関して原始な一次式なので既約である。
+置換後の $Q=X(T-\alpha s)$ の位数はちょうど二である。
+従って $B$ を
+\[
+              X=(1-s^2)/(\alpha s)
+\]
+に制限すると非零の Laurent 多項式で、$s=1$ で少なくとも $v-2q$ 位で消える。
+実際、この曲線では $T=\alpha s$ となる。
+また $F$ も $Q$ も $(s,X)\mapsto(-s,-X)$ で不変なので、
+$s=-1$ でも同じ位数で消える。
+
+積について各線形形式の最大値は加法的なので、$B$ の各単項式について
+\[
+          j-3k\le-2q,\qquad j+2k\le I-3q .
+\]
+従って制限後の $s$ の指数の上端は
+$\max(j+k)\le(4I-14q)/5$、下端は
+$\min(j-k)\ge-(I-3q)/2$ である。
+二点での零の位数の和は指数の幅以下だから
+\[
+  2(v-2q)\le\frac{4I-14q}{5}+\frac{I-3q}{2},
+  \qquad v\le\frac{13I-3q}{20}.
+\]
+よって $W_h\ge7I/20>W_0/3$ となる。
+
+\smallskip\noindent\textbf{微分による上界。}
+$h=\max(1,\tau)$ とする。$D_*,U_*$ を代入した $H_h'$ の
+$R$ に関する根の重複度を $K$ とする。根は $h>\tau$ なら零、
+$h=\tau$ なら $R_*$ である。実際 $W_h>0$ で $\nu(H)=0$ だから消え、
+$D_*,U_*$ は独立である。
+先の $R$ 微分を $K$ 回施すと
+\[
+             W_h\le(h-1/e)K<hK
+\]
+となる。実際、展開の微分は項別にでき、重み $W_h-hK$ の部分が
+実際の初項の代入で消えない。$h>\tau$ のときもこの部分の
+$R$ に関する定数項が非零となる。
+
+$h$ の既約分母を $b_0$ とする。$b_0>1$ なら根が非零で、
+$H_h'$ の $R$ の指数は法 $b_0$ で一致するから、
+常に $b_0 K\le\deg_R H_h'$ である。
+$h=1$ または $b_0\ge2,\ h\le2-1/b_0$ なので
+$b_0(3-h)\ge2h$ となる。従って式\eqref{eq:line-ruling-wall}より
+\[
+             W_0\ge W_h+(3-h)b_0K>3W_h
+\]
+となり、下界に矛盾する。
+\end{proof}
