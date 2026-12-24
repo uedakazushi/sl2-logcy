@@ -1,0 +1,149 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{最高次の曲線の接触と標準次数の厳密な下界}
+\begin{lemma}\label{lem:equal-diagonal}
+命題\ref{prop:equal-row-four}の仮定と規格化を用い、$k=2m-1$ とする。
+$f$ の標準最高次部を階数一の行列
+$\left(\begin{smallmatrix}1&y\\ z&yz\end{smallmatrix}\right)$ に制限したものを
+$F(y,z)$ とする。このとき
+\[
+     Z_*(y)=y+\alpha y^3+O(y^4),\qquad \deg Z_*<k,\qquad \alpha\ne0
+\]
+を満たす多項式があり、独立変数 $t$ に対し
+\[
+      F(y,Z_*(y)+y^k t)
+          =y^{kL+L+1}\big(P(t)+O(y)\big),\qquad \deg P=L .
+\]
+\end{lemma}
+\begin{proof}
+標準次数の最小性から $F$ は零でない。実際、最高次部が階数一の行列上で消えれば、
+行列式の倍数なので次数を下げられる。
+$a=\sigma^{-m},\ y=\sigma\eta$ とし、$d_0=ayz+a^{-1}$ を使うと
+\[
+             \sigma^{2Lm}f=F(y,z)+\sum_{h>0}\sigma^{mh}F_h(y,z)
+\]
+は多項式である。命題\ref{prop:equal-row}の展開を
+$z=\sum_{i<k}\sigma^i\psi_i(\eta)+\sigma^k\zeta$ とする。
+$\psi_i$ は Laurent 多項式で、最大指数は $i$ 以下であることを確認する。
+$i\le m-1$ では同命題による。$m-1<i<k$ として帰納的に
+$z=\sum_{h<i}\sigma^h\psi_h+\sigma^i v$ を代入する。
+同命題の証明で $m-1$ の段階からは $v$ 次数 $L$ が保たれるから、
+$\sigma^{2Lm}f$ の最低次は $L(i+1)+1$、その係数は
+$C\eta^{L+1}(v-\psi_i)^L$、$C\in\C^*$ である。
+一方、帰納法により $\sigma^a v^b$ の係数の $\eta$ の最大指数は $a-ib$ 以下である。
+$b=L-1$ とすれば $\psi_i$ の最大指数は $i$ 以下となる。
+
+$Z_*(y)=\sum_{i<k}([\eta^i]\psi_i)y^i$ とすれば最初の三項は
+命題\ref{prop:equal-row-four}による。最後の段階で $\zeta=\eta^k t$ と置く。
+$\sigma^a$ の係数から $\eta^a$ の項を取る操作は最大指数の評価から積と両立し、
+$h>0$ の項を全て消す。従って得られる係数は
+$F(y,Z_*(y)+y^k t)$ の $y^a$ の係数である。
+$f$ の位数は一だから $a<2Lm+1$ では零である。
+$a=2Lm+1$ では $\zeta$ 次数は $L$ で、最高項は $C\eta^{L+1}\zeta^L$ だから
+$\eta^{L+1+kL}t^L$ の係数は消えない。$2Lm+1=kL+L+1$ より結論を得る。
+\end{proof}
+
+\begin{proposition}\label{prop:equal-contact}
+$B_p\simeq G,\ D=2L$ ならば $L\ge 2m-4$ である。
+\end{proposition}
+\begin{proof}
+前補題の $F$ を双次数 $(2L,2L)$ に斉次化し、
+$\mathbb P^1\times\mathbb P^1$ 上の因子とみなす。
+グラフ $z=Z_*(y)$ に沿って、原点から順に $k$ 回点を吹き上げる。
+各既約成分 $C$ の双次数を $(a,b)$ とし、各点での固有変換の重複度を
+$e_1(C),\ldots,e_k(C)$ とする。最後のチャート $z=Z_*(y)+y^kt$ で、
+$C$ の方程式の $y$ の最低次係数の $t$ 次数を $s(C)$ とする。
+このとき
+\[
+    e_1(C)\ge\cdots\ge e_k(C)\ge s(C),\qquad
+    \sum_C n_C s(C)=L,\qquad
+    \sum_C n_C\sum_i e_i(C)=kL+L+1 ,
+\]
+ここで $n_C$ は $F$ での重複度である。実際、各回で $y^{e_i(C)}$ を除いて
+固有変換を得る。例外曲線への制限はその点の接錐の式で次数は高々 $e_i(C)$ だから、
+次の点の重複度もそれ以下である。和の等式は補題\ref{lem:equal-diagonal}に従う。
+
+\smallskip\noindent\textbf{次数の小さい成分。}
+$a+b<4s(C)$ を満たす成分があることを示す。
+なければ全ての成分で $a+b=4s$、$s=s(C)>0$ となる。
+点の吹き上げで算術種数が $e_i(C)(e_i(C)-1)/2$ ずつ減り、
+最後の固有変換も整だから
+\[
+    (2s-1)^2\ge (a-1)(b-1)
+       \ge\sum_i\binom{e_i(C)}2\ge k\binom{s}2 .
+\]
+最初の不等式は $a+b=4s$ による。$m\ge5$ なので $k\ge9$ であり、
+$s\ge3$ は不可能で、$s=2$ でも全て等号でなければならない。
+ところが重複度の総和は $kL$ を越えるので、いずれかの成分で $e_1(C)>s$ である。
+この成分は $s=1$、算術種数が正なので双次数 $(2,2)$ である。
+別の成分 $C'$ があれば
+\[
+      8s(C')=C\cdot C'\ge\sum_i e_i(C)e_i(C')\ge k s(C')
+\]
+に反する。従って $F$ は $C$ の $L$ 倍だが、重複度の総和 $kL+L+1$ は
+$L$ の倍数でなく、これも不可能である。
+
+そこで $a+b<4s$ の成分 $C$ を取る。同じ種数評価では最初の不等式が厳密なので
+$s=1$、$a+b\le3$ となる。両方の母線はグラフとの接触が高々一なので除かれる。
+双次数 $(1,1)$ の既約曲線は一次分数変換のグラフであり、原点を通り一次係数が一、
+二次係数が零なら $z=y$ である。これは $\alpha\ne0$ に反する。
+従って成分の双次数は $(1,2)$ または $(2,1)$ である。
+どちらも滑らかで全ての $e_i(C)$ は一である。
+
+\smallskip\noindent\textbf{残りとの交点数。}
+二因子を交換して $(a,b)=(1,2)$ とし、$F=rC+T$ とする。
+$j=L-r\ge0$ とすれば $T$ の双次数は $(L+j,2j)$ である。
+$j=0$ なら $T$ は一方の母線の和であり、グラフに沿った重複度の総和は
+$L$ 以下となる。しかし必要な総和は $L+1$ である。よって $j\ge1$ で、
+\[
+          2L+4j=C\cdot T\ge \sum_i e_i(T)=kj+L+1 .
+\]
+従って $L\ge(k-4)j+1\ge k-3=2m-4$ を得る。
+\end{proof}
+
+\begin{theorem}\label{th:strict-twice-row}
+$L=M-1\ge3$ とする。$B_p\simeq G$ なら、どの同型でも例外面の素方程式の標準次数は
+\[
+                          D\ge2L+1=2M-1
+\]
+である。
+\end{theorem}
+\begin{proof}
+定理\ref{th:twice-row}より $D=2L$ だけを除けばよい。
+前命題と系\ref{cor:equal-row-large-pole}より $L=2m-4$ である。
+ここで最後の例外曲線上でさらに一つの交点が必要となることを示す。
+
+補題\ref{lem:equal-diagonal}の $P(t)$ は一次式の $L$ 乗の定数倍である。
+実際、$H=(f/\sigma)\bmod\sigma$ と置けば命題\ref{prop:equal-row}より
+\[
+ Y=c_0\eta^m,\qquad
+ H=c_1\eta Q,\qquad Q=Y^L\big(p(Z/Y)-Y\big),\qquad c_0c_1\ne0 .
+\]
+第二式は $H^m=(af^m)|_S$ から従う。
+命題\ref{prop:equal-row-four}の規格化はこれらの式を保つ。
+実際、対角行列では定数倍が変わるだけであり、列操作では
+$a$ に $1-\lambda y$ を掛けるので $\eta$ と $f/\sigma$ の剰余は変わらない。
+体積形式の留数は $d\eta\wedge d\zeta$ と $d\log Y\wedge dZ$ の
+それぞれ非零定数倍である。前者は行列上で $a\,da\wedge dy\wedge dz$ に
+$a=\sigma^{-m},\ y=\sigma\eta$ と $z$ の展開を代入し $k=2m-1$ を使えばよい。
+従って
+\[
+                   Z=c_2\eta\zeta+B(\eta),\qquad c_2\ne0
+\]
+である。$\zeta=\eta^k t$ とすると $Z=c_2\eta^{2m}t+B(\eta)$ であり、
+$B$ の無限遠での極は高々 $2m$ 位である。
+これより大きければ $Q$ の $Z^L$ の項が単独で最高位になり、
+$H$ の極は補題\ref{lem:equal-diagonal}の証明で得た上界 $2Lm+1$ を越える。
+ここで $Y^{L+1}$ の極は $m(L+1)<2Lm$ である。
+従って $H$ の $\eta^{2Lm+1}$ の係数は
+$(c_2t+[\eta^{2m}]B)^L$ の非零定数倍であり、これが所望の $P$ である。
+
+前命題の $F=rC+T$ に戻ると $s(C)=1$、残りの $t$ 次数は $j\ge1$ である。
+最後の例外曲線のアフィン座標 $t$ で両者の固有変換が切り出す多項式の積は、
+重複度 $r$ を入れて $P$ に等しい。従って両者はその唯一の根で交わる。
+この交点を加えれば
+\[
+                  2L+4j\ge kj+L+2,\qquad L\ge k-2=2m-3
+\]
+となり、矛盾する。
+\end{proof}
+

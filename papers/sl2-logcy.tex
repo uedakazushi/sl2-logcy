@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.56（研究草稿）}
+\date{2026年12月24日\quad v0.57（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -297,10 +297,11 @@ Ike \cite[(4.41)--(4.51)]{IkeClean} の清浄交叉の計算を用いる。
 どの同型でも標準次数は $2(M-1)$ 以上となる（定理\ref{th:twice-row}）。
 等号の場合には無限遠の中心は一点であり、展開で最初に分母が現れる位置と、
 修正前の曲面に残る初項が決まる（命題\ref{prop:equal-row}）。
-例外面の各直線上で行と列の終結式を比較すると、等号には $p$ の重根が必要となり、
-最大の極は $\max\{5,\lceil(M-1)/2\rceil+2\}$ 位以上である
-（命題\ref{prop:equal-row-squarefree}、系\ref{cor:equal-row-large-pole}、命題\ref{prop:equal-row-four}）。
-二つの行比の一次の項をそろえ二次の項を消すと、差は必ず三次から始まる。
+実際には等号も起こらず、標準次数は $2M-1$ 以上である
+（定理\ref{th:strict-twice-row}）。証明の一方では、例外面上で行と列の終結式を比較して
+最大の極の位数 $m$ と $L=M-1$ に対し $L\le 2m-4$ を得る。
+他方、行比の三次の項を決め、最高次の曲線を $2m-1$ 個の無限近点で調べる。
+種数と交点数から逆の不等式が従い、体積形式の留数からさらに一つの交点が必要になる。
 
 方程式の次数によらない制約として、両模型で
 一行を固定する加法群の軌道上一次以下の非定数函数は全て修正前の面で極を持つ
@@ -626,6 +627,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/cubic-centers}
 \input{sections/cubic-orbit}
 \input{sections/equal-cubic}
+\input{sections/equal-contact}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

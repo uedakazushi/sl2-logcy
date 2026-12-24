@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.56).
+"""Checks for the recognition section (sections 42 and 48, v0.57).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -895,7 +895,43 @@ def check_cubic_evaluation():
     print("cubic evaluation: weighted bounds and all dimension deficits")
 
 
+def check_equal_contact():
+    from math import comb
+    from sympy import symbols, Poly, expand
+    # Laurent support of the four matrix entries in the two substitutions.
+    for m in range(4, 101):
+        for j in range(3, m):
+            chart_a = [(m,0,0),(m-1,1,0),(m-j,0,1),(m-2,2,0),
+                       (m-j-1,1,1),(-m,0,0)]
+            chart_d = [(m-1,1,0),(m-2,2,0),(m-j,0,1),
+                       (m,0,0),(m-j+1,-1,1),(2-m,-2,0)]
+            assert all(i+r+j*s <= m for i,r,s in chart_a)
+            assert all((m-2)*r <= 2*i for i,r,s in chart_d)
+    for s in range(1, 101):
+        for a in range(4*s+1):
+            for b in range(4*s-a+1):
+                if (a-1)*(b-1) >= 9*comb(s,2):
+                    assert s == 1 or (s,a,b) == (2,4,4)
+    t, c, z = symbols('t c z')
+    for m in range(5, 51):
+        k = 2*m-1
+        L = k-3
+        assert k*L+L+1 == 2*m*L+1
+        for j in range(1,L+1):
+            assert 2*L+4*j < k*j+L+2
+        for r in range(1,L+1):
+            assert (m-2)*r > (m-1)*(r-2)
+        if m <= 9:
+            # The top coefficient after Z = c*eta^(2m)*t + ... .
+            eta = symbols('eta')
+            Z = (c*t+z)*eta**(2*m) + eta**m
+            Q = Z**L + Z**(L-1)*eta**m - eta**(m*(L+1))
+            assert expand(Poly(eta*Q,eta).nth(2*m*L+1)-(c*t+z)**L) == 0
+    print("equal contact: two charts, genus, intersections and leading powers")
+
+
 if __name__ == "__main__":
+    check_equal_contact()
     check_weighted_cubic()
     check_strict_double()
     check_cubic_evaluation()
