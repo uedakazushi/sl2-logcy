@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月24日\quad v0.63（研究草稿）}
+\date{2026年12月24日\quad v0.64（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -368,9 +368,14 @@ $4\le m\le\min(8,L+2)$ に限られる（定理\ref{th:odd-final-poles}）。
 残る場合には、最高次曲線の双次数 $(2,1)$ または $(1,2)$ の成分を使って
 別の二変数で近似を行う。補助重みの比較でこの場合も排除でき、
 結局 $B_p$ での下界は $D\ge 2M$ となる（定理\ref{th:twice-length}）。
-さらに $D=2M$ でも、$m\ge5,\ h=1$ の一円板で同じ係数の正則性と
-射影の形が保たれれば、接触が途中で止まる一次分数変換を調べて矛盾を得る
-（定理\ref{th:even-diagonal}）。この次数でこれらの仮定が自動的に成り立つかは未解決である。
+さらに $D=2M$ では、先行する定数項のない共変な一円板に対し、
+一般軌道上の次数は $N=L$ に限られる（命題\ref{prop:even-N}）。
+最初に分母が現れる係数を使って独立変数を交換すると、最高係数が多項式になる
+（補題\ref{lem:even-interchange}、命題\ref{prop:even-base}）。
+これにより定理\ref{th:even-diagonal}の係数と射影の仮定を取り除き、
+$h=1$ なら $D\ge2M+1$ を得る（定理\ref{th:even-no-one}）。
+$h\le\nu(z)$ で $D=2M$ の場合も、射影は正の向きに限られ、
+切断の種数から $(m,h)$ は九通りとなる（系\ref{cor:even-disc-table}）。
 
 $Y_h$ では任意の標準次数 $D$ に対し、行列の一成分を固定した平面で
 例外面の方程式の等位曲線の種数を調べる。修正前の二次錐とその重み付き極限への
@@ -701,6 +706,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/odd-tangent}
 \input{sections/odd-simple}
 \input{sections/odd-exact}
+\input{sections/even-disc}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

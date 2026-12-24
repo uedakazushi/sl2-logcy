@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-24 / v0.63　研究草稿
+2026-12-24 / v0.64　研究草稿
 
 [研究方針](00_research_plan.md)から再開する。[主原稿](papers/sl2-logcy.tex)と[研究ノート](01_research_notes.md)をこのリポジトリの main で管理する。
 
@@ -49,7 +49,7 @@
 - [補題48.191・定理48.192](papers/sections/contact-bound.tex)で、共変な一円板の展開から最高次の曲線への接触が移らない場合に、最後の最高係数の無限遠での零を評価。$h=1,\ m\ge5$ で接触が移れば、$D$ によらず接触の大きな成分が一意に決まり、双次数の和は三以下。$D\le2L+1$ なら母線は除かれる。
 - $B_p$ の $D=2L+1$ では、[定理48.200](papers/sections/odd-exclusion.tex)で二円板を、[定理48.229](papers/sections/odd-projection.tex)で先行する非零の定数項を排除。[定理48.221](papers/sections/odd-leading.tex)の最高係数と[系48.223](papers/sections/short-polar.tex)による $h>1$ の四候補を、[切断の種数と終結式](papers/sections/odd-four.tex)、[二つの行比の差](papers/sections/odd-tangent.tex)、[重根と極の引き下げ](papers/sections/odd-simple.tex)で全て排除した。定理48.239–241により $h=1,\ N=L,\ 4\le m\le\min(8,L+2)$ で、もう一方の比は一次または二次から始まる。
 - **[定理48.244](papers/sections/odd-exact.tex)で $D=2L+1$ も排除した。** $B_p\simeq G$ なら全ての同型で $D\ge 2L+2=2M$ となる。命題48.242では第二行を固定して $c$ の負冪を使わずに $b$ の極を下げる。残る二次のグラフでは補題48.243の補助重みで矛盾を得る。
-- $D=2M$ についても [系48.245・定理48.246](papers/sections/odd-exact.tex) は、$m\ge5,\ h=1$ の共変な一円板で、各 $\psi_i$ が $\deg_\infty\psi_i\le i$ の Laurent 多項式、$Y=\eta^m,\ H=\eta J_0(Y)Q$、$J_0$ が非零多項式という条件下で非存在を示す。[研究ノート](01_research_notes.md)で $m=3,4$ と $Y=\alpha\eta^m+\gamma$ への拡張を示す。係数と射影の仮定の除去、周囲の同型の判定は未了。
+- **[定理48.256・系48.258](papers/sections/even-disc.tex)** で、先行する定数項のない共変な一円板（$y=\sigma^h\eta$）なら $h=1$ で $D\ge2M+1$ を示した。係数の Laurent 性・射影・$m$ の下限は仮定しない。$D=2M,\ h\le\nu(z)$ なら $N=L$、射影は $Y=\eta^m$ に規格化でき、$(m,h)$ は九通りに限られる。これらは必要条件であり、周囲の同型の判定は未了。
 - $Y_h\simeq G$ のとき、各行列成分の極の位数 $m$ は [切断の種数](papers/sections/cone-genus.tex)と[定理48.213の分岐計算](papers/sections/cone-polar.tex)から $2m\le(D-1)^2,\ 5m\le2D(D-1)$。さらに[定理48.218・系48.219](papers/sections/cone-curve.tex)より、無限遠の中心が曲線なら、最大位数を $m$ として $D\ge\max(13,3m+1)$。
 - 七次で最大位数が十三以上なら[命題48.214–217](papers/sections/cone-monomial.tex)から $m=14,16$ のみ。行列成分の非零一次結合は全て正の偶数位の極を持ち、初項は $v$ の冪の定数倍。十六位で分岐が一つのグラフに集中する五配置と、[研究ノート](01_research_notes.md)で接線が異なる三配置を除外。十三未満も含め七次全体の排除は未了。
 - [命題48.196](papers/sections/cone-six.tex)と[定理48.199](papers/sections/cone-trace.tex)で六次の極を七通りに絞り、[補題48.203–204](papers/sections/cone-six-leading.tex)で異なる極を処理。残りの三重の場合は [二位の差](papers/sections/cone-six-jets.tex)、[四位の差](papers/sections/cone-six-four.tex)、[非定数の剰余](papers/sections/cone-nine.tex)で五次項が出ないことを示す。[補題48.209–定理48.212](papers/sections/cone-fourth.tex)で四重の場合も排除。いずれも草稿の証明で、七次以上の実現は未決定。
@@ -115,4 +115,6 @@ python3 scripts/check_affine_ends.py
 
 [命題48.242–定理48.246](papers/sections/odd-exact.tex)の検算は、最高係数の指数差、接触の不等式、二種のグラフと補正単項式の恒等式を含む。偶数次数では $5\le m\le50,\ 3\le L\le30$ で重みの差と次数の絞り込みも確認する。これらは証明中の一部の計算の検査である。
 
-v0.63 では15本の検算を実行した。LuaLaTeX と BibTeX で499頁の PDF と SyncTeX を生成し、最終ログに未定義の参照・引用はなく、SyncTeX の圧縮データも検査した。検証環境では TeX Live の形式ファイルとキャッシュの場所を一時指定した。VS Code の画面操作、全証明の独立査読・形式検証、新規性の確定は未実施。
+[命題48.247–系48.258](papers/sections/even-disc.tex)には同じスクリプトの check_even_disc を使う。変数交換の指数、三重根の重み、$4\le m\le80,\ 3\le L\le30$ の範囲の分母と逆向きの候補、小さい極と種数評価の有限部分を確認する。
+
+v0.64 では15本の検算を実行した。LuaLaTeX と BibTeX で508頁の PDF と SyncTeX を生成し、最終ログに未定義の参照・引用はなく、SyncTeX の圧縮データも検査した。検証環境では TeX Live の形式ファイルとキャッシュの場所を一時指定した。VS Code の画面操作、全証明の独立査読・形式検証、新規性の確定は未実施。

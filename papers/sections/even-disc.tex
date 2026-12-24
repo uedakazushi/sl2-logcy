@@ -1,0 +1,661 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二倍の長さでの一円板の射影}
+\begin{proposition}\label{prop:even-N}
+$B_p\simeq G,\ L=M-1\ge3,\ D=2M$ とする。
+式\eqref{eq:contact-disc}で $h+\nu(z)<m$ とすると、$h$ によらず
+$N=L$ である。従って補題\ref{lem:short-orbit}の射影は $Y$ と取れる。
+\end{proposition}
+\begin{proof}
+$N>L$ と仮定する。全ての中心が多項式なら命題\ref{prop:equal-row}の証明で
+原点での留数の非退化性から $m=1$ となり矛盾する。
+最初の分母の位置を $j$ とし、$z$ の $j$ 次以降を $\sigma^j u$ に替えたときの
+$f$ の初項を $\sigma^b P(\eta,u)$、その $u$ 次数を $K$、最高係数を $C_j$ とする。
+$K\ge N\ge M=D/2$ なので、補題\ref{lem:row-poly}の証明の
+$I_K$ による次数評価が使える。分母を払った原始一次式の $N$ 乗が $P$ を割るから
+\[
+ hN\le h\deg C_j\le Dm+b-jK
+           \le Nh+(D-2N)m+1-j(K-N).
+\]
+従って $N=M$ で分母の次数は一、共変性により極は原点に限る。
+よって $j+h$ は $m$ の倍数で、$h\le m-2$ より $j\ge2$ となり $K=N$ である。
+従って $C=C_j$ は $\eta^N$ で割れる。$C$ の各指数 $e$ は
+$h(e-N)\equiv1\bmod m$ を満たす。上の次数評価と合わせると
+$h=1,\ C\doteq\eta^{M+1}$ を得る。
+
+補題\ref{lem:short-orbit}より射影は $w=(Z+1)/Y$ となる。
+命題\ref{prop:equal-row}の証明と同じく、
+$\C(S)=\C(\eta,\zeta)^{\mu_m}$ と一般ファイバーの幾何的既約性により
+$w$ は $U=\eta^m$ の一次分数式である。
+定理\ref{th:twice-row}の証明の留数計算から
+\[
+   H\doteq C\left(\frac{dw}{d\eta}\right)^M Q_w,\qquad
+   Q_w=Y^M-Y^L p(w-1/Y).
+\]
+$S$ の直線 $Y=Z=0$ の一般点で $w=X/Z$ は単純極を持ち、
+$Q_w=Y^L(Y-p(Z/Y))$ は $L$ 位で消える。実際 $Z/Y$ の剰余は $X$ である。
+ところが $C(dw/d\eta)^M\doteq U^{M+1/m}(dw/dU)^M$ の $m$ 乗は、
+$w=\infty$ に対応する $U$ が $\infty,0,\C^\times$ の順に
+\[
+                       mM+1,\qquad mM-1,\qquad 2mM
+\]
+位の極を持つ。いずれも $mL$ より大きい。
+従って $H^m=(af^m)|_S$ の正則性に反する。
+\end{proof}
+
+以下、命題\ref{prop:even-N}の仮定に加えて
+$h\le\beta=\nu(z)$ とする。従って $2h<m$ である。
+$\gcd(h,m)=1$ である。実際、共変性から共通の約数は
+展開の全ての指数を割り、$\nu(f)=1$ である。
+\[
+ U=\eta^m,\quad k=2m-h,\quad E=Dm+1-kL=2m+1+hL,
+ \quad C=[\zeta^L]H,\quad T=1/a,\quad \mathcal R=T^D f
+\]
+と置く。$\mathcal R$ は $T,y,z$ の多項式である。
+命題\ref{prop:odd-leading}と同じく、剰余体の固定体と留数の比較により
+\begin{equation}\label{eq:even-base}
+ Y=\frac{\alpha U+\alpha'}{\gamma U+\gamma'},\qquad
+ H=F_0 Q,\qquad F_0^m\in\C[Y],\qquad
+ C\doteq F_0(Y/Y')^L,\quad Y'=dY/d\eta
+\end{equation}
+を得る。ここで一次分数式は非定数である。
+
+\begin{lemma}\label{lem:even-first-den}
+$m\ge4$ とする。$\psi_i$ に初めて分母が現れる位置を $j$ とし、
+$z$ の $i$ 次以降を $\sigma^i w$ に替えたときの $\mathcal R$ の
+初項を $\sigma^{W_i}P_i(\eta,w)$、$K_i=\deg_w P_i$ とする。
+$j$ は存在し、それ以前の $\psi_i$ は $h\deg\psi_i\le i$ を満たす。
+$K_j=L$ なら $C$ は多項式で $h\deg C\le E$、$\deg C\ge L$ である。
+$K_j>L$ なら既約分母は $\eta^b,\ b=1,2$ であり、
+$j+hb=m$ または $(h,L,b,j)=(1,3,2,2m-2)$ となる。
+後者でも $C$ は多項式で $h\deg C\le E$、$\ord_0 C\ge L$ である。
+\end{lemma}
+\begin{proof}
+$j$ の存在は命題\ref{prop:even-N}の証明の原点での議論による。
+各段階で $W_i\le E+iL$、$K_i\ge L$、選んだ根は $L$ 重以上である。
+$K_i>L$ なら $I_{K_i}$ によって最高係数は多項式で次数は $D$ 以下である。
+実際、その平方は中心の移動前の $I_{K_i}(\mathcal R)$ の係数であり、
+その $\eta$ 次数は $2D$ 以下である。$K_i=L$ なら以後の最高係数は $C$ のままである。
+
+$j$ までに初めて無限遠の次数を超える位置 $i$ があれば
+$h\deg_\infty\psi_i\ge i+m$ で、補題\ref{lem:contact-growth}の重みの議論から
+\[
+ E+iL\ge W_i\ge L(i+m)+i(K_i-L)+h\deg [w^{K_i}]P_i .
+\]
+$K_i=L$ なら $K_j=L$ であり、$P_j$ の原始一次式から $\deg C\ge L$ となる。
+従ってどちらの場合も $E-mL\ge h$ が必要である。
+一方 $L\ge3,\ m\ge2h+1$ より $E-mL\le h$ であり、
+等号には $L=3,\ m=2h+1,\ K_i>L,\ i=h$ が必要である。
+このとき $h\deg_\infty\psi_i=h+m$ なら $h\mid m$ となり、$m\ge4$ に反する。
+これで $j$ までの次数評価を得た。特に $K_j=L$ の主張が従う。
+
+$K_j>L$ なら最高係数の次数が $D<3L$ なので分母の次数は二以下であり、
+共変性から分母は $\eta^b$ で $m\mid j+hb$ である。
+$j(K_j-L)+hbL\le E$ より $j+hb\ge2m$ なら
+$b=2,\ (L-2)h\le1,\ K_j=L+1,\ j=2m-2$ である。
+実際 $b=1$ では $j<k$ に反する。
+この端では上界を使い切るので根の重複度は $L$ である。
+原始一次式の $L$ 乗を除いた商は一次であり、
+$C$ はその根での値に $\eta^{2L}$ を掛けたものだから
+$\ord_0 C\ge 2L-2$ である。無限遠の次数は $P_j$ の重みから従う。
+\end{proof}
+
+\begin{lemma}\label{lem:even-interchange}
+補題\ref{lem:even-first-den}で $K_j>L,\ j=m-hb$ とする。このとき
+$\eta^{-bL}C$ は
+\[
+                  y_1=\eta,\qquad x_1=\eta^{-b}
+\]
+に重み $h,j$ を与えた重み $E'=2m+1+(1-b)hL$ の斉次多項式の値である。
+さらに、この斉次多項式の $y_1$ の位数が $L-1$ 未満なら、$H$ の独立変数を
+ある $\xi$ に替えたときの定数項の $\eta=0$ での極は高々
+$b(Dm+1)/j$ 位である。変換は $\C(\eta)$ 上の一次変換である。
+\end{lemma}
+\begin{proof}
+\smallskip\noindent\textbf{独立に動かす成分の変更。}
+$j$ 未満の各項は共変性と次数の評価から $y$ の多項式である。
+$j$ 次の多項式部分も同様なので、それらの和を $Z_0(y)$ とすると
+\[
+                x=(z-Z_0(y))/\kappa=\sigma^j\eta^{-b}+O(\sigma^{j+1})
+\]
+となる $\kappa\ne0$ がある。$T$ の代わりに $x$ を独立変数にする。
+具体的には $\tau^m=y^b x,\ \theta=y/\tau^h$、$\tau/\sigma$ の剰余を一と取ると
+\[
+ y=\tau^h\theta,\quad x=\tau^j\theta^{-b},\quad
+ T=\tau^m+\sum_{m<i<k+hb}\tau^i B_i(\theta)+\tau^{k+hb}\xi .
+\]
+ここで $\theta$ の剰余は $\eta$ であり、$B_i\in\C(\theta)$ である。
+実際、$y^b x$ の $\sigma^m$ 項は $\sigma^m$、$\zeta$ を含む最初の項は
+$\sigma^{k+hb}\eta^b\zeta/\kappa$ である。
+$y$ を固定して順に解けば、$\xi$ の剰余は $-\eta^b\zeta/\kappa$ と
+$\eta$ の有理函数の和になる。従って
+$\mathcal R(T,y,Z_0(y)+\kappa x)$ の $\tau$ に関する位数は $Dm+1$ で、
+初項の $\xi^L$ 係数は $\eta^{-bL}C$ の定数倍である。
+
+\smallskip\noindent\textbf{二変数の斉次多項式。}
+初項の環では $y,x$ を重み $h,j$ の独立変数として扱える。
+実際、$\tau,\theta$ による単項式の指数行列の行列式は $-m$ であり、
+同じ重みでは $\theta$ の指数が全て異なる。
+$\tau^i B_i(\theta)$ は $y,x$ の斉次有理函数である。
+これは $\tau$ の $m$ 乗根の選び方を替えたときの共変性から従う。
+詳しくは $\tau\mapsto\lambda\tau,\ \theta\mapsto\lambda^{-h}\theta$ の
+不変体が $\C(y,x)$ で、$\tau^i B_i$ は不変である。
+この作用は $\sigma$ の選び方を同時に替えれば得られる。
+
+最初にこの斉次有理函数が多項式でなくなる位置 $i$ で、
+それまでの多項式を引いた残りに重み $i$ を置く。
+$\mathcal R$ の最低部のこの変数についての次数を $K$ とする。
+次数は $L$ 以上、選んだ根の重複度も $L$ 以上で、最低部の重みは
+$E'+Li$ 以下である。これは補題\ref{lem:row-poly}と同じ Taylor 展開による。
+$K=L$ なら最高係数は既に求める斉次多項式である。
+
+$K>L$ なら最高係数の重みは $E'-i$ 以下で、
+根の既約分母の $L$ 乗で割れる。
+ここで $Lj>E'-i$ である。実際、$i\ge m+1$ なので
+$Lj-(E'-i)\ge(L-1)m-Lh>0$ である。
+従って既約分母は $y^t,\ t\ge1$ である。
+分子には $y$ を含まない $x^p$ が現れるので $i=pj-th$、特に $p\ge2$ である。
+根の重複度が $L$ を超えると、最後の $L$ 次係数が非零であるため
+最低部の重みは $E'+Li$ 未満である。ゆえに
+\[
+ 2j+Lth\le i+(L+1)th\le E'-1,\qquad
+ Lt\le 2b+(1-b)L .
+\]
+右辺は二以下なので矛盾する。
+根がちょうど $L$ 重ならその $L$ 次 Taylor 係数が求める多項式になる。
+実際、分母を払った一次式の $L$ 乗を除いた商の次数は $K-L$ で、
+$K-L\le L$ なら $y^{tL}$ が代入時の分母を消す。
+この次数評価は $(K-L)i\le E'-Lth<2i$ より従う。
+一度も分母が現れない場合は最終段階で直接結論を得る。
+
+\smallskip\noindent\textbf{最後の係数。}
+求めた斉次多項式の $y$ の位数が $L-1$ 未満なら、$K>L$ の間は
+上の分母は現れない。実際、$K=L+1$ の場合の Taylor 係数は
+$y^{t(L-1)}$ で割れる。$K=L$ に下がった後も $y=0$ の一般点で
+正則な斉次有理函数だけで補正できる。
+最高係数は変わらず、最初にこの点で極を持つ根があれば、
+その分母の $L$ 乗がこの最高係数を割るからである。
+よって定数項は重み $Dm+1$ で $y=0$ に沿って正則な斉次有理函数に
+$y=\eta,\ x=\eta^{-b}$ を代入したものである。
+定数項が零なら明らかである。非零のとき $y$ の位数を $a_0\ge0$ とすれば最低指数は
+$a_0-b(Dm+1)/j+ha_0 b/j$ であり、主張が従う。
+\end{proof}
+
+\begin{proposition}\label{prop:even-base}
+$m\ge4$ なら $C$ は多項式で、$h\deg C\le E$ である。
+$Y$ は $U$ または $1/U$ の一次式である。
+後者なら $L=3,\ m=3h+1,\ h=1,2,\ j=h+1,\ b=2$ に限る。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:even-interchange}では $E'<4j$ が成り立つ。
+実際 $b=1$ なら $m\ge2h+1$、$b=2$ なら $j\ge h,\ \gcd(h,m)=1$ から
+$m\ge3h+1$ であり $E'\le3j$ である。
+従って $C$ の指数は $b(L-3)$ 以上 $bL+E'/h$ 以下である。
+補題\ref{lem:even-first-den}と合わせて多項式性と次数評価を得る。
+
+$Y$ が有限非零点に極を持つとする。$F_0^m$ は $Y$ の非定数多項式である。
+実際、$F_0$ は $\mu_m$ に関して $H$ と同じ非自明な指標を持つ。
+従ってこの極で $F_0$ にも極があり、式\eqref{eq:even-base}より
+$C$ の位数は $L$ 未満である。
+一方、この点で全ての $\psi_i$ が正則なら $S$ の正則函数の引き戻しも
+正則なので、初めて極が現れる位置がある。そこでの最高係数は
+$L$ 位以上で消える。次数が $L$ ならこれは $C$ であり、
+$L$ より大きければ $m$ 個の共役点における零から $mL\le D$ となる。
+いずれも不可能である。
+
+$Y=\alpha/U+\gamma,\ \alpha\ne0$ とする。共変性と式\eqref{eq:even-base}から
+\[
+ F_0=\eta^{-d_*}P(U),\qquad P(0)\ne0,\qquad
+ d_*>0,\quad hd_*=\rho m-1,\quad \rho\ge1,\qquad
+ \ord_0 C=L-d_* .
+\]
+ここで $P$ は多項式である。原点で全ての中心が正則なら
+$Y$ に極がないので、ある中心に極がある。
+$K_j=L$ の場合、先に原点以外の極だけが現れても、初めて原点で極が出る位置で
+$C$ が $L$ 位以上で消えることになる。従って補題\ref{lem:even-interchange}の場合に限る。
+$\eta^{-bL}C$ の最低冪に対応する単項式 $y_1^i x_1^p$ は
+\[
+              p=2+\rho,\qquad i=bp-(b-1)L-d_* .
+\]
+$p\le3$ だから $\rho=1$ である。$b=1$ なら $d_*=2,3$ で $i\le1$、
+$b=2$ なら $d_*\ge3$ なので $L=d_*=3$ で $i=0$ となる。
+
+一方、補題\ref{lem:even-interchange}の独立変数 $\xi$ を零としたとき、
+$Z/Y$ は $\mu_m$ 不変で $U$ の有理函数となる。
+実際、最後の変数も定義式から指標で変換される。修正前の正則函数の展開から
+$Z$ は $\C(\eta)[\xi]$ の元であり、$Y$ は $\xi$ に依存しないので代入は定義される。
+$p(Z/Y)-Y$ は従って原点で少なくとも $m$ 位の極を持つ。
+$Z/Y$ に極があれば $p(Z/Y)$ の極は $m$ 位より大きいからである。
+同補題の最後の評価から
+\[
+                 d_*+m(L+1)\le b(Dm+1)/j .
+\]
+$b=1$ なら $j=m-h\ge3$ で矛盾する。
+$b=2$ なら $m=3h+1,\ j=h+1$ であり、$h\ge3$ は不可能である。
+\end{proof}
+
+\begin{lemma}\label{lem:even-inverse}
+命題\ref{prop:even-base}の後者で $\beta=h$ は起こらない。
+\end{lemma}
+\begin{proof}
+$L=3,\ m=3h+1,\ j=h+1$ である。
+$z$ の先頭を $y$ に規格化する。$h=1$ なら二次の対角項を
+定理\ref{th:odd-final-poles}と同じ列操作で消す。
+$h=2$ なら共変性により三次には $\eta^{-2}$ しかない。
+従って $x=c-b,\ v=d_0$ と置くと
+\[
+ x\sim\kappa\sigma^{-2h}\eta^{-2},\qquad
+ v\sim\sigma^{-(h+1)}\eta^2,\qquad \kappa\ne0 .
+\]
+ここで $b$ は行列成分に戻した。$Y=\alpha/U+\gamma$ である。
+$\ord_0 C=0$ で $d_*=3<m$ だから $F_0\doteq\eta^{-3}$ である。
+$R=Q/s$ とし、$t^2=x/\kappa$ で $b/(tv)$ の剰余が一になる平方根を取る。
+初項では $t\doteq R^h/U,\ v\doteq R^{h+1}/U$、
+従って $R\doteq v/t,\ U\doteq v^h/t^{h+1}$ である。
+
+$a,b,x,v$ の重みを $m,2h+1,2h,h+1$ とする。
+$a=\sigma^{-m},\ b=\sigma^{-(2h+1)}\eta,\ x=\sigma^{-2h}w$ と置き、
+最高部を $\sigma^{-W}P$ とする。根の重複度が三なら $W=12h+2$ である。
+四以上なら $\deg_\eta P\le 2D$ だけでは十分でないが、最初の分母の段階で
+最高係数の次数は $D=8$ 以下である。
+また $K=\deg_w P$ とすると $W+8h+(m-2h)K\le mD$、
+$W\ge 2hK+4(h+1)$ である。実際、最高係数は $\eta^8$ で割れ、
+$w$ を除いた部分の $\eta$ の指数は重みの $2/(h+1)$ 倍以下である。
+よって $K=4,\ W=4m,\ P\doteq(\eta^2 w-\kappa)^4$ であり、
+もとの最高部は $(a-xv/\kappa)^4$ の定数倍となる。
+
+$T_1=a-xv/\kappa-P_0$ とし、$P_0$ は重み $m$ 未満で $b$ について一次以下の
+$b,x,v$ の多項式とする。初めは $P_0=0$ で、$u=d(T_1)<m$ とする。
+$x,v$ を固定すると
+\[
+ \partial_{T_1}=\frac{v}{2b+x-v(P_0)_b}\partial_b .
+\]
+体積形式の比較から最高部は $c_0tY/(Y-\gamma)\cdot\partial_Z$ である。
+ここで $c_0\ne0$、$Y,R$ を固定する。実際、$\partial_b$ の最高部では
+式\eqref{eq:odd-second-J}の $c$ を $x$ に替え、$d\log U$ と
+$d\log Y$ の比を掛ければよい。従って
+\[
+ d(\partial_{T_1}^i f)\le ih-1,\qquad
+ \operatorname{gr}_{3h-1}(\partial_{T_1}^3 f)
+       \doteq (t^4/v)(1+\gamma U/\alpha)^3 .
+\]
+右辺は $v=0$ で極を持つ。
+
+他方、式\eqref{eq:odd-root-b}と同じく
+$b^2+\kappa t^2 b=t^2 v^2+v(P_0+T_1)-1$ により $b$ を一次以下にする。
+$T_1$ に重み $u$ を与えると、形式的な最高部は $b=tv$ を入れた
+$\C[t^2,v,tv,T_1]$ の元である。実際、$b$ の有無は $t$ の指数の偶奇で分かる。
+$b/(tv)$ を一のまわりで展開した高次の補正は全て重みを下げる。
+この展開で $T_1^i$ の係数は重み $W-mi$ 以下である。
+真の値での Taylor 展開では $i<3$ の項は、$u>-h$ の間
+$V=3(h+u)-1$ に届かない。
+$W=12h+2$ なら $i>3$ の項も $V$ に届かず、最高部の三次係数が
+先の極を持つことに反する。
+
+$W=4m$ なら四次項は定数倍を調整して $T_1^4$、五次以上は重み $4u$ 未満である。
+$4u>V$ なら最高部は $(T_1-B)^4$、$B=\operatorname{in}(T_1)$ であり、
+三次係数から $B\in\C[t^2,v,tv]$ となる。これを $P_0$ に移して $u$ を下げる。
+$4u=V$ なら最高部はモニック四次式で $B$ はただ一つの三重根である。
+従って $B$ は $\C(t,v)$ に属し、整性から $\C[t,v]$ に入る。
+このとき三階微分を $B$ で評価しても極は出ない。
+$4u<V$ でも最高部の三次係数に極はない。
+降下は一度に一を超える場合もあるが、$\partial_{T_1}T_1=1$ より $u\ge-h$ であり、
+$u=-h$ でも三階微分の計算では三次未満の項は消える。
+これで全ての場合に矛盾を得る。
+\end{proof}
+
+\begin{proposition}\label{prop:even-positive}
+$m\ge4,\ Y=\alpha U+\gamma$ のとき、全ての係数が
+$h\deg_\infty\psi_i\le i$ を満たす。$(h,m,L)=(1,4,3)$ を除けば
+$\gamma=0$ であり、全ての $\psi_i$ は Laurent 多項式である。
+$h=1$ なら $F_0=\eta J_0(U)$ で $\deg J_0\le2$、
+$h>1$ なら $F_0\doteq\eta^e$ で $he=m+1$ または $2m+1$ である。
+\end{proposition}
+\begin{proof}
+$F_0^m\in\C[Y]$ より $F_0$ は多項式で、
+各指数 $e$ は $he\equiv1\bmod m$ を満たす。
+$\deg C=L+\deg F_0$ なので命題\ref{prop:even-base}より $he\le2m+1$ である。
+$h>1$ なら範囲内の指数は一つしかない。
+$\gamma\ne0$ なら $C$ は $Y^L$ で割れるので $hmL\le E$ となり、
+例外の三つ組しかない。有限非零点に初めて極が現れる段階でも
+命題\ref{prop:even-base}の証明から $\deg C\ge mL$ または $D\ge mL$ が必要である。
+
+最後に、初めて無限遠の次数を超える位置 $i$ では
+補題\ref{lem:even-first-den}の重みの不等式がそのまま成り立つ。
+実際、分母があっても係数の無限遠での次数に関する評価は変わらない。
+$K_i>L$ では最高係数は $I_{K_i}$ によって多項式であり、同じ等号の場合に帰着する。
+$K_i=L$ なら $E-mL\ge h\deg C>h$ となって矛盾する。
+\end{proof}
+
+\begin{lemma}\label{lem:even-rational-graph}
+補題\ref{lem:odd-graph-weight}で、$\psi_i$ を $\deg_\infty\psi_i\le i$ の
+有理函数とし、$Y=\alpha U+\gamma,\ U=\eta^m,\ H=\eta J_0(U)Q$
+としても結論は変わらない。
+\end{lemma}
+\begin{proof}
+同補題で近似後の差を表す文字 $U$ はここでは $T_1$ と書く。
+$R=J_0(U)Q/s$ とする。両方のグラフで $x,v$ の初項から
+$R\doteq v/x,\ U\doteq x^q/v^r$ を得る。この関係の定数を合わせて、
+$x,v$ 自身の単項式を $\widehat R,\widehat U$ と書く。
+
+同補題の $\sigma^{-\ell}$ の補正で、対角部分を除いた係数は
+$\eta^{-\ell}A(U)$ の形であり、$A$ は無限遠で正則な有理函数である。
+従って $\widehat R^\ell A(\widehat U)$ を用いればよい。
+実際、$\widehat U/U$ の定数項は一、その後の $\sigma^i$ の係数の
+無限遠の次数は $i$ 以下である。$U^j A^{(j)}(U)$ は無限遠で正則なので
+Taylor 展開により補正の後続項は対角部分に届かない。
+補助重みは $\operatorname{wt}(\widehat U)=2r$ より $-\ell$ 以下である。
+補正の分母は $x,v$ の $d$ に関する斉次多項式に取れる。
+従って共通分母を払って最高 $d$ 次を取り、同じ分母で割れば、
+最高 $d$ 次でも補助重みの上界が保たれる。
+
+体積形式で $d\log Y=(\alpha U/Y)d\log U$ だから、
+$\partial_Z$ の係数に $Y/(\alpha U)$ が掛かる。
+積分後、$Z$ の係数にはその逆数が掛かり、ともに補助重みは零である。
+従って $Z/Y$ の重みが正なら依然 $2r$ の正の整数倍である。
+同補題の上下の評価がともに従う。
+\end{proof}
+\begin{proposition}\label{prop:even-three}
+命題\ref{prop:even-N}の下で $m=3$ は起こらない。
+\end{proposition}
+\begin{proof}
+$m=3$ とすると $h=\beta=1,\ k=5$ である。
+$z=\sigma w$ と置いた最初の多項式の $\eta$ 次数は $D$ 以下で、
+分母を払った $w-\psi_1$ の $L$ 乗がこれを割る。$D<3L$ なので
+$\psi_1$ の既約分子と分母の次数はともに二以下である。
+共変性により有限非零点での零と極は三つずつ現れるから、
+$\psi_1$ は $\eta$ または $\eta^{-2}$ の非零定数倍である。
+後者で $\psi_1=\kappa\eta^{-2}$ とすると、
+$v=d_0$ の初項は $\kappa\sigma^{-1}\eta^{-1}$ で、
+$c$ の初項は $v^2/\kappa$ の初項に等しい。
+第一列から第二列の $v/\kappa$ 倍を引く変換は $v$ を固定する自己同型であり、
+第二行の両成分がともに高々単純極となって定理\ref{th:two-simple-poles}に反する。
+
+そこで $\psi_1=\eta$ と規格化し、やはり $v=d_0$ とする。$c-b$ は極を持つので
+$\psi_2\ne0$ である。
+$a=\sigma^{-3},\ b=\sigma^{-2}\eta,\ c-b=\sigma^{-1}w$ として
+$f$ の最高部を $\sigma^{-W}P(\eta,w)$ と書く。
+根 $\psi_2$ の重複度を $b_*\ge L$、既約分母の次数を $b'$、
+$K=\deg_wP$ とする。$av$ を消した表示で $v$ の最高部は
+$\sigma^{-1}\eta^2$ で、各単項式の最高部は相異なる。
+$[w^K]P$ の次数は $b'b_*$ 以上であるから
+\[
+                 W\ge K+b'b_*/2,\qquad W+b'b_*+2K\le3D .
+\]
+実際、$w$ の因子を除いた部分は $\eta$ の指数が重みの二倍以下で、
+指数と重みの和は各行列成分で三以下、$c-b$ では一である。
+従って $b'\le2+4/L$ であり、有限非零点に極があるなら $b'=3$ となる。
+有限非零点に極がなければ分母は $1$ または $\eta$ に限る。
+また $W\ge\deg_\eta P/2$ と $W+\deg_\eta P\le3D$ を使うと
+$\deg_\eta P\le2D$ を得る。従って既約分子の次数は $2D/L<6$ 以下である。
+
+\smallskip\noindent\textbf{原点だけが極の場合と多項式の場合。}
+$\psi_2$ の無限遠での次数が二を超えると仮定する。
+すると共変性により五以上である。
+$\mathcal R$ の $z=y+\sigma^2 w$ による最低部は重み $(1,2)$ で
+$3D-W$ 以下だから、原始一次式の整除性より $3D-W\ge5b_*$ である。
+$b_*>L$ なら $W\ge 3L$、$b_*=L$ なら $W=3L-1$ である。
+これは $L$ 次 Taylor 係数の比較による。
+従って $L=3,\ b_*=L$ のみが残り、このとき $3D-W=16$ なので分母はない。
+ところが $(w-\psi_2)^3$ を除いた商の重みは一以下である。
+従って $K=3$、$C=[w^3]P$ は次数一以下の多項式である。
+以後の最高係数は $C$ のままであり、三重根の分母の三乗がこれを割ることは
+できない。全ての中心が多項式となり、原点での留数の非退化性に反する。
+
+$\psi_2=\lambda\eta^2+\kappa/\eta$ なら、$\kappa=0$ では
+$c-b-\lambda v$ に極がなく、$\kappa\ne0$ では
+命題\ref{prop:equal-row}の証明の最後の自己同型で全ての極を一位以下にできる。
+いずれも矛盾する。
+
+\smallskip\noindent\textbf{有限非零点に極がある場合。}
+$b'=3$ なら上の二不等式から $b_*=L$ となり $W=3L-1$ である。
+従って $8L-1\le3D$ より $L=3,\ W=8,\ K=3$ である。
+$C=[w^3]P$ は $(\eta^3-\rho)^3$ で割れ、次数は $3D-W-2K=10$ 以下で、
+指数は法三で一に合同だから
+\[
+                C\doteq\eta(U-\rho)^3,\qquad U=\eta^3,\quad\rho\ne0 .
+\]
+以後の最高係数は $C$ のままなので、原点で初めて極が現れると
+その分母の三乗が局所環で $C$ を割り、$\ord_0 C=1$ に反する。
+従って全ての中心が原点で正則である。
+命題\ref{prop:equal-row}での留数の非退化性は原点の局所環だけで使える。
+実際、$S$ の正則函数を引き戻すと原点で正則な $\mu_3$ 不変函数となるので、
+原点での微分は全て零になるが、留数の引き戻しは
+$d\eta\wedge d\zeta$ の非零定数倍である。これで矛盾を得る。
+\end{proof}
+
+\begin{lemma}\label{lem:even-four}
+$m=4,\ h=1$ は起こらない。
+\end{lemma}
+\begin{proof}
+系\ref{cor:even-diagonal}の冒頭の分子・分母の次数二以下の議論は
+$m=4$ でも使える。特に、$\eta^{-2}$ は同じ列操作で除かれる。
+従って $\psi_\beta\doteq\eta^\beta$ で $\beta=1,2$ である。
+命題\ref{prop:even-base}の逆向きの場合は $j=2,\ b=2$ なので
+$\beta=1$ を要し、補題\ref{lem:even-inverse}に反する。
+従って命題\ref{prop:even-positive}と補題\ref{lem:contact-growth}から
+式\eqref{eq:contact-high}を得る。定理\ref{th:twice-length}の種数評価により
+双次数の和が三以下で接触がその二倍より大きい成分がある。
+母線との接触は高々二なので和は二または三であり、三なら接触は七である。
+系\ref{cor:even-diagonal}と同じ規格化を行う。有理函数でも次数の上界は保たれる。
+実際、転置する場合には一次の係数が $\eta$ の定数倍であり、
+逆函数を逐次求めるときの微分一回ごとに無限遠の次数が少なくとも一下がる。
+$\beta=2$ なら二次のグラフとなり補題\ref{lem:even-rational-graph}に反する。
+
+以下 $\beta=1,\ \psi_1=\eta$ とする。$l=3,\ q=2,\ v=d_0$ とし、
+定理\ref{th:even-diagonal}と同じく $T_0=b-c,\ t=d(T_0)\in\{1,2\}$ とする。
+初項では $R=J_0(U)Q/s=c/v,\ U=v^3/c^2$ である。
+式\eqref{eq:odd-second-J}の微分の評価はそのまま成立し、
+\[
+              J\doteq c^{L-1}vJ_0(U)(Y/(\alpha U))^L,\qquad
+              \ord_c J=L-1-2\deg J_0<L
+\]
+となる。重み $u$ で対角部分がまだ現れなければ、補正は
+$R^u A(U)$ の形である。ここでも $A$ は無限遠で正則であり、
+補正の $c$ の位数は $u$ 以上である。以下、分母の議論は
+$\C(v)[c]_{(c)}$ で行う。
+
+\smallskip\noindent\textbf{双次数 $(1,1)$。}
+$z_0=y$ とし、接触が七なら補題\ref{lem:even-rational-graph}に反する。
+他の場合は $w=4+a_*,\ a_*=1,2$ である。
+定理\ref{th:even-diagonal}の証明が使えることを詳しく確認する。
+$t>0$ での最初の根は無限遠の次数が $-t$ 以下なので既約分母の次数 $b'$ は
+$t$ 以上である。根の重複度が $L$ なら同定理と同じ逐次近似が
+上の局所環で成立して矛盾する。重複度が $L$ を超えれば
+式\eqref{eq:even-W}が使え、最高係数の次数は $I_K$ により $D$ 以下なので
+$b'M\le D$、特に有限非零点には極がなく根は $\kappa\eta^{-t}$ である。
+$W>4L$ で $t=2,\ K>M$ なら $5L\le W\le4L+2$ となり不可能である。
+従って同定理での $A_*$ の位数の評価と、最初に $c$ の負冪を要する位置の決定は
+そのまま成立する。
+最後の全次数の比較では、$c,v$ をともに $\lambda$ 倍して
+$\lambda=\infty$ で展開すればよい。実際、$U$ は全次数一なので、
+$R^u A(U)$ の各斉次項は $R^u U^{-j}$ の定数倍で $j\ge0$、
+全次数は零以下で $c$ の位数は $u$ 以上である。
+各次数の比較は有限和で済み、$J$ の最大全次数の項も変わらない。
+従って定理\ref{th:even-diagonal}末尾と同じ矛盾を得る。
+
+\smallskip\noindent\textbf{双次数の和が三の場合。}
+転置も許して $z_0=y/(1-\mu y^2)$ とする。
+$t=2$ なら根の分母の次数 $b'$ は二以上で、重複度 $b_*=L$ なら
+$W=5L-1$ である。最高係数の $\eta$ 次数は $W-2K\le3L-1$ だから
+$b'=2$ である。$b_*>L$ なら式\eqref{eq:even-W}より
+$4b_*\le W\le4(2M-b_*)$、従って $W=4M,\ K=b_*=M,\ b'=2$ となる。
+どちらでも根は $\kappa\eta^{-2}$ なので、$T_0$ から初項の
+$\kappa(c/v)^2$ を引く。次の重み $u=1$ では対角項から
+$-\mu R U=-\mu v^2/c$ が現れ、他の部分は $c=0$ で正則である。
+$b_*=L$ なら命題\ref{prop:odd-fixed-row}の逐次近似に反する。
+$b_*=M$ なら初めの $M$ 次係数は $v^M$ の定数倍である
+（重み $2M$ かつ $\eta$ の指数が $2M$ 以上）。
+$u=1$ での最高部の次数は高々 $M$ で、$L$ 重以上の根を持つ。
+最高係数は次数 $M$ なら上の係数、次数 $L$ なら $J/L!$ であり、
+どちらも局所環で $c^L$ で割れず矛盾する。
+
+$t=1$ で三次の項に分母があれば、対角部分が $\mu\eta^3$ なので
+既約分子の次数は四以上で $4b_*\le\deg_\eta P\le W$ である。
+$b_*=L$ なら $W=4L-1$ に反し、$b_*>L$ なら再び $W=4M,\ K=b_*=M$ となる。
+ところが $c,v$ を固定した $\partial_b^M f$ の最高部はこの根で非零で
+重み $3M$ となり、$\partial_Z^M s=0$ による上界 $3M-2$ に反する。
+従って三次の項は $\mu\eta^3$ であり、補題\ref{lem:even-rational-graph}で矛盾する。
+\end{proof}
+
+\begin{theorem}\label{th:even-no-one}
+$B_p\simeq G,\ L=\deg p=M-1\ge3$ とする。
+式\eqref{eq:contact-disc}で $h=1$ ならば $D\ge 2M+1$ である。
+中心の係数の正則性も射影の形も仮定しない。
+\end{theorem}
+\begin{proof}
+定理\ref{th:twice-length}より $D=2M$ を除けばよい。
+$d(d_0)>0$ より $1+\beta<m$ である。
+命題\ref{prop:even-three}と補題\ref{lem:even-four}から $m\ge5$ で、
+命題\ref{prop:even-base}と命題\ref{prop:even-positive}から
+$Y=\alpha U,\ H=\eta J_0(U)Q$ かつ $\psi_i$ は全て次数 $i$ 以下の
+Laurent 多項式となる。定数対角行列で $Y=U$ と規格化すれば
+定理\ref{th:even-diagonal}に反する。
+\end{proof}
+\begin{lemma}\label{lem:even-inverse-other}
+命題\ref{prop:even-base}の後者で $\beta>h$ も起こらない。
+\end{lemma}
+\begin{proof}
+$j=h+1$ だから $\beta=j$ である。$b$ を行列成分に戻し $v=d_0$ と書く。
+$a=\sigma^{-m},\ b=\sigma^{-(2h+1)}\eta,\ c=\sigma^{-2h}w$ とすると
+$v$ の初項は $\sigma^{-h}\eta w$ である。$av$ を消した表示で各単項式の
+初項は相異なり、$f$ の最高部 $\sigma^{-W}P(\eta,w)$ の $\eta$ 次数は $D=8$ 以下である。
+$h=1$ で $\psi_2=\kappa\eta^{-2}+\lambda\eta^2$ に $\lambda\ne0$ があれば
+$(\eta^2 w-\kappa-\lambda\eta^4)^3$ が $P$ を割って矛盾する。
+従って両方の $h$ で $\psi_j=\kappa\eta^{-2}$ である。
+$x=c-v^2/\kappa$ とすれば $d(x)<2h$ である。
+$h=1$ なら第一列から第二列の $v/\kappa$ 倍を引く自己同型により、
+定理\ref{th:two-simple-poles}に反する。
+
+従って $h=2,\ m=7,\ j=3,\ k=12$ とする。根の重複度が三なら
+$W=3(k-j)-1=26$ で、四以上なら $W\ge27$ である。
+後者では $K=\deg_w P$ とすると、最高係数が $\eta^8$ で割れるため
+$W+16+3K\le 7D$、従って $K=4$ である。$\eta^8w^4$ を与える単項式は
+$b^4v^4$ だから $W=28$ であり、$P\doteq(\eta^2w-\kappa)^4$ である。
+すなわちもとの最高部は $(a-bv/\kappa)^4$ の定数倍である。
+
+\smallskip\noindent\textbf{第二列を固定する。}
+補題\ref{lem:even-inverse}と同じく $R=Q/s,\ F_0\doteq\eta^{-3}$ とする。
+初項では
+\[
+ v\doteq R^2/U,\qquad b\doteq R^5/U^2,\qquad
+ R\doteq b/v^2,\qquad U\doteq b^2/v^5 .
+\]
+$f$ を $a=(1+bc)/v,\ c=x+v^2/\kappa$ によって
+$\C[b,v^{\pm1},x]$ の元と見る。重み $(5,2,4)$ で重みは $W$ 以下であり、
+$W=28$ なら最高部は $(bx/v)^4$ の定数倍である。
+$b,v$ を固定する $\partial_x$ の最高部は体積形式の比較から
+$c_0 b(1+\gamma U/\alpha)\partial_Z$ である。ここで $c_0\ne0$ である。従って
+\[
+ d(\partial_x^i f)\le5i-1,\qquad
+ J=\operatorname{gr}_{14}(\partial_x^3 f)\doteq b^2v^2(1+\gamma U/\alpha)^3 .
+\]
+
+$W=28,\ d(x)=3$ の場合だけを先に調べる。$x$ に重み三を置き、
+真の $x$ で Taylor 展開すると三次以下の項は重み $23$ 以下、五次以上は
+$28-5=23$ 以下だから、重み $24$ の最高部は定数倍を除き
+\[
+                    (b/v)^4(x-B)^4,\qquad B=\operatorname{in}(x)
+\]
+となる。三次係数より $B\in\C(b,v)$ である。定数項 $(bB/v)^4$ は
+$\C[b,v]$ の元である。実際 $x=0$ と置けば $c=v^2/\kappa,\ a=bv/\kappa+1/v$
+であり、$1/v$ は重みを九下げるので重み $24$ に寄与しない。
+従って $bB/v$ は重み六の多項式であり、
+\[
+                     B=\lambda v^4/b,\qquad \lambda\ne0 .
+\]
+
+\smallskip\noindent\textbf{この場合の座標の変更。}
+$x,v$ の初項は代数独立で、$R\doteq v^2/x,\ U\doteq v^3/x^2$ である。
+\[
+ T_1=a-bv/\kappa-\lambda v^3,\qquad
+ b=(\lambda v^4+vT_1-1)/x
+\]
+とすれば $d(T_1)<6$ で、$f\in\C[x^{\pm1},v,T_1]$ である。
+重み $(3,2,6)$ では直前の重み $24$ の最高部がそのまま $T_1^4$ の
+定数倍になる。また $x,v$ を固定する $\partial_{T_1}=(v/x)\partial_b$ の
+最高部は $c_1 v(1+\gamma U/\alpha)\partial_Z$ で、$c_1\ne0$ である。従って
+\[
+ d(\partial_{T_1}^i f)\le 2i-1,\qquad
+ J=\operatorname{gr}_5(\partial_{T_1}^3 f)\doteq xv(1+\gamma U/\alpha)^3 .
+\]
+
+\smallskip\noindent\textbf{二通りの逐次近似。}
+座標を変更しなかった場合は $T_1=x$ と置く。順に、固定する二変数を
+$(b,v)$ または $(x,v)$、微分の増分 $l$ を $5$ または $2$、
+正則性を調べる素元 $q$ を $b$ または $v$ とする。
+初項の二変数の有理函数体で $q$ に沿う離散付値環を $\mathcal O$ とする。
+両方の場合で $\ord_q J<3$ である。
+
+$T_1$ から固定する二変数の $\mathcal O$ に属する斉次有理函数を順に引く。
+$u=d(T_1)\ge-l$ とし、$u>-l$ の間、$T_1$ の重みを $u$ に置いて
+$V=3(l+u)-1$ とする。真の値で Taylor 展開すると、三次未満は重み $V$ 未満で、
+三次項は重み $V$ に寄与する。四次以上の項の重みの上界は、
+座標を変更しなければ $W-4(4-u)$、変更すれば $4u$ である。
+いずれも $V$ 以下で、等号はそれぞれ $W=28,\ u=2$ または $u=5$ に限る。
+五次以上では不等号は厳密である。これらの評価は低い重みの補正を行っても保たれる。
+
+従って最高部は $B=\operatorname{in}(T_1)$ をちょうど三重の根とする三次または四次式であり、
+その係数は $\mathcal O$ に属する。実際、各補正は斉次なので、係数を重みごとに分けても
+正則性は保たれる。三重根は唯一なので $B$ は固定した二変数の有理函数である。
+三次なら最高係数は $J/3!$ であり、$\ord_q J<3$ から $B\in\mathcal O$ である。
+座標変更後の四次なら最高係数は定数なので同じ結論を得る。
+座標変更前の四次なら最高係数は $(b/v)^4$ の定数倍であるから、
+分母を払った一次式の三乗による整除性より $\ord_b B\ge-1$ である。
+しかし $B$ は重み二の斉次有理函数で、$b,v$ の重みが $5,2$ なので
+$b\mapsto-b$ で不変である。従って $\ord_b B\ge0$ となる。
+以上より $B$ を引いて $u$ を下げられる。
+
+有限回で $u=-l$ となる。微分の最高部から $\operatorname{in}(T_1)$ は
+固定した二変数と代数独立であり、$r=b$ または $v$ とすると
+\[
+       Z/Y=c_2 r\operatorname{in}(T_1)/(Y-\gamma)+g(U)/Y,
+       \qquad c_2\ne0,\quad g\in\C(U) .
+\]
+実際、積分定数は $R,U$ の重み零の有理函数である。
+従って $s\in\mathcal O[\operatorname{in}(T_1)]$ である。
+ところが $\operatorname{in}(T_1)$ を独立変数としたとき、
+$\ord_q U$ は順に二、三であり、$\ord_q R$ は一、二である。
+$Z/Y$ が極を持てばその位数は $\ord_q U$ の倍数なので、
+$p(Z/Y)-Y$ はいずれにせよ極を持つ。
+よって $s=Y^3(p(Z/Y)-Y)/R$ も極を持ち、矛盾する。
+\end{proof}
+
+\begin{corollary}\label{cor:even-disc-table}
+$B_p\simeq G,\ L=M-1\ge3,\ D=2M$ とし、
+式\eqref{eq:contact-disc}で $h\le\beta$ とする。
+このとき $N=L$ で、定数倍を調整して
+\[
+       Y=\eta^m,\qquad H\doteq\eta^e Q,\qquad C\doteq\eta^{L+e}.
+\]
+全ての $\psi_i$ は $h\deg_\infty\psi_i\le i$ の Laurent 多項式である。
+数値の候補は次に限られる。表は必要条件のみを表す。
+\[
+\begin{array}{c|c|c|c}
+ m & h & e & L\\ \hline
+ 5&2&3&\ge3\\
+ 7&2&4&\ge3\\
+ 7&3&5&\ge3\\
+ 8&3&3&\ge3\\
+ 9&2&5&3,4,5,6\\
+ 10&3&7&3\\
+ 11&2,3,4&6,4,3\ \text{（順に）}&3
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+$d(d_0)>0$ より $h+\beta<m$ である。命題\ref{prop:even-N}、
+定理\ref{th:even-no-one}より $N=L,\ h\ge2,\ m\ge5$ である。
+命題\ref{prop:even-base}の逆向きの射影は補題\ref{lem:even-inverse}、
+\ref{lem:even-inverse-other}で全て除かれたので、命題\ref{prop:even-positive}より
+初項と係数の結論を得る。$he=m+1$ または $2m+1$、特に $e\ge3$ である。
+命題\ref{prop:odd-full-genus}で $r=0$ とした証明は上界を
+$2(D-1)^2$ に替えればそのまま使える。従って
+\[
+  2+(L-1)((L+1)m+e)-\gcd(L,e)-\gcd(L,m)\le 2(2L+1)^2 .
+\]
+左辺は $m(L^2-1)+3(L-2)+2-L$ 以上である。
+$m\ge12$ では $L=3,\ m=12,\ e=3$ の等号しかなく、
+$\gcd(e,m)=1$ に反する。$m\ge9$ なら同じ下界から $L\le7$ となる。
+従って $5\le m\le11,\ 2\le h<m/2$ で $h\mid m+1$ または
+$h\mid 2m+1$ の組を取り、$m\ge9$ では $3\le L\le7$ を代入すると表を得る。
+\end{proof}

@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 42 and 48, v0.63).
+"""Checks for the recognition section (sections 42 and 48, v0.64).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -25,6 +25,7 @@
 19. Scaling identities for short orbits and the small pole pairs.
 20. Odd degree, quartic invariant, genus, auxiliary weights and repeated roots.
 21. Fixed second row, contact and the auxiliary weight for a quadratic graph.
+22. Even degree, the first denominator and the two inverse configurations.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -1641,7 +1642,74 @@ def check_odd_exact():
     print("Fixed row, contact gaps, both graph identities and even weights verified.")
 
 
+def check_even_disc():
+    """Check the change of variables and the bounds for D=2M."""
+    from math import gcd as int_gcd
+    m, h, b, L, e, rho = symbols('m h b L e rho', positive=True)
+    j = m-b*h
+    E1 = 2*m+1+(1-b)*L*h
+    assert expand(h*(-b)-j) == -m
+    assert expand(L*j-(E1-m-1)) == expand((L-1)*m-L*h)
+    i = b*(2+rho)-(b-1)*L-e
+    assert expand(i*h+j*(2+rho)-E1) == rho*m-h*e-1
+    assert expand(3*((2*m-h)-(h+1))-1).subs(m,3*h+1).expand() == 12*h+2
+    assert expand(12*h+2-4*(3*h+1-u)-(3*(h+u)-1)) == u-3*h-1
+    exceptions, inverse = set(), set()
+    for m in range(4,81):
+        for h in range(1,(m+1)//2):
+            if int_gcd(h,m)!=1:
+                continue
+            for L in range(3,31):
+                E = 2*m+1+L*h
+                assert E-m*L<=h
+                if h*m*L<=E:
+                    exceptions.add((h,m,L))
+                for b in (1,2):
+                    j = m-b*h
+                    if j<h:
+                        continue
+                    E1 = E-b*h*L
+                    assert E1<4*j and L*j>E1-m-1
+                    if (m-1)%h:
+                        continue
+                    d = (m-1)//h
+                    i = 3*b-(b-1)*L-d
+                    if i<0 or d>L:
+                        continue
+                    assert i<L-1
+                    if (d+m*(L+1))*j<=b*((2*L+2)*m+1):
+                        inverse.add((h,m,L,b))
+    assert exceptions == {(1,4,3)}
+    assert inverse == {(1,4,3,2),(2,7,3,2)}
+    for h in (1,2):
+        m = 3*h+1
+        bounds = [(K,W) for K in range(4,9) for W in range(8*m+1)
+                  if W+8*h+(m-2*h)*K<=8*m and W>=2*h*K+4*(h+1)]
+        assert bounds==[(4,4*m)]
+    assert [(L,K,W) for L in range(3,31) for K in range(L,2*L+3)
+            for W in [3*L-1] if W+3*L+2*K<=3*(2*L+2)
+            and 2*W>=2*K+3*L] == [(3,3,8)]
+    table = {}
+    for m in range(5,13):
+        for h in range(2,(m+1)//2):
+            for he in (m+1,2*m+1):
+                if he%h:
+                    continue
+                e = he//h
+                allowed = [L for L in range(3,9)
+                           if 2+(L-1)*((L+1)*m+e)-int_gcd(L,e)-int_gcd(L,m)
+                           <= 2*(2*L+1)**2]
+                if allowed:
+                    table[m,h,e] = allowed
+    assert table == {(5,2,3):list(range(3,9)), (7,2,4):list(range(3,9)),
+                     (7,3,5):list(range(3,9)), (8,3,3):list(range(3,9)),
+                     (9,2,5):[3,4,5,6], (10,3,7):[3], (11,2,6):[3],
+                     (11,3,4):[3], (11,4,3):[3]}
+    print("Even disc: monomial change, degree bounds and inverse cases verified.")
+
+
 if __name__ == "__main__":
+    check_even_disc()
     check_odd_exact()
     check_odd_changes()
     check_odd_genera()
