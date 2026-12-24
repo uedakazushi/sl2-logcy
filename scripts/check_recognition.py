@@ -1,4 +1,4 @@
-"""Checks for the recognition section (sections 40, 42 and 48, v0.84).
+"""Checks for the recognition section (sections 40, 42 and 48, v0.85).
 
 1. Principal G_a-bundle structures over the punctured plane: local nilpotency
    of the derivations, the Cech classes, the residue and the length of the
@@ -41,6 +41,7 @@
 35. Odd ruling obstruction, iterated poles and shifted exchanges.
 36. Terminal bounds, cover identities, reversed weights and the quadratic relations.
 37. The two conics, the final associated graded algebra and the fixed centre.
+38. Axis quotients, the two boundary charts and the cyclic-cover shears.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -2675,7 +2676,46 @@ def check_line_fixed():
     print("Fixed centre: both conics, lifted relations, symbols and degrees OK")
 
 
+def check_fixed_kernel():
+    """Local quotient indices and shear identities, independent of the graph argument."""
+    from math import gcd as integer_gcd
+    count = 0
+    for n in range(3, 51):
+        for ell in range(2, n+1):
+            for low in range(1, ell):
+                m = n+ell-low
+                if integer_gcd(n, ell, low) > 1 or not (n % low and ell % low and m % ell):
+                    continue
+                deg = [m, n, low, ell]
+                edges = [integer_gcd(i,j) for i,j in zip(deg, deg[1:]+deg[:1])]
+                if sum(g > 1 for g in edges) <= 1:
+                    assert all(w > edges[i-1]*edges[i] for i,w in enumerate(deg))
+                    count += 1
+    assert count > 0
+    # Each chart has one excess exponent, and the axis order is j+k.
+    for r,h,low in [(3,4,2),(1,8,3),(6,3,2)]:
+        for N in range(1,12):
+            vals = {(i+j,i+k,j+l) for i,j,k,l in product(range(N+1), repeat=4)
+                    if i+j+k+l == N}
+            assert vals == {(i,j,N-j) for i in range(N+1) for j in range(N+1)}
+            assert max(r*i+h*j+low*k for i,j,k in vals) == N*(r+h)
+    U,V,Z,R,L,K,xx,yy = symbols('U V Z R L K xx yy')
+    for j,h in product(range(1,7),range(1,5)):
+        N = j+1
+        b = N*h-1
+        z1 = Z-L*V**h
+        b1 = R+K*z1**j
+        delta = cancel((b1-R-K*Z**j)/V)
+        assert delta.is_polynomial(Z,V,R,L,K)
+        u1 = U-L*V**(h-1)*(R+K*Z**j)+z1*delta
+        assert expand(u1*V-z1*b1-U*V+Z*(R+K*Z**j)) == 0
+        spec = u1.subs({U:xx**N, V:K*yy**N, Z:xx*yy, R:0})
+        assert expand(spec-(xx-L*K**h*yy**b)**N) == 0
+    print("Fixed pencil: axis orders, boundary chart and cyclic shears OK", count)
+
+
 if __name__ == "__main__":
+    check_fixed_kernel()
     check_line_fixed()
     check_line_terminal()
     check_line_ruling_chain()

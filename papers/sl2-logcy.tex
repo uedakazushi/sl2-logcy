@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.84（研究草稿）}
+\date{2026年12月25日\quad v0.85（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -556,13 +556,23 @@ $z^2=yv^2+y^{2r}$ に非自明な加法群作用を得て矛盾する。
 （定理\ref{th:line-ruling-parity}、\ref{th:line-ruling-odd}）。
 有限降下後の分数次数には、先に述べた分母の極の比較を用いる。
 
-固定された無限遠点では、四初項が生成する環の超越次数は一または二である。
-二の場合、重みの低い関係式を三つの型に分け、
-その関係式を殺す局所冪零導分を二次錐上に得る。
-二つの場合にはその核を明示できる（定理\ref{th:line-fixed-initial}）。
-一の場合にも、直線次数の比または原始化した最小次数が大きければ、
-一次元部分群に沿う指数幅から三型のいずれかの関係式を得る
-（定理\ref{th:line-fixed-width}）。
+固定点では四初項の超越次数が一でも二でも、三型のいずれかの
+関係式に帰着する。全ての $P_H$ とこの関係式を殺す最高導分があり、
+その核は全ての場合に二変数多項式環となる（定理\ref{th:line-fixed-initial}、
+\ref{th:line-fixed-all}、\ref{th:line-fixed-kernel}）。
+核の中で $R$ は素元で、$P_H$ の初項における重複度はちょうど
+$R$ の指数に等しい（系\ref{cor:line-fixed-common}）。
+超越次数一では一次元部分群による指数幅の方法
+（定理\ref{th:line-fixed-width}）を越えて、最高導分の軌道を射影した鉛筆を使う。
+一般の有理曲面の射影直線ファイバーの構造（\cite[\S 2C]{PelkaRazny} 参照）と
+トーリック曲面の解消（\cite[定理6.2]{BFKtoric}）を用い、
+基点がトーラス内で四辺が全て水平なら四つの座標特異点に対し
+解消の鎖を支える成分が高々三つになることを示す。
+垂直な辺があれば、その補集合から三変数の作用に移り、除いた軸上での
+消滅から元の二次錐の低い重みの不変式を取り出す。
+第一型と第二型の一部では $uv=z(R+\kappa z^j)$ と表示し、
+$R=1$ 上の不変式の持ち上げと $R=0$ 上の巡回被覆により、
+核のもう一つの生成元が零ファイバー上で一変数の冪になることを示す。
 三次模型の有限自由射では、二つの軸でのノルムを計算すると一方で巻き数の絶対値が一となる。
 最大次数三十の配置では、重み $(5,3,4)$ の射影平面上の節曲線に続いて、
 斉次局所冪零導分の不変曲線の滑らかさと、重みを変えたときに現れる
@@ -1023,6 +1033,9 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/line-fixed}
 \input{sections/line-fixed-initial}
 \input{sections/line-fixed-width}
+\input{sections/line-fixed-pencil}
+\input{sections/line-fixed-boundary}
+\input{sections/line-fixed-kernel}
 \input{sections/line-cusp-next}
 \input{sections/involution}
 \input{sections/gaaction}
