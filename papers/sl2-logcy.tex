@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月26日\quad v0.132（研究草稿）}
+\date{2026年12月26日\quad v0.133（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -70,7 +70,9 @@ $E_6,E_7,E_8$ 型を全て排除する。従って輪型で一般点上の曲面
 アフィンな場合には、単元の零ファイバー上で横断面の交点数と
 重複度を指定した多項式補間を用い、二列の端がそれぞれ分離することを示す。
 これによりアフィン二列で多項式グラフと一次の直線型への帰着が残るのは、
-二種類のアフィン修正の認識に限られる。
+二種類の表示を持つ一系列のアフィン修正 $B_p$ の認識に限られる。
+その退化上に $\deg p$ 個の円錐点を持つ完全 Lagrange 部分集合を構成し、
+超局所層のリンクへの制限に関する比較条件の下で全次数を排除する。この比較は未完成である。
 各列に無限遠の端が一つずつあり有限の端が二つの非零値にある場合、
 列の長さの和が三以上なら、開部分の同型が周囲に一意に延びる。
 同じ表示で各値の端を一つずつにできない場合の候補は、二次曲面に沿う修正と
@@ -97,6 +99,22 @@ $E_6,E_7,E_8$ 型を全て排除する。従って輪型で一般点上の曲面
 $U\subset G$ を滑らかな射影多様体 $Y$ と被約単純正規交叉（SNC）因子 $B$ によって
 $U=Y\setminus B,\ K_Y+B\sim0$ と書けるとき、厳密な log Calabi--Yau（log CY）と呼ぶ。
 分類の同値関係は開多様体の双正則な代数的同型である。埋め込み、体積形式、単元の基底は指定しない。
+
+\subsection{完全分類に残る一つの認識問題}
+第\ref{sec:summary}節の一覧の網羅性は、二次曲面上の曲線に沿う修正 $B_p$ が
+$\deg p\ge3$ なら $G$ と同型でないことに帰着する。異なる二つの有限値から得る
+この表示は、零の上から来る三次模型も $Y_h\simeq B_{h/2}$ として含む
+（命題\ref{prop:one-ambient}、系\ref{cor:single-test}）。
+三次模型の開部分の同型は根の積と和から決定できる（命題\ref{prop:cubic-open}）。
+
+次数評価を経由しない方法では、修正の退化の中で実球面を円周で持ち上げ、
+正の交点ごとに一つの Harvey--Lawson 円錐を作る（命題\ref{prop:quadric-link}）。
+Nadler の計算 \cite[定理1.4, 系1.5]{NadlerCone} は一つの円錐の局所圏と制限を与える。
+Nadler--Shende の特殊化 \cite[系9.10]{NSQuant} は埋め込まれたコンパクトな
+完全持ち上げに適用でき、層別の仮定には \cite[補題3.2.2, 3.2.8]{LNSCorrespondences} を使う。
+本稿で必要なのは、複数の円錐で円周方向の指標を同時に比較することである。
+小節\ref{subsec:cone-descent}の条件 (H) があれば二つの直交対象が生じ、
+$T^*S^3$ での特殊化と矛盾する。比較の証明案と条件付きの結論を区別する。
 
 \subsection{結果}
 定数を除いた単元の階数 $\ell$ は $G\setminus U$ の因子的成分の個数に等しい。
@@ -943,7 +961,7 @@ $D>1+\gcd(l,q)$ となる。実際、巡回被覆上で関係式の重みを戻�
 剪断後の次の二項式で $q/2$ を超える次数の降下がある
 （定理\ref{th:line-upower-binomial}）。
 初項が従属して局所化で補正が終わる場合と、初項の独立性によらず補正が終わらない場合が残り、
-他の型を含む固定点全体の排除は未解決である。
+直線次数による固定点全体の排除は未解決である。
 
 三次模型の有限自由射では、二つの軸でのノルムを計算すると一方で巻き数の絶対値が一となる。
 最大次数三十の配置では、重み $(5,3,4)$ の射影平面上の節曲線に続いて、
@@ -1516,6 +1534,10 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/line-upower-prior}
 \input{sections/line-upower-triple}
 \input{sections/line-upower-harmonic}
+\input{sections/unmarked-model}
+\input{sections/cubic-open}
+\input{sections/quadric-cones}
+\input{sections/cone-descent}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

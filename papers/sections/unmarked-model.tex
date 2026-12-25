@@ -1,0 +1,67 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{例外面を忘れた二つの模型の統合}
+\label{subsec:unmarked-model}
+ここでは周囲の同型だけを問題にする。小節\ref{subsec:relative-quadric}の
+$B_p$ で $(X,Y,Z)=(V,x,t)$、$D=t+1$、$y=tD-Vx$ と書く。
+この $t$ は規格化後の座標であって、除く因子を指定していない。
+$L=\deg p\ge3$、$\ell_p=\lc(p)$ とする。
+
+\begin{proposition}\label{prop:one-ambient}
+$B_p$ は次の二つのチャートを $xu\ne0$ で $(t,x,u)$ により貼ったもののアフィン化である。
+\[
+ xb=t^{L-1}-(t+1)u,\quad u\ne0,\qquad
+ uW=Q(t,x):=x^L(x-p(t/x)),\quad x\ne0.
+\]
+特に任意の三次多項式 $h$ に対して $Y_h\simeq B_{h/2}$ である。
+\end{proposition}
+\begin{proof}
+$q=(Q+\ell_p t^L)/x$ と置く。次は $B_p$ 上正則である。
+\[
+ W=-\ell_p y,\qquad
+ u=-Q/(\ell_p y),\qquad b=(-t^{L-1}V+Dq/\ell_p)/y .
+\]
+実際、分子は $\Gamma_p$ の稠密開集合 $x\ne0$ 上で
+$t/x=v,\ x=p(v),\ V=tD/x$ により消える。
+直接計算すると $xb=t^{L-1}-Du$ である。
+$x\ne0$ では中心のイデアルは $(y,Q)$ で、第二のチャートを得る。
+$u\ne0$ では第一のチャートへの射は $x\ne0$ で同型である。
+$x=0$ では $t^{L-1}=Du$ なので $tD\ne0$、$y=tD$ であり、
+$u=t^{L-1}/D$、$b$ は $V$ の可逆な一次式である。
+従ってこの射は全単射であり、標的は滑らかなので Zariski の主定理で同型である。
+$x=u=0$ なら $t=y=0$ で、$p$ の根に対応する有限本の直線の合併に含まれる。
+正規性と余次元二からアフィン化の主張を得る。
+
+$L=3$ で命題\ref{prop:zero-cubic-ambient}の座標を
+$(x_0,X_0,T,u)=(2x,2b,2t-u,u)$ と取れば
+$x_0 X_0=T^2-u(u+4)$ となる。$h=2p$ に対し
+$x_0^3(x_0-h(T/x_0))$ は $u$ を法として $16Q(t,x)$ に等しい。
+従って差を $u$ で割って $16W$ に加えると、第二チャートも可逆に移る。
+\end{proof}
+
+\begin{remark}
+第一チャートの式で $u$ から
+$(t^{L-1}-(-1)^{L-1})/(t+1)$ を引くと、局所化前の三次元多様体は $G$ である。
+ここで修正の台 $u=0$ は $A_{L-2}$ 型曲面である。
+一方、$p(v)=v^3+v+1$ とすると定理\ref{th:relative-cubic}と命題\ref{prop:one-ambient}より
+$B_p\simeq B_{-p}$ だが、例外面 $E_p,E_{-p}$ を対応させられない。
+実際、定理\ref{th:relative-quadric}の変換では二次の係数から平行移動が零となり、
+$\lambda^4=\lambda^2=-1$ が必要である。
+従って例外面の標識を周囲の同型類から復元する方針には反例がある。
+\end{remark}
+
+\begin{corollary}\label{cor:single-test}
+第\ref{sec:summary}節の (P) は次と同値である。
+\[
+ \tag{B}\label{eq:unmarked-test}
+ B_p\not\simeq G\qquad(p\in\C[v],\ \deg p\ge3).
+\]
+\end{corollary}
+\begin{proof}
+系\ref{cor:zero-finished}と命題\ref{prop:gap-two-quadric}に至る場合分けで、
+(P) に残る周囲は $Y_h$ と $B_\varphi$ である。前者には命題\ref{prop:one-ambient}、
+後者には小節\ref{subsec:relative-quadric}の規格化を適用する。
+逆に任意の $p$ に対し $\varphi(v)=c+vp(v)$、$d=c-1$ と取る。
+$c=0,1$ と $vp(v)$ の臨界値の負を避ければ $\varphi$ は単根しか持たず、
+命題\ref{prop:gap-two-quadric}第三項が適用できる。
+このとき $B_\varphi=B_p$ なので、同型が一つでもあれば (P) は偽となる。
+\end{proof}

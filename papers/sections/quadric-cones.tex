@@ -1,0 +1,150 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{修正の退化と実球面の上の円錐}
+\label{subsec:quadric-cones}
+$L=\deg p\ge3$ とする。標準円錐とは
+\[
+ C_{\rm HL}=\{|a|=|b|=|w|,\ abw\in\mathbb R_{\ge0}\}\subset\C^3
+\]
+を指す。符号は一方だけを取る。リンクは角度の和が零の二次元トーラスである。
+
+\begin{lemma}\label{lem:degenerate-quadric}
+$f=Z(Z+1)-XY,\ S=(f=0),\ \Gamma=\Gamma_p$ とする。
+$B_p$ を非零ファイバーとし、中心ファイバーが
+\[
+ D_p=\{r\lambda=s(q)\mid q\in S,\ r\in\C,\
+ \lambda\in\mathcal O_S(\Gamma)_q\}
+\]
+である滑らかなアフィン族がある。ここで $s$ は $\Gamma$ の標準切断である。
+中心ファイバーの $r\ne0$ 上で
+\[
+ \Omega_0=\frac{dr}{r}\wedge\operatorname{Res}_{S}
+ \frac{dX\wedge dY\wedge dZ}{f}
+\]
+となる相対正則三形式を取れる（全体の符号は固定しない）。
+\end{lemma}
+\begin{proof}
+$R=\C[X,Y,Z]$ とし、$R[r,r^{-1}]$ の部分環 $R[r,I_p/r]$ のスペクトルから
+$\epsilon=f/r$ により直線に写す。$\epsilon\ne0$ では $r=f/\epsilon$ を消去する。
+$r=0$ の上では $\Gamma$ の近くで $f,g,b$ を局所座標、$I_p=(f,g)$ と取ると
+$f=r\epsilon,\ g=r\lambda$ である。従って射は滑らかである。
+$g'=Ag+Bf$ なら $\lambda'=A\lambda+B\epsilon$ なので中心で所望の貼り合わせになる。
+非零ファイバー上の $dX\wedge dY\wedge dZ/f$ は相対微分で
+$df\wedge dg\wedge db/f=dr\wedge d\lambda\wedge db$
+を使うと正則に延びる。$r\ne0$ では $df/f=dr/r$ から主張を得る。
+\end{proof}
+
+\begin{lemma}\label{lem:positive-real-quadric}
+$p$ を対の同型で取り替えてよいとする。
+$S$ に実形の球面 $\Sigma$ があり、$\Gamma$ とちょうど $L$ 点で交わり、
+全ての交点が正の横断交点になる。各点で $\Gamma=(z=0)$、
+$\Sigma=(w=\bar z)$ となる正則座標を取れる。
+\end{lemma}
+\begin{proof}
+定理\ref{th:relative-quadric}より平行移動で $p(0)\ne0$ とする。
+$Z\in\mathbb R,\ X=-R^2\bar Y$ で定める球面を用いる。正数 $R$ は大きく取る。
+$v=X/(Z+1)=Z/Y$ を使うチャートでは
+\[
+ Z=vY,\quad X=v(1+vY),\qquad
+ \Sigma:\ Y=-\bar v/(R^2+|v|^2),\qquad \Gamma:\ Y=p(v).
+\]
+球面の残る一点は $(0,0,-1)$ で $\Gamma$ に属さない。向きは $v$ で定める。
+摂動の絶対値は $1/(2R)$ 以下なので解は $p$ の根の近くに限る。
+$m$ 重根 $a\ne0$ の近くでは $|v-a|^m=O(R^{-2})$ であり、
+$v=a+R^{-2/m}\zeta$ として方程式を $R^2$ 倍すると、有界集合上 $C^1$ で
+$c\zeta^m+\bar a=0$ に収束する。$c$ は $a$ での最初の非零係数である。
+極限の各単根は陰函数定理によりただ一つの正の横断解を与え、他に解はない。
+$z=Y-p(v)$、実形の対合を $\sigma$ として $w=\overline{z\circ\sigma}$ と取る。
+球面上で $dz,d\bar z$ が複素一次独立なので、これは正則座標である。
+\end{proof}
+
+\begin{proposition}\label{prop:quadric-link}
+$D_p$ に狭義多重劣調和函数 $\Psi$ と、$\lambda_\Psi$ が滑らかな部分で零となる
+コンパクトな部分集合 $K$ が存在する。$K$ は $L$ 個の頂点の近くで
+完全 Darboux 座標により $C_{\rm HL}$ となり、その補集合は
+\[
+ K^*=(S^2\setminus\{q_1,\ldots,q_L\})\times S^1
+\]
+である。円周は $\arg r$ により自明化される。リンクの角度の格子で
+円周は $e_1-e_2$、$\arg r$ を固定した各正の小周回は $e_2-e_3$ となる。
+また $\int_K\Omega_0\ne0$ である。
+\end{proposition}
+\begin{proof}
+まず $S$ 上に $\Sigma$ で一階まで消える固有な狭義多重劣調和函数 $\phi$ を取る。
+実形を標準実球面にするアフィン座標の虚部の二乗和でよい。
+補題\ref{lem:positive-real-quadric}の各座標球で中心の近くを
+$|z-\bar w|^2$ に取り替える。この二函数はともに狭義で、中心からの距離を $d$ とすると
+差は $O(d^2)$、その微分は $O(d)$ である。$\log d$ の十分長い区間で切り替え、
+切断函数の一、二階微分を $O(\eta/d),O(\eta/d^2)$ とすれば
+Levi 形式の凸結合からの誤差は $O(\eta)$ で済む。従って狭義性を保てる。
+
+束の計量 $h$ は中心の近くで $s=z$ とする枠について平坦に取る。
+$\rho=|z|$ とし、小円板で一、その外の小環で零まで下がる滑らかな $\chi(\rho)$ を用いる。
+底の滑らかな非負函数 $F$ を、球面の近くで根の座標球では
+$\rho(1-\chi)$、その外では $\|s\|_h$ とする。
+切り替えの台は平坦な領域の内部に取り、球面上で $\Gamma$ と離れた部分では
+$\Gamma$ を避ける。これらの指定は一致するので、底の切断函数で台をコンパクトにできる。
+必要なコンパクト領域の近くで使う函数は
+\[
+ \Psi=\phi+\delta H,\qquad H=|r|^2+\|\lambda\|_h^2-2F,\qquad 0<\delta\ll1 .
+\]
+
+球面上で $|r|=\|\lambda\|_h$ を課す。$\chi=0$ の領域では
+$H=(|r|-\|\lambda\|_h)^2$ なので $d\Psi=0$ となる。
+根の近くでは底の実円板だけを次のグラフに変える。
+\[
+ r\lambda=z,\quad |r|=|\lambda|=\sqrt{\rho},\qquad
+ w=\frac{\bar z}{\rho}\sqrt{\rho^2+\delta\rho(\chi+\rho\chi')}.
+\]
+遷移環は零から離れるので $\delta$ を小さくすれば正の平方根を取れる。
+外では元の円板に一致し、$\rho=0$ では一点を加える。
+$\theta=\arg z$ とすると $zw$ は実であり、
+$-d\Psi\circ J$ の制限は
+$2(\rho^2-|w|^2+\delta\rho(\chi+\rho\chi'))d\theta=0$ となる。
+頂点の近くで
+\[
+ (r,\lambda,w)\longmapsto (a,b,w)=
+ (r\sqrt{\delta+|\lambda|^2},\lambda\sqrt{\delta+|r|^2},w)
+\]
+は微分可逆で、標準の二乗ノルムの原始形式の引き戻しとの差は
+$-2\operatorname{Re}(zw)$ に由来する完全形式である。
+像は正確に $C_{\rm HL}$ である。作用
+$R_\alpha:(r,\lambda)\mapsto(e^{i\alpha}r,e^{-i\alpha}\lambda)$ はここで
+$\operatorname{diag}(e^{i\alpha},e^{-i\alpha},1)$ となる。
+$\arg w=-\theta$ と各交点の正値性からリンクの二方向も分かる。
+
+大域的な狭義性を補う。アフィン性より双対束の有限個の生成切断の評価の二乗和で
+計量 $h_0$ を作り、$h$ はコンパクト集合の外で $h_0$ に等しくしておく。
+$B=|r|^2+\|\lambda\|_{h_0}^2$ は多重劣調和で縦に狭義である。
+$C>1$ を十分大きくし、$H$ と $CB-A$ の滑らかな正則化最大値で $H$ を置き換える。
+これは最大値を差が一未満の所だけで凸かつ各変数に非減少に平滑化したものである。
+$A$ を大きくすれば上の集合の固定近傍では $H$ のままである
+（小さい $\delta$ にわたり像は一つのコンパクト集合に入る）。
+$B$ が十分大きい所では $CB-A$ となる。底で変更した部分の上の残りは
+コンパクトで、束と自明直線の直和上で縦の Levi 形式には正の一様下界がある。
+従って $\phi$ の横方向の正値性により $\delta$ を小さくすれば全体で狭義となる。
+$D_p$ に制限しても狭義である。全ての操作は $R_\alpha$ 不変である。
+
+最後に $K$ を向き付けた三サイクルと見る。頂点を除き円周積分すると、
+周期は符号を除き $2\pi i$ と底の変形した球面上での留数積分との積になる。
+頂点近くの積分は円錐座標で収束する。底のグラフは元の円板と境界を固定して
+ホモトピックなので、積分は $\Sigma$ 上で計算できる
+（半径 $\rho$ の小円を除いて比較すると、側面積は $O(\rho)$ である）。
+留数は符号を除き $dv\wedge dY$ で、制限は
+$-R^2\,dv\wedge d\bar v/(R^2+|v|^2)^2$ だから積分は零でない。
+\end{proof}
+
+\begin{corollary}\label{cor:carry-link}
+$B_p$ が $G$ と双正則同型なら、$K$ の近傍が $T^*S^3$ に完全に埋め込まれ、
+$K$ の像の零切断への射影は全射である。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:degenerate-quadric}の全空間の閉埋め込みの二乗ノルムを $\rho$ とする。
+補題\ref{lem:psh-quadric}によりまず中心で $C\lambda_\rho$ に完全に移す。
+この移動は包含とホモトピックである。像のコンパクト近傍でだけ族を滑らかに自明化し、
+各ファイバーの $C\lambda_\rho$ を引き戻して同じ Moser 方程式を短時間解く。
+さらに近傍を縮めれば小さい非零 $\epsilon$ まで完全に運べる。相対三形式の周期は
+連続なので非零のままである。従って $B_p$ での三次ホモロジー類は非零である。
+仮定の同型と再度の補題\ref{lem:psh-quadric}で余接束へ移す。
+この移動も同型と包含の合成にホモトピックであるから、射影が一点を欠けば
+三次ホモロジー類が零となり矛盾する。
+\end{proof}

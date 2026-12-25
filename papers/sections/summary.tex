@@ -30,9 +30,11 @@ $(2,1,1)$ で有限の端の値が非零なら多項式グラフに帰着する�
 有限の端に零を含む $(2,1,1)$ と $(1,1,2)$ では、定理\ref{th:zero-separation}により
 長さにかかわらず両列が零の上で (E) を満たす。
 $(2,1,1)$ で値が零なら周囲の座標環の候補は有限個である（系\ref{cor:zero-bounded}）。
-多項式グラフへの帰着が未決定の最小表示は
+多項式グラフに帰着しない場合に残る最小表示は
 $(M,N,R,S)=(2,4,2,3)$ だけである（系\ref{cor:zero-finished}）。
-この周囲には命題\ref{prop:zero-cubic-ambient}の三次多項式による表示がある。
+この周囲は $Y_h\simeq B_{h/2}$ である（命題\ref{prop:zero-cubic-ambient}、\ref{prop:one-ambient}）。
+命題\ref{prop:cubic-open}で開部分の同型を判定し、多項式グラフの族と区別した。
+未決定なのはこの周囲が $G$ と同型になり得るかである。
 定理\ref{th:relative-cubic}で例外面を指定した同型を分類した。
 $G$ に同型なら例外面の方程式の標準次数は七以上であり、
 どの行列成分も修正前の二次錐に沿って極を持つ
@@ -434,7 +436,7 @@ $U_{D,B}$（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）、式\eqref
 \end{theorem}
 
 \subsection{未解決の部分の帰着先}
-完全分類には次の仮定一つで十分である。
+以下の一覧の網羅性を決める条件を記す。
 \begin{description}
 \item[(P)] アフィンな二列の場合、ある表示で多項式グラフの列を持つか、$\deg_t P=1$ の直線型となる。
 ここでは実現する埋め込みの取り直しを許す。
@@ -482,10 +484,17 @@ $U_{D,B}$（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）、式\eqref
 命題\ref{prop:finite-p}は固定した周囲での表示の判定に使える。
 開部分の同型しか要しない場合は、例えば定理\ref{th:zero-two}のように周囲も取り替えられる。
 例外型の非存在には定理\ref{th:etype-none}を用いている。
-(P) を証明するには、系\ref{cor:zero-finished}の三次模型 $Y_h$ と
-二つの非零値での命題\ref{prop:gap-two-quadric}の $B_\varphi$ について
-$G$ との同型を排除すれば十分である。
-$B_\varphi\simeq G$ なら (P) の反例を与える。
-例外面付きの同型の判定（定理\ref{th:relative-quadric}）だけでは認識は決まらない。
-この形での完全分類に (P) が必要であることまでは主張しない。
+例外面を標識した同型の判定だけでは周囲の認識は決まらない
+（命題\ref{prop:one-ambient}の直後の例）。
 \end{remark}
+
+\begin{corollary}\label{cor:complete-link}
+定理\ref{th:complete}の一覧の網羅性、(P)、\eqref{eq:unmarked-test} は同値である。
+全ての $p$ について小節\ref{subsec:cone-descent}の比較条件 (H) が成立すれば、
+この一覧が完全分類を与える。
+\end{corollary}
+\begin{proof}
+一覧のアフィン二列の各項は (P) の表示を持つ。他の項との区別は
+定理\ref{th:complete}の証明で使った不変量による。逆向きは同定理による。
+残りは系\ref{cor:single-test}と系\ref{cor:carry-link}、命題\ref{prop:link-test}である。
+\end{proof}

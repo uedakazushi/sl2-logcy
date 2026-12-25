@@ -1,0 +1,125 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{三次模型の開部分と二根の積の平方類}
+\label{subsec:cubic-open}
+命題\ref{prop:one-ambient}の同型は周囲を比較する。ここでは命題\ref{prop:zero-cubic-ambient}の
+座標 $x,X,T,u$ に戻り、開部分を指定する単元も追跡する。
+三次多項式 $h$ と $a\in\C$, $a^2\ne1$ に対し
+\[
+ U_{h,a}=Y_h\setminus\{t=0\},\qquad t=T+au
+\]
+と置く。$h$ の非零根は全て単純とする。零の重複度には制限を置かない。
+
+\begin{proposition}\label{prop:cubic-open}
+\begin{enumerate}
+\item $U_{h,a}$ はアフィンな厳密 log CY で、定数を除く単元群は $t$ で生成される。
+定理\ref{th:zero-gap}の最小表示 $(2,4,2,3)$ から得る開部分はこの形である。
+\item $U_{h,a}\simeq U_{g,b}$ の必要十分条件は
+\[
+ \lambda\in\{1,-1\},\quad \beta\in\C^*,\qquad
+ b\lambda=a,\qquad \beta g(\beta z)=\lambda h(z)
+\]
+を満たす $\lambda,\beta$ が存在することである。このとき周囲へ延びる同型を選べる。
+\item $U_{h,a}$ は定理\ref{th:polyrow-standard}の (I), (II) および
+定理\ref{th:line-row}の一次の直線型のどれとも同型でない。
+$U_{h,a}$ が $G$ への開埋め込みを持つことは $Y_h\simeq G$ と同値である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\smallskip\noindent\textbf{二列と端。}
+$Q_h(t,x)=x^3(x-h(t/x))$ と置く。$x=u=0$ なら $T=0$ なので、
+$U_{h,a}$ は二チャート
+\[
+ \begin{aligned}
+ xX&=P_a(t,u)=t^2-(2at+4)u+(a^2-1)u^2 &&(u\ne0),\\
+ uW&=Q_h(t,x) &&(x\ne0)
+ \end{aligned}
+\]
+の $t\ne0$ の部分で覆われる。第二式では $W$ に
+$(Q_h(t,x)-Q_h(T,x))/u$ を加えた。これは多項式である。
+この開部分は定理\ref{th:relative-cubic}の滑らかなアフィン多様体の主開集合であり、
+$xu\ne0$ のトーラスの単項式が両軸上でも単元となるには $x,u$ の指数が零でなければならない。
+
+第一列は $u=(w-1)^2/w$, $T=w-w^{-1}$ であり、
+$t$ の零は $w=1,(a-1)/(a+1)$ でベクトルは $(2,1),(0,1)$ となる。
+二極 $w=\infty,0$ で $t/u$ の値は $a+1,a-1$ である。
+第二列は $z=t/x$, $x=h(z)$, $t=zh(z)$ で、
+$z=0,\infty$ のベクトルは $(k,k+1),(-3,-4)$（$k=\ord_0 h$）である。
+非零根では $(1,1)$ で $t/x$ の値が互いに異なる。
+よって定理\ref{th:criterion}の (E) から厳密性が従う。
+
+逆に最小表示 $(2,4,2,3)$ では命題\ref{prop:zero-cubic-ambient}の証明で
+$t=H(u)+BT$, $H(0)=0$, $B\in\C^*$ と書いた。
+$u,T$ は二極でともに単純極を持ち、$t$ も両方で単純極を持つので、
+$\deg H\le1$ であり、$B$ で割れば $t=T+au$, $a^2\ne1$ となる。
+第二列で $h$ の非零根の重複度が $m$ ならベクトルは $(m,m)$ だから、
+定理\ref{th:winding}より $m=1$ である。
+
+\smallskip\noindent\textbf{二つの開部分の比較。}
+同型は $t'=\lambda t^\epsilon$, $\lambda\in\C^*$, $\epsilon=\pm1$ を誘導する。
+両列のパラメータ表示は $w=(u+2+T)/2$, $z=t/x$ で逆が取れるので、
+一般点上の多項式はいずれも既約で、その次数は $2,4$ と相異なる。
+補題\ref{lem:one-split-mutations}により
+各列の根集合は一斉反転の有無と $\C(t)^*$ 倍を除いて対応する。
+第一列の二根の積と和は順に
+\[
+ N_a=\frac{t^2}{a^2-1},\qquad S_a=\frac{2at+4}{a^2-1}
+\]
+である。二根の反転は集合として $1/N_a$ 倍なので、積を比較すると
+対応は $u'=\nu t^{\epsilon-1}u$, $\nu\in\C^*$ と書ける。
+$\epsilon=-1$ なら $\nu t^{-2} S_a$ の $t^{-2}$ の係数が非零となり
+$S_b(t')$ に一致しない。よって $\epsilon=1$ であり、和と積から
+\[
+ \nu=(a^2-1)/(b^2-1)=\lambda^2,\qquad b\lambda=a
+\]
+を得る。従って $\lambda^2=1$ である。
+第二列の四根の積は $-(\lc h)t^3$ である。根集合の対応を
+$x'=m(t)x^e$, $e=\pm1$ とすれば $3=4\ord_0m+3e$ より $e=1$、
+さらに $m(t)^4$ が定数なので $m(t)=\mu\in\C^*$ となる。
+$z'=t'/x'=\beta z$, $\beta=\lambda/\mu$ と置けば所要の式を得る。
+逆にその式が成り立てば
+\[
+ (x,T,X,u)\longmapsto(\mu x,\lambda T,\mu^{-1}X,u)
+\]
+が定理\ref{th:relative-cubic}の平行移動のない同型を与え、$t'=\lambda t$ である。
+
+\smallskip\noindent\textbf{既知の族との区別と実現。}
+長さ二の列の根の積が $\C(t)$ で平方かどうかは、
+倍率、反転、底の変換で変わらない。ここでは $N_a$ は平方である。
+他方、列の長さが $2,4$ である (I), (II) では長さ二の列の積は
+非定数一次式の定数倍である。実際、多項式グラフなら定数項を比較すればよく、
+式\eqref{eq:family}の $q=2$ の列でも $H=uF(u)-(1+u)(t+c)$ の
+最高次係数は非零定数、定数項は $-(t+c)$ である。
+また (II) の多項式グラフでない列は必ず長さ四である。
+直線型には長さ一の列がある。従ってこれらとの重なりはない。
+
+$G$ に開埋め込みがあれば、アフィン性と定理\ref{th:holes}から像は
+素元 $t'=\lambda t^{\pm1}$ の非消滅集合となる。
+移した二座標を定理\ref{th:axes}で規格化するのに必要な倍率は
+定数と $t'$ の冪の積だけである。実際、有限非零値の各ファイバーには
+$xu\ne0$ のトーラスがあり、両座標の位数は零である。
+両列の根の積と最高次係数から有限非零値には端がなく、第二列の根の積の $t'=0$ での位数は
+$\pm3$ に法四で合同なので、零の上には端がある。
+第一列で $t$ の零も極も二点ずつあるから、$t'$ はいずれの向きでも二極を持つ。
+従って定理\ref{th:punctures}より型は $(2,1,1)$ である。
+系\ref{cor:polyrow-restricted-recognition}と平方類の比較により多項式グラフへの帰着はできず、
+系\ref{cor:zero-finished}と第一項により、像はある $Y_g$ 内の $U_{g,b}$ として
+周囲ごと同定される。第二項より $Y_h\simeq Y_g\simeq G$ を得る。逆は明らかである。
+\end{proof}
+
+首一化して $h=z^3+c_2z^2+c_1z+c_0$ と書けば、第二項の同一視は
+$(a,c_2,c_1,c_0)$ への重み $(4,1,2,3)$ の $\mu_8$ 作用である。
+任意の三次多項式について、重根があれば定理\ref{th:relative-cubic}の平行移動で
+その根を零へ移せる。従ってこの開部分の実現判定には全ての三次模型が関わる。
+
+\begin{remark}\label{rem:cubic-open-involution}
+命題\ref{prop:cubic-open}の第二項で、全ての同型が周囲へ延びるとは限らない。実際、$x,t$ を固定し
+\[
+ u'=\frac{N_aQ_h(t,x)}{Q_h(t,0)u}
+     =-\frac{W}{(a^2-1)(\lc h)t}
+\]
+とする対合は周囲に延びない。$x\ne0$ では $u,W$ を単元倍を除いて交換し、
+$x=0$ では $u'=N_a/u$ が二根を交換する。
+従って被約な $x=0$ 上で $P_a(t,u')$ が消え、$X'=P_a(t,u')/x$ も正則である。
+一方、$t=0$ のトーラス $xu\ne0$ では $W=Q_h(0,x)/u$ が一般点で非零なので
+$u'$ が極を持つ。
+\end{remark}
