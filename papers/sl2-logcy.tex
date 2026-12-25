@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.96（研究草稿）}
+\date{2026年12月25日\quad v0.97（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -40,6 +40,8 @@
 $D,E$ 型では根の周期が単元の取り替えを有限個に制限する。
 特に $D_4$ 型では単元の次数に制限を設けず、全ての開部分を
 Fricke 三次曲面の五次元族で分類し、同型が周囲に延長することを示す。
+また周囲を指定せず、階乗的な滑らかなアフィン厳密 log CY 三次元多様体の中で
+この族と楕円型を、単元射の一般ファイバー、Euler 数と端のモノドロミーから認識する。
 さらに零ファイバーの横断面の交点数、根の周期と判別曲線の対数 Chern 数を比較し、
 最後に境界の付値の傾きの幅を評価して $D_r$ 型の $r\ge5$ を全て排除する。
 従ってこの五次元族で $D$ 型の全てが得られる。
@@ -187,6 +189,21 @@ $p=P+\gamma,\ q=Q+H(P)$ と、$p,q$ がともに一次式の四次元族の二�
 第\ref{sec:characterization}節では、楕円型の分類が周囲の多様体の内在的な性質だけを使うことに注目し、
 楕円型の開部分を持つ多様体が $G$ に限ることを示す（定理\ref{th:characterization}）。
 これにより双曲線予想は、非標準な $G_F$ が楕円型の開部分を持たないという主張と同値になる。
+
+同節の定理\ref{th:intrinsic-open}では、開部分 $U$ そのものを入力とする逆問題を解く。
+滑らかなアフィン厳密 log CY 三次元多様体で $\operatorname{Pic}(U)=0$、
+単元階数一とする。単元の生成元の一般ファイバーの交叉形式が根基の階数二、
+第二 Betti 数七を持つとき、$-\chi_c(U)\le8$ が七次元の楕円型の族を特徴付ける。
+根基の階数一で商が $D_4$、一端の二次ホモロジーの作用が自明なら、
+$-\chi_c(U)\le6$ の範囲で値は五と六に限られ、周囲としてそれぞれ
+$\A^3$ と $G$ を復元できる。
+楕円型では両端の判別式を同等に扱う。輪型では極を持つ付値を豊富因子で比較し、
+片端の有限モノドロミーから滑らかな埋め戻しを得る。
+さらに系\ref{cor:intrinsic-ranks}では商格子上の二つの固定階数の和が五以上で十分と示す。
+この強化には Friedman \cite[Theorems 3.14, 3.16]{FriedmanPairs} の曲面対の周期微分を使った
+定理\ref{th:etype-no-end-contact}の証明を $D_4$ に適用し、
+四次判別式の両端での極を評価する。
+
 第\ref{sec:bundle-rows}節では二列の場合の認識問題を二つの型で解く。
 両列が $u,x$ 上のグラフで $t$ の係数が単項式なら、$(x,u)$ は穴あき平面上の主 $\mathbb G_a$ 束を与え、
 長さ一のときに限り $G$ である（定理\ref{th:bundle-rows}）。
@@ -1018,6 +1035,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/axis-bv}
 \input{sections/standard}
 \input{sections/characterization}
+\input{sections/intrinsic-open}
 \input{sections/rows}
 \input{sections/polyrow}
 \input{sections/local}
