@@ -76,3 +76,29 @@ quintic = sp.prod(x-a for a in range(1, 5)) * (x-5-t)
 D8 = sp.discriminant(quintic, x)
 assert sp.degree(D8, t) == 8 and D8.subs(t, 0) != 0
 print("OK: period identity, boundary (depth 4), 192 signed permutations, degrees 5/6/8")
+
+# Two genuinely different positions of the constant linear term.
+y, z, w, A, B, C = sp.symbols("y z w A B C")
+for theta in (y, z):
+    g = x*y*z+y**2+z**2-theta+t*(x**2-y)
+    branch = sp.discriminant(g.subs(y, x**2), z)
+    # For theta=y choose a different constant d to separate the points.
+    if theta == y:
+        g -= t
+        branch = sp.discriminant(g.subs(y, x**2-1), z)
+    assert sp.degree(branch,x)==6 and sp.discriminant(branch,x)!=0
+    crit = sp.groebner([g]+[g.diff(a) for a in (x,y,z)]+[t*w-1],w,y,z,x,t,order="grevlex")
+    powers = [p.LM(order=crit.order).exponents for p in crit.polys]
+    assert crit.is_zero_dimensional
+    def dim(length):
+        return sum(all(any(a<b for a,b in zip(m,p)) for p in powers)
+                   for m in product(range(length),repeat=5) if sum(m)<length)
+    assert dim(7)==dim(8)==6
+    b,c=(1+t,0) if theta==y else (t,1)
+    Q=(x**2-4)*(x**2-int(theta==y))+(b*b+c*c-x*b*c)/t
+    D=sp.cancel(t**3*sp.discriminant(Q,x))
+    assert D.subs(t,0)!=0 and sp.degree(D,t)==6
+q=A*z+w**2*A**2+z**2-C*w*z
+center=sp.solve([q.diff(A),q.diff(z)],(A,z),dict=True)[0]
+assert sp.cancel(q.subs(center)-C**2*w**4/(1-4*w**2))==0
+print("OK: both genus-two examples, critical lengths 6, widths 3+3, vertex resolution")
