@@ -420,6 +420,52 @@ def second_width_tests():
     print('second width: denominator', pairs, 'resultant', cases)
 
 
+def edge_determinant_tests():
+    import sympy as sp
+    # Test the two presentations on a nonreduced filtered algebra of length six.
+    # This is a test of the algebra, with no ambient isomorphism assumed.
+    x, y, u = sp.symbols("x y u")
+    B = x**3 - sp.Rational(16, 3)*x + sp.Rational(10, 3)
+    f = 2*x*y + B
+    g = 1+y*y+y*(x*x-sp.Rational(7, 2))
+    Q = sp.Poly(sp.resultant(g, f, y), x, domain=sp.QQ).monic()
+    assert Q.degree() == 6 and Q.gcd(Q.diff()).degree() > 0
+    def mod(a):
+        return sp.Poly(a, x, domain=sp.QQ).rem(Q).as_expr()
+    Y = mod(-sp.invert(2*x, Q.as_expr(), x)*B)
+    def vec(a):
+        z = sp.Poly(mod(a), x)
+        return sp.Matrix([z.nth(i) for i in range(6)])
+    def poly(c):
+        return sum(v*u**i for i, v in enumerate(c))
+    def div(a, p):
+        return sp.Poly(a, u, domain=sp.QQ).exquo(p).as_expr()
+    def red(a, p):
+        return sp.Poly(a, u, domain=sp.QQ).rem(p).as_expr()
+    for t in (0, sp.Rational(1, 2), 1):
+        U = y+t*x*x+x
+        Ux = U.subs(y,Y)
+        powers = [sp.Integer(1)]
+        for i in range(6):
+            powers.append(mod(powers[-1]*Ux))
+        basis = sp.Matrix.hstack(*map(vec,powers[:6]))
+        inv = basis.inv()
+        p = sp.Poly(u**6-poly(inv*vec(powers[6])), u, domain=sp.QQ)
+        assert p.gcd(p.diff()).degree() > 0
+        r, s = (poly(inv*vec(z)) for z in (x,Y))
+        last = [div(a.subs({x:r,y:s}),p) for a in (f,g,u-U)]
+        # After restriction the first two columns are ordinary partials.
+        M = sp.Matrix([f,g,u-U]).jacobian([x,y]).subs({x:r,y:s})
+        det = red(M.row_join(sp.Matrix(last)).det(),p)
+        mi = sp.invert(det, p.as_expr(),u)
+        assert sp.degree(mi,u) == 3
+        low = (1,x,x**2,Y,x*Y)
+        for a in low:
+            assert red(mi*poly(inv*vec(a)),p).coeff(u,5) == 0
+        assert red(mi*u**2,p).coeff(u,5) != 0
+    print("length six with a repeated root: inverse determinants of degree three checked")
+
+
 def edge_tests():
     import sympy as sp
     from math import comb
@@ -460,6 +506,21 @@ def edge_tests():
                 t = gb.reduce(sp.expand(t*cls))[1]
                 assert t != 0
             assert gb.reduce(sp.expand(t*h[0]))[1] == 0
+        if K == 1:
+            b, e2 = -h[1], e[2]
+            point = gb.reduce(sp.expand(b*b))[1]
+            assert point != 0 and gb.reduce(sp.expand(e2*e2))[1] == point
+            assert gb.reduce(sp.expand(b*e2))[1] == 0
+            for t in (0, sp.Rational(1, 2), 1):
+                sq = gb.reduce(sp.expand(((1-t)*b-t*e2)**2))[1]
+                assert sq == ((1-t)**2+t**2)*point and sq != 0
+            # The nodal graph at p0=beta=1 has contact through order 8.
+            x, v = sp.symbols('x v')
+            psi = sp.series(x/sp.sqrt(1-x), x, 0, 8).removeO()
+            assert psi.coeff(x, 2) == sp.Rational(1, 2)
+            g = sp.expand((1-x)*(v+psi)**2-x**2)
+            assert min(i+8*j for i,j in sp.Poly(g, x, v).monoms()) == 9
+            print("central fibre K 1: three squares and nodal contact 9/4 checked")
         print("central fibre K", K, "length", count, "both top powers nonzero")
     x, c, k, lam, eta, mu, b1, b2, b3 = sp.symbols('x c k lam eta mu b1 b2 b3')
     B = mu*x**3+b1*x**2+b2*x+b3
@@ -539,4 +600,5 @@ if __name__ == "__main__":
     shifted_tests()
     second_width_tests()
     edge_tests()
+    edge_determinant_tests()
     repeated_edge_tests()
