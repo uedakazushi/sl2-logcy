@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.123（研究草稿）}
+\date{2026年12月25日\quad v0.124（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -839,6 +839,11 @@ $\beta$ が定数なら $n_s\in\{2,3,4\}$、一次なら $|n_s|=k$ となる
 軸の $Z=\infty$ 上で全て極を持つなら、短い中心の個数は $h$ を割る。
 ここで零を取らないと仮定するだけでも、$\deg_a f=|n_l|L_p>|n_s|L_p$ は
 除かれる（系\ref{cor:line-power-finite}）。
+さらに $\deg_a f=\max(|n_s|,|n_l|)L_p$ なら、軸の $Z=\infty$ 上に
+有限非零値が現れ、零もあれば $h\ge3$ となる（定理\ref{th:line-power-axiszero}）。
+短い側の指数が非零なら、両枝の展開を比較して、短い中心の個数を $M$ とすると
+$\beta^M$ は $p$ を法として非零定数となる。重根も含む
+（補題\ref{lem:line-power-beta-congruence}、系\ref{cor:line-power-beta-constant}）。
 二乗型全体の排除は未解決である。
 また両模型で $c_*,d_*$ が従属し、一次補正が $d$ の局所化で終わるなら、
 平面の標準表示で初項を消す分母より大きい分母が必要となる
@@ -849,6 +854,16 @@ $\beta$ が定数なら $n_s\in\{2,3,4\}$、一次なら $|n_s|=k$ となる
 $n>l$ なら最初の関係の指数 $u$ 以上の $r$ が必要である
 （定理\ref{th:line-upower-face}、系\ref{cor:line-upower-face-small}、
 定理\ref{th:line-upower-face-negative}、系\ref{cor:line-upower-face-index}）。
+$t>0$ では分母のない部分を別に扱い、上辺の係数を制限する
+（定理\ref{th:line-upower-offset}、系\ref{cor:line-upower-offset-edge}）。
+平面の各段の間でも最高部の位数が使える（定理\ref{th:line-upower-wall}）。
+特に $t\le0$ なら $x<1$ かつ $v=u+1$ となる。
+最初の関係式での補正の最高重みは $n/q$ を真に超え、
+この重み以上を $b$ に与えたときの最高導分の核は
+$\C[b,a^u-\kappa b^u d]$ である
+（系\ref{cor:line-upower-wall-first}、定理\ref{th:line-upower-kernel}）。
+従って $t\le0$ かつ $U=u$ なら三次模型は起こらず、
+$B_p$ では $D=\pm1$ に限る（系\ref{cor:line-upower-kernel-u}）。
 初項が従属して局所化で補正が終わる場合と、初項の独立性によらず補正が終わらない場合が残り、
 他の型を含む固定点全体の排除は未解決である。
 
@@ -1396,6 +1411,10 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/line-power-constant}
 \input{sections/line-power-linear}
 \input{sections/line-upower-face}
+\input{sections/line-power-axiszero}
+\input{sections/line-upower-offset}
+\input{sections/line-upower-wall}
+\input{sections/line-upower-kernel}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

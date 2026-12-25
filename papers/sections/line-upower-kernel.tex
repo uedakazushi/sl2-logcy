@@ -1,0 +1,149 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{最初の関係式での最高導分の核}
+\label{subsec:line-upower-kernel}
+
+\begin{theorem}\label{th:line-upower-kernel}
+系\ref{cor:line-upower-wall-first}の仮定 $t\le0$ の下で $x<1$、
+$v=u+1$ である。$W=\max_{\mathcal S}(i\gamma-e)$ とし、
+$c_*^u=\kappa d_*^{u+1}$ と書く。任意の有理数 $W'\ge W$ に対し
+\[
+  \mathrm{wt}(a,b,c,d)=(W'+\gamma-1,W',\gamma,1),\qquad
+  R'=a^u-\kappa b^u d
+\]
+とする。十分大きな $m$ に対する $(fY)^m\partial_Z$ の、
+この重みに関する最高導分の核は二次錐の上で
+\[
+                         \C[b,R']
+\]
+である。特に全ての $H\in\C[f,Y]$ の最高部がこの環に入る。
+さらに $i\gamma-e=W$ となる全ての点で
+\begin{equation}\label{eq:line-upower-kernel}
+              W-u\lfloor i/u\rfloor(\gamma-x)<1-x .
+\end{equation}
+\end{theorem}
+\begin{proof}
+$x\le1$ と $v=u+1$ は系\ref{cor:line-upower-face-small}と
+系\ref{cor:line-upower-wall-first}の証明による。
+$x=1$ なら $t=0,\ D=1$ で、$\tau=Uq-1$ となる。
+一方 $\tau$ は $g=I$ の倍数であり、定理\ref{th:line-field-plane}の表と
+定理\ref{th:line-field-laurent}より $I>1,\ I\mid q$ だから不可能である。
+以下 $A=\gamma-x,\ D'=uA=1+u(1-x)>1$ とする。
+
+\smallskip\noindent\textbf{二つの因子。}
+非定数 $H$ に対し補題\ref{lem:line-upower-wall}を $\lambda=\gamma$ で使う。
+$b$ の重みを $W'$ に増しても同じ証明で
+$M\ge W'N$ と式\eqref{eq:line-upower-wall-ord}が成り立つ。
+ただし後者の $W+t$ は $W'+t$ に、$P^\circ$ は $W'>W$ なら零に替える。
+この新しい補正を $C_*$ と書く。$\psi=z^u-\kappa$ の各根で $C_*$ は消える。
+実際、$W'=W$ の場合にも系\ref{cor:line-upower-wall-first}より
+$C_*=z^j\sum_{p\ge1} c_p\psi^p$ である。
+
+少なくとも一つの $H$ について $\psi\mid F$ である。
+実際、各根で $F$ を制限すると $(W'+t)j'\ge M$ の項 $v^{j'}$ しか残らない。
+従って非零なら $t=0,\ M=W'N$ であり、制限は $v^N$ の定数倍である。
+その係数は $z$ によらない。重み $M$ で $b$ 次数 $N$ を与える正則な
+標準単項式は $b^N$ 自身しかないからである。実際、$a$ を $bc/d$ に替えると
+$b$ 一個につき少なくとも $W'$ の重みを使い、$a$ では真に大きい。
+従ってどの $H$ でも制限が非零なら全ての次数商が高々一次元となり、
+定理\ref{th:line-upower-face}末尾の議論に反する。
+
+一方、全ての $F$ は $v$ で割れる。
+定理\ref{th:line-upower-wall}で比較する多項式を零、$\rho'=1$ とする。
+同定理の証明より次の不等式を示せば十分である。
+\[
+       \min\{W'+t,D'p\}>t+AW'/\gamma ,
+       \qquad p=\ord_\zeta C_*\quad(\psi(\zeta)=0).
+\]
+$W'>W$ では $p=\infty$ なのでよい。
+$W'=W$ とし、$p$ は最小の占有指数とする。
+$W<u\gamma$ なら $p\ge1,\ t\le0$ より従う。
+$W\ge u\gamma$ なら $i=up+j,\ 0\le j<u$ に対し
+\[
+ W-D'p+t=ix-e+jA+t
+       \le 1-x/\gamma+jA+t <1-x/\gamma+x .
+\]
+最後に $x-D/q\ge(u-1)(\gamma-x)$ を使った。
+$W>u\gamma$ なら $W\ge u\gamma+1/u$ であり、
+$x>1/2$ より $1-x/\gamma+x<Wx/\gamma$ である。
+$W=u\gamma$ のときは $j=0$ なので $1-x/\gamma<ux$ だけで足りる。
+これで十分条件が従った。
+
+\smallskip\noindent\textbf{核の決定。}
+定理\ref{th:line-fixed-initial}と同じく二次錐上の最高導分は非零かつ
+局所冪零であり、全ての最高部を殺す。
+一般軌道上で $a=U_0 x_0,\ b=U_0 y_0,\ c=V_0 x_0,\ d=V_0 y_0$
+と多項式で書く。$v$ による整除性から $U_0$ が、
+$\psi$ による整除性から $x_0^u-\kappa V_0 y_0^{u+1}$ が
+一般軌道上で非零定数となる。実際、前者は最高部の全単項式で
+$a,b$ の総指数が正であることを意味する。後者は斉次性よりトーラスで
+$c^u-\kappa d^{u+1}$ が最高部を割ることを意味し、
+座標因子を除いた既約式は多項式環でもその最高部を割る。
+従って $R'=U_0^u(x_0^u-\kappa V_0 y_0^{u+1})$ は不変である。
+
+$R'$ は二次錐の成分を $(a,b,c,d)\mapsto(c,d,a,b)$ と交換した
+定理\ref{th:line-fixed-initial}第二の場合の関係式に定数を掛けたものである。
+実際、その式は $db^u-\kappa^{-1}a^u$ である。
+同定理の「核の決定」は関係式の不変性と $i\ge1,\ j\ge2$ だけを使うので、
+$i=j=u$ として核は $\C[b,R']$ となる。
+
+\smallskip\noindent\textbf{位数の再評価。}
+$W'=W$ とする。$R'$ の特殊化は $v^u\psi$ なので
+\[
+       F=\sum_j a_j v^j\psi^{h_j},\qquad
+       Wj+h_j=M,\qquad 0\le u h_j\le j .
+\]
+$p$ を上記の最小の占有指数に取る。$D'p\ge W+t$ なら
+$W-D'p\le-t<1-x$ である。ここでは $x<1$ での定理\ref{th:line-field-chain}の
+厳密不等式を使った。$D'p<W+t$ の場合は、式\eqref{eq:line-upower-wall-ord}で
+$V=0$ とする。$p<W$ だから $h_j+pj=M+(p-W)j$ は真に減少し、
+最大の $j$ の項だけが最低位数を与える。従って
+\[
+     Wj+h_j\le D'(h_j+pj),\qquad
+     W-D'p\le (D'-1)h_j/j\le 1-x .
+\]
+両端が等しければ全ての $H$ で $u h_j=j$ が必要で、
+より小さい $j$ の項は $u h_j\le j$ に反する。
+従って最高部は $R'$ の冪の定数倍に限られ、各次数商の次元から再び矛盾する。
+最小の $p$ で得た狭義不等式はそれ以上の全ての占有指数にも成り立つ。
+\end{proof}
+
+\begin{corollary}\label{cor:line-upower-kernel-u}
+$t\le0$ で、最初の指数 $u$ の後に平面の列の次数が増えず $U=u$ とする。
+このとき三次模型 $Y_h$ は不可能である。
+$B_p$ では定理\ref{th:line-field-plane}の表の順に次の二通りに限る。
+\[
+ \begin{array}{c|c|c|c}
+  I&D&\text{必要な範囲}&\text{合同式}\\ \hline
+  2L_p&-1& 3u\le I & 2<m<(I+1)/u,\quad m\equiv -p_1\bmod I\\
+  L_p & 1& u+2\le I & 0<m<(I-1)/u,\quad m\equiv p_1\bmod I
+ \end{array}
+\]
+ここで $i\gamma-e=W$ となる点は一つで、$p_1=\lfloor i/u\rfloor$、
+$m=V_i-eq$ である。従って第一行では $p_1\ge I-\lfloor I/u\rfloor$、
+第二行では $p_1\ge2$ である。
+\end{corollary}
+\begin{proof}
+$U=u$ なら、途中で重みを下げる補正が何回あっても
+$q=uI,\ l=(u+1)I,\ \tau=(u^2-1)I,\ w=\tau+D$ である。
+$i=up_1+j,\ 0\le j<u$ とすれば $V_i=p_1 w+jl$ だから
+$m/q=W-up_1(\gamma-x)$ である。切り詰めと式\eqref{eq:line-upower-kernel}より
+\[
+          1-D<m<q(1-x)=\frac{I-D}{u},\qquad m\equiv p_1 D\bmod I .
+\]
+$p_1$ が一増すと $m/q$ は $u(\gamma-x)>1$ だけ減るので、
+法 $u$ の剰余も固定されていることから最大点は一つである。
+
+上の開区間が空でないため
+$(u-I)/(u-1)<D\le1$、特に $D>2-I$ である。
+定理\ref{th:line-field-laurent}の $R_*=t_{\mathrm{cov}}^w(\lambda X+\mu)$ に
+定理\ref{th:line-field-plane}の作用を施すと、
+$D\equiv w\equiv-\mathrm{wt}_{\mu_I}(X)\bmod I$ となる。
+三次模型では $I=6$ で $D=-2,-3$ しかなく、いずれも $u=2$ が必要である。
+しかし $m$ の区間は順に $(3,4),(4,9/2)$ となり整数を含まない。
+
+$B_p$ で $I=2L_p$ なら $D\equiv-1,2\bmod I$ より $D=-1$ だけが残る。
+$I=L_p$ なら $D\equiv1,0\bmod I$ であり、$D=0$ は $0<m<I/u$ に反する。
+いずれの行も $m$ の最小値から表の範囲を得る。
+第二行で $p_1=1$ なら $m=1$ であり、
+$W=m/q+u(\gamma-x)=1+1/u$ となって系\ref{cor:line-upower-wall-first}に反する。
+\end{proof}

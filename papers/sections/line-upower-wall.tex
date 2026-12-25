@@ -1,0 +1,229 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{平面の関係を越えるときの補正多項式の評価}
+\label{subsec:line-upower-wall}
+
+定理\ref{th:line-upower-face}の剪断後の記号を用いる。
+$\gamma=l/q$ から $x$ まで、平面の各段の平均次数を連続的に下げる。
+以下では直線次数を $q$ で割って使う。$P$ は $b$ の補正多項式で、
+$P_k$ は平面の列の第 $k$ 項であり、両者を区別する。
+\[
+     x_k=\frac{w_k}{qU_k},\qquad
+     x_0=\gamma>x_1>\cdots>x_s=x
+\]
+と書く。$\lambda\in(x,\gamma]$ を有理数とし、次の二通りに分ける。
+\begin{enumerate}
+\item $x_k<\lambda<x_{k-1}$ のとき（$1\le k\le s$）は
+$R=P_k,\ U'=U_k,\ a'=1,\ \psi(z)=z$ とする。
+\item $\lambda=x_k$ のとき（$0\le k<s$）は
+$R=P_k,\ U'=U_k,\ a'=a_k=U_{k+1}/U_k,\ \psi(z)=z^{a'}-\kappa$ とする。
+$\kappa$ は $P_{k+1}$ の定義で $P_k^{a'}$ から引く単項式を、
+$d$ とそれ以前の標準単項式の初項の共通の助変数を一にして評価した値である。
+特に $\lambda=\gamma$ なら $R=c,\ U'=1,\ a'=u$ である。
+\end{enumerate}
+
+$d$ の重みを一、$P_j$（$j<k$）の重みを $w_j/q$、
+$R$ の重みを $U'\lambda$ とする。
+$W$ はこの重みにおける $P$ の最高重みである。
+平面の最高部で先の共通の助変数を一、$R=z$ とした $P$ の最高部を $P^\circ(z)$ と書く。
+ここで助変数は重み $1/U'$ のものである。
+\[
+  \rho_+=\begin{cases}
+       1+(\lambda-1)(-t)/(1-x)&(\lambda>1,\ t<0),\\
+       \min(1,\lambda)&\text{（それ以外）},
+  \end{cases}
+\]
+として $\min(1,\lambda)\le\rho'\le\rho_+$ を任意に取り、
+\[
+  A=\lambda-x,\qquad
+  T=\frac{x}{\lambda}(W-1+\rho'),\qquad
+  b_0=1+t-\frac{x\rho'}{\lambda}
+\]
+と置く。
+
+\begin{lemma}\label{lem:line-upower-wall}
+$W\ge n/q\ge\gamma$ である。$b$ にも重み $W$ を与え、
+非定数 $H\in\C[f,Y]$ の最高重みを $M$、$N=\deg_b H$ とする。
+平面と同じ特殊化をした上で $b=v$ として得る最高部 $F(z,v)$ は
+非零多項式で、$\deg_v F\le N$、
+\[
+        M\ge (W-1+\rho')N,\qquad
+        \max_{[z^i v^j]F\ne0}\{U'\lambda i+(W-1)j\}\le M
+\]
+である。さらに $\psi$ の各根 $\zeta$ で
+\begin{equation}\label{eq:line-upower-wall-ord}
+ \min_j\left\{ a'U'A\ord_{z=\zeta}[V^j]F(z,V+P^\circ(z))+(W+t)j\right\}
+       \ge M .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\smallskip\noindent\textbf{平面の重み。}
+$P_j$（$j<k$）の指数を $a_j$ 未満、$R$ の指数を任意とする
+平面の標準表示を使う。$d$ の負冪も許す。
+$k=0$ なら普通の $c,d$ の表示である。
+定理\ref{th:line-next-tower}の平面の列と同じく、これらの重みは積について加法的である。
+実際、$j<k$ で $P_j^{a_j}$ を書き換えると、同じ重みでは一つの単項式が残り、
+$P_{j+1}$ の重みは真に小さい。$j=k-1$ の場合にも
+$\lambda<x_{k-1}$ による。従って次数環は、$d$ を逆にした後、
+重み $1/U'$ の助変数とその逆および $R$ の多項式環である。
+これは $j<k$ の標準単項式の重みが法一で $1/U'$ の倍数を一度ずつ尽くすためである。
+助変数を一としても、全重みと $R,b$ の指数から消した指数が決まるから、
+同一重みで情報は失われない。
+
+$i=i_0+a'U'p,\ 0\le i_0<a'U'$ とすると、最終段の $C_i$ はこの重みで
+\begin{equation}\label{eq:line-upower-wall-C}
+   \widehat V_i=V_{i_0}/q+a'U'p\lambda,\qquad
+   C_i^\circ(z)\sim z^{\lfloor i_0/U'\rfloor}\psi(z)^p
+\end{equation}
+となる。実際、第二の場合は $P_{k+1}$ の最高部が $\psi(z)$ となり、
+それ以降の各段では引く単項式の重みが真に小さい。
+後者を確かめるため、第 $j$ 段で引く単項式を $d^m\prod_{h<j}P_h^{i_h}$ と書く。
+ここで $x_j<\lambda$、引く項の $c$ 次数は $a_jU_j$ 未満である。
+$\lambda$ による重みと直線次数を $q$ で割ったものとの差は
+$P_h$ ごとに $U_h\max(0,\lambda-x_h)$ であるから、
+引く項での差は $a_jU_j(\lambda-x_j)$ 未満である。
+これで第一の場合も含め帰納法が通る。
+$\widehat V_i\ge V_i/q$ であり、式\eqref{eq:line-upower-wall-C}で
+異なる $i$ の最高部の $z$ 次数が一致しても、$i$ の法 $U'$ の剰余が違えば
+重みの法一の剰余が異なる。従って $C_i d^{-e}$ の展開で最大重みは相殺せず、
+式\eqref{eq:line-upower-face-envelope}より $W\ge n/q$ を得る。
+
+\smallskip\noindent\textbf{正則性。}
+$\xi=b/d$ の重みは $W-1>0$ である。
+定理\ref{th:line-next-adjacent}の「最高部に分母が残らないこと」の議論を
+この中間の重みに適用する。条件を確認する。
+$C_i$ の代わりに第 $k$ 段までの標準単項式を用いても重みは同じ
+$\widehat V_i$ であり、$D'=U'\lambda-\tau_k/q$ として
+\[
+      i\lambda\le \widehat V_i\le i\lambda+\lambda-D',
+                     \qquad D'>-1
+\]
+である。これは式\eqref{eq:line-adjacent-envelope}と同じ和の計算および
+$D_k\ge2-q$ による。$k=0$ では $D'=\gamma$ である。
+$H=\sum H_j(c,d)\xi^j$ の $H_j$ に $d$ の負冪があれば、
+$a/c=\xi+1/(cd)$ での展開の正則性により、その項の $c$ 次数は
+$j'>j$ の係数のどれかの $c$ 次数より小さい。
+このような上位の係数全体の最大 $c$ 次数を $i'$ とすれば
+その $c^{i'}$ の係数には負冪がない。従って $M\ge \widehat V_{i'}+j'(W-1)$
+となる $j'>j$ がある。一方、標準表示でなお負冪である項の重みは
+$i<i'$ について
+$\widehat V_i-1+j(W-1)\le\widehat V_{i'}-D'-1+j(W-1)<M$
+である。従って最高部に寄与するのは正則な平面の係数だけであり、
+$z^i v^j$ の重みの評価を得る。$H_N\in(c,d)^N$ からの下界も同様で、
+$m=\deg_c H_N$ とすると $M\ge (W-1)N+m\lambda+\max(0,N-m)$ である。
+さらに $B^N$ の係数は $H_N/d^N$ なので、
+\[
+   (1+t)N\ge\nu(H_N)/q\ge mx+\max(0,N-m).
+\]
+従って $t<0$ なら $x<1$ かつ $m\ge(-t)N/(1-x)$ である。
+これで $\lambda>1$ での強めた下界も従う。
+
+\smallskip\noindent\textbf{補正後の評価。}
+$B=b-P$ にも重み $W$ を与えると、最高部では $v=V+P^\circ(z)$ である。
+式\eqref{eq:line-upower-face-weight}により $C_i d^{-e} B^j$ の非零項は
+$e\ge V_i/q-tj$ を満たす。これが重み $M$ なら
+\[
+ M=\widehat V_i-e+Wj\le \widehat V_i-V_i/q+(W+t)j
+                         \le a'U'p A+(W+t)j .
+\]
+最後は $V_i\ge V_{i_0}+a'U'p qx$ による。
+式\eqref{eq:line-upower-wall-C}よりこの項は $\psi^p$ で割れるから、
+式\eqref{eq:line-upower-wall-ord}が従う。
+\end{proof}
+
+\begin{theorem}\label{th:line-upower-wall}
+$P^\circ-C$ の位数が $\psi$ の全ての根で等しくなる多項式 $C(z)$ を取り、
+その共通の位数を $p$ とする。零多項式の位数は $+\infty$、次数は $-\infty$ とする。
+\[
+  L=\max\{W-1,U'\lambda\deg C\},\qquad
+  r_0=\min\{W+t,a'U'A p\},\qquad K=r_0-\frac{A}{\lambda}L
+\]
+と置く。このとき
+\begin{equation}\label{eq:line-upower-wall-gap}
+                      K\le b_0\quad\text{または}\quad K>T
+\end{equation}
+である。$K>b_0$ なら補題\ref{lem:line-upower-wall}の全ての $F$ は
+$v-C(z)$ で割れる。
+\end{theorem}
+\begin{proof}
+$F=(v-C)^m Q$、$Q(z,C(z))\ne0$ と書く。
+式\eqref{eq:line-upower-wall-ord}の左辺は積について加法的であり、
+$v-C$ での値は各根で $r_0$ である。従って $Q$ での値は $M-mr_0$ 以上である。
+$\deg_v Q\le N-m$ であり、$V=C-P^\circ$ を代入するときに
+$V$ 一つにつき失う重みは高々 $W+t-r_0$ だから、各根 $\zeta$ で
+\[
+ a'U'A\ord_{z=\zeta}Q(z,C(z))
+       \ge M-mr_0-(W+t-r_0)(N-m)
+\]
+となる。$\psi$ は相異なる $a'$ 個の根を持つから
+\[
+ U'A\deg Q(z,C(z))\ge M-mr_0-(W+t-r_0)(N-m).
+\]
+一方、$z,v$ の重みを $U'\lambda,W-1$ とすると $v-C$ の重みは $L$ なので、
+補題\ref{lem:line-upower-wall}より
+\[
+ U'\lambda\deg Q(z,C(z))\le M-mL+(L-W+1)(N-m).
+\]
+二式から次数を消去して整理すると
+\begin{equation}\label{eq:line-upower-wall-count}
+ (K-b_0)(N-m)+(T-K)m
+       +\frac{x}{\lambda}\bigl(M-(W-1+\rho')N\bigr)\le0 .
+\end{equation}
+非定数 $H$ では $N>0$ だから、$K>b_0$ なら $m>0$ である。
+
+さらに $K\le T$ なら、全ての非定数 $H$ について
+$m=N,\ M=(W-1+\rho')N$ となり、全ての次数評価で等号が成り立つ。
+このとき $Q$ は $z$ だけの多項式で、上の各根での位数は全て等しく、
+その和が次数に一致する。従って $Q$ は $\psi$ の冪の定数倍である。
+$M$ から $N$ も $\deg Q$ も決まり、最高部の特殊化は同一重みで単射なので、
+各次数商は高々一次元である。
+定理\ref{th:line-upower-face}の証明と同じく有理重みと $f,Y$ の代数的独立性に反する。
+\end{proof}
+
+\begin{corollary}\label{cor:line-upower-wall-first}
+$t\le0$ とし、$\rho_+$ は $\lambda=\gamma$ で取る。
+$i\gamma-e$ を $\mathcal S$ 上で最大にする
+\emph{全て}の点 $(i,e)$ について
+\begin{equation}\label{eq:line-upower-wall-first}
+                 ix-e\le 1-x\rho_+/\gamma,\qquad i\ge u
+\end{equation}
+である。特に $\max_{\mathcal S}(i\gamma-e)>n/q$ である。
+\end{corollary}
+\begin{proof}
+$\lambda=\gamma,\ \rho'=\rho_+$ とする。$W=i\gamma-e$ だから該当する全ての $i$ は法 $u$ で等しく、
+その剰余を $j$ とすると、式\eqref{eq:line-upower-wall-C}より
+\[
+       P^\circ=z^j\sum_p c_p\psi(z)^p,\qquad i=j+up
+\]
+である。$c_p\ne0$ となる各 $p$ に対しこの和を $p$ までで打ち切ったもの
+（$z^j$ を含む）を $C$ とする。
+このとき $L=i\gamma=W+e\ge W$ より
+$K\le W+t-AW/\gamma\le T+t\le T$ であるから、式\eqref{eq:line-upower-wall-gap}より
+$K\le b_0\le t+A/\gamma$ である。
+次の非零の項の添字を $p'$ とすれば $P^\circ-C$ の各根での位数は $p'$ である。
+もし $up'A\le W+t$ なら
+$K=(up'-i)A\ge A>b_0$ となり矛盾する。
+従って次の項の有無によらず $r_0=W+t$ で、
+$K=ix-e+t$ から第一の不等式を得る。
+
+命題\ref{prop:line-upower}の証明より $v\ge u+2$ なら $x>1$ なので、
+ここでは $\gamma=1+1/u$ である。また同証明の
+$x\ge\gamma-(l-D)/(uq)$ と $t\ge x-1$ から
+\[
+       t<u(x-1)+1/u,\qquad x>1-1/(u(u-1)).
+\]
+$1\le i<u$ なら $W\ge\gamma$ より $e\le i-1$ である。
+$u\ge3$ の場合は
+$ix-e\ge 1-i(1-x)>1-1/u\ge2/3$ だが
+$1-x/\gamma<1-(5/6)/(4/3)=3/8$ であり矛盾する。
+従って $u=2,\ i=1,\ e=0$ となり、
+$x\le\gamma/(\gamma+\rho_+)\le3/5$ および $t<2x-3/2<0$ を得る。
+しかし $1/2<x\le3/5$ では
+\[
+ (1-x)\bigl(x(\gamma+\rho_+)-\gamma\bigr)>
+                 (2x-1)(6-7x)/4>0
+\]
+であり矛盾する。よって全ての最大点で $i\ge u$ となる。
+そのような $i$ では $V_i/q<i\gamma$ なので、
+式\eqref{eq:line-upower-face-envelope}から最後の主張も従う。
+\end{proof}
+

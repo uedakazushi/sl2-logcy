@@ -1,0 +1,186 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{軸の無限遠での零と水平部の有限非零値}
+\label{subsec:line-power-axiszero}
+
+\begin{theorem}\label{th:line-power-axiszero}
+系\ref{cor:line-power-finite}の記号で $h\ge2,\ n_s n_l\ne0$ とし、
+$N=\max(s,l)L$ を仮定する。このとき軸の $Z=\infty$ 上には
+$\chi$ が有限非零値を取る点がある。その値は一つである。
+同じ $Z=\infty$ 上で $\chi$ が零になる点もあれば、さらに極があり $h\ge3$ となる。
+特に $h=2$ では、零に関する仮定なしに
+$N=\max(s,l)L$ なら $N=sL>lL$ かつ $s\mid k$ である。
+\end{theorem}
+
+\begin{proof}
+軸の $Z=\infty$ 上で $\chi=0$ の点がない場合は系\ref{cor:line-power-finite}
+による。以下、そのような点があり、そこでの $\chi$ の零位数の和を $E_0>0$、
+$Z$ の極位数の和を $d_0$ とする。$S'=\deg_a Y$ と書くと
+定理\ref{th:line-axis-norm}の軸上の計算により
+\[
+             S'=s(LD_1-1)+E_0\ge L>l\quad(s=1)
+\]
+であり、$s\ge2$ でも $S'\ge s(L-1)+1>s+1\ge l$ である。
+$Z$ 有限の部分での $\chi$ の極位数の和は $l$ だから、
+$Z=\infty$ 上にも $\chi$ の極がある。
+
+水平部の $u=\infty$ 上で $N=\max(s,l)L$ より
+$\chi$ が有限非零値 $\alpha$ を取る点がただ一つある。
+系\ref{cor:line-power-finite}の証明の通り、軸の $Z=\infty$ 上で現れ得る
+有限非零値もこれに限る。実際、$a$ が発散するため $f$ の最高係数が
+消えることを使うだけなので、$\chi=0$ となる枝の有無にはよらない。
+
+\smallskip\noindent\textbf{有限非零値が軸にない場合の微分。}
+軸の $Z=\infty$ 上に $\chi=\alpha$ の点がないと仮定する。
+このとき $Y$ の最高係数は $\alpha$ で単元、$f$ の最高係数は
+正の位数 $b_\alpha$ で消える。実際、水平部の先の点で $Y=p(u)$ が
+発散するから $a$ も発散する。$f,Y$ の $a$ に関する終結式を
+$\alpha$ で比較すると $S'b_\alpha=L$ となる。ここで軸の $\chi=\alpha$ 上に
+$f=Z(Z+1)$ の零も極もなく、水平部では $Y$ の極位数の和が $L$ である。
+従って $S'=L,\ b_\alpha=1$、特に
+\[
+    s=r=1,\quad l=2,\quad N=2L,\quad D_1=1,\quad E_0=1 .
+\]
+
+水平部の $u=\infty,\ \chi=\alpha$ で $m=\ord_{1/u}(\chi-\alpha)$ とする。
+$\chi\to\alpha$ で $f=0$ の根のうち $m$ 本がこの一点に向かい、
+他の根は有界である。発散する $m$ 本の $a$ の $1/u$ に関する極位数は一である。
+実際、$f(\alpha,a)$ は恒等的には零でないから、一次因子の積で
+発散する根の $\chi-\alpha$ に関する極位数の和は $b_\alpha=1$ である。
+従ってその $m$ 本の先頭係数は相異なり、$f_a$ の符号付き極位数は
+$(N-1)-m$ となる。各根との差が一位の極を持ち、
+最高係数が $m$ 位で消えるからである。
+一方、定理\ref{th:line-power-constant}の体積形式の計算で
+$\mathrm d\log\chi/f_a$ は $\mathrm du/(p^k w)$ の定数倍である。
+$\mathrm d\log\chi$ の零位数は $m-1$ だから
+\[
+             kL+\tfrac12\deg(w^2)-m-1=N-1-m .
+\]
+よってもう一方の $u=\infty,\ \chi=0$ での $f_a$ の極位数は $2L-1$ である。
+
+\smallskip\noindent\textbf{零での三つの接触。}
+$\chi=0$ での $Y,f$ の最高係数の位数をそれぞれ $C,b$ とする。
+水平部での $Y$ の位数の和は $L-L=0$、軸での $f$ の位数の和は
+$h-2d_0$ だから、終結式から
+\[
+          L(b-2C)=h-2d_0 .
+\]
+右辺の絶対値は高々 $h<L$ なので $b=2C,\ 2d_0=h$ である。
+
+短い中心を平行移動で零とする。$Y=0$ では $L-1$ 本が
+$\chi$ 位数 $1-k/L$ 以上で零に向かい、外側に一本の根 $q$ がある。
+$f=0$ では $L$ 本が一位以上で零に向かい、外側に
+$u=\infty$ から来る $L$ 本の根 $a_i$ がある。そこで
+\[
+    U=\ord_\chi q,\qquad V=\ord_\chi a_i,\qquad W=\ord_\chi(a_i-q)
+\]
+と置く。後二者は $i$ によらない。いずれの外側の根でも
+式\eqref{eq:line-axis-leading}の拡大率で有界なら
+$f$ は有界で $Y$ は零に向かうから、$U,V<1-k/L$ である。
+特に $q$ は $\chi$ の Laurent 級数なので $U\le0$ である。
+一般の $c$ で $a=\chi^{1-k/L}c$ としたときの $Y$ の位数 $k/L$ を
+一次因子の積から計算すれば $C=1-h-U$ となる。
+さらに $Y(a_i)=p(u)$ と $f(q)=Z(Z+1)$ の位数から
+\[
+       -1=C+(L-1)V+W,\qquad -h=b+LU+LW .
+\]
+従って $LV=h-2+2U,\ W-V=-U$ である。
+$U<V$ なら $W=U<V$ で矛盾し、$U>V$ なら $W=V$ より
+$U=0,\ V=(h-2)/L\ge0$ で矛盾する。
+$U=V$ なら $(L-2)U=h-2$ なので $h=2,\ U=V=0$ である。
+
+このとき $b=-2$ であり、$L$ 本の $a_i$ は同一点から来るので
+同じ有限非零値に向かう。従って $1/u$ に関して、他の外側の根との差は
+一位以上で消え、短い側の根との差は単元となる。
+最高係数の極位数は $2L$ なので $f_a$ の極位数は
+$2L-(L-1)=L+1$ 以下である。これは先の $2L-1$ に反する。
+従って軸の $Z=\infty$ 上に $\chi=\alpha$ の点がある。
+三種の値が現れれば $Z$ の写像度は少なくとも三である。
+\end{proof}
+
+\subsection{水平部の二枝の先頭項と短い中心の個数}
+\label{subsec:line-power-beta-congruence}
+
+\begin{lemma}\label{lem:line-power-beta-congruence}
+定理\ref{th:line-power-two}の二乗型で $h>0,\ n_s\ne0$ とする。
+$s=|n_s|,\ l=|n_l|$ と置き、短い枝で消えるよう $\chi=x^{\pm1}$ を選ぶ。
+定理\ref{th:line-short-count}の $r$ に対して $M=s/r$ とする。
+水平部の特性方程式を
+\[
+             p^l\chi^2-P_0\chi+C_0p^s=0,\qquad C_0\in\C^*
+\]
+と書く。このとき二つの定数 $c_1,c_2\in\C^*$ があり
+\begin{equation}\label{eq:line-power-beta-congruence}
+           P_0\equiv c_1\pmod p,\qquad
+           \beta^M\equiv c_2\pmod p .
+\end{equation}
+特に $\beta$ が非定数なら $M\deg\beta\ge L$ であり、
+$\deg\beta=1$ なら $p$ の根は全て単純で $M\ge L$ である。
+\end{lemma}
+
+\begin{proof}
+定理\ref{th:line-unequal-vertical}より $(p,\beta)=1$ である。
+命題\ref{prop:line-unequal-trace}で必要なら $x$ を反転すれば上の特性方程式となる。
+$p$ の任意の根 $r_i$ の近くで短い解と長い解を $\chi_s,\chi_l$ と書く。
+二解は式\eqref{eq:line-unequal-t}で $Y=p(u)$ として別々に得られ、
+\[
+     \chi_s\chi_l=C_0p^{s-l},\qquad p^l(\chi_s+\chi_l)=P_0
+\]
+である。以下の $O(p)$ は $u-r_i$ の位数が少なくとも
+$s_i=\ord_{r_i}p$ であることを表す。
+
+短い解では $z^s=\chi_s,\ a=Q_s(z)+zy$ とし、
+定理\ref{th:line-short-count}の $U,V$ を使う。
+ここで $y$ は有界である。実際、各中心の有限な $y$ の根は $rL$ 本で、
+全中心を合わせた $sL$ 本で各 $r_i$ の短い解から来る根を尽くす。
+$z$ は $p$ と同じ位数で、$Y=p(u),\ X=u(1+up(u))$ だから
+\[
+             p/z=V(y)+O(p),\qquad U(y)=u+O(p) .
+\]
+また式\eqref{eq:line-short-polys}とその証明により、ある $c_3\in\C^*$ について
+$V(y)^r=c_3\beta(U(y))$ である。
+実際 $r=1$ なら $U'$ が定数であり、
+$r>1$ なら $r=k$ かつ $U'\sim V^{k-1}$ である。
+従って
+\[
+             p^s/\chi_s=c_3^M\beta(u)^M+O(p) .
+\]
+ここでは一つの中心表示を固定してよい。共役な表示では
+$z$ の選択が $s$ 乗根倍だけ変わり、$V^s$ に現れる定数は変わらない。
+
+長い解で $l>0$ なら $z_l^{-l}=\chi_l$ とする。
+補題\ref{lem:line-long-chart}で $y$ 有限の根は各中心に $L$ 本あり、
+やはり合わせて $lL$ 本で全ての長い解を尽くす。
+よって $p/z_l=\kappa+O(p)$ であり
+$p^l\chi_l=\kappa^l+O(p)$ となる。
+$l=0$ なら長い枝で $\chi_l$ は固定された有限非零値 $\alpha$ に向かい、
+同補題の $\chi_l-\alpha=z_l^m$ の表示から $\chi_l=\alpha+O(p)$ である。
+ここでも各中心の $L$ 本が合わせて $mL$ 本の根を尽くす。
+従っていずれの場合にも $p^l\chi_l=c_1+O(p)$ で $c_1$ は $r_i$ によらない。
+和の式と $s+l\ge1$ より $P_0=c_1+O(p)$、
+積の式より $C_0p^s/\chi_s=c_1+O(p)$ である。
+全ての $r_i$ で重複度を込めて比較したので二つの合同式を得る。
+最後の主張は $p\mid\beta^M-c_2$ による。
+\end{proof}
+
+\begin{corollary}\label{cor:line-power-beta-constant}
+前補題で $h\ge2$ とする。$n_l=0$ なら $\beta$ は定数である。
+$n_l\ne0$ で、軸の $Z=\infty$ 上で $\chi$ が零にならないとする。
+このとき $\beta$ が非定数なら
+\[
+ k=1,\quad 2\le\deg\beta\le L-1,\quad N>\max(s,l)L,
+ \qquad M=s\mid h,\quad M\deg\beta\ge L .
+\]
+\end{corollary}
+\begin{proof}
+$n_l=0$ なら $s=M=1$ であり、
+定理\ref{th:line-short-count}の $\deg\beta<L$ と前補題を使えばよい。
+$n_l\ne0$ の場合は系\ref{cor:line-power-finite}を使う。
+$N=sL$ なら $s\mid k$ なので $k=1$ なら $M=1$、
+$k>1$ なら $M\le k<L,\ \deg\beta\le1$ であり、どちらも $\beta$ は定数である。
+残る場合も $M\mid h$ より $M<L$ なので $\deg\beta=1$ は不可能である。
+従って非定数なら $k=1,\ r=1$ となり、所要の評価が従う。
+\end{proof}
+
+なお $h=1$ についても定理\ref{th:line-power-constant}の
+$\deg\beta=1,\ s=k=L-1$ は補題\ref{lem:line-power-beta-congruence}の
+$M\ge L$ に反する。これは定理\ref{th:line-power-linear}の結論を得る別の方法である。

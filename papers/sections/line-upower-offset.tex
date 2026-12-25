@@ -1,0 +1,214 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{補正の分母のない部分を除いた後の支持}
+\label{subsec:line-upower-offset}
+
+命題\ref{prop:line-upower}の仮定と定理\ref{th:line-upower-face}の剪断後の記号を使う。
+$t>0$ とする。$e=0$ の項は一般には行の剪断で除けない。
+そこでこの部分を $b$ から引いた後に行列式の関係を $c$ について解き、
+$d$ の分母に対して必要な $c$ 次数を評価する。
+
+\begin{theorem}\label{th:line-upower-offset}
+$P^{(0)}=\sum_i p_{i0} C_i$ は $c$ 次数 $R\ge1$ とする。
+$\gamma=l/q$、$\mathcal S_+=\{(i,e)\in\mathcal S:e>0\}$ と置く。
+$\theta>-1/\gamma$ に対し $(I,E)$ が $\mathcal S_+$ 上で $i+\theta e$ を
+一意に最大にするとし、$I+\theta E<R$ とする。このとき
+\begin{equation}\label{eq:line-upower-offset}
+                   Ix<E\qquad\text{または}\qquad E<t+\frac{I}{R+1}
+\end{equation}
+である。
+\end{theorem}
+\begin{proof}
+$Ix\ge E$ とする。$\theta$ は微小に動かして有理数としてよい。
+$b'=b-P^{(0)},\ y=d^{-1}$ と置き、$c,y,b'$ の重みを順に
+$1,\theta,T=I+\theta E$ とする。$\gamma>x$ より $T>0$ である。
+$\theta>-1/\gamma$ なら $C_i$ の最高部は $c^i$ である。
+これは定理\ref{th:line-upower-face-negative}の証明で用いた
+$C_i$ の各項 $c^a d^b$ に対する $a\gamma+b\le i\gamma$ による。
+
+\smallskip\noindent\textbf{行列式による基底。}
+関係式
+\[
+                     ad=1+cb'+cP^{(0)}
+\]
+は $c$ について次数 $R+1$ で、最高係数は非零定数である。
+従って $0\le i\le R$ として $c^i d^m(b')^j a^n$、
+$m,j,n\ge0$ を正則函数の基底に取れる。
+$T<R$ よりこの基底の最高部はそれぞれ
+\[
+                p_{R0}^n c^{(R+1)n+i} y^{n-m}(b')^j
+\]
+であって全て相異なる。特に正則函数の最高部の各項
+$c^i y^k(b')^j$ は
+\begin{equation}\label{eq:line-upower-offset-cost}
+                              (R+1)k\le i
+\end{equation}
+を満たす。
+
+非定数 $H\in\C[f,Y]$ を取り、$B$ にも重み $T$ を与えると、
+$b'=B+P-P^{(0)}$ による最高部の変換は $b'=B+p_{IE}c^I y^E$ となる。
+式\eqref{eq:line-upower-face-weight}より変換後の各項 $c^i y^k B^j$ は
+$k\ge ix-tj$ を満たす。$H$ の最高重みは正である。
+実際、$\theta\ge0$ なら $T\ge r+\theta J>\theta t$ を使い、
+$\theta<0$ なら上の正則函数の基底の非定数元が全て正の重みを持つことを使えばよい。
+
+\smallskip\noindent\textbf{最高部の比較。}
+$b'=c^I y^E v$ と置き、最高部を $c^u y^z F(v)$ ごとにまとめる。
+$F$ の最低次数を $h$、最高次数を $N$、
+$m=\ord_{v=p_{IE}}F$ とする。
+定理\ref{th:line-upower-face}と同様に
+\[
+           u\ge IN,\qquad ux-z\le(Ix-E+t)m,\qquad m\le N-h
+\]
+となる。また最低次数の項に式\eqref{eq:line-upower-offset-cost}を適用すれば
+$z\le Eh+(u-Ih)/(R+1)$ を得る。従って
+\[
+ \left(x-\frac1{R+1}\right)(u-IN)+(Ix-E)h+
+        \left(E-t-\frac{I}{R+1}\right)(N-h)\le0 .
+\]
+命題\ref{prop:line-upower}の証明の下界から
+$x\ge\gamma-(\gamma-D/q)/u_0>1-1/u_0^2\ge3/4$ である。
+ここで $u_0$ は最初の関係 $c_*^{u_0}\sim d_*^{v_0}$ の互いに素な指数の一方である。
+
+$E\ge t+I/(R+1)$ と仮定する。全て等号となるので
+$u=IN$ であり、最高重みの正値性より $N>0$ である。
+$Ix=E$ なら実は $E>t+I/(R+1)$ である。
+実際、$I\ge3$ なら $E-t>(I-1)x>I/2$ であり、
+$I=2$ でも $2x$ が整数なら $x\ge1$ となる。
+$I=1$ では $x$ が整数だから $\gamma-x\ge1/u_0$ であり、
+先の下界を変形すると
+\[
+      x-t>x-D/q\ge(u_0-1)(\gamma-x)\ge1/2
+\]
+となる。これで主張が従う。
+
+従って $Ix=E$ のとき $h=N,\ z=EN$ となり、元の項は $(b')^N$ の定数倍である。
+$Ix>E$ のとき $h=0,\ m=N,\ z=IN/(R+1)$ であって、
+$F$ は $(v-p_{IE})^N$ の定数倍である。
+どちらも最高重み $u+\theta z$ は $N$ を決定し、
+各次数商が高々一次元となる。
+定理\ref{th:line-upower-face}末尾の一次独立性に反する。
+\end{proof}
+
+\begin{corollary}\label{cor:line-upower-offset}
+$0<t\le1$ とし、$I_1=\max_{\mathcal S_+} i>r$ とする。
+このとき $J\ge2$、$P^{(0)}$ は $c$ 次数 $R>I_1$ であり、
+\[
+            t>1-\frac{I_1}{R+1},\qquad
+            i\le I_1-\frac{I_1-r}{J-1}(e-1)
+               \quad ((i,e)\in\mathcal S_+)
+\]
+を得る。特に $i=I_1$ なら $e=1$ である。
+\end{corollary}
+\begin{proof}
+$J\ge2$ は $r$ の定義、$R>I_1$ は定理\ref{th:line-upower-face}による。
+$\theta>0$ で $i+\theta e$ を $\mathcal S_+$ 上で一意に最大にする点
+$(I,E)$ を取り、$I>r$ とする。
+$E<t$ は不可能なので同定理により $I+\theta E\le R$ である。
+$\theta$ を少し減らして不等号を厳密にできる。
+$I\ge r+1,\ E\le J-1$ から $Ix-E>1$ である。
+従って式\eqref{eq:line-upower-offset}より $E<t+I/(R+1)<2$、すなわち $E=1$ となる。
+十分小さい $\theta>0$ に適用すれば $I=I_1$ での $t$ の下界を得る。
+また $(I_1,1)$ と $(r,J)$ を結ぶ線分より右の点があれば
+$\theta=(I_1-r)/(J-1)$ を微小に動かして $I>r,\ E>1$ の点を一意に最大にでき、
+矛盾する。
+\end{proof}
+
+\begin{corollary}\label{cor:line-upower-offset-edge}
+$0<t\le1$ とし、$P^{(0)}$ の $c$ 次数 $R$ は $r$ より大きいとする。
+以下の二つの場合のそれぞれで
+\[
+ T=r+\sigma J,\quad L=R+1+\sigma,\quad \beta=\frac{Tx+t}{1+\sigma x},
+ \qquad C(z)=\sum_{\substack{(i,e)\in\mathcal S\\i+\sigma e=T}}p_{ie}z^e,
+ \qquad a_1=[z]C(z)
+\]
+と置く。
+\begin{enumerate}
+\item $I_1=\max_{\mathcal S_+}i>r$ とし、
+$\sigma=(I_1-r)/(J-1)$ が $T<R$ を満たすなら、$a_1\ne0$ で
+\[
+               \ord_0(C(z)-a_1z)>\beta-t(1-\sigma/L).
+\]
+\item $\sigma=(R-r)/J$、従って $T=R$ とすると、
+$p=p_{R0}$ として、$a_1=0$ の場合も含め
+\[
+               \ord_0\left(C(z)-\frac{p}{1-a_1z/p}\right)>\beta-t .
+\]
+\end{enumerate}
+すなわち辺の初めの係数は、第一の場合には一次項の直後から消え、
+第二の場合には定数項から等比数列になる。いずれも指定した位数までの主張である。
+\end{corollary}
+\begin{proof}
+$T<R$ のときは $\widetilde b=b-P^{(0)}$、$T=R$ のときは
+$\widetilde b=b$ とし、$c,y,\widetilde b$ に重み $1,\sigma,T$ を与える。
+第一の場合には系\ref{cor:line-upower-offset}により $J\ge2$、
+$T=I_1+\sigma$、$a_1=p_{I_1,1}\ne0$ である。
+同じ系の三角形の評価と、第二の場合には定理\ref{th:line-upower-face}の
+三角形の評価により、$B$ にも重み $T$ を与えたときの最高部の変換は
+\[
+ \widetilde b=B+c^T C(z),\qquad z=y/c^\sigma
+\]
+である。有理冪は重みを揃えるために用いる。
+非定数 $H\in\C[f,Y]$ の最高部を
+\[
+         c^M F(z,v),\qquad v=\widetilde b/c^T,\qquad
+           F\in\C[z^{\pm1},v],\qquad N=\deg_v F
+\]
+と書く。$T>\sigma t$ なので定理\ref{th:line-upower-face}と同様に $M>0$ である。
+$A=x/(1+\sigma x)$ とし、不定元 $Z$ を使って
+\[
+        \mu(F)=\ord_z F(z,C(z)+z^\beta Z)
+\]
+とする。変換後の単項式 $c^i y^k B^j$ には $i=M-\sigma k-Tj\ge0$ と
+式\eqref{eq:line-upower-face-weight}が成り立つので
+\[
+                  \mu(F)\ge AM,\qquad M\ge(T-\sigma t)N .
+\]
+$N=0$ ならば式\eqref{eq:line-upower-offset-cost}または
+式\eqref{eq:line-upower-face-regular}と $k\ge ix$ が両立せず、$M>0$ に反する。
+
+第二の不等式を厳密にする $H$ を取れる。実際、等号なら $j=N$ の項は
+$i=0,\ k=-tN$ に限られ、$M$ は $N$ を決める。
+全ての $H$ で等号なら、同じ $M$ を持つ二元の一次結合でこの項を消すと
+最高重みが下がり、定理\ref{th:line-upower-face}末尾と同じ矛盾となる。
+以下 $M>(T-\sigma t)N$ とする。
+
+\smallskip\noindent\textbf{第一の場合。}
+$F=(v-a_1 z)^h G$ とし、$G(z,a_1z)\ne0$ とする。
+$\rho=\min\{\beta,\ord_0(C-a_1z)\}$ と置くと
+$\mu(G)=\mu(F)-\rho h$ である。
+$G(z,C(z)+z^\beta Z)$ に $Z=(a_1z-C(z))/z^\beta$ を代入すると
+\[
+       \ord_z G(z,a_1z)\ge AM-\rho h-(\beta-\rho)(N-h)
+\]
+となる。一方、$F$ の単項式 $z^k v^j$ は
+式\eqref{eq:line-upower-offset-cost}より $Lk+Tj\le M$ を満たす。
+従って $k+j\le M/L+(1-T/L)N$ である。この重みは積で加法的だから
+\[
+                 \deg_z G(z,a_1z)\le M/L+(1-T/L)N-h .
+\]
+$A>1/L$ かつ $A(T-\sigma t)=\beta-t$ より、二式を合わせると
+\[
+ (\beta-t-(T-\sigma t)/L)N
+ <(1-T/L)N+(\rho-1)h+(\beta-\rho)(N-h) .
+\]
+ゆえに $\min(\beta-\rho,\rho-1)<t(1-\sigma/L)$ である。
+$\rho=\beta$ なら主張は明らかであり、それ以外では $\rho\ge2$ なので
+$t\le1$ から第一の結論を得る。
+
+\smallskip\noindent\textbf{第二の場合。}
+$D_0=1-a_1z/p$ として $F=(D_0v-p)^h G$ と書き、
+$G(z,p/D_0)\ne0$ とする。$\rho=\min\{\beta,\ord_0(C-p/D_0)\}$ と置けば
+同じ代入により
+\[
+       \ord_z G(z,p/D_0)\ge AM-\rho h-(\beta-\rho)(N-h)
+\]
+を得る。一方、式\eqref{eq:line-upower-face-regular}より
+$F$ の単項式では $k-j\le0$ である。$D_0v-p$ のこの最大重みは零なので、
+$G$ でも $k\le j$ が成り立つ。
+従って $D_0^{N-h}G(z,p/D_0)$ は次数 $N-h$ 以下の非零 Laurent 多項式である。
+$D_0(0)=1$ だから
+\[
+          (\beta-t)N<AM\le \rho h+(\beta-\rho+1)(N-h) .
+\]
+よって $\min(\beta-\rho,\rho-1)<t$ であり、先と同じく第二の結論を得る。
+\end{proof}

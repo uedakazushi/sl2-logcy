@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-25 / v0.123　研究草稿
+2026-12-25 / v0.124　研究草稿
 
 [研究方針](00_research_plan.md)から再開する。[主原稿](papers/sl2-logcy.tex)と[研究ノート](01_research_notes.md)をこのリポジトリの main で管理する。
 
@@ -77,6 +77,9 @@
 - **[定理48.584](papers/sections/line-power-constant.tex) の一般の $h>1$ への適用。** 両指数が非零で、短い側で零になる単元 $\chi$ が軸 $Y=0$ の $Z=\infty$ 上で全て極を持つと仮定する。短い中心の個数 $M=\lvert n_s\rvert/r$ は $\deg_a f-\lvert n_s\rvert L$ と $h$ の両方を割る。特に $r=1$ なら $\lvert n_s\rvert\mid h$。さらに [系48.585](papers/sections/line-power-constant.tex) はこの上で $\chi$ が零を取らないと仮定するだけで $N=\deg_a f=\lvert n_l\rvert L>\lvert n_s\rvert L$ を排除する。有限非零値がある場合には $N=\lvert n_s\rvert L,\ \lvert n_s\rvert\mid k$。零を取る枝と二乗型の全面排除は未解決。
 - **[定理48.580](papers/sections/line-upower-step.tex)**。両模型の従属する場合で一次 Laurent 補正が完了すると仮定する。最後の負冪 $d^{-J}$ の係数の $c$ 次数を $r$、これを超える係数の最大分母指数を $m$ とする。$r\ge6$ なら $m<(r+1)x\max\{3/4,x/(1+x)\}$（$x=\alpha/q$ は命題48.562の重み）。特に $r\ge\max\{6,x+2\}$ なら $J-1$ でも $c$ 次数は $r$ 以下。仮定した一次補正の存在も全面排除も未確定。
 - **[定理48.587–系48.590](papers/sections/line-upower-face.tex)**。同じ一次補正の仮定の下で $d$ の正冪を行の剪断で除く。補正の支持で $i+\theta e$（$\theta>0$）を一意に最大にする $(I,E)$ が $I>r$ なら $E<t=(D-1)/q$。$0<t\le1$ なら最大 $c$ 次数と最後の分母を結ぶ線分で上から抑えられる。$t\le0$ なら全係数で $i\le r$、$n>l$ なら $r\ge u$ が必要。$i\gamma-e$（$\gamma=l/q$）の最大点と実際に $b_*$ を与える項の違いを使う。
+- **[定理48.591–系48.593](papers/sections/line-power-axiszero.tex)**。二乗型で両指数が非零かつ $N=\max(s,l)L$ なら軸の $Z=\infty$ 上に $\chi$ の有限非零値があり、零もあれば極もあって $h\ge3$。$n_s\ne0$ だけで、短い中心の個数を $M$ とすると $\beta^M$ と水平部のトレースの分子 $P_0$ は $p$ を法として非零定数（重根を含む）。従って $\deg\beta=1$ なら $p$ は単根で $M\ge L$。
+- **[定理48.594–系48.596](papers/sections/line-upower-offset.tex)**。両模型の従属する場合で一次 Laurent 補正が完了し $t>0$ なら、分母のない部分を引いた後の正則函数の基底で、分母指数と $c$ 次数を比較できる。$0<t\le1$ で分母のない部分の次数 $R$ が $r$ を超えれば、上辺の最初の係数に等比数列の条件を得る。
+- **[補題48.597–系48.599](papers/sections/line-upower-wall.tex)・[定理48.600・系48.601](papers/sections/line-upower-kernel.tex)**。同じ一次補正の下で、平面の平均次数を $\gamma$ から $x$ まで下げる各段で、補正の打切りと最高部の接触を評価した。$t\le0$ では $W=\max(i\gamma-e)>n/q$。$b$ の重みが $W$ 以上で $c,d$ の重みが $\gamma,1$ なら、直線方向の作用の最高導分の核は $\mathbb C[b,a^u-\kappa b^u d]$。これを用いて **$t\le0,\ U=u$ の三次模型を排除**。同条件で $B_p$ は $I=2L_p,\ D=-1$ または $I=L_p,\ D=1$ に限る。$U=u$ は最初の関係後に平面の列の $c$ 次数が増えないという条件で、段数一より広い。
 - [定理48.489–491](papers/sections/line-edge-repeat.tex) の反復と [定理48.492](papers/sections/line-edge-graded.tex) の根の座標の初項の同定は、仮定した表示のもとでの追加の構造である。比例する場合の排除には不要で、これらの表示の実在も主張しない。
 - **[定理48.454–455](papers/sections/line-third-repeat.tex)・[補題48.468–定理48.471](papers/sections/line-third-increase.tex)**。第三型、超越次数二では分母指数 $J$ を保つ全補正で整性が続く。最初の増加量を決める項の $R_*$ 指数が $a=0$ なら全範囲で $L'>C$ の下で環に属する。$a\ge1,\ U\ge5$ なら $L'$ の大小によらず整で、$L'>C$ なら環に属する。[補題48.534・定理48.535](papers/sections/line-third-small-jump.tex) と[小指数の評価](papers/sections/line-third-low.tex)により $U=3,4$ および $U=2,\ r\ge6$ でも $L'>C$ なら同じ環への所属を得る。系48.538では $J\le U+2$ または $r\le U+1$ の下で、初回 $a=0$、以後 $a=0$ または $(a,i)=(1,0)$ の増加を任意回扱う。所定の位数条件を満たす純冪の場合には $v\ge u+2$ または $U=u=2,\ \alpha>q$ で、$a=0$ の増加を任意回まとめられる。
 - **三次模型の型 (ii)**。[尖点と直線次数の間の重み](papers/sections/line-cusp-next.tex)を独立な二つの一次形式が生成する環全体で調べた。最後の重み $\rho_0>5/3$ は達成され、奇整数でなければ全ての最高係数の $f$ 指数が $[-\nu/3,-\nu/4]$ に入る。固定点での非同型判定は未解決。
@@ -205,6 +208,8 @@ python3 scripts/check_fixed_steps.py
 check_five は第40節の階数五の数値候補、二種類の重みの式、$e=7,9,11$ で分母100以下の傾き、および四つの方向での Gram 行列の平方完成を検査する。一般の不等式と等号の排除の証明は[本文](papers/sections/collision-five.tex)にある。
 
 [例外型の付値の検算](scripts/check_etype_width.py)は Python 3 と SymPy を用い、系31.3の放物部分図形、各鎖の判別群の生成元と基本重みの整数係数を走査する。命題31.7の下界表と第一列の等号、注意31.14で使う三つの最大位数と逆行列の行ごとの評価を確認する。さらに単純鏡映で全根を列挙し、次数の比較に使う正根数・二次形式の恒等式・最小重みの寄与を照合する。対数変形・正規性・周期の接触次数はこの計算では検証していない。
+
+定理48.591の三つの接触からの $V,W$ の消去、系48.596 の $A(T-\sigma t)=\beta-t$、定理48.598 の次数消去を SymPy で照合した。系48.601 の整数区間は $2\le u\le150$、三次模型と $3\le L_p\le180$ の二被覆について検算した。各指標 $c$ で $D=1-((1+c)\bmod I)$ を取り、$1-D<m<(I-D)/u$ の整数のうち $m\in I\mathbb Z+D\mathbb Z$ を満たすものを調べる。これは必要条件の検算で、候補の実現を表さない。
 
 定理48.584、48.586 の微分の極の上界、接触和 $H_1$ と末尾の整数条件、定理48.589 の二不等式の消去を SymPy で別途照合した。定理48.586 では $3\le L\le150,\ l=L,L-2,\ 1\le P\le2L,\ l\nmid P,\ 1\le D_1\le30$ の 1,340,640 組で $g=\gcd(l,P),\ S=LD_1+1,\ E=S-l$ とする。$P\ge2$ で $(S-g)P\le lD_1+g$ が成立するのは $(L,l,P,D_1)=(4,4,2,1)$ のみ。$l\mid Eg$ の 12,340 組のうち $P\ge2$ の 12,285 組では $(S-Sg/l)P>lD_1+g+E(g+1)/l$ を有理数で確認した。これは数値部分の検算で、一般の証明は主稿にある。
 
