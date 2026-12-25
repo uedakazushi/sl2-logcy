@@ -1,0 +1,215 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{終段の重みと分母を別々に切る方法}
+\label{subsec:line-upower-polecut}
+
+\begin{theorem}\label{th:line-upower-polecut}
+定理\ref{th:line-field-laurent}の第一条件の下で $D\le1,\ m_0=U$ とする。
+初段の後の増加段の個数によらず
+\[
+                       A:=U/u\ \ge u+1 .
+\]
+実際このとき剪断後の補正 $P$ の全ての項 $C_i d^{-e}$ で
+\[
+                 V_i/q-e> \frac{1+D/I}{U}\lfloor i/U\rfloor
+                  \quad\Longrightarrow\quad i<U .
+\]
+さらにこの不等式の左辺が右辺を超える項のうち、
+最初の重み $i\gamma-e$ を最大にするものは $u\mid i,\ e=i$ を満たす。
+特に両模型で一次 Laurent 補正が完了し $D\le1,\ U=2u$ なら $m_0=u$ である。
+\end{theorem}
+
+\begin{proof}
+系\ref{cor:line-upower-growth}で $B_p$ の $D=-1,0,1$ に限られる。
+$\tau=Uq-I,\ q=UI$ である。以後 $A$ は上の整数を表す。
+$U\ge4,\ A\ge2$ であり、初段の後の $a_i>1$ となる添字を
+$h_1<\cdots<h_m=h$ と並べる。
+$b_t=a_{h_t},\ A_t=U_{h_t}/u,\ A_{m+1}=A$ と置く。
+系\ref{cor:line-upower-coordinate}の証明から
+$w_{h_t}/q=u A_t+1/(u A_{t+1})$ である。
+$i=Up+u\ell+j,\ 0\le\ell<A,\ 0\le j<u$ と書き、
+\[
+       \ell=\sum_t\ell_t A_t,\quad 0\le\ell_t<b_t,\qquad
+       \delta_\ell=\sum_t\ell_t/(u A_{t+1})
+\]
+とする。終段の重みを $U-z$ にしたときの $C_i d^{-e}$ の重みは
+\[
+     T_{ie}-zp,\qquad
+     T_{ie}=Up+v_{u\ell+j}-e,\qquad v_{u\ell+j}=u\ell+j\gamma+\delta_\ell .
+\]
+$v_r$ は $0\le r<U$ で $r\le v_r<r+1$ を満たし、法一で全て相異なる。
+最初の重みは
+\begin{equation}\label{eq:line-polecut-gamma}
+               i\gamma-e=T_{ie}+Ap+\ell-\delta_\ell .
+\end{equation}
+二つの桁の読み方を結ぶ次の不等式を用いる。
+\begin{equation}\label{eq:line-polecut-digit}
+                     (\ell+1)(1-u\delta_\ell)\ge1 .
+\end{equation}
+実際、$b=b_1,\ y=\ell_1$ とし、残りの桁で作る整数と小数を $L',d'$ とすると
+$\ell=y+bL',\ u\delta_\ell=(y+d')/b$ である。
+左辺は $y$ に関して凹であり、$y=0,b-1$ のどちらでも
+$(L'+1)(1-d')$ 以上なので桁数に関する帰納法で従う。
+
+\smallskip\noindent\textbf{終段の重みの変更。}
+$(1-D/I)/U\le z<A$ として、$P$ のうち $T_{ie}-zp\le0$ の部分を
+$B=b-P$ に戻す。式\eqref{eq:line-upower-face-weight}により
+非定数 $H\in\C[f,Y]$ の $C_i d^{-e}B^j$ での展開は変更後も
+\begin{equation}\label{eq:line-polecut-base}
+                         T_{ie}-zp\le0
+\end{equation}
+を満たす。実際、これは $B$ に重み零を与えた評価であり、
+終段の重みを下げても平面の重みは積について加法的である。
+取り除く項も非正の重みなので、変数の平行移動で評価は保たれる。
+
+この操作後も $n$ を与える項は残る。定理\ref{th:line-upower-positive}で
+使った停止段が $s$ より前なら $p=0$、終段なら $n-pw>-D$ より $n-pw\ge0$ で、
+新しい重みは少なくとも $p(U-z)>0$ である。
+従って残った項の最初の重みの最大値は $W_\gamma\ge n/q>u-1/u$ である。
+
+$x'=1-z/U$ とする。以下で用いる各 $z$ に対し
+\begin{equation}\label{eq:line-polecut-first}
+                W_\gamma<(1+z/A)(Ap+\ell)+z/U
+\end{equation}
+が全ての最大点で成り立つことを確認しておく。
+定理\ref{th:line-upower-positive}の「最初の重みと中間の桁」と同様に、
+式\eqref{eq:line-polecut-base}で $C_i$ の重みが
+$j\gamma+u(Ap+\ell)x'$ 以上であることを使う。
+系\ref{cor:line-upower-wall-first}の切り詰めは
+$ix'-e\le1-x'/\gamma$ を与える。
+定理\ref{th:line-upower-kernel}の二因子の議論で
+$W_\gamma<u\gamma$ なら $Ap+\ell\ge1$ だけでよい。
+$W_\gamma\ge u\gamma$ では
+\begin{equation}\label{eq:line-polecut-test}
+                1-x'/\gamma+(u-1)(\gamma-x')< W_\gamma x'/\gamma
+\end{equation}
+なら同じ議論が通る。実際、左辺は
+$W_\gamma-u(\gamma-x')(Ap+\ell)$ の上界である。
+これで核の決定と位数の再評価から式\eqref{eq:line-polecut-first}を得る。
+$u\ge3$ なら $x'>1-1/u$ を入れると
+$1+(u-1)\gamma < (2u-1+1/\gamma)x'$ なので十分である。
+$u=2$ なら $W_\gamma=3$ では $j=0$ なので左辺を $1-x'/\gamma$ に替えればよい。
+$W_\gamma\ge7/2$ なら式\eqref{eq:line-polecut-test}は
+$x'>15/(4W_\gamma+10)$ となる。
+
+まず $z_0=2/U$ を取る。$x'\ge7/8$ なので $u=2$ でもこの検査を満たす。
+このとき残る項の最大の $p$ を $P_*$ とし、
+$p=P_*$ の項での $T_{ie}$ の最大値を $T$ とする。
+式\eqref{eq:line-polecut-gamma}と式\eqref{eq:line-polecut-first}より
+\[
+ A P_*+T\le W_\gamma
+     <(1+z_0/A)(A P_*+A-1)+z_0/U ,
+ \qquad T<A-1+z_0(P_*+1).
+\]
+$P_*=0$ なら $W_\gamma<A-1+2/U$ であり、$W_\gamma>u-1/u$ より
+$A\ge u+1$ となる。このとき最大点で
+$0<T_{ie}<\delta_\ell+2/U$ である。
+$T_{ie}=i-e+j/u+\delta_\ell$ と $2/U\le1/u$ より $i=e,\ j=0$ である。
+従って以下 $P_*\ge1$ と仮定して矛盾を導けばよい。
+すると $T<A P_*$、かつ $\beta=T-z_0P_*\ge1/U$ である。
+後者には格子 $U^{-1}\Z$ を使った。
+
+\smallskip\noindent\textbf{分母を切った後の最高部。}
+$z=z_0$ に固定し、$E=UP_*-\lfloor T\rfloor-2\ge0$ とする。
+残った補正のうち $e\le E$ の和を $Q$ とし、$b'=b-Q$ と置く。
+$p=P_*$ の項は全て $e\ge UP_*-T>E$ である。
+平面の終段の重みを今度は $U+S$、$0<S<a_h/U$ とする。
+これは $P_h^{a_h}$ から引く単項式の重み $U+a_h/U$ より小さい。
+$h$ の後の底一の段で引く項も全て $U+a_h/U$ より低いから、
+$P_h^{a_h}$ を直接 $R$ と残りの和に書き換えてこの重みを使える。
+$P-Q$ の最高重みは $W=\max_{e>E}(T_{ie}+Sp)$ である。
+$p=P_*$ の項が単独でこれを与えることはないと示す。
+
+そうだと仮定し、$b'$ の重みを $W=T+SP_*$ とする。
+$H$ の最高重み $M$ は $N=\deg_b H$ に対し $M\ge WN$ を満たす。
+実際 $[\xi^N]H\in(c,d)^N$ の最高 $c$ 次数を $i$ とすると、
+その係数は $d^{\max(0,N-i)}$ で割れ、$C_i$ の重みは $i$ 以上である。
+$b$ から $b'$ への平行移動でこの最高係数は変わらない。
+
+標準表示 $C_i d^{-e}(b')^j$ で $H$ に現れる全ての項は
+\begin{equation}\label{eq:line-polecut-denominator}
+                         e\le N+E(N-j)
+\end{equation}
+を満たす。実際、関係式 $ad=1+bc$ で $ad$ を含まない基底を取れば、
+$a,b$ の総次数は高々 $N$ である。これは最高部で $a=bc/d$ としたとき
+基底の各単項式が互いに異なることによる。
+従って $b=b'+Q,\ a=(1+bc)/d$ の代入で $d$ の分母の指数は上の範囲であり、
+$c$ に関するモニックな標準表示に直しても増えない。
+
+平面の最高部で $d$ とそれ以前の桁の共通の助変数を一、
+$R=Z_0,\ b'=v$ として、補題\ref{lem:line-upower-wall}と同様に
+$H$ の最高部を $F(Z_0,v)$ と書く。
+$B$ にも重み $W$ を付けた変換は $v=V+\lambda Z_0^{P_*},\ \lambda\ne0$ である。
+式\eqref{eq:line-polecut-base}により変換後の $Z_0^iV^j$ は
+$M\le(S+z_0)i+Wj$ を満たす。
+
+$F$ の項を $i+P_* j=l$ ごとにまとめ、$v=Z_0^{P_*}v_0$ を代入して
+$Z_0^l G(v_0)$ とする。非零の組を取り、$G$ の最低、最高次数を $j_0,j_1$、
+$h_1=l-P_*j_1,\ m=M-Wj_1$ と置く。
+$G(v_0+\lambda)$ の最低次数は $j_1-j_0$ 以下なので
+\[
+                m+\beta j_0\le (S+z_0)h_1,\qquad
+                0\le N-j_1\le m/W .
+\]
+一方、$j_0$ の項で式\eqref{eq:line-polecut-denominator}を使い、
+以前の桁の重みが非負であることを用いると、$C=E+1<UP_*-T$ として
+\[
+ (U+S)h_1\le m+(T-UP_*+C)(j_1-j_0)+j_0+C(N-j_1).
+\]
+ところが
+\[
+ (U+S)\beta>S+z_0,\qquad (U+S)>(1+C/W)(S+z_0).
+\]
+第一式は $\beta\ge1/U$ と $S+z_0<(A+2)/U\le1$ から、
+第二式は $W+C<(U+S)P_*$ と $W>(S+z_0)P_*$ から従う。
+従って $m=j_0=0$ が必要で、さらに $h_1=j_1=0$ を要する。
+これは $M\ge WN>0$ に反する。
+
+\smallskip\noindent\textbf{二つの切り詰めの比較。}
+$S$ を $a_h/U$ に下から近付ける。
+同じ $p$ では $T_{ie}$ は全て異なるため、直前の結論により
+ある $p<P_*,\ e>E$ の項で
+\[
+                 T_{ie}\ge T+(P_*-p)a_h/U .
+\]
+一方 $v_{u\ell+j}\le U-1/U$ だから
+$T_{ie}\le U(p-P_*+1)+\lfloor T\rfloor+1-1/U$ である。
+従って $p=P_*-1$ であり、$u\ell+j=U-1$ でなければならない。
+実際それより小さい桁では $v_{u\ell+j}<U-1$ である。
+
+この項の $T_{ie}$ は $\lfloor T\rfloor+1-1/U$ に等しい。
+$p=P_*$ で $T$ を与える唯一の項の桁を $\ell=L,\ j=J$ とし、
+$\delta=\delta_L$ とする。$T-\lfloor T\rfloor=J/u+\delta$ である。
+分母の切り詰めを外し、終段の重みの方を $z_*=T/P_*<A$ まで下げる。
+$z=z_*$ で $p=P_*$ の項は全て消え、直前に得た項は残る。
+$\delta_{A-1}=1/u-1/U$ なので、この項から
+\[
+ W_\gamma\ge AP_*-1+\lfloor T\rfloor+1-1/u
+                 \ge AP_*-1+T-\delta .
+\]
+
+$u=2$ の検査を $z=z_*$ とその直前で行う。
+$W_\gamma\ge5$ なら $x'>1/2$ で十分である。
+$W_\gamma<5$ なら $T<13/2-A P_*$ である。
+$P_*\ge2$ のときは $T<A-1+(P_*+1)/A$ から $T/P_*<3A/4$、
+$A\ge4$ なら $T<5/2$ であり、どちらも $x'>5/8$ である。
+残る $P_*=1,\ A=2,3$ では $a_h=A$ なので
+$T< A-1+2/A$ と $T\le\lfloor T\rfloor+1-(A+1)/U$ を使う。
+$A=2$ なら $T\le5/4$、$A=3$ なら $T\le7/3$ であり、
+後者で $T\ge2$ なら $W_\gamma\ge9/2$ である。いずれでも
+$x'>15/(4W_\gamma+10)$ が $W_\gamma\ge7/2$ のときに成り立つ。
+
+従って $z=z_*$ では式\eqref{eq:line-polecut-first}と $Ap+\ell\le AP_*-1$ より
+\[
+ AP_*-1+T-\delta\le W_\gamma
+   <(1+z_*/A)(AP_*-1)+z_*/U= AP_*-1+T-z_*(u-1)/U .
+\]
+一方、$z$ を $z_*$ の直前に取れば $p=P_*$ の項は $T$ を与えるものだけ残る。
+従って全ての最大点で $Ap+\ell\le AP_*+L$ である。同じ式の上界と、
+この残った項の重みによる下界を比べて
+\[
+ AP_*+T+L-\delta\le(1+z_*/A)(AP_*+L)+z_*/U .
+\]
+従って $z_*(u-1)<U\delta$ かつ $L-\delta\le z_*(uL+1)/U$、
+すなわち $(u-1)L<u\delta(L+1)$ となる。
+これは式\eqref{eq:line-polecut-digit}に反する。
+\end{proof}

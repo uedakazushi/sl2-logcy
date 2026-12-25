@@ -1,0 +1,170 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{一次補正の停止と行の次席の係数}
+\label{subsec:line-upower-later}
+
+定理\ref{th:line-upower-residual}と同じく $D\le1$ で $k=s$ とする。
+$U=m_0,\ g=q/U,\ r_0=Uq-w=g-D,\ c_0=1-D$ と書く。
+系\ref{cor:line-upower-coordinate}の二つの平面座標 $X_0,T_0$ を
+$s_0=c/d,d$ の多項式と見る。$s_1=a/b$ における同じ多項式を
+$X_1,T_1$ と書く。非定数 $H\in\C[f,Y]$ に対し $N=\deg_\xi H$ とし、
+$s_1,d$ を固定して
+\[
+   H=b^N G_H(T_1)+b^{N-1}J_H(X_1,T_1)+\cdots,\qquad h=\ord_0 G_H
+\]
+と展開する。ここでは $a=b s_1,\ c=d s_1-1/b$ なので、
+負冪も許した全ての係数が $X_1,T_1$ の多項式である。
+最高係数は $s_0=s_1-1/(bd)$ と式\eqref{eq:line-upower-unit}で分かる。
+
+\begin{theorem}\label{th:line-upower-later}
+定理\ref{th:line-field-laurent}の第一条件が成り立たないとする。
+$b$ から始め、残差の初項が $\C[t_*^{\pm1},R_*]$ に属する限り
+平面の標準単項式と $d$ の整数冪の積でそれを引く。
+この全ての補正項は $\C[X_0,T_0]$ に属する。
+初めてこの環での初項の消去ができなくなるときの残差を
+$B=b-P(X_0,T_0)$、$v'=\nu(B)$ とし、
+$\ell=[K_0(B_*):K_0]$ と置く。$v'>c_0$、$\ell$ は有限である。
+
+各 $H$ について
+\[
+ k_H=\begin{cases}
+      N-1 & (\ell=1),\\
+      \lfloor N/\ell\rfloor & (\ell>1)
+      \end{cases}
+\]
+とすると
+\begin{equation}\label{eq:line-upower-later}
+ \begin{aligned}
+ r_0 h-c_0 N &\ge (v'-c_0)(N-k_H),\\
+ T_1^{\,\left\lceil (c_0(N-1)+(v'-c_0)(N-1-k_H))/r_0\right\rceil}
+       &\mid J_H(X_1,T_1).
+ \end{aligned}
+\end{equation}
+$\ell=1$ なら第一式は狭義である。
+特に $D=0$ かつ $[L_0:K_0]=1$ なら全ての非定数 $H$ に対して
+$h\ge2,\ N\ge2U$ である。
+\end{theorem}
+
+\begin{proof}
+\smallskip\noindent\textbf{停止までの全補正。}
+$d^{-1}\partial_\xi=\partial_b$ は $c,d$ を固定し、直線次数の増分は
+補題\ref{lem:line-field-symbol}より $-c_0$ である。
+残差には $\partial_b$ が一を与えるので、その次数は $c_0$ 以上であり、
+等号なら初項が $K_0$ 上超越的で、仮定に反する。
+従って各段で次数は $c_0$ より大きく、真に下がるので有限回で止まる。
+初項が超越的なら同じく仮定に反するから $\ell$ は有限である。
+
+各消去における単項式を $C_i d^{-e}R^p$（$0\le i<U,\ p\ge0$）とする。
+$V_i/q-i<1$ と $w/q<U$ より
+\[
+                0<V_i/q-e+pw/q<i+1-e+pU .
+\]
+よって $e\le i+pU$ であり、
+$C_i d^{-e}R^p=(C_i/d^i)d^{i+pU-e}T_0^p$ は
+定理\ref{th:line-upower-unit}の $C_i\in(c,d)^i$ より主張の多項式である。
+逆にこの座標環の全ての初項は $\C[t_*^{\pm1},R_*]$ に入る。
+ここで $X_0,T_0$ の初項は定数倍を除いて
+$t_*,R_*/t_*^{U^2}$ であり代数的に独立である。
+従ってこの平面座標では重み $g,-r_0$ による次数が実際の直線次数になる。
+
+\smallskip\noindent\textbf{残差の独立な重み。}
+$d$ の局所化で
+\[
+       H=\sum_{j=0}^N A_j B^j,\qquad A_N=G_H(T_0),\qquad
+       M=\max_j(\nu(A_j)+jv')
+\]
+とし、$V$ を独立な変数として
+$F(V)=\sum_{\nu(A_j)+jv'=M}(A_j)_* V^j$
+を取る。$F$ の係数は $\mathcal B=\C[t_*^{\pm1},R_*]$ に入る。
+$B_*$ の重複度を $K$ とする。根でない場合も $K=0$ として扱う。
+$\partial_b^K$ を作用させると最高部は代入後に消えないので
+\begin{equation}\label{eq:line-upower-later-cost}
+        Nv'-r_0h\le M,\qquad
+        M-v'K=\nu(\partial_b^K H)\le-c_0K .
+\end{equation}
+
+$\ell>1$ なら $\ell K\le\deg_V F\le N$ である。
+$\ell=1$ なら $B_*$ の既約表示の分母 $Q$ は
+$\mathcal B$ の非単元であり、$F$ の最高係数は $Q^K$ で割れる。
+一方、$V^N$ の係数が現れれば、
+それは $R_*^h$ と単元の積である。
+従ってこのとき $K\le h\le N/U$ である。
+$V^N$ の係数が現れないときは $K\le N-1$ が明らかである。
+定理\ref{th:orbit-two-constant}で $N\ge3$ だから常に $K\le k_H$ を得る。
+これを式\eqref{eq:line-upower-later-cost}に代入して第一の不等式を得る。
+$\ell=1$ で等号なら $K=N-1$ でかつ $V^N$ の係数が現れ、
+$N-1\le N/U$ より $N=U=2$ となって矛盾する。
+
+\smallskip\noindent\textbf{もう一つの表示の利用。}
+$J_H$ の変数を $X_0,T_0$ に戻す。
+$s_1=s_0+1/(bd)$ なので $b=B+P$ を代入すれば
+\[
+   A_{N-1}
+    =J_H(X_0,T_0)+G_H'(T_0)\partial_c T_0+NP G_H(T_0).
+\]
+ここで $\partial_c$ は $d$ を固定する。
+$\nu(\partial_c T_0)=\tau-Uq=-g$ であり、
+$G_H'$ の位数は $h-1$ 以上なので微分を含む項の次数は
+\[
+    -r_0h-D
+       \le (v'-c_0)K-Nv'-D
+       < (v'-c_0)K-(N-1)v'
+\]
+以下である。最後は $v'+D>0$ による。
+$A_{N-1}$ 自身の次数は式\eqref{eq:line-upower-later-cost}により
+右端以下である。従って
+\[
+ \nu\big(J_H(X_0,T_0)+NP G_H(T_0)\big)
+          \le -c_0(N-1)-(v'-c_0)(N-1-k_H).
+\]
+左辺の多項式では $X_0$ の指数は非負であり、右辺が要求する
+$T_0$ の最小指数は第一式によって $h$ 以下である。
+$P$ の多項式性から第二の主張が従う。
+
+最後に $D=0,\ [L_0:K_0]=1$ なら
+$\ell=1,\ r_0=g,\ c_0=1$ で、$v'$ は $K_0$ の次数群 $g\Z$ に入る。
+従って $gh-N\ge g-1$ となり、$N\ge2,\ Uh\le N$ から結論を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:line-upower-later-angular}
+前定理の仮定の下で、ある非定数 $H$ について $J_H(X_1,0)\ne0$ なら、
+$D=1,\ \ell=1$、この制限は定数であり、
+定理\ref{th:line-field-plane}の $\Phi$ は
+$\A^1\setminus V(A)$ 上である有限非零値を取らない。
+さらに前定理の $A_{N-1}$ の初項は
+$\Phi$ の次数 $N-1$ 以上の多項式である。
+\end{corollary}
+\begin{proof}
+式\eqref{eq:line-upower-later}より $c_0=0,\ k_H=N-1$、従って
+$D=1,\ \ell=1$ であり、また $h>0$ である。
+前証明の次席の係数の評価より $J_H(X_1,0)$ は定数であり、
+$A_{N-1}$ の次数は零、その初項は $R_*=0$ でこの非零定数となる。
+式\eqref{eq:line-upower-later-cost}から $K=N-1,\ M=(N-1)v'$ が従う。
+$N>2$ なので $V^N$ は現れず、$(A_{N-1})_*$ が $F$ の最高係数である。
+$D=1$ より $\gcd(g,w)=1$ なので $\mathcal B$ の次数零部分は
+$\C[\Phi]$ である。最高係数は非単元の $Q$ の $N-1$ 乗で割れ、
+$\Phi=0$ では消えない。従ってその次数は $N-1$ 以上であり、
+$Q$ のある既約因子は $\Phi-\lambda$（$\lambda\ne0$）に相伴する。
+$B_*$ は $d_*$ の冪で分母を払うと正則函数の初項なので、
+定理\ref{th:line-field-poles}よりこの値 $\lambda$ は欠けている。
+\end{proof}
+
+\begin{proposition}\label{prop:line-upower-later-early}
+$D\le1$、一次補正が $d$ の局所化で完了せず $k<s$ とする。
+同じく $\C[t_*^{\pm1},R_*]$ の初項を消去する操作を
+$\C[c,d,d^{-1}]$ で行い、$v',\ell,k_H$ を定める。
+$r_0=-\nu(T_0)$ とすれば
+\[
+         r_0\ord_0G_H-c_0N\ge(v'-c_0)(N-k_H).
+\]
+$\ell=1$ なら狭義である。ここでは次席係数への主張は含めない。
+\end{proposition}
+\begin{proof}
+定理\ref{th:line-upower-later}の停止の議論と
+式\eqref{eq:line-upower-later-cost}には $k=s$ は不要である。
+実際 $A_N=G_H(T_0)$ の次数は $\nu(T_0)<0$ によって決まる。
+今回は $(P_k)_*$ が $t_*$ の冪の定数倍なので $(A_N)_*$ は
+$\C[t_*^{\pm1},R_*]$ の単元である。
+従って $\ell=1$ で $K>0$ なら分母による整除性から $V^N$ の項はなく、
+$K\le N-1$ で第一の評価 $Nv'-r_0\ord_0G_H\le M$ は狭義になる。
+$K=0$ では $K<N-1$ であり、$\ell>1$ では $\ell K\le N$ を使えばよい。
+\end{proof}

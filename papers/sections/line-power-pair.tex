@@ -1,0 +1,311 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二点での軸の微分の極位数の一致}
+\label{subsec:line-power-pair}
+
+\begin{theorem}\label{th:line-power-pair}
+定理\ref{th:line-power-two}の二乗型で $n_s n_l\ne0,\ h=2$ とする。
+短い側で消えるように $\chi=x^{\pm1}$ を取ると、軸の射影正規化上、
+$Z=\infty$ の二点の一方で $\chi$ は零、他方で極を持つ。
+\end{theorem}
+
+定理\ref{th:line-power-deep}によって二点とも $Z$ の単純極であり、
+定理\ref{th:line-power-finitevalue-three}と系\ref{cor:line-power-finite}の証明により
+そこで $\chi$ は有限非零値を取れない。
+$S=\deg_a Y\ge s(LD_1-1)\ge l$ だから、両方が零でもない。
+以下、両点とも $\chi$ の極と仮定し矛盾を導く。
+定理\ref{th:line-power-both}の記号を使い、$D=D_1,\ B=K'=N-lL$ と略記する。
+特に $A=LD-1,\ S=sA,\ H=N-sL,\ E=S-l=e_1+e_2$ であり、
+$(s,l)=(1,2),(2,1),(2,3)$ に限る。
+長い側で $T=T(\rho),\ T_i=T(\rho_i)$ と置く。$P$ は水平部の $f_a$ の極位数である。
+
+\begin{lemma}\label{lem:line-power-pair-axis}
+二点での $Y_a$ の符号付き極位数は等しく、共通の値 $P_Y$ は非負である。
+$L\ge4$ ならさらに
+\[
+                    2P_Y\ge (k+\gcd(k,2)-2)D-2 .
+\]
+\end{lemma}
+\begin{proof}
+定理\ref{th:line-power-deep}の証明の $F(X,Z)$ を使う。
+軸上の $F_X^2$ は二次式の判別式で、$Z=-1$ で単純零を持つ多項式である。
+式\eqref{eq:line-deep-axis-form}で $\mathrm d\log\chi/\mathrm dZ$ は
+両点で一位の零を持つ。従って $2P_Y+2$ が判別式の次数であり、偶数だから $P_Y\ge0$ である。
+
+$k\ge2$ なら $r=1$、$\beta$ は非零定数である。
+$R_0=Z-J_0(Z(Z+1)),\ d_0=\ord_0 R_0,\ g=\gcd(2,L)$ とする。
+$R_0$ の零では $X$ の極位数の和は、原点以外なら $k\ord R_0$、
+原点なら $kd_0-1$ である（定理\ref{th:line-axis-norm}）。
+定理\ref{th:line-power-deep}の証明の有限点の計算は $s=1$ でも使える。
+実際、$\chi=z^s$ とすれば二形式が定数倍変わるだけであり、
+$\tau^L=z$ のとき $a=Q_s(z)+\tau^2v$ の指数二は $L-k=2$ による。
+$F_X$ の評価には $\chi-\bar\chi$ による除算は要らない。
+原点以外では $X$ の極を持つ各枝で $X$ は $b^{-k/g}$ の単元倍、
+$F_X$ は $b^{(k+g-2)/g}G_b$ の単元倍である。
+従って判別式は少なくとも $(k+g-2)(D-d_0)$ 位の零をここに持つ。
+実際、同じ有限値の上での $F_X$ の零位数の和は判別式の位数である。
+
+原点では $X$ は $w^{-k}$ の単元倍、$F_X$ は $w^{k-1}G_w$ の単元倍となる。
+$k$ が偶数なら $G$ は $w$ の偶函数である。
+実際 $y=w^{-k},\ z=tw^L\theta$ で $k,L$ は偶数なので、
+$\theta$ の一意性から $z$ も偶函数である。
+従ってこの場合は少なくとも $kd_0-1$ 位、
+奇数なら少なくとも $(k-1)(kd_0-1)/k\ge(k-2)d_0$ 位の零となる。
+$Z=-1$ を併せると結論を得る。
+\end{proof}
+
+\smallskip\noindent\textbf{一つの深い接触ともう一つの点。}
+定理\ref{th:line-power-both}により添字一で $\rho_1=\rho,\ c_1>\rho$ としてよい。
+式\eqref{eq:line-power-both-each}から $e_1 T>2l$ である。
+まず $\rho_2\le\rho,\ c_2=\rho_2$ は起こらない。
+実際、式\eqref{eq:line-power-both-Y}より $T>k$ であり、
+$0<e_2(T_2-k)\le2l-ke_2$ は $L$ の倍数である。
+従って $2l\ge L+k$ から $(l,L)=(2,3),(3,3),(3,4)$ である。
+$(2,3)$ なら $e_2=1,\ T_2=4$ となり、
+$2\rho_2=2+\sigma$ が奇数なので $e_2\rho_2$ の整数性に反する。
+$l=3$ なら $T_2=k+L/e_2$ であり、$L=4$ なら $e_2=1$ である。
+長い中心間の差の位数を $q$ とすると $q\le2$ であり、
+$\lambda_2\ge4-(T_2+2)/L\ge2$ である。
+$\lambda_2>q$ なら最近の中心が一意なので $3\mid e_2,e_1,B$ となり、
+これは $L=4$ なら $e_2=1$、$L=3$ なら $S=6D-2$ に反する。
+従って $e_2=1,\ \rho_2=q=2,\ \rho\ge2$ である。
+$3C=7+e_1\rho+2$ より $C>2S/3$、従って
+$C=kD/2+A a_0$ で $a_0\ge2$、$C>S$ となる。
+しかし $3\rho<8-2/L$ と $S=3+e_1+e_2$ から $3C<3S$ である。
+
+\smallskip\noindent\textbf{切断の数と微分。}
+$\nu=\ord_{1/\chi}$ を使う。
+$c_i>\rho_i=\rho$ の点について、水平部の $B$ 本の外根とその点の
+$e_i$ 本の外根との最大接触を $\mu_i$ とする。
+補題\ref{lem:line-power-deep-contact}と同じく $\mu_i>\lambda/l$ であり、
+$\mu_i$ 未満で共通の切断の数を $n_i$ とすれば
+\[
+ n_i\mid\gcd(B,e_i),\qquad n_i\rho\in\mathbb Z,\qquad
+ m_i=B/n_i,\qquad u_i=e_i/n_i .
+\]
+一切断から他の切断までの位数の和を $\gamma_i$ とする。
+二群の根の差の $\nu$ の総和 $I_i$ は
+\[
+ I_i=B e_i(\mu_i+\gamma_i)/n_i=e_i b-Le_i\rho-2,
+                 \qquad n_i\gamma_i\in\mathbb Z .
+\]
+$B\mu_i$ または $e_i\mu_i$ が整数なので、$u_i\mid I_i$ または $m_i\mid I_i$ である。
+前者なら $u_i\mid2$ である。さらに
+\begin{equation}\label{eq:line-pair-micro}
+\begin{aligned}
+ u_i\mid I_i,\quad\gcd(m_i,I_i/u_i)=1
+   &\quad\Longrightarrow\quad P=B(2/e_i+\mu_i),\\
+ m_i\mid I_i,\quad\gcd(u_i,I_i/m_i)=1
+   &\quad\Longrightarrow\quad P_Y=e_i(L/B+\mu_i).
+\end{aligned}
+\end{equation}
+第二式は他方の点と水平部との最大接触が $\mu_i$ より小さいときに使う。
+それぞれ $m_i=1$、$u_i=1$ なら整除の仮定も要らない。
+実際、第一式では $B\mu_i$ が $m_i$ と互いに素だから、
+同一切断内の水平部の根は $\mu_i$ 次で全て分かれる。
+従って他の水平部の外根への接触の和は $I_i/e_i-\mu_i$ となる。
+第二式では逆に軸の同じ群の他の外根への和が $I_i/B-\mu_i$ となる。
+他方の群への接触の和はこの点の根でも水平部の根でも同じである。
+一次因子の積をそれぞれ $f=Z(Z+1)$、$Y=p(u)$ における積と比較すればよい。
+
+\begin{lemma}\label{lem:line-power-pair-equal}
+$\rho_2=\rho$ は起こらない。
+\end{lemma}
+\begin{proof}
+このとき両方とも $c_i>\rho$ である。$I_1+I_2=B C-B\rho-L$ で、
+一点の場合と同じく
+\[
+ E\rho=l C-3-\sigma,\qquad
+ t=B/E-L=\frac{Sk-2l}{S(3+\sigma)-l^2 C}>0
+\]
+となる。実際、式\eqref{eq:line-power-both-Y}の右辺の和は
+$(4l-ET)/B$ であり、定理\ref{th:line-power-both}末尾の計算がそのまま使える。
+
+$e_1=e_2$ なら $c_1=c_2$ より $\mu_1=\mu_2$ である。
+実際、最近の水平部の根から他の全外根への各接触を $\mu_i$ で頭打ちして
+平均したものが $c_i/l$ で、自己との接触も含めるので狭義増加となる。
+この場合 $n=n_1=n_2$ で、$E\mu_1$ が整数なら $B/n\mid I_1+I_2$、
+従って $B/n\mid L$ となって $B>LE$ に反する。
+従って $B\mu_1$ が整数で $E/n\mid4$、特に $4t$ は整数である。
+$E$ が偶数なので $s=1,\ l=2$ に限る。
+補題\ref{lem:line-power-deep-numbers}のこの場合の排除が通る。
+実際、そこで使った $2\mid E$ は満たされ、$\gcd(B/n,L)=1$ の場合の
+式\eqref{eq:line-power-deep-pole}も $I_1+I_2$ から
+$(E/n)B\mu_1\equiv-L\bmod (B/n)$ として従う。
+
+以下 $e_1<e_2$ とする。
+$B(c_i-\rho)=T-2l/e_i$ より $\mu_1<\mu_2$ である。
+短い切断は長いものから得られるから $n_2=d n_1$、$d$ は正整数である。
+第二群の各根は第一群との接触を計算するとき最近の水平部の根で置き換えられる。
+従って第一群の一本から第二群への接触の和は $e_2c_1/l$、
+水平部の一本から第二群への和は $e_2c_2/l$ である。
+第一群の一本から同群の他の根への和を $V$ とすれば、$e_1V$ は整数であり、
+$V\ge I_1/B-\mu_1$ である。
+よって $Y$ の積の比較から
+\[
+ P_Y=e_1(I_1/B-V)+\frac{e_1(L-2)+2e_2}{B}
+       \le e_1\mu_1+\frac{e_1(L-2)+2e_2}{B}.
+\]
+最後の分数は零と一の間にある。
+$e_1\mu_1$ が整数なら $m_1\mid I_1$ から右辺の等式が整数性に反する。
+従って $\mu_1$ 次は水平部のみに現れ、
+$n_2\mu_1$ が整数である。ゆえに $m_2\mid I_1$ で、
+$m_2$ は $B C-B\rho$ を割るので $I_2\equiv-L\bmod m_2$ となる。
+$m_2>L$ より $e_2\mu_2$ も整数ではなく、結局
+\[
+ u_1,u_2\in\{1,2\},\qquad
+ m_2\mid u_1(L-2)+2d u_2
+\]
+である。最後の整除性は上の等式に $m_1=d m_2$ を掛けて得られる。
+$u_2=1$ なら式\eqref{eq:line-pair-micro}より
+$P_Y=e_2(L/B+\mu_2)$、従って上界と $\mu_1<\mu_2$ から
+$P_Y<2e_2/B<1$、すなわち $P_Y=0$ を得る。
+
+\smallskip\noindent\textbf{有限範囲への帰着。}
+$v=u_1+d u_2$ とする。$v\mid E,\ v\mid lC-3-\sigma$ である。
+$\mu_1$ の定義により、最近の中心との接触を超えた部分の和を取れば
+\[
+   \mu_1\le \lambda/l + n_1(c_1-\rho)/l
+          < (\lambda+T/(2L))/l\le4 .
+\]
+実際、最大接触を与える切断内だけで $B/n_1$ 本あるので第一の評価を得る。
+第二の評価には $2n_1<E$ を使う。
+$l=1$ または $\lambda\ge\sigma/(l-1)$ なら $l\rho=\lambda+\sigma$ であり、
+$l=2,\ \lambda<\sigma$ なら $\lambda=\rho$ なので最後の評価が成り立つ。
+$l=3$ なら補題\ref{lem:line-power-deep-numbers}と同じく
+$\rho=q$ に限る。実際 $\rho<q$ のときの $3\mid E\rho$ は二群で足せばよく、
+$\rho>q$ なら $3\mid E,B$ である。
+同補題の $t$ の整数性を使う直前までで $a_0=1,\ L=6,\ \sigma=4$ を得る。
+
+従って $P_Y<4e_1+1$ である。
+$L\ge16$ なら補題\ref{lem:line-power-pair-axis}より
+$(L-4)D<10 e_1+6$、$e_1=u_1 E/v<2u_1 LD/v$ から
+$v<20u_1 L/(L-10)\le54u_1$ となる。
+この場合 $u_2=2$ なので $d<54$ であり、
+$Lv/d<m_2\le u_1(L-2)+2d u_2$ から $L<2u_2d^2/u_1$ となる。
+
+$L\le15$ では $v\le300$ で足りる。
+実際 $s=1$ なら同補題の通り $\sigma=-5$ は除かれ $\sigma=-3,-1,1,3$ となる。
+$s=2,l=1$ なら $C<3S$ より $0\le a_0\le5$ である。
+$v$ は $E$ および $lC-3-\sigma$ を割るので、順に
+$(-1-\sigma)L-12,\ (2a_0-9)L-6$ を割る。
+これが零の場合も $l=3$ の場合も $L=6$ に限られ、
+$4D<10e_1+6$ と $E<12D$ より $D\ge2$ なら $v<120u_1$、
+$D=1$ なら $v\le E<12$ である。
+
+各 $u_1,u_2,d,L,s,l,a_0,\sigma$ と上の正の約数 $m_2$ で
+$t=d m_2/v-L>0$ を求める。
+冒頭の $t$ の等式で分母を払うと $D$ の一次式である。
+恒等式になる組はなく、正整数解で $D$ が一または偶数、$s\mid kD$、
+$v\mid E,\ v\mid lC-3-\sigma$ を課す。
+$N=m_2d E/v+lL$ に対し $s\mid N,\ S\mid NC+2$ を課し、
+$u_2=1$ では $P_Y=0$ と矛盾する $L\ge4,\ (k+\gcd(k,2)-2)D>2$ または
+$l=1,\ C\ge3$ を除く。後者は $\mu_2>\rho\ge0$ による。
+この整数計算で残る組はない。再現手順は後述する。
+\end{proof}
+
+\begin{proof}[定理\ref{th:line-power-pair}の証明]
+残るのは $\rho_2>\rho$ の場合で、$c_2=\rho,\ e_2T_2=2l$ となる。
+$j=l+e_2$、$G=e_1 T$ とすると
+\[
+ \begin{aligned}
+ &L\mid 2j,\qquad G=S(L(4+\sigma)-2)-l^2LC-lL>2l,\\
+ &G e_2>2l e_1,\qquad B=\frac{lLe_1(G+lk)}{jG-lLe_1}.
+ \end{aligned}
+\]
+実際第一行は $e_2\rho_2$ の整数性と $lC=3+\sigma+e_1\rho+e_2\rho_2$ による。
+第二行は $T>T_2$ と、式\eqref{eq:line-power-both-Y}に
+$B e_1(\rho-c_1)=2l-G,\ lL(\rho_2-\rho)=T-T_2$ を入れて得られる。
+$G=g_0 S-b_0$ とすると
+\[
+ b_0=lL+l^2k/s,\qquad
+ g_0=
+ \begin{cases}
+ (4+\sigma)L+6 &(s=1),\\
+ (15-2a_0)L/4-3/2 &(l=1),\\
+ (7+4\sigma-18a_0)L/4+5/2 &(l=3).
+ \end{cases}
+\]
+従って順に $\sigma=-5,-3,-1,1,3$、$0\le a_0\le7$、
+$0\le a_0\le1,\ \sigma=-2,2,4$ に限る。
+
+第二群の一本から同群の他の根までの $z$ 位数の和は
+$e_2\rho_2-\lambda_2$ 以上である。
+実際、最近の中心に等分して平均すればよい。
+第一群への和は $e_1\rho$ であり、中心自身の群へは $l\rho_2$ であるから
+\[
+ P_Y\le (e_2/l)\big((T_2-k)/L+\lambda_2\big).
+\]
+$l\rho_2=\lambda_2+\sigma$ なら右辺は $3e_2/l$ である。
+他の場合は $\lambda_2<3$ より $P_Y<3e_2/l+2/L$ となり、
+$L\ge4$ では整数性からやはり $P_Y\le3e_2/l$ となる。
+ここで $l=3$ なら $3e_2/l$ は整数で、$l=2$ なら半整数である。
+
+$L\ge40$ なら $g_0>0$ と $S\ge s(L-1)$ から $G/S\ge L/6$ である。
+また $\lambda_2\ge4-(2+2l/e_2)/L>3$ だから最近の中心は一意で、
+$l\mid e_2,\ e_2\lambda_2/l\in\mathbb Z$、従って $L\mid2j/l$ となる。
+補題\ref{lem:line-power-pair-axis}より
+$(L-4)D<6j/l$、従って $S<12L j/(l(L-4))$ を得る。
+$lk/G\le18/(L-1)$ と $L e_1/G\le6$ により
+\[
+ B\le \frac{9LS}{4(j/l)}<\frac{27L^2}{L-4}\le30L .
+\]
+一方、式\eqref{eq:line-power-deep-short}は短い側の根だけを使うので
+\[
+          kL-1\le P<P_+=L^2/A+(H/s)(k/A+2/L)
+\]
+となる。これは $H<31L$ から $P_+<34L$ となることに反する。
+
+\smallskip\noindent\textbf{小さい $L$ における探索の完全性。}
+$3\le L\le39$ に対し
+\[
+         j\le\max(64L,16Ll,8kLl)
+\]
+である。実際これを超えれば $S>j>64L$、$g_0\ge1/4,\ b_0\le 8L$ から
+$G>S/8$、従って $B<4lLS/j<S/(2k)$。
+系\ref{cor:line-power-finite}より $A\mid L+kDH/s$ なので
+$S\mid kB+L(kl+2s)$ であり、これは $0<kB+L(kl+2s)<S$ に反する。
+
+$L\ge4$ では $(k+\gcd(k,2)-2)D\le 6e_2/l+2$ である。
+$L=3$ なら $p=4(jg_0-lL)>0,\ q=4j l^2 k/s$ と置く。
+$B$ の整数性から $pS-q$ は
+\[
+        lL(q-pj)\big(4g_0q-4p(b_0-lk)\big)
+\]
+の正の約数である。これは分子を四倍し、さらに $p^2$ を掛けて
+$pS=q$ を代入したものである。零になるのは $s=2,\ l=3$ で
+$(j,a_0,\sigma)=(9,0,-2),(54,1,2),(63,1,2)$ だけである。
+これらは $D>150$ なら $e_1\rho=3C-3-\sigma-e_2\rho_2$ に代入して
+$\rho>\sigma/2$ となり、一意な最近の中心から $3\mid e_1$ を得るが、
+$e_1=6D-2-j$ に反する。
+
+\smallskip\noindent\textbf{有限表。}
+以上の範囲で $D$ が一または正の偶数、$s\mid kD$、
+$S>j>l,\ L\mid 2j$ を課す。
+$G,B$ の上記の二行の条件と $B,H$ の正整数性、
+$s\mid N,\ S\mid NC+2,\ S\mid kH+sL^2,\ P_+>kL-1$ を課す。
+$(m,v)=(e_1,\rho),(e_2,\rho_2),(B,\rho)$ については $mv$ が整数で、
+$l>1$ なら $v>\sigma/(l-1)$ のとき $l\mid m$、
+$v<\sigma/(l-1)$ のとき $l\mid mv$ とする。
+後者は中心から $l$ の倍数の指数を除いた後、
+$m$ 本の根と各中心との差の位数が一様に $v$ になるためである。
+最後に $n_1\mid\gcd(B,e_1)$ について $n_1\rho$ の整数性と
+$u_1\mid I_1$ または $m_1\mid I_1$ を課す。
+式\eqref{eq:line-pair-micro}の各行の仮定が成り立つときはそれぞれ
+\[
+ B(2/e_1+\lambda/l)<P_+,\qquad e_1(L/B+\lambda/l)<3e_2/l
+\]
+が必要である。$L=3$ でここまで残るのは $l=1$ だけである。
+結果の個数は次の通りである。中列は $n_1$ を取る直前の組を数える。
+\[
+\begin{array}{c|rr}
+ (s,l)&\text{切断の比較前}&\text{比較後}\\ \hline
+ (1,2)&0&0\\
+ (2,1)&13&0\\
+ (2,3)&2&0
+\end{array}
+\]
+この表と前補題の有限計算は
+\texttt{scripts/check\_power\_pair.py} で整数と有理数を用いて再現できる。
+これで証明が完了した。
+\end{proof}
+

@@ -309,6 +309,9 @@ $Z=\infty$ の上には二点ある。実際、一点なら長い側で水平部
 共通の分数冪展開の切断が現れ、その長さと軸上の微分の極の比較が矛盾する
 （命題\ref{prop:line-power-both}、定理\ref{th:line-power-both}、
 \ref{th:line-power-deep}）。
+両点で極を持つことも、軸上の微分の二つの極位数が等しいことから排除できる。
+従って短い側で消える単元は一方で零、他方で極を持つ
+（定理\ref{th:line-power-pair}）。
 短い側の指数が非零なら、両枝の展開を比較して、短い中心の個数を $M$ とすると
 $\beta^M$ は $p$ を法として非零定数となる。重根も含む
 （補題\ref{lem:line-power-beta-congruence}、系\ref{cor:line-power-beta-constant}）。
@@ -334,6 +337,10 @@ $\C[b,a^u-\kappa b^u d]$ である
 \textbf{必ず $U\ge2u$} である。三次模型ではさらに
 $U\ge u(\lfloor u/2\rfloor+2)$ であり、$U=2u$ も起こらない
 （系\ref{cor:line-upower-growth}）。
+平均次数が初めて一を割った段の次数が既に $U$ なら、
+増加段の個数によらず $U\ge u(u+1)$ となる。
+分母を切ると必要な項が、終段の重みを下げると最初の核の評価に反するためである
+（定理\ref{th:line-upower-polecut}）。
 実際、$U=u$ を仮定すると三次模型は除かれ、
 $B_p$ では $D=\pm1$ の二行に限られる（系\ref{cor:line-upower-kernel-u}）。
 $D=1$ では $f=0$ の一般点、$D=-1$ では $Y=0$ 上で
@@ -365,6 +372,10 @@ $G_H$ の零の位数には係数体の各拡大から下界が付く。
 $b$ を独立に扱った次数環でも、持ち上げた最高導分の核が決まる。
 特に最初の補正は $\C[c/d,d]$ に属する
 （命題\ref{prop:line-upower-digits}、定理\ref{th:line-upower-residual}）。
+局所化で一次補正が完了しない場合、初項を消去できなくなる最初の次数が
+$G_H$ の零の位数に寄与する。$k=s$ なら次席係数にも整除性を得る
+（定理\ref{th:line-upower-later}、系\ref{cor:line-upower-later-angular}、
+命題\ref{prop:line-upower-later-early}）。
 他方、四初項の超越次数が一なら、第一型と第二型の両方で
 $D>1+\gcd(l,q)$ となる。実際、巡回被覆上で関係式の重みを戻し、
 第一型では $(D-1)/q>l/q-1+l/(q(j+1))$、
@@ -373,6 +384,9 @@ $D>1+\gcd(l,q)$ となる。実際、巡回被覆上で関係式の重みを戻�
 \ref{th:line-upower-small}、\ref{th:line-upower-return-first}、
 命題\ref{prop:line-upower-return-zero}、定理\ref{th:line-upower-return-second}、
 系\ref{cor:line-upower-return-half}）。
+さらに第一型で $t\le\gamma-1/2$、第二型の $i=0$ で $t\le1/3$ なら、
+剪断後の次の二項式で $q/2$ を超える次数の降下がある
+（定理\ref{th:line-upower-binomial}）。
 初項が従属して局所化で補正が終わる場合と、初項の独立性によらず補正が終わらない場合が残り、
 他の型を含む固定点全体の排除は未解決である。
 
