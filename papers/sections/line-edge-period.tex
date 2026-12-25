@@ -1,0 +1,142 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{切断間の積分と三次の場合の排除}
+\label{subsec:line-edge-period}
+
+定理\ref{th:line-edge-length}の記号を用い、$K$ は任意とする。
+$\partial_c\mathcal P(c,d^{-1})=P(c,d^{-1})$ となる多項式を取り、
+\[
+ \Psi(H)=[d^0]\mathcal P(C(d),d^{-1}),\qquad
+ \partial_{H_i}\Psi=F_{K-i}\quad(0\le i\le K)
+\]
+と置く。$K=1$ では加法定数を除いて $\Psi=\Phi$ である。
+$p$ の各根 $u$ に対応する切断の係数を $H(u)$ と書く。
+
+\begin{theorem}\label{th:line-edge-period}
+$R'=p$ とする。全ての根の組に共通の符号 $\eta\in\{1,-1\}$ があって、
+任意の二根 $u_0,u_1$ に対し
+\begin{equation}\label{eq:line-edge-period}
+ R(u_1)-R(u_0)-\eta\big(\Psi(H(u_1))-\Psi(H(u_0))\big)
+       \in 2\pi\sqrt{-1}\,\Z
+\end{equation}
+となる。特に $\Psi$ が全切断で同じ値を取れば、$R$ の根上の値は
+一つの実アフィン直線に含まれる。
+
+従って定理\ref{th:line-edge-potential}の第二の場合は起こらない。
+すなわち $K=1$ なら $v=2,q-1$ のいずれでも
+\[
+ i=0,\qquad j=L_p,\qquad
+ \Phi=T(x+a y)-y/\gamma,\quad \deg T=L_p+1,\quad a\ne0
+\]
+である。$T$ の定数項は任意とする。
+\end{theorem}
+\begin{proof}
+\smallskip\noindent\textbf{周期群と切断。}
+補題\ref{lem:line-edge-unit}の $\mathcal W$ 上の体積形式を
+\[
+ \Omega=\frac{\mathrm dX\wedge\mathrm dY\wedge\mathrm dZ}{f}
+       =\Lambda_0\,\frac{\mathrm d d\wedge\mathrm dc\wedge\mathrm db}{d},
+ \qquad \Lambda_0\in\C^*
+\]
+とする。ここで $\mathrm d d$ は行列成分 $d$ の微分である。
+第一式は修正後に零点のない形式となり、第二式との比は $G$ の単元である。
+無限遠の座標では定数倍を除いて $\mathrm ds\wedge\mathrm dh\wedge\mathrm dw$
+だから全体に延びる。無限遠のファイバーは $\A^2$ なので
+切除により $H_3(\mathcal W,G;\Z)=H_3(\A^3,\Gm\times\A^2;\Z)=0$ となる。
+従って $H_3(G;\Z)=\Z$ の生成元で積分すれば全周期が分かる。
+
+$\mathrm{SU}(2)$ を $b=-\bar c,\ d=\sqrt{1-|c|^2}\exp(\sqrt{-1}\theta)$
+と表すと $\mathrm d d\wedge\mathrm dc\wedge\mathrm db/d$ の積分は
+向きを除いて $(2\pi\sqrt{-1})^2$ となる。実際、$c$ の単位円板上で
+$\mathrm dc\wedge\mathrm d(-\bar c)$ を積分し、さらに角変数を積分すればよい。
+一方、後の命題\ref{prop:line-edge-winding}の証明の小円上の二球面族も
+$(Y,Z+1)$ の次数から生成元である。この上で $Y\ne0$ の部分では
+\[
+ \Omega=-\frac{\mathrm df}{f}\wedge\frac{\mathrm dY}{Y}\wedge\mathrm dZ .
+\]
+角変数と $-1\le v\le1$ の積分から、向きを除き
+$2\pi\sqrt{-1}\oint 2\lambda\,\mathrm df/f$ を得る。
+$2\lambda(0)=1$ なので $\Lambda_0=\pm1$ となる。
+二切断の差を境界とする実三鎖を二通りに作り、積分をこの周期群を法として比べる。
+
+\smallskip\noindent\textbf{行列成分で作る鎖。}
+$H_K=\gamma$ を保って二組の係数を線分で結び、その径数を $\tau$ とする。
+$c=C(d)$ とし、$P(C(d),d^{-1})$ の Laurent 展開で
+\[
+ b_{\mathrm{fin}}=P_{>0}-1/\gamma,\qquad
+ b_{\infty}=P_{\ge0}+\sum_{i=1}^{K} F_i d^{-i}
+\]
+と取る。添字 $>0,\ge0$ は $d$ の指数による。
+前者は $a=(1+bc)/d$ が正則なので有限側の円板を与える。
+後者では $h=s^K C(d),\ w=d^{K+1}(b-P)$ が $s$ の多項式となり、
+無限遠側の円板を与える。両端の $\tau$ ではどちらも元の切断である。
+$|d|$ 一定の円筒で $b$ を両者の間で線形に動かし、円板族をつなぐ。
+各円板族では複素変数一つに正則で実径数一つしかないから積分は零である。
+円筒では $b$ の補間径数で先に積分すると、向きを除き
+\[
+ 2\pi\sqrt{-1}\,\Lambda_0\int
+ [d^0]\big((\partial_\tau C)(b_\infty-b_{\mathrm{fin}})\big)\,\mathrm d\tau
+  =2\pi\sqrt{-1}\,\Lambda_0\int\partial_\tau\Psi\,\mathrm d\tau
+\]
+となる。実際、$\partial_\tau C$ の定数項は零である。
+
+\smallskip\noindent\textbf{修正の座標で作る鎖。}
+$u_0,u_1$ を滑らかな道で結ぶ。$\chi(1+\chi)=f,\ \chi(0)=0$ の枝を用い
+\[
+ Z=uY+\chi,\qquad X=u(1+uY+2\chi)
+\]
+と置く。これで $Z(Z+1)-XY=f$ となり、$\mathrm dX\wedge\mathrm dY\wedge
+\mathrm dZ=\mathrm du\wedge\mathrm dY\wedge\mathrm df$ である。
+$f=0$ 上の $u$ は中心の径数と一致する。従って中心の近くでは
+$e=(p(u)-Y)/f$ が修正の解析的な座標である。
+この表示は $1+uY=0$ のところでも使える。
+
+まず $Y=0$ とし、$|s|$ が十分小さい閉円板上で
+$f=sD(X,0,Z)$ を解けば
+\[
+       f=s p(u)k(s,u),\qquad k(0,u)=\delta\ne0
+\]
+となる。実際、$D(X,0,Z)=\delta p(u)+f B(u,f)$ であり、
+$k=\delta/(1-sB)$ と取れる。道のコンパクト性から半径は一様に選べる。
+これは無限遠側の円板族を与える。実際、$s=0$ で $X,Y/s$ は
+$h,w$ の可逆な三角形の座標変換であり、近傍では $s,X,Y/s$ から
+復元できる。$Z=0$ の近くの解の一意性により上の表示と一致する。
+道の両端では $X=u,\ Y/s=0$ の切断そのものである。
+
+この円板の境界 $|s|=1/M$ 上で $0\le t\le1$ により
+\[
+ Y=t p(u),\qquad f=(1-t)s p(u)k(s,u),\qquad e=1/(s k(s,u))
+\]
+と置く。$s$ はここでは円周の径数であり、$t>0$ では $d=1/s$ を
+課さない。$f\ne0$ なら修正前の点で十分であり、$f=0$ の近くでは
+上の $e$ が持ち上げを与える。道の両端では点は $t$ によらない。
+$t=1$ の円周族は例外面上にあり、有限側の円板族で埋められる。
+実際、$1/(s k)=1/(\delta s)+L(s,u)$ と書くと $L$ は正則で、
+両端の根では $d=\delta e+B(u,0)$ から $L(s,u)=-B(u,0)/\delta$ である。
+従って円板の径数を $z,\ |z|\le M$ とし、例外面で
+$e=z/\delta+L(\bar z/M^2,u)$ とすれば、境界で $s=1/z$ の円周族に、
+道の両端で $d=z$ の切断に一致する。
+
+例外面と $Y=0$ の部分では積分は零である。
+円筒では $\Omega=-\mathrm du\wedge\mathrm dY\wedge\mathrm de/e$ であり、
+$\mathrm du\wedge\mathrm dY=p(u)\,\mathrm du\wedge\mathrm dt$ だから、
+円周方向には $\mathrm d(sk)/(sk)$ のみが寄与する。
+この式は引き戻した三形式として $f=0$ にも連続に延びる。
+$k$ は円板上で零を持たないので積分は向きを除いて
+$2\pi\sqrt{-1}\int_{u_0}^{u_1}p(u)\,\mathrm du$ である。
+向きの選択を二つの構成でそれぞれ固定すれば、符号は根の組に依存しない。
+これで式\eqref{eq:line-edge-period}を得た。
+
+\smallskip\noindent\textbf{三根の配置。}
+定理\ref{th:line-edge-potential}の第二の場合とし、$z=x+g(\gamma)$ と書く。
+切断環は $y=\gamma,\ z^3=-1/(\lambda\gamma)$ で与えられ、三根は単純である。
+定理\ref{th:line-edge-determinant}の二つの列を微分すると、
+各根で $p'(u)$ は $z^4$ の共通の非零定数倍となる。
+実際、$(V_0,V_1)=(\Phi_y+1/y,\Phi_x)$ の $x,y$ に関する
+ヤコビ行列式は $\Phi_{xx}=0$ より $(3\lambda z^2)^2$ である。
+従って $p'(u)$ は $z$ に比例する。三次式の Lagrange 補間から
+$\sum u/p'(u)=0$ である。$u=A+Bz+Cz^2$ と表せば $\sum u/z=3B$ なので
+$B=0,\ C\ne0$ となる。ゆえに $p(u)=p_3((u-A)^3-b)$、$b\ne0$ である。
+根上で $R(u)$ は定数を除き $-3p_3 b(u-A)/4$ であり、
+三つの値は実アフィン直線に含まれない。一方 $\Phi(x,\gamma)$ は定数である。
+これは式\eqref{eq:line-edge-period}に反する。
+\end{proof}

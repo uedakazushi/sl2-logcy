@@ -564,6 +564,36 @@ def section_potential_tests():
     print("potential: two symbolic signs, conic bounds and coefficients through 15")
 
 
+def section_period_tests():
+    import sympy as sp
+    u,Y,h,p,t,z,A,b = sp.symbols("u Y h p t z A b")
+    X,Z,f = u*(1+u*Y+2*h),u*Y+h,h*(1+h)
+    assert sp.expand(Z*(1+Z)-X*Y-f) == 0
+    assert sp.Matrix([X,Y,Z]).jacobian([u,Y,h]).det().expand() == sp.diff(f,h)
+    # On the cylinder Y=t p(u), f=(1-t)p(u)w with w=sk.
+    w = sp.Symbol("w")
+    assert sp.cancel(sp.Matrix([t*p,(1-t)*p*w]).jacobian([t,w]).det()
+                     /((1-t)*p*w)-p/w) == 0
+    # The primitive on the cubic zero scheme, including a translation.
+    R = (u-A)**4/4-b*(u-A)
+    assert sp.expand(sp.diff(R,u)-((u-A)**3-b)) == 0
+    assert sp.rem(R+3*b*(u-A)/4,(u-A)**3-b,u) == 0
+    # Coefficient of the interpolating cylinder for each monomial c^m d^{-e}.
+    for K in range(1,6):
+        H = sp.symbols("H0:"+str(K+1))
+        C = sum(H[i]*z**(K-i) for i in range(K+1))
+        power = sp.Poly(1,z)
+        for m in range(5):
+            nxt = power*sp.Poly(C,z)
+            for e in range((m+1)*K+2):
+                psi = nxt.nth(e)/sp.Integer(m+1)
+                for i in range(K+1):
+                    rhs = power.nth(e-K+i) if e >= K-i else 0
+                    assert sp.expand(sp.diff(psi,H[i])-rhs) == 0
+            power = nxt
+    print("period: chart, cylinder, cubic and coefficient tests for K=1..5")
+
+
 def edge_tests():
     import sympy as sp
     from math import comb
@@ -702,4 +732,5 @@ if __name__ == "__main__":
     section_bound_tests()
     section_face_tests()
     section_potential_tests()
+    section_period_tests()
     repeated_edge_tests()
