@@ -709,6 +709,44 @@ def edge_pole_tests():
     print("edge poles: 9 truncations, half-weight rays, strict bounds",count)
 
 
+def section_orbit_tests():
+    # Number of conjugates, and the two bounds for rD in the proof.
+    from math import gcd
+    import sympy as sp
+    checks = 0
+    for r in range(2, 101):
+        for k in range(2, 3*r+1):
+            if k % r:
+                assert (k-1)*(r-gcd(r,k)) > 1
+        for extra in range(1, 11):
+            if extra*(r-1) <= r:
+                assert extra == 1 or (r,extra) == (2,2)
+        for N in range(r, r+8):
+            if N < 3:
+                continue
+            for M in (N+1,N*2,N*3,N*5) if r == N else (4,5,11,1000):
+                for m in range(r-1,r+4):
+                    # m = rD. r*b = M*(m-1)+1.
+                    rb = M*(m-1)+1
+                    if rb % r or (rb-r*(M-1))*(N-1) > M*r:
+                        continue
+                    assert m <= r
+                    if r == N:
+                        assert m != r-1
+                    checks += 1
+    B,H,C,k,T,A,b = sp.symbols("B H C k T A b")
+    expr = (A*B-b*T)**2-k**2*A**2*C
+    assert sp.expand(expr - A**2*(B**2-k**2*C-T*H)
+                     - T*(A**2*H-2*b*A*B+b**2*T)) == 0
+    p,u,v,w,z,t = sp.symbols("p u v w z t")
+    A1,A2 = 1+p*(u-v),1+p*(u-w)
+    assert sp.expand(A1*(z-t) - (A1*z-A2*t) - (A2-A1)*t) == 0
+    for M in range(15,5000,10):
+        d = (M-3)//2
+        assert 2*d == M-3 and 5 < d < M-5
+    print("section orbits: bounds",checks,"two reductions, odd multiples of five")
+
+
 def repeated_edge_tests():
     import sympy as sp
     u, v, w = sp.symbols('u v w')
@@ -764,4 +802,5 @@ if __name__ == "__main__":
     section_potential_tests()
     section_period_tests()
     edge_pole_tests()
+    section_orbit_tests()
     repeated_edge_tests()

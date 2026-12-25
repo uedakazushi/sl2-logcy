@@ -1,0 +1,301 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{残余曲線の本数と極の分数冪}
+\label{subsec:line-section-parts}
+
+以下 $q=2L$ とし、定理\ref{th:line-section-curves}と
+定理\ref{th:line-section-residues}の記号を用いる。
+$M=\deg A_i$ は $i$ によらず $L$ より大きい。
+$H_0$ は正規である。実際、$S$ の外で滑らかで既約であり、
+$S$ を成分に持たないので整である。$\Gamma\setminus\bigcup_i C_i$ でも滑らかで、
+どの $C_i$ も $\Gamma$ と交わり、その交点では $B\ne0$ だから滑らかである。
+従って特異点は孤立している。
+
+\begin{proposition}\label{prop:line-section-one}
+残余曲線の本数は $h\ge2$ である。
+\end{proposition}
+\begin{proof}
+$h=1$ なら系\ref{cor:line-section-single}の平面座標を用いる。
+$\Gamma$ は平面への直線の閉埋め込み
+\[
+                    u\longmapsto(A_1(u),y_0(u))
+\]
+を与える。Abhyankar--Moh の次数定理 \cite{AM75} より
+$\deg y_0\ge M$ なら $M\mid\deg y_0$ である。
+従って $y$ から $x$ の正冪の定数倍を順次引き、$\deg y_0<M$ とできる。
+$C_1$ 上では $Y,y$ はともにアフィン直線の座標なので $Y=\alpha y+\beta$、
+$\alpha\ne0$ である。$\Gamma$ と $C_1$ の交叉スキームに制限すれば
+\[
+                       p(u)\equiv\alpha y_0(u)+\beta\pmod{A_1(u)} .
+\]
+両辺の次数は $M$ 未満だから多項式として等しい。すると
+$A_1,y_0$ はともに $\C[u]/(p)$ で定数であり、長さ $L$ の環を生成しない。
+これは閉埋め込みに反する。
+\end{proof}
+
+$c$ またはその逆数の定数倍を $x$ として
+\[
+ x|_\Gamma=\prod_i A_i^{e_i},\qquad e_i=\ord_{C_i}x,\qquad
+ \sum_i e_i=1
+\]
+と取る。$e_i=\pm k_i$ で符号は共通である。
+$I_+$ と $I_-$ を正と負の添字集合とし、$n_i=|e_i|$ と置く。
+$h\ge2$ より両方とも空でない。
+$\xi_i=x$（$i\in I_+$）、$\xi_i=1/x$（$i\in I_-$）とする。
+
+\begin{theorem}\label{th:line-section-parts}
+少なくとも一つの $C_i$ で、どの多項式 $P_i$ を用いても
+\[
+                       \ord_{C_i}(a-P_i(\xi_i^{-1}))>0
+\]
+とはできない。特にこの成分で $n_i>1$ である。
+\end{theorem}
+\begin{proof}
+$C_i$ の一般の点の近くで $s^{n_i}=\xi_i$ となる解析的な法座標 $s$ を選ぶ。
+$\mathrm da\wedge\mathrm dx/x$ が正則で零点を持たないことから、
+$a$ の $s$ についての Laurent 展開の非正次数の係数は定数で、
+一次の係数は曲線方向の微分が消えない。
+従って $n_i=1$ では上記の $P_i$ が必ず存在する。
+
+全ての $i$ で $P_i$ が存在すると仮定する。
+このとき $a-P_i$ は $C_i$ に沿いちょうど一位で消える。
+また他の $C_j$ を除いた開部分で正則である。以下 $P_i$ の引数は省く。
+同符号の二曲線で $P_i$ は相異なる。実際、同じ $P_i$ に対し
+$Y$ を $\xi_i^{\pm1},a-P_i$ の多項式として展開する。
+単項式 $\xi_i^b(a-P_i)^j$ の位数は $n_i b+j$ で、
+同じ位数の項の間に相殺はない。これは $s$ の一次の係数の非定数性による。
+$Y$ の制限は座標なので、位数零の項で $j>0$ のものがあり、
+$n_i$ がより大きい他の曲線では極を持つ。同じ $n_i$ であれば
+全ての有理函数に同じ付値を与え、その中心が同じになってしまう。
+
+\smallskip\noindent\textbf{各曲線の近くでの根の個数。}
+$N=\sum_{i\in I_+}n_i=1+\sum_{i\in I_-}n_i\ge2$ と置く。
+$H_0\setminus\bigcup C_i=\operatorname{Spec}\C[x^{\pm1},a]$ で
+$f$ は $a$ について次数 $MN$、最高係数は $\lambda x^b$、
+$\lambda\in\C^*,\ b\in\Z$ である。
+実際、零スキームは $\Gamma$ の開部分で、
+$x|_\Gamma$ は射影直線上で次数 $MN$ を持ち、無限遠では位数 $-M$ である。
+従ってこの開部分から ${\Gm}_x$ への射は有限であり、
+その環は $a$ で生成されるので主張を得る。
+
+同符号の相異なる添字について $d_{ij}=\deg(P_i-P_j)\ge0$、
+$D_i=\sum_{j\ne i,\ e_i e_j>0} n_j d_{ij}$ と置く。
+$\Gamma$ 上の有理函数として、$i\in I_-$ に対して
+\[
+        \delta_i=\min\{M/n_i,\ \ord_{u=\infty}(a|_\Gamma-P_i(x|_\Gamma))\}
+\]
+とする。このとき
+\begin{equation}\label{eq:line-section-orders}
+ \frac{m_i}{n_i}=
+ \begin{cases}
+ b+M-MD_i &(i\in I_+),\\
+ -b+M-MD_i+\delta_i &(i\in I_-).
+ \end{cases}
+\end{equation}
+実際、$\xi_i$ の位数を一に規格化し、$a=P_i+\xi_i^{1/n_i}v$ で
+$v$ を不定元として $f$ を測ると、上と同じ非相殺性により左辺を得る。
+他方、$f$ を $a$ の一次因子に分解する。根は $x|_\Gamma$ の逆像での
+$a|_\Gamma$ の値である。$\xi_i\to0$ のとき、同符号の $j$ について
+$A_j=0$ に来る根が重複度を込めて $Mn_j$ 個あり、
+それぞれ $P_j+O(\xi_i^{1/n_j})$ の形である。
+実際、$\Gamma$ 上で $a-P_j$ は交叉スキーム上で消えるため
+$A_j$ で割れ、$\xi_i$ は局所的に $A_j^{n_j}$ の単元倍である。
+従って $j=i$ からは合計 $M$、他の $j$ からは $-Mn_jd_{ij}$ を得る。
+負の側ではさらに $u=\infty$ に来る $M$ 個があり、
+$\xi_i$ はそこで位数 $M$ なので合計 $\delta_i$ となる。
+最高係数の寄与を加えて式\eqref{eq:line-section-orders}を得た。
+
+\smallskip\noindent\textbf{極部分の比較。}
+正の側では $0<m_i/n_i\le L<M$ なので、$D_i$ は共通の整数 $D$、
+$m_i/n_i$ は共通の正整数 $r$ で
+\[
+                         b=M(D-1)+r>-M
+\]
+となる。負の側で $d_{ij}\ge1$ の組があれば、
+$D_i,D_j\ge1$ なので式\eqref{eq:line-section-orders}から
+$\delta_i,\delta_j>-M$ となる。ところが $P_i-P_j$ は
+$u=\infty$ で少なくとも $M$ 位の極を持つ。従って負の側の極部分は共通であり、
+$a$ から $x$ の正冪の和を引いて全ての $P_i$（$i\in I_-$）を定数にできる。
+これは平面の各ファイバーでの平行移動で、$b$ も $D$ も変えない。
+
+$D=0$ なら同じく正の側でも $P_i$ を定数にできる。
+すると $a|_\Gamma$ は有限点で極を持たない多項式であり、
+$A_i$ を法としてそれぞれ定数である。正の側に限らず
+同符号の二つの定数は相異なる。
+もし $a|_\Gamma$ が定数なら一般の $x$ での $MN$ 個の点を分離できない。
+従ってその次数 $d$ は正で、負の各添字で
+\[
+              m_i/n_i=2M-r-d=:r'>0 .
+\]
+$L=Nr+(N-1)r'$ より $r+r'<L$ である。
+一方、相異なる二つの $A_i,A_j$ を法として定数になる
+次数 $2M$ 未満の非定数多項式の次数は $2M-L$ に限られる。
+実際、その多項式を $\alpha+A_i B$ と書けば $\deg B<M$ であり、
+$A_j$ を法として $A_i=(\alpha_j-\alpha_i)p$、
+$1/p=Q(p)+\alpha_j-u$ なので $B$ は後者の非零定数倍となる。
+これは $d=2M-r-r'>2M-L$ に反する。
+
+\smallskip\noindent\textbf{正の側で極部分が異なる場合。}
+$D\ge1$ とする。負の側の式は
+\[
+          \delta_i=M(D-2)+r+m_i/n_i\le M/n_i
+\]
+となり $D\le2$ である。$D=1$ なら正の各添字に対し
+極部分が違う添字の重み $n_j$ の和がちょうど一である。
+従って $N=2$ で、正の側は重み一の二つ、負の側は重み一の一つである。
+$D=2$ なら全ての $\delta_i$ が正で、負の側の定数は相異なるから
+負の側はやはり一つしかない。その添字を $-$ とする。
+どちらでも
+\[
+           0<r+m_-/(N-1)<M/(N-1)
+\]
+である。実際、$L=Nr+m_-<M$ である。
+従って $\delta_-<M/(N-1)$ であり、$a$ から負の側の定数を引けば
+$\ord_{u=\infty} a|_\Gamma=\delta_-$ となる。
+
+正の側で一つの添字 $j$ を選び、さらに $P_j$ の負冪部分を
+$a$ から引く。この操作は無限遠での位数を変えない。
+他の正の添字 $i$ の $P_i$ の次数は $d_{ij}$ となり、
+正の有限点で必要な分母の次数は合計 $M D_j=M D$ である。
+$A_-$ を法として $a|_\Gamma$ は零なので
+\[
+        a|_\Gamma=\frac{A_- B(u)}{\prod_{i\in I_+\setminus\{j\}}
+                                 A_i^{n_i d_{ij}}},\qquad
+        \deg B=M(D-1)-\delta_-=M-r-m_-/(N-1)
+\]
+となる。特に $0<\deg B<M$ である。
+$d_{ij}>0$ の添字 $i$ を取り、$x^{d_{ij}}a$ を $\Gamma$ 上で
+$A_i$ を法として計算する。定義から $P_i$ の最高係数であり、
+他方、$A_i$ の冪は消え、全ての $A_k$（$k\ne i$）は
+$p$ の非零定数倍だから
+\[
+                 B(u)p(u)^{1-D+d_{ij}}
+                   \equiv\mathrm{const}\ne0\pmod{A_i}.
+\]
+$1\le d_{ij}\le D\le2$ より指数は零か一である。
+零なら $B$ は定数となり、指数が一なら $\deg B=M-L$ となる。
+しかし $r+m_-/(N-1)<L$ なのでどちらも不可能である。
+\end{proof}
+
+\subsection{巡回被覆と各成分の重複度}
+\label{subsec:line-section-double}
+
+\begin{theorem}\label{th:line-section-double}
+前定理の証明で $s^{n_i}=\xi_i$ としたとき、$a$ の Laurent 展開の非正次数の部分を保つ $\mu_{n_i}$ の部分群の位数は $m_i$ である。
+$m_i=1$ なら $H_0$ は $C_i$ に沿って滑らかである。
+$m_i\ge2$ なら $C_i$ 上に特異点がちょうど一つあり、$A_{m_i-1}$ 型である。
+その $Y$ 座標を $\beta_i$ とすると $m_i\mid n_i$ であり、
+$\epsilon_i=e_i/n_i$ に対し
+\[
+           p(u)^{\epsilon_i}(p(u)-\beta_i)^{n_i/m_i}
+                           \equiv\mathrm{const}\ne0\pmod{A_i(u)} .
+\]
+従って $m_i\ge2$ では次のいずれかに限られる。
+\[
+  \begin{array}{c|l}
+      e_i>0 & n_i/m_i\ge M-1\\
+      e_i<0 & n_i/m_i\ge M\quad\text{または}\quad n_i=m_i,\ \beta_i=0 .
+  \end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+一つの成分について $n=n_i,\ m=m_i,\ \epsilon=\epsilon_i$ と略記する。
+前定理の証明の冒頭の展開を、今度は非正次数の全ての項を含めて
+\[
+       \xi_i=s^n,\qquad a=P(s^{-1})+s y
+\]
+と書く。$s=0$ 上で $y$ は非定数である。
+$P(s^{-1})$ を保つ $\mu_n$ の部分群を $\mu_g$ とする。
+
+\smallskip\noindent\textbf{被覆の延長。}
+$s\ne0$ でこの式を用いて $H_0\setminus\bigcup C_j$ へ写す。
+$H_0$ の正則函数は代入後 $s^{\pm1},y$ の多項式で、負の $s$ 冪は現れない。
+実際、最低係数が零でない $y$ の多項式なら、
+もとの解析的な表示で $C_i$ の一般点において消えない。
+従って $\A^2_{s,y}$ から $H_0$ への射があり、$s=0$ の像は $C_i$ に含まれる。
+その上で $Y$ は非定数多項式だから像は $C_i$ 全体である。
+
+この射は $(s,y)\mapsto(\zeta s,\zeta^{-1}y)$、$\zeta\in\mu_g$、
+による商を経由する。商からの射は $s=0$ の各点で解析的な局所同型である。
+実際、その点はファイバーの孤立点である。$s\ne0$ の像は $C_i$ に入らず、
+$s=0$ 上では $Y$ の各値の逆像が有限だからである。
+よって有限な写像芽を得る。ここでは孤立した逆像の周りに小さな閉球を取り、
+境界の像を避けるように標的を縮めれば固有となり、
+球内のコンパクトな解析的ファイバーは有限であることを使っている。
+$s\ne0$ で同じ像を持つ二点は $s'=\zeta s$、$\zeta\in\mu_n$ を満たし、
+$y,y'$ が有界のまま $s\to0$ とするには
+$P((\zeta s)^{-1})=P(s^{-1})$ が必要である。
+従って商での一般次数は一であり、次元が同じで標的が正規だから同型である。
+同じ議論を異なる二つの逆像の近傍に使えば、$s=0$ 上でも商での逆像は一点である。
+従って
+\[
+        Y|_{s=0}=\alpha y^g+\beta,\qquad\alpha\ne0 .
+\]
+商の方程式は $(s^g)(y^g)=(sy)^g$ である。
+$g=1$ なら全体が $C_i$ に沿って滑らかで、$g>1$ なら
+$Y=\beta$ の一点だけが特異で、その二次部分の階数は二以上である。
+
+\smallskip\noindent\textbf{修正前の方程式との比較。}
+$Q_i=Q(Y)+\alpha_i$ とし、
+\[
+  z=Z+1-YQ_i,\qquad w=X-ZQ_i,\qquad t=Q_i z-w
+\]
+とする。$f=Zz-Yw$ であり、$C_i$ 上で $Y Q_i-Z=1$ だから
+$Y,t,f$ は $C_i$ の各点の近くで局所座標である。
+$S$ 上で $t=(1-z)(r-Q_i)$ となるので
+\[
+                  D=t^m U+f V
+\]
+と局所的に書ける。$U|_{C_i}$ は $\Gamma\cap C_i$ 以外で零にならず、
+交点では $V\ne0$ である。
+$m=1$ ならこれで滑らかさを得る。
+$m\ge2$ とすると $V|_{C_i}$ は $\mathrm dD=V\,\mathrm df$ で定まる
+大域的な多項式 $V_i(Y)$ である。
+
+もし $C_i$ 上で滑らかなら $V_i$ は非零定数であり、$t$ は
+$H_0$ 上で $C_i$ を一位で切る。従って
+$W=(\xi_i/t^n)|_{C_i}$ は $\A^1$ の単元だから定数となる。
+一方、$\Gamma$ 上では $z=A_i$、$t=(1-A_i)A_i/p$ であり、
+$j\ne i$ に対し $A_j\equiv(\alpha_i-\alpha_j)p\bmod A_i$ だから
+\begin{equation}\label{eq:line-section-W}
+           W(p(u))\equiv\mathrm{const}\cdot p(u)^\epsilon\pmod{A_i(u)}
+\end{equation}
+である。定数因子は非零である。これは交点の近くで単元を制限した式なので
+重複度を含めて成り立つ。$p$ はこの環で単元であり、
+$L<M$ から定数ではない。従って $m\ge2$ なら必ず特異点がある。
+
+従って $g>1$ で、$V_i$ の根は $\beta$ ただ一つである。
+この点の近くで $\xi_i^m/f^n$ は単元である。
+実際、$H_0$ 上で両者の零因子は局所的に $mn C_i$ であり、
+正規性を使えばよい。$W$ はこの点以外で単元で、
+$W^m$ はこの点で単元倍の $(U|_{C_i}/V_i)^n$ となる。
+
+体積形式から $g$ を求める。$w_0=s/t$ の $C_i$ 上での値を
+被覆の一般点で考えると $w_0^n=W$ である。
+$H_0$ の留数二形式を二通りに書けば、法方向の一次までで
+\[
+  \mathrm{const}\cdot\mathrm ds\wedge\mathrm dy
+      =\mathrm{const}'\cdot\mathrm dt\wedge\mathrm dY/V_i(Y)
+\]
+を得る。左辺は $\mathrm da\wedge\mathrm dx/x$ から従い、
+右辺では $X,Y,Z$ から $Y,t,f$ へのヤコビ行列式が
+$C_i$ 上で非零定数であることを使った。
+従って $w_0$ は $y^{g-1}/V_i(Y)$ の非零定数倍である。
+$Y=\beta$ で $W^m$ の位数を比較すれば
+\[
+               \ell=\ord_\beta V_i,\qquad
+  m\left(\frac{g-1}{g}-\ell\right)=-\ell,\qquad
+  \ell=\frac{m(g-1)}{g(m-1)}
+\]
+となる。$m,g\ge2$ より $0<\ell<2$ なので $\ell=1$、従って $g=m$ である。
+これで商の式から特異点の型も分かる。
+$W$ は $(Y-\beta)^{-n/m}$ の非零定数倍となる。
+式\eqref{eq:line-section-W}から所要の合同式を得る。
+
+最後に $p(u)$ は $\C[u]/(A_i)$ を生成する。
+実際 $p(u)$ は単元で逆元は $p(u)$ の多項式となり、
+$u=Q_i(p(u))-1/p(u)$ である。従って最小多項式の次数は $M$ である。
+正の符号では合同式が次数 $n/m+1$ の関係式を与える。
+負の符号では $(Y-\beta)^{n/m}-\lambda Y$ が関係式であり、
+恒等的に零となる場合を分ければ主張を得る。
+\end{proof}
