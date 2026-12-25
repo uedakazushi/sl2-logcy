@@ -1,0 +1,134 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二乗の初項の零切断と二つの極の交叉数}
+\label{subsec:line-power-cylinder}
+
+\begin{theorem}\label{th:line-power-cylinder}
+定理\ref{th:line-power-two}で $k=L$ とする。
+命題\ref{prop:line-power-residue}の記号の下で
+\[
+                  \beta b_0=0 .
+\]
+特に $Y=0$ 上の二次式 $\delta t^2+At+\beta$ は
+零を根に持つか、重根を持つ。
+$b_0\ne0$ なら $A\ne0,\ \beta=0$ であり、
+$\lambda=0$ において $t=-A/\delta$ の成分の留数は一、
+$t=0$ に対応する $R$ の値は零である。
+このとき $G_{d=0}$ に前者の直線だけを加えた曲面は平面である。
+\end{theorem}
+
+\begin{proof}
+$b_0\ne0$ を仮定する。
+$Y=0,\lambda=0$ の二根のうち $t_i\ne0$ のものを考える。
+式\eqref{eq:line-power-t}で $f=\gamma Y^L/t$ とし、
+$\partial_t d=2\delta t_i+A\ne0$ を使うと、各 $t_i$ に沿って
+$(u,Y,\lambda)$ が局所座標になる。
+各直線 $C_i=(Y=0,t=t_i)$ と
+\[
+        G_{d=0}=\operatorname{Spec}\C[c^{\pm1},a]
+\]
+とを含む滑らかな曲面を得る。ここでは命題\ref{prop:line-power-residue}の
+貼り合わせを用いる。具体的には $Y\ne0$ で $e=t/Y^L$ を使って円筒と貼り、
+$t=0$ の部分を加えない。分離性は付値判定法で確かめられる。二つの極限の $(X,Y,Z)$ が同じなら、
+$C_i$ の近くで正則な $t$ の値も同じでなければならない。しかし $C$ の近くで円筒上では
+$t=Y^Le$ だから、$C$ に写る点で $t=0$ である。
+従ってこの曲面は分離的である。
+同じ構成を $\lambda$ の小さい範囲で行えば、
+$d$ の滑らかな族の一部となる。$\lambda=0$ の円筒上の
+$\mathrm d\log c\wedge\mathrm da$ は $C_i$ に沿い
+零点のない正則形式に延びる。実際、$G$ の体積形式を $\mathrm dd$ で割ればよく、
+$t_i\ne0$ と上の局所座標を使えば分かる。
+
+各 $C_i$ の一般点を通る横断円板を整数係数 $r_i$ で合わせる。
+$\nu_i=\ord_{C_i} c$ とすると、その境界の和が円筒内で埋められる条件は
+$\sum_i r_i\nu_i=0$ である。これは $c$ の巻き数である。
+埋めて得たコンパクトな二次元類を $v$ とすると
+\begin{equation}\label{eq:line-power-cyl-shift}
+                         v^2=-2\sum_i r_i^2 .
+\end{equation}
+実際、コンパクトな鎖の近くで底のベクトル場を持ち上げて、
+各 $C_i$ を対応する直線に移しつつ $\lambda\ne0$ の一般のファイバーに移せる。
+直線との交叉数は $r_i$ であり、加えなかった直線との交叉数は零である。
+後者は、円筒の中で取った鎖のコンパクトな部分は $G$ 内で動かせ、
+円板の中心の近くでは二根が分離していることによる。
+命題\ref{prop:line-power-local}の証明の交叉行列から式を得る。
+また $\lambda=0$ で $b\,\mathrm dc=-\mathrm d\log c$ なので
+$R$ の対応する値は共通の符号を除き $\nu_i$ である。
+
+\smallskip\noindent\textbf{円筒の完備化での計算。}
+$\nu_i\ne0$ なら $m_i=|\nu_i|$ とし、$c$ または $c^{-1}$ を
+$s^{m_i}$ と書く。$\nu_i=0$ なら $a$ は $C_i$ で極を持つ。
+さもなければ一般点で円筒への逆写像が定義され分離性に反する。
+このとき $\mathrm d\log c\wedge\mathrm da$ の正則性から
+$c|_{C_i}$ は非零定数 $\alpha$ である。実際 $a$ の極の微分の
+法方向の最高項を見ればよい。$c-\alpha=s^{m_i}$ とし $m_i>0$ とする。
+いずれも一般点の小さい解析的近傍で座標を取り、
+二形式が消えないことから
+\[
+      a_i(s,w)=\sum_{j<q_i} a_{ij}s^j+s^{q_i}w,\qquad
+      q_i=\begin{cases}1&(\nu_i\ne0),\\1-m_i&(\nu_i=0)\end{cases}
+\]
+と書ける。和は有限、$a_{ij}$ は定数で $s,w$ は局所座標である。
+一般の二定数 $w_1,w_2$ を取り
+\[
+     S_i=\sum_{\zeta^{m_i}=1}
+             \ord_s\big(a_i(s,w_1)-a_i(\zeta s,w_2)\big)
+\]
+と置く。$\nu_i=0$ なら $S_i\le m_i(1-m_i)\le0$ である。
+$\nu_i\ne0$ なら $S_i\le m_i$ であり、さらに
+\begin{equation}\label{eq:line-power-cyl-contact}
+                S_i=m_i\quad\text{または}\quad S_i\le0 .
+\end{equation}
+実際、$j<0$ で $m_i$ の倍数でない指数が現れれば、
+少なくとも半数の共役で差は極を持ち、残りの位数は高々一である。
+現れなければ全ての位数が一である。
+
+次の二つの場合に
+\begin{equation}\label{eq:line-power-cyl-square}
+                         v^2=-\sum_i r_i^2 S_i
+\end{equation}
+が成り立つ。一つは $\nu_i=0$ の一本のみを $r_i=1$ で用いる場合、
+もう一つは $\nu_1,\nu_2$ が逆符号で $r_1=m_2,\ r_2=m_1$ とする場合である。
+実際、円筒の外での双有理変換を考える。$\mathbb P^1_c\times\mathbb P^1_a$ から曲面の固有完備化への
+有理写像を円筒の外での点のブローアップで解消する。
+$v$ を作る鎖の上では両曲面の比較に余分な中心を避けてよい。
+ブローアップ前の $v$ の $c$ 方向の写像度 $d_c$ は
+前者で零、後者で $m_1m_2$ となる。これは $c=0,\infty$ の
+全変換との交叉から分かる。
+$a$ 方向の写像度は $a$ の極次数を $\ell_i\ge0$ として
+$d_a=\sum_i r_i\ell_i$ である。従ってブローアップ前の自己交叉は
+$2d_cd_a$ である。
+各 $C_i$ の二つの横断曲線芽は最後には分離し、
+ブローアップ前の交点数は $S_i+2m_i\ell_i$ である。
+これは $c$ 方向の局所座標が $s^{m_i}$ であるため共役の積で計算でき、
+$a$ が極なら $1/a$ に変えるため各項に $2\ell_i$ が加わることによる。
+二本を用いるときその中心は $c=0,\infty$ に分かれている。
+従って補題\ref{lem:line-power-chart}と同じ無限近点の交点数公式により
+\[
+       v^2=2d_c d_a-\sum_i r_i^2(S_i+2m_i\ell_i)=-\sum_i r_i^2 S_i .
+\]
+ここで円筒内の鎖は境界の全変換との交叉に寄与しない。
+
+\smallskip\noindent\textbf{二つの式の比較。}
+$\nu_i=0$ なら前者の式から $v^2\ge0$ で
+式\eqref{eq:line-power-cyl-shift}に矛盾する。
+$\beta\ne0$ なら二根とも非零で、命題\ref{prop:line-power-residue}により
+$\nu_1+\nu_2=\pm1$ である。よって逆符号であり、$m_1,m_2$ は互いに素である。
+後者を適用して
+\[
+                m_2^2(S_1-2)+m_1^2(S_2-2)=0
+\]
+となる。従って $S_1=2+j m_1^2,\ S_2=2-jm_2^2$ となる整数 $j$ がある。
+$S_i\le m_i$ より $j=0$ であり、式\eqref{eq:line-power-cyl-contact}から
+$m_1=m_2=2$ となり矛盾する。
+
+従って $\beta=0,\ A\ne0$ である。このとき $R$ は非定数であり、
+$z\ne0$ での零点は $\lambda=0$ の二点に限られる。
+また $R(\infty)=1/2$ なので少なくとも一つ零点を持つ。
+$t=-A/\delta$ では $\nu_i\ne0$ であるから、零点は $t=0$ の方である。
+従って他方の値は一、$|\nu_i|=1$ である。
+最後にこの一本を加えた曲面で $x=c^{\pm1}$ の符号を
+$\operatorname{div}(x)=C_i$ となるよう選ぶ。
+系\ref{cor:line-section-single}の証明と同じく
+$y=(a-P_0(x^{-1}))/x$ として負冪と定数項を除けば、
+$x,y$ は曲面を平面と同一視する座標になる。
+\end{proof}

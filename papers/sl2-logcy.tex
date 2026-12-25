@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.114（研究草稿）}
+\date{2026年12月25日\quad v0.115（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -802,26 +802,36 @@ $d_*\sim Z^{2L_p}/(fY^{L_p})$ も排除できる（定理\ref{th:line-section-or
 全て排除された。この結論には切断のポテンシャルによる制限は不要である。
 
 分母が二位となる二つの場合では、まず修正前の超曲面を正規化する。
-三次模型で $d_*\sim Z^6/(f^2Y^3)$ なら、$d=0$ の円筒内で例外面を切り、
-中心の長さ三の環を使うと、単元が多項式の Pell 方程式を満たす。
-一般のレベルで六根の差と体積形式を比較すると、無限遠で一方に三本、
-他方に一本ずつの共役の組が現れる。
-Pell 方程式の次数 $n$ は三の倍数で $153$ 以上となり、
-両端の近似根の次数を合わせた集合は整除関係で全順序にならない
-（定理\ref{th:line-cubic-volume}、\ref{th:line-cubic-range}、\ref{th:line-cubic-incomparable}）。
-両端のそれぞれで最初の非自明な指数は
-この次数と互いに素でない。実際、近似根と一般のレベルのノルムを比較し、
-残る次数十二の表示から $Y=0$ 上の巻き数と矛盾することを示す
-（定理\ref{th:line-cubic-pell}、命題\ref{prop:line-cubic-primitive}、系\ref{cor:line-cubic-table}、
-定理\ref{th:line-cubic-small}、\ref{th:line-cubic-general}、\ref{th:line-cubic-twelve}、系\ref{cor:line-cubic-square}）。
+三次模型では他の行列成分に条件を付けず
+\[
+                    d_*\sim Z^6/(f^2Y^3)
+\]
+を全次数で排除する（定理\ref{th:line-cubic-exclusion}）。
+$d=0$ の円筒内で例外面を切ると、単元が多項式の Pell 方程式を満たす。
+中心の長さ三の環と巻き数により、一端で最初の指数が次数と互いに素な場合を除く
+（定理\ref{th:line-cubic-pell}、\ref{th:line-cubic-twelve}）。
+一般のレベルで六根の差と体積形式を比べると一端だけで三本の共役がまとまる
+（定理\ref{th:line-cubic-volume}、\ref{th:line-cubic-range}）。
+両端の近似根の次数が整除順に並ぶ場合には共通基底が使える
+（定理\ref{th:line-cubic-incomparable}）。
+一般には二端で別々の基底を使い、$Y,Z,X$ の座標を調整して
+$f$ による余りを取る。両端の極位数と余りの最高次数を同時に調べると、
+二次関係式の最高項が消えないことが分かる。
+従って三型のいずれでも、両模型を通じて
+$c_*,d_*$ が代数的に独立な場合に一次補正が $d$ の局所化で終わることはない
+（系\ref{cor:line-independent-exclusion}）。
+
 $B_p$ で $d_*\sim Z^{2L_p}/f^2$ なら、一般の切断の正規化で
 平面の補集合は交わらない二直線である。
-二枝で $f$ の消滅位数が等しいときには、二球面の交叉と留数が分岐を制限する
-（定理\ref{th:line-power-two}、命題\ref{prop:line-power-residue}、\ref{prop:line-power-local}）。
+二枝で $f$ の消滅位数が等しいとき、零切断での二次式は必ず重根を持つ。
+二球面の交叉と留数を用いて、単根なら零切断の円筒に直線を一本加えた
+平面を作り、その上の $Y$ の次数から矛盾を得る
+（定理\ref{th:line-power-two}、命題\ref{prop:line-power-residue}、\ref{prop:line-power-local}、
+定理\ref{th:line-power-cylinder}、\ref{th:line-power-beta}）。
 また両模型で $c_*,d_*$ が従属し、一次補正が $d$ の局所化で終わるなら、
 平面の標準表示で初項を消す分母より大きい分母が必要となる
 （系\ref{cor:line-upower-gap}）。
-三次模型の非比例の場合、$c_*,d_*$ が従属する場合、局所化で補正が終わらない場合、
+初項が従属して局所化で補正が終わる場合と、初項の独立性によらず補正が終わらない場合が残り、
 他の型を含む固定点全体の排除は未解決である。
 
 三次模型の有限自由射では、二つの軸でのノルムを計算すると一方で巻き数の絶対値が一となる。
@@ -1376,9 +1386,12 @@ $N=6$ と $H_3(U,\Q)$ 上の交叉形式の消滅は
 \input{sections/line-cubic-pell}
 \input{sections/line-cubic-primitive}
 \input{sections/line-cubic-volume}
+\input{sections/line-cubic-exclusion}
 \input{sections/line-power-two}
 \input{sections/line-power-residue}
 \input{sections/line-power-local}
+\input{sections/line-power-cylinder}
+\input{sections/line-power-beta}
 \input{sections/line-upower}
 \input{sections/involution}
 \input{sections/gaaction}

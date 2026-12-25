@@ -209,3 +209,40 @@ def finite_ranges():
 
 
 assert not list(finite_ranges())
+
+# The bound 7 concerns a suffix of the minus chain, not a cutoff on n.
+def short_suffixes():
+    def visit(g, residue, budget, cap, seq):
+        if g == 1:
+            yield seq
+            return
+        for l in range(1, min(cap, budget+1)):
+            h = gcd(g, l+residue)
+            k = g//h
+            cost = (k-1+int(not seq))*l
+            if k > 1 and cost <= budget:
+                yield from visit(h, k*residue, budget-cost, k*l,
+                                 seq+[(k,l)])
+
+    def weight(seq, j):
+        w = 0
+        for k,l in seq:
+            j, digit = divmod(j,k)
+            w += l*digit
+        assert j == 0
+        return w
+
+    chains = [(g,z,seq) for g in range(3,65) for z in range(g)
+              for seq in visit(g,z,7,8,[])]
+    print("suffixes and largest g",len(chains),max(g for g,z,seq in chains))
+    assert len(chains) == 65 and max(g for g,z,seq in chains) == 24
+    rows = [(g,z,i,seq) for g,z,seq in chains for i in range(1,(g-1)//3+1)
+            if i%seq[0][0] and z*i%g==0
+            and weight(seq,i)<=3 and weight(seq,g-i)<=4]
+    print("complementary degrees", rows)
+    assert len(rows)==5 and all(g in (4*i,5*i) for g,z,i,seq in rows)
+    assert [(g,z,i) for g,z,i,seq in rows if i*seq[0][1]==3] == [(15,5,3)]
+    assert gcd(15,1-5)%3 != 0
+
+
+short_suffixes()
