@@ -242,3 +242,204 @@ $\binom{2K+1}{K}=\frac12\binom{2K+2}{K+1}$ が上界となる。
 これは定理\ref{th:line-edge-one}と両立せず、
 随伴次数環の同定を省いた定理\ref{th:line-edge-exclusion}の別証明を与える。
 \end{proof}
+
+\subsection{比例しない場合に最初に競合する高次項}
+\label{subsec:line-edge-face}
+
+\begin{theorem}\label{th:line-edge-face}
+定理\ref{th:line-edge-length}で $v=q-1$ とする。
+$L=K+1,\ b_*d_*^i=\kappa c_*^j$ と置く。$n\ge l$ と
+定理\ref{th:line-edge-exclusion}から $j\ge2$ である。
+補正多項式 $P$ のうち $c^m d^{-e}$ の係数が非零で $m>j$ のものがあるとし、
+\[
+             A=\min_{m>j}\frac{e-i}{m-j}
+\]
+と置く。この最小値が $A\le L$ を満たすなら、それを与える全ての項で
+\[
+        m>qjL,\qquad
+        1\le (e-i)q-ml\le l-iq-2 .
+\]
+特にこれらの項は $e-Km>K$ を満たし、式\eqref{eq:line-edge-general}の方程式に
+寄与しない。この定理は高次項がない場合や $A>L$ を排除するものではない。
+\end{theorem}
+
+\begin{proof}
+\smallskip\noindent\textbf{二つの重みの使い分け。}
+$R=l/q=L-1/q$ とすると、$P$ の最高項から $A>R$ である。
+\[
+   M=jA-i,\quad S=A-R,\quad t=(l-1)/q=L-2/q,\quad V=M+t
+\]
+と置く。$d,c,B$ に重み $1,A,M$ を付ければ、$b$ の最高部は
+$d=1$ で $y=\phi(x)+T$ となる。ただし $x=c,\ T=B$ で
+\[
+       \phi(x)=\kappa x^j+\sum_{e-i=(m-j)A,\ m>j}
+                           [c^m d^{-e}]P\cdot x^m .
+\]
+$x,y$ の多項式について、重み $(A-1,M),(A,M-1)$ の最大次数を
+それぞれ $D_1,D_2$ とする。$y=\phi(x)+T$ を代入した後の
+$x,T$ の重み $(S,V)$ による最低次数を $w$ とする。
+
+定理\ref{th:line-field-contact}の式\eqref{eq:line-contact-weight}と同じく、
+$B$ を含まない部分の直線次数が負になる非定数 $H\in\C[f,Y]$ を取る。
+実際、$B=0$ で直線次数零の単項式が張る環の超越次数は一である。
+上の重み $1,A,M$ での $H$ の最高部を $d=1$ で $G(x,y)$、その重みを $D$ とすると
+\[
+     D_1(G),D_2(G)\le D,\qquad w(G)\ge D,\qquad
+             S\ord_0 G(x,\phi(x))>D .
+\]
+初めの二つの次数上界は、$d^z c^a b^k$
+での $d$ 指数が $-\min(a,k)$ 以上であることによる。
+実際、行列式で $ad$ を消した標準単項式で、行列成分 $a$ の最高部は $bc/d$ であり、
+その代入後の最高部は互いに異なる。従って $D>0$ である。
+後の二つは $x^aT^k$ に対応する項の直線次数が $q(D-Sa-Vk)$ であることから従う。
+
+積に関する加法性をまず $D_1$ に使う。
+既約因子 $g\mid G$ で
+\[
+      w(g)\ge D_1(g),\qquad S\ord_0 g(x,\phi(x))>D_1(g)
+\]
+となるものがある。実際、初めの不等式が厳密になる因子がなければ
+全因子で等号となり、第二の不等式を使える。
+$S<A-1$ なので $x$ だけの因子ではない。
+
+\smallskip\noindent\textbf{一次式への帰着。}
+$E=D_1(g)$ とする。$M>t+1$ は $j\ge2,\ i\le K,\ A>R$ による。
+さらに
+\[
+       \frac{SV}{A-1}<M-t
+\]
+である。実際、$S/(A-1)<1/(6L-7)$ で、
+$(M+t)/(M-t)<2t+1<2L+1\le6L-7$ を使う。
+$g$ の $y$ 次数が二以上なら $E\ge2M$ であり、
+$g,g_y$ の局所交点数の上下界は
+\[
+   \frac{E(E-V)}{SV}\le I_0(g,g_y)
+                        \le\frac{E(E-M)}{(A-1)M}
+\]
+となる。これは定理\ref{th:line-field-contact}と同じ有限自由な冪置換で得られる。
+ところが $(E-V)/(E-M)\ge (M-t)/M$ であり矛盾する。
+
+よって $g=Q(x)y-P_1(x)$ とし $Q(0)=1$ とできる。
+実際、$P_1(0)=0$ なので $Q(0)\ne0$ である。
+従って $E\le w(g)\le V$ である。ここから第二の重みでも
+\[
+         w(g)\ge D_2(g),\qquad S\ord_0 g(x,\phi(x))>D_2(g)
+\]
+を示す。$G=g^b F,\ g\nmid F$ と書き、
+$r=\ord_0(\phi-P_1/Q)$ と置く。
+$F$ が非定数なら、$y=P_1/Q$ への制限が非零であり
+\[
+ w(F)\le \max(S,V/r)\,\ord_0 F(x,P_1/Q).
+\]
+これは $T$ の各冪の位数を比較すればよく、$r=\infty$ なら $V/r=0$ とする。
+$N=\deg_y F$ として $Q^N F(x,P_1/Q)$ の次数は
+\[
+ \begin{aligned}
+  &\max_{x^a y^k\text{ が }F\text{ に現れる}}
+     \left(a+\frac{k E+(N-k)(E-M)}{A-1}\right)\\
+  &\hspace{20mm}\le\frac{D_1(F)+N(E-M)}{A-1}
+          \le\frac{E D_2(F)}{(A-1)(M-1)}
+ \end{aligned}
+\]
+以下である。最後に $N\le D_1(F)/M,\ D_1(F)\le M D_2(F)/(M-1)$ を使った。
+$Sr>E$ と $V\ge E$ により
+\[
+       w(F)\le\frac{SV}{(A-1)(M-1)}D_2(F)<D_2(F)
+\]
+となる。従って $w(g)>D_2(g)$ である。
+$F$ が定数のときは $G$ 自体の二つの下界を使えばよい。
+このように二つの重みは別々に適用した。
+
+$D_2(g)\le V<(j+1)A$ より $\deg P_1\le j$ となり、
+$\deg Q\le1$ は $E\le V,\ 2(A-1)>t$ による。
+$Sr>E\ge M>jS$ だから
+\[
+                    g=(1-\delta x)y-\kappa x^j .
+\]
+
+\smallskip\noindent\textbf{分母が一次の場合の排除。}
+$\delta\ne0$ とすると $D_2(g)\ge M+A-1>(j+1)S$ だから
+$\phi$ は $x^{j+1}$ の項を持ち、$A$ は整数、すなわち $A=L$ である。
+$S=1/q$ となるので $\phi(x)$ は $\kappa x^j/(1-\delta x)$ と
+少なくとも次数 $M+K$ まで一致する。
+
+$H(s)=\sum_{a=0}^K H_a s^a,\ U=sH(s)$ とする。
+$H_a$ の重みを $a+1$ とすると、式\eqref{eq:line-edge-general}の
+$F_a$ は $0\le a\le K$ に対し重み $M+a$ 以下であり、その重みの部分は
+\[
+                   F_a^+=[s^{M+a}]\frac{\kappa U^j}{1-\delta U}
+\]
+である。実際、$c^m d^{-e}$ の寄与の重みは $mL-e+a$ であり、
+等号となる項だけを集めたものが $\phi$ である。
+
+$F_1^+,\ldots,F_K^+,H_K F_0^+$ の共通零点を取る。
+$\kappa U^j/(1-\delta U)$ を次数 $M$ までで切った多項式を $P_2$ とすれば、
+\[
+                 \kappa U^j=(1-\delta U)P_2
+\]
+が成り立つ。実際、次数 $M+K$ までは最初の $K$ 本の式から一致し、
+左辺の次数は $jL=M+i\le M+K$ で、右辺の次数 $M+K+1$ の係数は
+$-\delta H_K F_0^+$ である。従って $1-\delta U$ と $U$ の互いに素なことから
+$U=0$ である。よって最高部の共通零点は原点だけであり、
+定理\ref{th:line-edge-one}と同じ冪置換と Bézout の定理で
+\[
+      L!\,L_p=(M+L)\prod_{a=1}^K(M+a),\qquad
+      L_p=\binom{M+L}{L}>\binom{M+K}{K}
+\]
+を得る。これは定理\ref{th:line-edge-length}に反する。
+
+\smallskip\noindent\textbf{残る次数。}
+$\delta=0$ なら $r$ は最小値 $A$ を与える最小の $m$ であり、
+$Sm\ge Sr>D_2(g)=jA$ である。$A/S\ge qL$ だから $m>qjL$ となる。
+$q(Sm-jA)=(e-i)q-ml$ と補正の切り詰め $ml-eq>1-l$ から
+両側の不等式が従う。さらに
+$e-Km=m(A-K)-M>(q-2)jL>K$ であり、最後の主張も従う。
+\end{proof}
+
+\begin{corollary}\label{cor:line-edge-essential}
+定理\ref{th:line-edge-length}の設定で $v=q-1,\ i=K$ とし、
+\[
+                   K\ge2,\qquad j(K-1)\ge2(K+1)
+\]
+と仮定する。このとき $P$ の $m>j$ なる全ての項 $c^m d^{-e}$ は
+$e-Km>K$ を満たす。従って式\eqref{eq:line-edge-general}では
+$c$ 次数 $j$ 以下の部分だけを使えばよく、$L_p\le j^K$ となる。
+ここでは最小値 $A$ の存在も上界も仮定しない。
+\end{corollary}
+\begin{proof}
+$d,c,B$ の重みを $1,K,-K-1$ とする。
+$P$ から $e-Km>K$ の項を除いたものを $P'$ とし、$B'=b-P'$ と置く。
+$B$ に加えた項は重み $-K-1$ 以下なのでこの次数は $d,c,B'$ でも測れる。
+補題\ref{lem:line-shift-start}と同様、非定数 $H\in\C[f,Y]$ で
+この次数が厳密に負のものを選べる。実際、$q$ で割った直線次数に比べて
+$c,B$ の重みがともに下がるため、$f$ から定数項を引けばよい。
+
+$P'$ に $m>j$ の項が残ると仮定し、それらに限って
+$A=\min(e-K)/(m-j)$ を取る。$A>L-1/q$ である。
+定理\ref{th:line-edge-face}の証明の議論を $B',P'$ に対して
+\[
+       M=jA-K,\qquad S=A-K,\qquad t=K+1,\qquad V=jA+1
+\]
+で用いる。実際、$m<j$ の項は重み $1,A$ で $M$ に達しない。
+最高部の単項式は今度はすべて $D-Sa-Vk<0$ を満たすので $w(G)>D$ である。
+また $M>t+1$ であり、必要な不等式は
+\[
+ \begin{split}
+   (A-1)(M-t)-SV
+      &=\big(j(K-1)-2(K+1)\big)A+3K+1>0 .
+ \end{split}
+\]
+従って局所交点数の比較と余因子の制限から、同じく $g=Qy-P_1$ で
+$w(g)>\max(D_1(g),D_2(g))$ なるものを得る。
+$2(A-1)>t,\ V<(j+1)A,\ M>jS$ だから
+$g=(1-\delta x)y-\kappa x^j$ である。
+$\delta\ne0$ なら $M+A-1>(j+1)S$ により $A$ は整数で、
+$M+A-1<V$ より $A<K+2$ だから $A=L$ である。
+このとき $S=1$ であり、$w(g)>M+K$ から前定理と同じ分数式と
+次数 $M+K$ まで一致する。除いた項は $F_0,\ldots,F_K$ を変えないので
+切断環の長さから同じ矛盾を得る。
+$\delta=0$ なら最小値を与える項で $Sm>jA$ だが、
+$Sm=e-Km+jA-K\le jA$ となり矛盾する。
+これで主張が従い、通常の次数を使った定理\ref{th:line-edge-length}の証明から
+$L_p\le j^K$ を得る。
+\end{proof}

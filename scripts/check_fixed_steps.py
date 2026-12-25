@@ -487,6 +487,45 @@ def section_bound_tests():
     print('section bounds:', checked, 'cases and 30 half-length identities')
 
 
+def section_face_tests():
+    import sympy as sp
+    A, j, K = sp.symbols('A j K')
+    M = j*A-K
+    lhs = (A-1)*(M-K-1)-(A-K)*(j*A+1)
+    assert sp.expand(lhs-((j*(K-1)-2*(K+1))*A+3*K+1)) == 0
+
+    # Compare the graph coefficients with the remainder of polynomial
+    # multiplication, without solving the common-zero equations.
+    s, delta = sp.symbols('s delta')
+    count = 0
+    for K in range(1, 4):
+        # Keep coefficients generic, including the one at infinity.
+        H = sp.symbols('h0:'+str(K+1))
+        U = sum(h*s**(a+1) for a, h in enumerate(H))
+        for j in range(2, 5):
+            B = sp.Poly(U**j, s)
+            for i in range(K+1):
+                M = j*(K+1)-i
+                # Coefficients of U^j/(1-delta U) by formal division.
+                terms = []
+                for k in range(M+K+1):
+                    terms.append(B.nth(k)+delta*sum(
+                        H[a]*terms[k-a-1] for a in range(min(k,K+1))))
+                # Modulo the K coefficients above M, compute the residual
+                # via convolution.  Last degree must give delta*H_K*F_0.
+                for k in range(M+1,M+K+2):
+                    rem = B.nth(k)+delta*sum(
+                        H[a]*terms[k-a-1] for a in range(k-M-1,K+1))
+                    if k == M+K+1:
+                        assert rem == delta*H[K]*terms[M]
+                    else:
+                        expected = terms[k]-delta*sum(
+                            H[a]*terms[k-a-1] for a in range(k-M-1))
+                        assert sp.expand(rem-expected) == 0
+                count += 1
+    print("first face: symbolic slope identity and", count, "graph remainders")
+
+
 def edge_tests():
     import sympy as sp
     from math import comb
@@ -623,4 +662,5 @@ if __name__ == "__main__":
     edge_tests()
     edge_determinant_tests()
     section_bound_tests()
+    section_face_tests()
     repeated_edge_tests()
