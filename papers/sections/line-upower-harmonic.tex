@@ -1,0 +1,141 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{切り詰めの区間の長さによる次数比の上界}
+\label{subsec:line-upower-harmonic}
+
+\begin{theorem}\label{th:line-upower-harmonic}
+定理\ref{th:line-upower-triple}の仮定で $U=3u$ とする。
+このとき
+\[
+                         n/q<25 .
+\]
+また、定理\ref{th:line-next-adjacent}の停止段が終段なら、
+$n$ を与える項の終段の指数は四以下である。
+\end{theorem}
+\begin{proof}
+$u=2,\ U=6$ である。定理\ref{th:line-upower-triple}の $T_{ie}$ の分母指数を $d'$ と書き、
+$b_0=2,4$ の両方を扱う。$n$ を与える停止段の項の最初の重みを $s'$ とし、$s'\ge173/4$ と仮定し、
+\[
+       z_b=6-w/q=(3+2b_0-D/I)/6
+\]
+と置く。$2(1-D)<b_0 I$ より、次の表の上界がある。
+$\delta$ は今回は $-t$ 以下の数を選んでいる。
+\[
+\begin{array}{c|c|c|c|c}
+ b_0& z_b\text{ の狭義上界}&\delta&z_a&z_c\\ \hline
+ 2&3/2&0&2&9/2\\
+ 4&13/6&1/6&10/3&9/2
+\end{array}
+\]
+実際 $b_0=4$ なら $D<-I$ である。
+
+$z_a<z\le z_c$ に対し終段の重みを $6-z$ に下げ、
+$T_{id'}-zp>\delta$ の項だけを残す。
+残った項での $p$ の最大値を $P(z)$ とし、$p=P(z)$ の項の
+$T_{id'}$ の最大値を $T$ と書く。
+以下 $z$ を一時的に $131/24$ まで上げてもよい。
+実際 $6-z\ge13/24>\delta$ だから、前定理と同じく $n$ を与える項は残り、
+最初の重みの最大値は $W_\gamma\ge s'$ である。
+式\eqref{eq:line-triple-first}の第一式はこの範囲で成り立つ。
+$z>3$ の場合を確認すると、補題\ref{lem:line-jump-first}の証明で
+$L'=1+z/3<3,\ x'=1-z/6\ge13/144$ であり、
+$ix'-d'\le1-x'/\gamma$ までの切り詰めには $L'<u\gamma$ で十分である。
+二因子の議論も
+\[
+     1-x'/\gamma+\gamma-x'<5/2< (173/4)(13/144)/\gamma
+                                \le W_\gamma x'/\gamma
+\]
+により成立する。
+
+元の各項の直線次数は $n\le q s'$ 以下だから、$z_a<z\le z_c$ では
+\[
+  P(z)<\frac{s'}{z-z_b},\qquad
+  \max\{s',3P(z)+T\}\le W_\gamma<(3+z)P(z)+2+5z/6 .
+\]
+特に $P(z)=P_*\ge6$ であり、
+\[
+       z_*=(T-\delta)/P_*>z,\qquad
+       z_*\le 9/2+(23/4)/6=131/24 .
+\]
+
+\smallskip\noindent\textbf{最大の指数が一定である区間。}
+このとき必ず
+\begin{equation}\label{eq:line-harmonic-strip}
+                       \delta<T-zP_*<z/6
+\end{equation}
+となることを示す。右の不等式に反するとし、$\beta=T-zP_*\ge z/6$ と置く。
+$d_1\in\Z-T$ を次のように選ぶ。
+\[
+ \begin{array}{c|c|c}
+ b_0&d_1& d_1\text{ の範囲}\\ \hline
+ 2 & \{T\}\le1/6\text{ なら }1-\{T\},\quad
+          \text{それ以外では }2-\{T\}&[5/6,5/3]\\
+ 4 & 1-\{T\}&[1/6,1]
+ \end{array}
+\]
+ここでは $6T\in\Z$ である。$C=6P_*-T-d_1,\ E=C-1$ とすれば
+$C\ge(6-131/24)P_*-\delta-d_1>1$ である。
+$d'\le E$ の項を先に引き、$S$ を $-b_0/2$ の僅かに下に取る。
+$k<h$ の場合にも $P_k/d^2$ のこの平面重みは $-b_0/6$ 以上である。
+従って定理\ref{th:line-upower-triple}の三係数の比較で
+\[
+ L=S+z,\qquad K=6-z,\qquad a=b_0/12
+\]
+を使える。実際 $S=-b_0/2$ で第一の係数
+$K(\beta-a)+L(\beta+d_1)$ は正であり、第二は
+\[
+  Ld_1+(6+S)\delta-Ka
+   \ge\begin{cases}
+         (z-1)5/6-(6-z)/6 & (b_0=2),\\
+         (z-2)/6+4/6-(6-z)/3 &(b_0=4)
+        \end{cases}
+\]
+で $z>z_a$ により正である。第三は $(1-a)(6\beta-z)\ge0$ で、
+等号なら $\beta=z/6<1$ だから $S$ を僅かに下げると真に正になる。
+
+従って極限で $p<P_*,\ d'>E$ の項に
+\[
+ T-(P_*-p)b_0/2\le T_{id'}\le T-6(P_*-p)+v_{2\ell+j}+d_1
+\]
+が必要である。$v_{2\ell+j}$ は $\ell\le2$ なら $6-(3+2b_0)/6$ 以下、
+$\ell\le1$ なら $4-(3+b_0)/6$ 以下である。
+$d_1$ の表から $p=P_*-1,\ \ell=2$ に限る。
+分母の切り詰めを外して $z_*$ で切り直すと、
+この項は $z_*>b_0/2$ なので残り、$p=P_*$ の項は消える。
+式\eqref{eq:line-triple-first}の第一式より
+\[
+      3P_*-1+T-b_0/6\le W_\gamma
+             <3P_*-1+T-\delta-z_*/6 .
+\]
+$6\delta+z_*>b_0$ だから矛盾である。
+
+\smallskip\noindent\textbf{区間の長さの和。}
+$P(z)$ は非増加であり、これが一定の間は $T$ も一定である。
+式\eqref{eq:line-harmonic-strip}から
+\[
+ \frac{T-6P_*\delta-\delta}{P_*+1/6}
+             <z-6\delta<\frac{T-6P_*\delta-\delta}{P_*} .
+\]
+従ってこの区間での $\log(z-6\delta)$ の変化は
+$\log(1+1/(6P_*))$ 以下である。重みの議論を有理数に限っても、
+切り替わる点が有限個であるから長さの評価は変わらない。
+$P(z)$ の最小値を $P_-$、最大値を $P_+$ とすれば
+\[
+ 6\log\frac{z_c-6\delta}{z_a-6\delta}
+ \le\sum_{p=P_-}^{P_+}\frac1p
+ \le\frac16+\log\frac{P_+}{P_-},\qquad
+ \frac{P_+}{P_-}<\frac{15/2+23/24}{z_a-z_b}.
+\]
+最後は $s'<(15/2)P_-+23/4,\ P_-\ge6$ による。
+$b_0=2$ なら $6\log(9/4)<1/6+\log17$、
+$b_0=4$ なら $6\log(3/2)<1/6+\log(15/2)$ を要するが、
+いずれも $\exp(1/6)<6/5$ に反する。
+
+よって $n$ を与える停止段の項の最初の重みは $173/4$ 未満である。
+停止段が終段ならこの項で $n-pw>-D$ より $T_{id'}\ge6p$ であり、
+最初の重みは $9p$ 以上だから $p\le4$ である。
+停止段が終段より前なら $p=0$ である。従って
+\[
+   n/q\le 4w/q+\tau/q<25 .
+\]
+最後は $w/q\le 6-(7-1/I)/6,\ \tau/q\le 6-7/6$ による。
+\end{proof}

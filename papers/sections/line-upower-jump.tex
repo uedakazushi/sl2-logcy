@@ -1,0 +1,210 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{正の重みの補正を戻す評価と一回の増加}
+\label{subsec:line-upower-jump}
+
+定理\ref{th:line-field-laurent}の第一条件が成り立ち $D\le1$ とする。
+$\gamma=1+1/u$ の重みの評価を、補正のうち正の重みの部分も
+$B$ に戻す場合に拡張する。以下 $e$ を倍率に使うため、分母指数は $d'$ と書く。
+
+\begin{lemma}\label{lem:line-jump-first}
+剪断後の補正を部分和 $P'$ に替え、$B'=b-P'$ とする。
+$W=\max_{P'}(i\gamma-d')>u-1/u$ とする。
+$0\le\rho<W,\ L>0$ を取り、任意の非定数 $H\in\C[f,Y]$ について、
+$N=\deg_b H$ とすると $H$ の標準展開の全ての項
+$C_i d^{-d'}(B')^j$ が
+\begin{equation}\label{eq:line-jump-order}
+           i\gamma-d'\le L\lfloor i/u\rfloor+\rho(N-j)
+\end{equation}
+を満たすと仮定する。$L'=L/(1-\rho/W)$ が $1<L'\le2$ なら、
+全ての最大点で
+\[
+                W<L'\lfloor i/u\rfloor+(L'-1)/u .
+\]
+\end{lemma}
+\begin{proof}
+$x'=\gamma-L'/u$ と置けば $1-1/u\le x'<1$ である。
+補題\ref{lem:line-upower-wall}で $\lambda=\gamma,\ \rho'=1$ のときの
+正則性と $M\ge WN$ は $P'$ によらない。
+$H$ の最高部の特殊化を $F(z,v)$、$P'$ のものを $C_*(z)$ とすると、
+$\psi=z^u-\kappa$ の各根 $\zeta$ で
+\[
+ M-\rho N\le L\ord_\zeta[V^j]F(z,V+C_*(z))+(W-\rho)j
+\]
+である。これは式\eqref{eq:line-upower-wall-C}と
+式\eqref{eq:line-jump-order}から従う。
+左辺は $(1-\rho/W)M$ 以上だから、
+式\eqref{eq:line-upower-wall-ord}を $x',0$ で使える。
+
+従って系\ref{cor:line-upower-wall-first}の証明の切り詰めの部分から
+各最大点で $ix'-d'\le1-x'/\gamma$ となる。
+$r=\lfloor i/u\rfloor$ は一以上である。定理\ref{th:line-upower-kernel}の
+二因子の議論には $L'r>(\gamma-x')W/\gamma$ があれば十分である。
+$W<u\gamma$ なら明らかで、$W\ge u\gamma,\ u\ge3$ なら
+\[
+ W-L'r\le 1-x'/\gamma+(u-1)(\gamma-x')<Wx'/\gamma
+\]
+である。最後の不等式は $x'=1-1/u,\ W=u\gamma$ で確かめればよい。
+
+$u=2$ では $W-L'r\le5/3$ であり $r\ge2$ なら $W<3r$ となる。
+$r=1,\ W\ge3$ では $i=2$ は $ix'-d'$ の上界に反し、
+$i=3$ なら $W=7/2,\ d'=1$ だけが残る。
+$x'>5/8$ なら $W-L'r<Wx'/\gamma$ である。
+$x'\le5/8$ なら $7/4\le L'\le2$ であり、最高部は
+\[
+               C_*(z)=\lambda z\psi+z\psi^2 G_0(\psi),\qquad \lambda\ne0
+\]
+となる。補題\ref{lem:line-upower-negative}末尾の代入を使う。
+実際、$zv-\lambda\kappa\psi$ は平行移動後
+$zV+\psi^2(\lambda+z^2G_0(\psi))$ となるから、
+各根で最低重みは $7/2$ である。この因子を $a$ 個除いた商 $G$ に
+$v=\lambda\kappa\psi/z$ を入れるときも $V$ の位数は二以上である。
+従って $m=\deg_v G$ として非零多項式 $z^mG(z,\lambda\kappa\psi/z)$ は
+二根を合わせて少なくとも $2(M-7a/2)/L'\ge M-7a/2$ 個の零を持つ。
+その次数は同補題と同じく $20M/21-11a/3$ 以下で矛盾する。
+
+これで二因子が得られ、定理\ref{th:line-upower-kernel}の核の決定と
+位数の再評価により主張を得る。
+\end{proof}
+
+\begin{theorem}\label{th:line-upower-jump}
+$m_0=u$ とし、初段の後に底が一より大きい段が $h$ の一つだけとする。
+$e=a_h=U/u,\ b_0=(uq-w_h)/I$ とすると
+\[
+                     b_0\ge u,\qquad e\ge u .
+\]
+\end{theorem}
+\begin{proof}
+$e\ge3$ は定理\ref{th:line-upower-double}による。
+式\eqref{eq:line-upower-growth}と $g_h=eI,\ g_{h+1}=I$ から
+\[
+          (u-1)b_0<ue-u/I,\qquad \gcd(b_0,e)=1 .
+\]
+従って $b_0\ge u$ なら $e>u-1$ である。
+以下 $b_0<u$ と仮定して矛盾を示す。
+このとき $e\ge b_0+1$ であり、$h=k$ である。
+実際 $k<h$ なら $uq-w_k$ は $b_0 I$ より小さい $eI$ の正の倍数になる。
+
+\smallskip\noindent\textbf{終段の重み。}
+$i=Up+u\ell+j,\ 0\le\ell<e,\ 0\le j<u$ とし
+\[
+ \begin{aligned}
+ v_{u\ell+j}&=u\ell+j\gamma-b_0\ell/U,\qquad
+ T_{id'}=Up+v_{u\ell+j}-d',\\
+ i\gamma-d'&=T_{id'}+ep+(1+b_0/U)\ell .
+ \end{aligned}
+\]
+$\tau/q=U-(e+(e-1)b_0)/U$ なので $z_0=(b_0+1)/u\le1$ に対し
+$U-z_0\le w/q$ である。$z_0\le z\le e$ として終段の重みを
+$U-z$ に下げ、$T_{id'}-zp\le0$ の補正を $B$ に戻す。
+定理\ref{th:line-upower-double}と同じく $n$ を与える項は残る。
+非定数 $H$ の補正後の展開で各係数の平面重みは非正であるから、
+補題\ref{lem:line-jump-first}を $\rho=0,\ L=1+z/e$ で使える。
+従って各最大点で
+\begin{equation}\label{eq:line-jump-bound}
+       W<(1+z/e)(ep+\ell)+z/U,\qquad
+       0<U(T_{id'}-zp)<(uz-b_0)\ell+z .
+\end{equation}
+
+$z=z_0$ で残る項の最大の $p$ を $P_*$ とする。
+まず $P_*>0$ と仮定し、$p=P_*$ で $T_{id'}$ の最大値を $T$ とする。
+同じ $p$ では法一の剰余から $T$ を与える項は一つである。
+\[
+        eP_*+T\le W<(1+z_0/e)(eP_*+e-1)+z_0/U
+                  \le eP_*+P_*+e-(u-1)/U .
+\]
+従って $P_*\ge2$ なら $T<eP_*$ である。
+$P_*=1,\ T>e$ なら $z=e$ で切り直しても $W>2e$ なので
+式\eqref{eq:line-jump-bound}で最大点は $p=1$ を要する。
+$z_0$ での上界 $W<2e+1$ から、この最大点は $\ell=0$ である。
+しかし再び同式より $W<2e+1/u$ となり $W\in u^{-1}\Z$ に反する。
+よって $z_*=T/P_*\le e$ である。
+
+\smallskip\noindent\textbf{分母を切る位置。}
+次を満たす $d_1\in\Z-T$ を取る。
+\[
+     b_0(1-z_0/U)<d_1<u+(e-2b_0)/U,\qquad d_1\le b_0+1 .
+\]
+実際左の開区間の長さは $u-b_0+(e-2b_0+b_0z_0)/U$ である。
+$u-b_0\ge2$ なら $b_0<e$ より一を超え、
+$u-b_0=1$ なら $z_0=1$ でやはり一を超える。
+従って左端より大きい最小の候補でよい。
+$C=UP_*-T-d_1,\ E=C-1$ とすれば $C\ge e(u-1)-u\ge1$ である。
+
+定理\ref{th:line-upower-double}と同様に $z_0$ の切り詰めで残る
+$d'\le E$ の補正を先に引く。$p=P_*$ の項は全て $d'>E$ である。
+終段の重みを $U+S$ とし、$S$ を $-b_0/u$ より僅かに小さく取る。
+これは $P_h^e$ の重みが $U-b_0/u$ だから可能である。
+$d'>E$ の項のうち $T$ を与える項が単独で最大と仮定し、
+\[
+  W_1=T+SP_*,\quad L_1=z_0+S,\quad
+  \beta=T-z_0P_*,\quad K=U-z_0,\qquad a=b_0/(uU)
+\]
+とする。式\eqref{eq:line-upower-unit}で $T_0$ の重みは $-b_0/U$ なので
+$M\ge(W_1-a)N$ である。
+定理\ref{th:line-upower-double}で $m$ を消去した不等式はこの記号で
+\[
+ \begin{aligned}
+ 0\ge{}&[K(W_1-a)-L_1 C](N-j_1)+(L_1d_1-Ka)(j_1-j_0)\\
+       &+\big((U+S)\beta-L_1-Ka\big)j_0 .
+ \end{aligned}
+\]
+実際、分母の上界は式\eqref{eq:line-polecut-denominator}で、
+最高部の変換で加える項は定数倍を除いて $Z_0^{P_*}$ である。
+第一の係数は $K(\beta-a)+L_1(\beta+d_1)>0$ である。
+ここで $Uz_0$ は整数なので $\beta\ge1/U>a$ を用いた。
+$S=-b_0/u$ で第二は $d_1$ の下界から正であり、
+第三は $(1-a)(U\beta-z_0)\ge0$ である。
+第三が零なら $\beta\le1/U$ なので $S$ を僅かに下げれば三つとも正になる。
+これは $N>0$ に反する。
+
+従って $S$ の極限で、ある $p<P_*,\ d'>E$ の項で
+\[
+      T_{id'}\ge T-(P_*-p)b_0/u
+\]
+となる。他方 $T_{id'}\le T-U(P_*-p)+v_{u\ell+j}+d_1$ である。
+$v_{u\ell+j}\le U-(e+(e-1)b_0)/U$、
+$d_1\le u$ なので $P_*-p\ge2$ なら不可能である。
+また $p=P_*-1,\ \ell\le e-2$ なら
+\[
+ T_{id'}\le T-u-(e+(e-2)b_0)/U+d_1<T-b_0/u .
+\]
+よって $p=P_*-1,\ \ell=e-1$ である。
+分母の切り詰めを外して $z=z_*$ にすればこの項は残り、
+$p=P_*$ の項は全て消える。式\eqref{eq:line-jump-bound}から
+\[
+ eP_*-1+T-b_0/U\le W<eP_*-1+T-z_*(u-1)/U .
+\]
+$z_*>z_0,\ z_0(u-1)\ge b_0$ なので矛盾する。
+
+\smallskip\noindent\textbf{終段の変数がないとき。}
+従って $z_0$ で残る項は全て $p=0$ である。各項で
+\[
+       m=u(i-d')+j,\qquad T_{id'}=m/u-b_0\ell/U,\qquad
+       i\gamma-d'=\ell+m/u
+\]
+と書く。$n$ を与える項では $T_{id'}=n/q>u-1/u$ なので
+$m>b_0$ であり、また $\ell\ge1$ である。
+$m>b_0$ の項だけで最初の重みが最大のものを一つ取り、
+その重みを $W$、桁を $\ell$ とする。特に $W>u+1-1/u$ である。
+
+$m'\le b_0$ かつ最初の重みが $W$ 以上の項を全て $B$ に戻す。
+そのような項の桁は $\ell'\ge\ell+1$ なので、戻す項の平面重みは
+\[
+                    \rho=\frac{b_0}{u}\left(1-\frac{\ell+1}{e}\right)
+\]
+以下である。この平面重みは終段の重みを $U-z_0$ にしたものであり、
+積について加法的である。従って平行移動後、$H$ の $B'$ の $j'$ 乗の
+係数の重みは $\rho(N-j')$ 以下である。すなわち
+式\eqref{eq:line-jump-order}が $L=1+z_0/e$ で成立する。
+$W\ge u+1,\ \rho\le (u-1)/u$ から $\rho/W<1/3$、
+$L\le4/3$ なので補題\ref{lem:line-jump-first}を使える。
+$W=\ell+m/u$ を代入して
+\[
+ \begin{aligned}
+    m-b_0
+       &< \frac{\ell-b_0+(b_0+1)/u}{e}+\frac{\rho}{W}\\
+       &\le \frac{\ell}{e}+1-\frac{\ell+1}{e}<1 .
+ \end{aligned}
+\]
+これは $m>b_0$ に反する。
+\end{proof}

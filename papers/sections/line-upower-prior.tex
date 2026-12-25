@@ -1,0 +1,194 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{平均次数一を割る前の一回の増加の排除}
+\label{subsec:line-upower-prior}
+
+\begin{theorem}\label{th:line-upower-prior}
+定理\ref{th:line-field-laurent}の第一条件が成り立ち、
+$D\le1,\ m_0=U$ とする。初段の後に $a_h>1$ となる段は少なくとも二つある。
+従って $A=U/u$ は合成数である。
+\end{theorem}
+
+\begin{proof}
+定理\ref{th:line-upower-polecut}より $A\ge u+1$ である。
+初段の後の増加が一回だけと仮定し、その段を $h$ とする。
+$U_h=u,\ a_h=A,\ w_h/q=u+1/U$ である。
+以下
+\[
+   X=P_h/d^u,\qquad \sigma=1/U,\qquad
+   a'=1-\sigma,\qquad \Delta=1/u+2/U,\qquad
+   \alpha=\Delta/A,\qquad c'=1+2/A
+\]
+と置く。$X$ の重みは最初の重み $\gamma$ では一、$x_h$ では $\sigma$ である。
+
+\smallskip\noindent\textbf{二回の切り詰め。}
+まず定理\ref{th:line-upower-polecut}の $z_0=2/U$ の切り詰めを行い、
+残差を $B$ とする。非定数 $H\in\C[f,Y]$ の
+$C_i d^{-e}B^j$ による標準展開の各項では
+式\eqref{eq:line-polecut-base}が成り立つ。
+残った補正は $i=up+j_0<U,\ 0\le j_0<u$ として
+$C_i=c^{j_0}P_h^p$ の項だけからなり、$0\le e\le i$ である。
+そのうち $j_0=0,\ e=i$ の項を全て $B$ に戻し、
+\[
+       B'=B+Q(X)=b-P',\qquad L=\deg Q,\quad r=A-L,\quad \rho=L/U
+\]
+と置く。定理\ref{th:line-upower-polecut}でこの $Q$ に最初の重みの最大点が入るので、
+$P'$ の最初の重み $W=\max(i\gamma-e)$ は $L$ より小さい。
+
+$n$ を与える項は二回とも残る。実際その直線次数を $q$ で割った値は
+$n/q>u-1/u$ であり、$Q$ の各項では $1/u$ 未満である。
+この項では $i\ge u$ なので、最初の重みは $n/q$ より
+$p(1-\sigma)$ だけ大きい。従って
+\begin{equation}\label{eq:line-prior-range}
+ W\in u^{-1}\Z,\qquad u+1/u\le W<L<A,\qquad A\ge u+2 .
+\end{equation}
+実際 $p\ge1$ より $W>u-1/u+1-\sigma>u$ である。
+
+第二回の操作では、戻す項の重みを零とはみなせない。
+しかし $N=\deg_b H$ とすると $C_i d^{-e}(B')^j$ での非零項について
+\begin{equation}\label{eq:line-prior-cost}
+               T_{ie}-z_0\lfloor i/U\rfloor\le \rho(N-j)
+\end{equation}
+である。左辺は終段だけを $U-z_0$ に下げた平面の重みであり、積で加法的で、
+この重みで $Q$ が $\rho$ を持つことによる。
+
+\smallskip\noindent\textbf{最初の重みでの核。}
+$H$ に最初の重みを用い、$b$ の重みは $W$ とする。
+最高重みを $M$、$d=1,\ c=z,\ b=v$ と特殊化した最高部を $F(z,v)$ とし、
+$\psi=z^u-\kappa$ を最初の関係とする。
+$P'$ の同じ特殊化を $C_*=z^{j_0}\sum_i c_i\psi^i$ とし、
+最小の占有指数を $p$ とする。$j_0$ は重みの剰余から共通であり、
+$W>(u-1)\gamma$ なので $p\ge1$ である。以下
+\[
+                 \beta=W-p\ge 1/u,\qquad B_0=1+2u/U^2
+\]
+と置く。実際 $W=p+j_0/u+up+j_0-e$ であり、$e\le up+j_0$ と
+第二回の切り詰めから $\beta$ の下界を得る。
+補題\ref{lem:line-upower-wall}の正則性と
+式\eqref{eq:line-prior-cost}によって
+\[
+ \begin{gathered}
+        M\ge WN,\qquad \deg_{\gamma,W-1} F\le M,\\
+ M-\rho N\le
+  \min_j\{ B_0\ord_\zeta [V^j]F(z,V+C_*)+(W-\rho)j\}
+               \quad(\psi(\zeta)=0).
+ \end{gathered}
+\]
+後者では $x'=1-2/U^2$ として、終段を下げた $C_i$ の重みが
+$j_0\gamma+ux'\lfloor i/u\rfloor$ 以上であることを使った。
+ここでの $j_0$ は各項の $i$ の法 $u$ の剰余である。
+$b$ から $B'$ への最高部での平行移動は可逆なので、変換後の最高重みも $M$ である。
+
+式\eqref{eq:line-prior-cost}は補題\ref{lem:line-jump-first}の
+式\eqref{eq:line-jump-order}を $L=B_0$ として与える。
+$B_0\le17/16,\ \rho<1/2,\ W\ge5/2$ より $B_0/(1-\rho/W)<2$ なので、
+同補題の証明で定理\ref{th:line-upower-kernel}の二因子が得られる。
+従って同定理の核の決定により
+\[
+      F=\sum_j f_j v^j \psi^{h_j},\qquad
+      M=Wj+h_j,\quad 0\le u h_j\le j
+\]
+である。最大の $j$ を $J$ とし、$h'=h_J$ と書く。
+$W>p$ なので $F(z,C_*)$ の各根での位数は $h'+pJ$ である。
+これで $M-\rho N\le B_0(h'+pJ)$ を得る。
+$N\le M/W\le (1+1/(uW))J$ と $p+h'/J\le W$ より
+\[
+         \beta\le\rho(1+1/(uW))+2u W/U^2,\qquad
+         r\le L/(uW)+2W/A .
+\]
+
+\smallskip\noindent\textbf{増加段での有理函数の代入。}
+$\lambda=x_h$ とし、$B'$ に重み $\rho$ を与えて
+$H$ の最高重みを $M_1$ とする。$d$ と以前の桁の共通の助変数を一として、
+$X=Z,\ B'=v$ と特殊化した最高部を $G(Z,v)$ とする。
+式\eqref{eq:line-upower-wall-C}で $i=up'+j'$ としたとき、
+最初の重みからここまでに $C_i$ は $a'p'$ だけ重みが下がり、
+特殊化後は $Z$ の $p'$ 次式になる。従って
+\begin{equation}\label{eq:line-prior-intermediate}
+    M-a'(h'+pJ)\le M_1,\qquad
+    \deg_{a',W-\rho}G\le M-M_1 .
+\end{equation}
+実際、第一式は最初の重みにおいて $(B')^0$ の係数の最高部が
+$F(z,C_*)$ であり、各根での位数を与える項の $p'$ が $h'+pJ$ であることによる。
+どちらの重みでも標準単項式の最高部は同一重みで一次独立である。
+
+この段の関係を $\Psi=Z^A-\kappa_1$ と書き、$Q$ の最高係数を $\mu$ とする。
+$B$ にも重み $\rho$ を与えれば、$B$ による展開に直した最高部は
+$G(Z,V+\mu Z^L)$ である。第一回の切り詰めによる
+式\eqref{eq:line-polecut-base}から
+\[
+          M_1\le\min_j\{
+           \Delta\ord_\zeta [V^j]G(Z,V+\mu Z^L)+\rho j\}
+                          \quad(\Psi(\zeta)=0).
+\]
+実際、終段を下げた重みとの差は $C_i$ ごとに
+$\Delta\lfloor i/U\rfloor$ であり、特殊化した最高部は
+$\Psi^{\lfloor i/U\rfloor}$ で割れる。
+
+ここで $\rho<\Delta$ なので $v=\mu\kappa_1 Z^{-r}$ と置けば、
+$v-\mu Z^L$ は各根で位数一を持ち、この代入は最低重みの下界を保つ。
+\[
+           G=(Z^r v-\mu\kappa_1)^k G_0,\qquad
+           G_0(Z,\mu\kappa_1 Z^{-r})\ne0
+\]
+とする。除いた因子は各根で最低重み $\rho$ を持つ。
+従って $Z^{r(N-k)}G_0(Z,\mu\kappa_1 Z^{-r})$ は
+$A$ 個の根を合わせて少なくとも $(M_1-\rho k)/\alpha$ 個の零を持つ。
+他方、式\eqref{eq:line-prior-intermediate}がその次数の上界を与えるので
+\[
+   M_1\le\rho k+\alpha\left(r(N-k)+
+             \frac{M-M_1-k(a'r+W-\rho)}{a'}\right),
+   \qquad k\le\frac{M-M_1}{a'r+W-\rho}.
+\]
+$\theta=M_1/M$ と置く。$N\le M/W$ だから、$k$ の係数が非正なら
+\[
+          \theta\le\frac{\alpha(a'r/W+1)}{a'+\alpha} .
+\]
+正なら $\rho>\alpha(2r+(W-\rho)/a')$ であり、$k$ に上界を入れると
+\[
+          \theta\le
+             \frac{\rho+\alpha r(a'r-\rho)/W}{W+r(a'-\alpha)} .
+\]
+
+\smallskip\noindent\textbf{二つの評価の比較。}
+式\eqref{eq:line-prior-intermediate}より
+\[
+                  \theta(W+1/u)\ge
+                  \beta+\sigma p=a'\beta+\sigma W\ge a'/u+\sigma W .
+\]
+第一の上界を用いる場合、$U$ 倍して
+\[
+       c'\big(a'r(1+1/(uW))+W+1/u\big)
+                         \ge (a'+\alpha)(A+W-1/u)
+\]
+が必要となる。$r\le L/(uW)+2W/A$ と $L=A-r$ を使い、
+$a'<1<a'+\alpha$ であるから
+\[
+      (1+2/A)\big(A/(2W)+2W/A+W+1/2\big)> A+W-1/2 .
+\]
+$A\ge6$ ではこれは不可能である。左辺から右辺を引くと $W$ について凸であり、
+$W=5/2,\ A-1$ の両端では負である。
+実際その差は
+\[
+ -A+(1+c')/2+c'A/(2W)+(4/A+4/A^2)W
+\]
+で、$W=5/2$ では $-4A/5+7/6+2/5+35/18$ 以下、
+$W=A-1$ では $-A+7/6+4/5+4$ 以下である。
+$A=5$ では $r(1+1/(2W))\le5/(2W)+2W/5$ となる
+$u=2$ の場合でも $5/2\le W<4$ から $r<2$ であり、
+$u\ge3$ では $L\ge4$ なのでやはり $r=1$ である。
+従って必要な不等式は $(7/5)(6/5+W+1/2)>5+W-1/2$ を含意し、
+$W<4$ に反する。$A=4$ なら $u=2,\ L=3,\ W=5/2$ なので、
+元の必要な不等式は $243/40\ge51/8$ となり矛盾する。
+
+第二の上界を用いる場合、
+$\theta(W+1/u)\ge 1/u$ だけでも
+\[
+        rW+Ar(a'-\alpha)\le L/u+c'r(a'r-\rho)(1+1/(uW))
+\]
+を要する。$r\ge2$ なら $Ar(a'-\alpha)=r(A-(2+2/A)/u)>rL$ だが、
+$2c'r<L$ より右辺は $L/2+3rL/5<rL$ である。
+$r=1$ なら $A(a'-\alpha)>L/u$ かつ
+$W\ge5/2>(3/2)(6/5)$ であり、やはり不可能である。
+これで証明が完了した。
+\end{proof}
+
