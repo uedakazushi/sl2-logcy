@@ -1,0 +1,309 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{行列成分のレベル曲面と零ファイバーの単元}
+\label{subsec:line-section-residue}
+
+$B_p$ で $L=\deg p\ge3$ とし、行列成分 $d$ の初項だけについて
+\begin{equation}\label{eq:section-d-leading}
+ (q,d_*)=(L,\delta p_L Z^L/f)
+ \quad\text{または}\quad
+ (2L,\delta p_L Z^{2L}/(fY^L)),\qquad \delta\in\C^*
+\end{equation}
+を仮定する。ここで $p_L$ は $p$ の最高係数である。
+定理\ref{th:line-field-laurent}の第一条件と $s=0$ の下では
+定理\ref{th:line-field-plane}の表からこの条件を得る。
+以下の議論には他の三成分の初項を使わない。
+$S=(f=0)\subset\A^3$、$f=Z(Z+1)-XY$ とし、
+$L_+=(Y=Z=0)$、$L_-=(Y=Z+1=0)$ と書く。
+中心 $\Gamma$ は $S\setminus L_-$ の座標 $(u,Y)$ で $Y=p(u)$、
+ただし $Z=uY,\ X=u(1+uY)$ である。
+反対側 $S\setminus L_+$ の座標を $(r,Y)$ とすると
+$Z=rY-1,\ X=r(rY-1)$ となる。
+
+\begin{theorem}\label{th:line-section-curves}
+$D=fd$ は $\C[X,Y,Z]$ に属し、
+$\operatorname{div}_S D=\Gamma+\sum_{i=1}^h m_i C_i$ と書ける。
+$q=L$ なら $h=1,\ C_1=L_+,\ m_1=L$ である。
+$q=2L$ なら $Q\in\C[Y]$ と相異なる $\alpha_i\in\C$ があって
+\[
+ C_i=(r=Q(Y)+\alpha_i),\qquad
+ \sum_i m_i=L.
+\]
+$\Gamma$ 上で $C_i$ との交点を切り出す多項式はそれぞれ
+\[
+ A_1=p(u)\quad(q=L),\qquad
+ A_i=1+p(u)\big(u-Q(p(u))-\alpha_i\big)\quad(q=2L)
+\]
+であり、次数は $i$ によらず正である。
+\end{theorem}
+
+\begin{proof}
+$P=Y^L(p(Z/Y)-Y)$ とする。
+$q=L$ では $d-\delta P/f$、$q=2L$ では
+$d-\delta H_L/(fY^L)$ に定理\ref{th:line-semigroup}を適用する。
+同定理の全係数に対する評価により $D$ は多項式であり、
+前者では $D|_S=\delta P$、後者では
+\[
+ D|_S=P g(r,Y),\qquad
+ g=\delta r^L+\sum_{j<L}g_j(Y)r^j,\qquad g_j\in\C[Y]
+\]
+となる。実際、後者で $D|_S-\delta P r^L$ を $P$ で割った商は
+$\C[Y^{\pm1},Z]$ で $Z$ 次数が $L$ 未満であり、
+$r,Y$ のチャートでは $Y=0$ 上で $P|_{Z=-1}=p_L(-1)^L\ne0$ だから
+$Y$ の負冪を持たない。さらに $S\setminus L_-$ では
+$Y^L g(u+1/Y,Y)$ の $Y=0$ での値が $\delta$ である。
+従って $L_+$ は後者の零因子に含まれず、$g$ の各既約因子の零点も
+$L_+$ と交わらない。$\Gamma$ 上に $p$ の根があるので $\Gamma$ 自体は
+$g=0$ の成分にならない。この時点で相異なる既約因子を
+$r$ に関してモニックな $g_i$、その次数を $n_i\ge1$ と書く。
+
+\smallskip\noindent\textbf{一般の切断。}
+$\lambda\in\C$ に対し $H_\lambda=(D=\lambda f)\subset\A^3$ と置く。
+$G$ の例外面 $E$ は $\Gamma$ 上のアフィン直線束である。
+実際、中心の二つの局所方程式 $f,\gamma$ を使って $e=\gamma/f$ を添える。
+$\gamma|_S=p(u)-Y$ と取って貼れば、重なりでの相違は平行移動であり、
+$\Gamma\simeq\A^1$ がアフィンなので $E$ の座標を $u,e$ と取れる。
+この上で
+\[
+  d=A(u)e+B(u),\qquad
+  A(u)=\mathrm{const}\cdot\prod_i A_i(u)^{m_i}
+\]
+である。ここでは $q=2L$ の場合、まだ $A_i=p^{n_i}g_i(u+1/p,p)$ とする。
+$A$ の零点の上の $B$ の値を避ければ、修正による射は
+\[
+                 G_{d=\lambda}\simeq H_\lambda\setminus\bigcup_i C_i
+\]
+を与える。実際 $D=\gamma U+fV$ と書けば $\Gamma$ 上で $U\ne0$ の点では
+$e=(\lambda-V)/U$ と復元でき、$U=0$ の点は像にない。
+$H_\lambda$ は $S$ 内に面成分を持たず、$S$ 外で滑らかで既約なので整である。
+一般の $\lambda\ne0$ ではこの開集合は $\A^2$ である。
+各 $C_i$ の一般点でも $\mathrm dD-\lambda\,\mathrm df$ は零でないので、
+$H_\lambda$ は孤立特異点しか持たず、超曲面ゆえ正規である。
+
+この正規曲面の射影閉包を取り、$\A^2$ 上で恒等な
+$\mathbb P^2$ からの有理写像を無限遠の点のブローアップで解消する
+（\href{https://stacks.math.columbia.edu/tag/0C5H}{Stacks Project, Tag 0C5H}）。
+得た滑らかな射影曲面を $T$ とする。
+$T\setminus\A^2$ は滑らかな有理曲線の木である。
+$H_\lambda$ の無限遠の逆像は連結である。実際、射影閉包の正規化で
+無限遠は豊富な超平面切断の引き戻しの台であり、交叉形式の指数定理から連結で、
+$T$ から正規化への固有双有理射のファイバーも連結である。
+無限遠の逆像は Cartier 因子の台なので木の成分の和である。
+この部分木を除いた各部分木は一点で無限遠に接する。
+その接点を持つ成分以外は完備なのでアフィン曲面上で点に写る。
+各 $C_i$ の一般点の上では正規性によって同型であるから、
+その狭義変換は接点を持つ成分から一点を除いたものになる。
+従って相異なる $C_i$ は交わらず、各正規化は $\A^1$ である。
+ここでも固有双有理射のファイバーの連結性を使った。
+
+\smallskip\noindent\textbf{二球面の原始性。}
+$q=2L$ とする。$i\ne j$ なら $g_i|_{C_j}$ は単元なので非零定数である。
+$n_i\le n_j$ とすれば $g_i$ からこの定数を引いたものが $g_j$ で割れ、
+モニック性から $g_i-g_j$ は定数となる。従って $n_i$ は全て等しい。
+$S$ 上で
+\[
+                    \operatorname{div}(g_i)=C_i-n_i L_+
+\]
+である。実際 $L_+$ では $r=u+1/Y$ が単純な極を持つ。
+$S$ は滑らかなアフィン二次曲面であり、実二球面の零切断
+$\Sigma$ は自己交叉 $-2$、向きを選べば $L_+$ との交叉数 $1$ を持つ。
+これは複素直交座標で $\sum x_j^2=1$ とし実部を取ればよい。
+直線の交叉数は例えば $Z\in[-1,0],\ X=-\overline Y$ の球面で
+$Y=0, Z=0$ がただ一つの横断交点であることからも分かる。
+
+$\Sigma$ を滑らかに摂動し、全ての $C_i$ の滑らかな部分と横断的に交わらせ、
+それらの特異点と $\Gamma$ との交点を避ける。
+$s=1/\lambda$ が十分小さいとき、コンパクトな近傍で
+$f=sD$ に陰函数定理を適用してこの球面を移す。
+$S$ の法方向に解けば $D|_S=0$ 上では点が固定されるので、
+交叉数は変わらない。移した球面は滑らかな部分にあり、自己交叉も変わらない。
+$T$ への持ち上げで余分な点のブローアップがあればその中心を避けておく。
+よってその類 $v\in H_2(T,\Z)$ は $C_i$ の狭義変換と $n_i$ で交わり、
+他の全ての木の成分との交叉数は零である。
+無限遠直線の狭義変換と全ての例外曲線の狭義変換は
+直線と例外曲線の全変換の基底から整数の単三角変換で得られる。
+従って交叉形式のユニモジュラー性から $v$ は $\gcd_i n_i$ で割れる。
+$v^2=-2$ より $n_i=1$ となる。これで $C_i$ と $A_i$ の表示を得る。
+後者の次数は $Q$ が定数なら $L+1$、非定数なら $(1+\deg Q)L$ である。
+\end{proof}
+
+\begin{theorem}\label{th:line-section-residues}
+定理\ref{th:line-section-curves}の仮定と記号の下で
+例外面 $E$ の座標で $d=A(u)e+B(u)$ と書くと、$A,B$ は共通零点を持たない。
+$E\cap G_{d=0}$ 上の単元は、ある $\gamma_0\in\C^*$ と整数 $k_i$ に対して
+\[
+             c_0(u)=c(u,-B/A)=\gamma_0\prod_i A_i(u)^{k_i},
+             \qquad \sum_i k_i=\pm1,\qquad k_i\ne0
+\]
+を満たす。特に $H_0\setminus\bigcup_i C_i\simeq\A^1\times\Gm$ である。
+\end{theorem}
+
+\begin{proof}
+\smallskip\noindent\textbf{留数の多項式性。}
+一般の $\lambda\ne0$ で $b,c$ を $H_\lambda$ 上の有理函数とみなし、
+$C_i$ に沿う $b\,\mathrm dc$ の留数を $R_i(\lambda)$ とする。
+この定義を詳しく述べる。
+\[
+ \frac{\mathrm dX\wedge\mathrm dY\wedge\mathrm dZ}{f}
+      =\Lambda\frac{\mathrm dd\wedge\mathrm db\wedge\mathrm dc}{d},
+             \qquad \Lambda=\pm1.
+\]
+両辺は $G$ 上で零点のない体積形式なので比は定数である。
+右辺の定数を除いた形式は $\mathrm{SU}(2)$ 上で符号を除き
+$(2\pi\sqrt{-1})^2$ に積分される。
+実際、$c=-\overline b,\ |d|^2=1-|b|^2$ で、$d$ の偏角を一周させてから
+$b$ の単位円板で $\mathrm db\wedge\mathrm d\overline b$ を積分すればよい。
+左辺では $S$ の二球面を小さい $f$ の円周上で動かせば同じ値を得る。
+実際、$Z=-1/2+\sqrt{1/4+f}\,v$, $-1\le v\le1$,
+$Y=\epsilon\sqrt{1-v^2}\exp(\sqrt{-1}\theta)$,
+$X=-(1/4+f)\epsilon^{-1}\sqrt{1-v^2}\exp(-\sqrt{-1}\theta)$
+とし、$-\mathrm df/f\wedge\mathrm dY/Y\wedge\mathrm dZ$ を積分する。
+この三次元サイクルは $(Y,Z+1)$ による三球面への写像度が絶対値一である。
+実際、$Y=0$ の両端で $Z+1$ の巻き数は零と一で、
+$Y$ が横断座標となる。従って両方とも $H_3(G,\Z)$ の生成元を使っている。
+
+$s=1/\lambda$ とすると、切断の滑らかな部分で
+\[
+  \mathrm db\wedge\mathrm dc
+     =-\Lambda^{-1}\operatorname{Res}_{H_\lambda}
+       \frac{\mathrm dX\wedge\mathrm dY\wedge\mathrm dZ}{f-sD}
+\]
+である。従って左辺は $C_i$ を越えて正則に延びる。
+$C_i$ の局所方程式を $z$ とし、$b\,\mathrm dc$ を $z$ で Laurent 展開する。
+$\mathrm dz$ の係数の $z^{-2}$ 以下の項を原始函数の微分で除けば、
+外微分の正則性により残る極は定数倍の $\mathrm dz/z$ のみである。
+この定数が $R_i(\lambda)$ であり、$C_i$ の滑らかな開部分で一定である。
+従って任意の交点 $u_0\in\Gamma\cap C_i$ で、$r_0=\ord_{u_0} A_i$ とすれば
+\begin{equation}\label{eq:section-restrict-res}
+ r_0 R_i(\lambda)=\operatorname{Res}_{u=u_0}
+ \left(b\left(u,\frac{\lambda-B}{A}\right)
+       \,\mathrm d_u c\left(u,\frac{\lambda-B}{A}\right)\right).
+\end{equation}
+ここで $b,c$ は $E$ に制限した多項式である。
+実際、一般の $\lambda$ では交点で $D=\gamma U+fV$ の $V-\lambda$ が単元で、
+$H_\lambda$ の局所座標を $S$ のものと同じに取れる。
+より明示的には $S$ の座標と $f$ で $D|_S$ を延長し、
+$f(\lambda-V)=\gamma z^{m_i}$ と書ける（単元は $\gamma$ に含める）。
+従って交点数は $r_0$ のままである。
+右辺は $\lambda$ の多項式であり、各 $A_i$ は正次数なので
+全ての $R_i$ が多項式となる。
+
+前定理の移送球面上で $\mathrm db\wedge\mathrm dc$ を積分する。
+$q=L$ でも $\Sigma\cdot C_1=1$ である。
+交点の小円板を除いて Stokes の公式を適用すると、
+積分は符号を除き $2\pi\sqrt{-1}\sum_i R_i(\lambda)$ である。
+一方、$s\to0$ で右辺の留数形式は $S$ の留数形式の符号倍に収束し、
+その球面積分は上の計算により符号を除いて $2\pi\sqrt{-1}$ となる。
+従って $\sum_i R_i(\lambda)$ は恒等的に $\pm1$ である。
+式\eqref{eq:section-restrict-res}に $\lambda=0$ を入れると
+$b\,\mathrm dc=-\mathrm dc/c$ だから、$k_i=-R_i(0)$ として
+$\ord_{u_0} c_0=r_0 k_i$ を得る。$A\ne0$ では $c_0$ は単元である。
+
+\smallskip\noindent\textbf{非正規な零切断でも成り立つ整数性。}
+$C_i$ の一般点で、その座標を一つ固定した横断面を取り、
+$(z,f)$ を座標とする。局所方程式は
+\[
+             F=z^{m_i}U(z,f)+f(V(z,f)-\lambda)=0,
+             \qquad U(0,0)\ne0
+\]
+である。$|\lambda|$ の小さい範囲で Weierstrass の準備定理により
+$f$ への次数 $m_i$ の有限射を得る。
+$\lambda=0$ で $f\ne0$ の部分は滑らかな $G_{d=0}$ の開集合にあり、
+横断面を一般に取ればその曲線も $f\ne0$ で滑らかである。
+実際、$q=L$ では $X$、$q=2L$ では $Y$ の一般値で切ればよく、
+標数零での一般滑らかさを使える。
+従って十分小さい固定円 $|f|=\epsilon$ 上で $\lambda=0$ の全ての根は単純であり、
+$\lambda$ を十分小さく動かしても単純である。
+全ての持ち上げに沿った $b\,\mathrm dc$ の積分の和は連続である。
+一般の $\lambda$ では $f=0$ の逆像は一点であり、
+$V(0,0)-\lambda\ne0$ なので曲線はそこで滑らかで $z$ が局所径数になる。
+必要なら横断面の一般値を初めから選び、近傍で $H_\lambda$ の特異点を
+この横断面が避ける一般の $\lambda$ を使う。
+持ち上げた円の内側で $f\ne0$ の部分には極がないので、
+正規化上の留数定理により積分は $2\pi\sqrt{-1}R_i(\lambda)$ となる。
+$\lambda=0$ では $-\mathrm dc/c$ の積分だから $k_i$ は整数である。
+また $H_0$ が $C_i$ の一般点で正規なら、そこで横断面を取ることで
+$k_i=\ord_{C_i}c$ が分かる。これで主張した積表示を得る。
+
+\smallskip\noindent\textbf{指数零の排除。}
+$k_i=0$ で $H_0$ が $C_i$ の一般点で正規と仮定する。
+他の $C_j$ は $C_i$ と交わらず、$S$ 外の $H_0$ は滑らかである。
+$\Gamma\setminus\bigcup C_j$ でも $H_0$ は滑らかなので
+超曲面の正規性判定により $C_i$ の近傍は正規である。
+従って $c$ はそこで単元に延びる。
+$a$ が $C_i$ の一般点で正則なら $b=-1/c$ も正則であり、
+$G$ への逆写像がこの点に延びるが、$f=0$ の像は $\Gamma$ に限られるから矛盾する。
+一方、$\mathrm da\wedge\mathrm dc/c$ は $H_0$ の滑らかな部分で正則である。
+実際、$\mathrm dd$ で体積形式を割ると $d=0$ でも
+$\mathrm dX\wedge\mathrm dY\wedge\mathrm dZ/D$ の留数の定数倍となる。
+従って $a$ の極の最高項を微分して比較すれば $c|_{C_i}$ は定数である。
+
+$q=L$ では既に $k_1=\pm1$ だから $q=2L$ とする。
+$A_i=0$ の上では $A_j=(\alpha_i-\alpha_j)p$ なので、スキームとしても
+\[
+                  c_0\equiv\mathrm{const}\cdot p^{\pm1}\pmod{A_i}.
+\]
+ところが $c$ が $C_i$ で定数であるため左辺は定数である。
+ここで $\Gamma,C_i$ の $H_0$ 内での共通部分はともに $S$ 内にあるから
+$S$ 内での交叉スキームと同じである。
+従って $p$ はこの環で定数かつ可逆である。
+$u=Q(p)+\alpha_i-1/p$ も定数となり、$\deg A_i>1$ に反する。
+
+残る $k_i=0$ は全て $H_0$ が $C_i$ に沿って非正規な場合である。
+このとき $\mathrm dD$ は $C_i$ 全体で消え、
+$\Gamma\cap C_i$ で $B=0$ である。
+$A,B$ の相異なる共通根の数を $t$ とする。
+各根の上で $E$ の $e$ 直線が $G_{d=0}=\operatorname{Spec}\C[c^{\pm1},a]$ に含まれる。
+$\A^1$ 上の単元は定数であり、直線は閉じているから
+各々が $c$ の一つのファイバー全体で、$t$ 個の値は相異なる。
+
+$A_i$ の共通の次数を $M$ とする。
+$c_0:\mathbb P^1\to\mathbb P^1$ の次数 $n$ は
+$\sum k_i=\pm1$ により $n\ge M$ で、無限遠は零点か極である。
+上の $t$ 個の値を取る点は全て $A=0$ にある。
+実際 $A\ne0$ の点は $E$ でこれらの直線とは交わらない。
+従ってそれらは $k_i=0$ となる $A_i$ の根に限られ、個数は高々 $t$ である。
+$t>0$ なら各値の逆像はちょうど一点で完全分岐し、
+$k_i=0$ の $A_i$ の根は全てこの逆像に現れる。
+そのような根が重根なら $A_i'=0$ から $p'\ne0$ であり、上の合同式から
+$c_0'\ne0$ となって完全分岐に反する。従って全て単根で $t\ge M$ となる。
+一方、$0,\infty$ と上記の $t$ 個の値の逆像は
+$A$ の根と無限遠に限られるから、Riemann--Hurwitz の公式より
+\[
+                  tn+2\le hM+1,\qquad t\le h-1.
+\]
+$h\le L\le M$ なので矛盾である。従って $t=0$ で、全ての $k_i$ は非零となる。
+\end{proof}
+
+\begin{corollary}\label{cor:line-section-single}
+$h=1$ とし、$C=C_1$ と書く。このとき $H_0\simeq\A^2$ である。
+$c$ と $c^{-1}$ の一方の定数倍を $x$ として
+\[
+       C=(x=0),\qquad x|_\Gamma=A_1(u),\qquad
+       a=P_0(x^{-1})+xy,\qquad H_0=\operatorname{Spec}\C[x,y]
+\]
+と取れる。特に $q=L$ では
+\[
+        D=\delta Y^L(p(Z/Y)-Y)+f(\beta+K),
+        \qquad \beta\in\C^*,\quad K\in(Y,Z)\C[X,Y,Z].
+\]
+\end{corollary}
+\begin{proof}
+$H_0$ が $C$ に沿って非正規なら $\Gamma\cap C$ で $B=0$ となって
+定理\ref{th:line-section-residues}に反する。
+従って $H_0$ は正規であり、$k_1=\pm1$ から $x$ を上のように選ぶと
+$\operatorname{div}(x)=C$ である。正規性から $x$ は正則で、
+$(x)$ は $C$ の素イデアルである。滑らかな曲線 $C$ が Cartier 因子なので
+$H_0$ はその上で滑らかである。
+$q=L$ なら $D-\delta Y^L(p(Z/Y)-Y)$ は $f$ で割れる。
+商の $C$ への制限は、$L\ge2$ と $H_0$ の滑らかさから零点を持たないので
+非零定数 $\beta$ である。
+
+$C$ の一般点で $x$ を法方向の座標に取り、$a$ の Laurent 展開を考える。
+$\mathrm da\wedge\mathrm dx/x$ が零点のない正則形式であるため、
+非正次数の係数は全て定数である。その部分を $P_0(x^{-1})$ と書くと
+$y=(a-P_0(x^{-1}))/x$ は正規性から $H_0$ 全体で正則である。
+$\mathrm dx\wedge\mathrm dy$ に零点がなく、$C\simeq\A^1$ 上で $y$ の微分は消えないので
+$y|_C$ は一次の座標である。
+従って $(x,y)$ は $x\ne0$ での同型と $C$ 上での同型を与え、
+全体で一対一かつ全射なエタール射だから同型である。
+\end{proof}

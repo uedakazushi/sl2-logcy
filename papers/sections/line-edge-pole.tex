@@ -1,0 +1,316 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{切断の係数に共通な分母の排除}
+\label{subsec:line-edge-pole}
+
+定理\ref{th:line-edge-length}の記号を用いる。切断方程式は
+$P$ のうち $c^m d^{-e}$ で $e\le K(m+1)$ の項しか見ない。
+この範囲の係数が一つの有理式から来るときには、範囲外の項を
+残したまま矛盾を導ける。
+
+\begin{theorem}\label{th:line-edge-pole}
+定理\ref{th:line-edge-length}の仮定の下で $K\ge1$ とする。
+行を $m\ge1,\ 1\le e\le Km$、列を $0\le h\le K$ とする行列
+\[
+                 ([c^m d^{-e-h}]P)_{(m,e),h}
+\]
+は列階数 $K+1$ を持つ。零行は除いてよい。すなわち $0\ne Q\in\C[d]$ で
+$\deg Q\le K$ かつ $D=[QP]_{d\ge0}$ に対して
+\begin{equation}\label{eq:line-edge-pole}
+ [c^m](QP-D)\in d^{-Km-1}\C[d^{-1}]
+                     \qquad(m\ge0)
+\end{equation}
+を満たすものは存在しない。$Q$ の重根および零の根を許す。
+同値な言い方をすると、定理\ref{th:line-edge-period}の $\Psi$ に対して
+$\sum_{i=0}^K u_i\partial_{H_i}\Psi\in\C[H_K]$ となる
+非零の定数ベクトル $(u_0,\ldots,u_K)$ は存在しない。
+\end{theorem}
+
+\begin{proof}
+まず $Q=\sum_{i=0}^K u_i d^{K-i}$ とすると方向微分は
+$[d^0]Q(d)P(C(d),d^{-1})$ である。
+次数 $m$ の単項式 $H_{i_1}\cdots H_{i_m}$ の係数は、
+$e=\sum_a(K-i_a)$ として $[c^m d^{-e}]QP$ に正の多項係数を掛けたものになる。
+$1\le e\le Km$ がちょうど $H_K^m$ 以外に対応するので、同値性が従う。
+
+式\eqref{eq:line-edge-pole}を満たす $Q$ があると仮定し、そのような $Q$ のうち次数最小のものをモニックに取る。
+$J=\deg Q,\ L=L_p,\ \rho=v/q,\ R=K+\rho,\ \varepsilon=\rho-1/q$ と置く。
+$q=2L,\ L\ge3$ であり、$\rho=1/L$ または $1-1/q$ である。
+
+\smallskip\noindent\textbf{分母の各根での長さ。}
+$Q$ の根 $\alpha$ の重複度を $n_\alpha$ とし、零が根でないときには $n_0=0$ と書く。
+どの根でも $r_\alpha=\deg_c D(c,\alpha)\ge1$ である。実際、
+$D(c,\alpha)$ が定数なら、$Q/(d-\alpha)$ と $(D-D(c,\alpha))/(d-\alpha)$
+に対しても式\eqref{eq:line-edge-pole}が成り立つ。$m\ge1$ では
+$(d-\alpha)^{-1}$ によって無限遠の位数が一つ上がるからである。
+長さによる評価が必要なのは $J=K$ だけなので、この段落ではこの等号を仮定する。
+切断環で $H_K=\gamma$ は非零定数だから、
+$C(d)=\sum_{i=0}^K H_i d^{K-i}$ に $C(0)=\gamma$ を課しても環は変わらない。
+式\eqref{eq:line-edge-pole}により $P(C(d),d^{-1})$ と $D(C(d),d)/Q(d)$ は
+$d^{-K}$ の項まで一致する。後者を多項式部分と真分数に分けると、
+$d^{-1},\ldots,d^{-K}$ の係数が全て零であることは余りの消滅と同値である。
+実際、$J\le K$ で、最初の $J$ 係数と余りの係数は可逆な三角行列で移り合う。
+従って切断環の残りの式は任意の係数環上で
+\[
+ \begin{aligned}
+ D(C(d),d)&\equiv0\pmod{(d-\alpha)^{n_\alpha}}
+                         &&(\alpha\ne0),\\
+ D(C(d),d)&\equiv-Q(d)/\gamma\pmod{d^{n_0+1}}
+ \end{aligned}
+\]
+に等しい。第二の式は商の定数項の条件を含む。
+
+中国剰余定理より、次数 $K$ 以下の $C$ は上記の点での
+$K+1$ 個の Taylor 係数で表せる。各点の式は
+互いに異なる変数だけを用い、各点の環は非零有限長である。
+$\alpha\ne0$ での環の長さ $L_\alpha$ は $r_\alpha$ 以下である。
+実際、$n_\alpha=1$ なら一変数の方程式である。
+$n_\alpha>1$ なら、解が存在する定数項で $D_c(c,\alpha)=0$ だと
+最後の Taylor 係数が自由になってしまう。従って定数項は単根であり、
+以後の係数は順に可逆な一次式で決まる。零では定数項を既に固定したので長さは一である。
+特に $n_0>0$ なら $D_c(\gamma,0)\ne0$ である。以上から
+\begin{equation}\label{eq:line-edge-pole-sum}
+ \prod_{\alpha\ne0} L_\alpha=L,\qquad
+ \sum_{\alpha\ne0}\frac{n_\alpha}{r_\alpha}
+            \le K-n_0-1+\frac1L .
+\end{equation}
+後者には $1-1/(ab)\le(1-1/a)+(1-1/b)$ を $a,b\ge1$ に対して使った。
+$J<K$ なら単に $\sum_{\alpha\ne0} n_\alpha/r_\alpha\le J-n_0$ を使う。
+
+\smallskip\noindent\textbf{補正後の最高部。}
+$M=Q(d)b-D(c,d)$ とし、$B=b-P(c,d^{-1})$ と書く。
+式\eqref{eq:line-edge-pole}より $QP-D$ に現れる $c^i d^{-e}$ は
+$e\ge Ki+1$ を満たす。系\ref{cor:line-field-rank}で一次式の係数を
+$(Q,0)$ とすると、このうち正の直線次数を持つ項がある。
+$b_0=K-J$ と置けば
+$QB$ の直線次数は $-q(b_0+\varepsilon)$ なので $N=\nu(M)/q>0$ と書ける。
+$QP-D$ のうち $Ri-e=N$ の部分を $d=1,\ c=x$ として $\phi(x)$ と書き、
+$m=\deg\phi$ とすると
+\[
+                    m\rho\ge N+1,\qquad m\ge2 .
+\]
+$\rho=1/L$ なら $N$ は $1/L$ の正の整数倍である。
+
+非定数 $H\in\C[f,Y]$（例えば $H=f$）を
+\[
+ H=\sum_{i,k\ge0} H_{ik}(d)c^i M^k,\qquad H_{ik}\in\C(d)
+\]
+と書く。係数の有限の極は零と $Q$ の根に限られる。
+$I$ を最大の $i$、$k_0$ を $H_{I k_0}\ne0$ となる最大の $k_0$ とする。
+$\deg_\infty$ を有理函数の分子と分母の次数の差とし、
+\[
+           E=\max_{H_{ik}\ne0}\big(Ri+Nk+\deg_\infty H_{ik}\big)
+\]
+と置く。次に
+\begin{equation}\label{eq:line-edge-pole-bounds}
+ E\ge (R-n_0-\sum_{\alpha\ne0} n_\alpha/r_\alpha) I
+                +Nk_0-\min\{I,(I+k_0)/2\}
+\end{equation}
+を示す。
+
+\smallskip\noindent\textbf{零以外の極。}
+$\alpha\ne0$ を $Q$ の根とし、全係数のこの点での最大極位数を $s>0$ とする。
+$(d-\alpha)^s H$ を $c,M$ の多項式として $d=\alpha$ に制限すると、
+非零であり $(M+D(c,\alpha))^{\lceil s/n_\alpha\rceil}$ で割れる。
+実際、$M+D(c,d)$ の冪で展開して $M+D(c,d)=Qb$ を代入すると、
+$d$ が可逆なこの点の近くで $H$ は $c,b$ の正則な多項式である。
+よって $n_\alpha h<s$ なる冪 $h$ の係数は制限で消える。
+$c$ 次数を比べて $s\le n_\alpha I/r_\alpha$ を得る。
+
+\smallskip\noindent\textbf{零の極。}
+$H_{I k_0}$ の零での極位数は
+\begin{equation}\label{eq:line-edge-pole-zero}
+                    n_0 I+\min\{I,(I+k_0)/2\}
+\end{equation}
+以下である。まず $D(c,0)$ が非定数なら $r_0=\deg_c D(c,0)$ とする。
+$c$ を可逆にし、行列の左上成分を $a_{\mathrm{mat}}$ と書いて
+\[
+               M+D(c,d)+Q(d)/c=dQ(d)a_{\mathrm{mat}}/c
+\]
+を用いれば、先ほどと同じく、全係数の最大極位数が $s>0$ のとき
+$d^s H$ の制限は $\C[c^{\pm1},M]$ で
+$(M+D(c,0)+Q(0)/c)^{\lceil s/(n_0+1)\rceil}$ で割れる。
+$n_0=0$ なら $c$ を掛けて分母を払った因子は $c$ と互いに素なので、
+多項式環で $(c M+cD(c,0)+Q(0))^s$ が割り切る。
+$n_0>0$ なら分母はなく、因子は $M$ についてモニックなのでやはり多項式環で割れる。
+従って $n_0>0$ なら $s\le(n_0+1)I/r_0$ であり、
+$r_0\ge2$ では式\eqref{eq:line-edge-pole-zero}が従う。
+$n_0=0,\ r_0\ge1$ では $s\le I/(r_0+1)$ である。
+従ってこの場合にも式\eqref{eq:line-edge-pole-zero}が成り立つ。
+
+残るのは $n_0=0$ で $D(c,0)$ が定数の場合と、
+$n_0>0,\ r_0=1$ の場合である。前者では $M'=M+D(c,0)$ とすると、
+零の近くで $b$ は $M'$ の単元倍と $d$ の倍数の和である。
+従って $H$ はそこで $c,M',(c M'+Q(0))/d$ の多項式である。
+$d^{-s}$ の係数は $(c M'+Q(0))^s$ で割れるので、
+$c$ 次数 $I$ の係数は $M'^s$ で割れる。よって $H_{I k_0}$ に
+極位数 $s>0$ があれば $s\le\min(I,k_0)$ を得る。
+
+$n_0>0,\ r_0=1$ の場合、先の $s\le(n_0+1)I$ に加えて
+$H_{I k_0}$ の極位数が $n_0 I+(I+k_0)/2$ 以下であることを示す。
+今度は $M'=M+D(0,d)$ とし $c=d^{1/2} x,\ M'=d^{1/2} y$ と置く。
+$d=0$ で、ある $\beta\ne0$ と単元 $Q_0=d^{-n_0}Q$ により
+\[
+ b=d^{1/2-n_0}z,\qquad z=Q_0^{-1}(y+\beta x+O(d^{1/2}))
+\]
+である。$H$ の代入後の $d$ の極位数を $T$ とすると
+$T\le n_0 I$ となることを示す。$T\le0$ なら自明なので $T>0$ とする。
+まず $x,z$ を独立な変数とし、$d^{-T}$ の係数を $G(x,z)$ と書く。
+$z=(y+\beta x)/Q_0(0)$ への代入は可逆なので、代入後の $G$ の $x$ 次数は $I$ 以下である。
+
+$n_0\ge2$ なら $a_{\mathrm{mat}}=d^{-1}+d^{-n_0}xz$ の最高部は後者である。
+$a_{\mathrm{mat}}d$ を消した標準単項式の最高部は相異なる。
+実際、$d^{-t}x^p z^h$ が最高部に現れるとき、元の単項式での
+$d$ の指数と $a_{\mathrm{mat}}$ の指数の差は $(n_0-1/2)h-p/2-t$ であり、
+両者の少なくとも一方が零なので元の単項式は復元できる。
+また $t\le n_0 h$ だから $G$ は $T>0$ の場合 $z^{\lceil T/n_0\rceil}$ で割れ、
+代入後の $x$ 次数から結論を得る。
+
+$n_0=1$ なら $a_{\mathrm{mat}}=d^{-1}(1+xz)$ である。
+$G$ の $x^p z^h$ のうち、$p-h=u$ が同じ項の和は
+$(1+xz)^{\max(0,T+u/2)}$ で割れる。実際、
+$a_{\mathrm{mat}}$ の指数から $d$ の指数を引いたものが $T+u/2$ である。
+従って $G$ の全次数最高部の各項は $\min(p,h)\ge T+(p-h)/2$ を満たす。
+これより $p+h\ge2T,\ h\ge T/2+(p+h)/4\ge T$ なので、
+この斉次部分に同じ議論を適用できる。
+
+$I,k_0$ の選び方から $M$ を $M'$ に替えても注目した係数は変わらない。
+ゆえに極位数は $T+(I+k_0)/2\le n_0 I+(I+k_0)/2$ 以下であり、
+先の $(n_0+1)I$ との小さい方を取ればよい。
+これで零の極の評価を終える。非零有理函数の $\deg_\infty$ は
+有限の極位数の和の負以上なので、式\eqref{eq:line-edge-pole-bounds}を得る。
+
+\smallskip\noindent\textbf{グラフの重複度。}
+式\eqref{eq:line-edge-pole-bounds}と各根での長さから
+\[
+ E\ge A I,\qquad
+ A=\begin{cases}
+  \rho-1/L+\min(N,1/2)&(J=K),\\
+  b_0-1+\rho+\min(N,1/2)&(J<K)
+ \end{cases}
+\]
+である。実際、$k_0$ が $0,I$ の場合の右辺を比べればよい。
+$A>0$ である。$I=0$ なら $k_0>0$ であり $E\ge Nk_0>0$ である。
+両方が零なら $H$ は $d$ だけの有理函数であり、正則性より多項式となるが、
+非定数かつ直線次数零に反する。
+
+$c=d^R x,\ M=d^N y$ として $d=\infty$ での $H$ の最高係数を $G_1(x,y)$ とし、
+$y-\phi(x)$ の重複度を $s$ とする。$B=d^{-K-\varepsilon}V$ の代入後に
+\[
+           y=\phi(x)+\text{低次項}
+               +d^{-N-b_0-\varepsilon}(1+O(d^{-1}))V
+\]
+となる。低次項は $V$ を含まない。従って $V^s$ の係数の最高次数は
+ちょうど $E-s(N+b_0+\varepsilon)$ である。実際、$G_1$ の $y$ に関する
+$s$ 階微分は $y=\phi(x)$ で消えず、他の項から同じ次数は現れない。
+$d_*,c_*,B_*$ の独立性と $\nu(H)=0$ により、この次数は非正である。
+他方 $I\ge\deg_x G_1\ge ms$ なので
+\[
+       s>0,\qquad Ams\le E\le s(N+b_0+\varepsilon).
+\]
+
+最後に $Am>N+b_0+\varepsilon$ を示す。
+$J=K$ なら $N\ge1/L$ のとき $A\ge\rho$ なので $m\rho\ge N+1$ から従う。
+$N<1/L$ なら $\rho=1-1/q,\ N=1/q$ で、
+$A=1-2/q\ge2/3$ より $Am\ge4/3>N+\varepsilon$ である。
+$J<K$ なら $m\min(N,1/2)>\varepsilon$ を示せば十分である。
+$N\ge1/2$ または $\rho=1/L$ なら明らかである。残りの場合は
+$u=qN$ が $1\le u<q/2$ の整数であり、$m\equiv-u\bmod q$ なので
+$mN\ge u(q-u)/q\ge1-1/q>\varepsilon$ となる。
+これで矛盾を得た。
+\end{proof}
+
+\begin{corollary}\label{cor:line-edge-kone}
+定理\ref{th:line-edge-length}の仮定の下で $K=1$ は起こらない。
+\end{corollary}
+\begin{proof}
+定理\ref{th:line-edge-period}により
+$\Phi=T(x+a y)-y/\gamma,\ a\ne0$ である。
+定理\ref{th:line-edge-potential}の前の二項係数による表示から、
+各 $m\ge1$ について $0\le e\le m+1$ の範囲で
+$[c^m d^{-e}]P=\beta_m a^{m+1-e}$ となる。
+従って $Q=d-1/a$ が式\eqref{eq:line-edge-pole}を満たす。
+これは定理\ref{th:line-edge-pole}に反する。
+\end{proof}
+
+\subsection{切断方程式の二つのヤコビ行列}
+\label{subsec:line-edge-hessian}
+
+\begin{theorem}\label{th:line-edge-hessian}
+定理\ref{th:line-edge-pole}の仮定の下で、
+$\Psi$ の Hessian と $H_K$ を変数から外した Hessian は
+ともに行列式が恒等的には消えない。
+従って二つの写像
+\[
+ (H_0,\ldots,H_K)\longmapsto
+ (F_K,\ldots,F_1,F_0),\qquad (H_0,\ldots,H_K)\longmapsto
+ (F_K,\ldots,F_1,H_K)
+\]
+はともに優勢かつ生成有限である。これは切断を与える特定の
+ファイバーでのエタール性を主張するものではない。
+\end{theorem}
+
+\begin{proof}
+$V_j$ を二変数の次数 $j$ の斉次式の空間とする。
+$C=\sum_{i=0}^K H_i T^{K-i}Z^i$ を $V_K$ の一般元とし、係数体を
+$F=\C(H_0,\ldots,H_K)$ と置く。この証明の $T,Z$ は形式変数である。
+$\Psi$ の二階と三階の微分を定数方向に取ると、その値は方向の積に
+線形に依存する。実際、$Z=1,\ T=d$ として
+$[d^0]\mathcal P(C(d),d^{-1})$ を微分すればよい。
+$n=K,K-1$ に対してそれぞれ $U=1,T$ とし、
+\[
+                 B(P,Q)=\Psi''(C)[UP,UQ],\qquad P,Q\in V_n
+\]
+を考える。これらが問題の二つの行列である。
+どちらについても、零でない定数方向 $P$ が恒等的に核に入ることはない。
+実際、このとき $UP$ 方向の微分は $H_0,\ldots,H_{K-1}$ によらず、
+定理\ref{th:line-edge-pole}と矛盾する。
+
+\smallskip\noindent\textbf{核を決める多項式。}
+$F$ 上での階数が $1\le r\le n$ であると仮定する。
+二つの独立な一次式を新しい基底として取り、非斉次化して
+$V_j$ を次数 $j$ 以下の $t$ の多項式で表す。基底は
+$1,t,\ldots,t^{r-1}$ が $V_n$ の $B$ の核による商の基底となるように選べる。
+実際、$(Z+sT)^n$ の商での $r$ 成分は $F$ 上一次独立な $s$ の多項式である。
+次数を異ならせるように行変換すれば、Wronskian の最高係数は
+非零の Vandermonde 行列式の定数倍となる。
+従ってある $s\in\C$ で $0$ 階から $r-1$ 階までの微分が商の基底を与える。
+$Z+sT,T$ を用いればよい。$U$ は固定し、$V_j$ での $t^\ell$ は
+$T^\ell(Z+sT)^{j-\ell}$ と読む。$C$ の新しい座標を
+$C(t)=\sum_{\ell=0}^K x_\ell t^\ell$ とする。
+
+従って唯一のモニック $r$ 次式 $A(t)\in F[t]$ が核に入り、
+核は $A,tA,\ldots,t^{n-r}A$ の張る空間である。
+実際、$t^j A$ が核にあって次数が $n$ 未満なら、
+$B(t^{j+1} A,t^i)=B(t^j A,t^{i+1})=0$ を $0\le i<r$ に使えばよい。
+
+\smallskip\noindent\textbf{動く根の次数。}
+$D_\ell=\partial/\partial x_\ell$ とする。$B(A,t^i)=0$ を $D_\ell$ で、
+$B(A,t^{i+1})=0$ を $D_{\ell-1}$ で微分すると、
+三階微分の項は方向の積が同じなので打ち消し合う。
+従って $1\le\ell\le K,\ 0\le i<r$ に対して
+\[
+       B(D_\ell A-t D_{\ell-1} A,t^i)=0,\qquad
+                D_\ell A\equiv t^\ell D_0 A\pmod A .
+\]
+代数閉包での $A$ の各根 $\alpha$ に対し
+$D_\ell\alpha=\alpha^\ell D_0\alpha$ を得る。
+重複度が $m$ なら、合同式を $(t-\alpha)^{m-1}$ で割ってから
+$t=\alpha$ を代入する。微分は標数零の代数拡大に一意に延びる。
+
+$\alpha$ が非定数なら、
+$\mathrm d\alpha=(D_0\alpha)\sum_\ell\alpha^\ell\mathrm dx_\ell$ より
+$\mathrm d\alpha\wedge\mathrm d(C(\alpha))=0$ となる。
+標数零なので二元は $\C$ 上代数従属であり、既約多項式 $P(t,z)$ で
+$P(\alpha,C(\alpha))=0,\ \deg_z P\ge1$ となるものを取れる。
+$P(t,C(t))$ は $\C[x_0,\ldots,x_K,t]$ で既約である。
+実際、$x_0$ を $x_0+\sum_{\ell>0}x_\ell t^\ell$ に移す自己同型を使えばよい。
+その $t$ 次数は $P$ に現れる $t^i z^j$ の $i+Kj$ の最大値で、
+最高係数では異なる $j$ に異なる $x_K$ の冪が現れる。
+従って次数は $K$ 以上であり、Gauss の補題から $F[t]$ でも既約である。
+これは $A$ を割るので $r=n=K$ に限られ、
+$P(t,z)$ は定数倍を除いて $z+C_0(t)$、$\deg C_0\le K$ となる。
+すると $C+C_0$ が全 Hessian の核に入る。
+各一階微分は $-C_0$ を原点とした Euler 導分で消える多項式だから定数で、
+$r>0$ に反する。従って全ての根が定数であるが、今度は
+$A$ が恒等的に核に入る定数方向になる。これでどちらの場合にも矛盾した。
+\end{proof}

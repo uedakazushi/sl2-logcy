@@ -679,6 +679,36 @@ def edge_tests():
     print('edge: central resultant, 498 cutoffs, 6 small widths, 15 signs')
 
 
+def edge_pole_tests():
+    # Truncation detects a geometric progression, including its last step.
+    import sympy as sp
+    d, c, x, y, alpha = sp.symbols("d c x y alpha")
+    for m in range(1, 10):
+        P = sum(c**m*(alpha/d)**e for e in range(m+2))
+        assert sp.expand((d-alpha)*P-d*c**m+c**m*alpha**(m+2)/d**(m+1)) == 0
+        potential = sum(sp.binomial(m+1,e)*x**e*y**(m+1-e)*alpha**e
+                        for e in range(m+2))/(m+1)
+        assert sp.expand(potential-(y+alpha*x)**(m+1)/(m+1)) == 0
+    # q*W/I versus q times the maximum loss per c-degree.
+    count = 0
+    for L in range(3, 32):
+        q = 2*L
+        for v in (2, q-1):
+            for m in range(2, 4*q+1):
+                for Nq in range(m*v-q, 0, -q):
+                    for gap in range(5):
+                        A = (v-2 if not gap else v+q*(gap-1)) + min(Nq,L)
+                        assert m*A > Nq+q*gap+v-1
+                        count += 1
+    # c=d^(1/2)x,b=d^(-1/2)z. On a fixed p-h ray only the
+    # highest total degree needs the bound, because ad=1+bc.
+    for p,h in product(range(25),repeat=2):
+        for t in range(1,51):
+            if 2*min(p,h) >= t+p-h:
+                assert p+h >= t and 2*h >= t
+    print("edge poles: 9 truncations, half-weight rays, strict bounds",count)
+
+
 def repeated_edge_tests():
     import sympy as sp
     u, v, w = sp.symbols('u v w')
@@ -733,4 +763,5 @@ if __name__ == "__main__":
     section_face_tests()
     section_potential_tests()
     section_period_tests()
+    edge_pole_tests()
     repeated_edge_tests()
