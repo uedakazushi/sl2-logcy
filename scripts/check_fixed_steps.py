@@ -296,13 +296,15 @@ def contact_tests():
                     assert 4*S < 2*A
                     if 2*A < m*S < V:
                         assert 1 <= (e-2*K+1)*q-m*v <= v-2
-                        assert m > 5
+                        assert m > 6
                     cases += 1
             s, t = q-v, N*q+v-1
             if (K,v) != (1,2):
                 assert F(q*N,s) > 5
                 if N*q//s == 5:
                     assert K == 2 and v == 2 and q > 12
+                if N*q//s == 6 and not (K == 2 and v == 2 and q >= 8):
+                    assert (K,q,v) == (1,6,3)
                 pure = 2*(1-rho)*(N+rho)/((K+1)*N)
                 assert (N+1)*pure < N-rho and pure < 1
             if F(1,2) <= F(v-1,q):
@@ -319,6 +321,38 @@ def contact_tests():
     print("contact bounds:", cases, "first faces,", wall, "genus bounds")
 
 
+def width_tests():
+    import sympy as sp
+    d, c, z, k, P, R, sigma, beta, h, lam = sp.symbols(
+        "d c z k P R sigma beta h lam")
+    a = (1+c*z+k*c**2)/d
+    W = a-P*z-sigma*c-R
+    x = c-d*P
+    y = z+k*(c+d*P)-sigma*d-beta
+    R0 = 1+k*(d*P)**2-(sigma*d+beta)*d*P-d*R
+    assert sp.expand(d*W-beta*c-x*y-R0) == 0
+    for K, end in ((1,6), (2,5), (2,6)):
+        zz = sum(lam**(i-1)/k**(i-2)*h**i*d**(K+1-i)
+                 for i in range(2,end+1))
+        ww = sp.expand(a.subs({c:d**K*h, z:zz})-k/lam*d**K*zz)
+        assert sp.expand(ww-1/d-lam**(end-1)*h**(end+1)
+                         *d**(2*K-end)/k**(end-2)) == 0
+    count = 0
+    for N in range(1,65):
+        for excess in range(3*N//7+1):
+            # p = excess/3 and 3*nprime = 3*N+offset
+            for offset in range(excess+1):
+                for j in range(excess//3+1):
+                    room = 3*N+offset-3*j
+                    # 4*b <= 3*(nprime-j)+p
+                    b = (3*room+excess)//12
+                    left = 3*N+offset-2*j-room//3-b-N
+                    assert 12*left >= 3*N-2*excess
+                    assert 24*left > 3*N+excess
+                    count += 1
+    print("Laurent width:", count, "bounds and 4 identities")
+
+
 if __name__ == "__main__":
     diagonal()
     third()
@@ -328,3 +362,4 @@ if __name__ == "__main__":
     norms_and_groups()
     terminal_tests()
     contact_tests()
+    width_tests()

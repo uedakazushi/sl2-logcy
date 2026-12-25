@@ -73,11 +73,14 @@ $P_0$ の項 $h^i d^{-e}$ について
 となる。ここで $h=c/d^K$ であり、$B$ を含まない項の係数を表す。
 \end{enumerate}
 特に $K=1,\ v=2$ は補正次数によらず排除される。
-全ての場合に $r=\deg_c P\ge5$ である。
-$r=5$ なら $B_p$ の模型で $K=2,\ v=2,\ q=2L_p>12$ に限られる。
+従って $r=\deg_c P\ge5$ である。
+$r=5$ なら $B_p$ の模型で $K=2,\ v=2,\ q=2L_p>12$ が必要となる。
+
+さらに $K=2,\ v=2,\ q\ge8$ は補正次数によらず起こらない。
+従って両模型で $r\ge6$ であり、$r=6$ なら三次模型で $(K,q,v)=(1,6,3)$ である。
 \end{theorem}
 
-\begin{proof}
+\begin{proof}[定理\ref{th:line-field-contact}の前半の証明]
 \smallskip\noindent\textbf{指標による制限。}
 定理\ref{th:line-field-collision}と $iv-eq<2v$ から $\alpha$ の範囲を得る。
 $\rho=v/q$ と書く。
@@ -383,3 +386,227 @@ $\kappa x/(1-\lambda x/\kappa)$ と次数 $\lfloor N/(1-\rho)\rfloor$ まで一�
 $0<q-5v$ に反する。$\alpha=1$ なら $N/(1-\rho)<6$ より $K=2,\ \rho<1/6$、
 指標の制限から $v=2,\ q=2L_p>12$ である。
 \end{proof}
+
+\subsection{零での整除性と無限遠での指数の幅}
+\label{subsec:line-field-width}
+
+\begin{proof}[定理\ref{th:line-field-contact}の後半の証明]
+$K=2,\ v=2,\ q\ge8$ と仮定する。指標の制限から $B_p$ で $q=2L_p$ である。
+第一の不等式から $\alpha<1$ は不可能である。そこで $z=b-\kappa c$、
+$h=c/d^2,\ T=d^2B$ と置く。$d,h,T$ の初項は独立で、直線次数は $q,2,-1$ である。
+特に底の非定数函数 $H\in\C[f,Y]$ をこれらの Laurent 多項式で書けば
+各項の直線次数は非正である。
+
+\smallskip\noindent\textbf{上位の係数の消去。}
+$z$ を固定して $h$ を平行移動し、$d$ の係数の一次項を除く。
+前半の $\alpha=1$ と係数の公式により
+\[
+ z=d(\lambda h^2+\eta)+\sum_{i\ge0}d^{-i}Z_i'(h)+d^{-2}T
+\]
+である。和は有限で、$\deg Z_i'\le i+3$ であり、
+$i+3\le\lfloor5q/(q-2)\rfloor$ なら $h^{i+3}$ の係数は
+$\lambda^{i+2}/\kappa^{i+1}$ である。これらの最高係数は平行移動で変わらない。
+$a=\kappa d^3 h^2+dhz+d^{-1}$ だから、
+二次多項式 $P_2(d)$、次数三以下の $R(d)$、定数 $\sigma$ を選んで
+\[
+ \begin{split}
+  W&=a-P_2(d)z-\sigma c-R(d)\\
+   &=d(\gamma h^3+\beta h)+L(h)-(\kappa/\lambda)T
+                          +\text{$d$ の負冪の項}
+ \end{split}
+\]
+とできる。実際 $P_2$ の最高係数を $\kappa/\lambda$ とすると
+$d^3h^2,d^2h^3,dh^4$ が消える。$d^2h^2,d^2h$ は $P_2$ の一次の係数と
+$\sigma$ で、$dh^2$ は $P_2$ の定数項で、$h$ に依存しない $d$ の非負冪は $R$ で除く。
+$L(0)=0$ とする。
+
+\smallskip\noindent\textbf{二次関係の基底による評価。}
+$\gamma\ne0$ なら $m=1,\ U(h)=\gamma h^3+\beta h$ とする。
+$\gamma=\beta=0$ かつ $L\ne0$ なら $m=0,\ U(h)=L(h)$ とする。
+どちらの場合も補助次数を $d,h,T$ に順に $1,0,m$ と与える。
+$T'=T/d^m$ を使うと、$W$ の最高部は $d^m(U(h)-\kappa T'/\lambda)$ である。
+行列式から $c$ に関する二次関係があり、
+$H$ は $d^b c^\delta z^i W^j$、$b,i,j\ge0,\ \delta=0,1$ の一次結合である。
+重み $M=b+2\delta+i+mj$ の最大の部分は
+\[
+             d^M F(h,U(h)-\kappa T'/\lambda),\qquad
+             F(h,V)=\sum f_{\delta i j}\,h^\delta(\lambda h^2+\eta)^i V^j .
+\]
+$h$ の指数の偶奇と各 $i$ での次数によりこれは非零である。
+$k$ を $F$ における $V-U(h)$ の重複度とすれば、$T'^k$ の係数から
+\[
+         qM\le(mq+1)k,\qquad
+         k\deg U\le\deg_h F\le2M
+\]
+となる。$m=1$ では $\deg U=3$、$m=0$ では $\deg U\ge1$ だから
+いずれも $M=k=0$。前者では $H$ は定数、後者でも $H$ は $W$ のみの多項式で、
+$\nu(W)>0$ より矛盾する。
+
+$\gamma=\beta=0,\ L=0$ のとき、$W$ の $d^{-i}$ の係数で $T$ を含まない部分は
+$i\ge1$ で $h$ について $i+5$ 次以下だから直線次数への寄与は $10-(q-2)i$ 以下である。
+$q=8,\ i=1$ のときは六次まで係数の公式が使え、$h^6$ の項も消える。
+$T$ を含む項は $-(\kappa/\lambda)T$ またはそれより直線次数が低い。
+従って $\nu(W)\le2<L_p$ で、定理\ref{th:line-semigroup}と
+第\ref{subsec:four-inverse}小節冒頭の除算から $W$ は修正前の環に入る。
+ところが $c,d$ を固定する行の加法群の導分を施せば $c-dP_2(d)$、
+もう一度施せば零となり、定理\ref{th:unipotent-linear}に反する。
+
+\smallskip\noindent\textbf{一次項が残る場合の二つの表示。}
+従って $\gamma=0,\ \beta\ne0$ である。次の変数を使う。
+\[
+ \begin{gathered}
+   V=W-\beta c/d,\qquad C=dV,\qquad A=dP_2(d),\\
+   x=c-A,\qquad y=z+\kappa(c+A)-\sigma d-\beta,\\
+   C=xy+R_0(d),\qquad
+   R_0(d)=1+\kappa A^2-(\sigma d+\beta)A-dR(d).
+ \end{gathered}
+\]
+$R_0$ は次数六、定数項一である。$d,x,y$ は $d$ を可逆にした環の座標であり、
+もとの座標環は $d,x,y,W$ で生成される。$g=1+x(y+\beta)$ とすると
+$\C[d,x,y]$ で $(d,dW)=(d,C+\beta c)=(d,g)$ である。
+$F=d^N H\in\C[d,x,y]$ となる最小の非負整数を $N$ とする。すると
+\begin{equation}\label{eq:line-field-width-div}
+     g^{\max(N-s,0)}\mid [d^s]F,\qquad
+     N>0\ \Longrightarrow\ [d^0]F\ne0 .
+\end{equation}
+実際、$n$ が十分大きければ $d^n H\in(d,g)^n$ である。
+$d$ の各係数の整除性を読めば $d^{n-N}$ を除いても上式を得る。
+
+$xy=C-R_0(d)$ として $F$ を
+\[
+         d^s C^j x^a\quad(a\ge0),\qquad d^s C^j y^b\quad(b>0)
+\]
+の一次結合で一意に書く。$x,y$ の指数差ごとに $xy$ の冪を $C$ の冪で書き直した表示である。
+重みをそれぞれ $E=s+3(j+a),\ s+3(j+b)$ とし、最大値を $3n$ とする。
+$n$ は整数でなくてよい。$C$ を戻すと $\deg_x F,\deg_y F\le n$ だから
+式\eqref{eq:line-field-width-div}より $n\ge N$ である。
+$p=n-N$ と置く。さらに、後者の単項式には
+\begin{equation}\label{eq:line-field-width-negative}
+                            b\le p+s
+\end{equation}
+が必要となる。実際、$[d^s]F$ で $g$ の冪を除いた余因子の $y$ 次数は $p+s$ 以下で、
+$g$ の各項では $y$ の指数が $x$ の指数を超えない。
+$xy$ を $C-R_0(d)$ で置き換えても指数差は不変で $d$ の指数は減らない。
+
+\smallskip\noindent\textbf{無限遠で失える次数。}
+$H$ を $d,h,T$ で書いたときの $d$ の最高指数を $M$ とする。
+これは $d,h,V$ を用いて無限遠で展開したときの最高指数に等しい。
+実際、$V$ は $L(h)-(\kappa/\lambda)T$ に $d$ の負冪を加えたもので、
+先頭の係数への代入は単射である。まず
+\[
+         x=d^3X,\qquad y=\frac{dV-R_0(d)}{d^3X},\qquad C=dV
+\]
+を代入する。$j$ に上限を設けて残した単項式の最大重みを $3n'$ とし、
+その重みを取る一つの $j$ に注目する。上限なしでもよい。
+$F$ の $V^j$ の係数で $d$ の最高指数は $3n'-2j$ で、
+その係数は $X$ の非零 Laurent 多項式である。
+実際、$C$ の指数が $j$ の項からは $X^a$ または $X^{-b}$ が別々に現れる。
+指数が $j'<j$ の項からは $y$ の分子で $R_0$ の代わりに $dV$ を使うたびに
+五ずつ下がり、$3n'-2j'-5(j-j')<3n'-2j$ となる。
+上限より上の項は $V^j$ に寄与しない。
+
+$X=h/d-P_2(d)/d^2$ を戻す。この Laurent 多項式の $-\kappa/\lambda$ における
+零の位数を $k$ とすれば、$d^{3n'-2j-k}h^k V^j$ の係数は非零である。
+下位の $d$ 冪では $h^k$ を作るのにさらに $k$ 以上次数を失うためである。
+$k$ は $X$ の指数幅以下で、正負それぞれの指数の絶対値は $n'-j$ 以下だから
+\[
+              M+N\ge 3n'-2j-k\ge n'.
+\]
+特に上限なしで $M\ge p$ を得る。$H$ の $d^M$ の係数の $T$ 次数は $n$ 以下である。
+実際、代入で出る $V$ の指数は $j+b$ または $j$ 以下である。
+直線次数から $qM\le n$ であり、
+\[
+                         0\le p\le N/(q-1)
+\]
+となる。$N=0$ なら $n=0$ で $H$ は定数となるので $N>0$ である。
+
+\smallskip\noindent\textbf{低い $C$ 指数での比較。}
+今度は $j\le p$ を課す。この範囲でも $n'\ge N$ である。
+実際、$[d^0]F=g^N F_0$ とし、その最高 $x$ 次数を $i\ge N$ とする。
+$x^i$ の係数は $(y+\beta)^N$ と $F_0$ の最高係数の積で、
+$\deg_y F_0\le p,\ \beta\ne0$ より最低の $y$ 指数 $j$ は $p$ 以下である。
+従って $x^{i-j}C^j$ が現れる。同じ指数差でこの $C$ 冪に寄与するには
+$x$ の次数が $i$ 以上必要なので相殺はない。
+
+この最大重みで負の指数が現れるとき、
+式\eqref{eq:line-field-width-negative}と $s=3(n'-j-b)$ から
+\[
+               b\le\frac{3(n'-j)+p}{4}
+\]
+となる。正の側は $n'-j$ のままなので、上の指数幅の評価を用いると
+\[
+        M\ge n'-N+\frac{n'-j-p}{4}\ge\frac{N-2p}{4}.
+\]
+ところが $qM\le N+p,\ p\le N/(q-1)$ と合わせると $q\le7$ となる。
+これで $K=2,\ v=2,\ q\ge8$ は全て除かれた。
+前半の五次の必要条件もこの範囲に含まれ、結論を得る。
+
+\smallskip\noindent\textbf{六次が残る指標。}
+$r=6$ とする。$\alpha<1$ なら $v\ge3$ であり、指標の制限から $v/q\ge1/2$ である。
+ところが $m\le6,\ e\le m-3$ だから $e-2K+1\le m-4\le m/3$ で矛盾する。
+$\alpha=1$ なら $(2K+1)q/(q-v)<7$ なので $K\le2$ である。
+$K=2$ では $v=2$ でなければこの上界に反し、$v=2$ では $q\ge8$ が必要で除外済みである。
+$K=1$ では指標の表と $v=2$ の排除から三次模型の $q=6,\ v=3$ だけが残る。
+\end{proof}
+
+\smallskip\noindent\textbf{六次の候補における二つの正則函数。}
+この最後の場合、$h=c/d,\ z=b-\kappa c,\ T=dB$ と置く。
+$d,h,T$ は直線次数 $6,3,-2$ で初項が独立である。
+再び $h$ を平行移動して、$z$ の $d^0$ の部分を $\lambda h^2+\eta$ とする。
+$a=\kappa dh^2+hz+d^{-1}$ だから定数 $A,A_0$ を選んで
+\begin{equation}\label{eq:line-six-width}
+ \begin{split}
+ W&=a-(\kappa/\lambda)d(z-\eta)+Az+A_0\\
+  &=\beta h+\frac{\gamma_3 h^3+\delta h^2+\cdots}{d}
+      +\frac{\gamma_4h^4+\cdots}{d^2}+\cdots
+                 +(h/d-\kappa/\lambda)T
+ \end{split}
+\end{equation}
+と書ける。実際、$d^0$ の三次の項は係数の公式で消え、二次と定数は $A,A_0$ で除ける。
+$T$ を含まない $d^{-i}$ の係数は $i+3$ 次以下で、$1\le i\le3$ では
+六次までの係数の公式からさらに $i+2$ 次以下である。以下では
+\[
+                   \gamma_3=\gamma_4=0,\qquad \beta\ne0
+\]
+を示す。
+
+まず $d,h,T$ に重み $2,1,1$ を与える。$W$ の最高部は
+$\beta h+\gamma_3 h^3/d-(\kappa/\lambda)T$ である。
+前半の式\eqref{eq:line-contact-weight}と同じく $T=0$ の部分の直線次数が負の
+非定数 $H\in\C[f,Y]$ を取る。$d^b c^\epsilon z^i W^j$、$\epsilon=0,1$ で表示すると
+$c=dh$、$z$ の最高部は $\lambda h^2$ であり、偶奇と $T$ の独立性で最高部に相殺はない。
+最大重みを $D>0$ とし、最高部を $d=1$ として $x=h,\ y=W$ の多項式 $G$ で表す。
+全次数は $D$ 以下である。$y=\beta x+\gamma_3x^3-(\kappa/\lambda)T$ を代入したとき、
+$T^j$ を含む項の直線次数は斉次性から $3D-5j$ である。
+従って $G$ は $(y-\beta x-\gamma_3 x^3)^{\lceil3D/5\rceil}$ で割れる。
+全次数から $\gamma_3=0$ となる。
+
+次に重み $3,2,2$ で同じ表示を使う。今度は
+\[
+        y=\psi(x)-(\kappa/\lambda)T,\qquad
+        \psi(x)=\beta x+\gamma_4 x^4+\gamma_7 x^7
+\]
+である。最後の項は $h^7/d^4$ から来る。
+最大重みを改めて $D$、最高部の表示を $G$ とすれば、全次数 $n$ は $D/2$ 以下である。
+$x^i T^j$ に対応する直線次数は $2D-i-6j$ だから
+$x,T$ の重み $1,6$ での最低次数は $2D\ge4n$ で、
+$\ord_0 G(x,\psi(x))>2D$ である。
+$\gamma_4\ne0$ なら $y-\beta x$ の最低次数は四である。
+一方、$G$ を $y=\beta x$ に制限すると、$T$ に位数四の式を代入するため
+消滅位数は少なくとも $4n\cdot4/6>n$ である。
+よって $y-\beta x$ で割れ、商でも全次数の四倍以上という下界が保たれる。
+繰り返すと $G$ は $(y-\beta x)^n$ の定数倍で、$4n\le2D$ は厳密不等式に反する。
+従って $\gamma_4=0$ である。
+$\beta=0$ なら式\eqref{eq:line-six-width}の全項の直線次数が非正であり、
+$W\in\C[f,Y]$ となる。$c,d$ を固定する行の導分を二回施すと零になるから、
+これも定理\ref{th:unipotent-linear}に反する。
+
+従って正則函数
+\[
+           J=dW-\beta c-(\delta/\lambda)(z-\eta)
+\]
+を取ると $W_*=\beta h_*$、$J_*=-(\kappa/\lambda)d_*T_*$ である。
+実際、$W$ の $T$ を含まない直線次数零の項は $\delta h^2/d$ だけで、
+これを除くと $\beta h$ 以外は直線次数が $-3$ 以下である。
+よって $d,W,J$ は直線次数 $6,3,4$ の独立な初項を持つ。
+これだけでは $z$ を加えた環での相殺は排除できない。
