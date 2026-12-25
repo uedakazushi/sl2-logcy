@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.106（研究草稿）}
+\date{2026年12月25日\quad v0.107（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -41,7 +41,7 @@ $D,E$ 型では根の周期が単元の取り替えを有限個に制限する�
 特に $D_4$ 型では単元の次数に制限を設けず、全ての開部分を
 Fricke 三次曲面の五次元族で分類し、同型が周囲に延長することを示す。
 また周囲を指定せず、階乗的な滑らかなアフィン厳密 log CY 三次元多様体の中で
-この族と楕円型を、単元射の一般ファイバー、Euler 数と端のモノドロミーから認識する。
+この族と楕円型を、原始単元の一般ファイバーの交叉格子、全空間の Euler 数と中間交叉形式から認識する。
 さらに零ファイバーの横断面の交点数、根の周期と判別曲線の対数 Chern 数を比較し、
 最後に境界の付値の傾きの幅を評価して $D_r$ 型の $r\ge5$ を全て排除する。
 従ってこの五次元族で $D$ 型の全てが得られる。
@@ -209,6 +209,14 @@ $\A^3$ と $G$ を復元できる。
 局所 Milnor 格子の制約には \cite[Theorem 8, \S6]{EbelingBases} を用いる。
 交叉形式が零でない場合も方程式を決める。この場合は種数二の曲線に沿う
 吹き上げから交叉形式の階数四が生じる。
+
+系\ref{cor:intrinsic-complete}で臨界スキームに関する仮定も取り除く。
+正規な特殊ファイバーでは最小解消上の鎖の節点を別々に平滑化し、
+根の周期の一への接触が内部の消滅根からしか来ないことを示す。
+非正規な場合は導手の二重被覆に沿って二成分の交わる模型を使う。
+二つの節点の平滑化変数が共通になるため、例外面による捻りで
+両節点の間の曲線上の次数を零または一に揃える。
+その結果、非正規なファイバーが一つでもあれば $-\chi_c(U)\ge10$ である。
 
 第\ref{sec:bundle-rows}節では二列の場合の認識問題を二つの型で解く。
 両列が $u,x$ 上のグラフで $t$ の係数が単項式なら、$(x,u)$ は穴あき平面上の主 $\mathbb G_a$ 束を与え、
@@ -1086,6 +1094,37 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/standard}
 \input{sections/characterization}
 \input{sections/intrinsic-open}
+\input{sections/intrinsic-normal}
+\input{sections/intrinsic-pinch}
+
+\begin{corollary}[一般ファイバーと二つの数値による認識]\label{cor:intrinsic-complete}
+定理\ref{th:intrinsic-open}の仮定の下で
+$\operatorname{rank}R=1,\ L\simeq D_4$ とする。
+非正規な非零有限ファイバーの個数を $b$、
+$H_2$ 上のモノドロミーが無限位数となる端の個数を $a$ とすると
+\[
+                  N\ \ge\ 10b+3a .
+\]
+特に $N\le6$ だけで定理\ref{th:intrinsic-critical}の三行に尽きる。
+従って $N=5$ は式\eqref{eq:intrinsic-a3}を、
+$N=6$ と $H_3(U,\Q)$ 上の交叉形式の消滅は
+定理\ref{th:fricke}の五次元族を、それぞれ特徴付ける。
+どちらにも臨界スキームや端での仮定は要らない。
+\end{corollary}
+\begin{proof}
+両端の幅は式\eqref{eq:intrinsic-width}により非負で、
+定理\ref{th:intrinsic-normal}の証明の最後から無限位数なら三以上である。
+正規な点では同定理により $\ord_s\Delta\le6-\chi_c(U_s)$。
+非正規な点では定理\ref{th:intrinsic-pinch}により、右辺は五で左辺は $-5$ 以下である。
+従って
+\[
+ 3a\le-\ord_0\Delta-\ord_\infty\Delta
+  =\sum_{s\in\C^*}\ord_s\Delta
+  \le\sum_{s\in\C^*}(6-\chi_c(U_s))-10b=N-10b .
+\]
+ゆえに $N\le6$ なら $b=0$ である。
+定理\ref{th:intrinsic-normal}に戻れば $\ell(t)=N$ を得る。
+\end{proof}
 \input{sections/rows}
 \input{sections/polyrow}
 \input{sections/local}

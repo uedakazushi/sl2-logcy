@@ -102,3 +102,17 @@ q=A*z+w**2*A**2+z**2-C*w*z
 center=sp.solve([q.diff(A),q.diff(z)],(A,z),dict=True)[0]
 assert sp.cancel(q.subs(center)-C**2*w**4/(1-4*w**2))==0
 print("OK: both genus-two examples, critical lengths 6, widths 3+3, vertex resolution")
+
+# The conductor over the affine line has two simple branch points.
+X, Y, Z, lam, rr = sp.symbols("X Y Z lambda r")
+f = X*Y*Z + Y**2 + Z**2
+assert sp.cancel(f.subs({X:lam+1/lam,Y:-lam*Z}))==0
+assert sp.discriminant(f.subs(Z,1),Y)==X**2-4
+assert sp.expand(f.subs({Y:rr*Y,Z:rr*Z})-rr**2*f)==0
+# p=u^2, d=u, a=b=c=0.  The two large roots have order -1/2.
+# This is a local check, not an assertion of global realizability.
+F0=(X**2-4)*(u**2*X**2-u)
+assert sp.cancel(sp.discriminant(F0/u**2,X)*u**5-64*(1-4*u)**4)==0
+assert all((2*i+j==0)==(i==0 and j==0)
+           for i,j in product(range(-10,11),range(2)))
+print("OK: conductor normalization, quadratic transform, local width 5")
