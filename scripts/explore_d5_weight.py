@@ -1,11 +1,11 @@
-"""Exploration (not a proof): does Proposition 39.2 with a freely chosen weight a
+"""Exploration (not a proof): does Proposition 38.2 with a freely chosen weight a
 
-exclude the large-e range of D5, case 2 of Theorem 38.3?  Data are sampled
-within the bounds (40.5), Corollary 40.3 (sum w_i <= 21) and e-2p <= 41,
+exclude the large-e range of D5, case 2 of Theorem 37.3?  Data are sampled
+within the bounds (39.5), Corollary 39.3 (sum w_i <= 21) and e-2p <= 41,
 with e about 400.  For each sample, a runs over (0, e/2) in steps of 1/4 and the
-hypotheses of Proposition 39.2 are tested.  Result (seed 5): most samples admit
+hypotheses of Proposition 38.2 are tested.  Result (seed 5): most samples admit
 no such a, because the hypothesis "k' = 0 or v(beta) = rho" fails; see the
-research notes (v0.35 and later).
+research notes.
 """
 import random
 from fractions import Fraction as Fr

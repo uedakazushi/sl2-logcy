@@ -1,15 +1,15 @@
-"""Checks for section 51 (the canonical G_a action of a two-row presentation, v0.21).
+"""Checks for section C11 (the canonical G_a action of a two-row presentation).
 
-1. Proposition 51.1: for random P, Q the maps
+1. Proposition C11.1: for random P, Q the maps
    t -> t + s x u, X -> X + (P(t + s x u, u) - P(t, u))/x, W -> W + (Q(t + s x u, x) - Q(t, x))/u
    preserve xX = P and uW = Q and define a G_a action (s1 + s2 law).
-2. Lemma 51.2: on {AB = PQ - 1} the derivations
-   delta_0: P -> A, B -> Q (kernel C[A, Q]? no: A, Q fixed) and
+2. Lemma C11.2: on {AB = PQ - 1} the derivations
+   delta_0: P -> A, B -> Q (A, Q fixed) and
    delta_c: P -> A, Q -> -A, B -> Q - P
    kill AB - PQ; delta_c vanishes on the two lines A = 0, P = Q = +-1.
-3. Theorem 51.3 / Proposition 51.4: for types (I), (II), (III) of Theorem 46.5 the
+3. Theorem C11.3 / Proposition C11.4: for types (I), (II), (III) of Theorem 45.5 the
    canonical derivation (delta t = p A) is delta_0 (type (I)) or delta_c (types II, III).
-4. Theorem 51.3: with x = sigma_1(a,b), u = sigma_2(a,b), sigma(0) = (0, u0),
+4. Theorem C11.3: with x = sigma_1(a,b), u = sigma_2(a,b), sigma(0) = (0, u0),
    t = c*alpha + d*beta has a simple pole at u = u0 along x = 0 (examples).
 Requires SymPy (checked with 1.14.0).
 """
@@ -137,7 +137,7 @@ def check_autos():
     dc = {P: A, Q: -A, B: Q - P}
     uu = 3 * A**2 - 2 * (P + Q) + 1
     assert expand(D(dc, uu * P) - uu * A) == 0
-    print("theorem 50.5: the two automorphisms preserve AB - PQ, delta_c(uP) = uA")
+    print("theorem C11.5: the two automorphisms preserve AB - PQ, delta_c(uP) = uA")
 
 
 def check_line_lnd():

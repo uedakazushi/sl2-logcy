@@ -1,8 +1,6 @@
 % !TeX root = ../sl2-logcy.tex
 \section{標準双曲線を持つ一列の場合}\label{sec:standard}
-第\ref{sec:reducible}節の一列の場合（$r=1$）を、周囲の表示 $G_F$ の曲線 $\Gamma=(F=0)$ が
-標準双曲線と同値な場合に完全に分類する。系\ref{cor:one-final}により全ての厳密な一列に適用できる。
-端の条件を課さない一般の埋め込みについては次の問題も考えられる。
+系\ref{cor:one-final}により、一列の場合は標準双曲線の平面自己同型による像だけを調べればよい。
 
 \begin{definition}\label{def:standard}
 $\Gamma\subset\A^2_{p,q}$ が\emph{標準双曲線と同値}であるとは、$\sigma\in\operatorname{Aut}(\A^2)$ で
@@ -14,9 +12,25 @@ $G_F\simeq G_0=\{AB=PQ-1\}\simeq G$ であり、$\Gm$ 作用は線形な作用�
 $\Gamma=(F=0)\simeq\Gm$ のとき、$G_F\simeq G$ ならば $\Gamma$ は標準双曲線と同値である。
 \end{conjecture}
 
-定理\ref{th:linearization}の証明により、予想\ref{conj:hyperbola}は次と同値である：
-$G$ 上の $\Gm$ 作用で、代数的商が $\A^2$、固定点集合が曲線、その法方向の重みが $\pm1$ のものは
-全て線形化できる。$\C^3$ の類似は定理である。実際 $\{uv=f(x,y)\}\simeq\C^3$ なら
+予想\ref{conj:hyperbola}は、商が $\A^2$、固定点集合が曲線、その法方向の重みが $\pm1$ の
+$G$ 上の $\Gm$ 作用が全て線形化できることと同値である。
+線形化から予想へは定理\ref{th:linearization}による。逆に $R=\C[G]$ を作用で次数付ける。
+固定点での完備局所環は重み $1,-1,0$ の固有座標の冪級数環である。
+正の次数の斉次元は全て重み一の座標で割り切れるので、斉次素元のうち正次数のものは
+定数倍を除き高々一つである。実際、その座標の定める高さ一の素イデアルの縮約は、
+完備化の平坦性により高さ一以下である。
+余接空間の固有基底を大域的な斉次函数で持ち上げ、
+$R$ の階乗性と単元が定数であることから斉次素因子に分けると、
+次数 $\pm1$ の素元 $A,B$ がそれぞれ一つ得られる。
+実際、持ち上げた重み一の函数は固定点で一次の項を持ち、
+固定点で消える素因子は一つだけである。他の因子は次数零である。重み $-1$ も同様である。
+従って $F=AB\in R_0$ とすれば
+$R=R_0[A,B]/(AB-F)$、$R_0=\C[p,q]$ である（$A$ を逆にすれば他に関係はない）。
+従って固定曲線 $(F=0)$ は滑らかで既約であり、
+$A\ne0$ と $A=0$ に分けた Euler 数の計算から $\Gm$ に同型である。
+ここで予想を使えば作用は線形化される。
+
+$\C^3$ の類似は定理である。実際 $\{uv=f(x,y)\}\simeq\C^3$ なら
 $u$ の一般ファイバーは $\C^2$ なので Kaliman \cite{KalimanC2} により $u$ は変数であり、
 $\{f=0\}\times\C\simeq\C^2$ から $\{f=0\}\simeq\C$、Abhyankar--Moh--Suzuki により $f$ は変数である。
 $G$ では「一般ファイバーが $\A^2$ の函数は行列成分と同値」に当たる主張が知られておらず、
@@ -50,11 +64,7 @@ $c\in\C^*$ とし、$y=pq+c$、$X=G_0\setminus(y=0)$ と置く。
 
 \subsection{両端での次数と Jung--van der Kulk の分解}
 $f\in\C[P,Q]$ と $e\in\{0,\infty\}$ に対し、$d_e(f)=-\ord_e(f|_{\Gamma_0})$ と置く。
-$f|_{\Gamma_0}$ は $t$ の Laurent 多項式であり、$-d_e$ は $\C(t)$ の離散付値の制限なので
-$d_e(fg)=d_e(f)+d_e(g)$、$d_e(f+g)\le\max(d_e(f),d_e(g))$ で、後者は両者が異なれば等号である。
-一次式 $\lambda_1P+\lambda_2Q+\lambda_0$ の $d_\infty,d_0$ は $\lambda_1\ne0,\ \lambda_2\ne0$ のとき
-それぞれ $1$ であり、そうでなければ $0$ 以下である。
-
+非定数一次式は少なくとも一方の端で単純極を持つ。
 $\mathcal A$ をアフィン変換群、$\mathcal B$ を $(u,w)\mapsto(\alpha u+\gamma,\beta w+h(u))$ の形の
 de Jonquières 群とする。$\operatorname{Aut}(\A^2)$ は $\mathcal A\cap\mathcal B$ 上の融合積である
 （Jung--van der Kulk の定理、\cite[Chapter 5]{vdE}）。
@@ -68,51 +78,33 @@ $p=\alpha u+\gamma'$、$q=\beta w+h(u)$ である。
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-$\sigma=g_m\circ\cdots\circ g_0$ と、$g_0\in\mathcal A$ に続いて $\mathcal B\setminus\mathcal A$ と
-$\mathcal A\setminus\mathcal B$ の元が交互に並ぶ形に書く。$(u_0,w_0)=g_0(P,Q)$、
-$(u_i,w_i)=g_i(u_{i-1},w_{i-1})$ とする。$\mathcal B\setminus\mathcal A$ の因子の個数を $k$、
-その多項式の次数を順に $n_1,\ldots,n_k\ge2$ とする。$k=0$ なら第一の場合である。
-
-$u_0$ は定数でない一次式なので、ある端 $e$ で $d_e(u_0)=1$ であり、$d_e(w_0)\le1$ である。
-以下この $e$ で次数を測る。$N_0=1$、$N_j=n_1\cdots n_j$ とする。
-$j$ 番目の $\mathcal B$ の因子の直後に $(d_e(u),d_e(w))=(N_{j-1},N_j)$ となることを帰納法で示す。
-最初の因子では $d_e(h_1(u_0))=n_1>d_e(w_0)$ である。
-$\mathcal A\setminus\mathcal B$ の因子 $(u,w)\mapsto(au+bw+c,a'u+b'w+c')$ では $b\ne0$ なので
-新しい $u$ の次数は $N_j$ となる。新しい $w$ の次数は $b'\ne0$ なら $N_j$、
-$b'=0$ なら $N_{j-1}$ である。次の $\mathcal B$ の因子で $d_e(h_{j+1}(u))=n_{j+1}N_j$ が
-$w$ の次数より真に大きいので、主張が従う。
-
-最後の因子が $\mathcal B$ のものなら $(d_e(p),d_e(q))=(N_{k-1},N_k)$ である。
-$k\ge2$ なら最大公約数 $N_{k-1}\ge2$ で第二の場合、$k=1$ なら第一の場合である。
-最後が $\mathcal A\setminus\mathcal B$ のものなら、$b'\ne0$ のとき両者は $N_k\ge2$ で第二の場合である。
-$b'=0$ のとき $(N_k,N_{k-1})$ であり、$k\ge2$ なら第二の場合である。
-$k=1$ なら $q=a'u_0+c'$、$p=b(w_0+h_1(u_0))+au_0+c$ となり、$p,q$ を交換すれば第一の場合である。
+最初のアフィン変換 $(u_0,w_0)$ に続けて、$\mathcal B\setminus\mathcal A$ と
+$\mathcal A\setminus\mathcal B$ の因子を交互に作用させる。
+$d_e(u_0)=1$ となる端を選べば $d_e(w_0)\le1$ である。
+三角変換の次数を順に $n_j\ge2$、$N_j=n_1\cdots n_j$、$N_0=1$ とする。
+第 $j$ 三角変換の直後の次数対は $(N_{j-1},N_j)$ である。
+実際、次のアフィン変換では第一座標に必ず第二座標が現れるため、
+次数対は $(N_j,N_j)$ または $(N_j,N_{j-1})$ になる。
+続く三角変換で多項式項の次数 $n_{j+1}N_j$ が他項より大きくなり、帰納法が通る。
+従って三角変換が二回以上あるか、最後に次数対が $(N_j,N_j)$ となれば第二の場合である。
+それ以外では一方の座標が一次式にとどまり第一の場合になる。
 \end{proof}
 
 \subsection{定理\ref{th:standard}の証明}
 \begin{proof}
-$\sigma$ を定義\ref{def:standard}のように取り、$G_F\simeq G_0$ により $p,q$ を $P,Q$ の多項式と見る。
-$\Gamma=\sigma(\Gamma_0)$ であり、$\Gamma$ の座標として $t$ を使う。
-定理\ref{th:axis}の条件 (i)、(ii) を調べる。$p,q,c$ を $(\alpha p,\beta q,\alpha\beta c)$ に替えても、
-$P,Q$ を $(\lambda P,\lambda^{-1}Q)$ に替えても $U$ の同型類は変わらない。
-後者は $A,B$ を固定する $G_0$ の自己同型に延びる。
+定義\ref{def:standard}により $p,q$ を $P,Q$ の多項式とみる。
+補題\ref{lem:jung-ends}の第二の場合は
+$(\ord_ep,\ord_ey)=(-d_e(p),-d_e(p)-d_e(q))$ が原始的でなく (i) に反する。
+従って交換後 $p$ は一次式、$q$ は独立な一次式と $p$ の多項式の和である。
+$P,Q$ の交換と逆比の定数倍は $G_0$ の自己同型であり、
+$p,q$ の定数倍は $c$ を同時にその積倍すればよい。
 
-補題\ref{lem:jung-ends}の第二の場合、その端 $e$ で $pq$ は極を持ち
-$(\ord_ep,\ord_ey)=(-d_e(p),-d_e(p)-d_e(q))$ は原始的でない。これは (i) に反する。
-従って第一の場合であり、$p,q$ を交換して $p=\alpha u+\gamma'$、$q=\beta w+h(u)$ としてよい。
-$u=\lambda_1P+\lambda_2Q+\lambda_0$ と書く。
-
-$\lambda_1\lambda_2=0$ なら、$P,Q$ の交換は $G_0$ の自己同型なので $\lambda_2=0$ とする。
-$p$ を定数倍して $p=P+\gamma$ とし、$w$ は $Q$ を含むので $q$ を定数倍して $q=Q+H(P)$ とする。
-これが (I) である。$(\gamma,H)=(0,0)$ なら $y$ は $\Gamma$ 上で定数となり、$r=2$ の場合になる。
-
-$\lambda_1\lambda_2\ne0$ なら、上の二つの取り替えで $u=P+Q+\gamma$ とできる。
-$w$ から $u$ の倍数と定数を $h$ に移せば $w=\kappa P$ であり、$q=P+h(u)$ とできる。
-$n=\deg h\ge2$ なら、$\Gamma_0$ の両端で $p$ は単純極、$q$ は $n$ 位の極を持つ。
-両端の (i) のベクトルはともに $(-1,-n-1)$ であり、$y/p^{n+1}$ の極限はともに $h$ の最高次係数である。
-これは (i) の後半に反する。$n\le1$ で $h=au+b$ のとき、$a=0$ なら $q=P+b$、
-$a=-1$ なら $q=-Q+b'$ である。いずれも $q$ は $\Gamma_0$ の一方の端だけで単純極を持つので、
-$p,q$ を交換して前の場合に帰着する。$a\ne0,-1$ が (II) である。
+$p$ の一次部が単項式なら (I) となる。$(\gamma,H)=(0,0)$ は
+$y|_{\Gamma_0}$ が定数になるので除く。両変数が $p$ に現れるなら
+$p=P+Q+\gamma$ とし、$q$ の一次部から $p$ の倍数を引いて $q=P+h(p)$ とできる。
+$\deg h=n\ge2$ なら両端のベクトルが $(-1,-n-1)$ で
+$y/p^{n+1}$ の極限もともに $h_n$ となり (i) に反する。
+従って $h=ap+b$ で、$a=0,-1$ は $p,q$ を交換すれば (I)、残りは (II) である。
 
 次に (i)、(ii) を (I) で調べる。$p=t+\gamma$、$q=t^{-1}+H(t)$、$ty=Y_{\mathrm I}(t)$ である。
 \begin{itemize}
@@ -166,14 +158,13 @@ $\delta=-1$ なら $y$ の零点は $y'$ の極に写り、それも二つの端
 
 (I) で $p|_\Gamma=t+\gamma$ は一方の端だけに単純極を持ち、(II) では $p,q$ のどちらもそうでない。
 これが第三項である。(I) では $t'=\alpha t$ と置き、$q$ の形から $\beta=\alpha^{-1}$ となって第一項を得る。
-(II) では $\Gamma$ の同型 $t\mapsto\rho t^{\pm1}$ について $p$ の形から $\alpha=\rho=\pm1$ である。
-$t\mapsto\rho t$ なら $\beta=\rho$、$t\mapsto\rho/t$ なら $\beta=-\rho$ で、
-最初の二つの変換とその合成を得る。$p,q$ を交換する場合は $\alpha q$ を $p$ の形にするため
-$r=\alpha(1+a)t$、$\alpha^2a(1+a)=1$ と置く。$\beta p$ の形から $\beta=-1/\alpha$ であり、
-\[
- (\gamma,a,\beta,c)\mapsto(\alpha\beta,-1-a,-\gamma/\alpha,-c)
-\]
-を得る。これに第二の変換を合成したものが第三の変換である。
+(II) で交換を伴わないとき、$p$ の係数比較から
+$t'=\rho t^{\pm1}$、$\rho=\pm1$ となる。$q$ の係数を比べれば
+$t'=\rho t$ では $(\gamma',a',\beta',c')=(\rho\gamma,a,\rho\beta,c)$、
+$t'=\rho/t$ では $(\rho\gamma,-1-a,-\rho\beta,-c)$ を得る。
+交換は $t'=a/(st)$ による $(p',q')=(q/s,sp)$ で実現し、第三の変換に当たる。
+三つの変換はそれぞれ $G_0$ に持ち上がる。交換を伴う場合は第三の変換を合成すれば
+交換を伴わない場合に戻るため、各軌道には高々八通りしかない。
 
 (II) の零点の個数は、$Y_{\mathrm{II}}$ が次数四で $Y_{\mathrm{II}}(0)=a\ne0$ であることから従う。
 \end{proof}
@@ -185,12 +176,11 @@ $r=\alpha(1+a)t$、$\alpha^2a(1+a)=1$ と置く。$\beta p$ の形から $\beta=
 
 \subsection{一列の分類と周囲}
 \begin{corollary}\label{cor:hyperbola}
-厳密な一列は定理\ref{th:standard}の (I)、(II) とその許される直線除去で尽くされる。
 命題\ref{prop:monomial-q}の (A)、(A$'$)、(B)、長さ二以上のグラフ型は
 その周囲では実現しない。
 \end{corollary}
 \begin{proof}
-前半は系\ref{cor:one-final}である。後半は定理\ref{th:torsor-recognition}と
+定理\ref{th:torsor-recognition}と
 定理\ref{th:axis-bv}による。実際、(A) の $d=1$ と (A$'$) は $X_*$、
 その他は $q$ の写像度が二以上である。
 \end{proof}

@@ -1,0 +1,87 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=24mm]{geometry}
+\usepackage{xr-hyper}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lc}{\operatorname{lc}}
+\externaldocument[][nocite]{../build/sl2-logcy}[sl2-logcy.pdf]
+\title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の開部分の幾何とアフィン修正\\分類の補論}
+\author{}
+\date{2026年12月26日\quad v0.136（研究草稿）}
+\begin{document}
+\maketitle
+\begin{abstract}
+厳密な log Calabi--Yau 開部分の分類に関連して、方程式の次数からの制約、
+周囲の認識、端が一致する場合の局所模型、アフィン修正の標識と加法群作用を調べる。
+周囲が $\mathrm{SL}_2$ にならない場合や厳密性を外した場合も含め、
+分類で用いる不変量がどこまで埋め込みを復元するかを考察する。
+\end{abstract}
+分類稿 \cite{Classification} の記号を使う。以下の節番号には C を付け、
+数字だけの参照は分類稿の定理・式を指す。
+$G=\mathrm{SL}_2(\C)$、$U$ をその開部分、$t$ を単元階数一の場合の原始単元とする。
+高階数の円錐曲線束では、分類稿の非存在定理を使わずに必要条件を導く。
+三極の場合と零ファイバーの節点についても、分類稿の一括した排除とは独立な局所的制約を示す。
+\renewcommand{\thesection}{C\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\input{sections/infinity-degree}
+\input{sections/no-ruling}
+\input{sections/normal-cubic}
+\input{sections/double-plane}
+\input{sections/nonnormal-cubic}
+\input{sections/ruling-isomorphisms}
+\input{sections/bounded}
+\input{sections/remainder}
+\input{sections/characterization}
+\input{sections/intrinsic-open}
+\input{sections/local-models}
+
+\section{三極の二次式と境界付値}
+分類稿の定理\ref{th:three-poles}の第二項を仮定し、定理\ref{th:line-bv}を用いずに調べる。
+ここで (P) は分類稿の序論の表示条件を表す。
+\input{sections/three-quadratic}
+\input{sections/three-retraction}
+\input{sections/three-wall}
+
+\section{零ファイバーの重みと節点}
+分類稿の命題\ref{prop:trunc-weight}に続いて体積形式の制約を強める。
+続く節点の議論は、分類稿の横断面の交点数を用いる排除に対する別証である。
+\input{sections/zero-jacobian}
+\input{sections/node}
+\input{sections/special-intersection-alt}
+
+\section{例外面と三次模型}
+分類稿の小節\ref{subsec:relative-quadric}の記号で、滑らかな二次曲面に沿う修正
+$B_p$ とその例外面 $E_p$ を考える。続いて三次模型 $Y_h$ で、除く因子も指定した同型を調べる。
+\input{sections/marked-planes}
+\input{sections/cubic-open}
+\input{sections/involution}
+\input{sections/gaaction}
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

@@ -1,7 +1,7 @@
-"""Integral and rational checks for the nodal obstructions in section 48.
+"""Intersection numbers in section 52 and nodal obstructions in section C8.
 
 Run python3 scripts/check_node.py. The argument and the full bounds are in
-papers/sections/node.tex and papers/sections/special-intersection.tex.
+papers/sections/{special-intersection,node,special-intersection-alt}.tex.
 Case 67 has root orders (2,4 ; 2,2,3), case 45 has (1,3 ; 1,2,2).
 Cases 2 and 3 refer to the ramification index in case 45.
 """
@@ -167,7 +167,26 @@ def ramified_norms():
                     raise SystemExit("Distinct rays give norm 26.")
 
 
+def diagonal_terms():
+    """Verify the last substitutions in the proof using transverse slices."""
+    for row, norm, diagonal in [((3, 2, 2, 2, 2), 25, 31), ((2, 1, 1, 1, 1), 8, 12)]:
+        e, f = sum(row[:2]), sum(row[2:])
+        assert sum(v*v for v in row) == norm
+        assert e*f + gcd(e, f) == diagonal != norm
+    for b, c in [(3, 1), (0, 1), (1, 2)]:
+        a, d = 3*c-b, b
+        e, f = a+b, 2*c+d
+        assert a+3*b == 3*c+2*d and gcd(e, f) == 1
+        assert a*a + b*b + 2*c*c + d*d - e*f == 5
+    for a, b, c, surplus in [(5, 0, 1, 13), (0, 5, 3, 7), (9, 2, 3, 13)]:
+        e, f = a+b, 3*c
+        assert a+3*b == 5*c and gcd(e, f) == 1
+        assert a*a + b*b + 3*c*c - e*f == surplus
+    print("Section 52: both unramified and all six ramified diagonal tests verified.")
+
+
 if __name__ == "__main__":
+    diagonal_terms()
     run(67)
     run(45)
     ramified_norms()

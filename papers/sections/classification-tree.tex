@@ -1,9 +1,9 @@
 % !TeX root = ../sl2-logcy.tex
 \clearpage
-\subsection*{分類の分岐と証明の所在}
+\subsection*{分類表と同型判定}
 \phantomsection\label{sec:tree}
 太字の番号は定理\ref{th:complete}の各項を表す。$\ell$ は定数を除いた単元階数、
-$X$ は $U$ のアフィン化である。$\ell=1$ のときは原始単元の一般ファイバーを調べる。
+$X$ は $U$ のアフィン化である。各項には参照先の必要十分条件を課す。
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=-1cm,font=\small,
  every node/.style={anchor=west,align=left,inner sep=2pt},
@@ -24,11 +24,11 @@ $X$ は $U$ のアフィン化である。$\ell=1$ のときは原始単元の�
 \draw[fork] (2.35,8.16)--(2.35,11.35)--(2.75,11.35)
  (2.35,8.9)--(2.75,8.9) (2.35,10.05)--(2.75,10.05);
 \node at (2.8,8.9) {\textbf{4}\quad 一般点上 $\Gm^2$。二つの可約値の比（定理\ref{th:reducible}）};
-\node at (2.8,10.05) {\textbf{5}\quad 一列。正規形 (I)(II) と直線除去（系\ref{cor:one-final}、定理\ref{th:standard}、\ref{th:one-row-iso}）};
+\node at (2.8,10.05) {\textbf{5}\quad 一列。正規形 (I)(II) と直線除去（定理\ref{th:standard}、\ref{th:one-row-iso}）};
 \node[stage] at (2.8,11.35) {\textbf{6}\quad 二列。除去する直線と端の型（定理\ref{th:removal-ends}、\ref{th:punctures}）};
 \draw[fork] (3.05,11.71)--(3.05,13.55)--(3.45,13.55) (3.05,12.47)--(3.45,12.47);
 \node at (3.5,12.47) {$U\ne X$ なら (a) の $X^\circ$ のみ（系\ref{cor:two-final}）};
-\node[stage] at (3.5,13.55) {$U=X$ なら (P) を使い、重複を除く（系\ref{cor:single-test}、定理\ref{th:complete}）};
+\node[stage] at (3.5,13.55) {$U=X$ なら (P) を使い、重複を除く（系\ref{cor:single-test}）};
 \draw[fork] (3.75,13.91)--(3.75,17.45)--(4.15,17.45)
  (3.75,14.6)--(4.15,14.6) (3.75,15.55)--(4.15,15.55) (3.75,16.5)--(4.15,16.5);
 \node at (4.2,14.6) {(a) 式\eqref{eq:family}の $X$（定理\ref{th:necessity}、\ref{th:class}）};
@@ -42,5 +42,5 @@ $X$ は $U$ のアフィン化である。$\ell=1$ のときは原始単元の�
 定理\ref{th:two-value-extension}と定理\ref{th:quad-lens}、零を含むときは
 定理\ref{th:zero-separation}と系\ref{cor:zero-finished}を使う。
 残る周囲を命題\ref{prop:one-ambient}で統合すると、(P) は
-\eqref{eq:unmarked-test} と同値になる。別稿の定理\ref{prop:link-test}を使うのはこの段階である。
+\eqref{eq:unmarked-test} と同値になる。定理\ref{prop:link-test}を使うのはこの段階である。
 \clearpage

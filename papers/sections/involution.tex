@@ -1,4 +1,4 @@
-% !TeX root = ../sl2-logcy.tex
+% !TeX root = ../complements.tex
 \section{\texorpdfstring{$V_1$}{V1} の認識と対合の線形化}\label{sec:involution}
 定理\ref{th:linearization}は、一列の場合の実現問題 $X_*\simeq G$ を $\Gm$ 作用の線形化問題に結び付けた。
 ここでは二項式の第一行の周囲 $V_1$（命題\ref{prop:binomial-candidates}）について、同じことを位数二の作用で行う。
@@ -30,16 +30,10 @@ $\sigma_1:t-m\mapsto-(t-m)$ は商が $\A^3_{u,W,Y}$ の対合である。
 第一項は命題\ref{prop:binomial-candidates}の後の表示 $V_1\simeq\{Y(1+uW)-W=(t-c)(t-d)\}$ と
 $(t-c)(t-d)=(t-m)^2-\kappa$ による。不変式環は $\C[u,W,Y]$ である。
 
-第二項。$f=Y(1+uW)-W+\kappa$ の偏微分は $1+uW$、$WY$、$uY-1$ で、$1+uW=0$ なら $W\ne0$ なので $Y=0$ となり $uY-1\ne0$ である。
-従って $\Sigma$ は滑らかである。$1+uW\ne0$ の部分では $Y=(W-\kappa)/(1+uW)$ のグラフなので
-$\A^2_{u,W}$ から双曲線 $uW=-1$ を除いたものに同型であり、その Picard 群は零である。
-$1+uW=0$ の部分は直線 $L=\{u=-1/\kappa,\ W=\kappa\}$ である。従って $\operatorname{Pic}(\Sigma)$ は $[L]$ で生成される。
-$L$ の一般点の近くでは $(u,Y)$ が座標で $W=(\kappa+Y)/(1-uY)$ と書け、
-\[
- 1+uW=\frac{1+\kappa u}{1-uY}
-\]
-は $L$ に沿って単純零点を持つ。$1+uW$ は $\Sigma$ 上で $L$ の外では零にならないので $\operatorname{div}(1+uW)=L$ であり、
-$[L]=0$ である。
+第二項。$p=1+uW$ と書く。$p\ne0$ では $Y=(W-\kappa)/p$ のグラフだから
+滑らかで類群は零である。$p=0$ は $W=\kappa,\ u=-1/\kappa$ の被約直線 $L$ である。
+従ってこの上でも $\Sigma$ は滑らかであり、因子類群を生成する
+$[L]=[\operatorname{div}(p)]$ が零となる。
 \end{proof}
 
 \begin{theorem}\label{th:V1-involution}

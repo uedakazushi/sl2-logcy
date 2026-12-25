@@ -77,45 +77,43 @@ $2e=3p$ である。また $K_Y+B\sim0$ と $Y$ の有理性より
 \]
 最初の等号では SNC 因子の構造層の交代和を用いた。従って $e=3n-6$ である。
 
-$B_i$ に属する辺数を $d_i$ とすれば、同じ数の三重点がその上にあるので
+$\operatorname{Pic}(U)=0$ と単元階数一から $\rho(Y)=n-1$ であり、
+有理性と定理\ref{th:parabolic}から $\chi(Y)=2+2\rho(Y)=2n$ である。
+各辺から二つの三重点を除くと Euler 数は零だから、層別に加えて
 \[
- q_i:=\chi_c(B_i^\circ)=2+\rho(B_i)-d_i,\qquad \sum_i d_i=2e.
+ \chi_c(U)=2n-p-q_0-q_\infty-q_H=4-q_0-q_\infty-q_H .
 \]
-一方、$\operatorname{Pic}(U)=0$ と単元階数一から $\rho(Y)=n-1$ である。
-定理\ref{th:parabolic}の $H^3(Y,\Q)=0$ を用い、
-第\ref{sec:ends}節の Hodge--Deligne 多項式をここでは $E(-)$、
-$\mathbb L=uv$ と書く。加法性と双対性から
+$\chi_c(G)=0$ と定理\ref{th:lines}により $\chi_c(D)=-\chi_c(U)-h$ であり、
+式\eqref{eq:charge}の等式を得る。より一般に $\mathbb L=uv$ とし、
+$d_i$ を $B_i$ 上の辺数とすれば $\chi_c(B_i^\circ)=2+\rho(B_i)-d_i$、
+$\sum_i d_i=2e$ である。同じ層別と双対性により Hodge--Deligne 多項式は
 \[
- \begin{aligned}
- E(U)&=E(Y)-\sum_i E(B_i)+e(1+\mathbb L)-p\\
-     &=\mathbb L^3-\mathbb L^2+
-        \bigl(n-1-\textstyle\sum_i\rho(B_i)+e\bigr)\mathbb L-1\\
-     &=\mathbb L^3-\mathbb L^2+
-        (5-q_0-q_\infty-q_H)\mathbb L-1 .
- \end{aligned}
+ E(U)=\mathbb L^3-\mathbb L^2+(5-q_0-q_\infty-q_H)\mathbb L-1,\qquad
+ E(D)=\mathbb L^3-(1+h)\mathbb L-E(U)
 \]
-$E(G)=\mathbb L^3-\mathbb L$ と定理\ref{th:lines}から
-$E(D)=E(G)-E(U)-h\mathbb L$ である。$\mathbb L=1$ と置けば
-式\eqref{eq:charge}の等式を得る。
+となる。
 
 \subsection{アフィンなファイバーからの制限}
-ここでは $U$ 上の単元を $G$ 全体に戻した射 $f$ を使う。
-$D_t=f^{-1}(t)$ と置く。$G$ と $G\setminus D_t$ はともに滑らかなアフィン
-三次元多様体であるから、開閉完全列より $H_c^j(D_t,\Q)=0$ ($j<2$) である。
-従ってコンパクト台の基底変換と Leray スペクトル系列から
+$G,D_s$ に対する開閉完全列と滑らかなアフィン三次元多様体 $G,G\setminus D_s$
+の双対性より、$H_c^j(D_s,\Z)=0$ ($j<2$) である。従って
+$\mathcal L=R^2 f_!\Z$ と書けば、コンパクト台の基底変換と Leray から
 \[
- H_c^0(\A^1,R^2 f_!\Q)=H_c^2(G,\Q)=0
+ H_c^0(\A^1,\mathcal L)=H_c^2(G,\Z)=0,\qquad
+ H_c^1(\A^1,\mathcal L)\hookrightarrow H_c^3(G,\Z)=\Z.
 \]
-となる。特に $R^2 f_!\Q$ は一点に台を持つ非零切断を持たない。
-任意の有限な $s$ の小円板上で穴あき円板への制限の直像と比較すると、
-核は $s$ に台を持つので
-\[
- H_c^2(D_s,\Q)\ \lhook\joinrel\longrightarrow\
- H_c^2(S,\Q)^{T_s}\simeq H_2(S,\Q)^{T_s}
-\]
-を得る。最後は向きを保つモノドロミーと可換な Poincaré 双対性である。これで $\delta_s\ge0$ を得る。
+特に $\mathcal L$ は点に台を持つ非零切断を持たない。
+$f$ が局所自明となる稠密開集合の埋め込みを $j$ とすると
+$\mathcal L\to j_*j^*\mathcal L$ は単射であり、余核は有限集合に台を持つ。
+右辺のコンパクト台大域切断は零なので、余核の各茎は
+$H_c^1(\A^1,\mathcal L)$ に入り捩れがない。すなわち
+\begin{equation}\label{eq:charge-integral}
+ H_c^2(D_s,\Z)\hookrightarrow H_c^2(S,\Z)^{T_s}
+ \simeq H_2(S,\Z)^{T_s}
+\end{equation}
+は捩れのない余核を持つ。最後はモノドロミーと可換な Poincaré 双対性である。
+従って $\delta_s\ge0$ で、等号なら整数上でも同型である。
 
-右辺の次元は $1+r_s-\epsilon_s$ である。実際、境界の分裂から補題\ref{lem:node-period}と同じく、
+有理係数に移ると右辺の次元は $1+r_s-\epsilon_s$ である。実際、境界の分裂から補題\ref{lem:node-period}と同じく、
 どの $s$ でも $T_s$ は $\tau$ を固定する。商の不変元を持ち上げて
 $T_s-1$ を作用させると根基への線形写像が定まる。この写像が零なら
 商での作用の位数を $N$ として、任意の元の $T_s$ による $N$ 項の和が

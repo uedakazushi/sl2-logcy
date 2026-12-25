@@ -1,103 +1,22 @@
 % !TeX root = ../sl2-logcy.tex
-\section{厳密な開部分の分類}\label{sec:summary}
-単元階数と一般ファイバーで場合分けし、周囲の認識を使って各場合の実現と同型判定をまとめる。
+\subsection{六項の網羅性と同型判定}
+\begin{proof}[定理\ref{th:complete}の証明]
+単元階数は同型で保たれる。定理\ref{th:holes}、\ref{th:conic}で第一項を得る。
+以下 $\ell=1$ とする。単元の定数倍と反転は一般ファイバーの交叉形式を変えない。
+定理\ref{th:structure}の二分で楕円型なら定理\ref{th:ell-main}により第二項である。
 
-\subsection{構造による場合分け}
-\begin{theorem}\label{th:summary}
-$U\subset G$ を厳密な log CY 開部分とし、$\ell$ を定数を除いた単元の階数とする。
-定理\ref{th:holes}により $1\le\ell\le3$ であり、$U$ はちょうど次のいずれか一つに属する。$\ell=1$ の輪型では $U$ はアフィン化 $X$ から互いに交わらない直線を除いたもので（定理\ref{th:lines}）、
-以下では主に $X$ を記す。
-\begin{enumerate}
-\item $\ell=3$：$U\simeq\Gm^3$（定理\ref{th:conic}）。
-\item $\ell=2$：定理\ref{th:conic}の $W_F$。同型は判別曲線の比較で決まる。
-\item $\ell=1$、楕円型：定理\ref{th:ell-main}の二次式の補空間。同型類は七次元の族をなす。
-\item $\ell=1$、輪型で一般点上の境界直交格子が $D_4$：定理\ref{th:all-fricke}の Fricke 三次曲面の五次元族。
-\item $\ell=1$、輪型で分裂トーラスを持つ（$A$ 型、定理\ref{th:recognition}）：
-\begin{enumerate}
-\item 一般点上で $\Gm^2$：定理\ref{th:reducible}の第一項。不変量は二つの可約値の比。
-\item 一列：$G\simeq G_F$ で、厳密性は条件 (i)(ii)、同型は定理\ref{th:one-row-iso}。
-系\ref{cor:one-final}により $\Gamma$ は標準双曲線と同値で、定理\ref{th:standard}の (I)(II) と命題\ref{prop:standard-iso}で分類される。
-\item 二列：$G\setminus E\simeq V_{P,Q}$ で、$P,Q$ は定理\ref{th:punctures}と補題\ref{lem:wt}を満たす（定理\ref{th:axes}）。
-アフィン化同士の同型は系\ref{cor:two-row-finite}により有限回の比較で判定できる。
-$U\ne X$ なら、交換により $X\setminus U=E(x,u)$ かつ両列が (E) を満たす表示が取れ、逆も成り立つ
-（定理\ref{th:removal-presentation}、\ref{th:removal-ends}）。
-系\ref{cor:two-final}により非アフィンな場合は式\eqref{eq:family}の
-$c\ne0$ の $X^\circ$ に限られ、除去する直線は一本である。
-アフィンな場合、同系により端の型 $(2,2,0)$ は存在せず、
-$(3,1,0)$ は一次の直線型に限られる。
-$(2,1,1)$ で有限の端の値が非零なら多項式グラフに帰着する（定理\ref{th:jump-three}）。
-有限の端に零を含む $(2,1,1)$ と $(1,1,2)$ では、定理\ref{th:zero-separation}により
-長さにかかわらず両列が零の上で (E) を満たす。
-$(2,1,1)$ で値が零なら周囲の座標環の候補は有限個である（系\ref{cor:zero-bounded}）。
-多項式グラフに帰着しない場合に残る最小表示は
-$(M,N,R,S)=(2,4,2,3)$ だけである（系\ref{cor:zero-finished}）。
-この周囲は $Y_h\simeq B_{h/2}$ である（命題\ref{prop:zero-cubic-ambient}、\ref{prop:one-ambient}）。
-命題\ref{prop:cubic-open}で開部分の同型を判定し、多項式グラフの族と区別した。
-定理\ref{prop:link-test}より、この三次模型の周囲は $G$ と双正則同型でない。
-$(1,1,2)$ の二値の一つが零なら系\ref{cor:zero-finished}で多項式グラフとなる。
-両値が非零で $M=N=1$ なら系\ref{cor:two-final}第三項で一次の直線型となる。
-両値が非零で $M+N>2$ なら、定理\ref{th:two-value-extension}により
-開部分の同型は周囲に一意に延びる。系\ref{cor:two-value-list}と系\ref{cor:nonzero-again}で
-候補は式\eqref{eq:two-graph-models}の $(+)$ と距離二の修正 $B_\varphi$ に絞られる。
-後者は定理\ref{prop:link-test}で除かれ、前者は全て実現する。
-アフィンな多項式グラフの場合は系\ref{cor:polyrow-restricted-recognition}、
-二項式の全アフィン化の実現は系\ref{cor:two-final}で決まる。
-$G$ の中に実現して同型まで分類した族は、
-$U_{D,B}$（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）、式\eqref{eq:family}の族（定理\ref{th:class}）、
-直線型の一次の場合（定理\ref{th:line-row}、命題\ref{prop:line-iso}）、
-多項式グラフの列で $\Gamma$ が標準の (I)(II)（定理\ref{th:polyrow-standard}、\ref{th:polyrow-II-iso}）、
-二項式の実現可能な場合（系\ref{cor:two-final}）である。
-\end{enumerate}
-\end{enumerate}
-輪型での網羅性は定理\ref{th:cycle-division}による。特に $E$ 型は現れない。
-\end{theorem}
+輪型では定理\ref{th:recognition}の格子を用いる。
+定理\ref{th:etype-none}と系\ref{cor:D-complete}により、分裂トーラスを含まなければ
+$D_4$ 型に限る。定理\ref{th:positive}より $U=X$ で、
+定理\ref{th:all-fricke}と定理\ref{th:fricke}が第三項を与える。
+残る $A$ 型は一般点上の単元階数が順に $2,1,0$ の三つの場合に分かれる。
+階数二は定理\ref{th:reducible}の第一項、階数一は系\ref{cor:one-final}により
+定理\ref{th:standard}の二つの正規形と直線除去に尽きる。
+これで第四、第五項と、大項目相互の分離が従う。
 
-\subsection{アフィン二列の表示}
-以下で用いる表示の性質を記す。
-\begin{description}
-\item[(P)] アフィンな二列の場合、ある表示で多項式グラフの列を持つか、$\deg_t P=1$ の直線型となる。
-ここでは実現する埋め込みの取り直しを許す。
-\end{description}
-
-\begin{theorem}\label{th:conditional}
-\begin{enumerate}
-\item 一列の厳密な開部分は定理\ref{th:standard}の (I)(II) とその許される直線除去で尽くされる。
-\item アフィンな二列は (P) を満たす。
-\item 二列の非アフィンな開部分は式\eqref{eq:family}の $c\ne0$ の $X^\circ$ に限られる。
-\end{enumerate}
-\end{theorem}
-\begin{proof}
-第一項は系\ref{cor:one-final}と定理\ref{th:axis}である。
-第二項は定理\ref{prop:link-test}と系\ref{cor:single-test}による。
-第三項は系\ref{cor:two-final}である。
-\end{proof}
-
-\begin{theorem}[完全分類]\label{th:complete}
-$G$ の厳密な log CY 開部分は、同型を除いて次の族で尽くされ、
-各族の中の同型は括弧内の結果で決まる。異なる項目の族は互いに同型でない。第六項では重複するパラメータをあらかじめ除く。
-\begin{enumerate}
-\item $\ell=3$：$\Gm^3$。$\ell=2$：定理\ref{th:conic}の $W_F$（判別曲線）。
-\item $\ell=1$、楕円型：定理\ref{th:ell-main}の七次元族（直交変換）。
-\item $\ell=1$、$D_4$ 型：定理\ref{th:all-fricke}の五次元族（定理\ref{th:fricke}）。
-\item $\ell=1$、$A$ 型、一般点上で $\Gm^2$：定理\ref{th:reducible}の第一項（二つの可約値の比）。
-\item $\ell=1$、$A$ 型、一列：定理\ref{th:standard}の (I)(II) とその直線除去（定理\ref{th:one-row-iso}、命題\ref{prop:standard-iso}、定理\ref{th:axis}）。
-\item $\ell=1$、$A$ 型、二列では次の互いに素な四族を取る。
-\begin{enumerate}
-\item 式\eqref{eq:family}の $X$ と $c\ne0$ の $X^\circ$。
-条件\eqref{eq:R}を課す（定理\ref{th:necessity}、\ref{th:class}）。
-\item $\deg D,\deg B\ge2$ の $U_{D,B}$。
-$B$ と $1+B(0)+D$ の非零根を単純とする
-（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）。
-\item 定理\ref{th:polyrow-standard}の (II) で同定理の厳密性条件を満たすもの
-（定理\ref{th:polyrow-II-iso}）。
-\item 定理\ref{th:line-row}の一次の直線型で
-$i\ge1,\ \deg\beta\ge i+2$、$\beta$ の非零根が全て単純なもの
-（命題\ref{prop:line-iso}、\ref{prop:line-row-types}）。
-\end{enumerate}
-\end{enumerate}
-\end{theorem}
-\begin{proof}
-定理\ref{th:summary}と定理\ref{th:conditional}により、二列のアフィンな場合だけを確かめればよい。
+二列で $U\ne X$ なら定理\ref{th:removal-presentation}、\ref{th:removal-ends}と
+系\ref{cor:two-final}により (a) の $X^\circ$ で $c\ne0$ の場合に限る。
+以下 $U=X$ とする。系\ref{cor:single-test}と定理\ref{prop:link-test}から (P) を得る。
 (P) の表示で多項式グラフの列があれば、系\ref{cor:polyrow-restricted-recognition}により
 定理\ref{th:polyrow-standard}の正規形を持つ。定理\ref{th:no-III}で (III) が除かれ、
 (I) の $\gamma=0$ は $U_{D,B}$、$\gamma\ne0$ は式\eqref{eq:family}の族となる。
@@ -106,24 +25,18 @@ $\min(\deg D,\deg B)=1$ の $U_{D,B}$ は命題\ref{prop:ad-family}第三項に�
 直線型で $i=0$ または $\deg\beta\le i+1$ のものも式\eqref{eq:family}に含まれ、
 残りは同式の族と $U_{D,B}$ の双方から分離される（命題\ref{prop:line-row-types}第三・四項）。
 (II) と他の三族の分離は定理\ref{th:polyrow-standard}第三項による。
-各族の実現は掲げた厳密性判定の十分性から従う。異なる大項目は単元階数、一般ファイバーの型および
-その幾何的単元階数で区別される（定理\ref{th:structure}、\ref{th:recognition}）。
+各族の実現は掲げた厳密性判定の十分性から従う。
+一列の同型には定理\ref{th:one-row-iso}と命題\ref{prop:standard-iso}、
+二列には図の各判定を使う。一般の二列表示からの有限判定は系\ref{cor:two-row-finite}による。
 \end{proof}
-
-\begin{remark}\label{rem:summary}
-命題\ref{prop:finite-p}は固定した周囲での表示の判定に使える。
-開部分の同型しか要しない場合は、例えば定理\ref{th:zero-two}のように周囲も取り替えられる。
-例外型の非存在には定理\ref{th:etype-none}を用いている。
-例外面を標識した同型の判定だけでは周囲の認識は決まらない
-（命題\ref{prop:one-ambient}の直後の例）。
-\end{remark}
 
 \begin{corollary}\label{cor:complete-link}
 定理\ref{th:complete}の一覧の網羅性、(P)、\eqref{eq:unmarked-test} は同値である。
-従って別稿の非同型定理（定理\ref{prop:link-test}）により三条件が成立する。
 \end{corollary}
 \begin{proof}
-一覧のアフィン二列の各項は (P) の表示を持つ。他の項との区別は
-定理\ref{th:complete}の証明で使った不変量による。逆向きは同定理による。
-最後の二条件の同値は系\ref{cor:single-test}である。
+一覧のアフィン二列は全て (P) の表示を持ち、他の項からは上の不変量で区別される。
+逆に上の証明で定理\ref{prop:link-test}を用いた箇所は (P) の導出だけである。
+最後の二条件の同値は系\ref{cor:single-test}による。
+ここで (P) は周囲の取り替えを許す。固定した埋め込みでの表示の判定は
+命題\ref{prop:finite-p}で行う。
 \end{proof}

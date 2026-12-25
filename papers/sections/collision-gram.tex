@@ -38,10 +38,9 @@ $k_\Gamma=\gcd(a,b)$、節点の場合は $k_\Gamma=0$ とする。
 これは、境界の開軌道の点を吹くと位数零となり、その後は
 単純極の曲線との交点を吹く場合だけ位数零を保てることによる。
 
-ここで $D$ の正則函数は、$X=0$ の近くで $Y$ の Laurent 多項式、
-係数は $X$ の Laurent 級数である。実際、$X\ne0$ では命題\ref{prop:collision-integral}
-により $X^{\pm1},Y,Z$ で表示できる。分母を $X$ の冪に限れるので
-各函数は $X,Y$ の Laurent 多項式である。
+命題\ref{prop:collision-integral}により $X\ne0$ では $X^{\pm1},Y,Z$ が
+座標環を生成する。$Z=-\bar H(X)/Y$ なので $D$ の正則函数は全て
+$X,Y$ の Laurent 多項式である。
 節点の枝の方向に対し、各単項式の重みは非負である。
 二方向があれば、その間の内部の方向では非定数単項式の重みは正となる。
 また同じ射線の開軌道の一点の上にある付値では剰余は定数になる。
@@ -158,21 +157,9 @@ $0<\ord_0 X_i=\nu< e/2$ を共有するとする。
 \end{proposition}
 \begin{proof}
 $\lambda_i\sim X_i$ の選択は一巡で保たれる。定理\ref{th:signed}で長さの主張を得る。
-$S$ を近接する開ファイバーとする。まず自然写像
-\[
- H_c^2(D,\Z)\longrightarrow H_c^2(S,\Z)^{T_0}
-\]
-は同型である。定理\ref{th:charge}の証明と同じく、
-$\mathcal L=R^2 f_!\Z$ は一点に台を持つ切断を持たない。
-ここで $f=t$ であり、低次のコンパクト台消滅は整数係数でも
-滑らかなアフィン三次元多様体に対する双対性と開閉完全列から従う。
-$S$ で局所自明になる底の開集合の埋め込みを $j$ とすると、
-$\mathcal L\to j_*j^*\mathcal L$ は従って単射で、余核は有限個の点に台を持つ。
-$j_*j^*\mathcal L$ のコンパクト台大域切断は零なので、この余核の各茎は
-$H_c^1(\A^1,\mathcal L)\hookrightarrow H_c^3(G,\Z)=\Z$ に入る。
-最後の単射は Leray による。定理\ref{th:collision}から $r_\infty=\epsilon_0=1$ であり、
-零での余核は式\eqref{eq:charge-defects}の
-$\delta_0=0$ から捩れであり、従って零となる。
+$S$ を近接する開ファイバーとする。定理\ref{th:collision}より $r_\infty=\epsilon_0=1$、
+従って式\eqref{eq:charge-defects}より $\delta_0=0$ である。
+式\eqref{eq:charge-integral}は $s=0$ で整数係数の同型を与える。
 
 $D_r$ の元 $\xi=\mathbf1_{I_+}-\mathbf1_{I_-}$ は $T_0$ 不変である。
 この元を $H_2(S,\Z)$ に持ち上げるときも不変である。

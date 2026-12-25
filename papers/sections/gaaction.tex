@@ -1,4 +1,4 @@
-% !TeX root = ../sl2-logcy.tex
+% !TeX root = ../complements.tex
 \section{二列の表示が定める \texorpdfstring{$\mathbb G_a$}{Ga} 作用}\label{sec:gaaction}
 第\ref{sec:bundle-rows}節の束型で用いた $\mathbb G_a$ 作用は、実は全ての二列の表示に付随する。
 これにより表示を固定して一次の局所冪零導分に共役となる場合が分かり、二列の表示の問題は
@@ -12,22 +12,22 @@ $G$ 上の局所冪零導分の問題として述べ直せる。記号は第\ref
 \]
 $U\subset G$ なら、その導分 $\delta_U$ は $G$ の局所冪零導分に延び、$\delta_U(x)=\delta_U(u)=0$、$\delta_U(t)=xu$ を満たす。
 \item $E$ の外での固定点は、$C_x\to\Gm$（$u$ による射影）と $C_u\to\Gm$（$x$ による射影）の分岐点の上の直線である。
-特に両列がそれぞれ $u$、$x$ の上のグラフなら作用は $E$ の外で自由である。
+定値射では全点を分岐点と数える。両列がそれぞれ $u$、$x$ 上のグラフなら $E$ の外で自由である。
 \item $u|_{C_x}$ と $x|_{C_u}$ がともに定数でなければ $\ker\delta_U=\C[x,u]$ である。
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-第一項。差 $P(t+sxu,u)-P(t,u)$ は $xu$ で割り切れるので式は多項式であり、二つの方程式を保つ。
-$xu\ne0$ では $X=P/x$、$W=Q/u$ から二つのチャートの式は一致し、群の法則も直接確かめられる。
-$G\setminus V_{P,Q}=E$ は余次元二で $G$ は正規なので、導分は $\C[G]=\C[V_{P,Q}]$ の導分である。
+差 $P(t+sxu,u)-P(t,u)$ と $Q$ に対する同様の差は $xu$ で割り切れる。
+従って各チャートで正則であり、重なりでは $t$ の平行移動なので群作用を得る。
+正規性と $\operatorname{codim} E\ge2$ より $\C[G]=\C[V_{P,Q}]$ だから
+作用は $G$ に延びる。$xu\ne0$ では $t$ が動き、$x=0,\ u\ne0$ では
+$\delta X=uP_t$ だから固定点は滑らかな $C_x$ 上の射影の分岐点の上にある。
+他方の軸も同様で、射影が定数ならその軸全体が固定される。
 
-第二項。$xu\ne0$ では $t$ が動く。$x=0$、$u\ne0$ では $t$ は動かず $\delta X=uP_t(t,u)$ である。
-$C_x$ は滑らかなので、$P_t=0$ の点はちょうど $u$ への射影が分岐する点である。
-
-第三項。$G_{xu\ne0}\simeq\Gm^2\times\A^1_t$ で軌道は $t$ 方向の直線だから、不変有理函数体は $\C(x,u)$ であり、
-$\ker\delta_U=\C[G]\cap\C[x^{\pm1},u^{\pm1}]$ である。$g/(x^iu^j)$（$g\in\C[x,u]$ は $x,u$ と互いに素）が $G$ 上正則なら、
-$g$ は $x=0$ の因子の像 $\{(0,u(p)):p\in C_x\}$ で消える。$u|_{C_x}$ が定数でなければこれは $u$ 軸の稠密部分なので
-$x\mid g$ となり矛盾する。$u$ も同様である。
+定理\ref{th:axes}より $\ker\delta_U=\C[G]\cap\C[x^{\pm1},u^{\pm1}]$ である。
+既約分数の分母に $x$ が現れると、分子は $x=0$ の像で消える。
+$u|_{C_x}$ が非定数ならこの像は $u$ 軸で稠密だから分子も $x$ で割れてしまう。
+$u$ も同様である。
 \end{proof}
 
 $G$ を $\mathrm{SL}_2$ と同一視すると、$O_4$ の単位成分は $(g,h)\cdot M=gMh^{-1}$ で作用する。
@@ -46,11 +46,15 @@ $\delta_c$ は二本の直線 $\{A=0,\ P=Q=\pm1\}$ を固定し、$\ker\delta_c=
 特に $\delta_0$ と $\delta_c$ は $\operatorname{Aut}(G)$ の中でも共役でない。
 \end{lemma}
 \begin{proof}
-冪零元 $(n_1,n_2)$ の各成分は零か $N$ に共役で、$(N,\lambda N)$ は第二成分の対角行列の共役で $(N,N)$ に移る。
-転置 $M\mapsto M^{\mathsf T}$ は $O_4$ の元で二つの成分を入れ替える。従って類は $(N,0)$ と $(N,N)$ の二つである。
-$\delta_0$ の軌道は第一の行を固定した直線で、商は $\A^2\setminus0$ 上の主束（第\ref{sec:ambient}節の類 $(xy)^{-1}$）である。
-従って局所切片を持たない点は原点だけで、plinth イデアルは $(A,Q)$ を含む真のイデアルなので $(A,Q)$ に等しい。
-$\delta_c$ の零点は $A=0$、$P=Q$ で、$PQ=1$ から主張を得る。
+$\mathfrak{sl}_2$ の非零冪零元は全て共役で、転置は二因子を交換するから、
+零でない成分の数に応じて二つの型を得る。
+$\delta_0$ は $(A,Q)$ による $\A^2\setminus0$ 上の主束を与え、
+その不変環は $\C[A,Q]$ である。plinth イデアルは $(A,Q)$ を含み、
+一を含めば大域切片により商射が $\A^2$ 全体に全射となるから $(A,Q)$ に等しい。
+
+$\delta_c$ の固定直線は $A=0,\ P=Q,\ PQ=1$ から従う。
+$S=P+Q$ と置けば $A\ne0$ で $P/A$ が切片なので不変環は $\C[A^{\pm1},S]$、
+$A=0$ では $S=P+1/P$ が全ての値を取るので大域的な不変元の分母に $A$ は現れない。
 \end{proof}
 
 \begin{theorem}\label{th:standard-lnd}
@@ -100,32 +104,29 @@ $x=p$、$u=A$ は $\delta_c$ で消え、$\delta_c q=\delta_cP=A$ なので $\de
 \[
  u=A,\qquad x=p=P+Q+\gamma,\qquad t=pq+\varphi(A),\qquad q=P+H(p)
 \]
-と書ける（$H\in\C[p]$、$\varphi\in\C[A]$、$p,q$ の定数倍を除く）。従って $U$ は定理\ref{th:polyrow-standard}の (II)、(III)、
+と書ける（$H\in\C[p]$、$\varphi\in\C[A]$、座標と $t$ の定数倍を除く）。従って $U$ は定理\ref{th:polyrow-standard}の (II)、(III)、
 または $\deg H\le1$ の退化した場合であり、後者は (I) に帰着する。
 \end{theorem}
 \begin{proof}
-共役で $\delta_U=\lambda\delta_c$、$t$ を定数倍して $\lambda=1$ とする。$S=P+Q$ と置くと $\ker\delta_c=\C[A,S]=\C[x,u]$ なので、
-$(x,u)=\sigma(A,S)$、$\sigma\in\operatorname{Aut}(\A^2)$ と書ける。商写像 $\pi=(A,S):G\to\A^2$ のファイバーは、
-$A\ne0$ では一つの軌道、$A=0$、$S\ne\pm2$ では二本の軌道、$(0,\pm2)$ では一本の固定直線である。
-$L_1=\{\sigma_1=0\}$、$L_2=\{\sigma_2=0\}$、$z_0=\sigma^{-1}(0,0)$ と置く。
+共役と $t$ の定数倍で $\delta_U=\delta_c$ とする。$S=P+Q$ と置けば
+$\C[A,S]=\ker\delta_c=\C[x,u]$ である。$(A,S)$ のファイバーは
+$A=0,\ S\ne\pm2$ では $P+1/P=S$ の二根に対応する二本の直線である。
+一方、定理\ref{th:axes}から $xu\ne0$ 上では一本の直線なので、
+商平面上で $A$ は $xu$ を割る。従って交換と $u,t$ の同時の定数倍で $u=A$ とでき、
+$x=\kappa S+g(A)$、$\kappa\ne0$ となる。
+$x,t$ を同時に $\kappa$ で割って $\kappa=1$ とし、
+$r=(g(A)-g(0))/A$ に対して新座標 $P+Ar,\ B+rQ$ を $P,B$ に用いる。
+これで $x=S+\gamma,\ \gamma=g(0)$ となり、$\delta_c$ の式も変わらない。
 
-$L_1\ne\{A=0\}$ と仮定する。$\{x=0,\ u\ne0\}=\pi^{-1}(L_1\setminus z_0)$ は $C_x\times\A^1_X$ で、各直線は軌道か固定直線である。
-従って $C_x$ の点は $\pi^{-1}(L_1\setminus z_0)$ の直線に対応し、$u|_{C_x}:C_x\to L_1\setminus z_0$ は $A\ne0$ の点の上で単射、
-従って双有理である。滑らかな曲線の間の双有理な射は開埋め込みである。よって $L_1\setminus z_0$ の点で $A=0$ のものはなく
-（$S\ne\pm2$ なら二点が、$S=\pm2$ なら命題\ref{prop:canonical-ga}の第二項により分岐点が上にあることになる）、
-$L_1\cap\{A=0\}\subset\{z_0\}$ である。
-
-一方、$xu=\delta_ct$ は固定点で零なので、$\pi$ による固定点の像 $(0,\pm2)$ で $xu$ は消える。つまり $(0,\pm2)\in L_1\cup L_2$ である。
-$L_1,L_2$ がともに $\{A=0\}$ でなければ、上の議論から $\{A=0\}$ との交点は高々 $z_0$ の一点で、二点 $(0,\pm2)$ を含めない。
-従って、$x,u$ を交換すれば $L_2=\{A=0\}$、すなわち $u=\kappa A$ である。$\sigma$ は自己同型なので $x=\kappa'S+g(A)$ と書ける。
-
-$\delta_c(uP)=uA$ なので $\kappa^{-1}t-xP\in\ker\delta_c$ であり、$t=\kappa(xP+h(A,S))$ と書ける。
-$r=(g(A)-g(0))/(\kappa'A)$ と置き、$G_0$ の自己同型 $P\mapsto P+Ar$、$B\mapsto B+rQ$ を施すと $x=\kappa'S+g(0)$ となる。
-このとき $t/\kappa=xP+h_2(A,x)$ で、$h_2(A,x)=\varphi_1(A)+xH_1(A,x)$、$H_1(A,x)=H(x)+Am(A,x)$ と分ける。
-$m\in\C[A,S]$ なので $P\mapsto P+Am$、$Q\mapsto Q-Am$、$B\mapsto B+m(Q-P)-Am^2$ は $S$ と $A$ を保つ自己同型であり、
-$t/\kappa=x(P+H(x))+\varphi_1(A)$ を得る。$p=x$、$q=P+H(p)$ と置き、$p,q$ と $t$ の定数倍を調整すれば主張の形である。
-$q=P+a(p-\gamma)+\beta$ は定理\ref{th:polyrow-standard}の (II) の $q=(1+a)P+aQ+\beta$ に等しく、$\deg H\ge2$ が (III) である。
-$\deg H\le1$ で $a\in\{0,-1\}$ または $H$ が定数なら、同定理の証明により (I) に帰着する。
+$\delta_c(xP)=xA$ より $t-xP\in\C[A,x]$ なので、
+$t=xP+\varphi(A)+xH(x)+xA m(A,x)$ と書ける。$A,S$ を保つ座標変換
+\[
+ (P,Q,B)\longmapsto(P+Am,Q-Am,B+m(Q-P)-Am^2)
+\]
+で最後の項を吸収すれば主張の形になる。
+$\deg H\ge2$ なら (III)、$H=a(x-\gamma)+\beta$ なら
+$q=(1+a)P+aQ+\beta$ なので $a\ne0,-1$ では (II)、
+残りは $p,q$ の交換により (I) に帰着する。
 \end{proof}
 
 \begin{corollary}\label{cor:linear-lnd}
@@ -145,8 +146,14 @@ $\deg H\le1$ で $a\in\{0,-1\}$ または $H$ が定数なら、同定理の証�
  \delta'=x\,\partial_t+P_t(t,u)\,\partial_X,\qquad \delta_U=u\,\delta'
 \]
 と書ける。$\delta'$ は作用 $t\mapsto t+sx$、$X\mapsto X+(P(t+sx,u)-P(t,u))/x$ の導分で、核は $\C[u,W]$ である。
-一般に $\C[G]$ は一意分解整域なので、局所冪零導分 $\delta$ は $\delta=f\delta^\flat$（$f\in\ker\delta$、$\delta^\flat$ の像の生成するイデアルは
-核の元で割り切れない）と一意に書ける。列が定数でなければ $\delta_U^\flat=\delta_U$、直線型では $\delta_U^\flat=\delta'$ である。
+実際、$x\ne0$ では不変環は $\C[u,W,1/x]$ で、$x=0$ の像は
+双曲線 $1+uW=0$ に稠密なので分母は消える。
+一般に局所冪零導分 $\delta\ne0$ は $\delta=f\delta^\flat$、$f\in\ker\delta$、
+$\delta^\flat$ が固定因子を持たない形に、非零定数倍を除いて一意に書ける。
+実際、一意分解性から像の最大公約元 $f$ があり、$f\mid\delta f$ と
+局所冪零性より $\delta f=0$ である（$\delta$ による次数は積で加法的である）。
+両射影が非定数なら命題\ref{prop:canonical-ga}より $\delta_U^\flat=\delta_U$、
+直線型では $P_t$ が $C_x$ 上で恒等的に消えないので $\delta_U^\flat=\delta'$ である。
 
 \begin{proposition}\label{prop:line-lnd}
 直線型 $H_P\simeq G$ について次が成り立つ。
@@ -242,13 +249,10 @@ $X\setminus U=E(x,u)$ であり、
 また全ての表示での線形化には命題\ref{prop:ga-mutation}の反例がある。
 
 \begin{remark}\label{rem:gaaction}
-\begin{enumerate}
-\item 二列の表示は、$G$ 上の局所冪零導分 $\delta$ で核が $\C[x,u]$（$x,u$ は素元）となるものと、$\delta t=xu$ を満たす $t$ の組に対応する。
-実際、逆にそのような組があれば $t/(xu)$ は $xu\ne0$ での切片なので $G_{xu\ne0}\simeq\Gm^2\times\A^1_t$ となり、定理\ref{th:axes}と同じ形の表示が得られる。
-従って二列の場合の分類は、この形の組の $\operatorname{Aut}(G)$ による分類に帰着する。
-\item 一次の導分の二つの類はそれぞれ定理\ref{th:polyrow-standard}の (I) と (II)(III) に対応する。
-束型で長さ二以上のもの（$X_*$ など）、$V_1$、二項式の (I)(II) は指定した表示では一次でない導分を与える候補である。
-$\C^3$ では一次に共役でない局所冪零導分（Bass の例）が知られており、$G$ でも核の元の倍 $f\delta_0$ などは一次でない。
-\item $\delta_c$ 型の正規形で $\deg h\ge2$ のものは定理\ref{th:no-III}により非厳密である。
-\end{enumerate}
+両軸の射影が非定数なら、指定した表示から
+$\ker\delta=\C[x,u],\ \delta t=xu$ を得る。逆にこうした導分と函数からは、
+$t/(xu)$ が切片となるので $G_{xu\ne0}\simeq\Gm^2\times\A^1_t$ を復元できる。
+二列の厳密な開部分の分類には、両軸の表示と厳密性の条件を課し、
+さらに命題\ref{prop:ga-mutation}のような表示の交換を考慮する必要がある。
+$\delta_c$ 型のうち (III) は定理\ref{th:no-III}により非厳密である。
 \end{remark}

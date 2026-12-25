@@ -1,16 +1,79 @@
 % !TeX root = ../sl2-logcy.tex
-\section{二列の周囲が束になる場合と一列が直線の場合}\label{sec:bundle-rows}
-第\ref{sec:axes}節の二列の $A$ 型を考え、記号 $t,x,u,X,W,P,Q,C_x,C_u,k_x,k_u,m,N,E$ を同節の意味で使う。
-式\eqref{eq:row-charts}の二つのチャートを $xu\ne0$ の部分で貼った多様体を $V_{P,Q}$ と書く。
-$U\subset G$ なら $V_{P,Q}=G\setminus E$ である。
-本節では二つの特別な場合に周囲の認識問題を解く。
-\begin{itemize}
-\item 両列がそれぞれ座標 $u,x$ 上のグラフで、$t$ の係数が単項式の場合（束型）。
-$(x,u)$ は穴あき平面上の主 $\mathbb G_a$ 束を与え、第\ref{sec:ambient}節の留数と長さで判定できる。
-\item 一方の列が $\A^1$ に同型な場合（直線型）。$V_{P,Q}$ は $\A^4$ の超曲面であり、
-他方の列が $u$ 上のグラフで開部分が厳密なら、常に $G$ に同型である。
-\end{itemize}
-この結果、両列の長さが任意の新しい族と、端の型 $(k_x,k_u,m)=(3,1,0)$ の族が $G$ の中に実現する。
+\section{二列の表示の比較と束型・直線型の分類}\label{sec:bundle-rows}
+第\ref{sec:axes}節の二列の記号を使い、式\eqref{eq:row-charts}の二チャートを
+$xu\ne0$ で貼った多様体を $V_{P,Q}$ と書く。$G$ 内での表示なら $V_{P,Q}=G\setminus E$ である。
+まず一般ファイバーの全ての表示を比較し、次に両列が Laurent 多項式のグラフとなる場合と
+一列がアフィン直線となる場合を調べる。
+
+\subsection{一般ファイバーの二列と座標交換}
+滑らかな完備トーリック曲面上で境界成分を含まない曲線 $C$ を考える。
+各射線の原始ベクトルを対応する境界成分との交点数だけ並べ、
+正の巡回順に $v_1,\ldots,v_s$ と書く。このとき
+\begin{equation}\label{eq:nonaff-vector}
+ C^2=\sum_{i<j}\det(v_i,v_j),\qquad
+ C^2=s-2\quad\text{（$C$ が滑らかな既約有理曲線の場合）}.
+\end{equation}
+第二式は随伴公式である。第一式を示す。
+トーリック曲面の曲線錐は境界成分で生成され、これらとの交点数は非負なので $C$ はネフである。
+対応する多角形の各辺の格子長がこの交点数だから、辺を単位格子線分に分けたベクトルは
+$v_i$ を一斉に直角回転したものである。よって行列式の和は面積の二倍となる。
+一方、境界因子による表示 $C\sim\sum a_\rho D_\rho$ で、格子長 $C\cdot D_\rho$ と
+符号付き高さ $a_\rho$ の積を足せば同じ量が $C^2$ に等しいと分かる。
+多角形が線分ならいずれも零である。
+
+\begin{lemma}\label{lem:one-split-mutations}
+$K=\C(t)$ 上の二列の開曲面 $xX=P(u),\ uW=Q(x)$ を考える。
+$P(0)Q(0)\ne0$ で、$P,Q$ はそれぞれ次数 $m,n\ge1$ の既約多項式とする。
+同じ曲面の二列の表示は、列を対応させれば、有限回の$x\leftrightarrow X,\ u\leftrightarrow W$ の交換と $K^*$ 倍で得られる。
+従って各列の根の集合は $z\mapsto\mu z$ または $z\mapsto\mu/z$、$\mu\in K^*$ で移り合う。
+特に長さ $m$ の列で根の積を $D,D'$ とすれば、$D'/D$ または $D'D$ は $K$ の $m$ 乗である。
+\end{lemma}
+\begin{proof}
+別の表示の一つの軸を $L$ とし、幾何的には $r$ 本の共役な直線の和であるとする。
+その表示の $(\mathbb P^1)^2$ の二辺上の根を吹いた完備化では
+$\bar L^2=-r$ で、各直線の閉包は境界の滑らかな部分に一点で横断する。
+元の表示の完備化との最小共通解消は境界の節点だけを吹いて得られる（第\ref{sec:base}節）。
+実際、トーラス上の単元で両軸に沿って位数零のものは定数だから、
+二つの対数体積形式は定数倍である。節点以外を吹いて生じる曲線とその上の例外曲線は
+極にならず、両側で例外的になる。従って上の二つの性質は共通解消でも保たれ、
+共通解消はある滑らかな完備トーリック曲面 $V$ で元の $P,Q$ の根を吹いたものである。
+
+$x,u$ の $L$ の全幾何的成分上での次数の和を $p,q$ とし、まず両方が正とする。
+共役性から各成分上で二つの次数は $p/r,q/r$ である。
+$V$ での像 $C$ は $x=0$ の $m$ 個の根にそれぞれ重複度 $p/m$、
+$u=0$ の $n$ 個の根にそれぞれ重複度 $q/n$ を持つ。
+実際、前者の例外曲線との交点数の和は $L$ 上の $x$ の零点の総数で、
+Galois 共役性から全て等しい。後者も同様である。
+残る境界との交点は $L$ の各成分の無限遠で、対応するベクトルは
+いずれも $(-p/r,-q/r)$ である。
+無限遠は $V$ の二つの負の方向の間にあり、吹き下ろされた根とは異なる。
+よって式\eqref{eq:nonaff-vector}の第一式を
+$(1,0)^p,(0,1)^q,(-p/r,-q/r)^r$ に適用して $C^2=pq$ を得る。
+根の吹き上げによる自己交点数の変化から
+\[
+ \frac{p^2}{m}+\frac{q^2}{n}-pq=r.
+\]
+$2p\le mq$ と $2q\le np$ が同時に成り立つと左辺は非正である。
+一方、二つの交換はそれぞれ $p\mapsto mq-p,\ q\mapsto np-q$ と作用するから、
+次数の和を真に減らせる。
+
+この操作を続けると $x$ か $u$ が $L$ の各成分上で定数になる。
+その値が零ならば既に軸である。例えば $x$ が各成分で非零定数なら、
+$u$ も定数の場合は $u=0$ で既に軸である。そこで $u$ が定数でないとする。
+従って $uW=Q(x)$ と直線上の単元が定数であることから $W=0$ である。
+$u$ が非零定数の場合も同様である。各軸は $K$ 上既約なので、もう一度の交換と
+必要なら列の入れ替えにより $L=(u=0)$ としてよい。
+
+二つの表示の $u$ は同じ被約因子を定めるので、単元が $K^*$ のみであることから
+$K^*$ 倍を除いて一致する。$u$ の一般ファイバーは乗法群なので、
+他方の $x$ は $K(u)^*$ の元と $x$ または $X$ の積である。
+$x\leftrightarrow X$ の後、$g(u)x$ と書く。$P$ の根以外の非零有限値では
+その上の因子で両者の位数は零である。$u=0$ の上でも両者は単元である。
+$P$ の根の上では $xX=0$ の二成分で $x$ の位数は $1,0$ であり、
+他方の座標の位数も順序を除いて $1,0$ である。
+従って $g$ は全ての有限値で位数零となり、$g\in K^*$ である。
+例えば $x$ の交換は $u=0$ 上で $x\mapsto P(0)/x$ だから、後半も従う。
+\end{proof}
 
 \subsection{束型}
 $\kappa,\gamma\in\C^*$、$e,f\ge0$、$\beta\in\C[u]$、$\delta\in\C[x]$ とし
@@ -37,45 +100,35 @@ $e=f=0$ では $\xi=r(\xi)x^{-1}u^{-1}$ である。
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-二つの方程式が作用で保たれることは直接確かめられる。$u\ne0$ 上の点 $(x,u)$ のファイバーは、
-$x\ne0$ なら $t$ を自由として $X$ が決まり、$x=0$ なら $t=\beta(u)/(\kappa u^e)$ で $X$ が自由である。
-$x\ne0$ でも同様である。$x=u=0$ の点は $V_{P,Q}$ にない。従って作用は自由で、商は $\A^2_*$ である。
-局所切片 $X/(\kappa u^{e+1})$ と $W/(\gamma x^{f+1})$ はどちらも作用で $s$ だけずれ、
-$X=P/x$、$W=Q/u$ を代入すると差は
-\[
- \frac{\kappa u^et-\beta}{\kappa xu^{e+1}}-\frac{\gamma x^ft-\delta}{\gamma x^{f+1}u}=\xi
-\]
-となる。アフィン性は補題\ref{lem:bundle-length}の前の \cite[Proposition 1.2]{DF} による。
-$U\subset G$ なら $G$ は $V_{P,Q}$ のアフィン化なので $E=\varnothing$ である。
+$u\ne0$、$x\ne0$ の各チャートで $X/(\kappa u^{e+1})$、$W/(\gamma x^{f+1})$ が
+束の座標になり、表示した作用はそれぞれに $s$ を加える。
+両座標の差が $\xi$ で、その $x^{-1}u^{-1}$ の係数が第二項の留数である。
+$\xi\ne0$ なら \cite[Proposition 1.2]{DF} によりアフィンであり、
+$U\subset G$ ならそのアフィン化 $G$ と一致する。
 
-$H^1(\A^2_*,\mathcal O)$ で $\beta(u)/(xu^{e+1})$ のうち残るのは $j\le e$ の $\beta_jx^{-1}u^{j-e-1}$ である。
-$\delta$ の側も同様なので
-\[
- \xi=\sum_{k=1}^{e+1}a_kx^{-1}u^{-k}+\sum_{k=2}^{f+1}b_kx^{-k}u^{-1},\qquad
- a_{e+1}=-\frac{\beta_0}{\kappa},\quad b_{f+1}=\frac{\delta_0}{\gamma},\quad a_1=r(\xi)
-\]
-と書ける。ここで $a_1=\delta_f/\gamma-\beta_e/\kappa$ であり、第二項を得る。
-$t|_{C_x}=\sum_j(\beta_j/\kappa)u^{j-e}$ の定数項は $\beta_e/\kappa$ である。
+$xu\xi=0$ なので $\C[x,u]\xi$ は $\xi$ と
+$u^j\xi$ ($1\le j\le e$)、$x^j\xi$ ($1\le j\le f$) で張られる。
+$e>0$ なら $\beta_0\ne0$ だから前者の列は三角変換により
+$x^{-1}u^{-1},\ldots,x^{-1}u^{-e}$ の基底を与える。後者も同様で、
+両部分空間の共通部分は $ef>0$ で $\C x^{-1}u^{-1}$、他の場合は零である。
+$e+f>0$ なら $\xi$ は一段高い極を持つので、第三項を得る。
 
-$xu\xi=0$ なので $\C[x,u]\xi$ は $\xi$、$u^j\xi$ ($1\le j\le e$)、$x^j\xi$ ($1\le j\le f$) で張られる。
-$u^j\xi=\sum_{k>j}a_kx^{-1}u^{j-k}$ であり、$a_{e+1}\ne0$ ($e\ge1$) から
-$u\xi,\dots,u^e\xi$ は $x^{-1}u^{-1},\dots,x^{-1}u^{-e}$ の張る $e$ 次元の空間を張る。
-$x^j\xi$ も同様に $f$ 次元の空間を張り、二つの空間の共通部分は $e,f\ge1$ のとき $\C x^{-1}u^{-1}$ である。
-$\xi$ 自身は $x^{-1}u^{-e-1}$ または $x^{-f-1}u^{-1}$ の項を持つのでこれらに含まれない。
-これで第三項を得る。
-
-第四項。$e=0$ なら $u\xi=0$ である。$e=1\le f$ なら $u\xi=a_2x^{-1}u^{-1}$、$x^f\xi=b_{f+1}x^{-1}u^{-1}$ なので
-$u-(a_2/b_{f+1})x^f\in\operatorname{Ann}\xi$ である。$f\le1$ も対称である。
-逆に $e,f\ge2$ とし、$g=\lambda x+\mu u+g_2$ ($g_2\in\mathfrak m^2$) が $\xi$ を消すとする。
-$g\xi$ の $x^{-1}u^{-e}$ の係数を見る。$x^au^b$ ($a+b\ge2$) は $x^{-1}u^{-k}$ ($k\le e+1$) を
-$x^{-1}u^{-e}$ に移さない。$x^{-k}u^{-1}$ の項の $u$ の指数は $-1$ 以上で $-e$ にならない。
-従って係数は $\mu a_{e+1}$ であり、$\mu=0$ となる。同様に $\lambda=0$ である。
+$e=0$ なら $u\xi=0$、$e=1\le f$ なら $u\xi$ と $x^f\xi$ が非零で比例する。
+$f\le1$ の場合も対称である。逆に $e,f\ge2$ なら
+$g=\lambda x+\mu u+g_2$、$g_2\in\mathfrak m^2$ に対し
+$g\xi$ の $x^{-1}u^{-e},x^{-f}u^{-1}$ の係数は
+$-\mu\beta_0/\kappa,\lambda\delta_0/\gamma$ である。
+よって $g\xi=0$ なら $\lambda=\mu=0$ となる。
 \end{proof}
 
 \begin{theorem}\label{th:bundle-rows}
-式\eqref{eq:bundle-rows}の $V_{P,Q}$ について次が成り立つ。$r=r(\xi)$、$\ell=\ell(\xi)$ と書く。
+式\eqref{eq:bundle-rows}で $r=r(\xi)$、$\ell=\ell(\xi)$ と書くと
+\[
+ V_{P,Q}\simeq G\iff\ell=1\iff e=f=0,\quad r\ne0.
+\]
+さらに次が成り立つ。
 \begin{enumerate}
-\item $V_{P,Q}\simeq G$ なら $r\ne0$ である。
+\item $r=0$ なら $V_{P,Q}\not\simeq G$ である。
 \item $e=f=0$ かつ $r\ne0$ なら $V_{P,Q}\simeq G$ である。さらに $U\subset G$ で $e=f=0$ なら
 定理\ref{th:punctures}から $r\ne0$ が従う。
 \item $\min(e,f)\le1$、$\ell\ge2$、$r\ne0$ なら、$V_{P,Q}$ は命題\ref{prop:graph-type}の $m=\ell$ の $G_F$ に同型であり、
@@ -85,9 +138,9 @@ $x^{-1}u^{-e}$ に移さない。$x^{-k}u^{-1}$ の項の $u$ の指数は $-1$ 
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-第一項は補題\ref{lem:bundle-length}の第一項である。$G$ の類 $(xy)^{-1}$ の留数は零でない。
+同値と第一項は命題\ref{prop:bundle-rows}と定理\ref{th:torsor-recognition}を合わせれば従う。
 
-第二項。$X,W$ を定数倍して $\kappa=\gamma=1$ とする。$\delta(x)=\delta_0+x\tilde\delta(x)$、
+第二項。$P,X$ と $Q,W$ をそれぞれ $\kappa,\gamma$ で割り $\kappa=\gamma=1$ とする。$\delta(x)=\delta_0+x\tilde\delta(x)$、
 $\beta(u)=\beta_0+u\tilde\beta(u)$ とし、$X'=X-\tilde\delta(x)$、$W'=W-\tilde\beta(u)$ と置けば
 \[
  xX'-uW'=(t-\beta(u))-(t-\delta(x))-x\tilde\delta+u\tilde\beta=\delta_0-\beta_0=r
@@ -97,13 +150,9 @@ $\beta(u)=\beta_0+u\tilde\beta(u)$ とし、$X'=X-\tilde\delta(x)$、$W'=W-\tild
 $C_x,C_u$ は $t=\beta_0$ と $t=\delta_0$ にそれぞれ零端を一つ持ち、無限遠の端は一つずつである。
 $r=0$ なら二つの零端は同じ値にあり、組の数は一となって定理\ref{th:punctures}に反する。
 
-第三項。命題\ref{prop:bundle-rows}の第四項により、$\operatorname{Ann}\xi$ は一次の部分が零でない元を含む。
-$\C[x,u]/\operatorname{Ann}\xi$ は長さ $\ell$ の局所環で、その極大イデアルは一元で生成される。
-従って原点を固定する $\A^2$ の自己同型 $\phi$ で $\phi^*\operatorname{Ann}\xi\ni u$ となるものがある。
-$\xi'=\phi^*\xi$ は $u$ で消えるので $\xi'=h(x)/(x^\ell u)$、$\deg h<\ell$ と書け、長さが $\ell$ なので $h(0)\ne0$ である。
-留数が零でないことは補題\ref{lem:bundle-length}により保たれるので $h_{\ell-1}\ne0$ である。
-全空間は基底の自己同型による引き戻しで変わらないので、命題\ref{prop:graph-type}の第二項から
-$V_{P,Q}\simeq G_F$、$F=q^\ell p-h(q)$ を得る。その第三項から主張が従う。
+第三項は命題\ref{prop:bundle-rows}第四項と定理\ref{th:torsor-recognition}の証明の
+曲線上の場合による。すなわち底の座標を取り直すと $\xi=h(x)/(x^\ell u)$、
+$\deg h<\ell$、$h(0)\ne0$ となり、命題\ref{prop:graph-type}を適用できる。
 第四項は命題\ref{prop:bundle-rows}である。
 \end{proof}
 
@@ -144,36 +193,28 @@ $\deg D=1$ も対称である。$\deg B,\deg D\ge2$ なら $U_{D,B}$ は式\eqre
 逆向きは定理\ref{th:bundle-rows}の第二項の証明で $\kappa=\gamma=1$、$r=\delta_0-\beta_0$ とし、
 $a=x$、$b=u$、$d=X'/r$、$c=W'/r$ と置けば $t/r=ad+(\delta-\delta_0)(a)/r+\beta(b)/r$ となる。
 
-第二項。必要性は定理\ref{th:winding}による。$t=0$ 上の $C_x$ の点で $u$ は有限非零なので、そこで分岐してはならない。
-十分性は命題\ref{prop:compact}の証明と同じ二種類のブローアップで示す。$(\mathbb P^1)^3_{x,u,t}$ をトーリック境界とともに取る。
-面 $x=0$ の中の $C_x$ の閉包は $\mathbb P^1_u$ 上の多項式のグラフ $t=B(u)$ であり滑らかである。
-$t=0$ との交点は単根の仮定から横断的である。$u=0$ との交点 $t=B(0)$ は $B(0)\ne0$ なら角でなく、
-グラフなので面 $u=0$ に横断的である。$B(0)=0$ なら角 $(u,t)=(0,0)$ に枝 $(\tau,\tau^k\epsilon(\tau))$ で来る。
-無限遠では角 $(u,t)=(\infty,\infty)$ に同じ形の枝で来る。角は他の二つの境界の交叉層を吹いて処理する。
-$C_u$ の閉包も同様である。二曲線は直線 $x=u=0$ 上でそれぞれ $t=B(0)$、$t=1+B(0)$ を通るので交わらない。
-最後に二曲線を吹いて例外面を境界から外せば、開部分は $xu\ne0$ のトーラスと $C_x\times\A^1$、$C_u\times\A^1$ の
-$t\ne0$ の部分の和であり、式\eqref{eq:row-charts}で $V_{P,Q}\setminus\{t=0\}=U_{D,B}$ と一致する。
-二曲線の点の上の例外曲線のうち面 $u=0$ や $x=0$ にあるものは境界の狭義変換に含まれるので、$x=u=0$ の点は加わらない。
-アフィン性は第一項と命題\ref{prop:bundle-rows}による。
+第二項。$E=\varnothing$ なので、二チャートに対する定理\ref{th:criterion}を適用する。
+$t=B(u)$ のグラフの端は $u=0,\infty$ と $B$ の非零根である。最初の二つでは
+位数ベクトルの第一成分がそれぞれ $1,-1$ となる。非零根 $u_0$ では
+$(0,\ord_{u_0}B)$ なので、原始性は単純根であることに等しく、
+単純根同士は $u_0$ の値で区別される。他方のグラフでも同様で、
+条件 (E) が十分性を、零上の原始性が必要性を与える。
+$t$ の任意のファイバーは $ab\ne0$ でトーラス、その外では有限本の直線なので
+被約既約である。従って単元階数は一であり、列の長さと端は二つのグラフから読める。
 
 第三項。$\deg B=1$、$B=\beta_1b+B(0)$ とする。式\eqref{eq:family}の $G$ の座標を $(x_0,b_0,r_0,z_0)$ と書き、
 $x_0=a$、$b_0=d$、$r_0=\beta_1c$、$z_0=-b/\beta_1$ と置くと $x_0b_0+r_0z_0=ad-bc=1$ である。
 式\eqref{eq:family}で $P_{\eqref{eq:family}}=0$、$c_{\eqref{eq:family}}=1+B(0)$ とした $f=(z_0-1)r_0-D(x_0)-c_{\eqref{eq:family}}$ は
 $-ad-\beta_1c-D(a)-B(0)$ に等しく、行列の転置 $b\leftrightarrow c$ の後で $-f_{D,B}$ となる。
 
-後半を示す。開部分の同型は単元を $\lambda t^{\pm1}$ に移し、一般点上の曲面の同型を誘導する。
-定理\ref{th:recognition}により境界直交格子の $A$ 型の成分は列に対応し、Galois 作用は根の置換から来る。
-従って各列の根の被覆の正規完備化は、底の変換 $t\mapsto\lambda t^{\pm1}$ と列の交換を除いて開部分の不変量であり、
-補題\ref{lem:period}により長さ二以上の列の長さも保たれる。
-$U_{D,B}$ の二つの被覆はいずれも $t=\infty$ 上で一点である。式\eqref{eq:family}で $q,a\ge2$ とする。
-長さ $q$ の列の被覆 $s=uF(u)/(1+u)$ は $s=\infty$ 上に二点 $u=-1,\infty$ を持つので、底の変換は $t=\lambda/y$、$y=s-c$ である。
-このとき $y=0$ 上で両列の被覆は一点でなければならず、$c=0$ で $uF(u)$ と $B_{\eqref{eq:family}}$ は単項式である。
-長さ $a$ の列に対応する $U_{D,B}$ の列は $t=0$ 上に分岐指数 $a\ge2$ の一点を持つ。定理\ref{th:winding}によりこれは零端で、
-対応する多項式は単項式となり定数項が零である。$q\ge3$ なら他方の列も $t=0$ 上に分岐指数 $q-1$ の点を持ち、
-同じく定数項が零となって $B(0)\ne1+B(0)$ に反する。$q=2$ なら Euler 数を比べる。
-$X$ では $\{f=0\}$ が $E$ と、両列の $s=0$ 上の点の上の直線からなる。両列の多項式は単項式なのでそのような点はなく、
-$e(X)=e(G)-e(E)=-1$ である。$U_{D,B}$ では $E=\varnothing$ である。他方の列の定数項が零なので長さ二の列の定数項は零でなく、$t=0$ 上の点は二つの非零根である。従って
-$e(U_{D,B})=-2$ である。
+両次数が二以上なら、式\eqref{eq:family}の $X$ と同型と仮定して
+補題\ref{lem:one-split-mutations}により列の被覆を対応させると $q,a\ge2$ である。
+$U_{D,B}$ の両被覆は $t=\infty$ 上に一点しか持たないが、
+$s=uF(u)/(1+u)$ は $s=\infty$ 上に二点 $-1,\infty$ を持つ。
+従って単元の対応は $s-c=\lambda/t$ に限る。
+このとき $X$ の両列の根の積はともに $s$ の定数倍だから $t=0$ に単純極を持つ。
+一方、$U_{D,B}$ の両列ではそれぞれ $t-B(0),t-1-B(0)$ の定数倍で、
+少なくとも一方は $t=0$ で単元である。この列の長さを $m$ とすると積も比も $m$ 乗にならず、同補題に反する。
 \end{proof}
 
 二つの列がともに長さ二以上の場合、$U_{D,B}$ 同士の同型は次の通りである。$\kappa=\gamma=1$ の式\eqref{eq:bundle-rows}で
@@ -192,26 +233,25 @@ $\lambda,\mu,\nu\in\C^*$ があって
 十分性。$(t,x,u,X,W)\mapsto(\lambda t,\nu^{-1}x,\mu^{-1}u,\lambda\nu X,\lambda\mu W)$ が第一の同型を与え、
 $(x,X)$ と $(u,W)$ の入れ替えが第二を与える。
 
-必要性。同型は単元を $t'=\lambda t^\epsilon$ ($\epsilon=\pm1$) に移す。一般の $t$ のファイバーは
-補題\ref{lem:period}の曲面であり、長さ二以上の列は長さを保って対応し、根の集合は非零定数倍または逆数の定数倍で一致する。
-列の対応と逆数の有無には有限通りしかないので、$t$ の空でない開集合上で一定とし、倍率 $\mu(t)$ は $t$ の代数函数とする。
-一つの列について $\beta$ と $\beta'$ が対応する場合を考え、$n=\deg\beta$ とする。
-倍率 $\mu(t)$ で逆数を取らない場合、$\beta(\mu u)-t$ と $\beta'(u)-\lambda t^\epsilon$ は同じ根を持つので比例し、比は
-$c=\beta_n\mu^n/\beta'_n$ である。$0<k<n$ で $\beta_k\ne0$ となる $k$ があれば $\beta_k\mu^k=c\beta'_k$ から $\mu^{n-k}$ は定数で、
-$\mu$ は定数である。定数項 $\beta_0-t=c(\beta'_0-\lambda t^\epsilon)$ から $\epsilon=1$、$c\lambda=1$ であり、
-$\beta'(u)=\lambda\beta(\mu u)$ を得る。$\beta=\beta_nu^n+\beta_0$ なら列の被覆は $t=\beta_0,\infty$ で分岐する。
-根の被覆の分岐点は底の変換で保たれるので、$\epsilon=1$ なら $\beta'_0=\lambda\beta_0$ となり $\mu^n$ は定数である。
-$\epsilon=-1$ なら $\beta_0=\beta'_0=0$ となるが、他方の列は $\delta(0)\ne\beta(0)=0$ を満たすので同じ論法で $\epsilon=1$ となる。
+必要性。単元の対応を $t'=\lambda t^\epsilon$ とする（$\epsilon=\pm1$）。
+補題\ref{lem:one-split-mutations}により、列を対応させれば
+$\beta(u)=t$ の $n=\deg\beta$ 個の根は $\beta'(u')=t'$ の根に
+$u'=\rho u$ または $u'=\rho/u$、$\rho\in\C(t)^*$ で移る。
+根の積を比べると $\rho^n$ はそれぞれ
+\[
+ (t'-\beta'_0)/(t-\beta_0)\quad\text{または}\quad
+ (t'-\beta'_0)(t-\beta_0)
+\]
+の定数倍である。$\epsilon=-1$ なら $\beta_0\ne0$ の列で右辺は
+$t=0$ に単純極を持ち矛盾する。そのような列は $\beta_0\ne\delta_0$ により存在する。
 
-逆数を取る場合、$u^n\beta'(\mu/u)-\lambda t^\epsilon u^n$ は $\beta(u)-t$ に比例する。$u^n$ と定数項と $u^{n-k}$ の係数を比べると
-$\beta'_0-\lambda t^\epsilon=c\beta_n$、$\beta'_n\mu^n=c(\beta_0-t)$、$\beta'_k\mu^k=c\beta_{n-k}$ となる。
-$0<k<n$ で $\beta_{n-k}\ne0$ なら $(\beta'_0-\lambda t^\epsilon)^{n-k}$ は $(\beta_0-t)^k$ に比例する。
-$\epsilon=-1$ では左辺が $t=0$ に極を持つので不可能であり、$\epsilon=1$ では $n=2k$ である。
-従って $\beta=\beta_nu^n+\beta_{n/2}u^{n/2}+\beta_0$ であり、$s=u^{n/2}$ の二根の積は $(\beta_0-t)/\beta_n$ である。
-$\mu^{n/2}$ は $\beta_0-t$ の定数倍なので、逆数を取った根の集合は元の根の集合の定数倍に一致し、前段に帰着する。
-二項式の場合は前段の分岐点の議論がそのまま使える。
-
-両列で同じ $\lambda$ が現れるので主張を得る。次元は係数の数 $(\deg\beta+1)+(\deg\delta+1)$ から $(\C^*)^3$ を引いたものである。
+よって $\epsilon=1$ である。上の二式のいずれでも $t=\beta_0$ での位数は
+$n\ge2$ の倍数だから $\beta'_0=\lambda\beta_0$ となる。
+第一の場合は $\rho$ が定数である。第二の場合は $n=2$ に限られ、
+$\rho$ は二根の積の定数倍だから二根を交換すれば第一の場合に戻る。
+従って $\beta'(\rho u)=\lambda\beta(u)$ であり、他方の列にも同じ議論を使える。
+次元は二多項式の係数の個数から三つの定数倍を引いて得る。
+安定化群は異なる定数項と二つの最高次係数により有限である。
 \end{proof}
 
 \subsection{直線型}
@@ -271,18 +311,15 @@ $t'=t-WX_i-(-1)^iW^i(\beta(u)-\beta(1))/(u-1)$ を取れば $(u-1)t'-VX'=\beta(1
 \item $i=0$ なら $k_x=1+[\deg\beta\ge2]$、$i\ge1$ なら $k_x=2+[\deg\beta\ge i+2]$ である。
 \item $u\mapsto W$ の座標交換は $\deg\beta\ge i+1$ のとき $i$ を $\deg\beta-i-1$ に、$\deg\beta\le i$ のとき $i$ を $0$ に変える。
 $i=0$ の場合は式\eqref{eq:family}の $a=1$ の $X$ に $x\mapsto X$ の座標交換を施したものである。
-\item 従って $i\ge1$ かつ $\deg\beta\ge i+2$ の場合が新しく、端の型は $(3,1,0)$ である。
+\item 従って $i\ge1$ かつ $\deg\beta\ge i+2$ の場合に限って他の二族から分かれ、端の型は $(3,1,0)$ である。
 これらは式\eqref{eq:family}のどの $X$ とも、$U_{D,B}$ とも同型でない。
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-第一項は命題\ref{prop:ad-family}の第二項と同じ構成による。$C_x$ の閉包は $\mathbb P^1_u$ 上の有理函数
-$t=\beta(u)/(u^i(u-1))$ のグラフで、$u=1$ では単純極なので面 $t=\infty$ に横断的である。
-$u=0,\infty$ での枝は角に $(\tau,\tau^k\epsilon(\tau))$ の形で来る。$C_u=\{x=1\}$ は面 $u=0$ の中の水平な直線で、
-$C_x$ の閉包と交わらない。必要性は定理\ref{th:winding}による。
-
-第二項は端を数える。$u=1$ は常に無限遠の端、$u=0$ は $i\ge1$ のとき無限遠の端、$u=\infty$ は
-$\deg\beta>i+1$ のとき無限遠の端である。
+第一項。定理\ref{th:criterion}を $t=\beta(u)/(u^i(u-1))$ と
+$x=1$ の二列に使う。$u=0,\infty$ では第一成分が $\pm1$、
+$u=1$ は単純極で、非零根での条件は命題\ref{prop:ad-family}と同じである。
+第二項は $u=1$ に加え、$i\ge1$ なら $0$、$\deg\beta>i+1$ なら $\infty$ が極になることによる。
 
 第三項。$Q(t,0)=-1$ なので $u\mapsto W$ は $u\mapsto-1/u$ である。$d=\deg\beta$、$\hat\beta(u)=u^d\beta(-1/u)$ とすると
 \[
@@ -295,11 +332,10 @@ $d\le i$ なら $i'=0$ で、新しい $\beta$ は $u=0$ で消える。
 逆に $i=0$ のとき、$t$ を定数倍して $\beta(1)=1$ とし、$c=\beta(0)$、$F(w)=(c(1+w)-\beta(-w))/w$ と置けば
 $F(-1)=1$ であり、$P(t,-u)=uF(u)-(1+u)(t+c)$ となる。これは式\eqref{eq:family}の $P$ で $s=t+c$ としたものである。
 
-第四項。$d\ge i+2$、$i\ge1$ なら座標交換で $i'=d-i-1\ge1$ であり、この類は座標交換で閉じている。
-長さ $d$ の列の根の被覆は $t=\infty$ 上に三点 $u=0,1,\infty$、$t=0$ 上に $d\ge3$ 点を持つ。
-式\eqref{eq:family}の列の被覆は $s=\infty$ 上に高々二点を持ち、$y=0$ 上では長さ $q$ の列が三点を持つには
-$c=0$ が要るが、そのとき $s=\infty$ 上の点は二点で $d\ge3$ と合わない。
-$U_{D,B}$ は長さ一の列を持つなら式\eqref{eq:family}に含まれ、そうでなければ列の長さが異なる。
+第四項。$d\ge i+2,\ i\ge1$ なら $d\ge3$ で、長さ $d$ の列の根の積は非零定数である。
+式\eqref{eq:family}や $U_{D,B}$ の長さ $d$ の列では、根の積は底の単元の一次式であり、
+底の反転を許しても単純極を持つ。従って補題\ref{lem:one-split-mutations}により同型でない。
+この範囲外は第三項により $i=0$ に帰着する。
 \end{proof}
 
 \begin{remark}\label{rem:line-row}
@@ -329,20 +365,3 @@ $a>1$ なら一の原始 $a$ 乗根 $\zeta$ に対し $t(z)-t(\zeta z)$ は両�
 $\C^*$ に零点を持つ。これは $(u,t)$ による埋め込みの単射性に反する。
 よって $a=1$ である。両列に適用すれば後半も従う。
 \end{proof}
-
-\subsection{実現問題の表への追加}
-第\ref{sec:ambient}節の表に次を加える。
-\begin{center}
-\begin{tabular}{lll}
-\toprule
-場合 & 周囲の候補 & 状態\\
-\midrule
-二列・束型 $e=f=0$ & $G$ & 実現（$U_{D,B}$）\\
-二列・束型 $r=0$ & 留数零の束 & 実現しない \cite{DF}\\
-二列・束型 $\min(e,f)\le1$、$\ell\ge2$ & 長さ $\ell$ のグラフ型 $G_F$ & 実現しない\\
-二列・束型 $e,f\ge2$ & 長さ $e+f$ の非曲線的な類の束 & 実現しない\\
-二列・直線型 $\deg_tP=1$ & $G$ & 実現\\
-二列・直線型 $\deg_tP\ge2$（$V_1$ など） & $H_P$ & 実現しない\\
-\bottomrule
-\end{tabular}
-\end{center}

@@ -32,7 +32,7 @@ def weights(chain):
 
 
 def verify_roots(C, M):
-    """Enumerate all roots, and check the counts used in 31.12--31.14."""
+    """Enumerate all roots, and check the counts used in 29.10--29.12."""
     l = C.rows
     I = sp.eye(l)
     simple = [tuple(I[:,j]) for j in range(l)]

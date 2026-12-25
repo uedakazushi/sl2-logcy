@@ -1,16 +1,16 @@
-"""Checks for section 46 (two rows with a polynomial graph row, v0.15).
+"""Checks for section 45 (two rows with a polynomial graph row).
 
-1. Proposition 46.1: the end inequality of Theorem 28.2 for two graph rows,
+1. Proposition 45.1: the end inequality of Theorem 40.2 for two graph rows,
    enumerated over small data (number of nonzero roots, orders at 0, poles at
    infinity, coincidence of zero ends).
-2. Theorem 46.2: for random F and phi, Q(t,x) = x^k F(x,(t-phi(0))/x) is a
+2. Theorem 45.2: for random F and phi, Q(t,x) = x^k F(x,(t-phi(0))/x) is a
    polynomial not divisible by x, S = (Q(xX+phi(u),x) - Q(xX+phi(0),x))/u is a
    polynomial, and the maps between {uY = F(x,X)} and the two charts are
    mutually inverse (ideal membership).
-3. Theorem 46.4: for the normal forms (I), (II), (III_h) on {PQ = 1}, the
+3. Theorem 45.5: for the normal forms (I), (II), (III_h) on {PQ = 1}, the
    length of the second row, the number of points of Gamma on p = 0, the pole
    orders of t at the two ends and the leading ratios y/p^(n+1) for (III_h).
-4. Proposition 46.6: type (I) with gamma != 0 has a second row that is a graph
+4. Remark 45.6: type (I) with gamma != 0 has a second row that is a graph
    with exactly one nonzero pole, as in family (4.1).
 Requires SymPy (checked with 1.14.0).
 """
@@ -48,7 +48,7 @@ def lhs_double_graph(a, g, e, f, pole_inf_x, pole_inf_u, same):
         m += zx + zu
     ok = (kx - 1) + (ku - 1) + m <= 2
     if ok and kx == 1 and ku == 1:
-        # Theorem 28.2: then m = 2 with two distinct values; the zero ends
+        # Theorem 40.2: then m = 2 with two distinct values; the zero ends
         # form one group exactly when they share a value.
         ok = (m == 2)
     return ok, kx, ku, m

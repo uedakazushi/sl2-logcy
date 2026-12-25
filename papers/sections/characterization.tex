@@ -1,9 +1,7 @@
-% !TeX root = ../sl2-logcy.tex
+% !TeX root = ../complements.tex
 \section{周囲の二次曲面と二つの開三次元多様体族の内在的認識}\label{sec:characterization}
-第\ref{sec:elliptic}--\ref{sec:reconstruction}節の楕円型の議論は、周囲の多様体について
-少数の内在的な性質しか使っていない。従って楕円型の開部分は周囲の多様体を復元し、
-以下の仮定の下で $G$ を特徴付ける。一列の開部分はこの意味で周囲を決めない（系\ref{cor:xstar}）ので、
-両者の違いが実現問題の所在を示す。
+分類稿の楕円型の復元を $G$ 以外の周囲にも適用し、楕円型の開部分の存在で $G$ を特徴付ける。
+一列では同型な開部分が異なる周囲に現れる（注意\ref{rem:characterization}）。
 
 \begin{theorem}\label{th:characterization}
 $X$ を滑らかなアフィン三次元多様体とし、次を仮定する。
@@ -14,7 +12,7 @@ $X$ を滑らかなアフィン三次元多様体とし、次を仮定する。
 \item[(d)] コンパクト台 Hodge--Deligne 多項式は $e(X)=L^3-L$ である。
 \end{enumerate}
 $X$ の厳密な log CY 開部分 $U$ で、単元階数が一で楕円型（定理\ref{th:structure}）のものが存在すれば、
-$X$ は滑らかなアフィン二次曲面 $\{x_1^2+x_2^2+x_3^2+x_4^2=1\}$ に同型である。
+$X$ は滑らかなアフィン二次超曲面 $\{x_1^2+x_2^2+x_3^2+x_4^2=1\}$ に同型である。
 このとき $U$ は定理\ref{th:ell-main}の形である。
 \end{theorem}
 
@@ -36,7 +34,7 @@ $e(G')$ の $L$ の係数が $-1$ であることを使う。$G'$ は $X$ また
 (b)、(d) から従う。
 \item 定理\ref{th:reconstruction}では補題\ref{lem:defect}の Euler 数の比較で $\chi_c(X)=0$ を使う。
 これは (d) で $L=1$ と置いたものである。証明の最後に得る二つの二次式の完全交叉は $X$ に同型であり、
-$t$ を消去すると非退化なアフィン二次曲面になる。平方完成後の定数項は滑らかさから零でない。
+$t$ を消去すると非退化なアフィン二次超曲面になる。平方完成後の定数項は滑らかさから零でない。
 \end{itemize}
 最後の段から $X\simeq\{x^{\mathsf t}x=1\}$ で、$f$ は定理\ref{th:reconstruction}の形である。
 \end{proof}
@@ -52,14 +50,16 @@ $A\ne0$ の部分は $\Gm\times\A^2$ で、$A=0$ は $\Gamma\times\A^1_B$ であ
 従って $G_F$ は有理的で、$e(G_F)=(L-1)L^2+(L-1)L=L^3-L$ である。
 $F$ は既約なので、Arzhantsev--Shakhmatov \cite[Theorem 1]{AS} により $\C[G_F]$ は一意分解整域である。
 直接には、$A$ が素元で $\C[G_F][A^{-1}]=\C[A^{\pm1},p,q]$ が一意分解整域であることと Nagata の判定法による。単元は $A^{\Z}\C^*$ のうち $A=0$ で零にならないものなので
-定数だけである。$\Gm\times\A^2$ は $\A^1$ の柱を含むので、その部分多様体として $\bar\kappa(G_F)=-\infty$ である。
+定数だけである。$\Gm\times\A^2$ は $\A^1$ の柱を含むので、この稠密開部分への制限から $\bar\kappa(G_F)=-\infty$ である。
 逆向きは $G$ が楕円型の開部分を持つこと（定理\ref{th:ell-main}）による。
 \end{proof}
 
 \begin{remark}\label{rem:characterization}
 \begin{enumerate}
-\item 一列の型ではこの特徴付けは成り立たない。$X_*\simeq G_F$（$F=pq^2+q-1$）は (a)--(d) を満たし、
-定理\ref{th:axis}により一列の厳密な開部分を持つ。しかし定理\ref{th:torsor-recognition}により $X_*\not\simeq G$ である。
+\item 分類稿の注意\ref{rem:monomial-recognition}で $X_{-1,1}\simeq X_{1,1}$ である。
+後者は $G$ の厳密な一列の開部分だが、前者の周囲
+$G_{-1,1}=\{AB=p^2q-p-1\}$ は (a)--(d) を満たしながら $G$ に同型でない
+（定理\ref{th:full-monomial}）。これは $p\mapsto-q,\ q\mapsto p$ により系\ref{cor:xstar}の $X_*$ でもある。
 \item 楕円型の開部分 $U\subset X$ は、無限遠の末端の付値 $v_\infty$ を内在的に決める（定理\ref{th:ends}の証明）。
 この付値の次数による filtration は $\{x^{\mathsf t}x=1\}\subset\mathbb P^4$ の超平面切断に対応する。
 $X=G_F$ の $\Gm$ 作用が $v_\infty$ を保つ楕円型の $U$ があれば、作用は射影閉包に延び、

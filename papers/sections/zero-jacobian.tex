@@ -1,4 +1,4 @@
-% !TeX root = ../sl2-logcy.tex
+% !TeX root = ../complements.tex
 \subsection{体積形式による異なる重みの同時制約}
 
 命題\ref{prop:trunc-weight}と同じ仮定と記号を用いる。
@@ -48,11 +48,11 @@ $dt\wedge d\log x\wedge d\log u$ で割った Laurent 多項式の定数項は�
 $v_1,v_2$ は独立である。任意の $w\in\mathcal T$ に対して
 四項の重みは非負で和が一であり、これで所望の同時制約を得る。
 
-二点 $w,w'$ を行とする行列に $v_1,v_2$ を列とする行列を右から掛けると、
-各行は非負で和が一以下だから、積の行列式の絶対値は高々一となる。
-後者の行列の行列式は非零整数であるから $|\det(w,w')|\le1$ となる。
-等号なら積は置換行列であり、後者の行列は整数上可逆だから $w,w'$ は整数点である。
-これは命題\ref{prop:trunc-weight}に反する。
+$v_1,v_2$ を列とする整数行列 $V$ は $\det V\ne0$ で、
+$wV,w'V$ は標準二単体に入る。従って
+$|\det(w,w')|\le|\det V|^{-1}\le1$ である。
+等号なら $wV,w'V$ は二つの単位ベクトル、$V$ は整数上可逆となり、
+$w,w'$ が整数点なので命題\ref{prop:trunc-weight}に反する。
 
 最後に式\eqref{eq:trunc-area}の左辺が正なら、
 $R_b,S_a$ の単調性により

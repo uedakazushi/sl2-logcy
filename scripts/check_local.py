@@ -1,26 +1,26 @@
-"""Checks for section 47 (isomorphisms of the line type and the local model
-at two ends with the same vector and the same value, v0.16).
+"""Checks for sections 46 and C6 (isomorphisms of the line type and the local model
+at two ends with the same vector and the same value).
 
-1. Proposition 47.1: for P = u^i (u-1) t - beta(u) the product of the u-roots
+1. Proposition 46.1: for P = u^i (u-1) t - beta(u) the product of the u-roots
    is independent of t (i >= 1), and the coordinate change u -> -1/u gives
    i' = deg(beta) - i - 1 with a new beta' satisfying beta'(0) != 0.
-2. Proposition 47.3: for type (III) of Theorem 46.5 the open set p != 0 is the
+2. Proposition C6.1: for type (III) of Theorem 45.5 the open set p != 0 is the
    one-row open set with c = phi(0): F(p, (t - phi(A))/p) - F(p, (t - phi(0))/p)
    is divisible by A in C[A, p^{+-1}, t].
-3. Proposition 47.4: for type (III) with deg h = n the two branches of
+3. Proposition C6.2: for type (III) with deg h = n the two branches of
    w = t / p^(n+1) at the two ends, as series in z = 1/p, agree up to order
    n - 2 and differ at order n - 1 (contact order k = n - 1).
-4. Theorem 47.7: for type (III) the equation g~(z, w) of the closure of Gamma'
+4. Theorem C6.5: for type (III) the equation g~(z, w) of the closure of Gamma'
    restricts to z = 0 as const * w^j * (w - h_n)^2, so D = {A B' = g~(0, w)}
    has the two cluster charts D cap {A != 0} and D cap {B' != 0} (coordinates
    (A, w) and (B', w)) and D cap {w = h_n} = {A B' = 0} = L cup L'.
-5. Remark 47.21 (q-chart): for type (III), along the two ends z' = q/t is a
+5. Local model (q-chart): for type (III), along the two ends z' = q/t is a
    uniformizer (leading term 1/p), w' = q^(n+1)/t^n tends to h_n on both ends,
    and the two branches w'(z') have contact order n - 1 (n = 2, 3).
-6. Proposition 47.23: along the two ends of Gamma for type (III),
+6. Proposition C6.21: along the two ends of Gamma for type (III),
    F_q/p - F_p/q tends to -(n+1) and n+1 (n = 2, 3, 4), so
    (R_p - R_q)|_{A=0} = -phi'(0) (F_q/p - F_p/q) has order 0 when phi'(0) != 0.
-7. Theorem 47.29 (isomorphisms of (III)): Q3 = (S - Theta)^2 - Delta; the
+7. Theorem C6.30 (isomorphisms of (III)): Q3 = (S - Theta)^2 - Delta; the
    generators (P,Q) -> (-P,-Q) and P <-> Q act on (gamma, h, phi) as stated;
    and, for random (gamma, h) with n = 2, 3 and constant (mu, lam), the identity
    Q3'(lam S, x) = lam^2 Q3(S, x/mu) has exactly the four solutions
@@ -64,7 +64,7 @@ def check_line_type():
             assert cancel(ct / (u**ip * (1 + u))).is_constant(), (i, d, ct)
             b0 = Poly(new, t).all_coeffs()[1]
             assert b0.subs(u, 0) != 0
-            # Proposition 47.1 (2): u^d P(t, 1/u) = -(u^(d-i-1)(u-1)t + u^d beta(1/u))
+            # Proposition 46.1 (2): u^d P(t, 1/u) = -(u^(d-i-1)(u-1)t + u^d beta(1/u))
             lhs = expand(cancel(u**d * (u**i * (u - 1) * t - beta).subs(u, 1 / u)))
             rhs = expand(-(u**ip * (u - 1) * t + cancel(u**d * beta.subs(u, 1 / u))))
             assert expand(lhs - rhs) == 0

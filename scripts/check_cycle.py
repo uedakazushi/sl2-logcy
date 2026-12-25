@@ -1,4 +1,4 @@
-"""Symbolic identities and finite integer checks for sections 18–19 and 30–41."""
+"""Symbolic identities and finite integer checks for sections 18–19, 29–39 and C3."""
 from itertools import product
 
 from sympy import cancel, expand, symbols
@@ -48,7 +48,7 @@ for n in range(3, 9):
     assert Poly(discriminant(model, x), t).degree() == 2*n+2
 print("Split norm and six even-model discriminant degrees OK")
 
-# Sections 31–32. Delete vertices from E_l and check the printed table.
+# Sections 29 and 31. Delete vertices from E_l and check the printed table.
 from itertools import combinations
 def parabolic_types(rank, omitted):
     edges = [(i, i+1) for i in range(rank-2)]+[(2, rank-1)]
@@ -102,7 +102,7 @@ for height in range(1, 21):
             count += 1
 print(f"E diagrams, vertex identities and {count} lifting inequalities OK")
 
-# Sections 33–35. A and C are independent before specializing their orders.
+# Sections 32–34. A and C are independent before specializing their orders.
 A, C, b, d, P, H, l = symbols("A C b d P H l")
 theta = lam-A*C/lam
 split = theta*(Y+lam*Z/A)+d-lam*b/A
@@ -126,7 +126,7 @@ for e in range(1, 24, 2):
     assert expand(J-a**2*J1) == 0
 print("Twisted norm, inverse, scaled pencil, axis discriminant and 12 weight substitutions OK")
 
-# Sections 36–38. Scaled Vieta change, Pfaffians and the second division.
+# Sections 35–37. Scaled Vieta change, Pfaffians and the second division.
 from sympy import Matrix
 W, T, S, M, H, Q, L, B, b, p, z0 = symbols("W T S M H Q L B b p z0")
 R = A*Y**2+C*Z**2-b*Y-d*Z-P
@@ -214,7 +214,7 @@ for r in range(5,51):
         assert (n-1+2*m)*n+m*(m-1)==r*(r-1)
 print("Two axes, critical value, Pfaffians, signed roots and slope bounds OK")
 
-# Section 41. Work with pi^h=u, pi^L=v, pi^p=A, pi^epsilon=c.
+# Section C3. Work with pi^h=u, pi^L=v, pi^p=A, pi^epsilon=c.
 x,y,z,u,v,A,c,B,D,P,J,H,lam = symbols("x y z u v A c B D P J H lam")
 def model_terms(x,y,z,A,C,b,d,P,lam):
     theta=lam-A*C/lam

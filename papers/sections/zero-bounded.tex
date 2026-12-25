@@ -179,14 +179,8 @@ $(k_x,k_u,m)=(2,1,1)$ で有限の端の値が零であるとする。
 この証明では第一列と第二列のどちらに二極があってもよい。
 第二列の根の位数は $0\le s_j\le R$ であり、
 $x$ の交換で $S$ は $(N-k)R$ となるので $1\le k\le N-1$ である。
-命題\ref{prop:automatic-zero}の証明の局所表示を使う。
-$t=0$ の近くで底の単元倍により $P(t,0)=t^R$ とし、
-$Q(t,x)=\sum_i q_i(t)x^i$ と書くと
-\begin{align*}
- xX&=t^R+uP_1(t,u),\qquad uY=F(t,x,X),\\
- F(t,x,X)&=\sum_{i<k}\frac{q_i(t)}{t^{(k-i)R}}X^{k-i}
-              +\sum_{i\ge k} q_i(t)x^{i-k}.
-\end{align*}
+命題\ref{prop:automatic-zero}の証明の局所表示
+$xX=t^R+uP_1,\ uY=F(t,x,X)$ と同じ記号 $Q=\sum_i q_i(t)x^i$ を使う。
 有限被覆の議論に使う $Y$ はこの近傍では正則である。
 底の一つの主開集合上に議論を制限しているので、
 必要なら零で値一の $t$ の多項式を掛けた $\widehat Y$ として
@@ -216,9 +210,8 @@ $ab'=H(\epsilon w,z)$ であり、
  \epsilon^l\widehat Y\longrightarrow
  P_1(0,0)\,(q_0/t^R)(0)\,w^{-l}.
 \]
-従って $x/\epsilon^l,\ \epsilon^l\widehat Y,\ u/\epsilon,\ \epsilon^{1-d}W$
-の絶対値の二乗和の極限は固有であり、
-定理\ref{th:line-bv}と同じ有限被覆と補題\ref{lem:bv-patch}によって矛盾する。
+従って定理\ref{th:line-bv}の証明を $u,x$ を交換して
+$B_\epsilon=\epsilon^l\widehat Y$ に使えば矛盾する。
 $N-k=1$ の場合も $x$ の交換で排除できる。
 
 \smallskip\noindent\textbf{中間の傾きがある場合。}
@@ -270,9 +263,8 @@ $W/x^{k-1}\to0$ である。最後の式では $D-R-1-hR=(e-1)R-1>0$ を使っ�
 この場合の被覆は $x=r^R$ の巡回被覆そのものであり、
 $R$ 乗根 $\zeta$ は $(w,z,a,b')$ を
 $(\zeta w,\zeta^{-e}z,a,b')$ に移す。
-$x/\epsilon^R,\ \epsilon^R\widehat Y,\ u/\epsilon^{R+1},\ \epsilon^{R+1-D}W$
-の絶対値の二乗和の極限は固有なので、
-再び補題\ref{lem:bv-patch}に反する。
+従って $x/\epsilon^R,\ \epsilon^R\widehat Y,\ u/\epsilon^{R+1},\ \epsilon^{R+1-D}W$
+の絶対値の二乗和に再び補題\ref{lem:bv-patch}が適用でき、矛盾する。
 
 \smallskip\noindent\textbf{両端の傾きしかない場合。}
 零の上で第二列のベクトルは $(0,1)$ が $N-k$ 個、$(R,1)$ が $k$ 個であり、

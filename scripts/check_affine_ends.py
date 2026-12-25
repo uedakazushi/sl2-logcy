@@ -1,4 +1,4 @@
-"""Symbolic checks in the proof for affine two-row ends (section 48)."""
+"""Symbolic checks in the proof for affine two-row ends (sections 48 and C7)."""
 from sympy import cancel, expand, symbols, resultant
 from itertools import combinations
 
@@ -34,7 +34,7 @@ for r in range(1, 26):
             assert part == (1, r-1)
 print("Multiplicity constraints for 1..25 points: OK")
 
-# Sections 48.24-25. Follow the actual order sums, with alternating exchanges.
+# Follow the actual order sums, with alternating exchanges.
 for m, n in ((1, 2), (2, 1), (1, 3), (3, 1)):
     r, s = 1, 0
     period = 2*(m*n+1)
@@ -126,7 +126,7 @@ for b in range(2, 18):
         r, s = D*s-r, (D-1)*s-r
 print("Three-pole primitive directions and recurrences: OK")
 
-# Section 48. A direction after the third pole, then reflection to the axis.
+# Section C7. A direction after the third pole, then reflection to the axis.
 for K in range(2, 17, 2):
     for k in range(1, 14, 2):
         if K+k == 3:

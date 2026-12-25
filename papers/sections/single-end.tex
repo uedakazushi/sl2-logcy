@@ -17,19 +17,12 @@ $P(t,0)$ が $c$ に重根を持つとする。小円板内の零点の総数の
 $u=r^m$ とした後の $P(t,r^m)$ の根で $c$ に収束するものは少なくとも二つある。
 定理\ref{th:line-bv}の証明で、この集合の中だけで接触の最大次数 $k$ を取る。
 他の根との差の位数は零以下だから同じ展開が得られ、$k>0,\ c(0)=c$ である。
-同証明の表示で $1+uW$ を $x$ に替え、
+同証明の大域正則函数として
 \[
- r=\epsilon w,\quad t=c(r)+r^k z,\quad
- x=\epsilon a,\quad X=\epsilon^{d-1}w^d b,\quad
- \epsilon^m W=w^{-m}Q(t,\epsilon a)
+ B_\epsilon=\epsilon^m W=w^{-m}Q(c(r)+r^k z,\epsilon a)
+       \longrightarrow Q(c,0)w^{-m}
 \]
-と置く。第一チャートから同じ $M_\epsilon$ が得られる。
-従って全体で正則な函数 $u/\epsilon^m,\epsilon^m W,x/\epsilon,\epsilon^{1-d}X$
-の絶対値の二乗和の極限は
-\[
- |w|^{2m}+|Q(c,0)|^2|w|^{-2m}+|a|^2+|w|^{2d}|b|^2
-\]
-であり、固有である。従って補題\ref{lem:bv-patch}で矛盾する。
+を取れば、$Q(c,0)\ne0$ なので矛盾する。
 単独の極端なら、その座標を交換して零端とする。
 もう一方の列の定数項はその値で単元であり、位数の絶対値は変わらない。
 あとは第\ref{sec:axes}節の局所交点数の公式を使う。

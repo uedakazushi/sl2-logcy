@@ -38,11 +38,8 @@ $e$ が偶数なら $(2+m)\Delta$ は、$m=0$ の係数の改良を使えば
 
 $a_i=e/2$ の二本なら補題\ref{lem:collision-balanced}により
 $e$ は偶数で、平衡な枝（$w_i=0$ の枝）が三本または四本あり、
-負の巡回が少なくとも二つある。
-四本全てが負なら $r_0=1$ であり、
-式\eqref{eq:collision-wsum}から $w_1=W\ge3/2$ なので
-式\eqref{eq:five-short}に反する。
-平衡な四本の中に正の二本 $i,j$ がある場合も除ける。
+定理\ref{th:signed}によりそのうち二本が負の長さ一巡回である。
+四本あるとすると、残りの二本 $i,j$ は同定理より正の長さ一巡回をなす。
 実際、$e_i-e_j,e_i+e_j$ にそれぞれ命題\ref{prop:collision-twin}の
 証明を適用できる。二つの根は直交するので、
 対応する二成分の差の台は互いに素である
@@ -170,30 +167,11 @@ $B_\Gamma=\sum_{(a,b)\in V_\Gamma}b$ とすると、
 \begin{equation}\label{eq:five-norm}
  p m=e(3m/2-B_\Gamma)-2\sum_i w_i\beta_{\Gamma i}.
 \end{equation}
-実際、補題\ref{lem:collision-norm}の $h$ の横断面上のノルムに
-定理\ref{prop:special-cost}の証明と同じ重みを付ける。
-$\lambda,\mu$ の重みを $x,e-x$ とし、$x$ を零から $e$ まで動かす。
-初期値は零で、初期傾きは $4m-B_\Gamma$ である。
-これは $t=0$ で $h=\lambda^2 Z$ かつ $YZ=-\bar H(X)$、
-$\ord_0\bar H=2$ であることによる。
-最終値は $h\iota(h)=AF$ から $pm$ である。
-重み $a_i,e-a_i$ での傾きの減少量への寄与はそれぞれ
-$b_{\Gamma i},m-b_{\Gamma i}$ である。
-ここで $\lambda_i\sim X_i$ を選んだ。この傾きの計算は
-$N=5$ で全ての $0<a_i<e/2$ に対して使える。
-詳しくは根を分離する $t=w^Q$ の後、横断面上のノルムから
-$\prod_i(\lambda-\lambda_i)^{b_{\Gamma i}}(\lambda-\mu_i)^{m-b_{\Gamma i}}$
-を割ると、補題\ref{lem:collision-norm}と同じく
-残る因子の台は $\lambda\mu=w^{Qe}$ の垂直二素因子に限られる。
-その $Qe$ 乗は単元と $\lambda,\mu$ の整数冪の積である。
-実際、$\lambda,\mu$ の主因子はそれぞれの垂直素因子の $Qe$ 倍であり、
-この面は正規である。従って残る因子の重みは $x$ の一次式となり、
-傾きの変化は上記の積だけから来る。従って
-\[
- pm=e(4m-B_\Gamma)
-   -\sum_i\bigl((e-a_i)b_{\Gamma i}+a_i(m-b_{\Gamma i})\bigr)
-\]
-となり、式\eqref{eq:five-norm}を得る。
+これは全ての $0<a_i<e/2$ に対して使える式\eqref{eq:transverse-norm}で
+$N=5$、$\lambda_i\sim X_i$ としたものである。
+実際、$t=0$ では $h=\lambda^2 Z$、
+$YZ=-\bar H(X)$、$\ord_0\bar H=2$ なので $j=4m-B_\Gamma$ であり、
+$b_i=m/2+\beta_{\Gamma i}$、$a_i=e/2-w_i$ を代入すればよい。
 
 $\Gamma_*$ では $\sum_i w_i\beta_{\Gamma_*i}=-9/4$ であり、
 $\sum_iw_i=9/2$ より全ての $\beta_{\Gamma_*i}$ が $-1/2$ である。

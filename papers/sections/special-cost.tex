@@ -83,6 +83,44 @@ $H$ と交点数一で交わる。境界節点のブローアップはその交�
 各成分での次数は $v$ である。
 \end{proof}
 
+\paragraph{横断面上のノルム。}
+以下の計算は $s=0$ でも使う。$\pi=t-s$ とし、$(\pi,X)$ への射が
+有限平坦で次数 $m$ である滑らかな横断面の芽を取る。
+$X_i\to0$ となる $N$ 根が全て $0<a_i=\ord_\pi X_i<e/2$ を満たすとする。
+$\pi=w^Q$ で根を分離し、
+\[
+ \lambda\mu=w^{Qe},\quad X=\lambda+\mu,\quad
+ X_i=\lambda_i+\mu_i,\quad \lambda_i\mu_i=w^{Qe},\quad \lambda_i\sim X_i
+\]
+として横断面を引き戻す。$\iota$ を $\lambda,\mu$ の交換とすれば
+\[
+ h=Az=(\lambda-\mu)(AY+\lambda Z)+Ad-\lambda b,\qquad h\iota(h)=\pi^p F .
+\]
+$X=X_i$ の二直線のうち $\lambda=\lambda_i$ で $h=0$ となる方と
+横断面の交点数を $b_i$ とし、他方との交点数を $m-b_i$ とする。
+二直線の交点を避けるように横断面を取る。これは交点の軌跡の閉包が
+中央で有限集合にしか会わないため可能である。
+$\mu=w=0$ 上では $h=\lambda^2 Z$ であり、
+$YZ=-\bar H(\lambda)$、$\bar F=X^3\bar H\ne0$ より横断面の有限平坦射に関する
+ノルム $\operatorname{Nm}(h)$ の制限は恒等的に零ではない。その原点での位数を $j$ とすると
+\begin{equation}\label{eq:transverse-norm}
+ pm=e j-\sum_{i=1}^N\bigl((e-a_i)b_i+a_i(m-b_i)\bigr).
+\end{equation}
+実際、正規な面 $\lambda\mu=w^{Qe}$ 上で
+\[
+ R=\frac{\operatorname{Nm}(h)}
+ {\prod_i(\lambda-\lambda_i)^{b_i}(\lambda-\mu_i)^{m-b_i}}
+\]
+の因子は $w=\lambda=0$ にしか台を持たない。
+$w\ne0$ では $F$ の各根が単純で $\lambda_i\ne\mu_i$ だから、
+$h\iota(h)=\pi^p F$ と交点の回避により分母が零因子を尽くす。
+$w=\mu=0$ の一般点では分子、分母とも単元である。
+残る素因子では $\lambda$ の位数が $Qe$、$F,\operatorname{Nm}(\iota(h))$ は単元だから、
+$R$ の位数は
+$k=Q(pm-\sum_i(a_i b_i+(e-a_i)(m-b_i)))$ となる。
+従って $R^{Qe}/\lambda^k$ は単元である。これを $w=\mu=0$ に制限して
+$Qe(j-Nm)=k$ を得れば式\eqref{eq:transverse-norm}が従う。
+
 \begin{theorem}\label{prop:special-cost}
 $D_r$ 型（$r\ge5$）の厳密な開部分が存在すれば、衝突点は $s=0$ に限る。
 \end{theorem}
@@ -106,59 +144,17 @@ $\sum_\Gamma a_\Gamma\Gamma$ となる。実際、ここでは $X-X_i$ の零点
 零に向かう $N$ 根はただ一つの正の巡回をなす。
 従ってそれらの位数は共通の値 $0<\nu<e/2$ を取る。
 
-各 $\Gamma$ の一般点の近くでは $(\pi,X)$ は横断座標である。
-実際、$a_\Gamma=1$ より完全交叉 $(\pi,X)=0$ は一般点で被約である。
-一般の閉点で滑らかな横断面を切ればその完備局所環は $\C[[\pi,X]]$ である。
+各 $\Gamma$ の一般点では $a_\Gamma=1$ より完全交叉 $(\pi,X)=0$ が
+被約であり、一般の閉点での滑らかな横断面上で $(\pi,X)$ は局所座標となる。
+式\eqref{eq:transverse-norm}で $m=1$ である。
+$\lambda_i\sim X_i$ という選択はモノドロミーで保たれ、
+$N$ 根は一巡回なので、選んだ直線が特殊化する $\Gamma$ は $i$ によらない。
+従って一方の横断面では全て $b_i=1$、他方では全て $b_i=0$ となり、
+それぞれの $j$ を $j_1,j_2$ として
 \[
- S=\C[[\pi,\lambda,\mu]]/(\lambda\mu-\pi^e),\qquad X=\lambda+\mu
+ p=e j_1-N(e-\nu),\qquad p=e j_2-N\nu
 \]
-へ引き戻し、式\eqref{eq:collision-integral}の
-$h_\Gamma=Az=(\lambda-\mu)(AY+\lambda Z)+Ad-\lambda b$ を考える。
-$\iota$ が $\lambda,\mu$ を入れ替えるとき
-$h_\Gamma\iota(h_\Gamma)=\pi^p F(\pi+s,\lambda+\mu)$ である。
-$0<u<e$ として $\pi,\lambda,\mu$ に重み $1,u,e-u$ を付けた単項式付値での
-$h_\Gamma$ の値を $m_\Gamma(u)$ とする。
-$\pi=vw,\lambda=v^e,\mu=w^e$ とすれば重み $u/e,1-u/e$ を使うことになり、
-$m_\Gamma$ は連続な凹区分的一次函数である。
-$\pi=\mu=0$ で $h_\Gamma=\lambda^2Z$ は恒等的には零でない。
-実際、式\eqref{eq:deeper-model}で $YZ=-\bar H(\lambda)$ かつ $\bar F=X^3\bar H\ne0$ である。
-従って $m_\Gamma(0)=0$ で、初めの傾き $j_\Gamma$ は整数である。
-積の式により
-\[
- m_\Gamma(u)+m_\Gamma(e-u)=p+N\min\{u,e-u,\nu\}.
-\]
-特に $m_\Gamma(e)=p$ である。
-
-傾きの落ちる位置は一方の $\Gamma$ で $\nu$ のみ、他方で $e-\nu$ のみであり、
-減少量はそれぞれ $N$ である。これを確かめるため、先の分岐被覆をさらに取り、
-$X_i=\lambda_i+\pi^e/\lambda_i$ として $\ord_s\lambda_i=\nu$ とする。
-$\lambda=\lambda_i$ と置いた $Az=0$ は、一般点上の $X=X_i$ の二直線の一方を選ぶ。
-実際、$\lambda_i$ は分岐点でないので、二つの一次式 $Az,A\iota(z)$ は独立である。
-他方の直線は $\lambda=\pi^e/\lambda_i$ に対応する。
-各 $\Gamma$ の一般点付近で、底変換後の $X=X_i$ の因子は正則な一枚の枝で、
-その枝は $\Gamma$ を含む方の直線の閉包に属する。
-横断面で両方の選択肢がともに $h_\Gamma$ を零にすることはない。
-実際、積の式の右辺は $F$ の根の単純性と $\lambda_i$ での不分岐性により
-$\lambda=\lambda_i$ で単純零点を持つ。従って二つの選択肢のうち
-$h_\Gamma$ を零にするものは各 $\Gamma$ につき一つで、両曲線で異なる。
-また $\ord_s\lambda_i=\nu$ という選択はモノドロミーで保たれ、
-$N$ 根は一巡回なので、この選択が与える $\Gamma$ は $i$ によらない。
-
-最後に、各零点の位数で傾きが落ちることを直接確認する。
-$u=\nu$ または $e-\nu$ とし、$\lambda=\pi^u L,\mu=\pi^{e-u}L^{-1}$ と置く。
-分数冪を許すと最低次係数は $L$ の非零 Laurent 多項式である。
-上の零点が位数 $u$ を持てば、その先頭係数はこの多項式の非零根である。
-逆に最低次係数に非零根があれば、その点での Weierstrass 準備定理と
-Puiseux 展開により、さらに有限被覆後にその位数の零点を得る。
-傾きの減少量はこの多項式の最高指数と最低指数の差だから、
-零点のある側でだけ正となる。これで位置と減少量の主張が従う。
-
-よって $\Gamma$ に応じて
-\[
- p=e j_\Gamma-N(e-\nu)\quad\text{または}\quad
- p=e j_\Gamma-N\nu
-\]
-となり、両式を加えて $2p\in e\Z$ を得る。
+を得る。両式を加えると $2p\in e\Z$ である。
 $0<p<e$ なので $p=e/2$ であり、$N\nu\equiv e/2\pmod e$ である。
 定理\ref{th:remaining}の第二の場合は既に除かれた。
 第一の場合は $\ell=\ord_s b<e/2$ で

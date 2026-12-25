@@ -1,4 +1,4 @@
-"""Checks for section 49 (V_1 as a double cover and involutions of SL_2, v0.19).
+"""Checks for section C10 (V_1 as a double cover and involutions of SL_2).
 
 1. V_1 = {xX = (t-c)(t-d)u - 1, uW = x - 1} is the hypersurface
    Y(1+uW) - W = (t-c)(t-d), i.e. (t-m)^2 = Y(1+uW) - W + kappa with

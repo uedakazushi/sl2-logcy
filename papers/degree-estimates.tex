@@ -26,9 +26,10 @@
 \newcommand{\rad}{\operatorname{rad}}
 \newcommand{\lc}{\operatorname{lc}}
 \externaldocument[][nocite]{../build/sl2-logcy}[sl2-logcy.pdf]
+\externaldocument[][nocite]{../build/complements}[complements.pdf]
 \title{アフィン修正の行列座標と次数の制約}
 \author{}
-\date{2026年12月26日\quad v0.135（研究資料）}
+\date{2026年12月26日\quad v0.136（研究資料）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -41,10 +42,12 @@
 分類稿 \cite{Classification} の二列の表示を用いる。滑らかな二次曲面に沿う
 $B_p$ は同稿小節\ref{subsec:relative-quadric}、二次錐による $Y_h$ は同稿小節\ref{subsec:marked-cubic}
 で定義する。以下では例外面を指定した情報を使える段階と、標識を忘れたときとを区別する。
-分類稿に向かう参照には同稿の番号を用いる。本資料の節番号には D を付す。
+分類稿に向かう参照には同稿の番号を用いる。補論集 \cite{GeometricComplements} の番号には C、本資料の番号には D を付す。
 初めの二節に二列の交換と両模型に共通の下界を集めた。
 三次模型の低次数、最小次数での切断、固定直線の順に議論を細分する。
 \renewcommand{\thesection}{D\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
 \setcounter{tocdepth}{1}
 \tableofcontents
 
