@@ -64,99 +64,148 @@ for weight in [(9,32),(-7,-28)]:
     assert len({(weight[0]*i+weight[1]*j)%12 for i in range(4) for j in range(3)}) == 12
 print("Degree 12 pole basis and two prime-square rows OK")
 
-# Characteristic exponents and the common monomial basis.
+# Signed pole orders of the two expansions. The exponent b is NOT reduced mod n.
 from math import gcd
 
-def chains(n,t,b):
-    # The last entry (g,k,l) has k=g.  l is the adjusted pole order.
-    def step(g,rem,cap,A):
-        d=n//g
-        if A and rem%(g-1)==0:
-            l=rem//(g-1)
-            if l<cap and (g==3 or l>0) and gcd(g,l-b*d)==1:
-                yield A+[(g,g,l)]
-        for l in range(1, min(cap,rem) if g%3 else cap):
-            h=gcd(g,l-b*d)
-            if 1<h<g:
-                k=g//h
-                yield from step(h,rem-(k-1)*l,k*l,A+[(g,k,l)])
-    return list(step(n,t-b,2*t,[]))
 
-def ordered(n,expected):
-    checked=0
-    for t in range(4,n):
-        r=t-2
-        for b in range(n//2+1):
-            A,C=chains(n,t,b),chains(n,t,-b)
-            for a in A:
-                for c in C:
-                    ds=sorted({n//g for g,k,l in a+c})
-                    if any(y%x for x,y in zip(ds,ds[1:])): continue
-                    checked+=1
-                    def poles(chain,b):
-                        return [next(l*(d//(n//g))-b*d for g,k,l in chain
-                                     if n//g<=d<k*(n//g)) for d in ds]
-                    P,Q=poles(a,b),poles(c,-b)
-                    w=[x+y for x,y in zip(P,Q)]
-                    if min(w)<0:continue
-                    H={}
-                    for z in range(n):
-                        digits=[z//x%(y//x) for x,y in zip(ds,ds[1:]+[n])]
-                        p=sum(i*j for i,j in zip(digits,P))
-                        H[p%n]=sum(i*j for i,j in zip(digits,w))
-                    assert len(H)==n
-                    def good(e):
-                        B=H[e%n]-e
-                        if 3<=e<r and B!=e:return False
-                        return B>=r or (B==e and e not in (1,2))
-                    if not all(good(e) for e in range(1-r,r)):continue
-                    if any(H[(i+j)%n]>H[i]+H[j] for i in H for j in H):continue
-                    yield t,b,a,c,w,H
-    assert checked==expected, (n,checked,expected)
-    print("n =",n,"ordered pairs:",checked)
+def factor_cost(n):
+    p, total = 2, 0
+    while p*p <= n:
+        while n%p == 0:
+            n //= p
+            total += p-1
+        p += 1
+    return total+n-1
 
-counts={8:10,10:2,12:946,14:2,15:749,16:63,18:23505,20:55,
-        21:3382,22:4,24:510944,26:6,27:175338,28:113,32:622,64:16850}
-rows=[]
-for n,count in counts.items():
-    for t,b,a,c,w,H in ordered(n,count):
-        rows.append((n,t,b))
-        assert a[0]==(n,n//3,1) and c[0]==(n,n//3,2)
-        assert w==[3,5] and n+2*(1-b)==2*(2+b)-n==3<t-2
-assert rows==[(15,11,7),(21,14,10),(27,17,13)]
-print("Before reduction modulo h:",rows)
 
-def nonordered(n,expected):
-    assert n%3
-    cnt=0
-    for t in range(4,n):
-        r=t-2
-        for b in range(n//2+1):
-            A,C=chains(n,t,b),chains(n,t,-b)
-            for a in A:
-                for c in C:
-                    ds=sorted({n//g for g,k,l in a+c})
-                    if all(y%x==0 for x,y in zip(ds,ds[1:])):continue
-                    cnt+=1
-                    def obstruction():
-                        for d in ds:
-                            def pole(chain,b):
-                                for g,k,l in chain:
-                                    D=n//g
-                                    if D<=d<k*D:
-                                        if d%D:return None
-                                        return l*(d//D)-b*d
-                            P,Q=pole(a,b),pole(c,-b)
-                            if P is None or Q is None:continue
-                            if P+Q<0:return True
-                            for m in range(1,n+1):
-                                h=(r-1-m*P)//n
-                                E,F=m*P+h*n,m*Q-h*n
-                                if F<r and (E!=F or E in (1,2) or d==1 and m<=2 and E==3):
-                                    return True
-                        return False
-                    if not obstruction():yield t,b,a,c
-    assert cnt==expected
-    print("n =",n,"incomparable pairs:",cnt)
-for n,cnt in {10:2,14:3,20:45,22:4,26:4,28:69}.items():
-    assert list(nonordered(n,cnt))==[]
+def degrees(budget, first=2):
+    yield 1
+    for p in range(first, budget+2):
+        if all(p%i for i in range(2,p)):
+            for q in degrees(budget-p+1,p):
+                yield p*q
+
+
+def chains(n, s, total, m):
+    # s=b or -b. total counts only positive stages.
+    # m=None for an ordinary end, otherwise the last (g,k,l) is (3,3,-m).
+    def visit(g, rem, cap, A):
+        d = n//g
+        if m is not None and g == 3:
+            if A and rem == 0 and gcd(3,-m-s*d)==1:
+                yield A+[(d,-m)]
+            return
+        for l in range(1,min(cap,rem+1)):
+            h = gcd(g,l-s*d)
+            if h == g or (m is not None and h%3):
+                continue
+            k = g//h
+            r = rem-(k-1)*l
+            if r < 0:
+                continue
+            if h == 1:
+                if A and r == 0:
+                    yield A+[(d,l)]
+            else:
+                yield from visit(h,r,k*l,A+[(d,l)])
+    yield from visit(n,total,total+1,[])
+
+
+def pairs(n,t,m):
+    low = factor_cost(n)-t
+    if m is None:
+        low = max(0,low)
+        hi = t-factor_cost(n)
+    else:
+        hi = t+2*m-factor_cost(n//3)
+    for b in range(low,hi+1):
+        if m is not None and (m+b*(n//3))%3 != t%3:
+            continue
+        B = list(chains(n,-b,t+b,None))
+        if B:
+            for A in chains(n,b,t-b+2*(m or 0),m):
+                for C in B:
+                    yield b,A,C
+
+
+def low_poles(n,t,b,A,C):
+    # Test powers of Q[d] on the special curve, in the intersection of the
+    # ranges where the intermediate-degree lemma applies on both sides.
+    def order(chain,d,s):
+        D,l = next((D,l) for D,l in reversed(chain) if D<=d)
+        return l*(d//D)-s*d if d%D==0 else None
+    r = t-2
+    for d in sorted({D for D,l in A+C}):
+        P,Q = order(A,d,b),order(C,d,-b)
+        if P is None or Q is None:
+            continue
+        if P+Q<0:
+            return False
+        for i in range(1,min(8,n)+1):
+            j = (r-1-i*P)//n
+            E,F = i*P+n*j,i*Q-n*j
+            if F<r and (E!=F or E in (1,2) or (d==1 and i<=2)):
+                return False
+    return True
+
+
+def top_degree(n,b,A,C):
+    # Highest coefficient for the remainder of Y modulo f.
+    def value(chain,z):
+        return sum((z//D%(N//D))*max(0,l)
+                   for (D,l),(N,_) in zip(chain,chain[1:]+[(n,0)]))
+    P = [value(A,i)-b*i for i in range(n//3)]
+    Q = [value(C,i)+b*i for i in range(n)]
+    u = next(i for i,x in enumerate(P) if (x-3)%n==0)
+    v = next(i for i,x in enumerate(Q) if (x-3)%n==0)
+    for d in range(max(3,u,v),n):
+        p = value(A,d)-b*d
+        j = (3-p)//n
+        if Q[d]-n*j<=3 and (p+n*j<3 or d==u):
+            return True
+    return False
+
+
+def test(n,t,m,counts):
+    first = {}
+    for b,A,C in pairs(n,t,m):
+        counts[0]+=1
+        key = b,A[0],C[0]
+        if key not in first:
+            first[key] = low_poles(n,t,b,A[:1],C[:1])
+        if first[key] and low_poles(n,t,b,A,C):
+            counts[1]+=1
+            if m is None or top_degree(n,b,A,C):
+                counts[2]+=1
+                yield n,t,b,A,C
+
+
+def finite_ranges():
+    cutoff, max_m = 150, 24
+    regular = [0, 0, 0, 10, 2, 9, 1]
+    triple = [25, 3, 159, 6, 268, 39, 363, 11, 4843, 22, 1391, 459, 7497, 31, 28545, 92, 14784, 1319, 14649, 146, 194941, 228, 37255, 1404, 113210]
+    after_poles = [0, 0, 0, 0, 1, 0, 4, 0, 29, 0, 5, 2, 49, 0, 33, 0, 57, 0, 21, 0, 360, 0, 81, 0, 547]
+    for t in range(4,11):
+        counts = [0]*3
+        for n in degrees(t):
+            if n>=8 and n>t:
+                yield from test(n,t,None,counts)
+        assert counts == [regular[t-4],0,0]
+        print("ordinary",t,counts,flush=True)
+    for m in range(max_m+1):
+        counts = [0]*3
+        t = 11+3*m
+        for n in range(t+1,(t+2*m+1)**2//4+1):
+            if n%3==0 and factor_cost(n)<=t+m+1:
+                yield from test(n,t,m,counts)
+        assert counts == [triple[m],after_poles[m],0]
+        print("triple",m,counts,flush=True)
+    counts = [0]*3
+    for n in range(12,cutoff+1,3):
+        for m in range(max_m+1,(n-12)//3+1):
+            yield from test(n,11+3*m,m,counts)
+    assert counts == [6491954,0,0]
+    print("remaining small degrees",cutoff,counts,flush=True)
+
+
+assert not list(finite_ranges())
