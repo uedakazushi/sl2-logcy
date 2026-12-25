@@ -1,0 +1,426 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{一端で最初の指数が互いに素の場合}
+前小節の記号を用い $t=r+2$ と置く。$x$ または $x^{-1}$ を改めて $x$ とし、
+$x=v^{-n}$ の端で $a_-(v)$ に現れる $n$ の倍数でない最大指数が
+$n$ と互いに素とする。以下、両端の極位数を $\delta_+,\delta_-$ とし、
+零点では負とする。
+
+\begin{proposition}\label{prop:line-cubic-primitive}
+この仮定の下では $t\le11$ である。
+\end{proposition}
+\begin{proof}
+前小節の微分の比較から、上記の最大指数は $-t$ と法 $n$ で合同である。
+特に $\gcd(n,t)=1$ である。$a$ から $x$ の Laurent 多項式を引いて
+$x$ の冪を掛けることで、$\delta_-a=-t$ とする。
+$\mathcal R=\C[C_0]$ とし、$a$ の $\C(x)$ 上のモニック最小多項式を
+$F(T)$ とする。係数は $\C[x^{\pm1}]$ に属し、
+$T^{n-j}$ の係数は $x=0$ で少なくとも $jt/n$ 位で消える。
+これは $n$ 個の共役の位数を見ればよい。
+また $f_a$ を座標変更前の微分として、
+$F'(a)$ は $f_a$ と $x$ の冪の積の定数倍である。従って
+\[
+       \delta_- F'(a)=-(n-1)t,\qquad \delta_+ F'(a)=(n+1)t .
+\]
+
+\smallskip\noindent\textbf{近似根。}
+$x=v^n$ の端で $a_+(v)$ の指数を大きい順に調べ、
+$n$ から始めた最大公約数を真に下げる指数を
+$\gamma_1>\cdots>\gamma_s$ とする。
+$g_0=n,\ g_i=\gcd(g_{i-1},\gamma_i)$ とすれば、
+共役が全て相異なるから $g_s=1$ となる。次の記号を用いる。
+\[
+ k_i=g_{i-1}/g_i,\qquad D_i=n/g_{i-1},\qquad
+ \lambda_i=\gamma_i+\sum_{j<i}\frac{g_{j-1}-g_j}{g_{i-1}}\gamma_j .
+\]
+$F(T)^{1/g_{i-1}}$ を $T=\infty$ で最高係数一として展開し、
+多項式部分を $Q_i(T)$ と書く。このとき
+\begin{equation}\label{eq:cubic-primitive-approx}
+ \deg Q_i=D_i,\quad
+ \delta_- Q_i(a)=-D_i t,\quad
+ \delta_+ Q_i(a)=\lambda_i .
+\end{equation}
+実際、$T^{D_i-j}$ の係数の $x=0$ での位数は少なくとも $jt/n$ で、
+$1\le j\le D_i<n$ なら等号にならないから第二式を得る。
+
+第三式も直接示す。$a_+$ の指数 $\gamma_i$ より上の部分を $A_i(v)$ とし、
+\[
+ L_i(T)=\prod_{\zeta\in\mu_n/\mu_{g_{i-1}}}
+        (T-A_i(\zeta v))
+\]
+と置く。これは $\C[x^{\pm1}]$ 上のモニック $D_i$ 次式である。
+$T=A_i(v)+zv^{\gamma_i}$ とすると、$L_i$ の最高項は
+$v^{\lambda_i}z$ の非零定数倍である。
+実際、$j<i$ の指数で初めて差が出る因子は
+$(g_{j-1}-g_j)/g_{i-1}$ 個である。
+同様に $g=g_{i-1}$ と書くと、$F$ の最高項は
+\[
+       v^{g\lambda_i}\prod_{\zeta\in\mu_g}(z-c_i\zeta^{\gamma_i})
+\]
+の非零定数倍である。ここで $c_i$ は $\gamma_i$ の係数である。
+特に $z^{g-1}$ の項はない。
+
+帰納的に $j<i$ について $Q_j$ の上記代入での最高項が
+$v^{\lambda_j}$ の非零定数倍であるとする。
+$\gcd(g_{j-1},\lambda_j)=g_j$ だから、
+$\prod_{j<i}Q_j^{b_j}$、$0\le b_j<k_j$ は次数 $D_i$ 未満の
+多項式のモニックな基底で、その最高次数は法 $n$ で相異なる。
+従って $T$ 次数 $D_i$ 未満の非零式はこの代入で
+$z$ に依存しない非零の最高係数を持つ。
+$F=\sum_{j=0}^g S_j L_i^j$、$\deg S_j<D_i$ と書くと、
+各項の最高部が $z^j$ を含むので相殺がない。
+特に、$S_{g-1}$ の代入後の次数は $\lambda_i$ 未満である。
+ここで $S_{g-1}=g(Q_i-L_i)$ である。
+最後の等式には $F-Q_i^g$ の次数が $n-D_i$ 未満であることを使った。
+よって $Q_i$ は $L_i$ と同じ最高項を持ち、$T=a_+$ に戻しても
+$z$ の先頭係数は $c_i\ne0$ となるので第三式を得る。
+後の段の代入でもこの最高項は保たれ、帰納法が成立する。
+
+\smallskip\noindent\textbf{両端の和。}
+$h_i=\lambda_i-D_i t$ とする。両端以外に極がないから $h_i\ge0$ であり、
+$\lambda_{i+1}=k_i\lambda_i+\gamma_{i+1}-\gamma_i$ から
+$h_{i+1}<k_i h_i$ となる。また
+\[
+    \sum_i(k_i-1)\lambda_i=\sum_i(g_{i-1}-g_i)\gamma_i
+        =\delta_+F'(a)=(n+1)t,\qquad
+    \sum_i(k_i-1)h_i=2t .
+\]
+最初の等式は $\lambda_i$ の定義からの望遠和である。
+従って $h_1>0$ であり、$h_i=0$ は最後の一桁しかあり得ない。
+
+$0\le j<n$ を $j=\sum b_iD_i$、$0\le b_i<k_i$ と書き
+$G_j=\prod Q_i(a)^{b_i}$、$H_j=\sum b_i h_i$ と置く。
+すると $G_j$ は $\mathcal R$ の $\C[x^{\pm1}]$ 上の基底で、
+両端それぞれの極位数が法 $n$ で相異なる。
+任意の整数 $e$ に対し $-tj_e\equiv e\bmod n$、
+$0\le j_e<n$ とする。このとき $\delta_-=e$ である元の
+$\delta_+$ の最小値は
+\[
+                         H_{j_e}-e
+\]
+である。実際、その元の基底表示に現れる一つの $x^bG_{j_e}$ が
+$\delta_-=e$ を与え、反対側でも他項による相殺がない。
+
+$3\le e<r$ なら $u^{e-3}h(u)\in\mathcal R$ である。
+これは $Y,Z,X$ の制限と $u^3=h(u)-pu-q$ による。
+一方、両方の極位数が $r$ 未満の元は
+$\mathcal B$ の表示で $w$ を含まない $u$ の多項式である。
+従って両端で同じ極位数となり、
+\[
+                         H_{j_e}=2e\qquad(3\le e<r).
+\]
+$e=1$ で同じ等式は成り立たない。式\eqref{eq:line-cubic-intersection}により、成立すれば $u$ が $\mathcal R$ に入ってしまう。
+
+桁を加えると、繰り上がりのたびに $H$ は真に減る。
+ただし最後の桁からの繰り上がりは法 $n$ で消え、
+$h_s=0$ のときに限り $H$ が変わらない。
+従って $j_e$ のうち $h_i>0$ の桁を並べたベクトルを $B_e$ とすれば、
+$e,e'\ge3,\ e+e'<r$ では $B_{e+e'}=B_e+B_{e'}$ となる。
+$r\ge10$ なら
+\[
+                  2B_4=B_3+B_5,\qquad 3B_3=B_4+B_5
+\]
+なので $B_3=3B,\ B_4=4B$ となる非負整数ベクトル $B$ がある。
+$j_1\equiv j_4-j_3\bmod n$ だから、最後の零の桁があればその桁を無視して
+$B_1=B$ である。従って $H_{j_1}=2$ となり矛盾する。
+\end{proof}
+
+\begin{corollary}\label{cor:line-cubic-table}
+命題\ref{prop:line-cubic-primitive}の仮定の下で $(t,n)$ は以下に限られる。
+\[
+      (4,9),\quad (5,12),(5,14),(5,24),(5,27),(5,42),(5,54),
+      \quad(7,12),(7,20).
+\]
+\end{corollary}
+\begin{proof}
+実際、$k_1\le2t+1,\ t+h_1\le3t$ であり、
+$n/k_1=\gcd(n,t+h_1)$ だから $n\le3t(2t+1)$ である。
+各桁で $k_i$ は $\gcd(n/D_i,D_i t+h_i)$ から定まり、
+$1-t\le e<r$ に対して、$b=H_{j_e}-e<r$ なら
+$b=e\notin\{1,2\}$ でなければならない。
+ここで $e=1,2$ を除くのは式\eqref{eq:line-cubic-intersection}による。
+各 $h_i$ は非負整数であり、残りの和と $k_{i-1}h_{i-1}-1$ の小さい方まででよい。
+次の有限計算で $((k_i,h_i))_i$ も併せて得られる。
+\begin{verbatim}
+from math import gcd
+
+def chains(t,n,D,limit,remainder):
+    for h in range(0,min(limit,remainder+1)):
+        k=(n//D)//gcd(n//D,D*t+h)
+        if k<2 or (k-1)*h>remainder: continue
+        R=remainder-(k-1)*h
+        if D*k==n:
+            if R==0: yield ((k,h),)
+        else:
+            for tail in chains(t,n,D*k,k*h,R):
+                yield ((k,h),)+tail
+
+def test(t,n,seq):
+    for e in range(1-t,t-2):
+        j=-e*pow(t,-1,n)%n
+        b=-e
+        for k,h in seq:
+            b+=(j%k)*h
+            j//=k
+        if b<t-2 and not (b==e and e not in (1,2)): return False
+        if e>=3 and b!=e: return False
+    return True
+
+for t in range(4,12):
+    for n in range(max(8,t+1),3*t*(2*t+1)+1):
+        if gcd(t,n)>1: continue
+        for seq in chains(t,n,1,2*t+1,2*t):
+            if test(t,n,seq): print(t,n,seq)
+\end{verbatim}
+\end{proof}
+
+\subsection{一端の指数から残る判別式の次数}
+\label{subsec:line-cubic-small}
+\begin{theorem}\label{th:line-cubic-small}
+系\ref{cor:line-cubic-table}の九組のうち $(4,9),(7,20)$ は起こらない。
+従って一端でも最初の非自明な指数が $n$ と互いに素ならば、次の二通りに限る。
+\[
+            \deg\Delta=6,\qquad n\in\{12,14,24,27,42,54\}
+\]
+または $(t,n)=(7,12)$ である。後者では $p=0$ で、$k=\pm1/6$ により
+\[
+     M=-1+k u h(u),\quad \Delta=u^2(M^2-4),\quad
+     P=(M^3-3M)/2,\quad Q=-(M^2-1)/(2u)
+\]
+となる。ここで $x$ は原始的な端で零となる向きに取る。
+\end{theorem}
+\begin{proof}
+前小節の $x,a,F$ を用い、極位数の組は $(\delta_+,\delta_-)$ の順に記す。
+
+\smallskip\noindent\textbf{$t=7$ の二組。}
+$r=5$ より、両側で極位数が四以下の元は $u$ の多項式である。
+$n=12$ なら $(k_i,h_i)$ は $(4,2),(3,4)$ である。
+$A=Q_1(a)$ の極位数は $(9,-7)$ なので、$A^3/x^2$ の極位数は $(3,3)$。
+従ってある三次多項式 $J$ により $A^3=x^2J(u)$ となる。
+$\mathcal B$ で $w$ の符号を変える対合についてノルムを取ると
+$\operatorname{Nm}(A)^3=J^2$ であるから、$J$ は一次式の三乗である。
+そこで $A$ をこの一次式で割れば $x^2$ の三乗根となり、
+$\C(C_0)$ に $x$ の三乗根がある。
+ただし $\mathcal B$ の正規性は仮定できないので、以下では函数体で計算する。
+
+$J=\ell^3$ とする。式\eqref{eq:line-cubic-intersection}から $\ell^3$ は
+$h$ の可逆な一次式である。二次と一次の係数を比較すると
+$\ell$ は $u$ の定数倍で $p=0$ となる。
+$y=x\ell/A$ とすれば $y^3=x,\ A=\ell y^2$ である。
+$\ell$ に三乗根を掛ければ $y$ のノルムを一にできる。
+$x=0$ での $a$ の極位数は $-7$ で、反対側での $a$ の極位数を九としてよい。
+実際、反対側で九を超える項は $x$ の正冪なので取り除ける。
+すると $Q_1(a)=a$ である。さらに第二の近似根は
+\[
+    G=Q_2(a)=a^4+\alpha x^2a+\beta x^3,\qquad \beta\ne0 .
+\]
+実際、$F$ の $T^{n-j}$ の係数および近似根の $T^{D_i-j}$ の係数で
+$x$ の指数は $7j/12$ 以上 $9j/12$ 以下である。
+これは両端で共役の積を展開し、形式冪の各項で添字の和を取れば分かる。
+$G$ の極位数は $(32,-28)$ なので $a^4$ の極位数三十六の項は消える。
+
+$H=\ell(\ell^3+\alpha)$ と書けば $G=y^8(H+\beta y)$ である。
+$G^2/x^5$ の極位数は $(4,4)$ だから $u$ の多項式であり、
+対合で不変である。従って
+\[
+           y(H+\beta y)=\epsilon(H+\beta/y),\qquad
+           M=y+y^{-1}=-\epsilon-H/\beta,\quad\epsilon=\pm1 .
+\]
+$2P=M^3-3M$ なので $h^2\mid(M+1)^2(M-2)$。
+$q\ne0$ なら $h$ の三根上で $M$ は $-1,2$ の二値しか取らず、
+$M\bmod h$ は一次以下なので定数である。定数項から $-\epsilon=-1$ となる。
+$q=0$ でも $M(0)=-1$ かつ $u^3\mid M+1$ である。
+結局 $M=-1+k u h$、$k\ne0$ を得た。
+
+$w=\phi(u)(y-y^{-1})$ と書く。対合から $\phi$ は有理函数である。
+$a,x\in\mathcal B$ の $w$ の係数から $uM/\phi,(M^2-1)/\phi$ は多項式であり、
+従って $u/\phi$ も多項式である。無限遠で $w$ の極位数は五、
+$y-y^{-1}$ の極位数は四なので $\phi=\kappa u$ である。
+$h$ を法として $a$ は $u+w/\kappa$ の非零定数倍であり、
+$w=2U+u$ である。この式が $U$ だけの式となるには $\kappa=-1$ が必要である。
+これで $\Delta,P,Q$ の表示を得る。
+
+最後に $x\equiv1+k h(2U+u)\bmod h^2\mathcal B$ である。
+$h\mathcal B\subset\mathcal R$ は $U$ が $\mathcal R$ に入ることと
+式\eqref{eq:line-cubic-intersection}から従う。
+従って $C_0$ 上で $Y=0$ を課すと $x=1+kZ$ である。
+定理\ref{th:line-norm}の径数をここだけ $\theta=(f+2+Z)/2$ と書く。
+$d=Y=0$ の上で $(\theta-1)^2=0$ を課すと
+$f=0,\ Z=2(\theta-1)$ だから、階数三のノルムを取ると
+\[
+          1+6k(\theta-1)=\theta^{\pm1}
+                         \pmod{(\theta-1)^2}.
+\]
+よって $6k=\pm1$ となる。
+
+\smallskip\noindent\textbf{$n=20$ の排除。}
+このとき $(k_i,h_i)$ は $(2,3),(5,2),(2,3)$ である。
+$a$ は上と同様に正冪を除いて極位数 $(10,-7)$ に取る。
+第二の近似根は $G=a^2-\mu x$、極位数は $(16,-14)$ である。
+実際、添字 $j$ での範囲は $7j/20$ 以上 $10j/20$ 以下である。
+$\mu\ne0$ は $a^2$ の最高部が消えることによる。
+$G^4/x^3$ の極位数は $(4,4)$ だから四次多項式 $J(u)$ である。
+ノルムから $J^2=\operatorname{Nm}(G)^4$、従って $J=R^2$ と書ける。
+すると函数体の元 $y=x^2 R/G^2$ は $y^2=x$ を満たす。
+射影正規化で $y$ は両端以外に零も極も持たない。
+$G=(a-\sqrt\mu\,y)(a+\sqrt\mu\,y)$ の一方の因子の
+$+$ 側での極位数は十、他方は六である。
+どちらも $-$ 側で七位の零点を持つから、後者は零点の総和が極の総和を超えてしまう。
+\smallskip\noindent\textbf{$(t,n)=(4,9)$ の排除。}
+$(k_i,h_i)$ は $(3,2),(3,2)$ である。再び正冪を除き、 $\delta_+a=6,\ \delta_-a=-4$ である。
+第二の近似根を $G$ とすれば $\delta_+G=14,\ \delta_-G=-12$ であり、
+\[
+        G=a^3+\alpha x a+\beta x^2,\qquad \beta\ne0.
+\]
+実際、モニックな $F$ の $T^{9-j}$ の係数の $x$ 指数は
+$4j/9$ 以上 $6j/9$ 以下で、近似根の $T^{3-j}$ でも同じである。
+また $a^3$ の $+$ 側の極位数は十八である。
+\[
+                 C=a^2/x,\qquad D=G^2/x^3,\qquad E=aG/x^2
+\]
+と置く。両端での極位数の組は順に $(3,1),(1,3),(2,2)$ であり
+\[
+                   CD=E^2,\qquad E=C^2+\alpha C+\beta a .
+\]
+
+ここでは $r=2$ なので、$v=(w-u)/2$ と書けば
+$v^2+uv+u^2+p=h(u)(Au+B)$、$A\ne0$ と取れる。
+$u,v$ の同じ倍率の変更で $A=1$ とし、$v$ の先頭が
+$-$ 側で $-u^2$ となるよう符号を選ぶ。
+正確には、$A$ を一にするための倍率は二通りで、
+その一方でこの先頭を取れる。ここでの $v$ は展開の径数とは別の函数である。$v\equiv U\bmod h$ も同じ倍率で読む。
+$Y=h(u),\ V=uv+u^2+p$ とする。
+両方の極位数が三以下の $\mathcal R$ の部分は
+$1,v,Y,V$ の張る空間である。実際、$A_0(u)+v A_1(u)$ として
+$\deg A_0\le3,\ \deg A_1\le1$、$Y$ を法として
+$1,v,v^2$ の一次結合となる条件を使えばよい。
+逆に $h\mathcal B\subset\mathcal R$ なのでこれらは全て属する。
+特に $E$ は $v$ の可逆な一次式であり、$C,D$ はそれぞれ
+$V+Y,V-Y$ の非零定数倍に $v$ の一次以下の式を加えたものである。
+
+ここで
+\[
+    V'=V+(B^2-Bv)/2,\qquad
+    Y'=Y-(q-Bp-B-B^3-v)/2
+\]
+と置くと、$V'^2-Y'^2$ は $v$ だけの二次以下の式となる。
+その判別式は非零定数倍を除いて
+\[
+                        (4p+3B^2)(q-Bp-B^3)^2
+\]
+である。これは $v^2=Y(u+B)-V$ で展開すればよい。
+$CD=E^2$ と比較すれば、$C,D$ はそれぞれ $V'+Y',V'-Y'$ の
+非零定数倍であり、この判別式は零である。
+実際、$Y,V,vY,vV$ は $1,v,v^2$ を法として一次独立である。
+$v^2=Y(u+B)-V$ を使うと、$vV$ の定数側で $u^5$ が現れ、
+$vY$ の $v$ 係数は三次である。その後に $v^2$ の定数側の四次、
+$V$ の $v$ 係数の一次、$Y$ の三次を順に比べればよい。
+
+$q=Bp+B^3$ なら $v=-B,\ Y=0$ の点が $\mathcal R$ に存在し、
+そこで $V'=Y'=0$ となる。従って $a=G=0$ である。
+$x$ は単元なので $C,D,E$ は全て極大イデアルの二乗に入り、
+$Y$ と $v+B$ もそうなる。しかし $Y,Z,v+B$ はこの極大イデアルを
+局所的に生成する。実際、$Y=Z=0$ を課した環は
+$\C[U]/(h(U))$ である。この点は特異点なので埋め込み次元が二であり矛盾する。
+
+従って $B=-2z,\ p=-3z^2$ と書ける。
+$C'=V'+Y',\ E'=v+q-2z+2z^3$ とすれば
+$C$ は $C'$ の、$E$ は $E'$ の非零定数倍である。
+後者は先の二次式が $E'^2$ の非零定数倍になることから従う。
+$E=C^2+\alpha C+\beta a$ と $\delta_-a=-4$ より、$-$ 側で
+$E'-k_2 C'^2-k_1 C'=O(u^{-4})$ となる定数 $k_2,k_1$ が必要である。
+$u^2,u$ の比較により $k_2=-64,\ k_1=-4(6z-5)$、
+定数項から $q=3z/2-2z^3$ となる。すると $u^{-1},u^{-2}$ の係数は
+それぞれ非零定数倍を除いて
+\[
+             16z^2-6z+3,\qquad 128z^3-192z^2+72z-27
+\]
+となり、共通根がない。以上の展開は
+$v=-u^2+\sum_{j=1}^6 c_j u^{2-j}+O(u^{-5})$ として、
+$v^2+uv+u^2+p-h(u)(u-2z)$ の $u^{4-j}$ の係数を
+$c_j=0$ で評価したものの半分を $c_j$ とすれば得られる。
+\end{proof}
+
+\subsection{一般のレベルと極の次数三}
+\label{subsec:line-cubic-general}
+
+\begin{theorem}\label{th:line-cubic-general}
+定理\ref{th:line-cubic-pell}の両端それぞれで、$x=v^{\pm n}$ とし、
+$a$ を Laurent 展開で表す。$a$ の $n$ 個の共役を $a_i$ とする。
+共役の差の最大指数を $\gamma_{ij}=\deg_v(a_i-a_j)$ とする。
+$f$ の $a$ に関する最高係数は $\lambda x^b$ とする。
+\[
+       \pm nb+\delta+\sum_{j\ne i}\max(\delta,\gamma_{ij})=0
+\]
+の一意な有理解を $\delta$ と置くと
+\[
+                     g=\#\{j\mid j=i\ \text{または}\ \gamma_{ij}\le\delta\}
+                       \ \mid\ 3 .
+\]
+特に $\delta$ は最大の差の指数未満である。
+
+従って一端でも $a$ の最初の非自明な指数が $n$ と互いに素なら、
+定理\ref{th:line-cubic-small}の $(t,n)=(7,12)$ の場合だけが残る。
+\end{theorem}
+
+\begin{proof}
+\smallskip\noindent\textbf{ノルムの両端。}
+$d=0$ の円筒で、$f$ を $a$ の Laurent 係数多項式として扱う。
+$\C[x^{\pm1},a]$ は $\C[x^{\pm1},f]$ 上階数 $n$ の自由加群であり、
+$\C[f,Y]$ 上では命題\ref{prop:line-flat}により階数六の自由加群である。
+したがって前者で $Y-y$ のノルムを取った Laurent 多項式 $N(x,f,y)$ は
+\[
+                 N=\mathrm{const}\cdot x^{-3}
+                        \det(X_0-x\,\mathrm{Id})
+\]
+となる。定数は非零で、$X_0$ は後者で $Y=y$ としたときの $x$ 倍の行列である。
+実際、両行列式は同じ $\C[x^{\pm1},f,y]$ 加群
+$\C[x^{\pm1},a]$ の零次 Fitting イデアルを生成するから、
+単元すなわち定数倍の $x$ の冪を除いて等しい。
+ここで $\det X_0\in\C^*$ である。
+$f=0$ にすると $Y=h(u)$ は $x=v^{\pm n}$ の両方で $v$ の極位数三だから、
+$n$ 個の共役を掛けたノルムの $x$ の両端の指数は $3,-3$ である。
+よって上式を得て、$f,y$ を動かしても両端の係数は非零定数である。
+
+\smallskip\noindent\textbf{共役の部分和。}
+左辺は $\delta$ について真に増加し両側に非有界である。
+$a_i$ の $\delta$ より大きい項だけを $A_i$ とし、
+同じ $A_i$ を持つ共役を一組とする。各組の個数は $g$ である。
+$a=A_i+v^\delta z$ を代入すると、$f$ の最高指数は定義により零、
+その係数は $z$ の $g$ 次多項式 $\phi_i$ である。
+実際、他の組に対応する因子の最高係数は定数である。
+このとき $Y-y$ の最高部を $v^{d_i}\psi_i(z)$ とする。
+$y$ は独立な不定元なので $d_i\ge0$ であり、共役の作用から全ての組で等しい。
+有理冪があれば共通の分母の根を添加してこの作用を延長する。
+
+一般の $\xi$ に対し $f=\xi$ のこの組での $g$ 個の根は
+$\phi_i(z)=\xi$ の単根から順次持ち上がる。
+従ってノルムの最高部の係数は各組における
+\[
+                \prod_{\phi_i(z)=\xi}\psi_i(z)
+\]
+の積であり、各因子は非零多項式である。
+最高指数を比べると $nd_i=3n$、すなわち $d_i=3$。
+さらに積が $\xi$ によらないので $\psi_i$ は定数である。
+実際、非定数ならその根での $\phi_i$ の値でこの積が零となる。
+そこで $z=0$ とすると $Y(x,A_i)$ の最高指数は三である。
+$A_i$ は $\mu_n$ の位数 $g$ の部分群に固定されるから、
+この指数は $g$ の倍数である。これが第一の主張である。
+
+\smallskip\noindent\textbf{一端での適用。}
+命題\ref{prop:line-cubic-primitive}で $a$ を取り直した後にも
+同じ証明を適用できる。$f$ の最高係数を改めて $\lambda x^b$ と書き、
+$x=v^n$ の端では $a$ の極位数を $t+h_1$ としてよい。
+実際、$Q_1(a)$ に替えると、$x=0$ 側では $-t$ が保たれる。
+両端で $\delta$ が最大の差の指数未満であることから
+\[
+                    -b-t>0,\qquad b+t+h_1>0 .
+\]
+従って $h_1\ge2$ である。系\ref{cor:line-cubic-table}の有限計算で
+$t=5$ のうちこれを満たすのは $n=12$ の
+$(k_i,h_i)=(3,3),(2,3),(2,1)$ だけである。
+このとき $b=-6,-7$ であり、$+$ 側で $\gamma_1=8,\ \gamma_2=1$ となる。
+実際 $\lambda_2=17=\gamma_2+2\gamma_1$ である。
+$\delta$ を定める式の左辺は $\delta=1$ で
+$12b+4+8\cdot8<0$ だから、解は $1<\delta<8$ にある。
+従って $g=4$ となり $g\mid3$ に反する。
+\end{proof}

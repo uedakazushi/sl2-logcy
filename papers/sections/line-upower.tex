@@ -1,0 +1,177 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{従属する二成分と Laurent 補正の最後の負冪}
+\label{subsec:line-upower}
+定理\ref{th:line-field-laurent}の第一条件を仮定し、
+定理\ref{th:line-field-chain}の $s>0$ とする。両模型を同時に扱う。
+$U=q/g>1,\ g=I$ である。定理\ref{th:line-fixed-initial}の次数の最小性を仮定する。平面の標準単項式のうち、$d$ を含まず
+$c$ 次数が $i$ のものを $C_i$ とする。$C_i$ は $c$ についてモニックで、
+$V_i=\nu(C_i)$ と置くと式\eqref{eq:line-adjacent-envelope}の証明より
+\[
+ i\alpha\le V_i\le i\alpha+\alpha-D,\qquad
+ V_{i+U}=V_i+w,\qquad V_{U-1}=\tau,
+ \qquad \alpha=w/U,\quad D=w-\tau .
+\]
+ここでは $x=\alpha/q,\ t=(D-1)/q$ と置く。$D<\alpha$ なので $t<x$ である。
+
+$B=d\eta=b-P,\ \nu(B)=-qt$ とする。
+$P=\sum p_{ie} C_i d^{-e}$ を $p_{ie}\ne0$ なら
+$e<V_i/q+t$ となるように切り詰めてよい。
+実際、直線次数 $-qt$ 以下の項を $B$ に加えても初項の超越性を保つ。
+$J=\max\{e\mid p_{ie}\ne0\},\ r=\max\{i\mid p_{iJ}\ne0\}$ とする。
+
+\begin{proposition}\label{prop:line-upower}
+$P$ は非零であり、$J\ge1,\ r\ge1$ かつ
+\[
+ J>t,\qquad
+   J<(V_r+D-1)/q\le (r+1)x-1/q .
+\]
+$h=J-t,\ L=\max(rx,h),\ \delta=\min(x,h/r)$ と置けば
+\begin{equation}\label{eq:line-upower}
+      L\le J+\max(0,1-\delta)
+\end{equation}
+である。$\delta\ne1$ では不等号は厳密である。
+特に $r(x-1)>t$ ならば
+\[
+                         rx<J<(r+1)x.
+\]
+この十分条件は $v\ge u+2,\ r\ge U$ なら自動的に成り立つ。
+ここで $u,v$ は最初の関係 $c_*^u\sim d_*^v$ の互いに素な指数である。
+\end{proposition}
+
+\begin{proof}
+$P=0$ または $J\le0$ なら $M=b-P$ 自身が正則である。
+$J>0$ の場合には $M=d^J(b-P)$ とする。
+いずれにせよ $\nu(M)\le0$ なら $M\in\C[f,Y]$ であり、
+$\partial_\xi^2 M=0$ により定理\ref{th:unipotent-linear}に反する。
+従って $J_+=\max(0,J)$（$P=0$ なら零）は $t$ より大きい。
+$J_+=0$ の場合は後で除く。$J>0$ なら切り詰めから
+$J<V_r/q+t$、特に $r\ge1$ である。
+
+非定数 $H\in\C[f,Y]$ を
+\[
+                 H=\sum a_{ikb} C_i M^k d^{-b}
+\]
+と表す。$a_{ikb}$ は定数で、$b$ はこの式では整数の添字である。
+$M_*$ の超越性と平面の標準表示より、非零項は全て
+\[
+                 b\ge V_i/q+(J_+-t)k\ge ix+(J_+-t)k
+\]
+を満たす。従って現れる最大の $b$ を $s_H$ とすれば $s_H>0$ である。
+$d^{s_H}H$ の $c,M$ 多項式としての零での制限を $G(c,M)$ とする。
+$C_i(c,0)$ がモニックなので $G\ne0$ であり、各単項式 $c^i M^k$ に対し
+$ix+(J_+-t)k\le s_H$ となる。
+
+$J_+=0$ と仮定する。このとき $t<0$ であり、
+定理\ref{th:line-field-chain}から $S=q+D-1\ge\alpha$ である。
+$D_i$ の真の減少と標準重みの式より
+$\alpha\ge l-(l-D)/u$ だから
+\[
+ \alpha\ge l-(q-1)/(u-1)> q/2 .
+\]
+最後には $l/q\ge1+1/u$ を使った。
+$P(c,0)$ が定数なら $b$ から $P-P(c,0)$ を行の剪断で引けば
+その直線次数は $-qt=q-S<q$ となる。
+行列式から左上成分の次数も下がり、最大次数の最小性に反する。
+従って $P(c,0)$ は非定数である。
+一方、$ad=bc+1$ より $G$ は $(cM+cP(c,0)+1)^{s_H}$ で割れる。
+この因子の $c$ 次数は二以上なので $s_H\ge 2x s_H$ となり矛盾する。
+
+以下、$J>0$ とし $A=d^J P$、$A_0=A(c,0)$ とする。
+$\deg_c A_0=r$ である。$G=(M+A_0)^p F$ と書き、$p$ を最大に取る。
+\[
+     a=\max(0,s_H-Jp),\qquad
+     p\ge a,\qquad c^a\mid F(c,-A_0)
+\]
+となる。実際、$s_H>Jp$ なら $M=d^J b-A$ を戻した $H$ で
+$d^{Jp-s_H}$ の係数を見れば、$b$ 次数は $p$、
+最高係数は $F(c,-A_0)\ne0$ である。
+これより高い $b$ 次数が出ないのは $d^{s_H}H$ が $c,d,M$ の多項式だからである。
+負冪 $d^{-a}$ の係数は $(1+cb)^a$ で割れるから主張を得る。
+特に $p\ge1$ である。
+
+$c,M$ の重み $x,h$ の最大重みを $\lambda$ とする。
+$F(c,-A_0)$ の次数が $a$ 以上であるから
+$F$ には $i+rk\ge a$ なる項 $c^iM^k$ があり、
+\[
+       s_H\ge\lambda(G)=pL+\lambda(F)\ge pL+\delta a.
+\]
+$s_H\le Jp$ または $s_H=Jp+a,\ a\le p$ として
+式\eqref{eq:line-upower}を得る。
+$\delta>1$ で等号なら $s_H=Jp,\ F$ は定数である。
+$\delta<1$ で等号なら $s_H=(J+1)p,\ a=p$ であり、
+$\lambda(F)=\delta a$ から $F(c,-A_0)$ は $c^a$ の定数倍となる。
+どちらの場合も同じ $s_H$ の二元の一次結合でこの定数を消せば、
+$s_H$ が下がる。実際、$G$ が残れば $p$ が増すが、
+等号条件から $s_H$ が $p$ を決めるので矛盾する。
+従って各次数商は高々一次元であり、
+$f^iY^j,\ i+j\le N$ の $s_H$ が $N$ の一次式以下であることに反する。
+
+$r(x-1)>t$ のとき、$h\le r$ とすると $\delta=h/r\le1$ であり、
+式\eqref{eq:line-upower}より
+$rx\le t+h+1-h/r\le t+r$ となり矛盾する。
+ここでは $x>1$ を用いた。実際 $S\ge\min(q,\alpha)$ より
+$x\le1$ なら $t\ge x-1$ である。
+よって $\delta>1$ であり $rx<J$ となる。
+最後に $v\ge u+2$ の場合は定理\ref{th:line-next-tower}の証明中、平面の列だけを用いた評価
+$\tau-Uq>0$ により $U(x-1)=(E+D)/q>t$、
+かつ $x>1$ である。
+\end{proof}
+
+\begin{corollary}\label{cor:line-upower-gap}
+全ての $i\le r$ について
+\[
+                    V_i-Jq<l .
+\]
+従って $n=\nu(b)\ge l$ により $b_*$ を与える項の分母の指数は必ず $J$ より小さい。
+特に標準表示で $b_*$ の補正に要する $d$ の分母を保ったまま
+一次式の超越的な初項に到達することはできない。
+さらに $x\ge1$ なら $i<r$ に対して $V_i-Jq<0$ となる。
+\end{corollary}
+\begin{proof}
+$r=1$ は $V_1=l,\ V_0=0,\ J>0$ から明らかである。
+$r\ge2$ とする。$y=l/q$ と置くと
+\[
+             y+x>2,\qquad t\ge\min(0,x-1).
+\]
+後者は $S\ge\min(q,\alpha)$ である。
+前者は $x\ge1$ なら自明であり、$x<1$ なら先の
+$\alpha\ge l-(q-1)/(u-1)$ と $y\ge 1+1/u$ による。
+
+$z=rx-J$ とする。
+$\delta\ge1$ なら $z\le0$ である。
+$\delta<1$ で $h\ge rx$ なら $z\le-t$ である。
+残る場合には式\eqref{eq:line-upower}から
+\[
+                       (r-1)z\le t+r(1-x)
+\]
+を得る。
+いずれの場合も $z<y-x+t+1/q$ となる。実際、
+$x\ge1$ なら $y>x,\ t\ge0$ より従う。
+$x<1$ なら $y-x+t+1/q>1-x\ge-t$ であり、
+\[
+ (r-1)(y-x+t+1/q)-t-r(1-x)
+     \ \ge\ (r-1)(y+x-2+1/q)>0
+\]
+である。$V_i/q\le rx+x-D/q$ を代入すれば主張を得る。
+$x\ge1$ なら $z\le t$ と $V_i/q\le rx-D/q$（$i<r$）から最後も従う。
+\end{proof}
+
+\begin{corollary}\label{cor:line-upower-last}
+$x\ge1$ なら $d^{-J}$ の係数は平面の標準表示で
+$C_r,C_{r-1}$ の線形結合である。
+$r(x-1)>t$ なら $C_r$ の定数倍である。
+特に $v\ge u+2,\ r\ge U$ ではこの後者が成り立つ。
+\end{corollary}
+\begin{proof}
+$p_{iJ}\ne0$ なら切り詰めと $V_i$ の上界から
+$J<(i+1)x-1/q$ となる。
+式\eqref{eq:line-upower}から $rx-J<1$ なので $i\le r-2$ は不可能である。
+後者の仮定では $J>rx$ を使えばよい。
+\end{proof}
+
+特に $v\ge u+2,\ r=pU,\ p\ge1$ のとき
+\[
+                         0<Jq-pw<D-1
+\]
+である。従って $D=2$、または $q\mid pw$ かつ $D\le q+1$ なら
+この形の最後の負冪は不可能である。

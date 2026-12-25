@@ -1,0 +1,180 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{三次模型の六次の初項と二重被覆}
+\label{subsec:line-cubic-pell}
+$h(u)=u^3+pu+q$ とし、$Y_h$ 上の行列成分 $d$ が
+$d_*\sim Z^6/(f^2Y^3)$ を満たすと仮定する。
+定理\ref{th:line-six-fibre}の証明で使った環
+\[
+ B_0=\C[u,U,L]/(U^2+uU+u^2+p-h(u)L)
+\]
+を用いる。この上で $d=\alpha L+B(u)U+C(u)$、$\alpha\in\C^*$ である。
+$E=(f=0)\subset Y_h$、$C_0=E\cap(d=0)$ と書く。
+
+\begin{theorem}\label{th:line-cubic-pell}
+$D=f^2d$ とすれば、修正前の $(D=\lambda f^2)$ の正規化は全ての
+$\lambda$ について $G_{d=\lambda}$ である。
+$B_0/(d)$ を平方完成により
+\[
+         \mathcal B=\C[u,w]/(w^2-\Delta(u)),\qquad
+         w\equiv2U+u,\quad\Delta\equiv-3u^2-4p\pmod h
+\]
+と書く。このとき $\Delta$ は非平方で次数 $2r\ge4$ である。
+$c$ の非零定数倍 $x$ を選び
+\[
+           x=P(u)+w Q(u),\qquad P^2-\Delta Q^2=1,\qquad
+           h\mid Q,\quad h^2\mid P-1
+\]
+と書ける。$n=\deg P$ は $8$ 以上、$n\ge r+3$ である。
+
+さらに $u=\infty$ の二点でそれぞれ $x=v^n,x=v^{-n}$ として
+$a$ の Laurent 展開 $a_+(v),a_-(v)$ を取る。両方で $n$ の倍数でない
+最大の指数が $n$ と互いに素になることはない。特に $n$ は合成数である。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:line-flat}より $(f,Y)$ に関して各 $G_{d=\lambda}$ は有限である。
+修正前への射も従って有限であり、$f\ne0$ では同型である。
+補題\ref{lem:cubic-graded}の $K$ を用いれば $D$ は修正前の環に属し、
+$f=0$ への制限は $F^2$ の非零定数倍である。
+従って超曲面に $f=0$ 内の成分はなく、正規化の主張を得る。
+
+$\mathcal B$ は $Y=h(u)$ に関して自由階数六であり、
+$\C[C_0]\to\mathcal B$ は $Y$ を逆にすると同型となる。
+$\C[C_0]$ も命題\ref{prop:line-flat}から有限自由なので、この写像は単射である。
+$\Delta\bmod h$ により $\Delta$ は次数二以上で、$\mathcal B$ は被約である。
+$h(u)=0$ を課した $\mathcal B$ における $\C[C_0]$ の像は
+$\C[U]/(h(U))$ である。実際、定理\ref{th:line-six-fibre}の証明の
+長さ三の商環を使えばよい。ここで
+\[
+ \mathcal B/(h(u))=
+    \C[U,u]/(h(U),u^2+Uu+U^2+p)
+\]
+とも書けることに注意する。より正確には
+\begin{equation}\label{eq:line-cubic-intersection}
+       \C[u]\cap\C[C_0]=\C+h\C[u].
+\end{equation}
+実際、$a_0+a_1u+a_2u^2$ をこの商環で $1,u$ の基底で書くと
+$u$ の係数は $a_1-a_2 U$ なので、これが零なら $a_1=a_2=0$ である。
+逆に $h,uh,u^2h$ は $Y,Z,X$ の制限であり $u^3=h-pu-q$ を使えば十分である。
+
+定理\ref{th:line-norm}と定理\ref{th:line-six-fibre}の証明により
+$x=c/\beta$ はノルム一で $\mathcal B/(h(u))$ において一である。
+$x$ が定数なら被約曲線 $C_0$ は円筒 $\operatorname{Spec}\C[x^{\pm1},a]$ の
+一本の直線となり滑らかである。ところが $C_0$ は空でない $Y=Z=f=0$ の部分を持つ。その上では $X=0$ であり、
+$YX-Z^2+f(f+4)=0$ から $\mathrm df=0$ である。よって定数ではない。
+ノルムと合同式から $P,Q$ の表示、次数の関係 $n=r+\deg Q\ge r+3$ と $n\ge6$ が従う。
+$\Delta$ が平方なら $P\pm\sqrt\Delta\,Q$ は多項式の単元となるので不可能である。
+
+\smallskip\noindent\textbf{次数二の判別式。}
+$r=1$ なら $\Delta=-3u^2-4p$、$p\ne0$ である。
+このとき $\mathcal B=\C[T^{\pm1}]$ と書ける。$l^2=-p/3$、
+$\omega$ を原始三乗根として
+\[
+              u=l(T+T^{-1}),\qquad
+              U=l(\omega T+\omega^{-1}T^{-1})+h(u)J(u)
+\]
+である。実際、$w=2l(\omega T+\omega^{-1}T^{-1})+u$ と取れる。
+$x$ は単元なので反転を許せば $x=\epsilon T^n$、$\epsilon=\pm1$ である。
+$h(u)$ は $T^n-\epsilon$ を割るから六つの根は全て単純であり、
+$h(u)=l^3(T^3+T^{-3})+q$ から $3\mid n$ である。
+
+$\mathcal B$ から $C_0$ への射は六つの根以外で同型であり、
+六点上では $U$ が同じ二点を三組貼り合わせる。
+そこでの二枝は横断的である。実際、$Y=h(u)$ は両枝で局所径数であり、
+$Z=uY$ で $u$ の値は異なる。この六点で $x$ も不分岐である。
+従って $\zeta\in\mu_n\setminus\{1\}$ に対し
+$a(T)-a(\zeta T)$ の $\Gm$ での零点は、$T,\zeta T$ が貼り合わされる点だけで、
+全て単純である。それらの点では $T(\zeta T)=\omega^{-2}$ である。
+
+$\zeta$ を原始 $n$ 乗根とする。零点がなければ $a(T)$ は
+$x$ の Laurent 多項式を除いて単項式になり、一般点で一対一であることから
+全ての点で一対一となって矛盾する。
+従って原始根では必ず零点がある。
+$T^2\zeta=\omega^{-2}$ からその個数は二以下である。
+$q\ne0$ なら $T,-T$ が同時に六点に入ることはないから一個、
+$q=0$ なら六点の集合は符号で閉じているから二個である。
+従って $a$ から $x$ の Laurent 多項式を除くと
+\[
+         a(T)=a_1 T^k+a_2 T^{k+j},\qquad
+         a_1a_2\ne0,\qquad j=1\ (q\ne0),\quad j=2\ (q=0)
+\]
+となる。実際、原始根との差で消えるのは $n$ の倍数の指数だけであり、
+零点が二つなら互いに逆符号なので中間の係数は零である。
+
+六点全てで $a(T)=a(\omega^{-2}/T)$ である。
+六点の集合は $T\mapsto\omega T$ で保たれるから、両辺を指数の法三で分けて
+比較できる。$k,k+j$ の一つだけが三の倍数なら、もう一方の項の指標が
+右辺に現れない。従って $k,k+j$ は法三で互いに逆の非零指標であり、
+$T^{2k+j}$ は六点上で同じ値となる。
+$q\ne0$ なら、原始根の比を持つ二点があることから $n\mid 2k+1$ である。
+従って $k,k+1$ はともに $n$ と互いに素であり、
+$\mu_n\setminus\{1\}$ の各元について零点が一つずつとなる。
+六点は各々一度ずつ数えられるので $n-1=6$ となり $3\mid n$ に反する。
+$q=0$ なら $\zeta=\omega$ に対しても両項が残り二つの零点を持つ。
+ところが六点では $T^6=-1$ だから $T^2\omega=\omega^{-2}$ は不可能である。
+
+\smallskip\noindent\textbf{無限遠の二つの展開。}
+以後 $r\ge2$ とする。$x$ は無限遠の二点で一方に $n$ 位の極、
+他方に $n$ 位の零点を持つ。$u$ は
+$P(u)=(x+x^{-1})/2$ を満たし、$\mathcal B$ は
+$\C[x^{\pm1}]$ 上有限である。従って $f$ は $a$ について
+$n$ 次、最高係数は $\lambda x^b,\ \lambda\in\C^*,\ b\in\Z$ である。
+ここで $n=6$ を除く。$P=1+A h^2,\ Q=hR$ とすると $A$ は非零定数で
+\[
+       \Delta R^2=2A+A^2h^2,\qquad
+       T=P'/Q=2A h'/R\in\C[u].
+\]
+実際、$P^2-\Delta Q^2=1$ を微分し $(P,Q)=1$ を使えば $Q\mid P'$ である。
+$r=3$ なら $R$ は定数で、$\Delta\bmod h$ が二次であることに反する。
+$r=2$ なら $T$ は一次であり、
+\[
+ T^2\equiv 2A(h')^2(-3u^2-4p)
+        \equiv 2A(-4p^3-27q^2)\pmod h .
+\]
+次数二の $T^2$ はこの合同式を満たさない。重根の場合も同じである。
+
+$C_0$ の一般点で体積形式を $f,d$ について二度制限すると
+\[
+              \frac{\mathrm dx}{x f_a}
+                  = \mathrm{const}\cdot\frac{\mathrm du}{h(u) w}
+\]
+を得る。実際、$Z=uY$ とすると体積形式は
+$\mathrm df\wedge\mathrm dY\wedge\mathrm du/f$ の定数倍で、
+$U=P_1/(4f)$ は $Y^2(Y-h(u))/(4f)$ と正則函数との和である。
+よって $f=0$ での第一の制限は
+$\mathrm dU\wedge\mathrm du/h(u)^2$ の定数倍、
+$\partial_U d=\alpha w/h(u)$ である。
+したがって
+\[
+                         f_a=\mathrm{const}\cdot h P'/Q .
+\]
+ここでも $P'/Q$ は上と同じ微分により多項式である。
+右辺の無限遠の極位数は両方で $t=r+2\le n-1$ である。
+
+より明示的には、$\zeta\in\mu_n\setminus\{1\}$ に対して
+$e_\pm(\zeta)$ を $a_\pm(v)-a_\pm(\zeta v)$ の最大指数とすると
+\begin{equation}\label{eq:line-cubic-poles}
+     \sum_{\zeta\ne1}e_\pm(\zeta)=t\mp nb,\qquad t=r+2 .
+\end{equation}
+実際、$\C(C_0)=\C(x,a)$ より $n$ 個の共役は全て異なり、
+$f_a$ は最高係数と他の全ての共役との差の積である。
+
+$a_\pm(v)$ のうち $n$ の倍数でない最大の指数を $e_\pm$ とし、
+両者とも $n$ と互いに素と仮定する。
+$f$ の一次因子の差により
+\[
+                   (n-1)e_\pm=t\mp nb .
+\]
+実際、相異なる共役との差はいずれも $v$ について極位数 $e_\pm$ である。
+従って $e_++e_-=2t/(n-1)$ は一または二である。
+二なら $t=n-1$ で、$e_\pm\equiv1\bmod n$ である。
+$a$ から $x$ の Laurent 多項式を引き $x$ の冪を掛ければ
+両方で極位数一となる。一なら $n=2t+1$ かつ
+$e_\pm\equiv t+1\bmod n$ であり、同じ操作で
+$e_+=t+1,\ e_-=-t$ とできる。この場合は $a^2/x$ が両方で極位数一となる。
+これらの操作で取り去るのは各端で $e_\pm$ を超える $n$ の倍数の項であり、
+$e_++e_->0$ だから両端の操作は干渉しない。
+ところが $\mathcal B$ の元 $A(u)+w B(u)$ が両端とも極位数一以下なら、
+$r\ge2$ より $B=0,\ \deg A\le1$ である。
+$u\notin\C[C_0]$ に反する。$n$ が素数なら全ての非自明な共役との差が
+この場合となるので、これで結論を得る。
+\end{proof}
