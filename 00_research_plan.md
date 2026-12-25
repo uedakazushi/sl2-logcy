@@ -1,6 +1,6 @@
 # SL₂ の厳密 log CY 開部分の分類
 
-2026-12-26 / v0.129
+2026-12-26 / v0.130
 
 ## 研究固有の方針
 
@@ -125,13 +125,14 @@
 - **[定理48.614](papers/sections/line-upower-switch.tex)**。一次 Laurent 補正が完了し $U=u,\ D=1$ なら **$u\ge3$**。$B_p$ の例外面に制限し、二次式の一次係数に必要な極と $f,Y$ の負冪の整除性を比較した。これは系48.623の一部の別証でもある。
 - **[定理48.615–616](papers/sections/line-upower-transverse.tex)・[定理48.617](papers/sections/line-upower-small.tex)**。四初項の超越次数一、第二型 $i=0$ なら、補正の完了によらず $(D-1)/q>\min\{1/4,1/(j+1),l/q-1\}\ge1/\max(4,u)$。関係式の重みを戻した最初の交点での $h=0$ の排除条件は第一型にも使える。 定理48.615 で核の生成元の次数の互いの素性に関する論証を補い、固定平面から商への双有理性を用いた。
 - **[命題48.618・定理48.619](papers/sections/line-power-both.tex)**。二乗型で両指数が非零、$h=2$、軸の無限遠に $\chi$ の零がなければ、長い側に中心への平均接触が一致し外根同士がさらに深く接触する枝が必要。無限遠が一点なら $N>L\deg_aY$。
-- **[補題48.620・定理48.621](papers/sections/line-upower-negative.tex)・[定理48.622・系48.623](papers/sections/line-upower-positive.tex)**。一次 Laurent 補正が $d$ の局所化で完了し $D\le1$ なら、両模型で **$u\mid U,\ U\ge2u$**。$U=u$ の残る二行を、$Y=0$ 上の特殊点と $f=0$ の一般点でそれぞれ除く。平均次数が初めて一を下回る段の $c$ 次数を $m_0$ とすると、三次模型では **$U/m_0>1+m_0/2$**、特に $U\ge u(\lfloor u/2\rfloor+2)$。$U=2m_0$ は $B_p$ のみで、その段で次数が倍になる。$U=2u,\ m_0=u$ で $D=0,1$ なら $u=2$ に限る。
+- **[補題48.620・定理48.621](papers/sections/line-upower-negative.tex)・[定理48.622・系48.623](papers/sections/line-upower-positive.tex)**。一次 Laurent 補正が $d$ の局所化で完了し $D\le1$ なら、両模型で **$u\mid U,\ U\ge2u$**。$U=u$ の残る二行を、$Y=0$ 上の特殊点と $f=0$ の一般点でそれぞれ除く。平均次数が初めて一を下回る段の $c$ 次数を $m_0$ とすると、三次模型では **$U/m_0>1+m_0/2$**、特に $U\ge u(\lfloor u/2\rfloor+2)$。$U=2m_0$ は $B_p$ のみで、その段で次数が倍になる。ここで得る倍増の必要条件を定理48.640 で用いる。
 - **[定理48.624–系48.627](papers/sections/line-upower-return.tex)**。四初項の超越次数一では一次補正の完了を仮定せず、第一・第二型で $D>1+\gcd(l,q)$。$N=j+1$ として第一型は $t>\gamma-1+\gamma/N$、第二型の $i=0$ は $t>1/N$。それぞれ $t\le\gamma-1/2$、$t\le1/3$ なら剪断後の次の関係は $d_*^k R_*\sim b_*$、$c_*^k R_*\sim a_*$ に限る。
 - **[定理48.628・補題48.629–630](papers/sections/line-power-deep.tex)**。$B_p$ の二乗型で $n_s n_l\ne0,\ h=2$ なら軸の射影正規化上で $Z=\infty$ の上にちょうど二点ある。一点なら共通の分数冪展開から得る $Y_a$ の極の下界と、軸の二重被覆から得る上界が両立しない。
-- **[定理48.631](papers/sections/line-upower-polecut.tex)**。一次 Laurent 補正が完了し $D\le1,\ m_0=U$ なら、増加段の個数によらず **$U\ge u(u+1)$**。終段の重みを $U-2/U$ に下げても正の重みを持つ補正項は $i<U$ で、最初の重みの最大点は $u\mid i,\ e=i$ を満たす。従って $D\le1$ で補正完了かつ $U=2u$ なら $B_p,\ m_0=u$ に限る。
+- **[定理48.631](papers/sections/line-upower-polecut.tex)**。一次 Laurent 補正が完了し $D\le1,\ m_0=U$ なら、増加段の個数によらず **$U\ge u(u+1)$**。終段の重みを $U-2/U$ に下げても正の重みを持つ補正項は $i<U$ で、最初の重みの最大点は $u\mid i,\ e=i$ を満たす。特に $U=2u$ での $m_0=U$ を排除する。
 - **[定理48.632・系48.633・命題48.634](papers/sections/line-upower-later.tex)**。$D\le1$ で一次補正が完了しないとき、初項を初めて引けなくなった残差の次数 $v'$ と体次数 $\ell$ から全ての非定数 $H$ に $r_0\operatorname{ord}_0G_H-c_0N\ge(v'-c_0)(N-k_H)$ を得る。$\ell=1$ なら狭義。$k=s$ なら次席の係数にも整除性があり、さらに $D=0,\ [L_0:K_0]=1$ なら $N\ge2U$。
 - **[定理48.635・補題48.636](papers/sections/line-upower-binomial.tex)**。四初項の超越次数一で第一型の $t\le\gamma-1/2$ または第二型 $i=0$ の $t\le1/3$ なら、一次補正の完了によらず、剪断と低次項の変更後に $\nu(v_0 R-\lambda z^p)<p\nu(z)-q/2$。
 - **[定理48.637・補題48.638–639](papers/sections/line-power-pair.tex)**。二乗型の $n_s n_l\ne0,\ h=2$ では軸の無限遠の二点で $\chi$ は一方で零、他方で極を持つ。二極の場合の有限検査には [整数・有理数計算](scripts/check_power_pair.py) を用いる。
+- **[定理48.640](papers/sections/line-upower-double.tex)**。一次 Laurent 補正が $d$ の局所化で完了し $D\le1$ なら、**両模型で $u\mid U,\ U\ge3u$**。$U=2u,\ m_0=u$ のうち $b_0=1$ では分母を一段深く切り、行の最高係数の次数を使って直前の指数を強制する。$b_0=3$ では重みの上界と奇偶が矛盾する。
 - [定理48.489–491](papers/sections/line-edge-repeat.tex) の反復と [定理48.492](papers/sections/line-edge-graded.tex) の根の座標の初項の同定は、仮定した表示のもとでの追加の構造である。比例する場合の排除には不要で、これらの表示の実在も主張しない。
 - **[定理48.454–455](papers/sections/line-third-repeat.tex)・[補題48.468–定理48.471](papers/sections/line-third-increase.tex)**。第三型、超越次数二では分母指数 $J$ を保つ全補正で整性が続く。最初の増加量を決める項の $R_*$ 指数が $a=0$ なら全範囲で $L'>C$ の下で環に属する。$a\ge1,\ U\ge5$ なら $L'$ の大小によらず整で、$L'>C$ なら環に属する。[補題48.534・定理48.535](papers/sections/line-third-small-jump.tex) と[小指数の評価](papers/sections/line-third-low.tex)により $U=3,4$ および $U=2,\ r\ge6$ でも $L'>C$ なら同じ環への所属を得る。系48.538では $J\le U+2$ または $r\le U+1$ の下で、初回 $a=0$、以後 $a=0$ または $(a,i)=(1,0)$ の増加を任意回扱う。所定の位数条件を満たす純冪の場合には $v\ge u+2$ または $U=u=2,\ \alpha>q$ で、$a=0$ の増加を任意回まとめられる。
 - **三次模型の型 (ii)**。[尖点と直線次数の間の重み](papers/sections/line-cusp-next.tex)を独立な二つの一次形式が生成する環全体で調べた。最後の重み $\rho_0>5/3$ は達成され、奇整数でなければ全ての最高係数の $f$ 指数が $[-\nu/3,-\nu/4]$ に入る。固定点での非同型判定は未解決。
@@ -145,7 +146,7 @@
 
 1. (P) には $B_\varphi,Y_h$ の周囲を $G$ から区別すれば十分。[定理48.395](papers/sections/line-fixed.tex) の固定点を排除する。三型で [系48.517](papers/sections/line-common-linear.tex) により、どの二元環でも独立な第三の初項を作れない。[系48.553](papers/sections/line-cubic-exclusion.tex) により、[定理48.472](papers/sections/line-field-laurent.tex) の一次補正が $d$ の局所化で完了する場合は必ず $c_*,d_*$ が従属し、被覆上 $d_*\sim t^{UI},\ U>1$ となる。独立な場合をこれ以上分ける必要はない。一次補正が完了しない $D\le1$ では [定理48.632・命題48.634](papers/sections/line-upower-later.tex) の下界を $\deg G_H\le N/m_0$ と合わせ、消去できない初項の分母または拡大次数を制限する。$k<s$ では次席の係数が $T_0$ で割れる範囲を調べる。
 
-   一次補正が完了し $D\le1$ の場合は、[定理48.631](papers/sections/line-upower-polecut.tex) の分母の切断を一つ手前の増加段でも使えるかを優先する。$m_0=U$ では切り詰め後の最大点 $e=i$ の項を平行移動する際に、桁の繰上げによる重みの増加を抑える必要がある。$U=2u$ は [系48.623](papers/sections/line-upower-positive.tex) と併せ $B_p,\ m_0=u$ に限る。$D=0,1$ では $u=2$ なので第二の桁が現れる最初の交点、$D<0$ では $Y=0$ での補助次数を調べる。三次模型は $U/m_0>1+m_0/2$ であり、平均次数が一を割った後の増加を扱う必要がある。$D>1$、超越次数一では [定理48.635](papers/sections/line-upower-binomial.tex) の次数降下の後の初項とその分母を決める。
+   一次補正が完了し $D\le1$ なら [定理48.640](papers/sections/line-upower-double.tex) により $U=2u$ まで排除済み。優先するのは $m_0=u$ から一度で $U=eu$ へ増える全ての倍率 $e$ に同じ証明を通すこと。まず $e=3$ で重みの格子と分母の切断を照合する（ノート「平均次数一を割った後の増加」）。$m_0=U$ では [定理48.631](papers/sections/line-upower-polecut.tex) を一段手前に反復するため、平行移動での桁の繰上げを調べる。$D>1$、超越次数一では [定理48.635](papers/sections/line-upower-binomial.tex) の次数降下の後の初項とその分母を決める。
 
    $B_p$ の二乗型は両指数非零で $h=2,3$ なら [定理48.611](papers/sections/line-power-finitevalue.tex) により $N>\max(s,l)L$ に集中できる。$h=2$ では [定理48.637](papers/sections/line-power-pair.tex) により $\chi$ の一零一極に限る。両側で共通の $Y_a$ の極位数を使い、短い側の外根と軸の接触から上界を取り、判別式の下界と比較する。$h=3$ では両端の合同式を併用する。$N=\max(s,l)L,\ h\ge4$ では複数の極と有限非零値での接触が残る。短い側の指数が零のときは [定理48.573](papers/sections/line-power-vertical.tex) の商表示を別に使う。
 

@@ -1,0 +1,180 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{平均次数一を割った後の倍増の排除}
+\label{subsec:line-upower-double}
+
+\begin{theorem}\label{th:line-upower-double}
+両模型のいずれでも定理\ref{th:line-field-laurent}の第一条件が成り立ち
+$D\le1$ なら
+\[
+                           u\mid U,\qquad U\ge3u .
+\]
+\end{theorem}
+
+\begin{proof}
+系\ref{cor:line-upower-growth}と定理\ref{th:line-upower-polecut}により、
+$B_p,\ U=2u,\ m_0=u$ として矛盾を導けばよい。
+系\ref{cor:line-upower-growth}の整数 $b$ を行列成分と区別して $b_0$ と書く。
+$k$ は $x_k<1$ となる最初の段であり、
+\[
+ a_k=2,\qquad w_k/q=u-b_0/U,\qquad
+ \tau/q=U-(2+b_0)/U,\qquad
+ w/q=U-(2+b_0-D/I)/U .
+\]
+ここで $b_0=1,\ D\in\{-1,0,1\}$、または $b_0=3,\ u=2,\ D=-I-1$ である。
+$i=Up+u\ell+j,\ 0\le j<u,\ \ell=0,1$ に対して
+\[
+ \begin{aligned}
+ v_{u\ell+j}&=u\ell+j\gamma-b_0\ell/U,\qquad T_{ie}=Up+v_{u\ell+j}-e,\\
+ i\gamma-e&=T_{ie}+2p+(1+b_0/U)\ell .
+ \end{aligned}
+\]
+同じ $p$ の中では $T_{ie}$ は全て異なる。実際 $U v_{u\ell+j}$ を法 $U$ で見れば
+$2j-b_0\ell$ である。
+
+\smallskip\noindent\textbf{終段の重みの変更。}
+$z\ge(2+b_0-D/I)/U$ とし、終段の重みを $U-z$ に下げる。
+$b_0=1$ では $4/U\le z\le6/U,\ \delta=0$、
+$b_0=3$ では $z=2,\ \delta=-t=(I+2)/(4I)$ とする。
+$T_{ie}-zp\le\delta$ の項を $B=b-P$ に戻す。
+式\eqref{eq:line-upower-face-weight}から、非定数 $H\in\C[f,Y]$ の
+$C_i d^{-e}B^a$ による標準展開では
+\[
+                         T_{ie}-zp+\delta a\le0
+\]
+である。実際 $B$ の重みを $\delta\le-t$ として
+定理\ref{th:line-upower-polecut}と同じ平行移動を使う。
+やはり $n$ を与える項は残る。停止段が終段なら $n-pw>-D$ なので
+新しい重みは $p(U-z)$ 以上であり、終段より前なら $p=0$ である。
+従って残った項で $W_\gamma=\max(i\gamma-e)\ge n/q>u-1/u$ である。
+
+このとき各最大点で
+\begin{equation}\label{eq:line-double-first}
+ W_\gamma < (1+z/2)(2p+\ell)+z/U,\qquad
+ 0<U(T_{ie}-zp)<(Uz/2-b_0)\ell+z
+\end{equation}
+となることを確かめる。$x'=1-z/U$ とし、
+$U-z\le 2(u-b_0/U)$ より $C_i$ の重みは
+$j\gamma+u(2p+\ell)x'$ 以上である。
+$b_0=1$ なら式\eqref{eq:line-polecut-first}の証明がそのまま使える。
+実際 $u\ge3$ なら $x'>1-1/u$ であり、
+$u=2$ でも $x'\ge5/8$ である。$x'=5/8,\ W_\gamma=7/2$ の境界では、
+$ix'-e\le1-x'/\gamma$ により $i=3,\ e=1$ は不可能で、
+$2p+\ell\ge2$ なら $u(\gamma-x')(2p+\ell)\ge W_\gamma$ である。
+よってこの場合も同じ評価が成立する。
+
+$b_0=3$ では $u=2,\ x'=1/2,\ 1/4<\delta<1/2$ となる。
+補題\ref{lem:line-upower-negative}の「補助次数での位数」以下の議論を用いる。
+実際、各最大点で $i\ge2$ であり、
+先の標準展開の評価から $\psi$ の各根での同じ位数評価が従う。
+従って $ix'-e\le 1-x'/\gamma=2/3$ である。
+$r=2p+\ell\ge1$ とすれば $W_\gamma-2r\le5/3$ であり、
+$r\ge2$ なら $W_\gamma<3r$ で二因子の議論が通る。
+$r=1,\ W_\gamma\le3$ でも $2r>2W_\gamma/3-\delta$ だから同じである。
+残る $r=1,\ W_\gamma=7/2$ なら $(i,e)=(3,1)$ となる。
+同じ重みの $i\ge5$ は $T_{ie}-2p=7/2-4p-7\ell/4<0$ で残らない。
+従って最高部は $\rho z'\big((z')^2-\kappa\big)$ の形であり、
+同補題末尾の有理函数の代入で矛盾する（$z'$ は特殊化変数）。
+二因子が得られた場合、$2r\ge W_\gamma-\delta$ なら
+$W_\gamma-2r\le\delta<1/2$、それ以外なら
+定理\ref{th:line-upower-kernel}の位数の再評価で $W_\gamma-2r<1/2$ を得る。
+これで式\eqref{eq:line-double-first}の第一式が従い、第二式は書き換えである。
+
+$b_0=3$ なら $U(T_{ie}-2p)$ は $4\delta>1$ を超える整数であり、
+第二式で $\ell+2$ 未満だから $\ell=1$ で値は二である。
+しかしこの整数は $2j-3\ell$ と同じ偶奇を持つ。これで $b_0=3$ は除かれた。
+
+\smallskip\noindent\textbf{最大の指数での二つの候補。}
+以下 $b_0=1$ とし、$z_0=4/U$ とする。このとき
+式\eqref{eq:line-double-first}より最大点で
+\[
+                 \ell=1,\qquad UT_{ie}=4p+1 .
+\]
+この $p$ は残った全ての項での最大値 $P_*$ である。
+実際、これより大きい指数の項の最初の重みは
+$(2+4/U)(p+1)$ より大きく、最大値 $(2+4/U)p+1+2/U$ を超える。
+また $P_*=0$ なら $W_\gamma=1+2/U\le u-1/u$ なので $P_*\ge1$ である。
+
+$p=P_*$ での $T_{ie}$ の最大値を $T$ とすると
+\begin{equation}\label{eq:line-double-T}
+               UT=4P_*+1,\quad\text{または}\quad
+               U=4,\ UT=4P_*+2 .
+\end{equation}
+実際 $T>(4P_*+1)/U$ なら $z_1=(4P_*+1)/(UP_*)$ で切り直す。
+$p=P_*$ で $\ell=1$ の全ての項は消えるが $T$ を与える項は残る。
+従って最大点で $2p+\ell\le2P_*$ であり
+\[
+        2P_*+T\le W_\gamma<2P_*+(4P_*+1)/U+z_1/U .
+\]
+$z_1\le5/U$ と整数性から主張を得る。
+
+\smallskip\noindent\textbf{分母の上界と行の最高係数。}
+$z=z_0$ の切り詰めに戻り、
+\[
+ E=UP_*-\lfloor T\rfloor-3\ge0,\qquad C=E+1,\qquad
+ d_1=UP_*-T-C=2-\{T\}>1
+\]
+と取る。ここで $\{T\}=T-\lfloor T\rfloor$ であり、
+$E\ge0$ は式\eqref{eq:line-double-T}から従う。
+$e\le E$ の補正の和を $Q$ として $b'=b-Q$ と置く。
+$p=P_*$ の項は全て $e>E$ である。
+終段の重みを $U+S$、$S$ を $-2/U$ より僅かに小さい有理数とする。
+$P_k^2$ の重みが $U-2/U$ なので、定理\ref{th:line-upower-polecut}と同様に
+底一の段をまとめてこの重みを使える。
+
+$e>E$ の項のうち $p=P_*,\ T_{ie}=T$ の項が単独で最高重み
+$W=T+SP_*$ を与えると仮定する。$b'$ の重みを $W$ とし
+$H$ の最高重みを $M$ とする。今回は式\eqref{eq:line-upower-unit}を用いて
+\[
+       M\ge (W-a)N,\qquad N=\deg_b H,\quad a=2/U^2
+\]
+を得る。実際 $[b'^N]H=G_H(T_0)$ で $T_0=P_k/d^u$ の重みは $-1/U$、
+$\deg G_H\le N/u$ である。
+
+式\eqref{eq:line-polecut-denominator}は同じく成り立つ。
+同式の直後の最高部の平行移動と $i+P_*j$ ごとの分解を用い、
+そこでの $j_0,j_1,h_1,m=M-Wj_1$ を取る。
+$L=S+z_0,\ \beta=T-z_0P_*\ge1/U$ と置くと
+\[
+ \begin{aligned}
+ m+\beta j_0&\le L h_1,\\
+ (U+S)h_1&\le m-d_1(j_1-j_0)+j_0+C(N-j_1),\\
+ m&\ge (W-a)(N-j_1)-a j_1 .
+ \end{aligned}
+\]
+最初の二式には $m\ge0$ を使っていない。
+$K=U+S-L=U-4/U$ として消去すれば
+\[
+ [K(W-a)-LC](N-j_1)+(Ld_1-Ka)(j_1-j_0)
+       +\big((U+S)\beta-L-Ka\big)j_0\le0 .
+\]
+三係数はいずれも正である。実際 $S=-2/U$ で第一の係数は
+\[
+ \ge (1-4/U^2)(1-2/U)-8P_*/U^2+2(\lfloor T\rfloor+2)/U>0 .
+\]
+第二は $d_1>1$ から正であり、第三は
+$1-4/U-2/U^2+8/U^3=(1-4/U)(1-2/U^2)$ 以上である。
+第三の係数は $\beta<1$ なので $S$ を僅かに下げれば真に正となる。
+これは $N>0$ に反する。
+
+\smallskip\noindent\textbf{直前の指数の利用。}
+$S$ を $-2/U$ に近付けると、従ってある $p<P_*,\ e>E$ の項で
+\[
+                      T_{ie}\ge T-2(P_*-p)/U
+\]
+となる。$v_r\le U-3/U$ から
+$T_{ie}\le U(p-P_*+1)+\lfloor T\rfloor+2-3/U$ であるため、
+$p=P_*-1$ に限る。さらに $\ell=0$ なら $v_j\le u-2/U$ より
+$T_{ie}\le\lfloor T\rfloor+2-u-2/U<T-2/U$ である。
+最後の狭義性には式\eqref{eq:line-double-T}より $u=2$ なら $T$ が非整数であることを使った。
+よって $\ell=1$ である。
+
+分母の切り詰めを外して $z_*=T/P_*\in(4/U,6/U]$ で切り直す。
+$p=P_*$ の項は全て消えるが、いま得た項は
+$T_{ie}-z_*(P_*-1)\ge z_*-2/U>0$ なので残る。
+この項の最初の重みと式\eqref{eq:line-double-first}から
+\[
+ 2P_*-1+T-1/U\le W_\gamma
+          <2P_*-1+T-z_*(1/2-1/U) .
+\]
+$U\ge4,\ z_*>4/U$ に反する。これで証明が完了した。
+\end{proof}
