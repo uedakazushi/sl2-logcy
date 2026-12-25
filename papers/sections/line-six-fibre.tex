@@ -1,0 +1,235 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{六次の候補と二次錐の中心上のノルム}
+\label{subsec:line-six-fibre}
+
+前小節で得た $W$ は、三次模型の中心のパラメータを添加すると
+例外面上で一次の座標を与える。これを二乗したときの項は、行列式と
+零ファイバーのノルムから得られる定数性と両立しない。
+
+\begin{theorem}\label{th:line-six-fibre}
+定理\ref{th:line-field-contact}の仮定の下で、両模型とも $r\ge7$ である。
+さらに三次模型の $(K,q,v)=(1,6,3)$ は補正次数によらず起こらない。
+\end{theorem}
+\begin{proof}
+この指標を仮定する。定理\ref{th:line-field-contact}の $\alpha<1$ での
+不等式の中項は $6(e-1)-3m$ で、これが一に等しいことはない。
+従って $\alpha=1$ である。式\eqref{eq:line-six-width}とその直後の二つの重みの
+議論は、六次までの係数の公式だけを用い、七次以上の項を許している。
+実際、$d^{-i}$ の係数の $h$ 次数は $W$ で $i+3$ 以下だから、
+重み $(3,2,2)$ でも $i\ge5$ の項の重みは $6-i<2$ である。
+
+\smallskip\noindent\textbf{三次の最高部を消す。}
+$h=c/d$ と中心の三次多項式を区別するため、後者を
+$H_0(u)=u^3+p_0u+q_0$ と書く。式\eqref{eq:line-six-width}の記号で
+$\rho=\lambda/\beta^2$、$Q=z-\rho W^2$ と置く。
+$z$ と $W$ の直線次数六、三から下の項を比べると
+\[
+  z=\lambda h^2+\frac{\lambda^2}{\kappa}\frac{h^3}{d}
+             +\{\nu\le0\},\qquad
+  W=\beta h+\delta\frac{h^2}{d}+\{\nu\le-2\}.
+\]
+ここで $\{\nu\le j\}$ は直線次数 $j$ 以下の項の和である。
+従って
+\[
+       Q=\left(\frac{\lambda^2}{\kappa}
+                       -\frac{2\lambda\delta}{\beta}\right)\frac{h^3}{d}
+                    +\{\nu\le1\}.
+\]
+定理\ref{th:line-field-laurent}と定理\ref{th:line-field-plane}の被覆
+$(f,Y,Z)=(x^3,z_0^2,t xz_0)$ で
+\[
+    d_*\sim t^6,\qquad c_*\sim t^9 z_0,\qquad
+    W_*\sim t^3 z_0=\frac{Z^3}{fY}.
+\]
+実際、$c_*/t^9$ は平面座標の一次式であり、指標 $3\bmod 6$ により
+$x$ と定数の項はなく、$z_0$ に比例する。
+$(h^3/d)_*\sim t^3 z_0^3\sim YW_*$ なので、ある $\mu\in\C$ に対し
+\[
+                       \nu(z-\rho W^2-\mu YW)\le2 .
+\]
+この議論は三次の項が消えるときも $\mu=0$ として成り立つ。
+
+\smallskip\noindent\textbf{修正前の環への帰着。}
+修正前の環を $R=\C[f,Y,Z,X]/(YX-Z^2+f(f+4))$ とし、
+補題\ref{lem:cubic-graded}の $P_1,P_2,K$ を用いる。
+ここでだけ、補正の整数 $K$ と区別して最後の多項式を $K_0$ と書く。
+同補題の式から $P_1/f$ と $K_0/f^2$ の直線次数の初項は
+$-Z^3/(fY)$ と $Z^6/(f^2Y^3)$ である。
+従って定数 $\alpha_1,\alpha_2\ne0$ に対し
+\[
+ z-\rho W^2-\mu YW\in R,\qquad W-\alpha_1 P_1/f\in R,\qquad
+ d-\alpha_2 K_0/f^2\in R+R P_1/f+R P_2/f .
+\]
+実際、直線次数二以下なら $f$ に極を持たず、
+五以下なら極は高々一位である。これは定理\ref{th:line-semigroup}と
+第\ref{subsec:four-inverse}小節冒頭のモニック除算を、
+後者では $f$ を掛けて使えばよい。一位の極の部分は
+補題\ref{lem:cubic-graded}の表示から $P_1/f,P_2/f$ で生成される。
+
+\smallskip\noindent\textbf{中心の三次式を法とする比較。}
+命題\ref{prop:cone-two-pure}の証明の通り、$f=0$ に中心のパラメータ
+$u$ を添加した環を
+\[
+   B_0=\C[u,U,L]/(U^2+uU+u^2+p_0-H_0(u)L)
+\]
+と書く。同証明の $A$ をここでは $U$ とした。この環で
+\[
+ \begin{gathered}
+   (Y,Z,X)=H_0(u)(1,u,u^2),\qquad
+   P_1/f=4U,\qquad P_2/f=4(YL-U^2),\qquad K_0/f^2=16L .
+ \end{gathered}
+\]
+$YL-U^2=uU+u^2+p_0$ だから、$d$ は $16\alpha_2 L$ に
+$U$ の一次以下の式を加えたものである。
+従って $B_0/(d)$ は $\C[u]$ 上階数二の自由加群となり、
+$bc=-1$ より $b$ のノルムは定数 $N\ne0$ である。
+
+$S=\C[u]/(H_0(u))$ とし、
+\[
+      B_0/(d,H_0(u))=S[U]/(U^2+uU+u^2+p_0)
+\]
+に移る。$R$ の像は定数で、$d=0$ により $L$ も $U$ のみの多項式となる。
+定理\ref{th:relative-cubic}の局所模型で $f,Y,Z$ が零であることから、
+もとの正則函数 $b$ の像も $B_1(U)\in\C[U]$ と書ける。
+$S$ 上で $H_0(U)=(U-u)(U^2+uU+u^2+p_0)$ だから、
+終結式の積性とノルムの基底変換により
+\[
+           N B_1(u)=\operatorname{Res}_U(H_0(U),B_1(U))\in\C .
+\]
+従って $B_1$ は $H_0$ を法として定数であり、$b$ と $c=-1/b$、
+ひいては $z=b-\kappa c$ の像は定数である。重根があってもこの議論は変わらない。
+
+ところが $W=4\alpha_1 U+\gamma$、$z=\rho W^2+\gamma'$ と書ける
+（$\gamma,\gamma'\in\C$）。右辺を $S$ 上の基底 $1,U$ で表すと
+$U$ の係数は $\rho(8\alpha_1\gamma-16\alpha_1^2u)$ であり、
+三次式を法として非零である。これは $z$ の定数性に反する。
+定理\ref{th:line-field-contact}の六次の候補はこの指標に限られていたので
+結論を得る。
+\end{proof}
+
+\begin{theorem}\label{th:line-four-fibre}
+定理\ref{th:line-field-contact}の仮定の下で、三次模型の
+$(K,q,v)=(1,6,4)$ も起こらない。特に三次模型では $K\ge2$ である。
+\end{theorem}
+\begin{proof}
+$h=c/d,\ z=b-\kappa c,\ T=dB$ とすると $d,h,T$ の直線次数は
+$6,4,-3$ であり、初項は独立である。前定理と同じ三次模型の被覆で
+\[
+             d_*\sim t^6,\qquad h_*\sim t^4x,\qquad T_*\sim t^{-3}z_0 .
+\]
+実際、定理\ref{th:line-field-laurent}で $c_*/t^{10}$ は指標 $2\bmod6$ なので
+$x$ に比例する。さらに $T=d^2(\xi-P(c,d^{-1})/d)$ だから、
+同じ定理より $t^3T_*$ は $z_0$ の非零定数倍と $x$ の多項式の和である。
+その指標は $3\bmod6$ で、$x$ の多項式の部分は零となる。
+
+\smallskip\noindent\textbf{被覆の一軸と一次の係数。}
+$d$ を可逆にすれば座標環は $\C[d^{\pm1},h,T]$ であり、各函数の直線次数は
+これらの変数の重みで計算できる。そこで
+\[
+                   d=\tau^{-6},\qquad h=0,\qquad T=\tau^3 y
+\]
+を代入する。得られる式は $y$ の多項式で $\tau^3$ の Laurent 多項式でもある。
+最高部への代入は、被覆の変数を定数倍して $t=\tau^{-1},\ x=0,\ z_0\sim y$
+とする操作に等しい。従って $(f,Y,Z)=(x^3,z_0^2,t xz_0)$ という被覆の表示から
+\[
+       f=\tau^3 y F(y^2)+O(\tau^6),\qquad
+       Y=\epsilon y^2+O(\tau^3),\qquad
+       Z=P_0(y^2)+O(\tau^3),\qquad \epsilon\ne0 .
+\]
+実際 $Z$ は直線次数一であり、$d^i T^j$ は $\tau^{3j-6i}y^j$ となる。
+
+ここで $F(0)=0$ を示す。略記
+\[
+       V_1=P_1/f,\qquad V_2=P_2/f
+\]
+を用いる。前定理のように $d-\alpha_2 K_0/f^2\in R+RV_1+RV_2$ である。
+$X$ は直線次数二で代入後の $\tau$ 次数が三の倍数なので、負冪がない。
+従って $R$ の元にも負冪はない。
+$f^2d$ の $\tau^0$ の係数を比較し、$Y_0=\epsilon y^2,\ Z_0=P_0(y^2)$ とすると
+\[
+      y^2 F(y^2)^2=\alpha_2
+       \frac{(Y_0^4-Z_0^3-p_0Y_0^2 Z_0-q_0Y_0^3)^2}{Y_0^3}.
+\]
+実際、$\tau=0$ で $f=0,\ X=Z_0^2/Y_0$ となるので
+補題\ref{lem:cubic-graded}の $K_0$ の式を $\C(y)$ で評価できる。
+$f^2 V_i=fP_i$ の定数項は零である。
+分母を払って $y=0$ とすると $P_0(0)=0$ となり、分子は $y^{12}$ で割れる。
+従って $F(0)=0$ である。代入後の $y=0$ での値を添字 $[0]$、
+そこでの $y$ 微分を $'$ で表せば
+\[
+                    f'=O(\tau^9)
+\]
+を得る。実際、$y$ の一次の項の $\tau$ 指数は $3\bmod 6$ である。
+
+\smallskip\noindent\textbf{長さ三の商環での線形汎函数。}
+定理\ref{th:relative-cubic}の局所模型で $f=Y=Z=0$ をスキームとして課すと
+$S_0[L]$、$S_0=\C[U]/(H_0(U))$ が得られる。ここで $X=0$ でもある。
+実際、同模型の $J$ は $ZU+YU^2+p_0Y$ で、$X=Y^2 L-J$ となる。
+この商で
+\[
+             V_1=4U,\qquad V_2=-4U^2,\qquad K_0/f^2=16L
+\]
+であり、$d$ は $L$ の一次式で最高係数は非零定数だから、
+この環は $S_0[d]$ と書ける。さらに $d=0$ を課すと、前定理の終結式の議論から
+$b,c$ の像は定数である。実際、同証明の $B_1(U)$ は $S_0[d]$ で
+$d=0$ とした $b$ の代表多項式そのものであり、$H_0$ を法として定数であった。
+
+直線次数十一以下の任意の正則函数 $G$ について、その $S_0[d]$ での像は
+$G_0+G_1d$ と書け、$S_0$ 上のある非零の線形汎函数 $\ell$ で
+\begin{equation}\label{eq:line-four-functional}
+               \ell(1)=0,\qquad \ell(G_1)=[\tau^{-9}]G'
+\end{equation}
+を満たすものがある。実際、定理\ref{th:line-semigroup}の証明から
+直線次数十一以下の部分は $\C[f,Y]$ 上
+\[
+                 1,\ Z,\ X,\ V_1,\ V_2,\ XV_1
+                 \quad\text{およびこれらの $d$ 倍}
+\]
+を基底に持つ。各直線次数で許される最高係数の全てを生成するからである。
+これで $S_0[d]$ での表示も分かる。
+
+$V_1,V_2$ の直線次数は三、四で、各々の $[0]$ の値は $\tau^6$ の
+Laurent 多項式だから $O(1)$ である。同様に $X_{[0]},Z_{[0]}=O(\tau^6)$ である。
+実際、$Z$ には $P_0(0)=0$ を使い、$X$ には $fV_2=P_2$ の定数項で
+$-X_{[0]}^2$ の定数項が零となることを使う。
+$f,Y,Z,X$ の微分は全て $O(\tau^3)$ で、$V_i'=O(\tau^{-3})$ である。
+さらに $(V_1)_*=-t^3 z_0$ だから $[\tau^{-3}] V_1'\ne0$ である。
+よって上記の基底による表示で $[\tau^{-9}]G'$ に寄与できるのは
+$dV_1,dV_2$ の係数の定数項のみである。
+従って $\ell(4U)=[\tau^{-3}]V_1',\ \ell(-4U^2)=[\tau^{-3}]V_2'$ とすれば
+式\eqref{eq:line-four-functional}が成り立つ。
+
+\smallskip\noindent\textbf{行列式との両立不能性。}
+$z_*\sim c_*^2/d_*^2$ により $z_*=\lambda h_*^2$ とし、
+$W=a-(\kappa/\lambda)dz$ と置く。
+$a=\kappa dh^2+hz+d^{-1}$ より $\nu(W)<14$ で、$T$ を含む部分は
+$(h/d-\kappa/\lambda)T$ だから、他の項の次数が偶数であることから
+$\nu(W)\le12$ である。次数十二の単項式は
+$d^{2-2j}h^{3j}$、$j\ge0$ の形である。$h=0,\ T=0$ で $z=P(0,d^{-1})$
+だから $j=0$ の項はない。$(h^3/d^2)_*\sim f$ を使えば多項式 $P_3$ を
+\[
+         P_3(0)=0,\qquad \nu\big(W-d^2P_3(f)\big)\le11
+\]
+と取れる。この引き算は $S_0[d]$ での像を変えず、$f'=O(\tau^9)$ により
+$[\tau^{-9}]W'$ も変えない。
+
+$c,z,W$ の代入後の $y$ 微分は順に $0,\tau^9,-(\kappa/\lambda)\tau^3$
+である。よって式\eqref{eq:line-four-functional}から $S_0[d]$ で
+\[
+          c=c_0+c_1d,\qquad z=z_0'+z_1d,\qquad W=w_0+w_1d,\qquad
+          c_1,w_1\in\ker\ell,\qquad c_0,z_0'\in\C .
+\]
+行列式
+\[
+            d\big(W+(\kappa/\lambda)dz\big)=1+\kappa c^2+cz
+\]
+の三次の係数から $z_1=0$、一次と二次の係数から
+\[
+             w_0=(2\kappa c_0+z_0')c_1,\qquad
+             \kappa c_1^2=w_1+(\kappa/\lambda)z_0'
+\]
+を得る。$d=0$ の商 $S_0$ は四つの行列成分の像で生成され、
+$b,c,d$ の像は定数なので $a$ の像 $w_0$ だけで生成される。
+従って $c_1$ も $S_0$ を生成し、$1,c_1,c_1^2$ は独立である。
+ところがこの三元は全て二次元の $\ker\ell$ に属する。これが矛盾である。
+\end{proof}

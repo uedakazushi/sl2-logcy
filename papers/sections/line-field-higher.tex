@@ -1,0 +1,184 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{双曲線上の指数幅による二つの剰余類の排除}
+\label{subsec:line-field-higher}
+
+定理\ref{th:line-field-contact}で強制された二次曲線を使って、
+行列の二成分を平行移動する。新しい重みでの最高部は双曲線と直線の積の上にある。
+双曲線の径数に関する終結式の指数幅が、次に引くべき一次式を決める。
+
+\begin{theorem}\label{th:line-field-higher}
+定理\ref{th:line-field-contact}の仮定の下で $v=2,3$ はいずれも起こらない。
+従って $B_p$ では $v=q-1$、三次模型では $(q,v)=(6,4)$ が必要であり、
+補正多項式の $c$ 次数は両模型で七以上である。
+\end{theorem}
+
+\begin{proof}
+$v=2$ または $v=3$ と仮定する。前者では $q=2L_p\ge6$ であり $K\ge2$、
+後者では $q=6$ である。定理\ref{th:line-field-contact}の $\alpha<1$ の場合は、
+$v=2$ では上界が零、$v=3$ では一を三の倍数で表すことになり、いずれも不可能である。
+以下
+\[
+ L=K+1,\qquad N=2K+1,\qquad S=1-v/q,\qquad \epsilon=(v-1)/q,\qquad
+ h=c/d^K
+\]
+と置く。$d,h,B$ の初項は独立で、直線次数は $q,v,1-Kq-v$ である。
+ここで $B$ は $b$ から補正多項式を引いた元である。
+
+\smallskip\noindent\textbf{平行移動と切り詰め。}
+$P,Q,R$ を $d$ の多項式とし、
+\[
+ \begin{gathered}
+  W=a-Pb-Qc-R,\qquad x=c-dP,\qquad y=b-dQ,\\
+  xy=dW-1+dR+d^2PQ,\\
+  P=p_0 d^K+\cdots,\quad p_0=\kappa/\lambda,\qquad
+  Q=q_0 d^K+\cdots,\quad q_0=-\kappa p_0,\qquad \deg R<N
+ \end{gathered}
+\]
+とする。$\lambda$ は同定理の二次の係数である。
+$W$ を $d,h,B$ で表したとき $B$ を含む部分は $(x/d)B$ で、直線次数は $1-v$ である。
+残る部分のうち直線次数が非負の単項式の和を $U(d,h)$ とし $V=W-U$ と置く。
+$d,h$ の単項式の直線次数は $\gcd(q,v)=v$ の倍数だから
+\[
+                \nu(V)=1-v,\qquad d_*,h_*,V_*\ \text{は代数的に独立}
+\]
+となる。従って $U$ は非定数である。実際、$U$ が定数なら $V$ は負の直線次数を持つ
+正則函数になってしまう。次の整数を最小にする $P,Q,R$ を選ぶ。
+\[
+             M=\max\{s+i:[d^s h^i]U\ne0\}.
+\]
+$q s+vi\ge0$ かつ $q>v$ より、非定数項では $s+i>0$ である。
+
+ここで $M<N$ であることを示す。$d,h$ の重みをともに一とし、
+$b-B$ の重み $L$ の部分を $d=1$ として $\varphi(h)$ と書く。
+$\alpha=1$ より $b-B$ の最大重みは $L$ である。
+定理\ref{th:line-field-contact}の係数の公式から
+\begin{equation}\label{eq:line-higher-jet}
+ \varphi(h)\equiv\frac{\kappa h}{1-h/p_0}
+                 =q_0+\frac{p_0q_0}{h-p_0}
+               \pmod {h^{\lfloor N/S\rfloor+1}} .
+\end{equation}
+一方、$B=0$ とした $W$ の最大重みは高々 $N$ で、
+重み $N$ の部分は $d=1$ で $(h-p_0)\varphi(h)-q_0 h$ である。
+従ってこの部分で現れ得る $h$ の指数 $i$ は $i>N/S$ を満たす。
+対応する単項式の直線次数は $q(N-Si)<0$ だから、$U$ には残らない。
+
+\smallskip\noindent\textbf{双曲線上の最高部。}
+$d,h,V$ に重み $1,1,M$ を与え、$U$ の重み $M$ の部分を $d=1$ で
+$\psi(h)$ と書く。$x,y,W$ の重みは $L,L,M$ である。
+実際、$M+1<2L$ より、$xy$ の式から最高部は $d=1$ でそれぞれ
+\[
+                X=h-p_0,\qquad p_0q_0/X,\qquad Y=\psi(h)+V
+\]
+となる。ここでは $Y$ を一時的に多項式の変数として使う。
+座標環は $d,x,y,W$ で生成され、$xy$ の式により $x,y$ を同時に含まない単項式を使える。
+重みを固定すれば、これらの単項式の最高部は $d=1$ で、非零定数倍を除き
+互いに異なる $X^iY^j$、$i\in\Z,\ j\ge0$ となる。従って相殺はない。
+
+底の非定数函数 $H\in\C[f,Y_{\mathrm{base}}]$ を取る。
+$Y_{\mathrm{base}}$ は従来の底の第二座標である。
+$H$ の最高部を $d=1$ で $G(X,Y)$ とし、その重みを $D>0$ とする。
+上の単項式表示から
+\[
+            [X^iY^j]G\ne0\quad\Longrightarrow\quad L|i|+Mj\le D .
+\]
+$X=h-p_0,\ Y=\psi(h)+V$ を代入した後、$h,V$ の重み $S,T=M+\epsilon$
+による原点での最低次数を $w$ と書く。$H$ を適切に選べば
+\begin{equation}\label{eq:line-higher-contact}
+            w(G)\ge D,\qquad S\ord_0 G(h-p_0,\psi(h))>D
+\end{equation}
+が成り立つ。
+
+実際、$H$ は $d,h,V$ の Laurent 多項式を $x$ の冪で割った式であり、
+$x=d^L(-p_0+h/d+\text{$d$ の負冪の項})$ の逆冪を展開できる。
+各項の直線次数は非正である。これは分子の各項の直線次数が分母の直線次数以下であり、
+括弧内の定数以外の項がすべて負の直線次数を持つためである。
+直線次数零の部分は有限和である。$f,Y_{\mathrm{base}}$ のこの部分で
+$V=0$ とした二つの式は $d,h$ の直線次数零の単項式で表され、代数従属である。
+その関係式を用いて $H$ を選べば、$V$ を含まない全項で直線次数は負となる。
+また補助重みを保つ展開は $-p_0+h/d$ の逆冪の展開に限られ、
+最高部の $h^i V^j$ は展開前の斉次性により $d^{D-i-Mj}h^i V^j$ に対応する。
+その直線次数は $q(D-Si-Tj)$ であるから式\eqref{eq:line-higher-contact}を得る。
+
+\smallskip\noindent\textbf{終結式の指数幅。}
+Laurent 多項式 $g\in\C[X^{\pm1},Y]$ に対し
+\[
+ A_\pm(g)=\max_{[X^iY^j]g\ne0}(\pm Li+Mj),\qquad
+ D(g)=(A_+(g)+A_-(g))/2
+\]
+と置く。$D(g)$ は積に対して加法的で、単元では零、非単元では正である。
+$D(G)\le D$ だから、式\eqref{eq:line-higher-contact}により、ある非単元既約因子 $g$ で
+\[
+               w(g)\ge D_g,\qquad
+               S\ord_0 g(h-p_0,\psi(h))>D_g,\qquad D_g=D(g)
+\]
+となる。実際、第一の不等式が厳密な因子があればそれを使い、
+なければ全因子で等号となり第二の厳密不等式を使える。
+$X$ だけの既約因子なら $w(g)\le S<L/2=D_g$ なので
+$n=\deg_Y g\ge1$ であり、$D_g\ge Mn$ である。
+
+$n\ge2$ と仮定する。$g$ と $g_Y$ の $Y$ に関する終結式は非零である。
+その $X$ の指数幅は
+\begin{equation}\label{eq:line-higher-resultant}
+        \frac{2}{L}\big((2n-1)D_g-Mn^2\big)
+             \le\frac{2D_g(D_g-M)}{LM}
+\end{equation}
+以下である。実際、終結式は $g$ の係数について $2n-1$ 次で、
+各項に使う係数の $Y$ 指数の和は $n^2$ である。
+後者は $Y$ を $uY$ に取り替えると終結式に $u^{n^2}$ が掛かることによる。
+従って $A_+,A_-$ で両端を抑えればよい。
+最後の不等式は $(D_g-Mn)^2\ge0$ である。
+
+終結式の $X=-p_0$ での位数は点 $(-p_0,\psi(0))$ での局所交点数以上である。
+最高係数が消える場合も含めて確かめるには、
+$\C[[X+p_0]]$ 上の Sylvester 行列の余核を考える。
+その長さは終結式の位数であり、余核は局所交点環に全射する。
+実際、行列の値域側は $Y$ 次数 $2n-2$ 以下の多項式からなり、
+$g(-p_0,Y)$ は零多項式でないから、剰余体上の局所交点環は
+$1,Y,\ldots,Y^{n-1}$ で張られる。従って中山の補題が使える。
+一方、$w(g_Y)\ge D_g-T$ より、定理\ref{th:line-field-contact}の証明と同じ
+座標の冪による有限自由な置換で、局所交点数は $D_g(D_g-T)/(ST)$ 以上となる。
+以上から
+\[
+      (1-\theta)(D_g-M)\le\epsilon,\qquad \theta=\frac{2ST}{LM}
+\]
+を得る。
+
+$v=2$ なら $L\ge3$ で、$S(1+\epsilon/M)<1$ より
+$\theta<2/3$、$\epsilon\le1/6$ である。従って $D_g-M<1/2$ となり $n\ge2$ に反する。
+$v=3$ なら $S=1/2,\ \epsilon=1/3$、$L\ge2$ より $\theta\le2/3$ である。
+よって $D_g-M\le1$ となり、残るのは $L=2,\ M=1,\ n=2,\ D_g=2$ の等号の場合だけである。
+この場合は単元倍で $Y^2$ の係数を一にでき、$A_+=A_-=2$ となる。
+従って $g=(Y-u)^2+\ell(X)$、$u\in\C$、$\ell$ の指数は $-1,0,1$ のみである。
+$w(g_Y)\ge 2-4/3=2/3$ より $\psi(h)-u$ の位数は二以上である。
+すると $w(g)\ge2$ より $\ell(h-p_0)$ の位数は四以上となり、
+指数幅から $\ell=0$ となって既約性に反する。
+
+\smallskip\noindent\textbf{一次式による降下。}
+従って $n=1$ である。$Y$ の係数を $g_1(X)$ とし、その指数幅を $m_1$ とすれば
+\[
+         M+L m_1/2\le D_g\le w(g)\le T+S m_1.
+\]
+最後は $V$ の係数を使い、$g_1$ の $-p_0$ での零の位数が $m_1$ 以下であることによる。
+$v=2$ なら $L/2-S>1/6\ge\epsilon$、$v=3$ なら $L/2-S\ge1/2>\epsilon$ なので $m_1=0$ である。
+$D_g$ は半整数であり $M\le D_g\le M+\epsilon<M+1/2$ から $D_g=M$。
+従って単元倍で $g_1=1$ とすれば $A_+(g)=A_-(g)=M$ であり、
+\[
+           g=Y-\ell(X),\qquad
+           [X^i]\ell\ne0\ \Longrightarrow\ L|i|\le M
+\]
+となる。$M<N=2L-1$ なので $\ell$ の指数は $-1,0,1$ に限られ、
+特に $M=L-1$ では定数しか許されない。
+
+$\ell=\ell_0+\ell_1 X+\ell_{-1}X^{-1}$ として、$W$ から
+\[
+       \ell_0 d^M+d^{M-L}\big(\ell_1 x+\ell_{-1}y/(p_0q_0)\big)
+\]
+を引く。$M<L$ なら第二項は零である。
+$M-L<K$ より、この操作は $P,Q$ の最高項を変えず、$R$ の次数も $N$ 未満のままである。
+引いた式の $B$ を含まない部分は重み $M$ 以下であり、その重み $M$ の部分は
+$d=1$ で式\eqref{eq:line-higher-jet}により $\ell(h-p_0)$ と
+次数 $\lfloor M/S\rfloor$ まで一致する。ところが $g$ に対する厳密不等式から
+$\psi(h)$ もそこまで $\ell(h-p_0)$ と一致する。
+従って重み $M$ の項で残るものは全て直線次数が負である。
+切り詰めた $U$ の最大重みが下がり、$M$ の最小性と矛盾する。
+\end{proof}

@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.98（研究草稿）}
+\date{2026年12月25日\quad v0.99（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -711,6 +711,16 @@ $c_*,d_*$ が独立なら、さらに $d=0$ での正則性と直線次数を比
 $K=2,\ v=2,\ q\ge8$ とともに排除できる。従って補正は六次以上であり、
 六次なら三次模型で $(K,q,v)=(1,6,3)$ に限られる
 （補題\ref{lem:line-contact-delta}、定理\ref{th:line-field-contact}）。
+この六次の候補と三次模型の $K=1$ は、中心上の長さ三の環を使って排除できる
+（定理\ref{th:line-six-fibre}、\ref{th:line-four-fibre}）。
+さらに、平行移動した二成分の最高部の積が定数になる双曲線上で終結式を調べると、
+$v=2,3$ は補正次数を問わず排除される（定理\ref{th:line-field-higher}）。
+底の函数の次数を負にする補助次数を使えば三次模型の $v=4$ も排除でき、
+この場合に残るのは $B_p$ の $q=2L_p,\ v=q-1$ のみである
+（補題\ref{lem:line-shift-start}、定理\ref{th:line-field-shifted}）。
+このとき補正の次数は $(2K+1)q\ge18$ 以上であり、
+$K\ge3$ なら簡約後の $a$ の初項は $c_*/d_*$ に比例する
+（定理\ref{th:line-field-slope}、\ref{th:line-field-edge}）。
 この補正では一般に $c,d$ の分母を許し、もとの行列の次数を下げる
 正則な剪断が得られるかは未解決である。
 
@@ -1207,6 +1217,11 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/line-field-laurent}
 \input{sections/line-field-bounds}
 \input{sections/line-field-contact}
+\input{sections/line-six-fibre}
+\input{sections/line-field-higher}
+\input{sections/line-shift-start}
+\input{sections/line-field-shifted}
+\input{sections/line-field-slope}
 \input{sections/line-common-linear}
 \input{sections/line-general-kernel}
 \input{sections/line-off-power}

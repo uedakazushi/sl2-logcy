@@ -353,6 +353,41 @@ def width_tests():
     print("Laurent width:", count, "bounds and 4 identities")
 
 
+def shifted_tests():
+    import sympy as sp
+    u, y = sp.symbols('u y')
+    for n in range(1, 6):
+        g = sum((i + 1) * y**i for i in range(n + 1))
+        h = g.subs(y, u*y)
+        a = sp.resultant(g, g.diff(y), y)
+        assert a and sp.expand(sp.resultant(h, h.diff(y), y) - u**(n*n)*a) == 0
+    faces = widths = 0
+    for K, m in product(range(1, 9), range(5, 51)):
+        for e in range(1, m-2):
+            t = F(e, m-2)
+            for r0, eps, rho in ((F(1,2), F(1,2), F(2,3)), (0, 1, F(5,6))):
+                if (not r0 and K < 2) or t <= rho or 2*K-1-e+r0*m <= -eps:
+                    continue
+                A, B = K-F(1,2)+t, K-1+2*t
+                S, V = t-r0, 2*A+eps
+                assert S < A and 2*S <= B and 4*S < 2*A
+                assert V < min(3*B, A+2*B, 2*A+B)
+                assert 0 < B*(V-B) < 3*(A*B-S*V)
+                faces += 1
+    for L in range(2, 15):
+        for M, n, i in product(range(1, 2*L-1), range(2, 11), range(11)):
+            D2 = 2*M*n+i
+            upper = ((2*n-1)*D2-2*M*n*n)//L
+            for S in (F(1,2), F(1)):
+                if S == 1 and (L < 4 or M < 2):
+                    continue
+                T = M+S
+                w = (D2//(2*S)+1)*S
+                assert w*(w-T)/(S*T) > upper, (L,M,n,D2,S)
+                widths += 1
+    print("shifted: resultant 5, faces", faces, "widths", widths)
+
+
 if __name__ == "__main__":
     diagonal()
     third()
@@ -363,3 +398,4 @@ if __name__ == "__main__":
     terminal_tests()
     contact_tests()
     width_tests()
+    shifted_tests()

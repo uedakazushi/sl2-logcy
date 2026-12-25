@@ -1,0 +1,287 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{一次または三次の初項への簡約と最初の競合}
+\label{subsec:line-field-slope}
+
+定理\ref{th:line-field-contact}の二次の項に合わせて $a$ を簡約する。
+ここでは $\alpha<1$ の場合にも使えるよう、$d$ の負冪を含む項を残したまま
+一つの重みを連続的に変える。
+
+\begin{theorem}\label{th:line-field-slope}
+定理\ref{th:line-field-contact}の仮定と記号の下で
+$v=q-1$ または $(q,v)=(6,4)$ とする。
+$z=b-\kappa c,\ h=c/d^K,\ \rho=v/q$ とする。
+$z$ を保って $h$ を平行移動した後、多項式 $P,Q,R$ を選んで
+\[
+ \begin{gathered}
+ W=a-P(d)z-Q(d)c-R(d),\\
+ \deg P=K,\quad [d^K]P=\kappa/\lambda,\quad \deg Q\le K-2,\quad
+ \deg R\le2K-1
+ \end{gathered}
+\]
+とすると、次の形にできる。
+\begin{enumerate}
+\item $W_*\sim d_*^s h_*^j$ となり、$j=1$ または $3$ である。さらに
+\[
+       \frac{(K-1)j}{2}-\frac{v-1}{q}\le s\le
+       \begin{cases}
+                K-1& j=1,\\
+                2K-2& j=3 .
+       \end{cases}
+\]
+特に $K=1$ なら $s=0$ である。
+\item $\alpha<1$ とし、$m,e$ を定理\ref{th:line-field-contact}の通りに取る。
+$\Delta=(e-2K+1)q-mv$ と置く。
+$B=0$ とした $W$ の各項 $d^b h^i$ に重み $b+i\theta$ を与え、
+$\theta$ を $\rho$ から増やすと、$\alpha$ に達する前に
+$d^s h^j$ と同じ重みになる他の項が現れる。
+その最初の値を $\theta_0$ とすれば、そこで同じ重みになる全ての他の項で
+\[
+               j<i\le m,\qquad q\max(0,(K-1)j/2-s)<-qb-vi\le\Delta
+\]
+であり、$i<m$ なら最後の不等式は厳密である。
+特に三次模型では最初に競合する項は $d^{2K-1-e}h^m$ ただ一つであり、
+\[
+                    \theta_0=\rho+\frac{qs+vj+2}{q(m-j)}
+\]
+と決まる。このとき $s\ge (K-1)j/2$ である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\smallskip\noindent\textbf{係数の簡約。}
+$T=d^K B$ と置く。$d,h,T$ の初項は独立で、直線次数は順に $q,v,1-v$ である。
+$d^{1-K}z$ の $B$ を含まない部分は $h,d^{-1}$ の多項式であり、
+$d^0$ の係数は $\lambda h^2$ に一次以下の式を加えたものである。
+定理\ref{th:line-field-square}の変換により $h$ を平行移動し、この係数を
+$\lambda h^2+\eta$ とする。$h$ の高い冪から生じる低次の項は
+同じ $d$ 指数であるから、最初の面を定める $\alpha,m,e$ は変わらない。
+
+$U=W|_{B=0}$ とする。$a=\kappa d^{2K-1}h^2+d^{K-1}hz+d^{-1}$ より、
+$P$ の最高項を指定通りに取ると $U$ の $d^{2K-1}$ の係数は定数になる。
+$P$ の残る係数を高次から選んで $d^b h^2$ の項を
+$2K-2\ge b\ge K-1$ で消す。次に $Q$ を用いて $d^b h$ の項を
+$2K-2\ge b\ge K$ で消し、$R$ で $h$ を含まない $d$ の非負冪を全て除く。
+$U$ の残る項について
+\[
+ \begin{array}{c|cccc}
+      i&1&2&3&i\ge4\\ \hline
+      b\text{ の上界}&K-1&K-2&2K-2&2K-3
+ \end{array}
+\]
+を得る。最後の欄は $\alpha>\rho>1/2$ より
+$d^{1-K}z$ の $d^{-1}$ の係数の $h$ 次数が三以下であることによる。
+また
+\[
+       W-U=(d^{K-1}h-P(d))d^{-K}T
+\]
+は負の直線次数を持つ。一方 $W$ は
+$c,d$ を固定する行の加法群の導分で $c-dP(d)\ne0$ に移り、
+二回で消える。よって定理\ref{th:unipotent-linear}から
+$W\notin\C[f,Y]$ であり、$\nu(W)=\nu(U)>0$ である。
+
+\smallskip\noindent\textbf{最高部の単項式の指数の下界。}
+$\rho\le\theta<\alpha$ を有理数とし、
+$w=\max_{[d^b h^i]U\ne0}(b+\theta i)$ とする。$w$ は正である。
+この重みの項の和を $U^+$ とする。
+以下
+\[
+       A=(K-1)/2+\theta,\quad S=\theta-\rho,\quad
+       \epsilon=(v-1)/q,\quad L=w+\epsilon
+\]
+と置く。
+
+$d,h,T$ の補助重みを順に $1,\theta,w$ とする。
+$z|_{B=0}$ の最高部は $\lambda d^{K-1}h^2$ である。
+$U$ で重み $2K-1+2\theta$ の項は簡約により消えており、
+$w<2K-1+2\theta$ だから、$z$ においても $d^{-K}T$ は低い。
+従って
+\[
+ z^+=\lambda d^{K-1}h^2,\qquad
+ W^+=U^+-(\kappa/\lambda)T .
+\]
+$c$ の二次関係を用いて $d^u c^\delta z^r W^k$、$\delta=0,1$、$u,r,k\ge0$
+を標準単項式とすれば、$h$ の偶奇と $T$ の独立性によりその最高部は一次独立である。
+
+定理\ref{th:line-field-contact}の式\eqref{eq:line-contact-weight}に先立つ選択と同様に、
+非定数 $H\in\C[f,Y]$ を取り、$d,h,T$ での展開のうち $T$ を含まない全項の
+直線次数を負にしておく。$H$ の最大重みを $D>0$、
+その最高部を $d=1,\ h=x,\ W^+=y$ として書いたものを $G(x,y)$、
+$U^+$ の $d=1$ での表示を $\psi(x)$ とする。
+$G$ の $x,y$ に重み $A,w$ を与えた最大次数を $D(G)$ とすれば
+\[
+              D(G)\le D
+\]
+である。実際、$z^+$ の重みは $2A$、$c$ の重みは $A+(K+1)/2$ である。
+他方、$G(x,\psi(x)+T')$ の $x,T'$ に関する重み $S,L$ での最低次数を
+$\mu(G)$ とする。$T'=-(\kappa/\lambda)T$ として斉次性を使えば、
+$x^i(T')^k$ の直線次数は $q(D-Si-Lk)$ となる。従って
+\begin{equation}\label{eq:line-field-slope-contact}
+       \mu(G)\ge D,\qquad S\ord_0G(x,\psi(x))>D
+\end{equation}
+を得る。第二の式は $G(x,\psi(x))=0$ なら自動的に満たすと約束する。
+
+$\theta=\rho$ のときは $S=0$ であり、
+$y-\psi(x)$ の重複度を $k$ とすれば $kL\ge D$ となる。
+$\psi$ の次数を $i$、対応する $d$ 指数を $b$ とすると
+最大次数の加法性から $kiA\le D(G)\le D$ である。
+従って $iA\le L=b+i\rho+\epsilon$、すなわち
+\[
+                      b\ge(K-1)i/2-\epsilon
+\]
+となる。上表との比較から $i=1,3$ である。
+$\rho$ は既約分母が三以上なので一から三までの相異なる指数は同じ重みを取らない。
+これで第一の主張が従う。
+
+\smallskip\noindent\textbf{最初の競合。}
+$\alpha<1$ なら $U$ で重み $b+\alpha i$ の最大値は $2K-1+2\alpha$ である。
+実際、$d^{2K-1}h^2$ の相殺後にこの値を取るのは
+$-(\kappa/\lambda)d^K z$ のうち $d^{1-K}z$ の最初の面の三次以上の項に
+由来するものだけであり、$d^{K-1}hz$ の重みはこれより小さい。
+その最小の $h$ 指数は $m$ で、対応する $d$ 指数は $2K-1-e$ である。
+$m>3$ より $\rho<\theta_0<\alpha$ である。
+また $i>m$ の項は $\theta<\alpha$ ではこの $m$ の項より低い。
+従って最初に競合する全ての項で $j<i\le m$ が成り立つ。
+
+これらの項の直線次数は、指数 $i$ が大きいほど小さい。
+一方、指数 $m$ の項の重みは $\theta_0$ で $s+j\theta_0$ 以下だから
+\[
+   \frac{qs+vj-qb-vi}{i-j}
+        =q(\theta_0-\rho)\le\frac{qs+vj+\Delta}{m-j}.
+\]
+従って $-qb-vi\le\Delta$ であり $i<m$ なら厳密である。
+下界のため、最小の $i$ に対応する項で
+$-qb-vi\le q\max(0,(K-1)j/2-s)$ と仮定し、$\theta=\theta_0$ とする。
+$\psi(x)=\gamma x^j+\gamma' x^i+\cdots$、$\gamma\gamma'\ne0$ とすると、
+仮定は $iS\le\max(w,jA)$ を意味し、
+上界より $iS\le w+\Delta/q<L$ でもある。このとき
+\[
+                   iA>L,\qquad iw>jL
+\]
+である。実際、$i\ge j+1$ と上表から
+$iA-w=(K-1)i/2-s+(i-j)\theta\ge\theta>\epsilon$ である。
+また $s$ は非負整数だから $(i-j)w\ge j\theta>j\epsilon$ である。
+
+$G$ における $y-\gamma x^j$ の重複度を $k$ として
+$G=(y-\gamma x^j)^k G_1$ と書く。$y-\gamma x^j$ の
+最低次数は $iS$、最大次数は $\max(w,jA)\ge iS$ であり、
+$\mu(G_1)\ge D(G_1)$ が従う。$G_1$ は定数とは限らないが、
+$G_1(x,\gamma x^j)$ は非零で
+\[
+    \frac{i}{L}\mu(G_1)
+          \le \ord_0 G_1(x,\gamma x^j)
+          \le \deg G_1(x,\gamma x^j)
+          \le \max(1/A,j/w)D(G_1)
+\]
+となる。最初の不等式は $T'$ に位数 $i$ の式を代入して
+$iS<L$ を使ったものである。これより $D(G_1)=0$ であるが、
+$G$ が $y-\gamma x^j$ の冪の定数倍なら
+$S\ord_0 G(x,\psi(x))=kiS\le k\max(w,jA)\le D$ となって
+式\eqref{eq:line-field-slope-contact}に反する。
+
+よって負の直線次数についての所要の下界が得られる。
+$(q,v)=(6,4)$ のとき $\Delta=2$ で $-qb-vi$ も偶数だから、
+必ず $i=m$ である。さらに $(K-1)j/2-s<1/3$ であり、
+左辺は半整数なので $s\ge (K-1)j/2$ となる。
+\end{proof}
+
+\subsection{残る指標での次数の下界と片側の項}
+\label{subsec:line-field-edge}
+
+\begin{theorem}\label{th:line-field-edge}
+定理\ref{th:line-field-contact}の仮定の下で残るのは $B_p$ で
+$q=2L_p,\ v=q-1$ の場合のみである。この場合
+\[
+        r\ge (2K+1)q\ge18,\qquad
+        \alpha<1\ \Longrightarrow\ r\ge (2K+2)q+1 .
+\]
+さらに $K\ge3$ なら定理\ref{th:line-field-slope}の簡約で
+$j=1,\ s=K-1$、すなわち $W_*\sim c_*/d_*$ が必要である。
+\end{theorem}
+\begin{proof}
+初めの主張は定理\ref{th:line-field-higher}と定理\ref{th:line-field-shifted}による。
+$\alpha=1$ では定理\ref{th:line-field-contact}の係数の公式を使う。
+$\alpha<1$ なら $e\le m-3$ より
+$1\le (e-2K+1)q-m(q-1)\le m-(2K+2)q$ である。
+
+以下 $K\ge3$ とする。$h$ の平行移動を定理\ref{th:line-field-slope}のように済ませておく。
+補題\ref{lem:line-shift-start}の $B_p$ の場合を用い、$d,h,T_0=d^K B$
+に対する重みを $1,0,-1$ とする。平行移動はこの重みを変えない。
+同補題の $H$ は $\nu'(H)<0$ である。
+定理\ref{th:line-field-higher}の形の $P,Q,R$ を用い
+\[
+ W=a-Pb-Qc-R,\quad x=c-dP,\quad y=b-dQ,\qquad
+ L=K+1,\quad N=2K+1
+\]
+とする。$T_0=0$ とした $W$ のうち、$d$ の指数が非負の項を $U$ とし、$V=W-U$ とする。
+$V$ は $\nu'$ が $-1$ であり、その初項で $T_0$ の係数は $-p_0\ne0$ である。
+従って $d,h,V$ の初項は独立である。
+
+$U$ が定数なら定理\ref{th:line-field-shifted}の証明の初めと同じ比較で矛盾する。
+実際、定数を除いた後 $W$ の $T_0$ を含まない項 $d^b h^i$ は全て $b<0$ である。
+$\nu(W)>0$ より $\theta=\min_{i>0}(-b/i)$ は $0<\theta<v/q$ を満たす。
+同証明の $A(X)$ の次数を $r'$ とすれば $\theta r'\ge1$ であり、
+$D\ge ((K-1)/2+\theta)r' k_0\ge k_0$ となる一方、直線次数から
+$D\le (v-1)k_0/q<k_0$ となる。
+
+従って $M=\max_{[d^b h^i]U\ne0}(b+i)>0$ である。
+これを最小にする $P,Q,R$ を取り、$U$ から $h$ を含まない項を除く。
+補題\ref{lem:line-shift-start}の多項式 $P'$ から $U$ を計算できる。
+重み $N$ の項は $h$ の次数 $N$ まで消えているため、$M<N$ となる。
+
+\smallskip\noindent\textbf{重み一の排除。}
+$M=1$ なら $U=\beta h,\ \beta\ne0$ である。
+$d,h,T_0$ の重みを $1,\theta,\theta$ とし、$\theta>0$ を十分小さく取れば、
+$z=b-\kappa c$ と $W$ の最高部は
+$\lambda d^{K-1}h^2,\ \beta h-p_0T_0$ となる。
+定理\ref{th:line-field-slope}の標準単項式を使うと、$H$ の最高部は
+$d=1,\ X=h,\ Y=\beta h-p_0T_0$ での多項式 $G(X,Y)$ として、
+重み $((K-1)/2+\theta,\theta)$ での最大次数が $D$ 以下となる。
+他方 $\nu'(H)<0$ より、代入後の $h,T_0$ の重み $\theta,1+\theta$
+での最低次数は $D$ より大きい。
+従って $G(X,\beta X)=0$ である。実際、この制限が非零なら、最低次数は
+$\theta\deg G(X,\beta X)\le D$ 以下になる。
+$Y-\beta X$ の最大次数は $(K-1)/2+\theta\ge1+\theta$、
+最低次数は $1+\theta$ だから、商でも最低次数が最大次数より大きい。
+繰り返して矛盾する。
+
+\smallskip\noindent\textbf{双曲線での比較。}
+$M\ge2$ なので定理\ref{th:line-field-higher}と同じ双曲線上で
+$X=h-p_0,\ Y=\psi(h)+V$ と書く。ここで $\psi$ は $U$ の重み $M$ の部分を
+$d=1$ としたもので $\deg\psi\le M$ である。
+$H$ に対し $\nu'(H)<0$ なので、同定理の記号で
+$S=1,\ T=M+1,\ w(g)>D_g$ となる既約因子がある。
+$X$ のみの因子は $1<L/2$ から除かれる。
+$n=\deg_Y g\ge2$ なら終結式の比較から
+\[
+       \left(1-\frac{2(M+1)}{LM}\right)(D_g-M)<1 .
+\]
+$D_g\ge2M$ より $M\ge3$ では左辺は $(M-1)/2$ 以上である。
+$M=2$ では $L<6,\ 4\le D_g<6$ だから $n=2$ である。
+ところが $w(g)$ は整数なので、式\eqref{eq:line-higher-resultant}の最初の上界と
+交点数の下界を比べると
+\[
+      \frac{(\lfloor D_g\rfloor+1)(\lfloor D_g\rfloor-2)}{3}
+          \le\frac{2(3D_g-8)}{L}
+\]
+となり、$D_g=4,9/2,5,11/2$ のいずれでも不可能である。
+従って $n=1$ である。$Y$ の係数の指数幅 $b$ に対して
+$M+Lb/2<M+1+b$ より $b=0$ となる。
+単元倍で $g=Y-\ell(X)$ とすると $M\le D_g<M+1$ である。
+$D_g=M$ なら $L|i|\le M$ の項だけが $\ell$ に現れ、
+$\ell(h-p_0)$ が $\psi(h)$ と次数 $M$ まで一致するため、
+定理\ref{th:line-field-higher}の引き算で $M$ が下がる。
+従って $D_g=M+1/2$ であり、$A_\pm(g)$ の一方は $M+1$、他方は $M$ となる。
+$M\le 2L-2$ より $M=L-1=K$ で、$\ell$ は定数と $X$ または $X^{-1}$ の
+非零定数倍の和に限られる。
+
+\smallskip\noindent\textbf{元の次数への帰結。}
+$U$ に現れる $d^b h^i$ は全て $b+i\le K$ である。
+平行移動後の $z$ で $h$ の係数の $d$ 次数は $K-2$ 以下だから、
+$a-Pz$ では $2K-2$ 以下である。$U$ に $d^{2K-1}h$ は現れず、
+$\deg(Q+\kappa P)\le K-2$ を得る。
+従って $W=a-Pz-(Q+\kappa P)c-R$ は定理\ref{th:line-field-slope}で
+指定した $h^2$ と $h$ の項を既に消している。
+同定理の $j=3$ なら $s\ge 3(K-1)/2-(v-1)/q>K-3$ かつ $s\ge0$ となり矛盾する。
+よって $j=1$ である。$w(g)>D_g$ から $\psi(h)$ と $\ell(h-p_0)$ の一次の項は等しく、
+その係数は非零である。従って $d^{K-1}h$ が現れ $s=K-1$ となる。
+\end{proof}
