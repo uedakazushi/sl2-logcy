@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.121（研究草稿）}
+\date{2026年12月25日\quad v0.122（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -849,15 +849,24 @@ $Y$ の分母は最高で $h$ 乗である（定理\ref{th:line-short-count}、
 $Z(Z+1)$ を除いた $K$ の次数も二以上である
 （定理\ref{th:line-axis-norm}、\ref{th:line-axis-linear}、
 \ref{th:line-axis-moment}、\ref{th:line-power-minus}、\ref{th:line-power-plus}）。
-さらに $h=1$ では長い枝との接触を全ての共役で平均することにより、
-$\beta$ が定数なら $n_s\in\{2,3,4\}$、一次なら
-$|n_s|=k$ となる（定理\ref{th:line-power-bound}、系\ref{cor:line-power-positive}）。
-二乗型そのものの排除は未解決である。
+実は \emph{$h\ge2$} である。$h=1$ とすると長い枝との接触から
+$\beta$ が定数なら $n_s\in\{2,3,4\}$、一次なら $|n_s|=k$ となる
+（定理\ref{th:line-power-bound}、系\ref{cor:line-power-positive}）。
+軸と水平部で終結式を計算し、水平部での $f_a$ の極を根の差と体積形式から
+比較して定数の場合を除く。一次の場合は軸上の二つの極での $a$ の展開を用いる
+（補題\ref{lem:line-power-resultants}、定理\ref{th:line-power-constant}、
+\ref{th:line-power-linear}）。$h>1$ でも両指数が非零で、短い側で消える単元が
+軸の $Z=\infty$ 上で全て極を持つなら、短い中心の個数は $h$ を割る。
+二乗型全体の排除は未解決である。
 また両模型で $c_*,d_*$ が従属し、一次補正が $d$ の局所化で終わるなら、
 平面の標準表示で初項を消す分母より大きい分母が必要となる
 （系\ref{cor:line-upower-gap}）。さらに補正を途中で止めて極を測ると、
 最後の負冪よりも $c$ 次数が高い係数が現れ得る範囲を一括して制限できる
-（定理\ref{th:line-upower-step}）。
+（定理\ref{th:line-upower-step}）。正冪を行の剪断で除いた後、補正の支持の
+露出点を二つの重みで調べる。$t\le0$ なら全ての係数で $c$ 次数は $r$ 以下であり、
+$n>l$ なら最初の関係の指数 $u$ 以上の $r$ が必要である
+（定理\ref{th:line-upower-face}、系\ref{cor:line-upower-face-small}、
+定理\ref{th:line-upower-face-negative}、系\ref{cor:line-upower-face-index}）。
 初項が従属して局所化で補正が終わる場合と、初項の独立性によらず補正が終わらない場合が残り、
 他の型を含む固定点全体の排除は未解決である。
 
@@ -1433,6 +1442,9 @@ $N=6$ と $H_3(U,\Q)$ 上の交叉形式の消滅は
 \input{sections/line-power-minus}
 \input{sections/line-upower-step}
 \input{sections/line-power-bound}
+\input{sections/line-power-constant}
+\input{sections/line-power-linear}
+\input{sections/line-upower-face}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

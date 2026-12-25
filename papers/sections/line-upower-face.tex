@@ -1,0 +1,257 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{Laurent 補正の上側の辺と行の剪断}
+\label{subsec:line-upower-face}
+
+命題\ref{prop:line-upower}の記号を使う。
+$d$ の正冪の項 $P_-=\sum_{e<0}p_{ie} C_i d^{-e}$ を
+$b$ から引き、$a$ からも $cP_-/d$ を引くと、行の剪断により
+再び $ad-bc=1$ となる。$B$ と $c,d$ は変わらず、$P$ の $e\ge0$ の項だけが残る。
+以下ではこの剪断後の $a,b,P$ を用いる。
+元の成分の直線次数の最小性は、既に得た $J,r,x,t$ の評価を通じてのみ使う。
+
+\begin{theorem}\label{th:line-upower-face}
+$\mathcal S=\{(i,e):p_{ie}\ne0,\ e\ge0\}$ と置く。
+ある $\theta>0$ に対して $i+\theta e$ を $\mathcal S$ 上で
+一意に最大とする点 $(I,E)$ が $I>r$ を満たせば
+\begin{equation}\label{eq:line-upower-face}
+                              E<t .
+\end{equation}
+従って $t\le0$ なら全ての $(i,e)\in\mathcal S$ で $i\le r$ である。
+$0<t\le1$ のときは $R_0=\max_{\mathcal S}i$ とすれば
+$R_0>r$ ならば $(R_0,0)\in\mathcal S$ であり、全ての点で
+\[
+                  i\le R_0-(R_0-r)e/J .
+\]
+\end{theorem}
+
+\begin{proof}
+$\theta$ を微小に動かして正の有理数としてよい。
+$y=d^{-1}$ とし、$c,y,b$ の重みを $1,\theta,R=I+\theta E$ とする。
+非定数 $H\in\C[f,Y]$ の最高部の各項 $c^i y^k b^j$ は
+\begin{equation}\label{eq:line-upower-face-regular}
+                             k\le\min(i,j)
+\end{equation}
+を満たす。実際、$ad$ を含まない標準単項式で $a=(1+bc)y$ の最高部は $bcy$ であり、
+異なる標準単項式の最高部は異なる。
+
+$B$ にも重み $R$ を与える。$C_i$ は $c$ についてモニックで、
+他の項は $d$ の非負冪を含むので最高部は $c^i$ である。
+従って $b=B+P$ による最高部の変換は
+$b=B+p_{IE} c^I y^E$ となり、逆変換も最高部で定まる。
+$H$ の $C_i y^k B^j$ による全展開で
+\begin{equation}\label{eq:line-upower-face-weight}
+                       k\ge V_i/q-tj\ge ix-tj
+\end{equation}
+だから、最高部の各項 $c^i y^k B^j$ にも $k\ge ix-tj$ が成り立つ。
+また $R\ge r+\theta J>\theta t$ なので
+$i+\theta k+Rj\ge (1+\theta x)i+(R-\theta t)j$ であり、
+定数以外の各標準項の重みは正である。
+
+最高部で $b=c^I y^E v$ と置き、$c^u y^z$ ごとにまとめる。
+そのうち一つを $c^u y^z F(v)$ とし、$F$ の最低次数を $h$、
+最高次数を $N$ とする。元の $c$ の指数の非負性と
+式\eqref{eq:line-upower-face-regular}より
+\[
+                        u\ge IN,\qquad z\le(E+1)h .
+\]
+$v=p_{IE}+B/(c^I y^E)$ とすれば、異なる $(u,z)$ から来た項は
+同じ $B$ 次数では相殺しない。
+$m=\ord_{v=p_{IE}}F$ とすると $p_{IE}\ne0$ より $m\le N-h$ であり、
+式\eqref{eq:line-upower-face-weight}から
+\[
+          ux-z\le (Ix-E+t)m .
+\]
+ここで $I\ge r+1,\ E\le J-1$ より $Ix-E>1$、また $t>-1$ である。
+従って
+\[
+            (E-t)(N-h)+(Ix-E-1)h\le0 .
+\]
+$N=0$ なら $u=z=0$ で最高重みが零となり不可能だから、$E\le t$ を得る。
+
+$E=t$ なら $h=0,\ u=IN,\ z=0,\ m=N$ となる。
+従ってこの項は $c^{IN}(v-p_{IE})^N=y^{-EN}(b-p_{IE}c^I y^E)^N$ の定数倍である。
+最高重み $IN$ が $N$ を決めるため最高部全体がこの形であり、
+各次数商は高々一次元となる。
+重みが固定の有理数であるから、$f^iY^j,\ i+j\le n'$ の最高重みの候補は
+$n'$ の一次の個数しかなく、これらの元の一次独立性に反する。
+これで式\eqref{eq:line-upower-face}を得る。
+
+十分小さな $\theta>0$ を取れば $i$ が最大でその中で $e$ が最大の点が選ばれる。
+これで $t\le0$ の主張と、$0<t\le1,\ R_0>r$ で $(R_0,0)$ が現れることが従う。
+後者の場合に $\theta=(R_0-r)/J$ として
+$i+\theta e>R_0$ の点があれば、必ず $i>r,\ e>0$ となる。
+$\theta$ を微小に動かしてこの二条件を満たす一意の最大点を得れば
+式\eqref{eq:line-upower-face}に反する。
+\end{proof}
+
+\begin{corollary}\label{cor:line-upower-face-small}
+$t\le0$ とする。このとき $p_{re}\ne0$ かつ $e\ge0$ なら
+$e=J$ または $e=J-1$ である。後者が現れるには
+\begin{equation}\label{eq:line-upower-face-small}
+                     (r-1)((r+1)x-J)\le 1+t-x
+\end{equation}
+が必要である。特に $r\ge2$ で後者が現れるなら $J>rx$ である。
+\end{corollary}
+
+\begin{proof}
+定理\ref{th:line-field-chain}の $S\ge\min(q,\alpha)$ と
+$\alpha\ne q$ での厳密性より、$t\le0$ なら $x\le1$ かつ $t\ge x-1$ である。
+定理\ref{th:line-upower-face}から $\max_{\mathcal S}i=r$ である。
+$E=\min\{e:(r,e)\in\mathcal S\}<J$ と仮定し、$z=rx-E$ とする。
+\[
+           z+x-1\ge(r+1)x-J>0,\qquad z+t>0 .
+\]
+
+$c,y,b$ の重みを $1,0,r$ とし、非定数 $H\in\C[f,Y]$ の最高重みを $M$ とする。
+$M=0$ なら $H\in\C[d^{\pm1}]\cap\mathcal A=\C[d]$ となって
+$\nu(H)=0$ に反する。最高部で $c=1,\ b=v$ と置いたものを
+$F=\sum_{j=h}^N g_j(y)v^j$、$g_h g_N\ne0$ と書き、
+$C(y)=\sum_e p_{re}y^e$ とする。$M\ge rN$ である。
+式\eqref{eq:line-upower-face-regular}と式\eqref{eq:line-upower-face-weight}は
+この重みにも適用でき、後者では $i=M-rj$ と取る。よって
+\[
+  \deg g_h\le\min(h,M-rh),\qquad
+  \ord_y F(y,C(y)+y^{rx+t}T)\ge Mx
+\]
+である。ここで $T$ は不定元で、有理冪を許している。
+$rx+t>E$ より代入後の $v^h$ の位数は $Eh$ である。
+$F/v^h$ の代入後に $T=-C(y)y^{-rx-t}$ を代入すれば
+\[
+  z h+(E-t)(N-h)+x(M-rN)
+      \le\ord_y g_h\le\min(h,M-rh) .
+\]
+$h=0$ なら $E\ge t$ より $g_0$ は非零定数である。
+全ての非定数 $H$ で $h=0$ ならば、最高重みごとにこの定数を消去して
+各次数商は高々一次元となり、定理\ref{th:line-upower-face}の証明と同じ矛盾を得る。
+
+従って $h>0$ となる $H$ を取れる。右辺を $h$ および
+$(1-x)h+x(M-rh)$ で抑えると
+\[
+ (E-t)(N-h)\le (1-z)h,\qquad
+ (z+x-1)h\le (z+t)(N-h) .
+\]
+これより $z\le1$ であり、$E\le J-2$ なら
+$z>2-x\ge1$ なので $E=J-1$ である。
+二式から $(E-t)(z+x-1)\le(1-z)(z+t)$ を得る。
+$E=rx-z$ を代入して整理すると $r(z+x-1)\le z+t$ となり、
+式\eqref{eq:line-upower-face-small}を得る。$r\ge2$ では
+$(r+1)x-J\le1-x<x$ であるから $J>rx$ となる。
+\end{proof}
+
+\begin{theorem}\label{th:line-upower-face-negative}
+$t\le0$ とし、$\gamma=l/q$ と置く。$0<\lambda<1/\gamma$ で
+$i-\lambda e$ を $\mathcal S$ 上で一意に最大とする点 $(I,E)$ に対し、
+$I\ge2$ なら
+\begin{equation}\label{eq:line-upower-face-negative}
+        Ix-E\le b_I:=1-x+\frac{1+t-x}{I-1}
+\end{equation}
+であり、$x<1$ なら不等号は厳密である。従って
+\[
+                    n/q\le1+r(\gamma-x).
+\]
+さらに $n>l$ なら $r\ge2$ かつ
+\begin{equation}\label{eq:line-upower-face-height}
+             n/q\le r(\gamma-x)+1-x+\frac{1+t-x}{r-1}
+\end{equation}
+であり、ここでも $x<1$ なら不等号は厳密である。
+\end{theorem}
+
+\begin{proof}
+\smallskip\noindent\textbf{正の重みでの平面の最高部。}
+平面の列において $P_h$ の各項 $c^a d^b$ は
+$a\gamma+b\le U_h\gamma$ を満たす。
+実際、$P_0=c$ であり、$P_h^{a_h}$ から引く補正単項式
+$d^j\prod_{k<h}P_k^{i_k}$ では、$w_k/U_k$ の減少より
+\[
+ jq=a_hw_h-\sum_{k<h}i_kw_k
+ \le\frac{w_h}{U_h}\Big(a_hU_h-\sum_{k<h}i_kU_k\Big)
+ \le l\Big(a_hU_h-\sum_{k<h}i_kU_k\Big).
+\]
+最後の括弧は非負である。これで帰納法が適用できる。
+従って $C_i$ の各項にも同じ評価 $a\gamma+b\le i\gamma$ が成り立つ。
+特に $c,d$ の重み $1,\lambda$ では $C_i$ の最高部は $c^i$ である。
+
+本小節の剪断後も $\nu(b)=n$ である。
+実際、$\nu(B)=-qt<q<n$ であり、剪断前の $P$ の標準表示の
+各項は直線次数 $n$ 以下である。剪断後に $b$ の次数が下がれば、
+$ad=1+bc$ より $a$ の次数も下がり、最小性に反する。
+$V_i/q\le i\gamma$ だから
+\begin{equation}\label{eq:line-upower-face-envelope}
+             \gamma\le n/q=\max_{\mathcal S}(V_i/q-e)
+                          \le\max_{\mathcal S}(i\gamma-e).
+\end{equation}
+
+\smallskip\noindent\textbf{露出点の評価。}
+$\lambda$ を微小に動かして有理数に取り、
+$c,y,b$ の重みを $1,-\lambda,R=I-\lambda E$ とする。
+式\eqref{eq:line-upower-face-envelope}より $R\ge1$ であり、
+$a=(1+bc)y$ の重み $1+R-\lambda$ も正である。
+従って正則な非定数 $H\in\C[f,Y]$ の最高重みは正である。
+定理\ref{th:line-upower-face}の証明と同様に、
+最高部で $b=c^I y^E v$ と置いて $c^u y^z F(v)$ ごとにまとめる。
+同じ記号を使い、$\chi=Ix-E$ と置くと
+\[
+ u\ge IN,\qquad
+ z\le\min\{(E+1)h,\ u-(I-E)h\},\qquad
+ ux-z\le(\chi+t)m,\qquad m\le N-h .
+\]
+実際、初めの二つは式\eqref{eq:line-upower-face-regular}による。
+三つ目は、上で確かめた $C_i$ の最高部と
+式\eqref{eq:line-upower-face-weight}を使えばよい。
+特に $N=0$ なら $u=z=0$ となり不可能である。
+
+$I\ge2$ として $\chi>b_I$、または $x<1$ かつ $\chi=b_I$ と仮定する。
+$x\le1$ であり、$x<1$ なら定理\ref{th:line-field-chain}より $1+t-x>0$
+だから、いずれも $\chi+x-1>0,\ \chi+t>0$ である。
+$z$ の第一の上界と、二つの上界を比 $1-x$ と $x$ で平均したものから
+\[
+   (E-t)(N-h)\le (1-\chi)h,\qquad
+   (\chi+x-1)h\le(\chi+t)(N-h)
+\]
+を得る。
+$h=0$ なら $E=t=0$ であり、$\chi=Ix>1$ だから
+全ての項で $h=0$ が必要である。
+このとき $u=IN,\ z=0,\ m=N$ が従い、
+定理\ref{th:line-upower-face}の証明と同じく各次数商は高々一次元となり矛盾する。
+
+よって $h>0$ として二式を合わせると
+$(E-t)(\chi+x-1)\le(1-\chi)(\chi+t)$、
+すなわち $(I-1)\chi\le t+I(1-x)$ である。
+従って残るのは $x<1,\ \chi=b_I$ の場合だけである。
+このとき $E-t>0$ であり、二式とも等号を要する。
+従って $u=IN,\ z=(E+1)h=u-(I-E)h,\ m=N-h$、
+特に $h=IN/(I+1)$ となる。
+$F$ は $v^h(v-p_{IE})^{N-h}$ の定数倍である。
+最高重み $u-\lambda z$ は $N$ に比例して正だから、
+ここでも各次数商は高々一次元となり矛盾する。
+これで式\eqref{eq:line-upower-face-negative}が従う。
+
+$\lambda$ を $1/\gamma$ の左から十分近く取れば、
+一意の最大点 $(I,E)$ は $i\gamma-e$ も最大にする。
+$I=1$ なら $n/q\le\gamma$ である。$I\ge2$ では
+$b_I\le2(1-x)<1$ および $I\le r$ を使えば粗い上界を得る。
+さらに $I(\gamma-x)+b_I$ は整数 $I\ge2$ で増加する。
+実際、隣接する差は
+$\gamma-x-(1+t-x)/(I(I-1))>0$ である。
+従って $n>l$ なら式\eqref{eq:line-upower-face-envelope}から
+式\eqref{eq:line-upower-face-height}を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:line-upower-face-index}
+$t\le0$ とし、$i\gamma-e$ を最大にする点の中で $i$ が最大のものを
+$(I,E)$ とする。$I=1$ なら $n=l$ かつ $E=0$ である。
+$I\ge2$ なら $I\ge u$ であり、剪断後の $b_*$ を与える全ての項は $i<I$ を満たす。
+\end{corollary}
+\begin{proof}
+$I=1$ は式\eqref{eq:line-upower-face-envelope}による。
+$I\ge2$ なら $i\ge I$ の全ての項で
+\[
+  ix-e\le Ix-E-(i-I)(\gamma-x)\le b_I .
+\]
+従って命題\ref{prop:line-upower}直前の $V_i$ の上界から
+\[
+   V_i/q-e\le b_I+x-t-1/q\le 2-x-1/q<\gamma .
+\]
+最後に系\ref{cor:line-upower-gap}の証明の $\gamma+x>2$ を使った。
+特に $V_I<I l$ である。$i<u$ なら $C_i=c^i$ であるから $I\ge u$ となる。
+\end{proof}

@@ -1,0 +1,179 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{水平部の微分と短い中心の個数}
+\label{subsec:line-power-constant}
+
+定理\ref{th:line-power-two}の二乗型で $n_s n_l\ne0$ とする。
+$s=|n_s|,\ l=|n_l|$、短い側で消える単元を $\chi=x^{\pm1}$ とし、
+定理\ref{th:line-short-count}の $r$ と定理\ref{th:line-axis-norm}の $K$ を使って
+\[
+  M=s/r,\qquad d_K=\deg K,\qquad A=Ld_K/k-1,\qquad S=sA
+\]
+と置く。ここでは一中心あたりの軸の根の数が $rA$ となるように
+定理\ref{th:line-power-bound}の $A$ を $r$ で割っている。
+軸 $Y=0$ と水平部 $f=0$ は円筒上で交わらない。
+
+\begin{lemma}\label{lem:line-power-resultants}
+軸の射影正規化で $Z=\infty$ の上の全ての点が $\chi$ の極であり、
+$S\nmid L$ と仮定する。このとき $S=\deg_a Y$、
+$N=\deg_a f>\max(s,l)L$ である。$Y,f$ の $a$ に関する最高係数は
+それぞれ $\chi^C,\chi^b$ の非零定数倍であり、
+\begin{equation}\label{eq:line-constant-resultant}
+                Sb=CN+h,\qquad H=N-sL,\qquad \gcd(S,N)\mid h
+\end{equation}
+となる。特に $h>1$ で $Z=\infty$ 上が一点、$S>l$ なら仮定は満たされる。
+\end{lemma}
+\begin{proof}
+軸は整である。実際、定理\ref{th:line-axis-norm}で $Z$ が定数の成分はなく、
+$Z=-1$ で $D(X,0,-1)$ は非零定数、$X$ の最高係数は単純零を持つ。
+従って全ての枝で $X$ は発散し、重複度を込めた極位数の和は一である。
+同定理の証明により有限の $Z$ 上で $\chi$ の零は全て短い側の
+$M$ 個の中心に分かれ、位数の和は $S$ である。
+極は $Z=-1$ の一点で $l$ 位である。
+円筒にない有限の $Z$ 上の点は全てこの零と極に含まれる。
+仮定により $\deg_a Y=S$、最高係数も主張の形になる。
+実際、有限非零の $\chi$ への特殊化で $a$ が発散する枝はなく、
+$\chi$ だけの非単元因子もない。
+$h>1$ なら系\ref{cor:line-short-top}より $d_K=kD_1$、$D_1\ge1$ であり、
+$LD_1-1$ は $L\ge3$ を割らない。$Z=\infty$ 上が一点で $S>l$ なら
+この点は $S-l$ 位の極となる。
+
+水平部には $\chi$ が定数の成分はない。あれば円筒の直線全体で $Y=p(u)$ が
+非定数となり零点を持つからである。ここで $u$ が定数の成分も
+$p\ne0$ 上の有限性から存在しない。
+命題\ref{prop:line-unequal-trace}の特性多項式より
+\[
+  p^l\chi^2-P_0\chi+C_0 p^s=0,\qquad N=\max(sL,lL,\deg P_0)
+\]
+となる。反転した場合には定数倍を $P_0,C_0$ に吸収した。
+実際、一般の $u$ で二つの値は相異なるので、一般の $\chi$ の上の点数は
+この式の $u$ 次数である。$u=\infty$ で二つの枝は
+$\chi$ の位数が $H=N-sL$ と $-(N-lL)$ であり、$1/u$ は局所径数である。
+$N=\max(s,l)L$ の場合、位数零の方は有限非零値に向かう。
+これは $2N>(s+l)L$ より二根の先頭が $C_0p^s/P_0,\ P_0/p^l$
+となることによる。
+
+$f$ の最高係数の $\chi=0,\infty$ での符号付きの零位数、極位数を
+順に $b_0,b_\infty$ とする。軸上での $f=Z(Z+1)$ の位数の和は
+それぞれ $h,-h$ である。実際、$Z=0,-1,\infty$ で $h,h,-2h$ を得る。
+水平部上での $Y=p(u)$ の位数の和はそれぞれ
+$L\mathbf1_{N=sL},L\mathbf1_{N=lL}$ である。
+各 $p$ の根の寄与を合計すると両端で $L$、
+$u=\infty$ の対応する点があれば $-L$ を加えるからである。
+従って $a$ に関する終結式を両順序で計算して
+\[
+    S b_0=CN+h-L\mathbf1_{N=sL},\qquad
+    S b_\infty=CN+h+L\mathbf1_{N=lL}
+\]
+となる。$S\nmid L$ より $N>\max(s,l)L$ であり $b_0=b_\infty=b$、
+従って最高係数は単項式である。
+\end{proof}
+
+\begin{theorem}\label{th:line-power-constant}
+補題\ref{lem:line-power-resultants}の仮定の下で $J(t)=J_0(t^k)$ とする。
+このとき $M$ は $H$ と $h$ の両方を割る。
+特に $h=1$ の二乗型が存在すれば $\deg\beta=1,\ s=k=L-1$ である。
+\end{theorem}
+\begin{proof}
+$D_1=\deg(Z-J_0(Z(Z+1)))$ とすると $d_K=kD_1,\ A=LD_1-1$ である。
+$M\nmid H$ と仮定する。$\chi=z^s$ と置く。
+短い側の中心 $Q_1,\ldots,Q_M$ は互いに負冪の項で異なる。
+実際、$Q_s$ の指数は一未満で定数項は共通である。
+$Y=0$ の根は各中心に $rA$ 本ずつあり、その中心との差の $z$ 位数は
+$1-k/(rL)$ 以上である。$f=0$ では各中心に $rL$ 本ずつあり、
+差の位数は一以上である。これは定理\ref{th:line-short-count}と
+式\eqref{eq:line-axis-leading}による。
+
+\smallskip\noindent\textbf{外側の根との接触。}
+残る $f=0$ の $H$ 本は $u=\infty,\ \chi=0$ の一点から来る。
+その一本 $a_i$ について
+\[
+  \lambda_*=\max_j\ord_z(a_i-Q_j),\qquad
+  \rho=\frac1M\sum_{j=1}^M\ord_z(a_i-Q_j)
+\]
+と書く。これらは $i$ によらない。実際、$\chi=0$ の周りの一周で
+外側の根と中心はそれぞれ一つの巡回軌道をなす。
+$\lambda_*>-1$ なら最近の中心は一意であるから一周の置換と可換な
+$H$ 本から $M$ 中心への写像があり、$M\mid H$ となる。
+従って $\lambda_*\le-1$ である。
+$Y(a_i)=p(u)$ の $z$ 位数は $-sL/H$ だから
+\begin{equation}\label{eq:line-constant-contact}
+                 sC+S\rho=-sL/H,\qquad AH\rho=-L-CH .
+\end{equation}
+
+外側の根相互については
+\[
+                \sum_{i'\ne i}\ord_z(a_i-a_{i'})\ge H\rho-\lambda_*
+\]
+となる。実際、各 $a_{i'}$ の最近の中心に合計一の重みを等分して置くと、
+全ての $i'$ を合わせて各中心の重みは $H/M$ となる。
+最近の中心 $Q_j$ ごとに
+$\ord_z(a_i-a_{i'})\ge\min(\ord_z(a_i-Q_j),\lambda_*)=\ord_z(a_i-Q_j)$
+であり、$i'=i$ の分として $\lambda_*$ を引けばよい。
+
+\smallskip\noindent\textbf{微分の極。}
+水平部上で $w=2\delta p^{2h}t+g(u,p)$ とすると
+$w^2$ は非零多項式で、$w^2\equiv g_0^2\bmod p$ である。
+実際、$p$ の根の近くでは式\eqref{eq:line-unequal-t}から
+$w^2=g(u,p)^2-4\delta p^{2h}B(u,p,0)$ である。
+$p\ne0$ では $w$ は例外直線に沿う $d$ の微分を $p^k$ で割ったものなので、
+その平方は二次式の判別式を $p^{2k}$ で割った正則函数である。
+ここで $u$ の持ち上げを $Z/Y$ に替えても $e$ は平行移動されるだけである。
+式\eqref{eq:line-axis-differential}の体積形式の計算は $h$ によらず、
+$\mathrm d\log\chi/f_a$ は $\mathrm du/(p^k w)$ の定数倍である。
+よって $u=\infty,\ \chi=0$ での $f_a$ の極位数は
+$kL+\deg(w^2)/2-1$ である。
+
+他方、$f$ の一次因子の積で微分を計算する。
+$a_i$ から短い側の $sL$ 本への差の位数の和は $sL\rho$ である。
+$z$ 位数に $H/s$ を掛けると $1/u$ 位数になるので、
+式\eqref{eq:line-constant-resultant}と式\eqref{eq:line-constant-contact}から
+\begin{align*}
+ kL-1+\tfrac12\deg(w^2)
+ &\le -\frac Hs(sb+N\rho-\lambda_*)\\
+ &=\frac{L^2}{A}+\frac Hs\left(\frac{k}{A}+\lambda_*\right)
+ \le \frac{L^2}{A}.
+\end{align*}
+$k\ge2$ なら $L^2/(L-1)<2L-1$、$D_1\ge2$ なら
+$L^2/(2L-1)<L-1$ より不可能である。
+
+\smallskip\noindent\textbf{$k=D_1=1$ の場合。}
+ここでは $r=1,\ M=s>1,\ A=h=L-1$ である。
+$a$ から $\chi$ の Laurent 多項式を引き、中心から $s$ の倍数の指数を除く。
+中心の最低指数を $-j<0$、一中心から他の中心への差の位数の和を
+$\sigma$ と書く。式\eqref{eq:line-bound-short}の一次因子の計算は
+$Y=0$ の根が全て短い側にあることだけを使うので
+\[
+             sC=1-A(1+\sigma),\qquad
+             1=sb+L(1+\sigma)+H\rho .
+\]
+第二式は一般の $a=Q_1+zy$ での $f$ の位数であり、
+一中心から外側の全根への和は巡回対称性により $H\rho$ である。
+第一式から $\gcd(s,A)=1$、従って $\gcd(s,H)=1$ である。
+$a_i$ は $z^{s/H}$ の Laurent 級数なので、指数 $-j$ は現れない。
+$\rho<-j$ なら $H\rho$ が $s$ の倍数であるが、
+上の二式を法 $s$ で比較すると $s\mid 1+\sigma$、さらに $s\mid1$ となる。
+従って $\rho=-j$ であり、同じ比較を法 $\gcd(s,j)$ で行うと
+$\gcd(s,j)=1$ を得る。ゆえに $\sigma=-(s-1)j$ である。
+
+式\eqref{eq:line-constant-contact}から
+\[
+ (jA-C)H=L,\qquad s(jA-C)=(j+1)A-1,\qquad
+ s\mid j(H-1)-1 .
+\]
+最後の整除性は $1=sb+L(1+\sigma)-Hj$ と $sC$ の式による。
+$H\mid L$ であり、
+$s-j(H-1)=(j(L-H)+(L-2)H)/L>0$ だから $j=1,\ H=2$ となる。
+従って $s=4-6/L$、$L$ は偶数なので $L=6,\ s=3$ に限られる。
+微分の上界より $\deg(w^2)\le 2(36/5-5)<6$ なので
+$w^2\equiv g_0^2\bmod p$ から $w^2=g_0^2$ となる。
+従って水平部は $p\ne0$ 上で二つの切断に分かれ、
+各 $p$ の根で $w=g_0$ が短い側、$w=-g_0$ が長い側である。
+各切断の $\chi$ はそれぞれ $p^s,p^{-l}$ の非零定数倍だから、
+$H=lL$ となって $H=2$ に反する。
+
+これで $M\mid H$ が分かった。$M\mid s\mid S$ より $M\mid h$ も従う。
+$h=1$ で $\beta$ が定数なら定理\ref{th:line-power-bound}により
+$s\ge2,\ S>L$、軸の $Z=\infty$ 上は一点で $\chi$ は極を持つ。
+ところが $r=1$ なので $M=s$ は一を割らない。
+従って同定理の一次の場合だけが残る。
+\end{proof}
