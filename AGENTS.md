@@ -1,6 +1,6 @@
 # 研究リポジトリの作業指示
 
-2026-12-25 / v0.122
+2026-12-25 / v0.123
 
 ## 入口と正本
 
@@ -39,3 +39,5 @@
 ## 数学上の範囲
 
 複素数体上の Zariski 開部分を抽象代数多様体の同型で分類する。厳密な log CY は滑らかな射影 SNC 対で被約境界を持ち、対数標準束が自明という意味で使う。補集合の純余次元性や滑らかさを暗黙に仮定しない。アフィン化、開部分そのもの、周囲の自己同型による同値を区別する。toric4-mirror の wrapped HMS は同 repo に残す。
+
+SL₂ の周囲に固有の証明は本稿で扱う。Fricke 表示と D₄ 型の内在的認識は [D₄ 分類稿](https://github.com/uedakazushi/d4-logcy/blob/main/papers/d4-logcy.tex)、楕円境界の鎖と切断の持ち上げは [楕円境界分類稿](https://github.com/uedakazushi/elliptic-logcy/blob/main/papers/elliptic-logcy.tex) の定理番号と適用仮定を確認して引用する。移管した共通証明・検算は各分類稿を正本とする。

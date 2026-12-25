@@ -1,4 +1,4 @@
-"""Symbolic identities and finite integer checks for sections 18–19, 26–27 and 30–41 (v0.10)."""
+"""Symbolic identities and finite integer checks for sections 18–19 and 30–41."""
 from itertools import product
 
 from sympy import cancel, expand, symbols
@@ -7,14 +7,6 @@ x, y, z, a, b, c, h, m, t, u, v = symbols("x y z a b c h m t u v")
 Q = x**2 + y**2 + m*x*y - a*x - b*y + m**2 - c*m - h
 F = x**2 + y**2 + z**2 + x*y*z - a*x - b*y - (c+t)*z - h + m*t
 assert expand(F.xreplace({z: u+m, t: u+v+x*y+2*m-c}) - Q + u*v) == 0
-for w, w1 in [(x, a-y*z-x), (y, b-x*z-y), (z, c+t-x*y-z)]:
-    assert expand(F.subs(w, w1) - F) == 0
-    assert expand(w1.subs(w, w1) - w) == 0
-for i, j in product((-1, 1), repeat=2):
-    e = i*j
-    signs = {x: i*x, y: j*y, z: e*z, a: i*a, b: j*b, c: e*c, t: e*t, m: e*m}
-    assert expand(F.xreplace(signs) - F) == 0
-assert expand(F.xreplace({x: y, y: x, a: b, b: a}) - F) == 0
 
 s, r, sigma, A, B, J, P = symbols("s r sigma A B J P")
 delta = 1/(4-sigma**2)
@@ -39,28 +31,10 @@ for k, a in product(range(2, 11), range(1, 11)):
             count += 1
 print(f"Fricke and nodal identities OK, {count} slope checks OK")
 
-# Sections 26–27. The conic determinant, the two square values, and
-# completing a polynomial with two pairs of close roots.
+# The three involutions and the quartic pencils are checked in
+# d4-logcy/computations/intrinsic.py, alongside the intrinsic classification.
 from sympy import Matrix, Poly, discriminant
 a, b, c, d, p = symbols("a b c d p")
-form = Matrix([[2, x, -b], [x, 2, -c], [-b, -c, 2*(p*x**2-a*x-d)]])
-quartic = (x**2-4)*(p*x**2-a*x-d)+b**2+c**2-x*b*c
-assert expand(form.det()+2*quartic) == 0
-for e in (-1, 1):
-    assert expand(quartic.subs(x, 2*e)-(b-e*c)**2) == 0
-w1, w2 = symbols("w1 w2")
-g = (x-u)*(x-v)-(w1**2+w2**2)/2
-pair = ((x-u)**2-w1**2)*((x-v)**2-w2**2)
-assert Poly(expand(pair-g**2), x).degree() == 1
-# The standard pencils with one linear coefficient, all with m^2 != 4.
-samples = 0
-for M, A, B in product((-3, 0, 1, 3), range(3), range(3)):
-    model = quartic.subs({p: 1, a: A, b: B, c: t+1, d: 2-M*t})
-    disc = Poly(discriminant(model, x), t)
-    assert disc.degree() == 6
-    assert disc.LC() == 16*(4-M**2)**2
-    samples += 1
-print(f"Conic determinant and square completion OK, {samples} quartic discriminants OK")
 
 # Section 30. Split coordinate on the conic and the surviving even models.
 lam = symbols("lambda")

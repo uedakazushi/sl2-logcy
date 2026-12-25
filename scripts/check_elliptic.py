@@ -1,4 +1,4 @@
-"""Exact, finite checks for the elliptic case, sections 11–14 (v0.9)."""
+"""Exact, finite checks for the elliptic case, sections 11–14."""
 from itertools import product
 
 import sympy as sp
@@ -9,20 +9,7 @@ def check_ends():
                      if m*d <= 9 and 12-d == m*(12-m*d)}
     assert {(d, m) for d, m in possibilities if m > 1} == {(4, 2), (3, 3)}
     assert {(d, m) for d, m in possibilities if m*d == 8 and d != 8} == {(4, 2)}
-    # Refine by inserting sums of neighbouring multiplicities at corners.
-    chains = {(0, 1), (0, 1, 2)}
-    for _ in range(6):
-        chains |= {m[:j]+(m[j-1]+m[j],)+m[j:] for m in chains for j in range(1, len(m))}
-    for m in chains:
-        a = [None]*len(m)
-        a[-1] = m[-1]-1
-        for j in range(len(m)-1, 0, -1):
-            a[j-1], remainder = divmod(1+m[j-1]*a[j], m[j])
-            assert not remainder
-        assert a[0] == 1 and min(a) >= 0
-        for j in range(1, len(m)-1):
-            assert m[j]*(a[j-1]+a[j+1]) == a[j]*(m[j-1]+m[j+1])
-    return len(chains)
+    return len(possibilities)
 
 
 def check_pencils():
@@ -48,4 +35,4 @@ def check_pencils():
 if __name__ == "__main__":
     count = check_ends()
     check_pencils()
-    print(f"{count} chains, 3 pencil determinants, 12 degrees and leading coefficients: OK")
+    print(f"{count} degree/multiplicity pairs, 3 pencil determinants, 12 degrees and leading coefficients: OK")

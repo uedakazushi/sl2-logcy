@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.122（研究草稿）}
+\date{2026年12月25日\quad v0.123（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -190,33 +190,13 @@ $p=P+\gamma,\ q=Q+H(P)$ と、$p,q$ がともに一次式の四次元族の二�
 楕円型の開部分を持つ多様体が $G$ に限ることを示す（定理\ref{th:characterization}）。
 これにより双曲線予想は、非標準な $G_F$ が楕円型の開部分を持たないという主張と同値になる。
 
-同節の定理\ref{th:intrinsic-open}では、開部分 $U$ そのものを入力とする逆問題を解く。
-滑らかなアフィン厳密 log CY 三次元多様体で $\operatorname{Pic}(U)=0$、
-単元階数一とする。単元の生成元の一般ファイバーの交叉形式が根基の階数二、
-第二 Betti 数七を持つとき、$-\chi_c(U)\le8$ が七次元の楕円型の族を特徴付ける。
-根基の階数一で商が $D_4$、一端の二次ホモロジーの作用が自明なら、
-$-\chi_c(U)\le6$ の範囲で値は五と六に限られ、周囲としてそれぞれ
-$\A^3$ と $G$ を復元できる。
-楕円型では両端の判別式を同等に扱う。輪型では極を持つ付値を豊富因子で比較し、
-片端の有限モノドロミーから滑らかな埋め戻しを得る。
-さらに系\ref{cor:intrinsic-ranks}では商格子上の二つの固定階数の和が五以上で十分と示す。
-この強化には Friedman \cite[Theorems 3.14, 3.16]{FriedmanPairs} の曲面対の周期微分を使った
-定理\ref{th:etype-no-end-contact}の証明を $D_4$ に適用し、
-四次判別式の両端での極を評価する。
-さらに定理\ref{th:intrinsic-critical}では端のモノドロミーを入力から外す。
-原始単元の臨界スキームの長さと $-\chi_c$ がともに六なら、
-中間交叉形式が零の場合がちょうど $G$ の族である。
-局所 Milnor 格子の制約には \cite[Theorem 8, \S6]{EbelingBases} を用いる。
-交叉形式が零でない場合も方程式を決める。この場合は種数二の曲線に沿う
-吹き上げから交叉形式の階数四が生じる。
-
-系\ref{cor:intrinsic-complete}で臨界スキームに関する仮定も取り除く。
-正規な特殊ファイバーでは最小解消上の鎖の節点を別々に平滑化し、
-根の周期の一への接触が内部の消滅根からしか来ないことを示す。
-非正規な場合は導手の二重被覆に沿って二成分の交わる模型を使う。
-二つの節点の平滑化変数が共通になるため、例外面による捻りで
-両節点の間の曲線上の次数を零または一に揃える。
-その結果、非正規なファイバーが一つでもあれば $-\chi_c(U)\ge10$ である。
+同節の定理\ref{th:intrinsic-open}では、開部分 $U$ 自身からどの周囲を構成できるかを述べる。
+$\operatorname{Pic}(U)=0$、単元階数一の滑らかなアフィン厳密 log CY 三次元多様体とする。
+原始単元の一般ファイバーの交叉形式の根基が階数二で第二 Betti 数が七なら、
+$-\chi_c(U)\le8$ が本稿の楕円型を特徴付ける \cite[系1.2、命題5.1]{Elliptic}。
+根基が階数一で商が負定値 $D_4$ なら、$-\chi_c(U)=6$ かつ中間交叉形式が零であることが
+本稿の五次元族を特徴付ける（系\ref{cor:intrinsic-complete}、\cite[系4.2]{DFour}）。
+これらの判定で得た標準的な周囲への同型の延長と、あらかじめ指定した周囲の同定とは区別する。
 
 第\ref{sec:bundle-rows}節では二列の場合の認識問題を二つの型で解く。
 両列が $u,x$ 上のグラフで $t$ の係数が単項式なら、$(x,u)$ は穴あき平面上の主 $\mathbb G_a$ 束を与え、
@@ -965,8 +945,8 @@ $G$ の自己同型で座標を選び直せば必ず第一項の二次式にな�
 第\ref{sec:charge}節では特に無限遠の不変部分の階数が高々二であることを示す。
 第\ref{sec:signed}節で成分の交換を含む巡回の型を制限する。
 第\ref{sec:words}節と第\ref{sec:integral-fricke}節では三つの対合による付値の変化を使い、
-有限部分全体を覆う一つの三次式を得る。第\ref{sec:quartic}節で円錐曲線束の
-四次判別式の次数を有限部分と無限遠で独立に計算し、三つの鉛筆を使い分けて
+有限部分全体を覆う一つの三次式を得る \cite[第7節]{DFour}。第\ref{sec:quartic}節で円錐曲線束の
+四次判別式の次数の二通りの計算 \cite[第8節]{DFour} を適用し、三つの鉛筆を使い分けて
 係数を決定する。
 
 \begin{theorem}\label{th:finite-main}
@@ -1196,37 +1176,6 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/standard}
 \input{sections/characterization}
 \input{sections/intrinsic-open}
-\input{sections/intrinsic-normal}
-\input{sections/intrinsic-pinch}
-
-\begin{corollary}[一般ファイバーと二つの数値による認識]\label{cor:intrinsic-complete}
-定理\ref{th:intrinsic-open}の仮定の下で
-$\operatorname{rank}R=1,\ L\simeq D_4$ とする。
-非正規な非零有限ファイバーの個数を $b$、
-$H_2$ 上のモノドロミーが無限位数となる端の個数を $a$ とすると
-\[
-                  N\ \ge\ 10b+3a .
-\]
-特に $N\le6$ だけで定理\ref{th:intrinsic-critical}の三行に尽きる。
-従って $N=5$ は式\eqref{eq:intrinsic-a3}を、
-$N=6$ と $H_3(U,\Q)$ 上の交叉形式の消滅は
-定理\ref{th:fricke}の五次元族を、それぞれ特徴付ける。
-どちらにも臨界スキームや端での仮定は要らない。
-\end{corollary}
-\begin{proof}
-両端の幅は式\eqref{eq:intrinsic-width}により非負で、
-定理\ref{th:intrinsic-normal}の証明の最後から無限位数なら三以上である。
-正規な点では同定理により $\ord_s\Delta\le6-\chi_c(U_s)$。
-非正規な点では定理\ref{th:intrinsic-pinch}により、右辺は五で左辺は $-5$ 以下である。
-従って
-\[
- 3a\le-\ord_0\Delta-\ord_\infty\Delta
-  =\sum_{s\in\C^*}\ord_s\Delta
-  \le\sum_{s\in\C^*}(6-\chi_c(U_s))-10b=N-10b .
-\]
-ゆえに $N\le6$ なら $b=0$ である。
-定理\ref{th:intrinsic-normal}に戻れば $\ell(t)=N$ を得る。
-\end{proof}
 \input{sections/rows}
 \input{sections/polyrow}
 \input{sections/local}
