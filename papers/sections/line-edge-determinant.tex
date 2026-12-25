@@ -1,0 +1,219 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{切断の二つの表示の行列式}
+\label{subsec:line-edge-determinant}
+
+定理\ref{th:line-edge-length}の仮定と記号を用いる。
+ここでは $p$ の重根を許したまま、二つの完全交叉表示の間の
+行列式が定数であることを示す。ヤコビ行列式同士の比較だけでは、
+$p'$ が零因子になり得るので十分でない。
+
+\begin{theorem}\label{th:line-edge-determinant}
+$S=\C[u]/(p)$ とし、式\eqref{eq:line-edge-general}の同型で
+$H_i$ の像を $r_i(u)$、逆に $u$ の像を $U(H)$ で表す。
+多項式代表を選び、$z=(H_0,\ldots,H_K,u)$ に関して
+\[
+ \begin{aligned}
+  V_0&=F_0+H_K^{-1},\qquad V_i=F_i\quad(1\le i\le K),\\
+  A&=(V_0,\ldots,V_K,u-U(H))^{\mathsf t},\\
+  B_0&=(H_0-r_0(u),\ldots,H_K-r_K(u),p(u))^{\mathsf t}
+ \end{aligned}
+\]
+と置く。$\C[z,H_K^{-1}]$ で両者が生成するイデアルを $I$ とする。
+$A=M B_0$ と書くと
+\[
+                         \det M\bmod I\in\C^* .
+\]
+$V_0$ の代わりに $1+H_KF_0$ を用いても同じ結論を得る。
+\end{theorem}
+
+\begin{proof}
+いずれの表示も商は $S$ で、両列は正則列である。従って $M\bmod I$ は
+$I/I^2$ の二つの基底の間の変換である。
+以下、行列式直線の比較は常に $\C^*$ を法として行う。
+これにより基底の置換や複体の次数に由来する符号は結果に影響しない。
+
+\smallskip\noindent\textbf{相対接束の二つの表示。}
+補題\ref{lem:line-edge-unit}の $\pi:\mathcal W\to\mathbb P^1$ と
+定理\ref{th:line-edge-length}の普遍切断
+$\sigma:\mathbb P^1_S\to\mathcal W$ を使う。
+$\mathcal O(n)$ は底の同名の可逆層の引き戻し、$D_\infty$ は $s=0$ のファイバー、
+$\mathcal T$ は $\pi$ の相対接束とする。$\pi$ は各チャートで滑らかである。
+$c,\ h=s^K c$ の相対微分を取ると短完全列
+\begin{equation}\label{eq:line-det-tangent}
+ 0\longrightarrow\mathcal O(-K-2)\longrightarrow
+ \mathcal T\longrightarrow\mathcal O(K)\longrightarrow0
+\end{equation}
+が得られる。実際、$d=0$ では $c$ が単元であり、
+核の生成元 $L=c\partial_a+d\partial_b$ は $s\ne0$ で
+$d^{K+2}\partial_w$ となる。
+
+第二の表示には $D=fd\in\C[X,Y,Z]$ を用いる。
+$f$ と $D$ はそれぞれ $G$ と無限遠のチャートで同じ有効 Cartier 因子
+$E$ を定め、$\mathcal O(E)=\mathcal O(-1)$ である。
+修正前の中心 $\Gamma$ の近傍で $u=X/(Z+1)$ または $u=Z/Y$ を使い、
+$\alpha=p(u)-Y$ と置く。局所的に
+\[
+                  D=g\alpha+f B_1,\qquad
+                  g|_\Gamma=\delta+YJ|_\Gamma,\quad \delta\in\C^*
+\]
+と書ける（定理\ref{th:line-edge-one}の証明）。
+二つの $u$ は $f=0$ 上で一致するので、$\Gamma$ 上の $g$ は共通である。
+$\Gamma$ は修正前のアフィン空間の閉部分多様体だから $J|_\Gamma$ を
+多項式に延長して $g_0=\delta+Y\widetilde J(X,Y,Z)$ と置く。
+$N=E\cap(g_0=0)$ は $D_\infty$ と交わらず、
+$E$ と $g_0$ の二式は $N$ で正則列である。
+実際、$E$ は $G$ で例外面であり、$D_\infty$ に含まれる成分は
+$D|_{D_\infty}=\delta p(X|_{D_\infty})$ によりない。
+例外面は $\Gamma$ を支配し、$g_0$ はその上で恒等的には消えない。
+
+次の列が完全である。
+\begin{equation}\label{eq:line-det-graph}
+ 0\longrightarrow\mathcal T\longrightarrow\mathcal O^3
+ \xrightarrow{\ \Psi\ }\mathcal O(1)\oplus\mathcal O_{D_\infty}
+ \longrightarrow\mathcal O_N(1)\longrightarrow0 .
+\end{equation}
+最初の写像は $(X,Y,Z)$ の相対微分、最後の写像は第一成分の制限である。
+$\Psi$ は $X,Y,Z$ の変分に対して、第一成分を有限側で
+$\mathrm dD-d\,\mathrm df$、無限遠側で $s\,\mathrm dD-\mathrm df$ とし、
+第二成分を $\mathrm dY|_{D_\infty}$ とする。
+$f=sD$ と $Y|_{D_\infty}=0$ から合成は零である。
+$D_\infty$ 上では $\mathrm df$ と $\mathrm dY$ が独立である。
+$G$ で $f\ne0$ なら $d=D/f$ が滑らかなので第一成分は全射である。
+例外面の近くでは $e=\alpha/f$ を用いて $d=ge+B_1$ であり、
+\[
+ \mathrm dD-d\,\mathrm df
+   =g(\mathrm d\alpha-e\,\mathrm df)+f(e\,\mathrm dg+\mathrm dB_1).
+\]
+$\mathrm d\alpha,\mathrm df$ は中心上で独立である。$f=g=0$ の点では
+第二の括弧の引き戻しが $\mathrm dd$ となって消えず、
+第一の括弧の引き戻しは消える。従って二つの括弧はその点で独立であり、
+像のイデアルは $(f,g)=(f,g_0)$ である。
+核と $\mathcal T$ は $G$ で $N$ の外では一致する。
+実際、例外面で $g\ne0$ なら $e=(d-B_1)/g$ と復元できる。
+無限遠では $X,Y/s$ が相対座標となるので
+$\mathcal O^3$ の核はこの二つの変分で自由に記述される。
+ここでは $\mathrm df$ の $Z$ 成分が単元であることを使う。
+残る余次元二では $\mathcal T$ の局所切断の延長により核の一致を得る。
+
+\smallskip\noindent\textbf{二つの自明化の比較。}
+$\det C^\bullet=\bigotimes_i(\det C^i)^{(-1)^i}$ とする。
+完全複体の仮想対象の Picard 亜群を用いる。
+短完全列から和への同型、擬同型から同型が得られ、単位対象の自己同型群は
+$K_1$ である。ここでは Waldhausen 圏に対する
+\cite[Theorems 1.5.4, 1.6.3]{MTWdet} を適用する。
+従って同じ対象の二つの表示を、和の分解と擬同型によって比較する際、
+両表示を共通の仮想対象へ同定する二つの同型の差は $K_1$ の元となる。
+ここで使うのは完全複体、擬同型、次数ごとに分裂する単射を用いる
+Waldhausen 圏の通常の行列式関手である。多様体は準射影なので
+ベクトル束による有界な分解を使える。引き戻しはその分解で取り、
+射影直線からの導来大域切断は二つの標準開集合による
+\v{C}ech 複体で取る。後者は $S$ 上の完全複体を与え、
+短完全列と擬同型の比較に関して自然である。
+実際、各項の切断加群は $S$ 上平坦で複体は有界であり、
+固有性からコホモロジーは有限生成である。
+これでこの合成の行列式関手を上の普遍関手に通すことができる。
+$\mathcal O_N(1)$ などを含む完全列には、分解を取り、
+写像錐とその標準的な加法性を用いる。
+
+式\eqref{eq:line-det-tangent}からの表示は
+$\mathcal O(-K-2)+\mathcal O(K)$、式\eqref{eq:line-det-graph}からの表示は
+\[
+ 3\mathcal O-\mathcal O(1)-\mathcal O_{D_\infty}+\mathcal O_N(1)
+\]
+である。最後の項は $E,g_0$ の Koszul 分解を用いれば相殺し、
+$\mathcal O_{D_\infty}$ には底の無限遠点の二項分解を用いる。
+残る二つの表示は $\mathbb P^1$ 上で同じ $K_0$ 類を持つ
+（階数二、次数 $-2$）。従って両者の同定を一つ底上で選んで引き戻せる。
+これで二つの分解の差が $K_1(\mathcal W)$ の元となる。
+
+$R\Gamma(\mathbb P^1_S,L\sigma^*(-))$ を適用して行列式を取る。
+補題\ref{lem:line-edge-unit}の局所化の議論から、
+$K_1(\mathcal W)$ の任意の元は定数と
+$(d=0)$ からの $[\beta c^m]$ の押し出しの和である。
+切断上では $c(0)=\gamma\in\C^*$ なので、行列式への寄与は定数である。
+底上で選んだ同定も定数しか寄与しない。
+さらに $N$ の Koszul 分解は切断上で方程式が $0,\delta$ となり、
+その完全列の自明化も $\C$ 上から来る。
+したがって二つの表示が誘導する
+$\det R\Gamma(\mathbb P^1_S,\sigma^*\mathcal T)$ の自明化は
+$\C^*$ を法として一致する。以下でこれらを具体的に計算する。
+
+\smallskip\noindent\textbf{第一の表示の複体。}
+$\mathcal J_A=[S^{K+2}\xrightarrow{J_A}S^{K+2}]$ は次数 $0,1$ に置き、
+$J_A$ は $A$ の $z$ に関するヤコビ行列を $S$ で評価したものとする。
+$\mathcal J_{B_0}$ も同様である。
+二つの標準開集合による \v{C}ech 差は有限側から無限遠側を引くものとする。
+$H$ を自由に動かし、有限側と無限遠側で別々に切断を持ち上げる。
+有限側では
+\[
+ c=C(d),\qquad b=[P(C(d),d^{-1})]_{d^{\ge0}}-V_0,\qquad
+ a=(1+bc)/d
+\]
+と取る。ここで角括弧は $d$ の非負冪の部分であり、$a$ は多項式である。
+無限遠側では
+\[
+             h=\sum_{j=0}^K H_j s^j,\qquad
+             w=-\sum_{j\ge K+1} F_j s^{j-K-1}
+\]
+と取る。重なりでは $c$ が一致し、$b$ の差は
+$-\sum_{i=0}^K V_i d^{-i}$ である。
+したがって $\mathcal J_A$ から $\sigma^*\mathcal T$ の \v{C}ech 複体へ、
+次数零では二つの持ち上げの微分で、次数一では $V_i$ の成分を
+$-d^{-i-1}L$ に送り、最後の成分を零に送ることで複体の射が定まる。
+これは式\eqref{eq:line-det-tangent}に対応する擬同型である。
+実際、$u,u-U$ の恒等写像の部分複体を除けば、次数一の基底は
+$H^1(\mathcal O(-K-2))$ の標準基底の負、次数零の基底は商に移って
+$H^0(\mathcal O(K))$ の標準基底である。この二つの部分でそれぞれ
+擬同型となり、行列式の比較も定数しか生じない。
+
+\smallskip\noindent\textbf{第二の表示の複体。}
+$\sigma$ の像は $N$ を避け、$D_\infty$ との交わりは Tor 独立なので、
+式\eqref{eq:line-det-graph}の中央二項を切断上に引き戻した複体の
+\v{C}ech 全複体 $\mathcal C^\bullet$ へ、$\sigma^*\mathcal T$ の
+\v{C}ech 複体から擬同型がある。全微分は \v{C}ech 次数 $a$ で
+$\partial=\partial_{\check C}+(-1)^a\Psi$ とする。
+中央二項は高次コホモロジーを持たない。大域切断の基底を
+$(\Delta X,\Delta Y,\Delta f)$ とし、行き先では
+$\mathcal O(1)$ の $1,d$ と無限遠点の $1$ を使う。$Z=0$ なので
+$\Delta Z$ から $\Delta f$ への変更の行列式は一である。
+写像はある $\beta_1\in S$ によって
+\[
+ (\Delta X,\Delta Y,\Delta f)\longmapsto
+ \big(\delta p'(u)\Delta X-\delta(1+u^2p'(u))\Delta Y+\beta_1\Delta f,\
+                  -\Delta f,\ \Delta Y\big).
+\]
+これは $D|_{f=0}=g(p(u)-Y)$ で
+$\Delta u=\Delta X-u\Delta Z,\ \Delta Z=\Delta f+u\Delta Y$ を使えば分かる。
+従って $\mathcal J_{B_0}\to\mathcal C^\bullet$ の射を、
+次数零で $(X,Y,Z)=(u,0,0)$ の微分、次数一で最後の $p$ 成分だけを
+$\mathcal O(1)$ の定数項の $\delta$ 倍に送ることで定められる。
+これは擬同型である。実際、$H,H-r$ の恒等写像の部分複体を除いた後、
+行き先の商複体の微分は $(\Delta Y,\Delta f)\mapsto(-\Delta f,\Delta Y)$
+である。ここでも行列式の比較は定数である。
+
+\smallskip\noindent\textbf{余法束での両比較の一致。}
+以上の二つの擬同型を $\mu:\mathcal J_A\to\mathcal C^\bullet$ と
+$\eta:\mathcal J_{B_0}\to\mathcal C^\bullet$ と書く。
+$J_A=M J_{B_0}$ だから、$(1,M)$ は
+$\mathcal J_{B_0}\to\mathcal J_A$ の同型である。
+二つの持ち上げで評価した $(X,Y,Z)$ の組を $Q$ とし、
+$I/I^2$ で
+\[
+                      Q-(u,0,0)=N_1 B_0
+\]
+と書く。右辺の各列は $\mathcal C^0$ の元である。
+この式を微分し $S$ に移すと
+$\mu^0-\eta^0=N_1 J_{B_0}$ となる。
+他方、差を重なりで取れば $b$ の差の計算が使え、
+両側のグラフの式を比較すれば
+$D(u,0,0)-d f(u,0,0)=\delta p(u)$ である。
+無限遠での $Y$ は両表示で零である。これらを $I/I^2$ で計算して
+$B_0$ の各成分の係数を比べると
+\[
+                     \mu^1M-\eta^1=\partial N_1
+\]
+を得る。従って $\mu(1,M)$ と $\eta$ はホモトピックである。
+二つの自明化の差は $\C^*$ に属し、上の複体の同型の行列式は
+$(\det M)^{-1}$ であるから、主張が従う。
+$V_0$ を $H_K$ 倍した場合も $H_K=\gamma$ より同様である。
+\end{proof}

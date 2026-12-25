@@ -526,6 +526,44 @@ def section_face_tests():
     print("first face: symbolic slope identity and", count, "graph remainders")
 
 
+def section_potential_tests():
+    import sympy as sp
+    from math import comb
+    # Universal signs on the first face (X,Y are nonnegative).
+    h,m,X,Y = sp.symbols("h m X Y")
+    R = lambda i: (i+1)*prod((m-t)/(h*(m-i)+t+1) for t in range(i))
+    num = sp.together(R(3)-2*R(1)*R(2)+R(1)**3).as_numer_denom()[0]
+    coeffs = sp.Poly(num.subs({h:X+2,m:X+Y+3}),X,Y)
+    assert coeffs.coeff_monomial(1) > 0 and min(coeffs.coeffs()) > 0
+    N,s = X+4,Y+2
+    for eps in [0,1]:
+        M,a = N*s+eps-1,s-1
+        diff = (N-1)*(M-3*a)*(M-3*a-1)-(N-2)*(M-2*a)**2
+        assert max(sp.Poly(diff,X,Y).coeffs()) < 0
+    # Conic comparison: no other integer values are possible.
+    pairs = [(n,w) for n in range(1,9) for w in range(1,23)
+             if 5*n < 2*w and 5*w <= 14*n]
+    possible = []
+    for n,w in pairs:
+        upper = 2*((2*w-3*n-1)//2)
+        if 8*w*(w-7) <= 7*upper*(upper-4):
+            possible.append((n,w))
+    assert possible == [(3,8)]
+    # Extraction of the three coefficients and the primitive, term by term.
+    x,y = sp.symbols("x y")
+    for m in range(16):
+        for e in range(m+3):
+            def coeff(i):
+                return (comb(m,e-i)*x**(e-i)*y**(m-e+i)
+                        if 0 <= e-i <= m else 0)
+            phi = (sp.Rational(comb(m+1,e),m+1)*x**e*y**(m+1-e)
+                   if e <= m+1 else 0)
+            assert sp.expand(sp.diff(phi,x)-coeff(1)) == 0
+            assert sp.expand(sp.diff(phi,y)-coeff(0)) == 0
+            assert sp.expand(sp.diff(coeff(2),y)-sp.diff(coeff(1),x)) == 0
+    print("potential: two symbolic signs, conic bounds and coefficients through 15")
+
+
 def edge_tests():
     import sympy as sp
     from math import comb
@@ -663,4 +701,5 @@ if __name__ == "__main__":
     edge_determinant_tests()
     section_bound_tests()
     section_face_tests()
+    section_potential_tests()
     repeated_edge_tests()

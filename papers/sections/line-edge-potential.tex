@@ -1,0 +1,353 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{指数一の切断環と臨界値の極}
+\label{subsec:line-edge-potential}
+
+定理\ref{th:line-edge-length}の設定で $K=1$ とする。
+$x=H_0,\ y=H_1$ とし、$P$ のうち切断方程式に寄与する範囲を
+\[
+ P^\circ=\sum_{0\le e\le m+1} b_{me}c^m d^{-e},\qquad
+ \Phi(x,y)=\sum_{0\le e\le m+1}
+       \frac{b_{me}}{m+1}\binom{m+1}{e}x^e y^{m+1-e}
+\]
+と書く。二項展開から $\Phi_x=F_1,\ \Phi_y=F_0$ であり、
+$W=1+y\Phi_y$ と置けば
+\begin{equation}\label{eq:line-edge-ideal}
+  \C[x,y]/(\Phi_x,W)\simeq S=\C[u]/(p),\qquad
+                    y-\gamma\in(\Phi_x,W),\quad\gamma\in\C^* .
+\end{equation}
+この二式だけでなく、補正前の環の函数を使って $\Phi$ の形を制限する。
+
+\begin{lemma}\label{lem:line-edge-linear-centre}
+この補題の中では第二変数を $C=y$ と書く。
+従って $F_0=\partial_C \Phi,\ F_1=\partial_x \Phi$ である。
+$V\ge3,\ \lambda\rho\ne0$ に対し、$\Phi$ の通常次数 $V+1$ の最高部が
+$\lambda C(C+\rho x)^V$ となることはない。
+\end{lemma}
+\begin{proof}
+$t=d^{-1},\ k_0=(l-1)/q$ とする。$1<k_0<2$ である。
+$P$ のうち $c^m t^e$ で $e>m+1$ の項を除いて $P'$ とし、$B'=b-P'$ と置く。
+$d,c,B'$ の重みを $1,1,-k_0$ とすると、$H\in\C[f,Y]$ の各単項式の
+重みは非正である。実際、もとの $d,c,B$ での直線次数を $q$ で割ってから
+$c$ の重みを下げ、$B$ に重み $-2$ 以下の項を加えた。
+$P'$ の $c^m t^e$ は $\Phi$ の $C^{m+1-e}x^e$ に非零係数で対応するので
+$\deg_c P'=V$ であり、
+\[
+ F(t)=[c^V]P'=\lambda\sum_{e=0}^V (V+1-e)(\rho t)^e,\qquad
+ A=(1-\rho t)^2,\quad B_0=\lambda(V+1-V\rho t)
+\]
+と書けば $\ord_t(AF-B_0)=V+2$ である。
+
+\smallskip\noindent\textbf{最高部の共通因子。}
+別の重み $(V+1,V,1,0)$ を $a,b,c,d$ に付けると
+次数環は $\mathcal R=\C[a,b,c,d]/(ad-bc)$ である。
+非定数 $H\in\C[f,Y]$ の最高部を $d$ を可逆にして
+$c^D G(t,y),\ y=b/c^V$ と書く。$D=0$ なら $H\in\C[d]$ となり
+直線次数零に反する。$G=\sum_{h=0}^N g_h(t)y^h$ とすると
+\[
+        D\ge VN,\qquad \deg_t g_h\le \min(h,D-Vh).
+\]
+実際、$ad$ を消した標準単項式で $a$ の最高部を $bc/d$ に置き換えると、
+相異なる単項式になり、分母の $d$ の指数は $b,c$ の両指数以下である。
+ここで $g_h$ には Laurent 多項式を許す。
+$\beta=V+k_0$ として
+\[
+                \mu(G)=\ord_t G(t,F+t^\beta T)\ge D
+\]
+を得る。ただし $T$ は不定元である。実際、最高部の変換
+$y=F+B'/c^V$ で $B'$ にも重み $V$ を与えると、冒頭の非正性を
+この最高部の各単項式に適用できる。従って $N>0$ である。
+$\ord_t(F-B_0/A)>\beta$ より $A^N G(t,B_0/A)$ の位数は $D$ 以上であるが、
+その次数は高々 $2N$ で $D$ 未満だから零である。よって $Ay-B_0$ は $G$ を割る。
+
+\smallskip\noindent\textbf{特異なファイバー。}
+十分大きな $n$ に対する $(fY)^n\partial_Z$ の後者の重みでの最高導分は
+$\mathcal R$ 上の非零局所冪零導分で、全ての $H$ の最高部を殺す。
+実際、生成元での重みの増分の最大値が全ての元での上界であり、
+各反復にも最高部を取る操作が適用できる。
+$a=ux,\ b=uy,\ c=vx,\ d=vy$ としてこの作用を $\A^4_{u,v,x,y}$ に持ち上げる。
+以下の $x,y$ は被覆変数である。実際、作用の径数を $T$ として変換後の
+四成分を $\C[u,v,x,y,T]$ で考えると、二次錐の唯一の特異点は固定されるため、
+それらの生成するイデアルは $(ux,uy,vx,vy)$ であり、最大公約元は一である。
+従って一意分解性と行列式零から、変換後の行列は多項式の列と行の積に分解され、
+$T=0$ で元の列と行になるようにすれば一意である。
+二つの径数での合成でも四成分の最大公約元は一であり、分解の差は
+非零定数倍だけなので、両径数を零にしたときの値から加法則も従う。
+
+先ほどの因子を $d$ の冪で分母を払って持ち上げると
+\[
+ (d-\rho)^2 b-\lambda d((V+1)d-V\rho)c^V
+    = yQ,\qquad
+ Q=(d-\rho)^2 u-\lambda v((V+1)d-V\rho)(vx)^V .
+\]
+$Q$ は $u$ について原始一次式なので既約であり、$d$ と互いに素である。
+従って $Q$ は全ての非定数 $H$ の最高部を割る。持ち上げた局所冪零導分は
+核の因子閉性により $Q$ を殺す。その係数を共通の最大の $Q$ の冪で割れば、
+同じ核を持つ局所冪零導分となり、$Q=0$ 上に非零局所冪零導分を誘導する。
+$Q=0$ 上の $d=\rho$ では $x=0$ が強制され、$V\ge2$ より全点が特異点である。
+よって一般の加法群軌道で $d-\rho$ は零点を持たない多項式であり、定数となる。
+従って $v,y$ も定数であり、$u$ は $x$ から決まるので $x$ は動く。
+
+$G$ における $Ay-B_0$ の重複度を $m$ とする。
+$dvx(d-\rho)\ne0$ で見れば $Q$ の重複度も $m$ である。
+$H$ の最高部を $Q^m$ で割ってこの超曲面に制限したものは
+非零の不変元であり、$v,y$ の有理函数と $x^{D-Vm}$ の積となる。
+これは $Q$ が $u,x$ の重み $V,1$ に関して重み $V$ であり、
+$Q=0$ で $u$ が $v,y$ の有理函数と $x^V$ の積になるためである。
+従って $D=Vm$ である。
+
+もとの記号に戻せば $m\le N\le D/V=m$ なので
+$G=(Ay-B_0)^m g(t)$ である。$y^m$ の係数の次数は $D-Vm=0$ 以下だから
+$\deg_t g\le-2m$ である。ところが
+\[
+        D\le\mu(G)=m\beta+\ord_t g\le m(V+k_0-2)<Vm=D
+\]
+となって矛盾する。
+\end{proof}
+
+\begin{theorem}\label{th:line-edge-potential}
+$K=1$ なら $v=2,q-1$ のいずれでも
+\[
+                 i=0,\qquad j=\deg_c P^\circ\ge L_p\ge3 .
+\]
+$N=\deg_x\Phi$ とすると次のいずれかである。$\Phi$ の加法定数は無視する。
+\begin{enumerate}
+\item $N=L_p+1,\ j=L_p$ で、非零定数 $a$ と次数 $N$ の多項式 $T$ により
+      $\Phi=T(x+a y)-y/\gamma$ と書ける。
+\item $v=q-1,\ N=L_p=3$ で $\Phi=\lambda(y-\gamma)(x+g(y))^3$、
+      $\lambda\ne0,\ j=3\deg g,\ \deg g\ge2$ である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\smallskip\noindent\textbf{最高の $x$ 次数。}
+式\eqref{eq:line-edge-ideal}で $y=\gamma$ とすれば二式の最大公約多項式の
+次数が $L_p$ なので $N\ge L_p$ である。
+$d,c,B$ の重みを $1,1,-2$ とし、$B'=b-P^\circ$ としてもこの次数は変わらない。
+系\ref{cor:line-edge-essential}の証明と同じく $H=f-\mathrm{const}$ を
+この次数が厳密に負となるよう選ぶ。
+
+$c,d,b$ に別の重み $1,-a,M$ を付ける。
+ここで $a>-1$ は有理数で $M=\max(m+ae)>0$ とし、
+最大値を与える $P^\circ$ の項から $F(t)=\sum b_{me}t^e$ を作る。
+$t=c^{-a}/d,\ z=b/c^M$ とし、形式的に有理冪を許す。
+$H$ の最高部を $c^D G(t,z)$ とする。定理\ref{th:line-edge-face}の
+標準単項式を使うと $G$ は $t$ の Laurent 多項式、$z$ の多項式で、
+現れる $t^b z^k$ は
+\begin{equation}\label{eq:potential-weights}
+ b\le k,\qquad D\ge ab+Mk+\max(b,0)
+\end{equation}
+を満たす。実際、対応する項は $c^{D-ab-Mk}d^{-b}b_{\mathrm{mat}}^k$
+で、$b_{\mathrm{mat}}$ は行列成分を指す。
+$B'$ の重みも $M$ とすると最高部で $z=F(t)+B'/c^M$ となる。
+従って
+\begin{equation}\label{eq:potential-mu}
+ \mu(G):=\ord_t G(t,F(t)+t^\beta T_0)>\frac{D}{a+1},
+                    \qquad \beta=\frac{M+2}{a+1}.
+\end{equation}
+これは $c^D t^b(B'/c^M)^k$ の最初の次数が $D-(a+1)b-(M+2)k$
+であることによる。$G$ は $z$ に依存する。
+実際、そうでなければ $b\le0,\ D\ge ab$ がこの厳密不等式に反する。
+
+$a$ を十分大きくすれば $F(t)=\kappa_0 t^N,\ M=m+aN$ となる。
+$G$ を $t^s R(t^{-N}z)$ の和に分け、一つの非零な $R$ の最低・最高指数を
+$k_0,k_1$ と置く。$m\ge N+1$ と仮定すると $\beta>N$ であり、
+$R$ の $\kappa_0$ での位数は $k_1-k_0$ 以下である。
+異なる $s$ では $T_0$ の同じ冪の項は相殺しない。従って
+\[
+ 0>D-(a+1)s-(m-N+2)(k_1-k_0)
+ \ \ge\ (m-N-1)k_0+(N-2)(k_1-k_0).
+\]
+最後に $s\le(N+1)k_0,\ D\ge as+mk_1$ を使った。この矛盾から
+$[x^N]\Phi$ は定数または一次式である。
+
+
+\smallskip\noindent\textbf{臨界曲線上の単元条件。}
+$\C[x,y]/(\Phi_x)$ で $y-\gamma=A W$ と書き、$B_1=1-A\Phi_y$ と置けば
+\[
+              yB_1=A+\gamma,\qquad W B_1=1+\gamma\Phi_y .
+\]
+臨界曲線 $\Phi_x=0$ のうち $y$ が非定数の各既約成分の完備規格化を取る。
+$y$ の極で $y=\tau^{-e}$ と書くと
+\[
+             y\Phi_y=-\frac{\tau}{e}\frac{d\Phi}{d\tau}.
+\]
+従って $\Phi$ に極があれば $W$ にも同じ位数の極があり、
+なければ $W$ の値は一である。ゆえに $B_1$ は正則で値は零または一である。
+
+$[x^N]\Phi$ が定数、または $\lambda(y-b_0)$ で $b_0\ne0$ の場合、
+$x$ だけが極の点があれば $y\to b_0$ で $\Phi_y\sim\lambda x^N$ だから
+そこでも $B_1$ は正則である。従って各成分で $B_1$ は定数零または一で、
+$\Phi_y$ はそれぞれ $-1/\gamma$ または零である。特に $x$ だけが極の点は
+実際にはない。また $[x^N]\Phi=\lambda y$ で $\Phi(x,0)$ が定数のときも、
+$\Phi_x/y$ の最高係数が定数なので同じ結論を得る。
+以上の場合、非定数の $y$ をもつ各枝で $\Phi$ の極の位数は $y$ のそれ以下である。
+
+\smallskip\noindent\textbf{最初の面。}
+$[x^N]\Phi$ の次数を $\epsilon=0,1$ とし、
+\[
+      \sigma=\max_{x^e y^b,\ e<N}\frac{b-\epsilon}{N-e}
+\]
+と置く。$x^i y^{j+1-i}$ が現れ $j\ge2,\ i\le1$ だから $\sigma>0$ である。
+重み $(\sigma,1)$ の最高部に $y=1$ を代入して得る多項式を $T_1$ とする。
+$T_1'(z)=0,\ T_1(z)\ne0$ となる点は、$y$ の無限遠で
+$x/y^\sigma\to z$ となる臨界曲線の枝を与え、
+$\Phi$ の極の位数と $y$ の極の位数の比は $N\sigma+\epsilon$ である。
+実際、$\sigma=r/h$ を既約分数とし $y=\tau^{-h},\ x=\tau^{-r}Z$ と置いて
+$\Phi_x$ の最高次数を除くと、$\tau=0$ で最高係数が非零の $T_1'(Z)$ となる。
+各根は重根でも有限被覆後の根の極限となる。
+
+$\epsilon=0$ の場合にはまず $x^{N-1}$ の項を $x$ の多項式平行移動で消す。
+移した後も臨界値の上界は同じである。$y$ を含む項は必ずあり、
+移動後の $\sigma$ は $1/N$ 以上となる。$T_1$ は二項以上を持ち
+$N-1$ 次の項がないので、一次式の $N$ 乗の定数倍ではない。
+従って導函数の根のどれかで非零となる。これは根の重複度の和を比べればよい。
+よって移動後の $\sigma$ は $1/N$ に等しく、
+元の式は $\Phi=T(x+g(y))+\lambda_0 y$ となる。
+式\eqref{eq:line-edge-ideal}から $\lambda_0=-1/\gamma,\ L_p=N-1$ である。
+$g$ は $x^i y^{j+1-i}$ の存在から非定数で、元の $\sigma$ は $\deg g$ である。
+
+$\epsilon=1$ の場合、次に述べる例外を除き $\Phi$ の極の上界から
+$T_1$ は一次式の $N$ 乗の定数倍である。その一次式の定数項は非零であり、
+$x^{N-1}$ の係数を見れば $\sigma$ は整数である。
+$b_0\ne0$ なら $\Phi_x(x,b_0)$ は恒等的に零である。
+実際、そうでなければ $y=b_0$ で $x$ 次数が下がるため $x$ だけが極の点が生じる。
+よって $\Phi=\mathrm{const}+(y-b_0)Q$ と書け、$Q$ の $x$ の最高係数は定数である。
+直線 $y=b_0$ 上で $W$ は $N$ 次なので $b_0=\gamma,\ L_p=N$ となり、
+$Q_x$ と $W$ に共通零点はない。実際、積の局所交点数は各因子での和である。
+従って $Q_x=0$ では $B_1=1$、すなわち $\Phi_y=0$ となる。
+ここで $B_1=0$ なら $W=1-y/\gamma$ であり、各成分が $y=\gamma$ と
+交わるので矛盾する。$\Phi$ はこの曲線の各成分で定数で、
+$y=\gamma$ での値を取るから $Q$ は $Q_x$ の全ての根で消える。
+従って $Q=\lambda(x+g(y))^N$ である。
+$b_0=0$ なら $\Phi_x(x,\gamma)$ が $N-1$ 次なので $L_p<N$ である。
+
+
+\smallskip\noindent\textbf{有限の値に逃げる枝。}
+$[x^N]\Phi=\lambda y,\ t_1=\deg_x\Phi(x,0)\ge1$ を残していた。
+$x$ だけが極の点では $y\to0$ であり
+\[
+   0=\Phi_x=N\lambda yx^{N-1}+O(y x^{N-2})+\partial_x\Phi(x,0)
+\]
+から $yx^{N-t_1}$ は非零定数に収束する。従って $W$ は極を持つ。
+そのような枝は少なくとも一つある。$y=0$ で $\Phi_x$ の次数が落ちるからである。
+$y$ が極の点でも $W$ は零にならないので、
+全ての枝での $W$ の極の位数の和は $L_p\le N-1$ 以下である。
+ここでは各成分に重複度を付ける。アフィン部分の零点の位数の和が局所交点数を与えるのは、
+規格化の有限長余核上で $W$ 倍の核と余核の長さが等しいことによる。
+
+$\sigma\ge1$ なら前と同じく $T_1$ は一次式の冪の定数倍である。
+$0<\sigma=r/h<1$ なら、非零の $z$ で $T_1'(z)=0,\ T_1(z)\ne0$ は
+起こらない。実際、この枝では $y$ の極の位数は $h$ の倍数であり、
+$W$ の極は位数 $h+Nr>N-1$ 以上となる。
+$T_1$ は一次式の冪の定数倍でないので、零がこのような臨界点である。
+よって $T_1(0)\ne0,\ h\mid N$ であり、$T_1$ は $z^h$ の多項式である。
+この多項式は非零の臨界点では必ず消え、零では微分が消える可能性がある。
+相異なる根の数を $b$ とすれば、根以外の導函数の零点の総重複度は $b-1$ である。
+従って $T_1'$ の零での位数は少なくとも $h-1$ で、
+$b$ は $h$ の正の倍数である。零へ行く枝だけで
+\[
+               (b-1)(1+Nr/h)+1\le L_p\le N-1
+\]
+を得る。最後の $1$ は $x$ だけが極の枝の寄与である。
+従って $r=1,\ b=h,\ N=hm,\ m\ge h+1$ であり、
+$T_1$ は $(z^h-\delta)^m$ の定数倍となる。
+
+この可能性を式\eqref{eq:potential-mu}で除く。
+$a=1/h-1,\ M=m$ とし、$F$ の定数倍と変数の倍率を無視すれば
+$F$ は $t^h$ の多項式で、$F_i=[t^{hi}]F$ について
+\[
+ F_m=1,\qquad F_{m-i}=R_i=(i+1)\prod_{\nu=0}^{i-1}
+               \frac{m-\nu}{h(m-i)+\nu+1}.
+\]
+これは $\Phi$ の係数を $P^\circ$ に戻す二項係数の比である。
+$n=\deg_z G$ とすると $-1<a<0$ なので
+式\eqref{eq:potential-weights}から $D\ge mn$ である。
+定理\ref{th:line-field-coefficient}の一次式の基底の議論を
+$tz,1$ から始めて使うと、$\mu(G)>hmn$ だから
+\[
+ \deg A\le1,\quad\deg B\le0,\quad
+ \ord A>-2h,\quad \ord(AF-B)>hm
+\]
+となる Laurent 多項式 $A\ne0,B$ がある。
+実際、$\max(b-k)\le0$ のため還元後の基底による展開係数は
+非正冪だけであり、基底の一つは $\mu>hm$ を満たす。
+$\beta=h(m+2)$ よりその $z$ 係数の位数は $-2h$ より大きい。
+
+$A$ の指数を法 $h$ で分ける。$2-h\le s\le0$ なら
+$s,s-h$ の係数は $AF$ の $hm+s,h(m-1)+s$ 次から順に消える。
+$s=1$ では $1,1-h,1-2h$ の三係数を
+$1+h(m-i),\ i=1,2,3$ 次で比較する。
+行列式は符号を除き $R_3-2R_1R_2+R_1^3$ であり、正である。
+次は通分後の分子の全係数による検算である。
+\begin{verbatim}
+from sympy import symbols, prod, together, Poly
+h,m,X,Y = symbols('h m X Y')
+R = lambda i: (i+1)*prod((m-j)/(h*(m-i)+j+1) for j in range(i))
+P = together(R(3)-2*R(1)*R(2)+R(1)**3).as_numer_denom()[0]
+assert min(Poly(P.subs({h:X+2,m:X+Y+3}),X,Y).coeffs()) > 0
+\end{verbatim}
+ここで $X=h-2,\ Y=m-h-1$ は非負で、通分の分母も正である。
+従って $A=0$ となり矛盾する。
+
+
+\smallskip\noindent\textbf{整数の傾き。}
+以上から $\sigma$ は正整数で、面は
+$\lambda y^\epsilon(x+\delta y^\sigma)^N,\ \lambda\delta\ne0$
+に限られる。従って $M=N\sigma+\epsilon-1$ とすると $P^\circ$ の $c$ 次数は $M$、
+$c^M$ が現れる。$c^j d^{-i}$ も残るので $M\ge j$ であり、
+$Ml\le jl-iq$ から $i=0,\ M=j$ である。
+
+$\sigma\ge2,\ N\ge4$ と仮定し、$a=\sigma-1$ と取る。
+$F$ の定数倍と変数の倍率を無視すると、最初の三係数は
+\[
+     f_0=M+1,\qquad f_1=N,\qquad
+     f_2=\frac{N(N-1)}{M-2a}.
+\]
+従って $f_1^2-f_0 f_2\ne0$ である。
+$\deg Q\le2,\ \deg P_1\le1$ で
+$\ord(Q F-P_1)\ge4$ となる非自明な組を取る。
+この非消滅から $Q(0)\ne0$ で、両者は互いに素である。
+実際、定数項が零か共通因子があれば一次分母と定数分子で三次以上の接触となる。
+さらに $\deg Q=2$ である。
+$f_3=N(N-1)(N-2)/((M-3a)(M-3a-1))$ であり、
+$f_2^2\ne f_1f_3$ は
+\[
+ (N-1)(M-3a)(M-3a-1)\ne(N-2)(M-2a)^2
+\]
+から従う。実際、左辺から右辺を引き $N=4+X,\ \sigma=2+Y$ と置くと、
+$\epsilon=0,1$ のいずれでも全ての非零係数が負であり、定数項は順に $-14,-12$ である。
+
+$A=t^{-1}Q,\ B=t^{-1}P_1,\ U=Az-B$ とする。
+$\mu(U)=u$ は $\beta=(M+2)/\sigma>4$ より
+$3\le u\le\beta-1\le(M+a)/\sigma$ を満たす。
+$G=U^k G_1,\ U\nmid G_1$ とし $n=\deg_z G_1$ と置く。
+$\lambda_1=\max(b-k'),\ \lambda_3=\max(ab+Mk')$ を
+各単項式 $t^b z^{k'}$ について測ると、
+$\lambda_1(U)=0,\ \lambda_3(U)=M+a$ であるから
+\[
+ \lambda_1(G_1)\le0,\qquad
+ \mu(G_1)>\lambda_3(G_1)/\sigma .
+\]
+$z^n$ の係数の位数を $b'$ とすると
+$a b'+Mn\le\lambda_3(G_1),\ \mu(G_1)\le b'+\beta n$ だから
+$\mu(G_1)>(M-a\beta)n=(\beta-2)n$ となる。
+一方 $A^n G_1(t,B/A)$ は非零で、次数は $\lambda_1(G_1)\le0$ より
+$n$ 以下である。$z-F$ の冪で展開すれば、その位数の下界は
+$\mu(G_1)+n(u-\beta)>n(u-2)\ge n$ となる。これは矛盾である。
+
+$\epsilon=1,\ \sigma=1$ なら最高部は $\lambda y(x+\delta y)^N$ であり、
+補題\ref{lem:line-edge-linear-centre}に反する。
+よって $\epsilon=1$ なら $\sigma\ge2,\ N=3$ である。
+$L_p\ge3$ だから $b_0\ne0,\ L_p=3$ となる。
+
+最後に $\epsilon=1,\ b_0\ne0$ の場合に $v=2$ は起こらない。
+このとき $u$ は $x$ の可逆な一次式である。
+$R(x)=1+\gamma\Phi_y(x,\gamma)$ と置けば、式\eqref{eq:line-edge-ideal}から
+$R$ は $p(u(x))$ の定数倍である。
+$\Phi_x(x,\gamma)=0$ だから $(W,\Phi_x)$ を $(R(x),y-\gamma)$ で表したときの
+余法束の行列式は定数倍を除いて $R'(x)$ である。
+実際、$\Phi_x/(y-\gamma)|_{y=\gamma}=\Phi_{xy}(x,\gamma)=R'(x)/\gamma$ である。
+$u-u(x)$ を加えた後の $(R(x),y-\gamma)$ の表示から
+$(x-x(u),y-\gamma,p(u))$ への変換は定数の行列式を持つ。
+よって定理\ref{th:line-edge-determinant}に反する。
+\end{proof}

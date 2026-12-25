@@ -1,0 +1,168 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{指数一の単元のノルムと合成多項式}
+\label{subsec:line-edge-winding}
+
+\begin{proposition}\label{prop:line-edge-winding}
+定理\ref{th:line-edge-length}で $t=Z+1$ とする。
+$Y=d=0$ から ${\Gm}_t$ への射は次数 $L_p$ の有限自由射で、その上で
+\[
+                  \operatorname{Nm}(c)=\gamma^{L_p}t^{\pm1}
+\]
+となる。従って $Y=d=0,\ Z^2=0$ の上で $c=\gamma+Z C_0(X)$ と書けば、
+$S=\C[X]/(p(X))$ での乗法のトレースは $\operatorname{Tr}_S(C_0)=\pm\gamma$
+となる。
+\end{proposition}
+\begin{proof}
+$Y=0$ 上では $Z=-1$ は現れない。
+$D=fd$ の表示に定理\ref{th:line-edge-one}の証明を使うと
+$D(X,0,Z)$ は $X$ について次数 $L_p$、最高係数 $\delta p_{L_p}$ の多項式である。
+実際、$Y^{-L_p}$ の項では $Q_f^{L_p}$ が全ての $Z$ 次数を使い切り、
+残りは $Y$ の負冪を $Q_f$ の整除性で除くと $X$ 次数 $L_p-1$ 以下となる。
+$Y=0$ での環は
+\[
+       \C[X,t^{\pm1},d]/(D(X,0,t-1)-t(t-1)d)
+\]
+である。$t\ne1$ では明らかで、$t=1$ の近くでは
+$d=ge+B_1$ の $e$ の係数が単元なのでこの表示でよい。
+これで有限自由性を得る。$d=0$ 上で $c$ は単元であり、ノルムは
+$t=1$ の値から $\gamma^{L_p}t^e$ と書ける。
+
+指数は定理\ref{th:line-norm}と同じく二つの円板で測れる。
+$f$ を零の周りの十分小さい正向きの円上で動かし、
+$\lambda^2=f+1/4$ として $\lambda\to1/2$ の枝を使う。
+\[
+ Z=\lambda v-1/2,\quad
+ Y=\epsilon\sqrt{1-v^2}\exp(\sqrt{-1}\theta),\quad
+ X=-\lambda^2\epsilon^{-1}\sqrt{1-v^2}\exp(-\sqrt{-1}\theta),
+ \qquad -1\le v\le 1 .
+\]
+$\rho=(Y,Z+1)$ の三球面への動径射影の次数の絶対値は一である。
+実際、第一成分が零の二つの円で第二成分はそれぞれ $1/2\pm\lambda$、
+巻き数は零と一で、第一成分が局所的な実二次元の座標になっている。
+従って $\rho$ の代わりに第二行 $(d,c)$ を用いても次数の絶対値は一である。
+$\epsilon$ を小さくすれば $d$ の $X$ の最高係数が一定の非零倍の
+$f^{-1}$ であることから、$|X|$ が十分大きい範囲では $d\ne0$ である。
+両端の有界な $X$ の円板では $Y\to0$ としても境界の $d$ は零にならない。
+各円板族の寄与は、向きを除けば対応する $t=1/2\pm\lambda$ での
+$\operatorname{Nm}(c)$ の巻き数である。
+重根を含む場合の変形も定理\ref{th:line-norm}の証明の通りである。
+従って $|e|=1$ である。
+$Z^2=0$ でノルムを一次展開してトレースの主張を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:line-edge-composition}
+定理\ref{th:line-edge-potential}の第一の場合のうち $v=q-1$ では
+$r=L_p=j$ とし、以下の二つの多項式 $x_0,U_0$ に対して
+\[
+   \operatorname{Tr}_S\left(\frac{U_0(x_0(u))-u}{p(u)}\right)
+                        =\pm\frac{\delta}{a\rho\gamma}
+\]
+が成り立つ。ここでは $U_0$ は剰余を取る前の多項式を使う。
+さらに $\deg_c P=j$ なら、$v=2$ は起こらず、
+$v=q-1$ でも両多項式の次数は $2$ 以上 $r-2$ 以下、特に $r\ge4$ となる。
+\end{corollary}
+\begin{proof}
+まず $v=2,\ \deg_c P=r=j=L_p$ とする。
+$P^\circ$ の $c^m$ の係数は $1\le m\le r$ に対し
+$\sum_{e=0}^{m+1}\beta_m a^{m+1-e}d^{-e}$ と書ける。
+従って $(d-1/a)P$ で $c^m d^{-e},\ m,e\ge1$ が残るなら
+$e\ge m+1$ で、その直線次数は $2m-q$ 以下、従って非正である。
+これは系\ref{cor:line-field-rank}の単射性に反する。
+
+以下 $v=q-1,\ r=j=L_p$ とし、$\deg_c P=r$ はまだ仮定しない。
+$e>m+1$ も含めた $P$ の係数を $b_{me}$ とし
+\[
+       F_2(x,y)=T'(x+a y)/a+R(x),\qquad
+       R(x)=\sum_m b_{m,m+2}x^m-T'(x)/a
+\]
+と書ける。実際、$\partial_y F_2=\partial_x F_1$ であり、
+$F_2(x,0)=\sum_m b_{m,m+2}x^m$ である。
+特に $\deg_c P=r$ のときは、定理\ref{th:line-field-denominator}の
+第二の場合は $v=q-1$ から起こらず、第一の場合で
+$b_{r1},b_{r2}$ は非零かつ比は $1/a$ なので、
+$(r+1)q<rl$ より $b_{r,r+2}=b_{r,r+1}/a$ である。ゆえに $\deg R<r$。
+
+$X|_{s=0}=w/\rho+\beta,\ (Y/s)|_{s=0}=\epsilon h+Q(w)$ とする。
+$\nu(Y/s)=q$ より $\deg Q\le r$ である。
+実際には $\deg Q\le r-1$ である。次数 $q$ の項に $w^r$ があれば、
+被覆で $x_{\mathrm{cov}}=0$ としたとき、$Y_*=0$ かつ
+$h_*=0$ であることに反する。
+ここで $s$ の正冪を含む項のうち $w$ だけを伴うものからは
+$\zeta^r$ の項が出ないことを用いた。
+切断上で $y=\gamma$ であり、
+\[
+ x_0(u)=-Q(\rho(u-\beta))/\epsilon,\qquad U_0(x)=\beta-R(x)/\rho
+\]
+は $S=\C[u]/(p)$ と $\C[x]/(T'(x+a\gamma))$ の間の互いに逆の表示を与える。
+
+ここで $\deg_c P=r$ の場合の次数上界を示す。
+定理\ref{th:line-edge-determinant}で $u-U$ の $U$ を $U_0$ と取り、
+$V_0-aV_1=1/y-1/\gamma$ を使うと、
+$T'(x+a\gamma)$ と $p(u)$ の表示の間の余法束の行列式も非零定数である。
+実際、両列に含まれる $y-\gamma$ を消す際に現れる因子は $-1/\gamma^2$ である。
+二変数 $(x,u)$ の二つの列
+\[
+       (T'(x+a\gamma),u-U_0(x)),\qquad (x-x_0(u),p(u))
+\]
+の差商の行列式を二点 $(x,u),(x',u')$ で計算すると
+\[
+  \frac{T'(x+a\gamma)-T'(x'+a\gamma)}{x-x'}
+         = \mathrm{const}\cdot\frac{p(u)-p(u')}{u-u'}
+\]
+が $S\otimes_\C S$ で従う。
+実際、列同士の変換を差分に適用すれば第二点での列は消える。
+二変数の差商の選択を変えた一行の差は
+$(u-u',-(x-x'))$ の倍であり、他の行との行列式はその行の差分の倍だから零になる。
+この等式の第二因子に $u^{r-1}$ の係数を取る汎函数を施すと、
+右辺は定数、左辺は $x$ について次数 $r-2$ 以下で $x^{r-2}$ の係数は
+$T'$ の最高係数と $x_0(u)$ の $r-1$ 次係数の積である。
+ゆえに $\deg x_0\le r-2$ であり、逆にして $\deg U_0\le r-2$ も得る。
+
+再び $\deg_c P$ の制限を外し、$Y=0,\ Z^2=0$ 上で計算する。$D(X,0,Z)=\delta p(X)+ZB_2(X)$
+と書くと、$p(X)=Z(d-B_2(X))/\delta$ である。
+$h,w$ は $Y/s=0,\ s=0$ の近くでは $X,s$ の形式函数であり、
+$Z(Z+1)=sD(X,0,Z)$ である。従って
+\[
+ h=x_0(X)+s\gamma+p(X)sH(s,X),\qquad
+ w=-\sum_{i\ge2}F_i(x_0(X),\gamma)s^{i-2}+p(X)J(s,X)
+\]
+となる。実際、$p=0$ に制限すると普遍切断の式になり、
+$h$ の定数項は $x_0(X)$ である。
+\[
+ E_0(X)=T'(x_0(X)+a\gamma)/p(X),\qquad
+ A_0(X)=(U_0(x_0(X))-X)/p(X)
+\]
+とすれば $J(0,X)=E_0(X)/a-\rho A_0(X)$ である。
+上の表示と有限側の $d$ に関する多項式表示を比較すれば
+\[
+ c=d(x_0(X)+Z C_1(X))+\gamma+Z C_0(X).
+\]
+実際、$c-dx_0(X)-\gamma$ は $Z$ で割れ、その商を $Z=0$ で見ると
+$S[d]$ の元であり、無限遠で高々一次の極しかない。
+同じく $w$ の $p(X)J$ が寄与する $d^1$ の係数は
+$ZJ(0,X)/\delta$ である。ここでは $Z^2=0$ の環が
+$\C[Z]/(Z^2)$ 上平坦であることを使った。
+実際、$D(X,0,Z)-t(t-1)d$ は $X$ に関して最高係数が非零定数である。
+従って $Z$ の倍の項同士を比較する際は $S[d,d^{-1}]$ で計算すればよい。
+
+$b=P(c,d^{-1})+d^{-2}w$ の $d^{-1}$ の係数が零であることと
+$d=0$ での $b+1/c=0$ を用いる。
+具体的には、$C=x_0(X)d+\gamma$ と置き、
+$P(C,d^{-1})$ の $d^{-i}$ の項を $i\ge2$ について
+$w$ の最初の和と相殺する。
+$F_1(x_0(X),\gamma)=p(X)E_0(X)$ からの寄与は
+$Z(1-d^{-1}B_2)E_0/\delta$ であり、$V_0(x_0(X),\gamma)$ からの寄与は
+$a Z(d-B_2)E_0/\delta$ である。
+$Z(C_1d+C_0)$ による $c$ の変化も加え、
+$T''=T''(x_0(X)+a\gamma)$ と略記すると、
+\[
+ \begin{aligned}
+     0&=T''(C_1+a C_0)-B_2E_0/\delta+J(0,X)/\delta,\\
+     0&=aT''(C_1+a C_0)-C_0/\gamma^2-aB_2 E_0/\delta+E_0/\delta .
+ \end{aligned}
+\]
+第一式を $a$ 倍して第二式から引くと $C_0=a\rho\gamma^2 A_0/\delta$
+となる。よって命題\ref{prop:line-edge-winding}からトレースの等式を得る。
+$\deg_c P=r$ として、もし $U_0,x_0$ の一方が一次なら、どちらも次数 $r$ 未満なので
+多項式として $U_0(x_0(u))=u$ となり、トレースの非消滅に反する。
+\end{proof}
