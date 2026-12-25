@@ -1,0 +1,184 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{最後の負冪より高い \texorpdfstring{$c$}{c} 次数が現れる位置}
+\label{subsec:line-upower-step}
+
+命題\ref{prop:line-upower}の仮定と記号に戻る。
+最後の負冪 $d^{-J}$ の係数の $c$ 次数を $r$ とした。
+これを超える係数が現れる最後の位置で補正を止め、
+残った項の直線次数と、補正を止めた変数で展開したときの極を比較する。
+
+\begin{theorem}\label{th:line-upower-step}
+この小節では
+\[
+ m=\max\{e\mid p_{ie}\ne0\ \text{となる}\ i>r\ \text{がある}\}
+\]
+とし、空集合では $m=-\infty$ とする。$m>\max(0,t)$ なら $1\le m<J$ であり、
+\[
+ r_m=\max\{i\mid p_{im}\ne0\},\qquad
+ w_m=\max_{p_{ie}\ne0,\ e>m}(V_i/q-e+m)
+\]
+とすると
+\begin{equation}\label{eq:line-upower-step}
+ w_m-m+t\ \ge\
+ (m-t)\min\left\{
+ \frac{r_m x-m}{m},\
+ \frac{r_m x+w_m/r_m-m-1}{m+1}
+ \right\}.
+\end{equation}
+特に $g_m=(r+1)x-m-1$ と置くと、次の少なくとも一方が成り立つ。
+\begin{equation}\label{eq:line-upower-step-either}
+ m<t(g_m+1),\qquad
+ (m-t)\frac{rx-1}{r+1}<(1+t)g_m .
+\end{equation}
+$r\ge6$ なら $m$ の大小にかかわらず
+\begin{equation}\label{eq:line-upower-step-tail}
+ m<(r+1)x\max\left\{\frac34,\frac{x}{1+x}\right\}.
+\end{equation}
+従って右辺以上の全ての $e$ で、$d^{-e}$ の係数の $c$ 次数は $r$ 以下である。
+さらに $r\ge6$ で $m=J-1$ なら、必ず
+\[
+              x\ge1,\qquad J\ge rx,\qquad r<x+1+1/x
+\]
+である。従って両模型で $r\ge\max\{6,x+2\}$ なら
+$d^{-(J-1)}$ の係数も $c$ 次数は $r$ 以下である。
+\end{theorem}
+
+\begin{proof}
+\smallskip\noindent\textbf{途中で止めた展開の重み。}
+$m>\max(0,t)$ とする。$1+t=S/q>0$ であり、
+$m<J,\ r_m\ge r+1$ である。次の正則函数を取る。
+\[
+ A=\sum_{e\le m}p_{ie}C_i d^{m-e},\qquad
+ Q=d^m b-A=d^m B+\sum_{e>m}p_{ie}C_i d^{m-e}.
+\]
+和は $i$ についても取る。$A_0=A(c,0)$ の $c$ 次数は $r_m$ である。
+切り詰め条件と $V_i$ の上界より
+\begin{equation}\label{eq:line-upower-step-w}
+ 0<m-t<w_m\le w^+:=(r+1)x-D/q-1<(r+1)x .
+\end{equation}
+実際、残った項は全て $i\le r,\ e\ge m+1$ であり、
+最後は $D\ge2-q$ による。標準単項式の独立性から $\nu(Q)=qw_m$ である。
+
+非定数 $H\in\C[f,Y]$ を取り、
+\[
+ H=\sum_{k=0}^N B_k(c,d)Q^k,\qquad
+ B_k\in\C[c,d^{\pm1}],\quad B_N\ne0,\qquad
+ W=\max_k\big(\nu(B_k)/q+kw_m\big)
+\]
+と書く。$N=\deg_\xi H>0$ は定理\ref{th:line-field-chain}の証明による。
+$H$ を $B$ で展開すると、$B_*$ の超越性から $B^j$ の係数の
+直線次数は $qtj$ 以下である。$B=d^{-m}(Q-(Q-d^m B))$ を代入し、
+括弧内の $Q-d^mB$ の直線次数が $qw_m$ であることを使うと
+\[
+      W\le (w_m-m+t)N,\qquad \nu(B_N)/q\le -(m-t)N .
+\]
+二つ目は $B^N$ の係数を $d^{mN}$ で割ることによる。
+全ての $d^s B_k$ が多項式となる最小の非負整数を $s$ とすると、
+$\nu(d^s B_N)\ge0$ より
+\[
+                       s\ge (m-t)N>0 .
+\]
+
+\smallskip\noindent\textbf{極からの下界。}
+$d^s H$ を $c,d,Q$ の多項式として $d=0$ に制限し、
+その非零の制限を $G=(Q+A_0)^p F$ と書く。ただし $F(c,-A_0)\ne0$ とする。
+命題\ref{prop:line-upower}の極の計算は $Q=d^m b-A$ にそのまま適用でき、
+\[
+ a=\max(0,s-mp),\qquad a\le p,\qquad c^a\mid F(c,-A_0)
+\]
+を得る。ここで $a$ は整数の添字である。
+$c,Q$ に重み $x,w_m$ を付けた最大重みを $\lambda$ とする。
+$d^s B_k$ の $c$ 次数が $i$ なら、そのモニックな標準単項式の係数は
+$d$ の多項式なので $\nu(d^s B_k)\ge V_i\ge qix$ である。
+従って $\lambda(G)\le W+s$ となる。
+一方、$F$ には $i+r_m k\ge a$ なる項 $c^i Q^k$ があり、
+式\eqref{eq:line-upower-step-w}から
+\[
+ W+s\ge \lambda(G)\ge p r_m x+(w_m/r_m)a .
+\]
+$s\le mp$ なら $(W+s)/s\ge r_m x/m$ である。
+$s=mp+a$ なら右辺を $s$ で割った値の下限は
+$a/p=0,1$ の二値の小さい方である。
+いずれも式\eqref{eq:line-upower-step}の最小値は正である。
+実際、$r_m x\ge(r+1)x>J\ge m+1$ による。
+従って $s$ の下界と $W$ の上界から同式を得る。
+
+\smallskip\noindent\textbf{数値条件。}
+式\eqref{eq:line-upower-step}の右辺で $r_m$ を $r+1$ に下げてよい。
+実際、$v x+w_m/v$ は式\eqref{eq:line-upower-step-w}により
+$v\ge r+1$ で増加する。続いて両辺の $w_m$ を $w^+$ に替えてもよい。
+右辺の二式の $w_m$ に関する傾きは零と
+$(m-t)/((m+1)(r+1))<1$ だからである。
+このとき左辺は $g_m-1/q$ であり、$w^+>rx-1$ である。
+従って
+\[
+ g_m>(m-t)\min\left\{
+           \frac{g_m+1}{m},\
+           \frac{g_m+(rx-1)/(r+1)}{m+1}
+           \right\}.
+\]
+整理すれば式\eqref{eq:line-upower-step-either}を得る。
+
+\smallskip\noindent\textbf{全ての係数に対する上界。}
+$r\ge6$ とする。命題\ref{prop:line-upower}の証明の評価
+$x\ge l/q-(l-D)/(uq)$ と $l/q\ge1+1/u$ から
+\[
+ t<u(x-1)+1/u,\qquad
+ x<1\ \Longrightarrow\ x-1\le t<2x-3/2 .
+\]
+従って $x>1/2$ である。$x\ge1$ では $t<x$ を用いれば、
+いずれの場合も
+\[
+ 3\frac{rx-1}{r+1}\ge 3\frac{6x-1}{7}>1+t
+\]
+となる。$m\le\max(0,t)$ なら式\eqref{eq:line-upower-step-tail}は明らかである。
+それ以外では $X_0=(r+1)x$ と置く。
+式\eqref{eq:line-upower-step-either}の第一の不等式なら
+$m<tX_0/(1+t)<xX_0/(1+x)$ である。
+第二の不等式なら $m<t+3g_m$、すなわち $4m<3X_0+t-3$ である。
+$x\le3$ なら $m<3X_0/4$、$x>3$ なら $X_0>1+x$ より
+$3X_0+x-3<4xX_0/(1+x)$ である。これで式\eqref{eq:line-upower-step-tail}を得る。
+
+\smallskip\noindent\textbf{一つ前の係数。}
+$m=J-1$ として $g'=g_m=(r+1)x-J$ と書く。
+命題\ref{prop:line-upower}から $rx-J<1$ なので
+$m>rx-2>x>t$ であり、$m\ge1$ である。
+
+$x\ge1,\ J\ge rx$ の場合は $g'\le x$ である。
+式\eqref{eq:line-upower-step-either}の第二の不等式なら
+$m-t>(r-1)x-1$ を使い、両辺を $x^2$ で割って
+$(r-2)(r-1)<2(r+1)$ を得るので不可能である。
+第一の不等式から $rx-1<x(x+1)$ となり、所要の上界を得る。
+
+$x\ge1,\ J<rx$ の場合は命題\ref{prop:line-upower}より
+$r(x-1)\le t<x$ なので $x<r/(r-1)$ である。
+系\ref{cor:line-upower-gap}の証明において
+$\delta<1,\ J-t<rx$ の場合に当たり、
+$(r-1)(rx-J)\le t+r(1-x)$ から $g'<r/(r-1)$ を得る。
+また $J>rx-1$ より $m\ge r-1$ である。
+式\eqref{eq:line-upower-step-either}はそれぞれ
+\[
+ r-1<\frac{r(2r-1)}{(r-1)^2},\qquad
+ \frac{(r-1)^2-r}{r+1}<\frac{r(2r-1)}{(r-1)^2}
+\]
+を要求する。右辺は減少し、左辺は増加するから $r=6$ での比較で
+両方とも排除される。
+
+最後に $1/2<x<1$ とする。系\ref{cor:line-upower-gap}の証明より、
+$J-t\ge rx$ なら $g'\le x-t\le1$、
+それ以外では $(r-1)(rx-J)\le t+r(1-x)$ である。従って
+$z=x-1/2$ と置けば
+\[
+ g'\le1+\frac{z}{r-1},\qquad
+ m-t>\frac{r-2}{2}+\left(r-1-\frac1{r-1}\right)z .
+\]
+第一の不等式 $m<t(g'+1)$ は $m>rx-2>1$ が整数で、
+$t<1/2,\ g'<11/10$ なので不可能である。
+第二の不等式の左辺は $r\ge6$ より
+\[
+ \left(2+\frac{24}5z\right)\frac{2+6z}{7}
+ \ >\ \left(\frac12+2z\right)\left(1+\frac z5\right)
+\]
+より大きく、右端は同不等式の右辺の上界である。
+これで全ての場合の比較を終えた。
+\end{proof}

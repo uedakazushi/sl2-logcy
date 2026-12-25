@@ -1,0 +1,162 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{軸上の微分と根の二群の重複度}
+\label{subsec:line-power-moment}
+
+\begin{lemma}\label{lem:line-axis-moment}
+係数が $\C((v))$ に属する次数 $s\ge2$ の多項式 $P(a)$ の
+相異なる $s$ 個の Puiseux 根を $a_i$ とする。
+ある共通の非零級数 $B$ について $B/P'(a_i)$ が全て位数零で、
+その剰余が二値を取り、それぞれの個数 $e_1,e_2$ が互いに素であるとする。
+さらに各群が $v$ の周りの解析接続（形式的には分数冪の巡回置換）で
+一つの軌道となるなら、
+$\min(e_1,e_2)=1$ である。
+\end{lemma}
+\begin{proof}
+根の差のうち位数最小のものを $\rho$ として
+$u_i=(a_i-a_1)/\rho$ と置く。全て正則で剰余は少なくとも二種類ある。
+Lagrange 補間で $a^{s-1}$ の係数を取れば
+\[
+             \sum_i\frac{B u_i^j}{P'(a_i)}=0
+                     \qquad (0\le j\le s-2)
+\]
+となる。剰余を取り、二値を $b_1,b_2$ とすれば
+$e_1 b_1+e_2 b_2=0$ である。$u_i$ の剰余が $s-1$ 種類以下なら
+Vandermonde 行列により各剰余ごとに重みの和も零になる。
+しかし互いに素という仮定により空でない真部分集合ではこの和は零にならない。
+従って $u_i$ の剰余は全て異なる。
+
+根の平均を各根から引き、$\rho$ と同じ位数の $v$ の単項式で割り直しても、
+剰余は相異なる。共通分母の分数冪に原始根を掛けると、
+この新しい剰余の置換は一つの定数倍で与えられる。
+従って非零の剰余は全て同じ軌道長を持つ。
+二つの軌道長は互いに素なので、どちらかは一である。
+\end{proof}
+
+\begin{theorem}\label{th:line-axis-moment}
+定理\ref{th:line-power-two}で $h=1$ なら $\deg K\ge2$ である。
+\end{theorem}
+\begin{proof}
+定理\ref{th:line-axis-linear}より $n_s\ne0$ で共通根はない。
+$\deg K=1$ とすると $K\sim Z$ である。
+$k=L-1\ge2$ だから系\ref{cor:line-short-top}より $\deg\beta=1$ で、
+$J'(0)\ne0$ である。$J(t)(J(t)+1)-t^k$ の次数は一である。
+実際、$Z-J(t)=t^k-Z(Z+1)=0$ の長さを両方向から数えればよい。
+従って $2\deg J=k$ であり、$\deg J\ge2$ なら
+$(2J+1)^2-4t^k$ を二因子に分けると、片方の次数は $k/2\ge2$、
+他方も定数項が一であり矛盾する。よって
+\[
+                  k=2,\qquad L=3,\qquad J(t)=\pm t .
+\]
+定理\ref{th:line-short-count}で $r=2$、従って $n_s=2j$ と書ける。
+定理\ref{th:line-axis-norm}により軸 $Y=0$ は有理グラフで
+\[
+                  x=C Z^j(Z+1)^{1-2j},\qquad j\in\Z\setminus\{0\}.
+\]
+$j=1$ は $\deg_a Y=1$ となるため除かれる。
+
+\smallskip\noindent\textbf{二群の重み。}
+軸上では
+\begin{equation}\label{eq:line-axis-residue-K}
+              Y_a\sim K(Z)\frac{x'(Z)}{x(Z)}
+                      \sim j+(1-2j)\frac Z{Z+1}.
+\end{equation}
+実際、一般点では $f\ne0$ であり、三形式
+$\mathrm dX\wedge\mathrm dY\wedge\mathrm dZ/f$ を $d=D/f^2$、
+次に $Y$ で割って制限すると、$f\,\mathrm dZ/D_X$ となる。
+$D_X=\lambda_0 f K(Z)$ であり、円筒では
+$\mathrm d\log x/Y_a$ となるので式を得る。
+$x\to0$（$j>1$）または $x\to\infty$（$j<0$）での $Y=0$ の根は
+$Z=0,\infty$ の二群に分かれる。各群は一つの巡回軌道で、
+長さは $|j|,|j-1|$、微分の極限は共通の非零定数倍を除き
+$j,1-j$ である。補題\ref{lem:line-axis-moment}を $P=Y$ に適用して
+$j=2,-1$ を得る。
+
+\smallskip\noindent\textbf{三次式の生成元。}
+軸の上で、$j=-1$ なら $T=Z,\ v=x/C$、
+$j=2$ なら $T=1/Z,\ v=C/x$ とすると、いずれでも
+\[
+      v=(T+1)^3/T,\qquad Y_a\sim(2T-1)/(T+1).
+\]
+後者は式\eqref{eq:line-axis-residue-K}による。
+$P_v(T)=(T+1)^3-vT$ とすると根の上で
+$P_v'(T)=v(2T-1)/(T+1)$ である。
+三つの根 $T_i$ に対応する $a$ の値を $a_i$ とする。
+$\sum a_i/Y_a(a_i)=0$ なので、$a_i$ を $T_i$ の二次以下の式で補間すると
+二次係数は零である。従って軸上で
+\[
+                        a=C_2(v)+D_2(v)T
+\]
+である。$C_2,D_2$ は Laurent 多項式で $D_2$ は単元である。
+実際、軸は $Z=0,-1$ 以外の有限点全体のグラフであり、環は
+$\C[v^{\pm1},T]/(P_v)$ と同型である。$1,T,T^2$ は自由基底で、
+$a$ もこの環を生成するから、どの非零の $v$ でも $D_2$ は消えない。
+円筒全体で $T=(a-C_2)/D_2$ を座標に使う。
+$Y$ は軸を被約に定めるので $P_v$ の単元倍である。
+微分の式から、ある $c_0\in\C^*$ に対し
+\begin{equation}\label{eq:line-axis-cubic-Y}
+           Y=c_0D_2(v)\big(T-(T+1)^3/v\big)
+\end{equation}
+となる。
+
+$D_2\sim v^b$ とする。長い枝では $v$ は $z^3$ の定数倍で、
+三つの $T_i$ の差の $z$ 位数は一である。
+従って三つの $a_i$ の差の位数は $3b+1$ である。
+一方、補題\ref{lem:line-long-chart}で $q=3$ であり、
+$W=zy$ が有限な三根の中心は指数 $q-1$ 未満で相異なる
+（定理\ref{th:line-long-face}）。従って $3b+1\le1$ である。
+短い枝では $z=\tau^6,\ y=\tau^{-2}w$ とすると
+$a=Q(z)+\tau^4 w$、$v$ は $\tau^{-M}$ の定数倍で
+$M=12$ または $24$ である。式\eqref{eq:line-axis-cubic-Y}の
+$w^3$ の係数の $\tau$ 位数は $12+M(1+2b)$ である。
+式\eqref{eq:line-axis-leading}よりこれは四以上だから $b\ge0$ である。
+これで $D_2$ は定数と分かった。
+
+\smallskip\noindent\textbf{三つの極。}
+$U=Y/(c_0D_2)$ と書く。$f$ は $v^{\pm1},T$ の多項式で、
+$v=(T+1)^3/(T-U)$ を代入すれば一般の $U$ 上の $T$ の有理函数となる。
+$T=-1,U,\infty$ での極の位数を $A_-,A_U,A_\infty$ とする。
+これら三点は一般の $U$ の曲線でちょうど円筒から除かれる点であり、
+$(f,Y)$ の $Y\ne0$ での有限性と次数から
+\[
+         A_-,A_U,A_\infty>0,\qquad A_-+A_U+A_\infty=6 .
+\]
+ここで $A_-\ge3$ である。実際、円筒の $T=-1$ 上では $U=-1$ なので
+$v\to0$ で $f$ に極がある。$f=\sum F_i(T)v^i$ に
+$i<0,\ F_i(-1)\ne0$ の項があり、一般の $U$ での $T+1$ の最低次で
+異なる $i$ から生じる $(-1-U)^{-i}$ は一次独立であるからである。
+
+代入後の $f$ は
+\[
+            \frac{N(T,U)}{(T+1)^{A_-}(T-U)^{A_U}},
+                 \qquad N\in\C[T,U],\quad \deg_T N=6
+\]
+となる。分母の二因子がモニックなので余分な $U$ の分母はない。
+$j=-1$ なら $f(T,0)=T(T+1)$ より $A_\infty\ge2$。
+さらに $A_U=\max\{i:F_i\ne0\}$ であり、$A_U\ge2$ である。
+実際、短い枝の $v\sim\tau^{-12}$ で
+$T=T_0(\tau)+c_1\tau^4 w$、$c_1\ne0$ である。
+$T_0$ は $z=\tau^6$ の Laurent 級数であり、極を持てば
+式\eqref{eq:line-axis-cubic-Y}での $U$ の有界性から極は六位である。
+$Q$ の安定化群の位数は二なので、$j=-1$ なら $Q$ は $z^2$ の Laurent 多項式である。
+$C_2(v)$ も同様だから六位の極はない。よって $T_0$ は有界である。
+$A_U\le1$ なら $f$ の $w^6$ の係数は少なくとも $24-12>0$ 位となり、
+$f|_{\tau=0}=c_7 w^6$ に反する。
+
+$j=2$ では $f(T,0)=(1+T)/T^2$ より $A_U\ge2$。
+従って $A_\infty=1$ でなければならない。
+このとき $v\sim\tau^{-24}$ である。$T_0$ が有界なら
+$Q$ は $C_2(v)$ と定数を除いて負冪を持たず、$q=1$ なので
+安定化群の位数が四となり矛盾する。従って $T$ は発散し、
+$U$ の有界性から $\tau$ 極位数は十二、先頭係数は $w$ によらない。
+一方 $U$ の先頭は $\tau^4$ と $w$ の非零定数倍の積である
+（式\eqref{eq:line-axis-leading}の $A$ は原点で消える一次式）。
+$T=\infty$ での割り算から
+\[
+                   f=b_1(U)T+b_0(U)+O(1/T),
+                   \qquad b_1,b_0\in\C[U]
+\]
+であり、余りは $U=0$ の近くでも一様である。
+一般の $w$ で $f$ が有界だから $U^3\mid b_1$ である。
+すると $f|_{\tau=0}$ は $1,w^3$ の線形結合となり $c_7 w^6$ に反する。
+これで最後の二通りも排除された。
+\end{proof}

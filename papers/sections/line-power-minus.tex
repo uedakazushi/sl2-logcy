@@ -1,0 +1,239 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{長い枝の二つの中心と無限遠での極}
+\label{subsec:line-power-minus}
+
+\begin{theorem}\label{th:line-power-minus}
+定理\ref{th:line-power-two}で $h=1$ なら
+命題\ref{prop:line-unequal-trace}の $n_s$ は $-1$ にならない。
+\end{theorem}
+\begin{proof}
+$n_s=-1,\ n_l=2$ と仮定する。
+定理\ref{th:line-unequal-vertical}から $(p,\beta)=1$、
+$k=L-1\ge2$ であり、短い枝の $m$ は一なので
+定理\ref{th:line-short-count}の $r$ は一、$\beta$ は定数である。
+従って系\ref{cor:line-short-top}で $J(t)=J_0(t^k)$ と書ける。
+\[
+          R(Z)=Z-J_0(Z(Z+1)),\qquad D_1=\deg R,\qquad
+          t_1=LD_1-1
+\]
+と置く。$D_1$ は一または正の偶数であり、$R(0)=0,\ R(-1)=-1$ である。
+以下、$Y=0$ の曲線を $B_1$、$f=0$ の曲線を $B_2$ とし、
+$Y$ と $f$ の $a$ に関する最高係数をそれぞれ $Y_{\mathrm{top}}, f_{\mathrm{top}}$ と書く。
+
+\smallskip\noindent\textbf{二つの曲線と短い枝。}
+定理\ref{th:line-axis-norm}より $B_1$ は $Z$ の有理グラフであり、
+\begin{equation}\label{eq:line-minus-graph}
+               x=C_1\frac{Z(Z+1)^2}{R(Z)^L},\qquad C_1\ne0 .
+\end{equation}
+$x$ の極は $R$ の根にあり、$Z=0$ で分子の一位を差し引く。
+$t_1\ge2$ より無限遠には極がない。従って $\deg_a Y=t_1$ である。
+
+$B_2$ では命題\ref{prop:line-unequal-trace}より
+\[
+          p(u)x^2-P_0(u)x+C_0p(u)^2=0,\qquad
+          N=\deg_a f=\max(2L,\deg P_0).
+\]
+実際、$p\ne0$ 上の二重被覆で一般に $x$ の二つの値は異なり、
+一般の $x$ の上の長さはこの式の $u$ 次数である。
+$x$ が定数となる成分もない。あれば円筒上の直線 $x=\mathrm{const}$ の全体で
+$Y=p(u)$ が非定数となり零点を持つことになる。
+$u=\infty$ では $P_0/p$ が次数 $N-L$ の極を持つので、
+二つの根は $P_0/p$ と $C_0p^2/P_0$ をそれぞれ先頭とし、
+一方は $x=\infty$ に向かい、他方は $N>2L$ なら $x=0$、
+$N=2L$ なら有限非零値に向かう。両点で $1/u$ が局所径数である。
+
+$x=\infty$ での位数を測る。短い枝で $z=1/x,\ a=Q(z)+zy$ とし、
+$z=\tau^L,\ y=\tau^{-k}w$ とすると、式\eqref{eq:line-axis-leading}で
+$[\tau^k]Y$ の $w$ 次数は $LD_1-1=t_1$ である。
+$a=Q(z)+\tau w$ だから $\ord_{x=\infty}Y_{\mathrm{top}}=(k-t_1)/L=1-D_1$ である。
+一方、$B_2$ で $x=\infty$ 上の $Y=p(u)$ の位数の和は零である。
+実際、$p$ の各根の短い枝の和が $L$、$u=\infty$ の一方の点が $-L$ を与える。
+$B_1$ で $x=\infty$ 上の $f=Z(Z+1)$ の位数の和は
+式\eqref{eq:line-minus-graph}より一である。
+従って $Y,f$ の $a$ についての終結式を両順序で計算すると
+\begin{equation}\label{eq:line-minus-resultant}
+               t_1\ord_{x=\infty} f_{\mathrm{top}}=1+(1-D_1)N .
+\end{equation}
+実際、$f_{\mathrm{top}}^{t_1}$ と $f=0$ の根での $Y$ の積を掛けたものが、
+符号を除き $Y_{\mathrm{top}}^N$ と $Y=0$ の根での $f$ の積を掛けたものに等しい。
+$D_1=1$ なら $t_1\mid1$ となり不可能である。
+
+\smallskip\noindent\textbf{長い枝と奇数本の共役。}
+以後 $D_1\ge2$ は偶数で、
+\[
+                         E=t_1-2=LD_1-3
+\]
+は正の奇数である。式\eqref{eq:line-minus-graph}の $x$ は
+$Z=-1$ で二位、$Z=\infty$ で $E$ 位の零を持つ。
+特に $Y_{\mathrm{top}}$ は $x\in\C^*$ で消えず、$x^{D_1-1}$ の定数倍となる。
+実際、$a$ は $B_1$ 上の正則函数であり、グラフから欠ける点は
+$Z=0,-1,\infty$ と $R$ の根に限られる。これら全てで $x$ は零か極になる。
+従って $x$ の有限非零値に向かうとき $a$ の根は全て有界である。
+最高係数が消えれば全係数が消えて $x$ が定数の成分が生じる。
+
+長い枝で $x=z^2,\ a=Q(z)+z^3 y$ と置く。ここで $Q$ は長い枝の中心である。
+$Q$ の最初の奇指数を $e$ とする。定理\ref{th:line-long-face}で
+$q-1=2$ 未満の項の安定化群が自明なので $e$ が存在し $e\le1$ である。
+$a$ から $Q$ の偶指数の項を $x$ の Laurent 多項式として引いてよい。
+これは両方の最高係数を変えない。従って $Q$ には奇指数だけが残る。
+
+$W=zy$ を一般に固定する。$Y=0$ の二根は
+$Q(\pm z)+z^2(-1/b_1+O(z))$ であり、
+$a=Q(z)+z^2 W$ との差の $z$ 位数は二と $e$ である。
+残る $E$ 本は $Z=\infty$ から来る。
+そこでは $a$ は $z^{2/E}$ の Laurent 級数であり、
+その先頭の指数は $e$ とは異なる。実際、$E$ は奇数なので
+$2j/E$ は奇整数にならない。従って一般の $a=Q(z)+z^2 W$ との
+差の $z$ 位数はこの $E$ 本で共通であり、これを $\eta$ とすれば
+$\eta\le e$ である。
+$Y$ の一次因子の積と命題\ref{prop:line-long-scale}の $Y$ の式から
+\[
+                1=2(D_1-1)+2+e+E\eta .
+\]
+よって $e\ge(1-2D_1)/(E+1)>-1$ である。
+最後の不等式は $(L-2)D_1>1$ による。
+従って $e=1,\ \eta=-2D_1/E$ であり、$B_1$ の $Z=\infty$ では
+$a$ はちょうど $D_1$ 位の極を持つ。
+
+\smallskip\noindent\textbf{二曲線の無限遠での比較。}
+$B_2$ で $x\to0$ となる根のうち $2L$ 本は $p$ の各根の長い枝に由来し、
+$a=Q(\pm z)+O(z^3)$ がそれぞれ $L$ 本である。
+$b=\ord_{x=0} f_{\mathrm{top}}$ と置く。$N=2L$ ならこれらで全てである。
+一般の $y$ を固定して $a=Q(z)+z^3y$ を代入し、
+補題\ref{lem:line-long-chart}の $f$ の位数と一次因子を比較すると
+$L+1=2b+3L+L$、従って $b<0$ となる。
+一方、$B_1$ の $Z=\infty$ でこの積を評価すると、
+全ての根が有界だから $f$ の極位数は $ND_1-Eb>2$ となり、
+$f=Z(Z+1)$ に反する。
+
+従って $N>2L$ である。$B_2$ の $u=\infty$ の二点で $x$ は零か極になり、
+$p$ の根でも同じである。よって $Y_{\mathrm{top}}$ と同じ理由で
+$f_{\mathrm{top}}$ は $x$ の単項式である。
+式\eqref{eq:line-minus-resultant}から
+\[
+                 b=\frac{(D_1-1)N-1}{t_1}.
+\]
+$B_2$ の $x\to0,\ u\to\infty$ の点で $x$ の零の位数を $K_1=N-2L$、
+$a$ の位数を $-A_2$ とする。$A_2$ は整数である。
+まず $A_2/K_1<D_1/E$ なら、$B_1$ の $Z=\infty$ で
+$f$ の一次因子に現れる全ての根は $a$ より小さい極しか持たない。
+従って
+\[
+             2=ND_1-Eb
+               = N+\frac{2(D_1-1)N+E}{t_1}>2
+\]
+となり矛盾する。ゆえに $A_2>0$ であり、
+長い枝の一般の $y$ での積の比較は
+\[
+          L+1=2b+3L+L-2A_2,\qquad
+          A_2=b+(3L-1)/2
+\]
+となる。特に $L$ は奇数である。
+逆に $A_2/K_1>D_1/E$ なら、$B_2$ のこの点で
+$Y$ の一次因子に現れる全ての根の極は $a$ より小さい。
+$Y=p(u)$ だから
+\[
+        L=t_1 A_2-(D_1-1)K_1
+         = t_1(3L-1)/2+2L(D_1-1)-1>L
+\]
+となる。従って $A_2/K_1=D_1/E$ でなければならない。
+
+\smallskip\noindent\textbf{整数条件。}
+この等式に $A_2,b,N=K_1+2L$ を代入すると
+\[
+       \frac{K_1}{E}=\frac{3(L-1)}{2}
+                +\frac{3D_1+L-5}{(L+2)D_1-3} .
+\]
+左辺は $A_2/D_1$ に等しく、その既約分母は
+$\gcd(D_1,E)=\gcd(D_1,3)$ を割る。
+右辺の第一項は整数、第二項は零より大きく一未満である。
+第二項が $1/3$ なら $(L-7)(D_1-3)=9$ となり $L$ が奇数であることに反する。
+$2/3$ なら $(2L-5)D_1=3L-9$ となり $L\ge3,\ D_1\ge2$ に反する。
+\end{proof}
+
+\begin{theorem}\label{th:line-power-plus}
+定理\ref{th:line-power-two}で $h=1$ なら $|n_s|\ge2$ である。
+特に $n_l$ も非零であり、二指数は異符号である。
+\end{theorem}
+\begin{proof}
+定理\ref{th:line-axis-linear}と定理\ref{th:line-power-minus}により
+$n_s=1,\ n_l=0$ を除けばよい。
+これを仮定すると、再び短い枝の $m$ は一、$\beta$ は定数である。
+前定理の $R,D_1,t_1,B_1,B_2,N$ の記法を使う。今度は
+\[
+ B_1:\quad x=C_1 R(Z)^L/Z,\quad
+ B_2:\quad F(u,x)=x^2-P_0(u)x+C_0p(u)=0,\quad
+ N=\max(L,\deg P_0).
+\]
+二番目の式は例外面の水平部での $x$ の特性多項式である。
+$x$ が定数の成分は前定理と同様に存在しない。
+$B_1$ の $Z=\infty$ は $x$ の $t_1$ 位の極なので $\deg_a Y=t_1$ であり、
+ここでも $\deg_a f=N$ である。
+
+\smallskip\noindent\textbf{有限非零値の上の二つの最高係数。}
+長い枝で $x=\alpha+z^m,\ a=Q(z)+z^{3-m}y$ とする。
+補題\ref{lem:line-long-chart}より $\alpha\ne0$ で $Q$ に極があり、
+その極位数を $\ell$ とする。$W=zy$ 有限の $B_1$ の根は
+$Z=-1$ に近づき、$Z+1$ は $z$ の一位で消える。
+従って $\alpha=x(-1)$、$m$ は $B_1$ の $Z=-1$ での $x-\alpha$ の位数である。
+特に
+\[
+           m-1\le \deg(LZR'-R)=D_1
+\]
+である。$Z=-1$ から来る $m$ 根のほかは $x\to\alpha$ で $a$ は有界である。
+実際、グラフで欠ける他の点では $x$ は零か極である。
+従って $\ord_\alpha Y_{\mathrm{top}}=\ell$ となる。
+ここで極を持つ各根では $a$ の $z$ 極位数は $\ell$ である。
+$q=3-m$ として中心の最低指数が $q-1$ に等しくなる可能性はない。
+その場合 $q-1<0$ なので $m>2$ だが、$q-1$ 未満の項の安定化群が
+自明であることに反する。最高係数の位数は、全係数の最小位数が零であることと
+Gauss の補題による。
+
+$B_2$ では $p$ の各根 $r_i$ で長い枝の $x-\alpha$ は
+$p$ の $m$ 乗と単元の積である。これは補題\ref{lem:line-long-chart}の証明で
+$x-\alpha$ が $Y^m$ と単元の積であったことによる。
+短い枝では $x\to0$ だから $F(u,\alpha)$ は少なくとも $mL$ 次である。
+$N>L$ なら $P_0$ の最高項からその次数は $N$、
+$N=L$ なら $m=1$ で次数はやはり $N$ である。
+ゆえに $x\to\alpha$ では $u$ が発散する根はなく、
+$a$ に極を持つのは $p$ の根に対応する $mL$ 本だけである。
+実際、$p\ne0$ 上では水平部は $u$ 上有限であり、
+$m$ 個の中心ごとに $y$ 有限の根が $L$ 本ある。
+よって $\ord_\alpha f_{\mathrm{top}}=L\ell$ である。
+
+$B_1$ で $x=\alpha$ 上の $f$ の位数の和は一、
+$B_2$ での $Y$ の位数の和は $L$ である。
+終結式を両順序で計算すると
+\begin{equation}\label{eq:line-plus-finite}
+            t_1 L\ell+L=N\ell+1,\qquad
+            (N-t_1 L)\ell=L-1 .
+\end{equation}
+従って $N>L$ である。
+
+\smallskip\noindent\textbf{短い枝と長い枝の整合性。}
+$x=0$ では前定理の短い枝と同じく
+$\ord_0 Y_{\mathrm{top}}=1-D_1$ である。
+$B_2$ の $u=\infty$ の二根は $P_0,\ C_0p/P_0$ を先頭とするので、
+$x=0$ 上の $Y$ の位数の和は $L-L=0$ である。
+$B_1$ の $x=0$ 上の $f$ の位数の和は一である。従って
+\[
+                t_1\ord_0 f_{\mathrm{top}}=1+(1-D_1)N .
+\]
+式\eqref{eq:line-plus-finite}より $a_0=N-t_1L$ は $L-1$ の正の約数であり、
+$(D_1-1)a_0\equiv1\bmod t_1$ である。
+$0\le(D_1-1)a_0\le(D_1-1)(L-1)<t_1$ より
+$D_1=2,\ a_0=1,\ \ell=L-1$ を得る。
+
+最後に $x=\alpha+z^m,\ a=Q(z)+z^{2-m}W$ で一般の $W$ を固定し、
+$Y$ を一次因子に分ける。自分の中心の根との差は $2-m$ 位、
+他の $m-1$ 個の中心の根との差はそれぞれ $1-m$ 位以下である。
+残りの $t_1-m$ 本との差は $-\ell$ 位だから、
+命題\ref{prop:line-long-scale}の $Y$ の位数から
+\[
+        1\le m\ell+2-m+(m-1)(1-m)-(t_1-m)\ell,\qquad
+        (2m-t_1)\ell\ge m(m-1).
+\]
+ところが $m\le3,\ t_1=2L-1\ge5$ であり、
+$2m-t_1\ge0$ となるのは $m=L=3$ だけである。
+そこでも左辺は二、右辺は六となって矛盾する。
+\end{proof}

@@ -1,0 +1,350 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{軸上の単元のノルムと最高係数の全ての根}
+\label{subsec:line-power-norm}
+
+\begin{theorem}\label{th:line-axis-norm}
+定理\ref{th:line-short-count}の仮定で、
+$x,n_s,n_l$ の符号は命題\ref{prop:line-unequal-trace}の通りに固定する。
+系\ref{cor:line-short-top}の $J$ から
+\[
+    K(Z)=\prod_{t^k=Z(Z+1)}(Z-J(t)),\qquad
+    d_K=\deg K,\quad j_0=\ord_0 K
+\]
+を作る。$K(-1)\ne0,\ j_0\ge1$ である。
+円筒 $T$ の $Y=0$ の各成分で $Z$ は非定数で、一般の $Z$ 上の長さは $h$ である。
+この一般ファイバーの代数におけるノルムは
+\begin{equation}\label{eq:line-axis-norm}
+   \operatorname{Nm}(x)
+       =C_1 (Z+1)^{n_l} Z^{-n_s}
+          \prod_{K(\zeta)=0}(Z-\zeta)^{(n_s L/k)\ord_\zeta K},
+          \qquad C_1\in\C^* ,
+\end{equation}
+ただし積は相異なる根について取る。各指数は整数である。
+特に $Y\in\C[x^{\pm1},a]$ について
+\[
+         \deg_a Y\ \ge\
+           \max\left\{|n_l|,\ |n_s|\left(\frac{L d_K}{k}-1\right)\right\}.
+\]
+\end{theorem}
+\begin{proof}
+以下、曲線の枝の計算は被約成分の正規化上で行い、
+成分の一般点での長さを掛けて足す。$q_0(Z)=Z(Z+1)$ と置く。
+仮定から $T$ で $Y=0$ なら $f=q_0(Z)\ne0$ である。
+従ってこの曲線は $q_0\ne0$ 上で
+\[
+           D(X,0,Z)=0,\qquad
+           [X^h]D(X,0,Z)=\lambda_0 q_0(Z)K(Z)
+\]
+と書ける。最高係数は系\ref{cor:line-short-top}で
+$(Z(Z+1)-f)^h$ を除いて $f=q_0(Z)$ としたものである。
+$Z$ が非定数の成分を合わせた写像度は $h$ である。
+
+$Z=\zeta$ 上のこれらの成分での $X$ の正の極位数の和を $P_\zeta$ とする。
+$D(X,0,Z)$ の最高係数の位数から全係数の最小位数を引けば
+$P_\zeta$ となる。これは一次因子に分けて Gauss の補題を使えばよい。
+$Z=-1$ では $D|_S=\delta P^2$ より $D(X,0,-1)$ は非零定数である。
+$Z=0$ では式\eqref{eq:line-power-D}より $D(X,0,Z)/q_0(Z)^2$ は正則で、
+$Z=0$ への制限は $\beta(X)\not\equiv0$ である。従って
+\begin{equation}\label{eq:line-axis-poles}
+     P_{-1}=1,\qquad P_0=j_0-1,\qquad
+     P_\zeta\le \ord_\zeta K\quad(\zeta\ne0,-1).
+\end{equation}
+最後の不等式が真の不等式であれば、またそのときに限り、
+$Z=\zeta$ の $X$ 直線が成分になる。
+
+\smallskip\noindent\textbf{枝を数える規約。}
+短い枝、長い枝の各々で定理\ref{th:line-short-count}、
+補題\ref{lem:line-long-chart}の座標を使う。両方で局所的に
+$\chi=z^m$ と書く。ここで対応する指数を $n_i$ として、
+$n_i>0$ なら $\chi=x$、$n_i<0$ なら $\chi=x^{-1}$ で $m=|n_i|$、
+$n_i=0$ なら $\chi=x-\alpha$、$\alpha\ne0$ である。
+最後の場合の単元の反転は不要で、反転して得た座標からも
+$z$ に一変数の単元を掛けて同じ形になる。
+$\chi$ が零に向かうとき $a$ の根を数え、
+$z$ に関する位数の和を $m$ で割れば、曲線上の位数の和となる。
+実際、一つの枝での $\chi$ の位数が $b>0$ なら $b$ 本の共役があり、
+各々の $z$ 位数は枝での位数の $m/b$ 倍である。
+この計算に現れる根は $x$ が動くので $Z$ が非定数の成分上にある。
+実際、$Z$ が定数の成分は $X$ 直線であり、その上の単元 $x$ は定数である。
+
+\smallskip\noindent\textbf{長い枝。}
+定理\ref{th:line-long-face}の $W$ 座標では $Y/z$ の零次は
+$\kappa(1+b_1 W)$ であり、$W=-1/b_1$ に近づく根が一つある。
+そこで $Z\to-1$、$f$ の $z$ 位数は $h$、$X$ の $z$ 位数は $-1$ である。
+実際、$F=c_1W^L$、$B_1$ は $W$ の定数倍である。
+相異なる共役の中心は $q-1$ 未満の指数で既に異なるから、
+この根は合わせて $m$ 本ある。従って $Z+1$ の零の位数の和は $h$ であり、
+$Z=-1$ 上の全ての枝が得られた。$x$ の位数の和は $n_l$ である。
+
+\smallskip\noindent\textbf{短い枝での $X$ の先頭。}
+定理\ref{th:line-short-count}の $r,U,V$ を用い、
+$z=\tau^{rL},\ y=\tau^{-k}w$ とする。系\ref{cor:line-short-top}の証明より
+\[
+       f|_{\tau=0}=c_7 w^{rL},\qquad Z|_{\tau=0}=H(w),\qquad c_7\ne0 .
+\]
+一般の $w$ で $Y$ の $\tau$ 位数は $rk$ である。
+実際、定理\ref{th:line-short-count}の最後の次数の等号により
+$Y$ の $z$ 位数は $k/L$ であった。
+また $H(H+1)-c_7w^{rL}$ は恒等的には零ではない。
+そうであれば $(2H+1)^2=1+4c_7w^{rL}$ となり右辺の根が単純であることに反する。
+従って $X$ の $\tau$ 位数は $-rk$ であり、
+\begin{equation}\label{eq:line-axis-leading}
+   [\tau^{-rk}]X=c_8 w^r,\qquad
+   [\tau^{rk}]Y=\frac{H(w)(H(w)+1)-c_7w^{rL}}{c_8 w^r}=:A(w),
+   \qquad c_8\ne0 .
+\end{equation}
+第一式を確かめる。左辺は多項式で、$w$ の最低次は
+$X|_{z=0}=U(y)$ より $r$ である。
+非零の根があれば、$\tau^{rk}(X-c_*)$ に Weierstrass の準備定理を適用し、
+$X$ を一般定数 $c_*$ に固定したままその根に近づける。
+このとき $Y\to0$、$Z$ は有限で $f$ は非零有限な値に近づく。
+$f\ne0$ 上は修正前と同型だから円筒上に極限があるはずである。
+しかし $n_s\ne0$ なら $x$ が零か極に向かい、
+$n_s=0$ なら $Q$ に極があり $z y\to0$ なので $a$ が発散する。
+これで第一式が従い、第二式は $XY=Z(Z+1)-f$ による。
+
+\smallskip\noindent\textbf{有限な $w$ の根。}
+$A$ の根のうち $H(w)=\zeta\ne0,-1$ を満たすものの数は、
+重複度込みで $(rL/k)\ord_\zeta K$ であり、
+原点の重複度は $(rL/k)j_0-r$ である。
+実際、系\ref{cor:line-short-top}の証明で得た $H$ の表示から
+\[
+   \prod_{c_7w^{rL}=q_0(Z)}(Z-H(w))^k=K(Z)^{rL}.
+\]
+各側の位数を比べると、左辺で $k$ 乗する前の根の長さは
+$Z=H(w)$ を消去して $q_0(H(w))-c_7w^{rL}$ の根の長さに等しい。
+これは有限自由代数での行列式と余核の長さの等式であり、原点でも使える。
+そこで式\eqref{eq:line-axis-leading}の分母の $w^r$ を除けばよい。
+特に $\deg A=rL d_K/k-r$ である。
+
+これらは $Y=0$ のうち $w$ が有限の根を全て数えている。
+相異なる中心は $m/r$ 個であり、$k/(rL)<1$ より
+その間で $w$ 有限の組に重複はない。
+$w$ の極限が非零のとき $X$ の $z$ 位数は $-k/L$ だから、
+$Z=\zeta\ne0,-1$ ごとの $X$ の極位数の和は既に
+\[
+           \frac{1}{m}\frac{m}{r}\frac{rL}{k}
+                       \ord_\zeta K\cdot\frac{k}{L}=\ord_\zeta K
+\]
+となる。式\eqref{eq:line-axis-poles}より $Z$ が定数の成分はなく、
+この上の他の枝では $X$ は有限である。そこでは $f\ne0$ なので
+円筒に極限があり $x$ は単元である。
+
+\smallskip\noindent\textbf{原点での有限な $X$ も含めた計算。}
+一つの中心で $Y=0$ の $w$ 有限の根における $f$ の $z$ 位数の和は
+$r(L-k)=rh$ である。実際、$f$ と $Y/\tau^{rk}$ の有限な根を集めた
+モニックな因子の終結式を両順序で計算する。
+これらの因子は $\tau=0$ でそれぞれ $w^{rL},A(w)$ をモニックにしたもので、
+残る因子は $w$ 有限で単元である。
+この分解は各有限根で Weierstrass の準備定理を使って得られる。
+$f=0$ の $rL$ 本では $y$ は有限であり、
+式\eqref{eq:line-short-polys}と $(p,\beta)=1$ より $Y$ の $z$ 位数は一である。
+従って終結式の $z$ 位数は $rL(1-k/L)$ となる。
+$w$ の極限が非零の根では $f$ は単元なので、
+この和は $w\to0$ の根だけで得られる。
+そこでは $Z\to0$ であり、$Z$ と $f$ の位数が等しい。
+全中心を合わせ $m$ で割れば $h$ だから、$Z=0$ 上の全ての枝を数えた。
+
+なお $w\to0$ の根で $y$ が有界なら、極限で $V(y)=0$ であり、
+$\beta(U)=0$、従って $p(U)\ne0$ となる。
+このとき $X$ は有界で $f$ の $z$ 位数は $k$ である。
+$y$ が発散するときは $X\sim c_8 y^r,\ f\sim c_7 z^k y^{rL}$ である。
+実際 $z^i y^j$ の各項で $X$ には $i\ge0,\ rLi-kj\ge-rk$、
+$f$ には $i\ge k,\ rLi-kj\ge0$ が成り立ち、
+$y\to\infty,\ \tau^k y\to0$ を使えばよい。
+従って両方のときに正の極位数は $(k-\ord_z f)/L$ で、
+合わせると $(k/L)(Lj_0/k-1)-h/L=j_0-1$ となり、
+式\eqref{eq:line-axis-poles}とも一致する。
+
+以上より有限な $\zeta$ 上での $x$ の位数の和は、
+$-1$ で $n_l$、他では
+$(n_s L/k)\ord_\zeta K$ から $\zeta=0$ のときだけ $n_s$ を引いたものとなる。
+有理函数の有限点での因子が決まったので式\eqref{eq:line-axis-norm}を得る。
+$Y=0$ の各成分で $x$ が定数なら円筒の直線 $x=\mathrm{const}$ 全体となり、
+その上の $Z$ が非定数であれば $0$ を取るから不可能である。
+従って射影模型での $x$ の次数の和は $\deg_a Y$ に等しい。
+有限な $Z$ の上で既に得た零と極の数から最後の不等式が従う。
+\end{proof}
+
+\begin{theorem}\label{th:line-axis-linear}
+定理\ref{th:line-power-two}で $h>0$ とする。例外直線の有無によらず
+\[
+             \deg_a Y\ge2,\qquad h=1\ \Longrightarrow\ n_s\ne0 .
+\]
+特に $h=1$ なら $(p,\beta)=1$ である。
+\end{theorem}
+\begin{proof}
+\smallskip\noindent\textbf{一次の場合への帰着。}
+$Y$ は長い枝の $W$ の式から $a$ に依存する。
+$h>1$ では系\ref{cor:line-short-top}および
+定理\ref{th:line-short-vertical}より $J$ は $t^k$ の多項式であり、
+$K$ は非定数多項式の $k$ 乗である。実際、
+$Z-J(t)|_{t^k=Z(Z+1)}$ は $Z=0$ で消え $Z=-1$ では消えない。
+従って $d_K\ge k$ である。
+共通根がなければ式\eqref{eq:line-axis-leading}より
+$\deg_a Y\ge\deg A=rL d_K/k-r\ge L-1$ となる。
+共通根があれば定理\ref{th:line-short-vertical}の
+$D_0=m(L-1)+k,\ z=\tau^{D_0},\ y=\tau^{-k}w$ で同様に
+\begin{equation}\label{eq:line-axis-vertical}
+   [\tau^{-mk}]X=c_1 w^m,\qquad
+   [\tau^{mk}]Y=\frac{q_0(H_1(w))-c_3 w^{D_0}}{c_1 w^m}=:A_1(w),
+   \qquad \deg A_1=D_0 d_K/k-m
+\end{equation}
+となる。ここで $q_0(Z)=Z(Z+1)$ とし、式自体は $h=1$ でも成り立つ。
+実際、一般の $w$ での $Y$ の位数は同定理の次数の等号で決まり、
+$X$ の先頭に非零の根があれば一般定数 $X$ の上で
+$f\ne0$ の極限がありながら $a=z^{1-m}y$ が発散する。
+最低次には $X|_{z=0}=r_0+c_1y^m$ を使う。
+また同定理末尾の $H_1$ の表示より
+$\prod_{c_3 w^{D_0}=q_0(Z)}(Z-H_1(w))^k=K(Z)^{D_0}$ であり、
+前定理と同じ長さの比較で次数を得る。
+よって $h>1$ なら $\deg_a Y\ge D_0-m>1$ である。
+
+以後 $h=1$ とし、従って $k=L-1\ge2$ とする。
+$Y=0$ のうち $f\ne0$ の部分を調べる。
+$D(X,0,Z)$ は $X$ の一次式なので、$Z$ が動く成分は
+$Z$ による有理グラフただ一つである。
+共通根がなければ前定理より $X$ 直線は成分にならない。
+共通根がある場合も、$\zeta\ne0,-1$ で
+$K(\zeta)=0$ なら式\eqref{eq:line-axis-vertical}において
+$H_1(w)=\zeta$ となる $A_1$ の根は重複度込みで
+$(D_0/k)\ord_\zeta K$ 本ある。そこでの $X$ の $z$ 極位数は $mk/D_0$ である。
+$m$ で割ると極位数の和は $\ord_\zeta K$ であり、式\eqref{eq:line-axis-poles}の
+上界を使い切る。この上界は $f\ne0$ 上の方程式だけによる。
+従って $X$ 直線はなく、この極では $x\to\alpha$ である。
+
+\smallskip\noindent\textbf{$n_s=0$ のとき。}
+$n_l=1$ である。上のグラフで
+\begin{equation}\label{eq:line-axis-graph}
+            x=\alpha(Z+1),\qquad \deg_a Y=1
+\end{equation}
+となることを示す。
+共通根がなければ式\eqref{eq:line-axis-norm}より
+$x$ は $Z+1$ の非零定数倍であり、$Z=0$ の枝で $x\to\alpha$ となる。
+共通根があれば、上で数えた $X$ の極で $x\to\alpha$ であり、
+$Z=-1$ では前定理の長い枝の計算だけから $x$ は単純零を持つ。
+$Z=0$ では $D(X,0,Z)/q_0(Z)^2$ の制限が
+$\beta(X)\sim X-r_0$ であるから $X\to r_0$ である。
+$Y=0,\ f\ne0$ では $t=0$ なのでこの極限は短い枝にあり、
+定理\ref{th:line-short-vertical}から再び $x\to\alpha$ となる。
+他の有限点で $x$ は単元であり、第一式が従う。
+グラフは一般点で被約であり、例外直線があっても $x=\alpha$ の上にしかない。
+従って一般の $x$ で $Y=0$ の長さは一である。
+
+\smallskip\noindent\textbf{$n_s\ne0,\ \deg_a Y=1$ のとき。}
+定理\ref{th:line-unequal-vertical}より共通根はない。
+実は共通根がなく $\deg_a Y=1$ なら、$n_s=0$ の場合も含めて
+$\deg\beta=1$、$r=k$、$d_K=1$ である。
+実際、$\beta$ が定数なら $d_K\ge k$ で
+$\deg A\ge L-1$ となり矛盾する。
+従って定理\ref{th:line-short-count}より $\deg\beta=1,\ r=k$ であり、
+$\deg A=L d_K-k\le1$ から $d_K=1$ を得る。
+$n_s\ne0$ では $k=r\mid |n_s|$ であり、前定理より $|n_l|\le1$ なので
+\[
+         k=2,\qquad L=3,\qquad (n_s,n_l)=(2,-1).
+\]
+従って式\eqref{eq:line-axis-norm}より
+\begin{equation}\label{eq:line-axis-second-graph}
+                         x=\alpha Z/(Z+1),\qquad\alpha\ne0 .
+\end{equation}
+ここでは $\alpha$ は $Z=\infty$ での値を表す。
+
+\smallskip\noindent\textbf{一次係数と水平部の二枚。}
+式\eqref{eq:line-axis-graph}を第一の場合、
+式\eqref{eq:line-axis-second-graph}を第二の場合と呼ぶ。
+ともに $Y_a$ は $x$ の Laurent 多項式である。非零定数倍を除き
+\[
+        Y_a\sim
+        \begin{cases}
+            (x-\alpha)/x &\text{第一の場合},\\
+            x-\alpha &\text{第二の場合}.
+        \end{cases}
+\]
+実際、$\deg\beta=1$ は共通根があるときも
+定理\ref{th:line-short-vertical}から従い、両場合とも短い枝で
+$V=[z]Y$ は一次式である。従って $[y]Y=z^qY_a$ は $z$ 位数一であり、
+第一の場合は $q=1-m$ より $x=\alpha$ で $Y_a$ は単純零を持ち、
+第二の場合は $q=1$ より $x=0$ で単元である。
+長い枝では $m=1$、$q=3$ で $[W]Y=z^2Y_a$ の位数は一である。
+従って第一の場合は $x=0$、第二の場合は $x=\infty$ に単純極を持つ。
+第一の場合に $x\ne0,\alpha$ ではグラフ上に点がある。
+実際、$\zeta\ne0,-1$ で $K(\zeta)=0$ ならそこで $X$ は極を持ち
+$x\to\alpha$ となるから、式\eqref{eq:line-axis-graph}に反する。
+第二の場合にも $K$ は $Z$ の定数倍なので同じ範囲で点がある。
+そこで $Y_a$ が零なら $x$ のファイバー全体が $Y=0$ に入り矛盾する。
+従って上記の二式を得る。
+
+命題\ref{prop:line-unequal-trace}の $b$ は順に $0,1$ である。
+\[
+       F(u,x)=p(u)^b x^2-P_0(u)x+C_0 p(u)^{b+1},\qquad
+       R(x,Y)=\prod_{p(v)=Y}F(v,x)
+\]
+と置く。一般の $x$ で $a$ の代わりに $Y$ を使うと
+\begin{equation}\label{eq:line-axis-horizontal}
+                        f=B_0(x) R(x,Y),\qquad B_0(x)\in\C(x)^*
+\end{equation}
+である。実際、一般の $x$ では $f=0$ に $p=0$ 上の点はない。
+$p\ne0$ 上の水平部は $u$ に関する二重被覆で、
+$x$ の二つの値は $p$ の根での位数が異なるので一般点で相異なる。
+従ってそこで $x$ は被覆の代数を生成する。各成分で $x$ は非定数である。
+定数なら円筒のその直線全体で $f=0$ かつ $Y$ が非定数となり、
+$Y=0$ の点で例外直線が必要になるが、例外直線では $Y$ は恒等的に零である。
+従って一般の $x$ 上では $F(u,x)$ の根が単純で、
+各根は $f=0$ の一点に対応する。また $Y$ はそのファイバーの座標なので
+相異なる根は相異なる $Y$ を与える。$p$ の根は一般の $x$ で $F$ の根にならない。
+よって終結式を取って式\eqref{eq:line-axis-horizontal}を得る。
+
+$Y=0$ を代入して $B_0$ を求める。第一の場合は全ての $p$ の根 $r_i$ で
+$P_0(r_i)=\alpha$ である。共通根がある場合には
+式\eqref{eq:line-short-vertical-degree}、ない場合には
+短い枝と長い枝での $x$ の極限 $\alpha,0$ を使う。
+第二の場合は $(P_0,p)=1$ である。従って二つのグラフ上での
+$f=Z(Z+1)$ と比較して
+\[
+ B_0(x)\sim
+ \begin{cases}
+        x^{1-L}(x-\alpha)^{1-L} &\text{第一の場合},\\
+        x^{1-L}(x-\alpha)^{-2} &\text{第二の場合}
+ \end{cases}
+\]
+を得る。比例係数は非零定数である。
+
+\smallskip\noindent\textbf{二つの微分。}
+水平部で $p=p(u)$ と略記し、
+\[
+            w=2\delta p^{2h}t+g(u,p),\qquad t=p^k e
+\]
+とする。$d=0$ の二次式から $w$ は二枚を交換すると符号が反転する。
+$F_x$ も同じ性質を持つので $w/F_x$ は $\C(u)^*$ に属する。
+体積形式を $d=0,\ f=0$ の順に制限すると、非零定数倍を除き
+\begin{equation}\label{eq:line-axis-differential}
+     \frac{\mathrm dx}{x f_a}\sim\frac{\mathrm du}{p^k w},\qquad
+     f_a\sim \frac{p^k w F_u}{x F_x}.
+\end{equation}
+実際、$u=X/(Z+1)$ として
+$\mathrm dX\wedge\mathrm dY\wedge\mathrm dZ/f$ の分子は
+$f=0$ で $\mathrm du\wedge\mathrm dY\wedge\mathrm df$ と同じ係数を持つ。
+$Y=p(u)-fe$ を使えば例外面での三形式は符号を除き
+$\mathrm du\wedge\mathrm de\wedge\mathrm df$ であり、
+$\partial_e d=p^k w$ である。円筒の側では
+$\mathrm d\log x\wedge\mathrm da$ を $f$ で制限すればよい。
+第二式には $F=0$ の微分を使った。
+
+他方、式\eqref{eq:line-axis-horizontal}を $a$ で微分すると
+\[
+ f_a=B_0(x)Y_a\frac{F_u(u,x)}{p'(u)}\,
+             x^{L-1}\!\!\prod_{\substack{p(v)=p(u)\\v\ne u}}
+                             (P_0(u)-P_0(v)).
+\]
+実際、積の残りの各因子で $p(v)=p(u)$ を使えばよい。
+この積は $u$ の非零有理函数である。
+式\eqref{eq:line-axis-differential}と比べると
+\[
+       x^L B_0(x)Y_a\in\C(u)^* .
+\]
+ところが左辺は第一の場合には $(x-\alpha)^{2-L}$、
+第二の場合には $x/(x-\alpha)$ の非零定数倍である。
+第一の場合は $p$ の各根で短い枝と長い枝に沿って
+$x\to\alpha,0$ となり、$L\ge3$ より二つの値は一致しない。
+第二の場合も分数一次式が二つの値を区別するので矛盾する。
+\end{proof}
