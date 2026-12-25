@@ -374,7 +374,8 @@ $\C[f,Y]$ 上では命題\ref{prop:line-flat}により階数六の自由加群�
 \]
 となる。定数は非零で、$X_0$ は後者で $Y=y$ としたときの $x$ 倍の行列である。
 実際、両行列式は同じ $\C[x^{\pm1},f,y]$ 加群
-$\C[x^{\pm1},a]$ の零次 Fitting イデアルを生成するから、
+$\C[x^{\pm1},a]$ の零次 Fitting イデアルを生成するから
+（\href{https://stacks.math.columbia.edu/tag/07Z8}{Stacks Project, Tag 07Z8}）、
 単元すなわち定数倍の $x$ の冪を除いて等しい。
 ここで $\det X_0\in\C^*$ である。
 $f=0$ にすると $Y=h(u)$ は $x=v^{\pm n}$ の両方で $v$ の極位数三だから、
@@ -423,4 +424,475 @@ $(k_i,h_i)=(3,3),(2,3),(2,1)$ だけである。
 $\delta$ を定める式の左辺は $\delta=1$ で
 $12b+4+8\cdot8<0$ だから、解は $1<\delta<8$ にある。
 従って $g=4$ となり $g\mid3$ に反する。
+\end{proof}
+
+\subsection{次数十二の円筒上の表示と巻き数}
+\label{subsec:line-cubic-twelve}
+
+\begin{theorem}\label{th:line-cubic-twelve}
+三次模型で $d_*\sim Z^6/(f^2Y^3)$ を満たす行列成分が存在するなら、
+定理\ref{th:line-cubic-pell}の二つの端のそれぞれで、
+$a$ の最初の $n$ の倍数でない指数と $n$ との最大公約数は二以上である。
+\end{theorem}
+
+\begin{proof}
+一方の端で互いに素であるとする。定理\ref{th:line-cubic-general}により
+$(t,n)=(7,12)$ である。定理\ref{th:line-cubic-small}の $x,y,u$ を用い、
+円筒の第二座標をさらに定数倍して $C_0$ 上で
+\[
+               x=y^3,\qquad a=uy^2,\qquad y+y^{-1}=-1+kuh
+\]
+とする。この表示は函数体上でよい。
+円筒上で $H=a^3/x^2+q$ と置く。$C_0$ 上では $H=h(u)$ である。
+前定理の最後の二つの狭義不等式より $-9<b<-7$、従って $b=-8$ となる。
+
+\smallskip\noindent\textbf{二つの函数の復元。}
+まずある $C\ne0$ により円筒上で
+\begin{equation}\label{eq:line-cubic-twelve}
+ \frac fC=x+x^{-1}-2+3kaH(x^{-1}-1)
+                 +3k^2a^2H^2/x-k^3a^3H^3/x^2 .
+\end{equation}
+実際、$y^3=x$ の三根にわたり $y^2+y+1-kaHy^2/x$ を掛け、
+$x$ で割ると右辺になる。この式は $C_0$ で消える。
+$a$ 次数は十二、最高係数は $-k^3x^{-8}$ だから、
+$f$ の既約性と最高係数の比較で従う。
+
+次に $Y=H+B(f),\ B\in\C[f],\ B(0)=0$ を示す。
+第二の近似根を $G$ とし、$a$ を定数倍した分だけモニックに取り直す。
+$f=0$ の二端での $a,G$ の極位数は $(9,-7),(32,-28)$ である。
+これらは一般の $f=\xi$ でも変わらない。
+実際、$+$ 側での差の指数は $9,5$ で、前定理の式の解は $\delta=5$、
+組の大きさは三である。$G$ はこの代入で先頭が
+$v^{32}$ と $z$ の非零一次式の積である。
+これは近似根の証明または $G=a^4+\alpha x^2a+\beta x^3$ から従い、
+一般の $\xi$ の三根では消えない。
+$-$ 側は差の指数が $-7$、$\delta=-19$ なので先頭は保たれる。
+
+円筒の環は $\C[f,x^{\pm1}]$ 上 $a^iG^j$、
+$0\le i<4,\ 0\le j<3$ を基底とする。
+これらの極位数は各端で法十二で相異なるから、一般の $\xi$ で最高部の相殺がない。
+前定理で $Y$ の極位数は両端で三であったから、
+$Y$ の表示に現れる $x^m a^iG^j$ は
+\[
+        12m+9i+32j\le3,\qquad -12m-7i-28j\le3
+\]
+を満たす。加えると $i+2j\le3$ であり、元の二式に戻すと
+$(m,i,j)=(0,0,0),(-2,3,0)$ だけである。
+従って $Y=A(f)H+B(f)$ となる。$(f,Y)$ が有限なので $A$ は零点を持たず、
+$f=0$ 上で比較すれば $A=1,\ B(0)=0$ である。
+
+\smallskip\noindent\textbf{三枚の上での単元。}
+$Y=0$ で $\theta=(f+2+Z)/2$ とする。
+定理\ref{th:line-norm}から $\theta$ への射は有限自由階数三であり、
+\[
+       f=\theta+\theta^{-1}-2,\qquad
+       \operatorname{Nm}_{\theta}(x)=\theta^{\pm1}.
+\]
+まず $m=\deg B\ge1$ とする。$\theta=\infty$ で $\theta$ 自身の極位数を一とし、
+代数閉包に延長する。各幾何学的な点での $x$ の極位数を $l$ とすれば、
+$H=-B(f)$ は極位数 $m$、$a^3=(H-q)x^2$ である。
+従って式\eqref{eq:line-cubic-twelve}の右辺の各項の極位数は
+\[
+       l,\quad -l,\quad 0,\quad
+       (4m-l)/3,\quad (4m+2l)/3,\quad (8m+l)/3,\quad 4m .
+\]
+$|l|<4m$ なら最後の項、$|l|>4m$ なら最初か二番目の項だけが最大で、
+その位数は左辺の一を超える。従って $l=\pm4m$ が必要である。
+重複を含む三つの和は $\pm1$ にはなり得ない。
+
+ゆえに $B=0$ である。このとき $Y=0$ は $a^3=-qx^2$ であり、
+被約台は既約である。$q\ne0$ ならその函数体は $\C(x)$ 上三次、
+$q=0$ なら一次である。式\eqref{eq:line-cubic-twelve}から
+\[
+             \theta+\theta^{-1}-2=C(x+x^{-1}-2)
+\]
+なので、奇数次拡大であることから $\theta\in\C(x)$ となる。
+両辺の有理写像度を比べれば $\theta$ は $x$ の一次分数式であり、
+極の集合から $\theta=\epsilon x^{\pm1}$、$x=1$ で $\epsilon=1$ を得る。
+従って被約台で $x=\theta^{\pm1}$、ノルムは $\theta^{\pm3}$ となる。
+$q=0$ の厚みも乗法の行列式では三回数えられる。これは巻き数に反する。
+\end{proof}
+
+\subsection{両端に二つずつの特性指数がある場合}
+\label{subsec:line-cubic-square}
+
+\begin{corollary}\label{cor:line-cubic-square}
+定理\ref{th:line-cubic-pell}で $n$ は素数の二乗でもない。
+従って $n$ は相異なる二つの素因子を持つか、素数の三乗以上の冪である。
+\end{corollary}
+\begin{proof}
+$n=l^2$、$l$ は素数と仮定する。$n\ge8$ より $l\ge3$ である。
+定理\ref{th:line-cubic-twelve}より両端で最大公約数の列は
+$n,l,1$ である。$a$ のモニック最小多項式を $F$ として、
+$F^{1/n},F^{1/l}$ の多項式部分を $a$ で評価した元を $A,G$ とする。
+命題\ref{prop:line-cubic-primitive}の近似根の証明のうち
+一つの端で最高部を計算する部分は反対側の仮定を使わない。
+従って両端の二つの特性指数を $e_\pm,\gamma_\pm$ とすれば
+\[
+ \delta_\pm A=e_\pm,\quad \delta_\pm G=b_\pm=(l-1)e_\pm+\gamma_\pm,\qquad
+ l\mid e_\pm,\quad n\nmid e_\pm,\quad l\nmid\gamma_\pm .
+\]
+特にそれぞれの端で $A^iG^j,\ 0\le i,j<l$ の極位数は法 $n$ で相異なる。
+$W=e_++e_-,\ V=b_++b_-$ と置く。
+$V\ge0$ であり、定理\ref{th:line-cubic-general}で $\delta<e_\pm$ を使うと
+$W>0$、従って $W\ge l$ である。式\eqref{eq:line-cubic-poles}より
+\[
+  (l-1)(W+V)=2t,\qquad
+  (l-1)\gamma_\pm\equiv t\pmod n .
+\]
+後者は $n-l$ 個の差の指数が $e_\pm$ で $n\mid(n-l)e_\pm$ による。
+
+整数 $e$ に対し、$ie_++jb_+\equiv e\bmod n$ とする一意な桁 $i,j$ を取り、
+$H(e)=iW+jV$ と書く。$+$ 側の極位数が $e$ のとき
+$-$ 側の極位数の最小値は $H(e)-e$ である。
+これは前と同じく $A^iG^j$ の基底で相殺がないことによる。
+式\eqref{eq:line-cubic-intersection}から
+\[
+ \begin{gathered}
+       H(e)=2e\qquad(3\le e<r),\\
+       e<r,\quad H(e)-e<r\quad\Longrightarrow\quad
+          H(e)=2e,\quad e\notin\{1,2\}.
+ \end{gathered}
+\]
+$l\ge11$ なら $2t\ge l(l-1)$ より $r>4$ である。
+$H(3)=6,\ H(4)=8$ ではともに $i=0$ なので、
+二つの $j$ の差がそのまま $e=1$ の桁となる。
+従って $H(1)=2$ となり矛盾する。
+
+$l=3,5,7$ では $2t\le2(n-1)$ より $W+V\le2(l+1)$ である。
+上の合同式と必要条件を次の有限計算で比較する。
+\begin{verbatim}
+for p in [3,5,7]:
+    n=p*p
+    for W in range(p,2*p+3,p):
+        for V in range(2*p+3-W):
+            t=(p-1)*(W+V)//2
+            if t<4 or t>=n or t%p==0: continue
+            r=t-2
+            for a in range(p,n,p):
+                if (W-a)%n==0: continue
+                j=t*pow(p-1,-1,n)%n
+                u=(p-1)*a+j
+                if (V-u-(p-1)*(W-a)-j)%n: continue
+                H={(i*a+k*u)%n:i*W+k*V
+                   for i in range(p) for k in range(p)}
+                def good(e):
+                    b=H[e%n]-e
+                    if 3<=e<r and b!=e: return False
+                    return b>=r or (b==e and e not in (1,2))
+                if all(good(e) for e in range(-r,r)):
+                    print(p,t,W,V,a,u%n)
+\end{verbatim}
+出力 $(l,t,W,V,e_+\bmod n,b_+\bmod n)$ は
+$(3,8,3,5,6,7)$ と $(5,16,5,3,15,14)$ の二行である。
+
+前者では $r=6$、$e=3$ の桁は $(2,0)$ である。
+従ってある $m$ について $x^m A^2$ は両端の極位数が三であり、
+$h$ の一次式となる。$h$ を法として $x=1$ だから $A^2$ は定数となる。
+一方 $A$ は $a$ と $x$ の Laurent 多項式だけ異なるので、
+$x,a$ が生成する $\mathcal R$ の $\mathcal B/(h)$ における長さ三の像を
+$A$ だけで生成する。これは不可能である。
+
+後者では $\gamma_\pm\equiv4\bmod25$ かつ
+$\gamma_++\gamma_-=V-4W=-17$ だから、一方は $-21$ 以下である。
+その端で定理\ref{th:line-cubic-general}の左辺を
+$\delta=\gamma_\pm$ で評価すると式\eqref{eq:line-cubic-poles}より
+$t+\gamma_\pm<0$ である。従って $\gamma_\pm<\delta<e_\pm$ となり、
+組の大きさが五になって矛盾する。
+\end{proof}
+
+\subsection{最後の最大公約数が一致する場合}
+
+\begin{proposition}\label{prop:line-cubic-last}
+両端で特性指数と $n$ の最大公約数が一になる直前の値が同じ $g$ ならば、
+$g\le4$ である。ここで $g$ は定理\ref{th:line-cubic-general}の組の大きさとは区別する。
+\end{proposition}
+\begin{proof}
+$g\ge5$ と仮定し、$D=n/g$ とする。
+最小多項式 $F$ の $g$ 乗根の多項式部分を $a$ で評価した元を $G$ とする。
+命題\ref{prop:line-cubic-primitive}の近似根の計算より、
+$G$ の極位数 $\lambda_\pm$ はそれぞれの最後の特性指数 $\gamma_\pm$ と法 $g$ で合同であり、
+$g$ と互いに素である。さらに
+\[
+   t\mp nb=g\lambda_\pm-\gamma_\pm,\qquad
+   \lambda_+\equiv\lambda_-\equiv-t\pmod g .
+\]
+実際、式\eqref{eq:line-cubic-poles}で最後の $g-1$ 項を分けて
+$\lambda_\pm$ の定義を使えばよい。
+定理\ref{th:line-cubic-general}の $\delta$ は $\gamma_\pm$ 未満である。
+さもなければ組の大きさが $g$ 以上になるからである。
+従って $\delta=-t$ であり、
+\[
+    l_\pm=\lambda_\pm\pm Db=(\gamma_\pm+t)/g\ge1,\qquad
+    V=\lambda_++\lambda_-=l_++l_-\ge2 .
+\]
+
+$a$ 次数が $D$ 未満の非零式は係数が $\C[x^{\pm1}]$ なら
+両端で極位数が $g$ の倍数となる。
+この主張は各端でそれぞれの先行する近似根の基底を使えばよく、
+二つの基底の一致を必要としない。
+$Y,Z$ の制限の極位数はそれぞれ $(3,3),(4,4)$ となる。
+この各元を $e=3,4$ として
+\[
+            \sum_{j=0}^{g-1}R_j(x,a)G^j,\qquad \deg_a R_j<D
+\]
+と書く。これはモニック性と $Dg=n$ による。各端で法 $g$ の剰余が異なるので、
+非零の各項の極位数は両方とも $e$ 以下である。
+$+$ 側で $e$ を与える項の添字を $j_e$ とすれば
+\[
+     -t j_e\equiv e\pmod g,\qquad 1\le j_e,\qquad
+     j_eV\le 2e,\qquad j_eV\equiv2e\pmod g .
+\]
+不等式は $R_{j_e}$ の両極位数の和が非負であることによる。
+等号なら $R_{j_e}$ は $\mathcal R$ の単元で、この項の両極位数は $(e,e)$ となる。
+実際、正規化上の有限点で消えず、各閉点の上に正規化の点がある。
+
+$2\le j_3 V\le6$ と合同式から $j_3 V=6$ である。
+$V=6$ なら $j_3=j_4=1$ となり不可能である。
+$V=2$ なら $j_3=3$、また $8-2j_4$ は六以下の非負の $g$ の倍数である。
+六なら $g=6,j_4=1$ だが $-t\equiv4\bmod6$ は互いに素という条件に反する。
+従って $j_4=4$ である。この場合、二項の商は $\mathcal R$ に属して
+極位数が $(1,1)$ となり、$r\ge2$ と式\eqref{eq:line-cubic-intersection}に反する。
+
+残る $V=3$ では $j_3=2,\ j_4=1$、従って $g=5$ である。
+単元 $H=R_{j_3}$ は
+$\delta_+H=3-2\lambda_+=3-2l_++2Db$ を満たす。
+$l_+=1,2$ だから $H^5 x^{-2b}$ は極位数が $(5,-5)$ または $(-5,5)$ の単元となる。
+
+しかし $\mathcal R$ の非定数単元の正の極位数は六以上である。
+実際、$\mathcal B$ での共役との積は多項式の単元なので定数である。
+$h(u)$ を法とした像を $J(U)$ と書くと、
+$J(U)J(-u-U)$ はこの同じ定数である。
+一方 $J(u)J(U)J(-u-U)$ は $h$ の三根に関する対称式だから定数である。
+これは三根が相異なることを要しない。従って $J(u)$ は定数であり、
+$\C[u]/(h)\to\mathcal B/(h)$ の単射性から $J$ 自身が法 $h$ で定数となる。
+その定数で割り、単元を $P_0+wQ_0$ と書くと
+$P_0^2-\Delta Q_0^2=1,\ h\mid Q_0,\ h^2\mid P_0-1$ を得る。
+$P_0$ はこの単元と逆元の平均なので、次数は正の極位数に等しい。
+これが五となることはなく、矛盾を得る。
+\end{proof}
+
+\subsection{二端の近似根の次数が整除順に並ぶ場合}
+\label{subsec:line-cubic-refine}
+
+\begin{theorem}\label{th:line-cubic-refine}
+両端の特性指数から得た近似根の次数 $D_i$ を合わせた集合が、
+整除関係で全順序になるとする。
+一になる直前の最大公約数を $g_+,g_-$ とし、
+$g_+>g_-$ となるよう端を選ぶ。$K$ を、合わせた集合の中で $n/g_+$ の次の次数を $n/g_+$ で割った数とすると、
+\[
+                   \gcd(g_-,K)\le4
+\]
+である。また $g_+=g_-$ の場合も含め、$n$ が素数の冪ならその素数は $2$ または $3$ である。
+\end{theorem}
+
+\begin{proof}
+\smallskip\noindent\textbf{中間の次数の近似根。}
+一つの端で命題\ref{prop:line-cubic-primitive}の近似根の証明の記号を使う。
+ここでは $a$ の取り直しを行わない。
+$F$ の $m/n$ 乗の多項式部分を $Q[m]$ とする。
+$D_i$ と $D_{i+1}=k_iD_i$ の間に $m=bD_i,\ 1\le b<k_i$ を取れば
+\begin{equation}\label{eq:line-cubic-refinement}
+          Q[m](a)\text{ の最高部は }Q[D_i](a)^b\text{ の最高部に等しい。}
+\end{equation}
+最後の段でも $D_{i+1}=n$ として用いる。
+
+実際、$g=g_{i-1},\ L=L_i,\ \lambda=\lambda_i$ とし、
+$T=A_i(v)+zv^{\gamma_i}$ での $v$ の最大指数を $\omega$ と書く。
+$F=L^g+\sum_{j=1}^g S_{g-j}L^{g-j}$ で
+$\deg_T S_{g-j}<D_i$ である。
+前の近似根の証明から $\omega(S_{g-j})\le j\lambda$ であり、
+等号なら $k_i\mid j$ である。実際、$F$ の最高部の $z$ の指数は
+全て $k_i$ の倍数である。また多項式 $B$ を $L^c$ で割った商の
+$\omega$ は $\omega(B)-c\lambda$ 以下である。
+これは $L$ 進展開の各項の最高部が $z$ の異なる冪を持つことによる。
+
+$F^{b/g}$ の二項展開で $L^b$ 以外の項は定数倍を除いて
+\[
+       S_{g-j_1}\cdots S_{g-j_h}L^{b-J},\qquad
+                  J=\sum j_i,\quad h\ge1
+\]
+である。多項式部分の $\omega$ は上の商の評価から $b\lambda$ 以下であり、
+どれかの因子で不等号が厳密ならそれ未満である。
+全て等号なら $J\ge hk_i$ だから $J-b\ge h$ であり、
+分子の $T$ 次数が $hD_i$ 未満なので多項式部分は零である。
+多項式部分に寄与し得る項は有限個である。
+従って $L^b$ の最高部だけが残る。$a$ に戻してもその係数は消えない。
+
+\smallskip\noindent\textbf{共通の基底。}
+二つの集合を合わせて重複を除き $n$ を加えたものを
+$1=M_1<\cdots<M_{s+1}=n$ と並べる。
+$B_i=Q[M_i](a),\ k'_i=M_{i+1}/M_i$ とする。
+\[
+              \prod_{i=1}^s B_i^{a_i},\qquad 0\le a_i<k'_i
+\]
+は $\C[x^{\pm1}]$ 上の基底であり、両端のそれぞれで極位数が法 $n$ で相異なる。
+実際、各端において元の列で隣り合う二つの近似根次数の間に挿入した桁をまとめると、
+式\eqref{eq:line-cubic-refinement}により元の基底と同じ最高部を持つ。
+$w_i=\delta_+ B_i+\delta_- B_i$ は非負であり、
+最大の桁を全て取ると式\eqref{eq:line-cubic-poles}より
+\[
+                    \sum_i(k'_i-1)w_i=2t .
+\]
+ここで各端における和と共役の差の指数の和との一致は
+命題\ref{prop:line-cubic-primitive}と同じ望遠和である。
+
+$m=\gcd(g_-,K)\ge5$ と仮定する。
+$M_I=n/g_+,\ M_J=n/g_-$ と書けば $I<J=s$ である。
+各 $(\delta_+ B_i,\delta_- B_i)$ を法 $m$ で見ると
+\[
+                  I:(-t,0),\qquad J:(0,-t)
+\]
+以外は全て $(0,0)$ となる。
+実際、各端の最後の近似根より前では極位数が対応する $g_\pm$ の倍数、
+最後では $-t$ と合同かつ $g_\pm$ と互いに素である。
+$+$ 側の最後の次数より大きい $M_i$ では、式\eqref{eq:line-cubic-refinement}により
+最後の極位数の $M_i/M_I$ 倍となり、この倍率は $K$ で割れる。
+従って $t$ は $m$ と互いに素、$w_I,w_J\ge1$ である。
+定理\ref{th:line-cubic-twelve}から $I>1$ であり、第一の幅 $w_1$ は
+定理\ref{th:line-cubic-general}の両端の狭義不等式から正である。
+実際、最大の差の指数を $e_\pm$ とすると $\pm nb+ne_\pm>0$ で、
+$w_1=e_++e_->0$ となる。従って $w_1\ge m$ である。
+$k'_J=g_-,\ k'_I=K$ はともに $m$ 以上だから
+$2t\ge m+2(m-1)\ge13$、ゆえに $r=t-2\ge5$ である。
+
+$e=3,4$ に対し、$Y,Z$ のうち対応する元を基底で展開し、
+$+$ 側で極位数 $e$ を与える単項式を取る。$x$ の冪も含めて考える。
+$-$ 側でもその極位数は $e$ 以下であり、両方で $r$ 未満だから
+$\mathcal B$ の中の $u$ の多項式であり、両側で $e$ となる。
+従って $a_I\equiv a_J\not\equiv0\bmod m$ であり、
+各々正で和は $2e$ 以下である。もし両者が異なるなら、
+和は $m+2$ 以上なので $e=4,\ m=5,6$ となる。
+$w_I\equiv w_J\equiv-t\bmod m$ より両方の幅が一でなければ
+幅の総和が八を超える。他の正の幅は $m$ 以上なので
+$a_I+a_J=8$、差の絶対値は偶数で六以下となる。
+従って $m=6$ で二桁は一と七になるが、
+$-ta_I\equiv4\bmod6$ かつ $t$ は奇数なので矛盾する。
+よって $a_I=a_J$ である。
+残りの幅の和 $2e-a_I(w_I+w_J)$ は非負の $m$ の倍数で六以下である。
+五となるには $m=5$ かつ $a_I(w_I+w_J)\le3$ が奇数となる必要があるが、
+正で法五で合同な二つの幅の和は三にならない。
+六となれば $m=6,\ e=4,\ a_I=1$ となり、再び偶奇が合わない。
+従って二桁を除く全ての因子は単元である。
+よってある単元 $U_e$ と正整数 $j_e$ に対して
+$U_e(B_I B_J)^{j_e}$ の極位数は $(e,e)$ となる。
+幅を比較して $j_4>j_3$ を得るから、前命題と同じ商で矛盾する。
+
+$n$ が素数の冪なら整除順の仮定は自動的であり、
+$g_+=g_-$ なら命題\ref{prop:line-cubic-last}、
+異なるなら上の不等式から素数の上界が従う。
+\end{proof}
+
+\begin{corollary}\label{cor:line-cubic-ordered}
+二端の次数を合わせた集合が整除関係で全順序なら、
+$n\le28$ および $n=32,64$ は起こらない。
+整除順を仮定しなくても、二十八以下なら $n=12,15,18,21,24$ に限る。
+従って一般にも $n\ge12$ であり、素数冪の場合は
+$2^a$ で $a\ge7$、または $3^a$ で $a\ge4$ に限る。
+さらに $2$ の冪では二端の次数列が一致することはない。
+\end{corollary}
+
+\begin{proof}
+\smallskip\noindent\textbf{各段の極位数の補正。}
+一端における $g_{i-1},D_i,k_i,\gamma_i,\lambda_i$ は
+命題\ref{prop:line-cubic-primitive}の近似根の証明と同じとする。
+$b$ は定理\ref{th:line-cubic-general}の最高係数の指数である。
+各端で $l_i=\lambda_i\pm bD_i$ とすれば
+\[
+ \sum_i(k_i-1)l_i=t\mp b,\qquad
+ l_{i+1}<k_i l_i,\qquad
+ \gcd(g_{i-1},l_i\mp bD_i)=g_i .
+\]
+第一式は式\eqref{eq:line-cubic-poles}と $\sum_i(k_i-1)D_i=n-1$、
+第二式は $\lambda_{i+1}=k_i\lambda_i+\gamma_{i+1}-\gamma_i$ による。
+定理\ref{th:line-cubic-general}で方程式の左辺を
+$\delta=\gamma_i$ で評価すると $g_{i-1}l_i$ である。
+従って $l_i\le0$ なら組の大きさは $g_{i-1}$ 以上となり、
+より正確には $\mu_n$ の安定化群の包含から $g_{i-1}$ の倍数となる。
+実際、$\gamma_i$ 以上の切り方では、指数が $\gamma_i$ より大きい部分を
+固定する $\mu_{g_{i-1}}$ も切り出した部分を固定する。
+よって最後の段で $g_{i-1}=3$ の場合を除き $l_i>0$ である。
+
+\smallskip\noindent\textbf{二の冪で次数列が一致するとき。}
+各 $w_i$ は正であり、二つの $\lambda_i$ がともに $g_i$ の奇数倍なので、
+$w_i\ge2g_i$ となる。従って
+\[
+                 2(n-1)\ge2t=\sum_i(k_i-1)w_i\ge2(n-1)
+\]
+である。最後の近似根 $G$ で両側の $l_i$ は一となる。
+命題\ref{prop:line-cubic-last}により最後の $g=g_{i-1}$ は二か四である。
+二なら $x^b G^2$ の両極位数が二となり、$r=n-3\ge5$ と
+式\eqref{eq:line-cubic-intersection}に反する。
+四なら同命題の $Y$ の展開で $j_3\equiv3\bmod4$ となり、
+$V=2$ なので $R_3$ は単元である。
+共通基底では定数以外の単項式の幅が正なのでこの単元は $x$ の冪の定数倍である。
+実際、各基底項の両極位数は単元の両極位数以下であり、和は零以下でなければならない。
+よって $3=3(1-bn/4)+mn$ となる整数 $m$ があり、
+$4\mid b$ を得る。すると $x^{b/4}G$ の両極位数が一となり矛盾する。
+
+\smallskip\noindent\textbf{有限範囲。}
+系\ref{cor:line-cubic-square}と定理\ref{th:line-cubic-pell}により、
+整除順の場合に調べるべき次数は次の表の第一行と第三行で尽きる。
+第二行と第四行はそれぞれ下記の列挙で整除順の条件までを満たす組の数である。
+\[
+\begin{array}{c|rrrrrrrr}
+ n&8&10&12&14&15&16&18&20\\
+ \text{組数}&10&2&946&2&749&63&23505&55\\ \hline
+ n&21&22&24&26&27&28&32&64\\
+ \text{組数}&3382&4&510944&6&175338&113&622&16850
+\end{array}
+\]
+$a$ に $x$ の冪を掛ければ $b$ が $n$ の倍数だけ変わる。
+端も交換して $0\le b\le n/2$ とする。
+$4\le t<n$ として、各端で $g_0=n$ から上の三条件により $l_i$ を順に列挙する。
+最初は両端で正かつ和が $w_1\le2t$ なので $1\le l_1<2t$ である。
+最後以外では $1\le l_i<k_{i-1}l_{i-1}$ とし、
+$g_{i-1}$ が三の倍数でなければ以後も全て正なので残りの和未満とする。
+最後の値は残りの和を $g_{i-1}-1$ で割って決める。
+定理\ref{th:line-cubic-twelve}から二段以上を取る。
+
+整除順の組で各 $M_i$ の両極位数を式\eqref{eq:line-cubic-refinement}
+から求め、負の幅を除く。共通基底で $+$ 側の極位数が $e$ と法 $n$ で合同な
+単項式の幅を $H(e)$ とする。$x$ の冪を掛ければ $+$ 側を $e$ とでき、
+反対側の最小の極位数は $H(e)-e$ となる。
+従って次の三条件が必要である。
+\[
+\begin{gathered}
+ H(e)=2e\qquad(3\le e<r),\\
+ -r<e<r,\ H(e)-e<r\quad\Longrightarrow\quad H(e)=2e,\ e\notin\{1,2\},\\
+ H(i+j)\le H(i)+H(j)\qquad(i,j\in\Z/n).
+\end{gathered}
+\]
+前二式は式\eqref{eq:line-cubic-intersection}と $u^{e-3}h\in\mathcal R$ による。
+最後の式は最小を与える二つの元の積を取れば分かる。
+
+この整数計算を再現する \texttt{scripts/check\_cubic\_pell.py} の
+\texttt{chains} と \texttt{ordered} を用いると、残る組は
+$(n,t,b)=(15,11,7),(21,14,10),(27,17,13)$ に各一つである。
+全てで $M_2=n/3$、$B_1$ の両極位数は $(1-b,2+b)$ である。
+従って $x B_1^2$ の極位数は両方とも三であり、$r>3$ なので
+$h$ の一次式である。系\ref{cor:line-cubic-square}の次数九と同様に、
+$h$ を法として $B_1^2$ が定数になり、長さ三の像を生成できない。
+
+\smallskip\noindent\textbf{整除順に並ばず、三の倍数でない次数。}
+$n=10,14,20,22,26,28$ を調べる。
+この場合は全ての $l_i$ が正なので各端の和から $|b|<t$ を得る。
+従って共通基底がなくても $l_1<2t$ の列挙が有効である。
+上と同じ列挙で整除順に並ばない組の数は順に $2,3,45,4,4,69$ である。
+
+二端の次数の和集合から $d$ を取り、各端で $D_i\le d<k_iD_i$ となる
+$i$ を選ぶ。両端とも $D_i\mid d$ のときだけ式\eqref{eq:line-cubic-refinement}
+を適用して $Q[d](a)$ の両極位数 $P,Q$ を計算する。
+$P+Q<0$ は不可能である。さらに $1\le m\le n$ について
+\[
+       j=\left\lfloor\frac{r-1-mP}{n}\right\rfloor,\qquad
+       E=mP+nj,\qquad F=mQ-nj
+\]
+とする。$x^jQ[d](a)^m$ により、$F<r$ なら
+$E=F$ かつ $E\notin\{1,2\}$ である。
+$d=1,\ m\le2$ ならこのとき $E=3$ も上記の長さ三の像から不可能である。
+同じスクリプトの \texttt{nonordered} で調べると、
+六つの次数でこの必要条件を通過する組は一つもない。
+これで二十八以下に残るのは $12,15,18,21,24$ のみであり、
+いずれも整除順に並ばない場合に限られる。
 \end{proof}
