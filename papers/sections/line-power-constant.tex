@@ -177,3 +177,74 @@ $s\ge2,\ S>L$、軸の $Z=\infty$ 上は一点で $\chi$ は極を持つ。
 ところが $r=1$ なので $M=s$ は一を割らない。
 従って同定理の一次の場合だけが残る。
 \end{proof}
+
+\begin{corollary}\label{cor:line-power-finite}
+$h>1,\ n_s n_l\ne0$ とし、軸の $Z=\infty$ 上で $\chi$ が零にならないと仮定する。
+$D_1=d_K/k,\ A=LD_1-1,\ d_1=kD_1/r$ は正整数である。
+$N=\deg_a f,\ H=N-sL$ とすると次の二つに限られる。
+\begin{enumerate}
+\item $N=sL>lL$、$s\mid k$。このとき $Z=\infty$ 上に $\chi$ の有限非零値がある。
+\item $N>\max(s,l)L$。このとき $Z=\infty$ 上では全て極であり、
+$M\mid\gcd(H,h)$ かつ
+\[
+                 A\mid L+d_1 H/M,\qquad \gcd(A,d_1)=1 .
+\]
+\end{enumerate}
+特に $N=lL>sL$ は起こらない。
+\end{corollary}
+\begin{proof}
+$h>1$ なので系\ref{cor:line-short-top}より $J(t)=J_0(t^k)$、
+また $r=1$ または $k$ である。軸の有限の $Z$ 上では補題\ref{lem:line-power-resultants}
+と同じ計算が使える。$\deg_a Y=S=sA$ であり、水平部の二根の表示も変わらない。
+$Z=\infty$ 上で $\chi$ が有限非零値 $\alpha$ を取れば、そこでは $a$ に極がある。
+$f$ の最高係数が $\alpha$ で消えなければ、軸上の $f$ の極位数が
+$N\ge2L>2h$ 以上になり不可能である。従って水平部で $a$ が発散する枝が
+$\chi=\alpha$ にあり、$u=\infty$ である。実際、有限の $u$ で $p\ne0$ なら
+二重被覆は有限で、$p=0$ なら $\chi$ は零か極である。
+ゆえに $N=\max(s,l)L$ のときに限り、この有限非零値があり得て、値は一つである。
+逆にこの等号のとき有限非零値があることは $S\nmid L$ と同補題による。
+
+$\chi=0$ での $Y,f$ の最高係数の零位数を $C,b$ とする。
+一中心から他の短い中心への差の位数の和を $\sigma$ と置くと
+\[
+    sC=kD_1-rA(1+\sigma),\qquad Sb=CN+h-L\mathbf1_{H=0}.
+\]
+第一式は各中心の $rA$ 根について式\eqref{eq:line-bound-short}と同じ積、
+第二式は補題\ref{lem:line-power-resultants}の零での終結式である。
+$H=0$ なら短い根だけで $f$ の全根が得られ、
+$k=sb+rL(1+\sigma)$。従って $s(C-D_1b)=r(1+\sigma)$ から $s\mid k$ を得る。
+
+$H>0$ とする。定理\ref{th:line-power-constant}で $M\mid H$ を示す議論は、
+$\chi=0$ での上記二式と $u=\infty,\ \chi=0$ の外側の $H$ 根だけを使い、
+$\chi=\infty$ 側の最高係数を使わない。従ってここでも $M\mid H$、また $M\mid h$ となる。
+$n=H/M$ とすれば
+\[
+    Sb=(d_1-A(1+\sigma))(rL+n)+h
+       \equiv L+d_1 n\pmod A .
+\]
+これが二番目の整除性と、$\gcd(A,L)=1$ による互いに素性を与える。
+
+最後に $N=lL>sL$ とすると $l=s+1,\ H=L$ であり、
+$M\mid\gcd(h,k)$ となる。$n=L/M$ は $A$ と互いに素なので $A\mid M+d_1$ である。
+$r=1$ なら $M+kD_1\le h+kD_1\le LD_1=A+1$ だから
+$M=hD_1-1$、従って $D_1=1,\ h=2,\ s=M=1$ である。
+$r=k>1$ なら $M+D_1\le h+D_1\le A$ より
+$M=(L-1)D_1-1$、従って $D_1=1,\ k=2,\ M=h=2$ となる。
+後者では $S=12,\ N=20$ となり $Sb=CN+2$ は成立しない。
+
+前者では $S=L-1,\ N=2L,\ C=-1,\ b=-2$ となる。
+唯一の短い中心を平行移動で零とする。$\chi\to0$ で $Y$ の全根は零に向かい、
+外側の $L$ 根では $Y=p(u)$ が $\chi$ に関して一位の極を持つ。
+最高係数も一位の極だから、外側の根での $a$ はいずれも有限非零の値に向かう。
+しかも同じ一点から来るので極限は共通である。従って $1/u$ 位数で
+外側の根相互の差は一位以上であり、微分の極の比較から
+\[
+                    (L-2)L-1\le 2L-(L-1)=L+1 .
+\]
+ゆえに $L=3$ である。このとき $S=l=2$ なので $\chi$ の極は
+$Z=-1$ で尽き、$Z=\infty$ 上は全て先の $\alpha$ に行く。
+$\alpha$ での終結式では、水平部の $Y$ の位数の和は $-L$、
+軸の $f$ の位数の和は $-2h$ である。
+従って最高係数の位数を $b_\alpha,C_\alpha$ とすると
+$2b_\alpha-6C_\alpha=3-4=-1$ となり矛盾する。
+\end{proof}
