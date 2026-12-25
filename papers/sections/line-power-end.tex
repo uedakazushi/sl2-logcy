@@ -1,0 +1,143 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{一般のレベルに達するまでの長い枝}
+\label{subsec:line-power-end}
+
+\begin{theorem}\label{th:line-long-end}
+定理\ref{th:line-long-face}の仮定で
+$\mathcal D=\sum D_{ijl} f^iY^{-j}Z^l$ と書く。
+$D_{ijl}\ne0$ ならば
+\[
+          kj+hl\le 2Lh .
+\]
+等号となる項は
+$\delta p_L^2 Z^{2L}+\lambda_0 fY^{-h}Z^{L+h}$ の二項だけである。
+一般の $f=\xi$ の滑らかな射影模型上、長い枝から来る点での
+$Y$ の零の位数の和は $k$、$Z$ の極の位数の和は $h$ である。
+\end{theorem}
+\begin{proof}
+長い枝の座標で $z=t^b,\ W=t^{-a}v$ と置く。
+$0<a/b\le h/L$ とし $a,b$ は互いに素な正整数である。
+$n=bh-aL$ と置く。$f$ の先頭は範囲全体で $c_1 t^n v^L$ となる。
+実際、定理\ref{th:line-long-face}の証明で二つの端の先頭がともに
+$z^h c_1 W^L$ と分かったからである。
+$Y,Z,X$ では正で十分小さい $a/b$ で、それぞれ
+\[
+      t^{b-a}v u_0,\qquad t^{-a}v g_1,\qquad t^{-b-a}v i_0
+\]
+が先頭で、三つの係数は非零定数である。
+初めて他の項がこれらと同じ位数を持つ比率を考え、
+そのような比率が端までになければ端を使う。
+係数は $W$ の次数が有界で $z$ の Laurent 級数なので、
+各 $W$ 次数で最小の $z$ 指数だけを比較すればよい。
+この比率での先頭を
+\[
+    t^{b-a}v U(v^b),\qquad t^{-a}v G(v^b),\qquad t^{-b-a}v I(v^b)
+\]
+と書く。ここで $U,G,I$ は定数項がそれぞれ $u_0,g_1,i_0$ の多項式で、
+$UI=G^2$ である。本証明では前節の多項式とは別の記号として用いる。
+
+\smallskip\noindent\textbf{途中の比率。}
+$n>0$ とする。最終の拡大率での $Y$ の正の位数と
+$Z$ の極位数の和の上界 $L-1$ より
+\[
+                   n\deg U<k,\qquad n\deg G\le k-1 .
+\]
+例えば $G$ の次数 $j$ は $z^{aj}W^{1+bj}$ に対応し、最終の $z$ 極位数は
+少なくとも $(h+nj)/L$ である。命題\ref{prop:line-long-scale}の
+$mL$ 本で合計して $m$ で割ればよい。
+
+$\mathcal D$ の最大の極位数を項ごとに取って $P\ge 2aL$ とする。
+$Y^{-j}$、$j>0$ の係数を $(Z(Z+1)-f)^j$ で割って $X^j$ を使うと、
+最高の極に寄与するのは
+\[
+             f^i X^j Z^{l-2j},\qquad
+             0\le 2j\le l\le 2L,\quad
+             (b-a)j+a l-ni=P
+\]
+の形である。実際、$Z^2$ は $Z,-f$ より真に大きい極を持ち、
+$j\le0$ の項からは $Z^{2L}$ だけが候補になる。
+各列を割る前後の最高部は $X=Z^2/Y$ によって一対一に対応する。
+
+$f$ の先頭を一に規格化するため $T_0=t(c_1 v^L)^{1/n}$、
+$w=v^{b/n}$ と取り直す。分数冪は有限被覆上で取る。
+$X,Z,Y$ の $T_0$ に関する先頭係数は非零定数倍を含めて
+\[
+       A=w^{L+h}I(w^n),\qquad B=w^h G(w^n),\qquad
+       C=w^{-k}U(w^n)
+\]
+の形である。ここでは各多項式に定数倍を吸収し $AC=B^2$ としている。
+上の最高部で $f$ を一にしたものを $\Psi(A,B)$ と書けば
+$\Psi(A,B)=0$ である。さらに
+\begin{equation}\label{eq:line-long-wall}
+ \Psi_B+\frac{2A}{B}\Psi_A
+  =\begin{cases}
+       0 & P>2aL,\\
+       c_5 w^{2hL-h+1} C'/C & P=2aL ,
+    \end{cases}\qquad c_5\ne0 .
+\end{equation}
+実際、左辺は $f,Y$ 固定での $Z$ 微分の $T_0^{-P+a}$ の係数である。
+一方 $\omega=\mathrm d\log x\wedge\mathrm da_{\rm cyl}$ とし、
+ここだけ円筒の座標を $a_{\rm cyl}$ と書くと、$\omega$ の先頭は
+定数倍を除き
+\[
+ t^{2bh-a-1}\mathrm dt\wedge\mathrm dv
+   =\mathrm{const}\cdot T_0^{2bh-a-1}w^{-(2hL-h+1)}
+                      \mathrm dT_0\wedge\mathrm dw .
+\]
+$\mathcal D_Z\omega$ は $f^2\,\mathrm d\log f\wedge\mathrm d\log Y$ の定数倍なので、
+$2n-2bh+a=-(2L-1)a$ から式を得る。
+
+$P>2aL$ は不可能である。実際、$w$ について最小の指数
+$kj+hl$ を持つ項を集めると、同じ指数での $(i,j,l)$ の差は
+$(1,h,-k)$ の整数倍である。
+$l-2j$ は $L+h$ ずつ変わり、$0$ 以上 $2L$ 以下なので高々二項である。
+$\Psi=0$ および式\eqref{eq:line-long-wall}の左辺に $B$ を掛けた式で、
+この次数の係数とそれに $l$ を掛けたものの和がそれぞれ零となる。
+二項の $l$ は異なるので矛盾する。
+
+従って $P=2aL$ である。$\Psi(A,B)=0$ を微分して
+式\eqref{eq:line-long-wall}と合わせると
+\[
+       \Psi_A=c_5 w^{2hL-h+1}B'/A,\qquad
+       \Psi_B=-c_5 w^{2hL-h+1}A'/A .
+\]
+実際 $2B'/B-A'/A=C'/C$ は恒等的に零ではない。
+第二式から $A$ は原点以外に根を持てず、$I$ は定数となる。
+そこで $\Psi_B$ は原点の外で消えないから、
+定理\ref{th:line-long-face}の末尾と同じく原始 $(L+h)$ 乗根 $\epsilon$ に対して
+$B(w)-B(\epsilon w)$ は原点以外に根を持たない。
+$\deg B\le h+k-1<L+h$ なので $G$ も定数である。
+$UI=G^2$ より $U$ も定数となり、最初の競合に反する。
+これで端に至るまで三つの先頭が変わらない。
+
+\smallskip\noindent\textbf{一般のレベル。}
+$n=0$ とし、$r=\gcd(k,h)$ と置く。今度は $f$ の先頭が $c_1v^L$ である。
+各 $Y^{-j}Z^l$ の係数は $f$ の多項式のまま扱う。
+$kj+hl$ の最大値は $2Lh$ 以上で、それを与える項では
+$0\le2j\le l\le2L$ となる。ここでも $Z^2$ が $Z,-f$ より優越することを用いた。
+この最大値を与える項を先頭に代入すると、$v$ の指数は
+$l-j$ に $L$ の倍数を加えたものである。
+$l-j$ が $L$ を法として一致する項では $(j,l)$ の差は $(h,-k)$ の整数倍である。
+実際、同じ重みでの差は $(h/r,-k/r)$ の整数倍だからである。
+従って各剰余類で高々二項である。
+
+体積形式の同じ式から $\mathcal D_Z$ の $t$ に関する先頭は
+\[
+             c_6 t^{-(2L-1)a} v^{2L-1},\qquad c_6\ne0
+\]
+である。実際 $\mathrm d\log f$ の先頭は $L\,\mathrm dv/v$ であり、
+$\mathrm d\log Y$ の $\mathrm dt/t$ の係数は $b-a$ である。
+従って $\mathcal D=0$ および $Z\mathcal D_Z$ の比較で、
+最大値が $2Lh$ を超えれば先と同じ二つの式から矛盾する。
+等号のときも $2L$ と異なる剰余類は同様に消える。
+残るのは $(j,l)=(0,2L),(h,L+h)$ だけである。
+第一項の係数は $\delta p_L^2$ なので、第二項を消去すると
+$\mathcal D_Z$ の先頭係数は
+$k\delta p_L^2(vG(v^b))^{2L-1}$ となる。
+従って $G$ が定数、$UI=G^2$ より $U,I$ も定数である。
+$\mathcal D=0$ に戻れば第二項の係数は $v^L$ の定数倍であり、
+定理\ref{th:line-long-face}から $\lambda_0 f$ と決まる。
+
+最後に、$mL$ 本の根での $Y,Z$ の $z$ 位数はそれぞれ $k/L,-h/L$ である。
+$x-\alpha=z^m$ として共役を数えたので、各和を $m$ で割れば結論となる。
+\end{proof}

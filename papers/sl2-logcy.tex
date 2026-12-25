@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.117（研究草稿）}
+\date{2026年12月25日\quad v0.118（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -831,6 +831,16 @@ $B_p$ で $d_*\sim Z^{2L_p}/f^2$ なら、一般の切断の正規化で
 （定理\ref{th:line-power-two}、命題\ref{prop:line-power-residue}、\ref{prop:line-power-local}、
 定理\ref{th:line-power-cylinder}、補題\ref{lem:line-power-double}、
 定理\ref{th:line-power-beta}、\ref{th:line-power-zero}）。
+異なる二枝では $h=L_p-k$ とする。短い枝と長い枝の留数を合わせると、
+零切断の水平部での単元のノルムは、符号を選んで $p$ の定数倍となる。
+長い枝の近くで円筒の軸方向の座標を二つの異なる比率で拡大すると、
+$f=VY^h$ と置いた $f^2d$ から $Y$ の負冪は全て消え、
+$Y=0$ に残るのは $Z^{2L_p}$ と $V Z^{L_p}(Z+1)^h$ の二項だけである
+（命題\ref{prop:line-unequal-trace}、定理\ref{th:line-unequal-vertical}、
+補題\ref{lem:line-long-chart}、命題\ref{prop:line-long-scale}、定理\ref{th:line-long-face}）。
+さらに一般の $f$ の値まで拡大を続けても、他の項が途中で優越することはない。
+長い枝から来る $Y$ の零の位数の和は $k$、$Z$ の極の位数の和は $h$ となる
+（定理\ref{th:line-long-end}）。二乗型そのものの排除は未解決である。
 また両模型で $c_*,d_*$ が従属し、一次補正が $d$ の局所化で終わるなら、
 平面の標準表示で初項を消す分母より大きい分母が必要となる
 （系\ref{cor:line-upower-gap}）。
@@ -1398,6 +1408,10 @@ $N=6$ と $H_3(U,\Q)$ 上の交叉形式の消滅は
 \input{sections/line-power-beta}
 \input{sections/line-power-zero}
 \input{sections/line-upower}
+\input{sections/line-power-trace}
+\input{sections/line-power-scale}
+\input{sections/line-power-face}
+\input{sections/line-power-end}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

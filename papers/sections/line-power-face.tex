@@ -1,0 +1,82 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{長い枝が決める二項式}
+\label{subsec:line-power-face}
+
+\begin{theorem}\label{th:line-long-face}
+定理\ref{th:line-power-two}で $h=L-k>0$ とする。
+$V$ を新しい変数とすると
+\begin{equation}\label{eq:line-long-face}
+ \mathcal D(VY^h,Y,Z)\in\C[V,Y,Z],\qquad
+ \mathcal D(VY^h,Y,Z)|_{Y=0}
+      =\delta p_L^2 Z^{2L}+\lambda_0 V Z^L(Z+1)^h,\qquad \lambda_0\ne0 .
+\end{equation}
+命題\ref{prop:line-long-scale}では $d=1$ であり、
+$G=b_1 W,\ U=\kappa(1+b_1 W)$、$b_1\ne0$ となる。
+\end{theorem}
+\begin{proof}
+円筒の体積形式の比較を
+\[
+ \mathcal D_Z\,\mathrm d\log x\wedge\mathrm da
+        =c_2\frac fY\,\mathrm df\wedge\mathrm dY,\qquad c_2\in\C^*
+\]
+と書く。
+実際、定理\ref{th:line-power-beta}と同じく $d=0$ で $\mathcal D_Z=f^2d_Z$ である。
+$z,W$ 座標で左辺の二形式因子の位数は $2h-1$、右辺の位数も
+$2h-1$ である。従って $\mathcal D_Z$ は正則であり、その零次は
+\begin{equation}\label{eq:line-long-derivative}
+                 c_3 F(hFU'-F'U)/U,\qquad c_3\ne0 .
+\end{equation}
+これは $V_0=F/U^h$ が原点で $L$ 位で消えるので恒等的には零でない。
+
+$\mathcal D(VY^h,Y,Z)$ の $Y$ の最低次数が負とし、その係数を $A(V,Z)$ とする。
+$\mathcal D=0$ と微分の正則性から
+$A(V_0,G)=A_Z(V_0,G)=0$ である。
+従って $(V_0,G)$ の既約関係式 $P_1(V,Z)$ の二乗が $A$ を割る。
+実際 $V_0$ は非定数で、標数零なので $P_1$ は $Z$ 微分と互いに素である。
+$P_1(0,Z)\ne0$ であり $P_1(0,G)$ の原点での位数は少なくとも $L$ である。
+$G'(0)\ne0$ より $\deg_Z P_1\ge L$ だが、$Z^{2L}$ の係数は定数だから
+$\deg_Z A<2L$ である。これで負冪は消えた。
+
+$Y^0$ の係数を $\Phi(V(Z(Z+1))^h,Z)$ と書ける。
+実際、$[Y^{-ih}]\mathcal D$ は $(Z(Z+1)-f)^{ih}$ と $f^i$ で割れる。
+前者は $X$ の消去、後者は今示した負冪の排除による。二つは互いに素である。
+従って $\Phi(T_1,Z)$ は重み $(2h,1)$ で次数 $2L$、
+$\Phi(0,Z)=\delta p_L^2 Z^{2L}$ である。
+
+$T_1=F B_1^h$ として $\Phi(T_1,G)=0$ を微分する。
+$V$ を固定した微分\eqref{eq:line-long-derivative}を使うと
+\[
+    \Phi_{T_1}(T_1,G)(G(G+1))^h V_0'
+         + c_3 F(hFU'-F'U)G'/U=0 .
+\]
+従って
+\[
+      \Phi_{T_1}(T_1,G)=c_3 FG'/B_1^h,\qquad
+      \Phi_Z(T_1,G)=-c_3 F T_1'/B_1^h .
+\]
+$F$ が消えない点で $B_1$ が消えれば第二式の右辺に単純極が生じる。
+従って $B_1$ の根は $F$ の根に限られる。
+
+$d>1$ なら前命題の部分群の非自明な元 $\zeta$ で $z$ を $\zeta z$ に移し、
+$x,a$ を保つ。このとき $W$ は
+$\zeta^{1-q}(W+\rho)-\rho$ に移る。
+$X$ の $z^{-1}$ の係数 $B_1$ はこの変換で $\zeta$ 倍になるので
+固定点 $-\rho$ で消えるが、$F$ はそこで消えない。よって $d=1$ である。
+従って $F=c_1 W^L$、$G(G+1)=B_1U$ と $G'(0)\ne0$ から
+$B_1$ は $W$ の非零定数倍である。
+
+さらに $R=1+h/L$ である。実際、$w$ 有限の組が $L$ 根だけとなり、
+零次の式の $w^L$ 係数は非零なので $RL=L+h$ である。
+$w$ での $Y$ の正の位数から $(R-1)\deg U<1$、
+従って $2\deg G=1+\deg U<1+L/h$ である。
+$T_1$ は $W^{L+h}$ の非零定数倍で、$\Phi_Z(T_1,G)$ は $W\ne0$ で消えない。
+原始 $(L+h)$ 乗根 $\epsilon$ に対し $G(W)-G(\epsilon W)$ に
+非零の根があれば陰函数の一意性によりこの差は恒等的に零となる。
+一次係数は非零で $\deg G<L+h$ だから $G=b_1W$ を得る。
+これで $U$ の表示も従う。
+
+最後に $\Phi$ は $T_1-c_4 Z^{L+h}$ で割れる。商の重みは高々 $k$ で、
+$T_1=c_4 Z^{L+h}$ に制限すると $\Phi_{T_1}$ の式から $Z^k$ の定数倍になる。
+制限の核の非零元は重みが少なくとも $L+h$ なので商自体がこの単項式である。
+ゆえに式\eqref{eq:line-long-face}が成立する。
+\end{proof}
