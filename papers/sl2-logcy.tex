@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.115（研究草稿）}
+\date{2026年12月25日\quad v0.116（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -823,11 +823,13 @@ $c_*,d_*$ が代数的に独立な場合に一次補正が $d$ の局所化で�
 
 $B_p$ で $d_*\sim Z^{2L_p}/f^2$ なら、一般の切断の正規化で
 平面の補集合は交わらない二直線である。
-二枝で $f$ の消滅位数が等しいとき、零切断での二次式は必ず重根を持つ。
-二球面の交叉と留数を用いて、単根なら零切断の円筒に直線を一本加えた
-平面を作り、その上の $Y$ の次数から矛盾を得る
+二枝で $f$ の消滅位数が等しいとき、零切断の二次式は $\delta t^2$ に限られる。
+実際、非零根があれば二球面の交叉と留数を使って、
+零切断の円筒に直線を一本加えた平面を作れる。
+重根の場合には正規化で $Y$ の消滅位数が二となることも考慮して、
+平面上の $Y$ の次数から矛盾を得る
 （定理\ref{th:line-power-two}、命題\ref{prop:line-power-residue}、\ref{prop:line-power-local}、
-定理\ref{th:line-power-cylinder}、\ref{th:line-power-beta}）。
+定理\ref{th:line-power-cylinder}、補題\ref{lem:line-power-double}、定理\ref{th:line-power-beta}）。
 また両模型で $c_*,d_*$ が従属し、一次補正が $d$ の局所化で終わるなら、
 平面の標準表示で初項を消す分母より大きい分母が必要となる
 （系\ref{cor:line-upower-gap}）。
@@ -1391,6 +1393,7 @@ $N=6$ と $H_3(U,\Q)$ 上の交叉形式の消滅は
 \input{sections/line-power-residue}
 \input{sections/line-power-local}
 \input{sections/line-power-cylinder}
+\input{sections/line-power-double}
 \input{sections/line-power-beta}
 \input{sections/line-upower}
 \input{sections/involution}

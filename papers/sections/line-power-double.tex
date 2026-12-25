@@ -1,0 +1,108 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{零切断での非零重根と正規化}
+\label{subsec:line-power-double}
+
+\begin{lemma}\label{lem:line-power-double}
+定理\ref{th:line-power-two}で $k=L,\ b_0=0,\ A\ne0$ と仮定する。
+命題\ref{prop:line-power-local}の指数 $r$ は奇数である。
+$H_0=(D=0)$ の正規化 $N_0$ は平面であり、
+$G_{d=0}$ の補集合は一本の直線 $C'$ である。
+ある座標 $x,y$ と Laurent 多項式 $P_0$ に対し
+\[
+         x=c^{\pm1},\qquad C'=(x=0),\qquad
+         a=P_0(x)+x^{2-r}y,\qquad \ord_{C'}Y=2
+\]
+となる。ここで最後の位数は $C$ の近傍で測る。
+\end{lemma}
+
+\begin{proof}
+$t_0=-A/(2\delta)\ne0$ とする。
+$\beta=A^2/(4\delta)\ne0$ だから $\Gamma\cap C$ の上で
+$d$ は非零定数である。従って $N_0$ は $C$ の逆像の外で
+$G_{d=0}$ と一致する。これは定理\ref{th:line-power-two}と同じ有限双有理性による。
+$C$ の近くで $t$ を添加し $f$ を消去すると
+\[
+                   d=w^2+Y^rh(u,Y)
+\]
+であり、$Y=0$ 上で $t=t_0$ である。
+$u$ を固定した法方向で正規化を取るとき、一般点で $r$ が偶数なら
+$w/Y^{r/2}$、奇数なら $w/Y^{(r-1)/2}$ を添加すればよい。
+偶数の場合の二次剰余環は $W^2=-h(u,0)$ で与えられる。
+この二次式は函数体上でも使える。実際 $w$ は
+$t$ から $\partial_t d=0$ の解を引いて単元の平方根を掛けたものであり、
+陰函数の係数は $u$ の多項式、平方根の定数項は $\sqrt\delta$ である。
+
+\smallskip\noindent\textbf{単元の位数の和。}
+$C$ の上の素因子を $C_i$、$C_i\to C$ の次数を $e_i$、
+$\nu_i=\ord_{C_i}c$ とすれば
+\begin{equation}\label{eq:line-power-double-norm}
+                         \sum_i e_i\nu_i=\pm1 .
+\end{equation}
+実際、$t_0$ の近くでの $d=0$ は $(u,Y)$ 上有限平坦な二枚の被覆である。
+$Y\ne0$ では $c$ は単元なのでそのノルムは $Y^v$ と正則単元の積となる。
+これは $c$ と $1/c$ が $Y$ の冪を分母として正則であることから従う。
+$Y=0$ の一般点で正規化して付値を取れば $v=\sum e_i\nu_i$ である。
+従って $p$ の重複度 $s$ の根の近くで $Y=p(u)$ に制限したノルムの位数は $sv$ である。
+
+一方、この制限は例外面上で $e=t/p(u)^L$ を代入したものとなる。
+命題\ref{prop:line-power-residue}により、一般の $\lambda$ で両根を合わせた
+$b\,\mathrm d_uc$ の留数は共通の符号を除き $s$ である。
+この和は $\lambda=0$ に特殊化できる。同命題の証明の通り
+$t^j\,\mathrm d_u t$ の和は根の冪和の微分を使えばよく、
+分母には $p$ の冪しか残らない。
+特殊化後の和は $bc=-1$ よりノルムの対数微分の負である。
+ここでは重根でも、冪和を重複度込みで取ることにより同じ式が成り立つ。
+従って $sv=\pm s$ である。
+
+\smallskip\noindent\textbf{偶数の場合の自己交叉。}
+$r=2j$、$j\ge1$ とする。式\eqref{eq:line-power-double-norm}より、
+二次の剰余体拡大は不可能なので二本の次数一の成分がある。
+$\mathrm d\log c\wedge\mathrm da$ は各成分の一般点で $j$ 位の極を持つ。
+実際、$t_0\ne0$ より三形式は
+$\mathrm du\wedge\mathrm dY\wedge\mathrm dw$ の単元倍で、
+$d$ による留数には $2w$ が分母に入る。
+
+定理\ref{th:line-power-cylinder}の完備化による交叉数の計算を使う。
+ここでは得たコンパクトサイクルの自己交叉は必ず負である。
+実際、正規化 $N_0$ はアフィンなので、射影閉包の解消上でこの類は
+境界に台を持つ超平面切断の引き戻しと直交する。
+その引き戻しの平方は正であり、完備化は有理曲面だから
+交叉形式の指数定理を適用できる。サイクルは一般点の横断円板と
+円筒内の鎖で作り、少なくとも一つの $C_i$ の狭義変換と非零の交叉を持つ。
+
+$\nu_i=0$ ならその成分の横断円板一つでよい。
+$c$ の制限が非定数なら、$a$ は極を持つ。
+実際、両座標が正則なら分離性によりこの一般点は円筒に入る。
+従って $\mathbb P^1_c\times\mathbb P^1_a$ での中心は
+$a=\infty$ の一般点であり、二つの一般横断円板の中心は異なる。
+このとき $c$ 方向の写像度も共通のブローアップ中心の寄与も零なので
+自己交叉は零となる。
+$c$ が非零定数 $\alpha$ に制限されるなら、
+$c-\alpha=s^{m_i}$ の表示で $a$ の最初の変動係数の指数は
+$q_i=1-m_i-j\le0$ である。従って同定理の $S_i\le0$ であり、
+式\eqref{eq:line-power-cyl-square}から自己交叉は非負である。
+いずれも矛盾する。
+
+両方の $\nu_i$ が非零なら和が $\pm1$ なので逆符号である。
+$m_i=|\nu_i|$ として二本の横断円板を係数 $m_2,m_1$ で合わせると、
+今度は $c^{\pm1}=s^{m_i}$ に対して $q_i=1-j\le0$ である。
+再び両方の $S_i\le0$ から自己交叉が非負になり矛盾する。
+これらの計算では二成分の交点や特異点を避けて円板を取る。
+式\eqref{eq:line-power-cyl-square}は一般の切断への移送を使わず、
+各横断円板の無限近点だけで計算した式なのでここにも適用できる。
+
+\smallskip\noindent\textbf{奇数の場合の座標。}
+$r$ が奇数なら命題\ref{prop:line-power-local}により
+$h(u,0)$ は非零定数である。従って正規化は $C$ の上で全て滑らかで、
+$C$ の逆像の被約曲線 $C'$ は $C$ に同型に写る。
+そこで $Y$ の位数は二、$w$ の位数は $r$ である。
+式\eqref{eq:line-power-double-norm}により
+$\operatorname{div}(x)=C'$ となるよう $x=c^{\pm1}$ を選べる。
+二形式 $\mathrm d\log x\wedge\mathrm da$ の位数は
+$\mathrm du\wedge\mathrm dY/(2w)$ の位数 $1-r$ である。
+従って $a$ の $x$ 展開で $2-r$ 未満の係数は全て定数である。
+その部分を $P_0(x)$ とすれば $y=x^{r-2}(a-P_0(x))$ は正則で、
+$\mathrm dx\wedge\mathrm dy$ は全体で零点を持たない。
+系\ref{cor:line-section-single}と同じく、$y$ は $C'$ 上の一次の座標となり、
+$(x,y)$ は平面への同型を与える。
+\end{proof}
