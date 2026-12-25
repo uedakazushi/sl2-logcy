@@ -4,57 +4,71 @@
 
 \begin{theorem}\label{th:line-upower-harmonic}
 定理\ref{th:line-upower-triple}の仮定で $U=3u$ とする。
+$n$ を与える停止段の項の終段の指数を $p_n$ とする。
+定理\ref{th:line-next-adjacent}の停止段が終段より前なら $p_n=0$ とする。
 このとき
 \[
-                         n/q<25 .
+  \begin{array}{c|c|c}
+       b_0 & p_n & n/q\\ \hline
+       2&\le1 & <10\\
+       4&\le2 & <73/6
+  \end{array}
 \]
-また、定理\ref{th:line-next-adjacent}の停止段が終段なら、
-$n$ を与える項の終段の指数は四以下である。
+である。
 \end{theorem}
 \begin{proof}
 $u=2,\ U=6$ である。定理\ref{th:line-upower-triple}の $T_{ie}$ の分母指数を $d'$ と書き、
-$b_0=2,4$ の両方を扱う。$n$ を与える停止段の項の最初の重みを $s'$ とし、$s'\ge173/4$ と仮定し、
+$b_0=2,4$ の両方を扱う。$n$ を与える項の最初の重みを $s'$ とし、
 \[
        z_b=6-w/q=(3+2b_0-D/I)/6
 \]
 と置く。$2(1-D)<b_0 I$ より、次の表の上界がある。
 $\delta$ は今回は $-t$ 以下の数を選んでいる。
 \[
-\begin{array}{c|c|c|c|c}
- b_0& z_b\text{ の狭義上界}&\delta&z_a&z_c\\ \hline
- 2&3/2&0&2&9/2\\
- 4&13/6&1/6&10/3&9/2
+\begin{array}{c|c|c|c|c|c|c}
+ b_0& z_b\text{ の狭義上界}&\delta&z_a&z_c&m&z_d\\ \hline
+ 2&3/2&0&2&10/3&3&5\\
+ 4&13/6&1/6&10/3&4&4&16/3
 \end{array}
 \]
 実際 $b_0=4$ なら $D<-I$ である。
+定理\ref{th:line-next-adjacent}より $n\le p_n w+\tau$ である。
+また $b_0=2$ では $\tau/q=29/6,\ w/q<5$、
+$b_0=4$ では $\tau/q=25/6,\ w/q<4$ である。
+従って表の $p_n$ の上界を示せば $n/q$ の主張も従う。
 
+$p_n\ge m-1$ と仮定する。停止段は終段であり、
+$n-p_n w>-D\ge-1$ だから $n$ を与える項では $T_{id'}\ge6p_n$ であり、
+$s'\ge9p_n$ である。
 $z_a<z\le z_c$ に対し終段の重みを $6-z$ に下げ、
 $T_{id'}-zp>\delta$ の項だけを残す。
 残った項での $p$ の最大値を $P(z)$ とし、$p=P(z)$ の項の
-$T_{id'}$ の最大値を $T$ と書く。
-以下 $z$ を一時的に $131/24$ まで上げてもよい。
-実際 $6-z\ge13/24>\delta$ だから、前定理と同じく $n$ を与える項は残り、
+$T_{id'}$ の最大値を $T$ と書く。以下 $z$ を一時的に $z_d$ まで上げてもよい。
+実際 $6-z_d>\delta$ だから $n$ を与える項は残り、
 最初の重みの最大値は $W_\gamma\ge s'$ である。
-式\eqref{eq:line-triple-first}の第一式はこの範囲で成り立つ。
-$z>3$ の場合を確認すると、補題\ref{lem:line-jump-first}の証明で
-$L'=1+z/3<3,\ x'=1-z/6\ge13/144$ であり、
-$ix'-d'\le1-x'/\gamma$ までの切り詰めには $L'<u\gamma$ で十分である。
-二因子の議論も
-\[
-     1-x'/\gamma+\gamma-x'<5/2< (173/4)(13/144)/\gamma
-                                \le W_\gamma x'/\gamma
-\]
-により成立する。
 
-元の各項の直線次数は $n\le q s'$ 以下だから、$z_a<z\le z_c$ では
+式\eqref{eq:line-triple-first}の第一式は $z>3$ であっても
+\begin{equation}\label{eq:line-harmonic-range}
+                  (W_\gamma+5/2)(6-z)>45/2
+\end{equation}
+なら成立する。実際、補題\ref{lem:line-jump-first}の証明で
+$L'=1+z/3<3,\ x'=1-z/6>0$ であり、
+$ix'-d'\le1-x'/\gamma$ までの切り詰めには $L'<u\gamma$ で十分である。
+二因子の議論に要る $1-x'/\gamma+\gamma-x'< W_\gamma x'/\gamma$ が
+ちょうど式\eqref{eq:line-harmonic-range}である。
+
+$z_a<z\le z_c$ なら $W_\gamma\ge9(m-1)$ によりこの条件を満たす。
+元の各項の直線次数は $n$ 以下だから
 \[
-  P(z)<\frac{s'}{z-z_b},\qquad
-  \max\{s',3P(z)+T\}\le W_\gamma<(3+z)P(z)+2+5z/6 .
+  P(z)<\frac{n/q}{z-z_b},\qquad
+  \max\{9p_n,3P(z)+T\}\le W_\gamma<(3+z)P(z)+2+5z/6 .
 \]
-特に $P(z)=P_*\ge6$ であり、
+特に $P(z)=P_*\ge p_n+1\ge m$ である。
+実際 $P_*\le p_n$ なら $(6-z_c)p_n<2+5z_c/6$ となり両行で矛盾する。
+従って
 \[
        z_*=(T-\delta)/P_*>z,\qquad
-       z_*\le 9/2+(23/4)/6=131/24 .
+       z_*< z_c+(2+5z_c/6-\delta)/m\le z_d .
 \]
 
 \smallskip\noindent\textbf{最大の指数が一定である区間。}
@@ -73,7 +87,7 @@ $d_1\in\Z-T$ を次のように選ぶ。
  \end{array}
 \]
 ここでは $6T\in\Z$ である。$C=6P_*-T-d_1,\ E=C-1$ とすれば
-$C\ge(6-131/24)P_*-\delta-d_1>1$ である。
+$C\ge(6-z_d)m-\delta-d_1>1$ である。
 $d'\le E$ の項を先に引き、$S$ を $-b_0/2$ の僅かに下に取る。
 $k<h$ の場合にも $P_k/d^2$ のこの平面重みは $-b_0/6$ 以上である。
 従って定理\ref{th:line-upower-triple}の三係数の比較で
@@ -101,7 +115,15 @@ $\ell\le1$ なら $4-(3+b_0)/6$ 以下である。
 $d_1$ の表から $p=P_*-1,\ \ell=2$ に限る。
 分母の切り詰めを外して $z_*$ で切り直すと、
 この項は $z_*>b_0/2$ なので残り、$p=P_*$ の項は消える。
-式\eqref{eq:line-triple-first}の第一式より
+残る項の最初の重みから、切り直した後も
+\[
+      W_\gamma\ge 3P_*-1+T-b_0/6
+                    \ge m(3+z_*)-1+\delta-b_0/6 .
+\]
+この下界により式\eqref{eq:line-harmonic-range}は $z_*$ でも成立する。
+実際 $(m(3+z)+3/2+\delta-b_0/6)(6-z)$ は $z\ge z_a$ で減少し、
+$z=z_d$ で順に $151/6,\ 206/9$ である。
+よって式\eqref{eq:line-triple-first}の第一式から
 \[
       3P_*-1+T-b_0/6\le W_\gamma
              <3P_*-1+T-\delta-z_*/6 .
@@ -122,20 +144,18 @@ $P(z)$ の最小値を $P_-$、最大値を $P_+$ とすれば
 \[
  6\log\frac{z_c-6\delta}{z_a-6\delta}
  \le\sum_{p=P_-}^{P_+}\frac1p
- \le\frac16+\log\frac{P_+}{P_-},\qquad
- \frac{P_+}{P_-}<\frac{15/2+23/24}{z_a-z_b}.
+ \le\frac1m+\log\frac{P_+}{P_-},\qquad
+ \frac{P_+}{P_-}<\frac{p_n w/q+\tau/q}{(p_n+1)(z_a-z_b)} .
 \]
-最後は $s'<(15/2)P_-+23/4,\ P_-\ge6$ による。
-$b_0=2$ なら $6\log(9/4)<1/6+\log17$、
-$b_0=4$ なら $6\log(3/2)<1/6+\log(15/2)$ を要するが、
-いずれも $\exp(1/6)<6/5$ に反する。
-
-よって $n$ を与える停止段の項の最初の重みは $173/4$ 未満である。
-停止段が終段ならこの項で $n-pw>-D$ より $T_{id'}\ge6p$ であり、
-最初の重みは $9p$ 以上だから $p\le4$ である。
-停止段が終段より前なら $p=0$ である。従って
+$b_0=2$ なら右端は $10$ 未満である。
+$b_0=4$ なら $p_n+1\ge4$ より
+$(4+1/24)\cdot6/7=97/28$ 以下である。
+従って順に
 \[
-   n/q\le 4w/q+\tau/q<25 .
+     (5/3)^6<10\exp(1/3),\qquad (9/7)^6<(97/28)\exp(1/4)
 \]
-最後は $w/q\le 6-(7-1/I)/6,\ \tau/q\le 6-7/6$ による。
+を要する。前者は $\exp(1/3)<3/2$ に反し、
+後者は $\exp(1/4)<9/7,\ 97/28<(9/7)^5$ に反する。
+ここで指数函数の評価は二次以上の項の比を $1/12$ 以下として
+$\exp(1/4)\le1+1/4+(1/32)/(1-1/12)$ とすればよい。
 \end{proof}
