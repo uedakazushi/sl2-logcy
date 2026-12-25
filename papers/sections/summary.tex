@@ -1,9 +1,8 @@
 % !TeX root = ../sl2-logcy.tex
-\section{分類の現状と条件付きの主定理}\label{sec:summary}
-ここまでの結果を、無条件に示したことと、予想や未解決問題に依存することに分けてまとめる。
-証明は各定理の参照先にある。
+\section{厳密な開部分の分類}\label{sec:summary}
+単元階数と一般ファイバーで場合分けし、周囲の認識を使って各場合の実現と同型判定をまとめる。
 
-\subsection{無条件の分類}
+\subsection{構造による場合分け}
 \begin{theorem}\label{th:summary}
 $U\subset G$ を厳密な log CY 開部分とし、$\ell$ を定数を除いた単元の階数とする。
 定理\ref{th:holes}により $1\le\ell\le3$ であり、$U$ はちょうど次のいずれか一つに属する。$\ell=1$ の輪型では $U$ はアフィン化 $X$ から互いに交わらない直線を除いたもので（定理\ref{th:lines}）、
@@ -34,395 +33,13 @@ $(2,1,1)$ で値が零なら周囲の座標環の候補は有限個である（�
 $(M,N,R,S)=(2,4,2,3)$ だけである（系\ref{cor:zero-finished}）。
 この周囲は $Y_h\simeq B_{h/2}$ である（命題\ref{prop:zero-cubic-ambient}、\ref{prop:one-ambient}）。
 命題\ref{prop:cubic-open}で開部分の同型を判定し、多項式グラフの族と区別した。
-未決定なのはこの周囲が $G$ と同型になり得るかである。
-定理\ref{th:relative-cubic}で例外面を指定した同型を分類した。
-$G$ に同型なら例外面の方程式の標準次数は七以上であり、
-どの行列成分も修正前の二次錐に沿って極を持つ
-（定理\ref{th:cone-seventh}、命題\ref{prop:cubic-constraints}）。
-無限遠での中心が曲線なら、極の最大位数を $m$ として
-$D\ge\max(13,3m+1)$ が必要である（定理\ref{th:cone-curve}、系\ref{cor:cone-curve-twelve}）。
-一般に $5m\le 2D(D-1)$ であり、七次で $m\ge13$ なら $m=14,16$ に限られ、
-四成分の非零一次結合は全て偶数位の極を持つ
-（定理\ref{th:cone-polar}、系\ref{cor:seven-even}）。十六位の五つの配置は
-命題\ref{prop:sixteen-graph}で除かれる。
-六次は定理\ref{th:cone-six-table}の七つの極の配置を全て除くことで排除した。
-$(1,1,2)$ で二値とも非零なら各値で個別に単独の単純零端にできる（定理\ref{th:jump-two}）。
-この二値の場合、$M+N>2$ なら同型は周囲に一意に延びる。
-候補は式\eqref{eq:two-graph-models}、距離二の修正 $B_\varphi$、
-距離 $2k>0$ の貼り合わせ $Z_k$ で尽くされ、各候補の厳密性と同型条件が決まる。
-実現は周囲の認識と同値である（定理\ref{th:two-value-extension}、系\ref{cor:two-value-list}）。
-系\ref{cor:nonzero-again}により $(-)$ と $Z_k$（$k>0$）は実現せず、
-$(+)$ はすべて実現する。未決定なのは $B_\varphi$ のみで、一列の長さは一、
-他列の長さ $M$ は四以上である。実現すれば、$L=M-1$、行列成分の最大の極の位数を $m$ として、
-例外面の方程式の標準次数 $D$ は
-\[
-           D+1/m\ge 6LM/(2L+1),\qquad D\ge3L+1
-\]
-を満たす。一行または一列を固定する一般軌道上での次数も $2L+1$ 以上である
-（定理\ref{th:cartier-degree}、系\ref{cor:no-cubic-degree}）。
-この証明では修正前の面の留数に Cartier 作用素を使う。
-円板の個数や先行する定数項に条件を課さず、系\ref{cor:even-disc-table}の
-九通りも一括して除かれる。
-さらに、最小次数の函数の一般切断を用いると
-$D$ に $M^{4/3}$ の正定数倍の下界を得る（定理\ref{th:cartier-lattice}）。
-無限遠の中心が曲線なら標準次数は $3L+1$ 以上、
-直線なら $4L+1$ 以上である（系\ref{cor:conic-three}）。
-両模型とも、一行を固定する加法群または一列を固定する加法群の一般軌道に沿って
-二次以下となる非定数正則函数は、修正前の面で必ず極を持つ。
-実際、定理\ref{th:orbit-linear}の一次の排除と定理\ref{cor:orbit-two-dimension}の
-一意性を経て、定理\ref{th:orbit-two-constant}で $R\cap\ker\delta^3=\C$ を得た。
-修正前の環に属する非定数函数のうち、標準次数が最小またはその一つ上、
-あるいは一般軌道上の次数が最小のものには、
-二次曲面への制限の三つの標準形（定理\ref{th:minimal-quadric-normal}）と
-切断の二次コホモロジーの制限（定理\ref{th:minimal-fibres}、系\ref{cor:minimal-open}）がある。
-両側から作用する場合も含めて、行列成分に線形な非自明な加法群の
-一般軌道上で一次以下の非定数函数は全て $S$ で極を持つ
-（定理\ref{th:unipotent-linear}）。標準三次を直線型に帰着した後、
-この結果と無限遠での微分評価を用いると、非定数元の最小標準次数は
-四以上となる（定理\ref{th:cubic-line-only}、\ref{th:no-cubic}）。
-さらに例外面の方程式と $Y$ の最高部は、双次数 $(i,j)$ で
-$i>j$ の成分と $i<j$ の成分をともに持つ（定理\ref{th:leading-asymmetric}）。
-最高部の開巡回被覆は $f$ では二次ホモロジーが零であり、
-$Y$ でこれが非零なら $\deg_G Y$ は $L$ の真の約数で、
-交叉格子は定理\ref{th:leading-divisor}の形に限られる。
-両最高部は共通の鉛筆を定め、共通成分の双次数は階数二の格子を張る
-（系\ref{cor:leading-common}、定理\ref{th:common-rank}）。
-$\C[f,Y]$ の全ての非定数元の最高部に共通な成分も
-系\ref{cor:short-reduction}で決まり、$B_p$ ではそれらの双次数も階数二である
-（系\ref{cor:simultaneous-boundary}）。
-逆写像の分母には定理\ref{th:line-saturation}の等式があり、
-微分の次数には命題\ref{prop:line-B}、定理\ref{th:line-cubic-strict}の制約がある。
-定理\ref{th:line-all-cubic}、\ref{th:line-pencils}により
-四成分で最高係数の型を統一できる。
-無限遠点が動く場合の位置と重複度は系\ref{cor:line-pencil-centre}、
-定理\ref{th:line-curve}、系\ref{cor:line-moving-cubic}で制限される。
-続く初項関係は命題\ref{prop:line-ruling-second}と定理\ref{th:line-conic-second}で制限する。
-母線では定理\ref{th:line-ruling-powers}、系\ref{cor:line-ruling-pinch}、
-定理\ref{th:line-ruling-third}を経て、最大直線次数を全同型で最小化した後の
-冪型を定理\ref{th:line-ruling-exclusion}で排除した。
-整数型では定理\ref{th:line-pole-next}の有限降下の終端を
-定理\ref{th:line-pole-terminal}で排除したので、必ず非零平行移動を要する。
-定理\ref{th:line-shift-large}、\ref{th:line-shift-descent}、
-\ref{th:line-shift-quadratic}により $q=J=2,\ t=1/2,\ L\le1$ に限る。
-$L=1$ は定理\ref{th:line-shift-conic}で、$L\le0$ は
-定理\ref{th:line-shift-small}、\ref{th:line-shift-graded}と
-定理\ref{th:line-fixed}の二通りの次数評価で排除した。
-双次数 $(1,1)$ は定理\ref{th:line-conic-nondegenerate}、
-\ref{th:line-conic-one}、\ref{th:line-conic-roots}で三つの場合を全て排除した。
-従って両模型で、\textbf{最大直線次数を最小化した同型の無限遠点は固定される}。
-定理\ref{th:line-fixed-initial}と定理\ref{th:line-fixed-all}により
-四初項の超越次数は一または二で、いずれでも三型のうち一つの関係式と
-それを殺す最高導分がある。定理\ref{th:line-fixed-kernel}と
-系\ref{cor:line-fixed-common}により全ての型で核は二変数多項式環となり、
-$P_H$ の初項での重複度はこの環での $R$ の指数に等しい。
-定理\ref{th:line-next-rings}で $R$ の直線次数における次数環を計算し、
-定理\ref{th:line-next-cyclic}と定理\ref{th:line-next-lau}で次の初項の関係を制限した。
-第一型で $R$ の純冪と行列成分の初項の比較に至るときは、さらに一度補正しても
-二項式の関係がある（定理\ref{th:line-next-power}、\ref{th:line-next-diagonal}）。
-超越次数二の非対角成分の場合、$X=R$ として $X_*^m T_*\sim z_*$、
-$m\ge1$ なら $h=2$ または六つの指数の組に限られる
-（定理\ref{th:line-next-negative}）。さらに $m=0$ と高次の補正も含めると、
-非対角成分の純冪 $v_*\sim R_*^h,\ h\ge2$ で残るのは $h=2,\ N=3$ に限られる
-（定理\ref{th:line-off-four}）。その中の一つの二項式も定理\ref{th:line-off-inverse}で排除できる。
-同じ $H=2,\ N=3,\ v_*\sim X_*^2$ では交換で $T_*^2\sim X_*$ となる場合も排除でき、
-残る場合は $X_*T_*\sim z_*$、$X_*^2T_*\sim z_*^2$、$X_*T_*\sim z_*^2$
-の三つに分かれる（定理\ref{th:line-off-cubic-exchange}から\ref{th:line-off-cubic-next}）。
-対角成分の場合の極の係数に対する
-必要条件は定理\ref{th:line-next-diagonal-pole}に与えた。
-四初項の超越次数二で対角成分が $X_*$ の純冪に比例する場合は、
-一次式の簡約と平面曲線による評価で $k=1$ を全て排除し、
-$k=2,\ H=2,\ N=3$ に帰着する
-（定理\ref{th:line-diagonal-reduction}から定理\ref{th:line-diagonal-four}、
-定理\ref{th:line-diagonal-small}から定理\ref{th:line-diagonal-low}）。
-この一組では二次式を引いた後の次数の下界と、反対側の補正の二重根を得る
-（定理\ref{th:line-diagonal-norm}から系\ref{cor:line-diagonal-slope}）。
-二重根の両側から補正を進めるとこの一組も排除される（定理\ref{th:line-diagonal-special}）。
-第三型の次の関係は剪断の後にはいずれも二項式に取れる。
-$v\ge u+2$ なら、定理\ref{th:line-next-tower}で第二の関係以後も
-$c,d$ による補正を反復し、高々 $l-2$ 段で $(b/d)_*$ の単項式表示を得た。
-定理\ref{th:line-next-adjacent}で $v=u+1$ にも停止規則を拡張した。
-超越次数二では停止後の一次式の初項も代数的である（定理\ref{th:line-next-after}）。
-系\ref{cor:line-next-integral}と系\ref{cor:line-next-after-steps}は整性の十分条件と
-次の降下の停止条件を与える。定理\ref{th:line-third-odd}により最初の一次式の初項は全指数で
-$\C[t_*^{\pm1},R_*]$ 上整となり、$L>C$ ならこの環に属する。
-定理\ref{th:line-third-degree}の純冪の場合には拡大次数にさらに制約がある。
-分母の指数を保つ任意の補正でも整性は保たれる。
-最初に指数を上げる場合も $a=0$、$U\ge3$、$U=2,\ r\ge6$ のいずれかなら $L'>C$ で環への所属を得る
-（定理\ref{th:line-third-repeat}、\ref{th:line-third-constant-jump}、
-\ref{th:line-third-positive-jump}、\ref{th:line-third-small-jump}）。
-系\ref{cor:line-third-mixed-many}は追加条件の下で任意回の増加を扱う。
-また三型を通じ、定理\ref{th:line-fixed-initial}の座標で、全ての独立な一次形式の組
-$g,h$ について $\partial_{g,h}$ の最高導分の核は共通である。
-四初項の超越次数二では定理\ref{th:line-mixed-pairs}、
-超越次数一では定理\ref{th:line-common-one}、\ref{th:line-common-first}から
-\ref{th:line-common-off-final}、\ref{th:line-common-linear}、\ref{th:line-common-equal}
-を用いる（系\ref{cor:line-common-all}）。
-第一型と第三型では、この共通核は四成分の張る空間を保つ全ての非零線形導分に及ぶ。
-第二型の $i\ge1$ でも $\lambda_\zeta=0$ の半単純な非零線形導分まで拡張できる
-（定理\ref{th:line-general-kernel}、\ref{th:line-general-semifinal}）。
-三型で超越次数を問わず、係数体上の有限補正と各段の拡大次数の評価、
-最終次数の公式と整性の判定を得た
-（定理\ref{th:line-field-chain}から系\ref{cor:line-field-orbit}、定理\ref{th:line-field-index}）。
-定理\ref{th:line-field-laurent}は $d$ の冪だけを分母とする一次の補正が
-超越的な初項まで達するための必要十分条件を与える。
-その条件の下で $c_*,d_*$ が独立なら、最高係数の分母の評価が得られ、
-さらに $b_*\sim c_*$ ならば二次の項が必要となる
-（定理\ref{th:line-field-denominator}、\ref{th:line-field-square}）。
-
-この比例の場合は両模型で全ての補正次数を排除できる
-（定理\ref{th:line-edge-exclusion}）。
-まず平面曲線の接触次数と双曲線上の終結式を比較して三次模型を排除し、
-$B_p$ では $q=2L_p,\ v=q-1$ に限る
-（定理\ref{th:line-field-contact}、\ref{th:line-field-higher}、\ref{th:line-field-shifted}）。
-次に $d$ の逆数を座標とするアフィン三次元空間を貼ると、
-$f=Y=0$ の直線が根のスキーム $\operatorname{Spec}\C[u]/(p(u))$ 上の
-射影直線の族に延びる。$K=\lfloor(l-1)/q\rfloor$ とすると、
-切断の方程式から
-\[
- \deg p=\binom{2K+2}{K+1},\qquad
- \operatorname{gr}\C[u]/(p(u))
-       \simeq H^{2\bullet}(\operatorname{Gr}(K+1,2K+2),\C)
-\]
-が必要であり、$c(0)$ の初項は普遍商束の最高 Chern 類の非零定数倍となる
-（定理\ref{th:line-edge-one}、\ref{th:line-edge-graded}）。
-他方 $(Y,Z+1)$ が穴あき平面への射として延びるので、
-補題\ref{lem:line-edge-unit}により $c(0)$ は重根を含めて定数となり矛盾する。
-
-比例を仮定しなくても $B_p$ の $q=2L_p$ の場合には、
-変数を一つ減らして式\eqref{eq:line-edge-length}の長さの上界を得る
-（定理\ref{th:line-edge-length}）。
-さらに $v=q-1$ で $b_*d_*^i=\kappa c_*^j$ のとき、
-$c$ の重みを $l/q$ から $K+1$ まで増して初めて競合する高次項があれば、
-その $c$ 次数は $qj(K+1)$ を超える（定理\ref{th:line-edge-face}）。
-実際、分母が一次の候補は切断環の長さが上界を超えるため排除できる。
-$i=K$ なら傾きの制限を外せて、切断環の長さは $L_p\le j^K$ となる
-（系\ref{cor:line-edge-essential}）。
-また $q=2L_p$ で、切断環の二つの完全交叉表示の間の行列式は
-重根を含めて定数となる（定理\ref{th:line-edge-determinant}）。
-$K=1$ では $v$ の両方に対して $i=0$ を得る。
-切断方程式を二変数多項式 $\Phi$ で $\Phi_x=1+y\Phi_y=0$ と書き、
-臨界曲線の無限遠での極と最高導分を比較する。
-一度は二つの形に絞られる（定理\ref{th:line-edge-potential}）。
-ここで任意の $K$ について二切断の差を境界とする三鎖を両模型で作ると、
-$p$ の原始関数の根上の値の差は、切断の方程式を積分した多項式の値の差に
-符号と $2\pi\sqrt{-1}\Z$ を除いて一致する（定理\ref{th:line-edge-period}）。
-三次の例外では前者の三つの値は正三角形の頂点となり、後者は一定なので矛盾する。
-従って $K=1$ でこの段階に残るのは $j=L_p=\deg p$ で
-$\Phi=T(x+a y)-y/\gamma,\ a\ne0,\ \deg T=L_p+1$ の場合に限る。
-さらに $Y=d=0$ 上のノルムを一次まで比較すると、
-$v=q-1$ で合成多項式の商のトレースが非零となる
-（系\ref{cor:line-edge-composition}）。
-ここで $K$ を任意に戻す。$P$ の切断に寄与する係数に対し、
-次数 $K$ 以下の共通分母があると仮定する。
-その各根での切断の長さと、補正後の変数で展開した $f$ の係数の極を比較すると、
-無限遠で必要な相殺の重複度を確保できない（定理\ref{th:line-edge-pole}）。
-$K=1$ の上の形には共通分母 $d-1/a$ があるので、
-$\deg_c P$ に制約を課さずに $K=1$ 全体を排除できる（系\ref{cor:line-edge-kone}）。
-さらに方向微分の条件と二階、三階微分の対称性から、
-$\Psi$ の全変数に関する Hessian と $H_K$ を除いた Hessian はともに
-一般点で非退化となる（定理\ref{th:line-edge-hessian}）。
-
-別に $B_p$ の二つの $q=L_p,2L_p$ について、
-$d$ の初項だけから $fd$ が二次曲面上で切り出す残余曲線を決める。
-一般のレベル曲面に移した二球面の自己交叉数と
-$b\,\mathrm dc$ の留数により、例外面での $d=0$ に垂直成分がなく、
-$c$ の各指数が非零で和は $\pm1$ となる
-（定理\ref{th:line-section-curves}、\ref{th:line-section-residues}）。
-$q=L_p$ では修正前の $fd=0$ がアフィン平面となる
-（系\ref{cor:line-section-single}）。
-ここでノルムを計算し、さらに特殊な平面切断に現れる平行な直線を使うと、
-$L_p$ 次の冪の零点の位数が二となり矛盾する。
-従って $d_*\sim Z^{L_p}/f$ は他の成分の初項によらず起こらない
-（定理\ref{th:line-section-small}）。
-$q=2L_p$ では残余曲線が二本以上あり、
-その少なくとも一本では $a$ の極を $c$ の整数冪だけでは取り除けない。
-さらに重複度 $m\ge2$ の成分上の特異点は $A_{m-1}$ 型の一点に限られる
-（命題\ref{prop:line-section-one}、定理\ref{th:line-section-parts}、\ref{th:line-section-double}）。
-これらの局所表示で極の共役を数え、中心との交叉スキームでの合同式を用いると
-$d_*\sim Z^{2L_p}/(fY^{L_p})$ も排除できる（定理\ref{th:line-section-orbits}）。
-従って $B_p$ では $c_*,d_*$ が独立で一次補正が $d$ の局所化で終わる場合は
-全て排除された。この結論には切断のポテンシャルによる制限は不要である。
-
-分母が二位となる二つの場合では、まず修正前の超曲面を正規化する。
-三次模型では他の行列成分に条件を付けず
-\[
-                    d_*\sim Z^6/(f^2Y^3)
-\]
-を全次数で排除する（定理\ref{th:line-cubic-exclusion}）。
-$d=0$ の円筒内で例外面を切ると、単元が多項式の Pell 方程式を満たす。
-中心の長さ三の環と巻き数により、一端で最初の指数が次数と互いに素な場合を除く
-（定理\ref{th:line-cubic-pell}、\ref{th:line-cubic-twelve}）。
-一般のレベルで六根の差と体積形式を比べると一端だけで三本の共役がまとまる
-（定理\ref{th:line-cubic-volume}、\ref{th:line-cubic-range}）。
-両端の近似根の次数が整除順に並ぶ場合には共通基底が使える
-（定理\ref{th:line-cubic-incomparable}）。
-一般には二端で別々の基底を使い、$Y,Z,X$ の座標を調整して
-$f$ による余りを取る。両端の極位数と余りの最高次数を同時に調べると、
-二次関係式の最高項が消えないことが分かる。
-従って三型のいずれでも、両模型を通じて
-$c_*,d_*$ が代数的に独立な場合に一次補正が $d$ の局所化で終わることはない
-（系\ref{cor:line-independent-exclusion}）。
-
-$B_p$ で $d_*\sim Z^{2L_p}/f^2$ なら、一般の切断の正規化で
-平面の補集合は交わらない二直線である。
-さらに二枝での $f$ の消滅位数は必ず異なる。
-実際、等しいと仮定し、零切断の円筒に直線を一本加えて平面を作れる場合を
-平面上の $Y$ の次数から排除する。残りの場合には、各例外直線での
-単元の値を使うと $p$ の根の置換が得られる。
-この置換が重複度を減らさないことと三枚の局所被覆でのノルムが矛盾を与える
-（定理\ref{th:line-power-two}、命題\ref{prop:line-power-residue}、\ref{prop:line-power-local}、
-定理\ref{th:line-power-cylinder}、補題\ref{lem:line-power-double}、
-定理\ref{th:line-power-beta}、\ref{th:line-power-zero}）。
-異なる二枝では $h=L_p-k$ とする。短い枝と長い枝の留数を合わせると、
-零切断の水平部での単元のノルムは、符号を選んで $p$ の定数倍となる。
-長い枝の近くで円筒の軸方向の座標を二つの異なる比率で拡大すると、
-$f=VY^h$ と置いた $f^2d$ から $Y$ の負冪は全て消え、
-$Y=0$ に残るのは $Z^{2L_p}$ と $V Z^{L_p}(Z+1)^h$ の二項だけである
-（命題\ref{prop:line-unequal-trace}、定理\ref{th:line-unequal-vertical}、
-補題\ref{lem:line-long-chart}、命題\ref{prop:line-long-scale}、定理\ref{th:line-long-face}）。
-さらに一般の $f$ の値まで拡大を続けても、他の項が途中で優越することはない。
-長い枝から来る $Y$ の零の位数の和は $k$、$Z$ の極の位数の和は $h$ となる
-（定理\ref{th:line-long-end}）。例外直線の有無によらず、
-残りは短い枝の $k$ と円筒上の $2h$ に分かれ、
-$Y$ の分母は最高で $h$ 乗である（定理\ref{th:line-short-count}、
-系\ref{cor:line-short-top}、定理\ref{th:line-short-vertical}）。
-軸上のノルムと微分から $\deg_a Y\ge2$ を得る。特に $h=1$ なら
-短い枝の指数の絶対値は二以上であり、例外直線はなく、軸上の最高係数から
-$Z(Z+1)$ を除いた $K$ の次数も二以上である
-（定理\ref{th:line-axis-norm}、\ref{th:line-axis-linear}、
-\ref{th:line-axis-moment}、\ref{th:line-power-minus}、\ref{th:line-power-plus}）。
-実は \emph{$h\ge2$} である。$h=1$ とすると長い枝との接触から
-$\beta$ が定数なら $n_s\in\{2,3,4\}$、一次なら $|n_s|=k$ となる
-（定理\ref{th:line-power-bound}、系\ref{cor:line-power-positive}）。
-軸と水平部で終結式を計算し、水平部での $f_a$ の極を根の差と体積形式から
-比較して定数の場合を除く。一次の場合は軸上の二つの極での $a$ の展開を用いる
-（補題\ref{lem:line-power-resultants}、定理\ref{th:line-power-constant}、
-\ref{th:line-power-linear}）。$h>1$ でも両指数が非零で、短い側で消える単元が
-軸の $Z=\infty$ 上で全て極を持つなら、短い中心の個数は $h$ を割る。
-ここで零を取らないと仮定するだけでも、$\deg_a f=|n_l|L_p>|n_s|L_p$ は
-除かれる（系\ref{cor:line-power-finite}）。
-さらに $\deg_a f=\max(|n_s|,|n_l|)L_p$ なら、軸の $Z=\infty$ 上に
-有限非零値が現れる。両端とこの有限値で根の接触を比較すると、
-両指数が非零でこの等号が成り立つには $h\ge4$ が必要である
-（定理\ref{th:line-power-axiszero}、\ref{th:line-power-finitevalue}、
-\ref{th:line-power-finitevalue-three}）。
-さらに、両指数が非零で $h=2$ なら、軸の射影正規化上で
-$Z=\infty$ の上には二点ある。実際、一点なら長い側で水平部と軸の外根に
-共通の分数冪展開の切断が現れ、その長さと軸上の微分の極の比較が矛盾する
-（命題\ref{prop:line-power-both}、定理\ref{th:line-power-both}、
-\ref{th:line-power-deep}）。
-両点で極を持つことも、軸上の微分の二つの極位数が等しいことから排除できる。
-従って短い側で消える単元は一方で零、他方で極を持つ
-（定理\ref{th:line-power-pair}）。
-短い側の指数が非零なら、両枝の展開を比較して、短い中心の個数を $M$ とすると
-$\beta^M$ は $p$ を法として非零定数となる。重根も含む
-（補題\ref{lem:line-power-beta-congruence}、系\ref{cor:line-power-beta-constant}）。
-二乗型全体の排除は未解決である。
-また両模型で $c_*,d_*$ が従属し、一次補正が $d$ の局所化で終わるなら、
-平面の標準表示で初項を消す分母より大きい分母が必要となる
-（系\ref{cor:line-upower-gap}）。さらに補正を途中で止めて極を測ると、
-最後の負冪よりも $c$ 次数が高い係数が現れ得る範囲を一括して制限できる
-（定理\ref{th:line-upower-step}）。正冪を行の剪断で除いた後、補正の支持の
-露出点を二つの重みで調べる。$t\le0$ なら全ての係数で $c$ 次数は $r$ 以下であり、
-$n>l$ なら最初の関係の指数 $u$ 以上の $r$ が必要である
-（定理\ref{th:line-upower-face}、系\ref{cor:line-upower-face-small}、
-定理\ref{th:line-upower-face-negative}、系\ref{cor:line-upower-face-index}）。
-$t>0$ では分母のない部分を別に扱い、上辺の係数を制限する
-（定理\ref{th:line-upower-offset}、系\ref{cor:line-upower-offset-edge}）。
-平面の各段の間でも最高部の位数が使える（定理\ref{th:line-upower-wall}）。
-特に $t\le0$ なら $x<1$ かつ $v=u+1$ となる。
-最初の関係式での補正の最高重みは $n/q$ を真に超え、
-この重み以上を $b$ に与えたときの最高導分の核は
-$\C[b,a^u-\kappa b^u d]$ である
-（系\ref{cor:line-upower-wall-first}、定理\ref{th:line-upower-kernel}）。
-特に $t\le0$ なら、平面の列の終段の次数は
-\textbf{両模型で $U\ge3u$} である。三次模型ではさらに
-$U\ge u(\lfloor u/2\rfloor+2)$ となる
-（系\ref{cor:line-upower-growth}、定理\ref{th:line-upower-double}）。
-平均次数が初めて一を割った段の次数が既に $U$ なら、
-増加段の個数によらず $U\ge u(u+1)$ となる。
-分母を切ると必要な項が、終段の重みを下げると最初の核の評価に反するためである
-（定理\ref{th:line-upower-polecut}）。
-$U=2u$ で残る、平均次数が一を割った後の増加は、
-分母の切断を一段深くし、行の最高係数の次数を用いて排除する。
-さらに初段の後の次数増加が一回だけなら、
-必ず平均次数一を割った後（最初に一を割る段を含む）に増加し、
-倍率 $e=U/u$ と直前の次数 $w_h$ は
-\[
-                  e\ge u,\qquad (uq-w_h)/I\ge u
-\]
-を満たす。正の重みの項を補正から戻したときの位数評価と、
-増加段の根を通る有理函数を用いる
-（補題\ref{lem:line-jump-first}、定理\ref{th:line-upower-jump}、
-\ref{th:line-upower-prior}）。
-特に $U=3u$ なら $u=2,\ U=6,\ (2q-w_h)/I\in\{2,4\}$ に限られる。
-この二つの場合にも、切り詰めの各区間の長さを足すことにより
-次数差が $2,4$ の順に $n/q<10,\ n/q<73/6$ を得る（定理\ref{th:line-upower-triple}、\ref{th:line-upower-harmonic}）。
-実際、$U=u$ を仮定すると三次模型は除かれ、
-$B_p$ では $D=\pm1$ の二行に限られる（系\ref{cor:line-upower-kernel-u}）。
-$D=1$ では $f=0$ の一般点、$D=-1$ では $Y=0$ 上で
-関係式の先頭係数が消える点に沿って新しい次数を取ると、
-いずれも補正の最高項の位数評価と指数の離散性が両立しない
-（補題\ref{lem:line-upower-negative}、定理\ref{th:line-upower-negative}、
-\ref{th:line-upower-positive}）。
-実際には $B_p$ で $D=0,1$ なら中間の桁を含めても
-$1/U<1/u-(u-1)(1-\tau/(qU))$ を得る。
-また $U=u$ を仮定した場合の一を境とする重みの比較もある
-（定理\ref{th:line-upower-same}、\ref{th:line-upower-same-below}）。
-$D=1,\ u=U=2$ には例外面の極による別証もある（定理\ref{th:line-upower-switch}）。
-一般の $U$ で $t\le0$ のとき、最初の最高項は最後の分母の
-最高次項ただ一つであり、実際の直線次数を与えるまでに必ず他の項に交代する。
-また $\lfloor r/u\rfloor\ge u+1$ である
-（定理\ref{th:line-upower-corner}、\ref{th:line-upower-cyclic}）。
-第一型と第二型の補正の支持には別の制限がある（定理\ref{th:line-upower-transverse-face}）。
-
-一次補正の完了を仮定しなくても、行の導分による微分から
-$D\le1$ では第三型だけが残り、$v=u+1,\ x<1$ となる。
-平面の平均次数が初めて一を下回る段で $T_0=P_k/d^{U_k}$ と置くと、
-これは $\C[c/d,d]$ の座標である。全ての非定数 $H\in\C[f,Y]$ の
-$\xi$ に関する最高項は $b^N G_H(T_0)$ の形を持ち、
-行の次数で取った直線方向の最高導分の核は $b\ne0$ 上で
-$\C[b^{\pm1},T_0]$ である（命題\ref{prop:line-upower-transverse}、
-定理\ref{th:line-upower-unit}、系\ref{cor:line-upower-coordinate}）。
-$G_H$ の零の位数には係数体の各拡大から下界が付く。
-その段で平面の初項が独立になれば、平面に直線次数を付けたまま
-$b$ を独立に扱った次数環でも、持ち上げた最高導分の核が決まる。
-特に最初の補正は $\C[c/d,d]$ に属する
-（命題\ref{prop:line-upower-digits}、定理\ref{th:line-upower-residual}）。
-局所化で一次補正が完了しない場合、初項を消去できなくなる最初の次数が
-$G_H$ の零の位数に寄与する。$k=s$ なら次席係数にも整除性を得る
-（定理\ref{th:line-upower-later}、系\ref{cor:line-upower-later-angular}、
-命題\ref{prop:line-upower-later-early}）。
-他方、四初項の超越次数が一なら、第一型と第二型の両方で
-$D>1+\gcd(l,q)$ となる。実際、巡回被覆上で関係式の重みを戻し、
-第一型では $(D-1)/q>l/q-1+l/(q(j+1))$、
-第二型の $i=0$ では $(D-1)/q>1/(j+1)$ を得る
-（定理\ref{th:line-upower-return}、\ref{th:line-upower-small-positive}、
-\ref{th:line-upower-small}、\ref{th:line-upower-return-first}、
-命題\ref{prop:line-upower-return-zero}、定理\ref{th:line-upower-return-second}、
-系\ref{cor:line-upower-return-half}）。
-さらに第一型で $t\le\gamma-1/2$、第二型の $i=0$ で $t\le1/3$ なら、
-剪断後の次の二項式で $q/2$ を超える次数の降下がある
-（定理\ref{th:line-upower-binomial}）。
-初項が従属して局所化で補正が終わる場合と、初項の独立性によらず補正が終わらない場合が残り、
-他の型を含む固定点全体の排除は未解決である。
-
-固定の場合の一つには定理\ref{th:line-six-jets}の比較と
-定理\ref{th:line-norm}のノルムの計算があり、系\ref{cor:line-minimal}の
-等号の場合には定理\ref{th:line-four}の四つの添字だけが残る。
-添字六では定理\ref{th:line-six-exclusion}により共通因子は重み九のものに限られる。
-三次模型では定理\ref{th:line-binary-roots}、\ref{th:line-binary-simultaneous}
-により、独立な二つの一次形式が生成する環の最高二元形式の有理根は合わせて
-一点または二点であり、さらに系\ref{cor:line-cusp-extremes}の二択がある。
-型 (ii) の二元多項式環には定理\ref{th:line-cusp-last}、
-命題\ref{prop:line-cusp-odd}の制約もある。
-これらの条件を満たす場合の周囲の非同型判定が残る。
-
-また、同じ行または列の二成分がともに単純極となることはない
-（定理\ref{th:two-simple-poles}）。
-また $t$ の標準次数は三以上となる（定理\ref{th:long-exclude-two}）。
-二値の一つが零ならば、系\ref{cor:zero-finished}により必ず二列とも
-多項式グラフの開部分と同型になる。
+定理\ref{prop:link-test}より、この三次模型の周囲は $G$ と双正則同型でない。
+$(1,1,2)$ の二値の一つが零なら系\ref{cor:zero-finished}で多項式グラフとなる。
+両値が非零で $M=N=1$ なら系\ref{cor:two-final}第三項で一次の直線型となる。
+両値が非零で $M+N>2$ なら、定理\ref{th:two-value-extension}により
+開部分の同型は周囲に一意に延びる。系\ref{cor:two-value-list}と系\ref{cor:nonzero-again}で
+候補は式\eqref{eq:two-graph-models}の $(+)$ と距離二の修正 $B_\varphi$ に絞られる。
+後者は定理\ref{prop:link-test}で除かれ、前者は全て実現する。
 アフィンな多項式グラフの場合は系\ref{cor:polyrow-restricted-recognition}、
 二項式の全アフィン化の実現は系\ref{cor:two-final}で決まる。
 $G$ の中に実現して同型まで分類した族は、
@@ -435,8 +52,8 @@ $U_{D,B}$（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）、式\eqref
 輪型での網羅性は定理\ref{th:cycle-division}による。特に $E$ 型は現れない。
 \end{theorem}
 
-\subsection{未解決の部分の帰着先}
-以下の一覧の網羅性を決める条件を記す。
+\subsection{アフィン二列の表示}
+以下で用いる表示の性質を記す。
 \begin{description}
 \item[(P)] アフィンな二列の場合、ある表示で多項式グラフの列を持つか、$\deg_t P=1$ の直線型となる。
 ここでは実現する埋め込みの取り直しを許す。
@@ -445,29 +62,38 @@ $U_{D,B}$（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）、式\eqref
 \begin{theorem}\label{th:conditional}
 \begin{enumerate}
 \item 一列の厳密な開部分は定理\ref{th:standard}の (I)(II) とその許される直線除去で尽くされる。
-\item 予想\ref{conj:ga-linear}ならば (P) である。
+\item アフィンな二列は (P) を満たす。
 \item 二列の非アフィンな開部分は式\eqref{eq:family}の $c\ne0$ の $X^\circ$ に限られる。
 \end{enumerate}
 \end{theorem}
 \begin{proof}
 第一項は系\ref{cor:one-final}と定理\ref{th:axis}である。
-第二項は系\ref{cor:linear-lnd}、命題\ref{prop:line-lnd}による。
-ここで適用するのは一つの表示についての線形化である。全ての表示についての主張には
-命題\ref{prop:ga-mutation}の反例がある。
+第二項は定理\ref{prop:link-test}と系\ref{cor:single-test}による。
 第三項は系\ref{cor:two-final}である。
 \end{proof}
 
-\begin{theorem}[条件付きの完全分類]\label{th:complete}
-(P) を仮定する。$G$ の厳密な log CY 開部分は、同型を除いて次の族で尽くされ、
-各族の中の同型は括弧内の結果で決まる。異なる項目の族は互いに同型でない。第六項の族の重なりは命題\ref{prop:ad-family}と命題\ref{prop:line-row-types}の各第三項に記した。
+\begin{theorem}[完全分類]\label{th:complete}
+$G$ の厳密な log CY 開部分は、同型を除いて次の族で尽くされ、
+各族の中の同型は括弧内の結果で決まる。異なる項目の族は互いに同型でない。第六項では重複するパラメータをあらかじめ除く。
 \begin{enumerate}
 \item $\ell=3$：$\Gm^3$。$\ell=2$：定理\ref{th:conic}の $W_F$（判別曲線）。
 \item $\ell=1$、楕円型：定理\ref{th:ell-main}の七次元族（直交変換）。
 \item $\ell=1$、$D_4$ 型：定理\ref{th:all-fricke}の五次元族（定理\ref{th:fricke}）。
 \item $\ell=1$、$A$ 型、一般点上で $\Gm^2$：定理\ref{th:reducible}の第一項（二つの可約値の比）。
 \item $\ell=1$、$A$ 型、一列：定理\ref{th:standard}の (I)(II) とその直線除去（定理\ref{th:one-row-iso}、命題\ref{prop:standard-iso}、定理\ref{th:axis}）。
-\item $\ell=1$、$A$ 型、二列：命題\ref{prop:ad-family}の $U_{D,B}$（命題\ref{prop:ad-family-iso}）、式\eqref{eq:family}の $X$ と $c\ne0$ の $X^\circ$（定理\ref{th:class}）、
-定理\ref{th:polyrow-standard}の (II)（定理\ref{th:polyrow-II-iso}）、$\deg_tP=1$ の直線型（命題\ref{prop:line-iso}、命題\ref{prop:line-row-types}）。
+\item $\ell=1$、$A$ 型、二列では次の互いに素な四族を取る。
+\begin{enumerate}
+\item 式\eqref{eq:family}の $X$ と $c\ne0$ の $X^\circ$。
+条件\eqref{eq:R}を課す（定理\ref{th:necessity}、\ref{th:class}）。
+\item $\deg D,\deg B\ge2$ の $U_{D,B}$。
+$B$ と $1+B(0)+D$ の非零根を単純とする
+（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）。
+\item 定理\ref{th:polyrow-standard}の (II) で同定理の厳密性条件を満たすもの
+（定理\ref{th:polyrow-II-iso}）。
+\item 定理\ref{th:line-row}の一次の直線型で
+$i\ge1,\ \deg\beta\ge i+2$、$\beta$ の非零根が全て単純なもの
+（命題\ref{prop:line-iso}、\ref{prop:line-row-types}）。
+\end{enumerate}
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -475,8 +101,12 @@ $U_{D,B}$（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）、式\eqref
 (P) の表示で多項式グラフの列があれば、系\ref{cor:polyrow-restricted-recognition}により
 定理\ref{th:polyrow-standard}の正規形を持つ。定理\ref{th:no-III}で (III) が除かれ、
 (I) の $\gamma=0$ は $U_{D,B}$、$\gamma\ne0$ は式\eqref{eq:family}の族となる。
-直線型で $i=0$ または $\deg\beta\le i+1$ のものは式\eqref{eq:family}に含まれる
-（命題\ref{prop:line-row-types}の第三項）。異なる項目は単元階数、一般ファイバーの型および
+$\min(\deg D,\deg B)=1$ の $U_{D,B}$ は命題\ref{prop:ad-family}第三項により
+式\eqref{eq:family}に含まれ、それ以外は含まれない。
+直線型で $i=0$ または $\deg\beta\le i+1$ のものも式\eqref{eq:family}に含まれ、
+残りは同式の族と $U_{D,B}$ の双方から分離される（命題\ref{prop:line-row-types}第三・四項）。
+(II) と他の三族の分離は定理\ref{th:polyrow-standard}第三項による。
+各族の実現は掲げた厳密性判定の十分性から従う。異なる大項目は単元階数、一般ファイバーの型および
 その幾何的単元階数で区別される（定理\ref{th:structure}、\ref{th:recognition}）。
 \end{proof}
 
@@ -490,11 +120,10 @@ $U_{D,B}$（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）、式\eqref
 
 \begin{corollary}\label{cor:complete-link}
 定理\ref{th:complete}の一覧の網羅性、(P)、\eqref{eq:unmarked-test} は同値である。
-全ての $p$ について小節\ref{subsec:cone-descent}の比較条件 (H) が成立すれば、
-この一覧が完全分類を与える。
+いずれも定理\ref{th:cone-comparison}と定理\ref{prop:link-test}により成立する。
 \end{corollary}
 \begin{proof}
 一覧のアフィン二列の各項は (P) の表示を持つ。他の項との区別は
 定理\ref{th:complete}の証明で使った不変量による。逆向きは同定理による。
-残りは系\ref{cor:single-test}と系\ref{cor:carry-link}、命題\ref{prop:link-test}である。
+残りは系\ref{cor:single-test}と系\ref{cor:carry-link}、定理\ref{prop:link-test}である。
 \end{proof}

@@ -1,7 +1,7 @@
 % !TeX root = ../sl2-logcy.tex
 \section{二列の表示が定める \texorpdfstring{$\mathbb G_a$}{Ga} 作用}\label{sec:gaaction}
 第\ref{sec:bundle-rows}節の束型で用いた $\mathbb G_a$ 作用は、実は全ての二列の表示に付随する。
-これにより表示を固定して一次の局所冪零導分に共役となる場合が分かり、残る二列の分類は
+これにより表示を固定して一次の局所冪零導分に共役となる場合が分かり、二列の表示の問題は
 $G$ 上の局所冪零導分の問題として述べ直せる。記号は第\ref{sec:axes}節に従う。
 
 \begin{proposition}\label{prop:canonical-ga}
@@ -212,16 +212,34 @@ $m+1$ 本の直線である。従って定理\ref{th:polyrow-standard}で $p,q$ 
 $E$ の成分数も導分の共役類も、交換後の表示について改めて読む必要がある。
 
 
-\begin{conjecture}[二列の表示の存在]\label{conj:ga-linear}
-二列の $A$ 型の厳密な開部分には、原始導分 $\delta_U^\flat$ が一次の局所冪零導分に共役となる
-表示が少なくとも一つある。さらに $U\ne X$ のときには
-$X\setminus U=E(x,u)$ かつ両列が (E) を満たすようにこの表示を選べる。
-\end{conjecture}
-非アフィンの場合の二つの条件だけは定理\ref{th:removal-ends}で証明済みであり、
-線形化と同時に満たせるかが問題である。列の座標がともに非定数なら
-系\ref{cor:linear-lnd}、定数の列があれば命題\ref{prop:line-lnd}が使える。
-二つの列の座標がともに定数になることはない（端の総数による）。
-個々の表示で非線形な作用が見つかっても、その開部分の非実現は従わない。
+\begin{corollary}[一次の原始導分を持つ表示]\label{cor:ga-linear}
+二列の $A$ 型の厳密な開部分は、$G$ への埋め込みを取り直すことを許せば、
+原始導分 $\delta_U^\flat$ が一次の局所冪零導分に共役となる表示を持つ。
+さらに $U\ne X$ のときには $X\setminus U=E(x,u)$ かつ
+両列が (E) を満たすようにこの表示を選べる。
+\end{corollary}
+\begin{proof}
+アフィンの場合、定理\ref{prop:link-test}と系\ref{cor:single-test}を使う。
+多項式グラフの列があれば系\ref{cor:polyrow-restricted-recognition}により
+定理\ref{th:polyrow-standard}の (I)、(II) の向きを選べる。
+系\ref{cor:linear-lnd}の逆向きが適用できる。
+一次の直線型には命題\ref{prop:line-lnd}第一項を使う。
+
+非アフィンの場合、系\ref{cor:two-final}により式\eqref{eq:family}の $X^\circ$ で
+$c\ne0$、条件\eqref{eq:R}が成り立つ。表示をその式の $(x,u)$ とすると、
+$X\setminus U=E(x,u)$ であり、
+\[
+ \delta x=\delta z=0,\qquad \delta r=x,\qquad \delta b=-z
+\]
+は $xb+rz=1$ を保ち、$\delta f=xu$ を満たす自由な一次の導分である。
+二列は $t=-B(x)-c$ と $t=uF(u)/(1+u)-c$ である。
+各列のパラメータの零と無限遠ではその位数が $\pm1$ なので原始性が従う。
+それ以外の端は $t$ の単純零点と $u=-1$ での単純極だけである。
+同じ位数ベクトルを持つ異なる端は有限非零のパラメータでの単純零点同士に限られ、
+そのパラメータの値が相異なるので (E) も成り立つ。
+\end{proof}
+この系は指定された埋め込みを保ってそのような表示を選べるかまでは主張しない。
+また全ての表示での線形化には命題\ref{prop:ga-mutation}の反例がある。
 
 \begin{remark}\label{rem:gaaction}
 \begin{enumerate}

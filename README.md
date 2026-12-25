@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-26 / v0.133　研究草稿
+2026-12-26 / v0.134　研究草稿
 
 [研究方針](00_research_plan.md)から再開する。[主原稿](papers/sl2-logcy.tex)と[研究ノート](01_research_notes.md)をこのリポジトリの main で管理する。
 
@@ -8,14 +8,15 @@
 
 ## 完全分類の現在位置
 
-[第51節](papers/sections/summary.tex)に無条件の範囲（定理51.1）と候補一覧（定理51.3）を置いた。**一覧の網羅性は未証明**。階数一の分裂な輪型でアフィン二列の場合だけが残る。系51.5により網羅性は、全ての $\deg p\ge3$ で例外面を忘れた $B_p$ が $G$ と同型でないことと同値である。
+[定理51.3](papers/sections/summary.tex)に六項の完全分類の証明を記した。第六項の二列は、式 (4.1) の $X,X^\circ$、両次数二以上の $U_{D,B}$、多項式グラフの (II)、$i\ge1,\deg\beta\ge i+2$ の一次の直線型に分けて重なりを除いた。アフィン二列の網羅性を決める性質 (P) は、[条件 (H) の証明](papers/sections/cone-transport.tex)と[全次数での非同型](papers/sections/cone-descent.tex)から従う。**追加仮定のない証明を含む研究草稿**で、分類全体の独立検証と新規性の調査は継続中である。
 
 | 問題 | 現在の結論と再開先 |
 | --- | --- |
 | 二つの残余表示 | [三次の周囲は $Y_h\simeq B_{h/2}$](papers/sections/unmarked-model.tex)。例外面付きの判定だけでは不十分 |
 | 三次開部分の抽象同型 | [係数による判定と既存の一覧からの分離](papers/sections/cubic-open.tex)。周囲へ延長しない対合もある |
 | 全次数の障害 | [修正の退化と正の交点](papers/sections/quadric-cones.tex)から $L=\deg p$ 個の円錐点を持つ完全 Lagrange 部分集合を構成 |
-| 未完成の比較 | [円錐のリンクの指標を比較する条件 (H)](papers/sections/cone-descent.tex) があれば直交する二対象によって全次数が排除される |
+| 条件 (H) | [一つの円錐での射と二指標](papers/sections/cone-sheaves.tex)を[全頂点を結ぶ帯](papers/sections/cone-transport.tex)で同時に比較 |
+| 周囲の認識 | [定理48.660](papers/sections/cone-descent.tex)で直交する二対象と零切断への特殊化を使い、全ての $\deg p\ge3$ で $B_p$ と $G$ の双正則同型も排除 |
 | 独立な代数的方法 | [固定点への帰着](papers/sections/line-fixed.tex)と[三倍の場合の制約](papers/sections/line-upower-harmonic.tex)。残余分岐と検査事項は[ノート](01_research_notes.md) |
 
 単元階数二以上、楕円型、非分裂な輪型、分裂な輪型の一列と非アフィン二列等には原稿内に証明がある。[例外型の排除](papers/sections/exceptional-exclusion.tex)、[穴あき平面上の束の判定](papers/sections/torsor-recognition.tex)、[二列の交換](papers/sections/nonaffine-iso.tex)、[零上の分離](papers/sections/zero-separation.tex)が主な入力である。分類の全証明と先行研究との比較は引き続き検証を要する。
@@ -30,7 +31,7 @@
 第11–14節には楕円境界の鎖と切断の持ち上げを用いた零ファイバー・座標の復元を置く。第18・25–27節では Fricke 表示・垂直付値・判別式の結果を SL₂ に適用する。周囲が指定されたときの候補の網羅と同型の延長は本稿の課題である。
 
 - [第49節](papers/sections/involution.tex)で $V_1$ を $\A^3$ の二重被覆 $(t-m)^2=Y(1+uW)-W+\kappa$ と表し、分岐曲面の Picard 群が零（滑らかなアフィン二次曲面は $\Z$）であることを示した。対合による解釈と系48.78の非同型の証明を区別する。
-- [第50節](papers/sections/gaaction.tex)で二列の表示から $\delta t=xu$ を満たす加法群作用を得る。同じ開部分でも表示を交換すると固定直線の本数が変わり、一次の作用に共役でなくなる（命題50.8）。
+- [第50節](papers/sections/gaaction.tex)で二列の表示から $\delta t=xu$ を満たす加法群作用を得る。埋め込みを取り直せば、原始導分が一次の作用に共役な表示が必ずある。非アフィンの場合は除去条件も同時に満たす（系50.9）。同じ開部分でも表示を交換すると固定直線の本数が変わり、一次の作用に共役でなくなる例もある（命題50.8）。
 
 **定理1.2の楕円型の分類。** 単元階数一のとき、一般ファイバーの交叉形式の根基の階数が二なら、適切な座標で次の形に限られる。
 
@@ -47,7 +48,7 @@ $$
 - [第7節](papers/sections/structure.tex)で単元階数一を楕円型と輪型に分ける。輪型では[第8節](papers/sections/trace.tex)が整数モノドロミーを制限し、[第9節](papers/sections/recognition.tex)が一般点上の境界直交格子から分裂トーラスの存在を判定する。分裂トーラスを含まない $D_4$ の例もある。
 - [定理10.3](papers/sections/necessity.tex)では、二列の族の厳密 log CY 性を二つの多項式の非零根の単純性で判定する。原点での重根は許される。
 
-単元階数一の輪型のうち、アフィン二列での実現問題が未完成。各結果は草稿での証明であり、先取性の判断は保留している。[toric4-mirror](https://github.com/uedakazushi/toric4-mirror) の研究モノグラフの代数幾何の部分と関係するが、この研究では wrapped HMS を前提としない。
+[toric4-mirror](https://github.com/uedakazushi/toric4-mirror) の研究モノグラフの代数幾何の部分と関係するが、この研究では wrapped HMS を前提としない。
 
 ## 組版と検算
 
@@ -77,7 +78,7 @@ python3 scripts/check_fixed_steps.py
 python3 scripts/check_unmarked.py
 ```
 
-[周囲の二表示の検算](scripts/check_unmarked.py)は Python 3 と SymPy を使う。次数 3–10 の記号係数、三次の座標変換と対合、円錐の局所原始形式、四直線の交比を検査する。超局所層の比較は対象外である。
+[周囲の二表示の検算](scripts/check_unmarked.py)は Python 3 と SymPy を使う。次数 3–10 の記号係数、三次の座標変換と対合、円錐の局所原始形式、前面の Jacobian と接触条件、二経路の角度と交比、射の二項複体の行列を検査する。特異台・圏の比較・特殊化の証明は本文にある。
 
 出力は `build/sl2-logcy.pdf` と `build/sl2-logcy.synctex.gz`。VS Code ではリポジトリ全体を開き LaTeX Workshop の既定レシピを使う。[検算](scripts/check_swap.py)は Python 3 と SymPy（1.14.0 で確認）を使用する。二つの除算の剰余、交換と逆写像、Jacobian イデアルを有限範囲で確認する。一般の証明は第6節にある。 [楕円型の検算](scripts/check_elliptic.py)ではSL₂ で許される末端の次数と重複度、五次式の行列式表示、判別式の次数と最高次係数を有限例で確認する。 [輪型の検算](scripts/check_cycle.py)では SL₂ の座標と Fricke 方程式の変換、節点の二次式の変換を記号的に、付値の傾きの不等式を有限範囲で確認する。第30–32節では分裂座標のノルム、偶数階の六例、例外型の部分図形、頂点での変数変換と持ち上げの指数の不等式を確認する。第33–35節では一般のノルムと逆変換、二次式の鉛筆と両軸の判別式、四次被覆での重みの置換を検算する。第36–38節では Vieta 変換、正則函数の漸化式、四次 Pfaffian、二度目の除算と判別式を記号的に、次数の上界を有限範囲で検算する。二軸の変換での臨界値・交代行列と、第40節の鏡映による根の置換・数値評価、第41節の規格化、座標交換、対角変換の恒等式も確認する。 [認識問題の検算](scripts/check_recognition.py)では第42節の $\mathbb G_a$ 作用の局所冪零性、Čech 類・留数・長さ、$V_1$ の二つの表示、二系列の方程式と留数を記号的に、第28節の制約を満たす規格化と周期の双線形形式の階数を有限範囲で確認する。 [標準双曲線の検算](scripts/check_standard.py)では補題43.4をランダムな語で、定理43.3の両端のベクトル・(II) で $\deg h\ge2$ が落ちることを記号的に、命題43.5の同型を陰方程式で確認する。 [二列の検算](scripts/check_two_row.py)では第45節の $\mathbb G_a$ 作用・Čech 類・留数・長さ・零化イデアルの一次の部分をランダムな $(e,f)\le(3,3)$ で、$e=f=0$ の $\mathrm{SL}_2$ への同型、第三行と $(2,2,0)$ の例の留数、直線型の剥がしによる同型とその逆写像（$i\le4$）をイデアルの所属で確認する。 [多項式グラフの列の検算](scripts/check_poly_row.py)では第46節の二つのグラフの列の端の数え上げ、$\{uY=F\}$ への同型と逆写像、正規形 (I)(II)(III) の列の長さ・$E$ の成分数・両端の極の位数・(III) の両端の比の一致を確認する。 [局所模型の検算](scripts/check_local.py)では直線型の根の積の不変性と座標交換、(III) の $p\ne0$ 部分が一列の開部分と一致すること、系47.11の $\lambda\Omega_4$ と重み付値（ランダム五例）、二つの枝の接触の位数 $n-1$、(II) の第二列の根の集合を保つ変換が位数八の群に一致することを確認する。 [対合の検算](scripts/check_involution.py)では $V_1$ の二重被覆表示、分岐曲面の滑らかさとグラフ・直線の分解、$1+uW$ の単純零点、一次の対合の接空間の固有値を確認する。 [$\mathbb G_a$ 作用の検算](scripts/check_ga.py)では標準的な作用が多項式で両チャートと群の法則を保つこと、一次の導分 $\delta_0,\delta_c$、(I)(II)(III) の導分の型、$\sigma(0)=(0,u_0)$ での単純極を確認する。 [$E$ 型の検算](scripts/check_etype.py)では系31.3の表を再計算し、$E_6,E_7,E_8$ の表の全ての $T_\infty$ について、定理22.1（階数和・整数上の和・部分局所系）、両端の系31.3、$r_\infty\le2$ を満たし有限の特異値が節点だけのモノドロミーのデータを乱数の共役（固定種）で見つける（注意31.4）。
 

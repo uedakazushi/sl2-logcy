@@ -1,4 +1,4 @@
-"""Symbolic checks for unmarked-model, cubic-open and quadric-cones (SymPy)."""
+"""Symbolic checks for unmarked-model, cubic-open and cone comparisons (SymPy)."""
 import sympy as s
 
 t, x, u, v, V, a = s.symbols("t x u v V a")
@@ -34,8 +34,22 @@ def check_charts(L):
         assert s.cancel(P.subs(u, U.subs(x, 0))-N*P/u**2) == 0
 
 
+def check_front():
+    # Laurent parameters for the two angles, with the third fixed by the sum.
+    U, W = s.symbols("U W", nonzero=True)
+    points = (U, W, 1/(U*W))
+    c = s.Matrix([(r+1/r)/2 for r in points])
+    h = s.Matrix([(r-1/r)/(2*s.I) for r in points])
+    jac = s.Matrix.hstack(c, s.I*U*c.diff(U), s.I*W*c.diff(W))
+    assert s.cancel(jac.det()-s.prod(c)+1) == 0
+    assert s.cancel(c.dot(h)+2*s.prod(h)) == 0
+    # In the chart t=s-X.Y the conormal is dt+2Y.dX.
+    for q in U, W:
+        assert s.cancel(2*s.prod(h).diff(q)+2*h.dot(c.diff(q))) == 0
+
+
 def check_cross_ratios():
-    z = s.symbols("z")
+    z, w, z0 = s.symbols("z w z0")
     lines = [(1, 0), (0, 1), (1, 1), (1, z)]
 
     def det(i, j):
@@ -43,12 +57,35 @@ def check_cross_ratios():
         c, d = lines[j]
         return a*d-b*c
 
-    def period(i, j, k, l):
-        return s.cancel(det(i, j)*det(k, l)/(det(k, j)*det(i, l)))
+    # alpha samples in the four intervals, in units of pi, eta=pi/4.
+    # Track both the sheet and the chamber. Quotient coordinates are det(-,v_j).
+    def period(loop, expected):
+        labels = []
+        for i in (1, 7, 9, 15):
+            signs = [int(a % 16 > 8) for a in loop(i)]
+            assert all(a % 8 for a in loop(i))
+            signs_upper = sum(signs) % 2 == 0
+            assert signs_upper == (len(labels) % 2 == 1)
+            if sum(signs) > 1:
+                signs = [1-b for b in signs]
+            labels.append(signs.index(1)+1 if any(signs) else 0)
+        assert labels == expected
+        i, j, k, l = labels
+        return s.cancel(det(j, k)*det(l, i)/(det(j, i)*det(l, k)))
 
-    X, Y = period(2, 0, 1, 3), period(3, 0, 2, 1)
-    assert s.cancel(X-1/(1-z)) == 0 and Y == z
-    assert s.cancel(X-X*Y-1) == 0
+    X = period(lambda i: (i, -i-2, 2), [2, 0, 1, 3])
+    Y = period(lambda i: (2, i, -i-2), [3, 0, 2, 1])
+    assert X == 1-z and Y == 1/z
+    X, Y = X/X.subs(z, z0), Y/Y.subs(z, z0)
+    assert s.cancel((1-z0)*X*Y-Y+z0) == 0
+    assert s.cancel((X-X.subs(z, w))/(w-z) - 1/(1-z0)) == 0
+
+    # Hom differential A -> (det(A v_i(z), v_i(w)))_{i=0}^3.
+    matrix = s.Matrix([[a*d, b*d, -a*c, -b*c] for (a,b),(c,d)
+                       in zip(lines, lines[:3]+[(1, w)])])
+    assert matrix[:3, :].rank() == 3
+    assert s.cancel(matrix.det()/(z-w)) in (1, -1)
+    assert matrix.subs(w,z)*s.Matrix([1,0,0,1]) == s.zeros(4,1)
 
 
 def check_primitive():
@@ -65,5 +102,6 @@ if __name__ == "__main__":
     for degree in range(3, 11):
         check_charts(degree)
     check_primitive()
+    check_front()
     check_cross_ratios()
-    print("OK: charts L=3..10, cubic change and involution, radial primitive, cross ratios")
+    print("OK: charts L=3..10, cubic change and involution, radial primitive, front, two characters, Hom matrix")

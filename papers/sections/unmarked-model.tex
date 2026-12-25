@@ -57,11 +57,31 @@ $\lambda^4=\lambda^2=-1$ が必要である。
 \]
 \end{corollary}
 \begin{proof}
-系\ref{cor:zero-finished}と命題\ref{prop:gap-two-quadric}に至る場合分けで、
-(P) に残る周囲は $Y_h$ と $B_\varphi$ である。前者には命題\ref{prop:one-ambient}、
-後者には小節\ref{subsec:relative-quadric}の規格化を適用する。
+まず \eqref{eq:unmarked-test} を仮定する。
+定理\ref{th:punctures}により、交換を許せば端の型は
+$(3,1,0),(2,2,0),(2,1,1),(1,1,2)$ で尽きる。
+実際、$(2,1,0)$ は端の総数が四以上という条件に反する。
+最初の二型は系\ref{cor:two-final}第二項による。
+$(2,1,1)$ で有限の端の値が非零なら定理\ref{th:jump-three}を使う。
+二つの型で零を含む場合は系\ref{cor:zero-finished}により、
+(P) が成立しなければ三次の $Y_h$ が $G$ に同型となり、
+命題\ref{prop:one-ambient}と仮定に反する。
+
+$(1,1,2)$ で有限の端の値 $c,d$ がともに非零の場合を考える。
+$M=N=1$ なら、両列の根は $\C(t)^*$ に属し、一般点上でそれぞれの根で
+座標を割ると式\eqref{eq:binomial}の $a=b=1$ となる。
+局所式\eqref{eq:local-jump}から特殊値の集合は $\{c,d\}$ である。
+従って系\ref{cor:two-final}第三項で定理\ref{th:binomial}の表の第二行、
+すなわち $xX=(t-c)u-(t-d),\ uW=x-1$ に限られ、これは一次の直線型である。
+$M+N>2$ なら系\ref{cor:two-value-list}と系\ref{cor:nonzero-again}により、
+多項式グラフのほかには $B_\varphi$ の可能性しかない。
+これは小節\ref{subsec:relative-quadric}の規格化で $\deg p=M-1\ge3$ の
+$B_p$ となり仮定に反する。
+
 逆に任意の $p$ に対し $\varphi(v)=c+vp(v)$、$d=c-1$ と取る。
 $c=0,1$ と $vp(v)$ の臨界値の負を避ければ $\varphi$ は単根しか持たず、
 命題\ref{prop:gap-two-quadric}第三項が適用できる。
+ここで $M+1>2$ なので定理\ref{th:two-value-extension}により、埋め込みの
+取り直しも周囲の同型に延び、同命題の交換による排除がそのまま使える。
 このとき $B_\varphi=B_p$ なので、同型が一つでもあれば (P) は偽となる。
 \end{proof}
