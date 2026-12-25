@@ -1,5 +1,5 @@
-% !TeX root = ../sl2-logcy.tex
-\subsection{修正の退化と実球面の上の円錐}
+% !TeX root = ../quadric-modifications.tex
+\section{修正の退化と実球面の上の円錐}
 \label{subsec:quadric-cones}
 $L=\deg p\ge3$ とする。標準円錐とは
 \[
@@ -40,7 +40,12 @@ $S$ に実形の球面 $\Sigma$ があり、$\Gamma$ とちょうど $L$ 点で�
 $\Sigma=(w=\bar z)$ となる正則座標を取れる。
 \end{lemma}
 \begin{proof}
-定理\ref{th:relative-quadric}より平行移動で $p(0)\ne0$ とする。
+初めに $p(0)\ne0$ としてよい。実際、定数 $a$ に対する
+\[
+ (X,Y,Z)\longmapsto\big(X-a(2Z+1)+a^2Y,Y,Z-aY\big)
+\]
+は $f$ を保ち、$\nu_p(v)$ を $\nu_{p(\,\cdot\,+a)}(v-a)$ に移す。
+従って修正を同型に移し、退化でも $r$ と $\epsilon$ は変えない。
 $Z\in\mathbb R,\ X=-R^2\bar Y$ で定める球面を用いる。正数 $R$ は大きく取る。
 $v=X/(Z+1)=Z/Y$ を使うチャートでは
 \[
@@ -105,26 +110,72 @@ $2(\rho^2-|w|^2+\delta\rho(\chi+\rho\chi'))d\theta=0$ となる。
  (r,\lambda,w)\longmapsto (a,b,w)=
  (r\sqrt{\delta+|\lambda|^2},\lambda\sqrt{\delta+|r|^2},w)
 \]
-は微分可逆で、標準の二乗ノルムの原始形式の引き戻しとの差は
-$-2\operatorname{Re}(zw)$ に由来する完全形式である。
-像は正確に $C_{\mathrm{HL}}$ である。作用
-$R_\alpha:(r,\lambda)\mapsto(e^{i\alpha}r,e^{-i\alpha}\lambda)$ はここで
-$\operatorname{diag}(e^{i\alpha},e^{-i\alpha},1)$ となる。
-$\arg w=-\theta$ と各交点の正値性からリンクの二方向も分かる。
+を $\mathcal D$ と書く。実微分は原点で
+$\operatorname{diag}(\sqrt\delta,\sqrt\delta,1)$ だから局所微分同相である。
+$\chi=1$ では $F=0$ であり、
+\[
+ \Psi=|r\lambda|^2+|w|^2+\delta(|r|^2+|\lambda|^2)-2\operatorname{Re}(r\lambda w).
+\]
+$\alpha(\zeta)=2\operatorname{Im}(\bar\zeta\,d\zeta)$ とすれば
+$\lambda_{|\zeta|^2}=\alpha(\zeta)$、実函数 $g$ について
+$\alpha(g\zeta)=g^2\alpha(\zeta)$ である。
+$\alpha(r\lambda)=|\lambda|^2\alpha(r)+|r|^2\alpha(\lambda)$ と
+正則函数の Cauchy--Riemann 方程式を使うと
+\[
+\begin{aligned}
+ \mathcal D^*(\alpha(a)+\alpha(b)+\alpha(w))
+ &= (\delta+|\lambda|^2)\alpha(r)+(\delta+|r|^2)\alpha(\lambda)+\alpha(w)\\
+ &=\lambda_\Psi+2\,d\operatorname{Im}(r\lambda w).
+\end{aligned}
+\]
+従って外微分は一致し、$\mathcal D$ は完全 Darboux 座標を与える。
+補正項の原始函数は $K$ 上で零である。
+$|a|^2-|b|^2=\delta(|r|^2-|\lambda|^2)$ なので、等半径条件の最初の一つは
+$|r|=|\lambda|$ と同値である。残りは
+$|w|^2=\rho^2+\delta\rho$ と $r\lambda w\ge0$ であり、
+上のグラフの像は頂点の近傍で正確に $C_{\mathrm{HL}}$ となる。
+
+$\varphi=\arg r$ は全ての頂点に共通である。
+リンクでの角度は $(\varphi,\theta-\varphi,-\theta)$ であるから、
+作用 $R_\alpha:(r,\lambda)\mapsto(e^{i\alpha}r,e^{-i\alpha}\lambda)$ の正の軌道は
+$e_1-e_2$ を与える。補題\ref{lem:positive-real-quadric}の向きで
+小円板の正の周回は $\theta$ の増加であり、$\varphi$ を固定すれば
+$e_2-e_3$ を与える。これは穴を除いた球面の境界としての向きとは逆である。
 
 大域的な狭義性を補う。アフィン性より双対束の有限個の生成切断の評価の二乗和で
 計量 $h_0$ を作り、$h$ はコンパクト集合の外で $h_0$ に等しくしておく。
 $B=|r|^2+\|\lambda\|_{h_0}^2$ は多重劣調和で縦に狭義である。
-$C>1$ を十分大きくし、$H$ と $CB-A$ の滑らかな正則化最大値で $H$ を置き換える。
-これは最大値を差が一未満の所だけで凸かつ各変数に非減少に平滑化したものである。
-$A$ を大きくすれば上の集合の固定近傍では $H$ のままである
-（小さい $\delta$ にわたり像は一つのコンパクト集合に入る）。
-$B$ が十分大きい所では $CB-A$ となる。底で変更した部分の上の残りは
-コンパクトで、束と自明直線の直和上で縦の Levi 形式には正の一様下界がある。
-従って $\phi$ の横方向の正値性により $\delta$ を小さくすれば全体で狭義となる。
-$D_p$ に制限しても狭義である。全ての操作は $R_\alpha$ 不変である。
+全空間 $\mathcal O_S\oplus\mathcal O_S(\Gamma)$ で計算する。
+二計量の比は有界なので $C>1$ を十分大きく取れば
+$H\le(C-1)B$ となる。偶な非負の滑らかな核で、積分一、台が $(-1,1)$ に含まれる
+ものと絶対値との畳み込みを $\beta$ とする。
+\[
+ m(s,t)=\tfrac12(s+t+\beta(s-t)),\qquad \widetilde H=m(H,CB-A)
+\]
+と置く。$|s-t|\ge1$ なら $m=\max(s,t)$ である。
+$|\beta'|\le1,\ \beta''\ge0$ より $m_s,m_t\ge0,\ m_s+m_t=1$ であり、
+Levi 形式は二つの Levi 形式のこの重みの和に
+$\frac12\beta''|\partial(H-CB)|^2$ を加えたものである。
+グラフは $0<\delta\le\delta_0$ の全てについて固定したコンパクト集合内にあるから、
+$A$ を一度大きく取ればその近傍で $\widetilde H=H$ となる。
+一方、$B>A+1$ では $\widetilde H=CB-A$ である。
 
-最後に $K$ を向き付けた三サイクルと見る。頂点を除き円周積分すると、
+底のコンパクト集合の外では $H=B$ である。従ってそこでも、$B>A+1$ でも、
+$\widetilde H$ は多重劣調和で縦方向に狭義であり、底から引いた $\phi$ で残る方向を補える。
+残りはコンパクト集合内にある。そこで接ベクトルを滑らかな分裂で
+水平 $u$ と垂直 $v$ に分け、固定した Hermite 計量で測る。
+$H$ と $CB-A$ の垂直 Levi 形式はともに正定値である。
+上の凸結合の式から一様な定数 $a,b,M>0$ を取って
+\[
+ \mathcal L_{\phi+\delta\widetilde H}(u+v)
+ \ge (a-\delta M)|u|^2+\delta b|v|^2-2\delta M|u||v|
+ \ge \big(a-\delta(M+2M^2/b)\big)|u|^2+\tfrac{\delta b}2|v|^2 .
+\]
+従って十分小さい $\delta$ を選び、$D_p$ に制限して所望の $\Psi$ を得る。
+全ての操作は $R_\alpha$ 不変である。
+
+最後に、$K^*$ から各頂点の円錐近傍を除いた部分の基本鎖に、
+境界トーラスの基本鎖を頂点に向かって錐化して付け、$K$ を三サイクルと見る。頂点を除き円周積分すると、
 周期は符号を除き $2\pi i$ と底の変形した球面上での留数積分との積になる。
 頂点近くの積分は円錐座標で収束する。底のグラフは元の円板と境界を固定して
 ホモトピックなので、積分は $\Sigma$ 上で計算できる
@@ -144,7 +195,17 @@ $K$ の像の零切断への射影は全射である。
 各ファイバーの $C\lambda_\rho$ を引き戻して同じ Moser 方程式を短時間解く。
 さらに近傍を縮めれば小さい非零 $\epsilon$ まで完全に運べる。相対三形式の周期は
 連続なので非零のままである。従って $B_p$ での三次ホモロジー類は非零である。
+実際、中心での最初の移動による周期の不変性は $\Omega_0$ の閉性による。
+その後の移送では固定した有限個の区分的滑らかな鎖に沿う積分の連続性を使った。
 仮定の同型と再度の補題\ref{lem:psh-quadric}で余接束へ移す。
 この移動も同型と包含の合成にホモトピックであるから、射影が一点を欠けば
 三次ホモロジー類が零となり矛盾する。
 \end{proof}
+
+\begin{remark}\label{rem:exact-transfer}
+同じ結論は $B_p$ 上の下に有界な固有狭義多重劣調和函数 $\Phi$ に対し
+$(B_p,\lambda_\Phi)$ と標準余接束の完全シンプレクティック同型が存在する場合にも成り立つ。
+実際、非零ファイバーへ移した後、補題\ref{lem:psh-quadric}の第一の主張で
+$(B_p,C'\lambda_\Phi)$ へ移し、仮定した同型と余接ファイバーの $C'$ 倍を合成すればよい。
+射影の全射性には三次ホモロジー類の非消滅のみを使う。
+\end{remark}

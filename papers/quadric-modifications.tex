@@ -1,0 +1,131 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=24mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lc}{\operatorname{lc}}
+\title{二次曲面に沿うアフィン修正と\\エキゾチック・アフィン三次元球面}
+\author{}
+\date{2026年12月26日\quad v0.135（研究草稿）}
+\begin{document}
+\maketitle
+\begin{abstract}
+滑らかなアフィン二次曲面上の Blanc--van Santen の直線を中心とする
+三次元アフィン空間の修正 $B_p$ を考える。実多様体としては
+$T^*S^3$ と微分同相である。ところが多項式 $p$ の次数が三以上のとき、
+$B_p$ は標準アフィン三次元球面 $\mathrm{SL}_2(\C)$ と双正則同型にならない。
+証明では修正の退化に円錐点を持つコンパクトな完全 Lagrange 部分集合を作る。
+各頂点の超局所層を共通の円周方向で比較し、零切断への特殊化が許さない直交対を構成する。
+\end{abstract}
+
+\section{修正と主結果}
+$G=\{\sum_{j=1}^4 z_j^2=1\}\simeq\mathrm{SL}_2(\C)$ と置く。
+$R=\C[X,Y,Z]$ で $f=Z(Z+1)-XY$、$S=(f=0)\subset\A^3$ とする。
+多項式 $p\in\C[v]$ に対して
+\[
+ \nu_p(v)=\big(v(1+vp(v)),p(v),vp(v)\big),\qquad
+ \Gamma_p=\nu_p(\A^1)\subset S
+\]
+と書く。この曲線のイデアルを $I_p\subset R$ とし、
+\[
+ B_p=\operatorname{Spec} R[I_p/f],\qquad
+ R[I_p/f]\subset R[f^{-1}],\qquad E_p=(f=0)\subset B_p
+\]
+を考える。修正射 $\pi:B_p\to\A^3$ は $S$ の外で同型である。
+
+\begin{theorem}\label{th:main-modification}
+全ての $B_p$ は滑らかなアフィン三次元多様体で、実多様体として $G$ と微分同相である。
+$\deg p\ge3$ ならば、重根の有無によらず次が成り立つ。
+\begin{enumerate}
+\item $B_p$ は $G$ と双正則同型でなく、従って代数的にも同型でない。
+\item $B_p$ 上の下に有界な固有狭義多重劣調和函数 $\Phi$ に対し、
+$(B_p,-d\Phi\circ J)$ は標準余接束 $T^*S^3$ と完全シンプレクティック同型でない。
+\end{enumerate}
+\end{theorem}
+
+\paragraph{証明の構成}
+位相の主張を定理\ref{th:quadric-topology}で証明する。
+非同型の証明では、$L=\deg p$ として、退化上の実球面と $\Gamma_p$ の
+$L$ 個の正の交点に円錐を作る（命題\ref{prop:quadric-link}）。
+いずれかの同型が存在すれば、円錐を含む近傍を $T^*S^3$ に完全に移せる。
+その像が底を覆うことは、正則三形式の周期が消えないことから従う。
+円錐の圏からの特殊化が与える制約を命題\ref{prop:cone-specialization}と
+補題\ref{lem:cotangent-orthogonality}で先に示す。
+次に命題\ref{prop:cone-characters}で局所対象と射を計算し、
+補題\ref{lem:cone-thickening}で全ての頂点を結ぶ帯に一つの基準対象を構成する。
+定理\ref{th:cone-comparison}により、貼り合わせの条件は $y^L=C\ne0$ に帰着する。
+$L\ge3$ は一つの禁止点を除いても二つの解が残ることを保証する。
+最後に定理\ref{prop:link-test}でこの二解から矛盾を導く。
+
+\paragraph{関連研究と比較する同型の範囲}
+Blanc--van Santen \cite[補題2.2]{BVS} は $\nu_p$ の閉埋め込みと、
+次数三以上のときの二次曲面上での同値条件を調べた。
+ここで比較するのは例外面を指定しない修正の全空間である。
+中心の非同値だけでは、この比較はできない。
+
+Dubouloz--Finston \cite{DF} は穴あき平面上の斉次なアフィン直線束を用い、
+標準球面と微分同相で代数的に同型でないアフィン三次元多様体を構成した。
+Dubouloz \cite[主定理]{DuboulozFamilies} は可縮な滑らかなアフィン曲面を底とする族を構成し、
+自己同型群が自明で対数一般型の場合には相異なる点上のファイバーの非同型も示した。
+本稿では各 $B_p$ を標準球面と比較する。相異なる $p$ に対する全空間の分類や、
+既存の全ての例からの分離は主張しない。
+
+Maydanskiy--Seidel \cite[定理1.3および訂正]{MaydanskiySeidel} は
+Lefschetz ファイブレーションの消滅サイクルを変え、球面の余接束と微分同相な
+多様体上で非標準なシンプレクティック構造を得た。
+McLean \cite[定理1.1]{McLeanStein} は実次元八以上のユークリッド空間上で
+シンプレクティックホモロジーを使って有限型の Stein 構造を区別した。
+Abouzaid--Seidel \cite{AbouzaidSeidel} は Lefschetz ファイブレーションを
+組み替え、実次元四を超える滑らかなアフィン多様体の台に
+無限個の有限型の構造を与えた。
+本稿の対象は明示的な環 $R[I_p/f]$ の複素構造から来る形式である。
+特殊化には Nadler--Shende \cite[定理8.3]{NSQuant} を用いる。
+一頂点での四直線の模型 \cite{NadlerFour,NadlerCone,TreumannZaslow} から
+複数の頂点で共通の円周指標を得るため、偏極の比較と二つの周回の向きを記す。
+
+\section{中心と二つのチャート}
+$\nu_p$ は閉埋め込みである。実際、$p$ が非定数なら $v$ は $\C[p(v)]$ 上整であり、
+定数なら $X$ または $Z$ から $v$ が戻る。従って像は閉である。
+$Z+1\ne0$ なら $v=X/(Z+1)$、$Y\ne0$ なら $v=Z/Y$ で、
+この二つの開集合は像を覆う。$\Gamma_p$ の近くで $I_p=(f,g)$ とすれば
+修正は $f l=g$ となり滑らかである。$E_p$ は $\Gamma_p$ 上の
+アフィン直線束で、線形部分と平行移動部分はともに $\A^1$ 上で自明なので
+$E_p\simeq\A^2$ である。次の表示は、二次錐を使った別の模型にも同じ結論を適用するために便利である。
+\input{sections/quadric-atlas}
+\input{sections/quadric-topology}
+
+\section{完全埋め込みと退化}
+\input{sections/exact-spheres}
+\input{sections/quadric-cones}
+\input{sections/cone-descent}
+
+\begin{proof}[定理\ref{th:main-modification}の証明の結び]
+滑らかさは中心の局所方程式から、微分同相は定理\ref{th:quadric-topology}から従う。
+第一項は定理\ref{prop:link-test}である。第二項の同型を仮定すれば、
+注意\ref{rem:exact-transfer}により同じ完全埋め込みと射影の全射性が得られる。
+定理\ref{prop:link-test}の証明はこの二条件の下で矛盾を導くので、第二項も従う。
+\end{proof}
+
+\bibliographystyle{alpha}
+\bibliography{references,topology}
+\end{document}

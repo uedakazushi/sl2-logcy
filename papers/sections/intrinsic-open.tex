@@ -1,68 +1,43 @@
 % !TeX root = ../sl2-logcy.tex
-\subsection{周囲を与えずに開三次元多様体を認識する}\label{sec:intrinsic-open}
+\subsection{周囲を与えない認識問題との関係}\label{sec:intrinsic-open}
 
-ここからは複素数体上の滑らかな連結アフィン三次元多様体 $U$ だけを与える。
-厳密な log CY、すなわち滑らかな射影 SNC コンパクト化で被約境界が反標準となるものとし、
+本稿で周囲を $G$ に固定したときの楕円型と $D_4$ 型の分類には、
+それぞれ定理\ref{th:elliptic}--\ref{th:quadrics}、定理\ref{th:fricke}と
+定理\ref{th:integral-fricke}、\ref{th:all-fricke}を用いる。
+特に、鎖の重複度から反標準環を復元する議論と、
+垂直付値から Fricke 表示を復元して判別式の次数を決める議論は本稿に収めた。
+以下は、周囲を指定しない場合を扱う二つの研究草稿との比較である。
+以下の認識結果は本稿の証明には用いない。
+
+滑らかな連結アフィン厳密 log CY 三次元多様体 $U$ に
 \begin{equation}\label{eq:intrinsic-pic}
  \operatorname{Pic}(U)=0,\qquad \C[U]^*/\C^*\simeq\Z
 \end{equation}
-を仮定する。生成元 $t:U\to\Gm$ の一般複素ファイバーを $S$ とし、
-\[
- R=\rad H_2(S,\Z),\quad L=H_2(S,\Z)/R,\quad
- N=-\chi_c(U)
-\]
-と置く。根基は交叉形式に関して取る。$T_s$ は $s=0,\infty$ のまわりの
-$H_2(S,\Z)$ 上の局所モノドロミーとする。$t$ の取り替えは定数倍と逆数に限られるので、
-二つの端を順序付けなければこれらは $U$ の不変量である。
-
-\begin{theorem}[開部分の内在的認識]\label{th:intrinsic-open}
-上の仮定の下で、次の表の各行は左の族に属するための必要十分条件を与える。
-格子 $D_4$ は負定値とする。
-\[
-\begin{array}{c|c|c|c|c}
- \text{同型類の族}&\operatorname{rank}R&\text{一般ファイバー}&N&\text{端の条件}\\ \hline
- \text{定理\ref{th:ell-main}の楕円型}&2&b_2(S)=7&8&\text{なし}\\
- \text{定理\ref{th:fricke}の厳密な }D_4\text{ 型}&1&L\simeq D_4&6&
- T_0=1\ \text{または}\ T_\infty=1
-\end{array}
-\]
-第一行では $N=8$ を $N\le8$ に替えてもよい。
-第二行の端の条件は根基を含む群全体に課す。
-\cite[系9.6]{DFour}では商格子の固定階数だけを使う条件も与える。
-さらに第二行で $N=6$ を $N\le6$ に緩めると、ちょうど $N=5$ の次の族が加わる。
+を課す。原始単元の一般ファイバーを $S$ とし、$R=\rad H_2(S,\Z)$、
+$L=H_2(S,\Z)/R$、$N=-\chi_c(U)$ と置く。
+\begin{itemize}
+\item $\operatorname{rank}R=2,\ b_2(S)=7$ のとき、
+\cite[定理1.1、系1.2]{Elliptic} は $N\le8$ の場合を
+$N=8$ となる定理\ref{th:ell-main}の楕円型と同定する。
+\item $\operatorname{rank}R=1,\ L\simeq D_4$ のとき、
+\cite[第2節の仮定と入力、系4.2]{DFour} は $N=6$ で
+$H_3(U,\Q)$ の交叉形式が零となる場合を定理\ref{th:fricke}の五次元族と同定する。
+同稿の判定には輪型の周期や端の退化についての入力がある。
+一端で $H_2(S,\Z)$ 上の局所モノドロミーが恒等なら、
+\cite[定理9.1]{DFour} は $N\le6$ の場合にこの五次元族と
+$N=5$ の次の族を挙げている。
 \begin{equation}\label{eq:intrinsic-a3}
  U=\A^3\setminus\{x^2+y^2+z^2+xyz=ax+by+cz+d\},
- \qquad a,b,c,d\in\C ,
+ \qquad a,b,c,d\in\C .
 \end{equation}
-ただし除く曲面は滑らかとする。
-\end{theorem}
-\begin{proof}
-第一行では $d=11-b_2(S)=4$ なので \cite[命題5.1、系1.2の第三行]{Elliptic}
-を適用する。末端重複度は向きを選んで $(1,2)$、$N=8$ であり、
-滑らかなアフィン二次超曲面上の表示が得られる。これは定理\ref{th:ell-main}の
-条件を満たし、逆も同じ系による。周囲へ同型を延長する段階では
-本稿の第\ref{sec:reconstruction}節の座標を使う。
-第二行と式\eqref{eq:intrinsic-a3}は \cite[定理9.1、系9.6]{DFour} の
-$X_6,X_5$ である。$X_6$ は式\eqref{eq:fricke}そのもので、
-$uv=Q$ の条件と定理\ref{th:fricke}により周囲が $G$ と分かる。
-\end{proof}
-
-\begin{corollary}[端の指定を外す場合]\label{cor:intrinsic-complete}
-上の設定で $\operatorname{rank} R=1,\ L\simeq D_4$ とする。
-定理\ref{th:fricke}の五次元族に属するための必要十分条件は
-$N=6$ かつ $H_3(U,\Q)$ の交叉形式が零となることである。
-\end{corollary}
-\begin{proof}
-\cite[定理2.1、系2.5、定理10.1]{DFour}により $N=6$ では
-$X_6$ と、種数二の曲線を中心とする二系列が尽くす。
-後二者で交叉形式の階数は四である（同稿定理4.1、系4.2）。
-\end{proof}
+ここで除く曲面は滑らかとする。
+\end{itemize}
 
 \begin{example}\label{ex:intrinsic-separation}
 $\A^3\setminus\{x^3+y^3+z^3=1\}$ は式\eqref{eq:intrinsic-pic}を満たし、
 無限遠平面と滑らかな三次曲面が滑らかな楕円曲線で横断するので厳密である。
 $N=9-1=8$、根基の階数は二だが、一般ファイバーでは $d=3$、$b_2=8$ である。
-さらに $e(U)=(uv)^3-(uv)^2-6uv-u-v$ まで表の楕円型と一致する。
+さらに $e(U)=(uv)^3-(uv)^2-6uv-u-v$ まで定理\ref{th:ell-main}の楕円型と一致する。
 実際、両者で次数 $d$ の del Pezzo 曲面の多項式
 $1+(10-d)uv+(uv)^2$ から楕円曲線の $1-u-v+uv$ を引いて除く面を計算すればよい。
 一方、式\eqref{eq:intrinsic-a3}では $a=b=c=0,d=1$ が具体例になる。

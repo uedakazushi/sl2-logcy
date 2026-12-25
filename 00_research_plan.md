@@ -1,41 +1,30 @@
 # SL₂ の厳密 log CY 開部分の分類
 
-2026-12-26 / v0.134
+2026-12-26 / v0.135
 
-## 研究固有の方針
+## 研究固有の目標と現状
 
-[主原稿](papers/sl2-logcy.tex)が数学的な正本である。[作業指示](AGENTS.md)と本方針を入口とし、[研究ノート](01_research_notes.md)を参照する。目的は $G=\mathrm{SL}_2(\mathbb C)$ の全ての厳密 log CY 開部分の同型判定と実現条件である。指定された埋め込みの軌道は別問題とする。既存の [A 型研究稿](https://github.com/uedakazushi/toric4-mirror/blob/720dcef416cc771207f0fce44c1a989f44a099a6/papers/ak-logcy-monograph.tex) の第11–13節を出発点とする。wrapped HMS の研究は先方で続ける。
+[分類稿](papers/sl2-logcy.tex)で $G=\mathrm{SL}_2(\mathbb C)$ 内の厳密 log CY 開部分の実現と抽象同型を決定する。埋め込みの軌道や任意の充填の一意性は別問題である。[作業指示](AGENTS.md)・[研究ノート](01_research_notes.md)・[再現手順](README.md)を併用する。
 
-## 主結果と証明の状態
+[定理58.3](papers/sections/summary.tex)に六項の分類の証明を記載した。単元階数二以上、楕円型、$D_4$ 型、一般点上トーラスの $A$ 型、一列、二列である。[分岐図](papers/sections/classification-tree.tex)を入口に、実現・必要性・同型判定・重複の除去を別々に点検する。独立査読、形式検証、先取性の確定は未了である。
 
-[定理51.3](papers/sections/summary.tex)に、全ての厳密な開部分の実現と抽象同型を六項に分けた完全分類の証明がある。**条件 (H) と性質 (P) は原稿中で証明し、追加の仮定から外した。** 現段階は研究草稿である。新しい比較の論理と場合分けの接続を点検したが、分類全体の独立検証、形式検証、先取性の確定は済んでいない。
+分類の論理は次の三つに分かれる。
 
-- アフィン二列以外の入力は下表を参照。アフィン二列では、埋め込みを取り直してよいとき、多項式グラフの列か $\deg_tP=1$ の直線型の表示があることを (P) とする。系51.5は一覧の網羅性と (P) と全次数の $B_p\not\simeq G$ の関係を述べる。
-- [命題48.646・系48.648](papers/sections/unmarked-model.tex)で $Y_h\simeq B_{h/2}$ を証明し、周囲の認識を一つにした。非零二値で $M=N=1$ の場合は二項式の分類、$M+N>2$ の場合は周囲への延長を使い分ける。例外面付きの分類から周囲の同型は復元できない。[命題48.649](papers/sections/cubic-open.tex)は三次の開部分の同型と、延長しない自己同型を扱う。
-- [補題48.651–系48.654](papers/sections/quadric-cones.tex)で $r\lambda=s_\Gamma$ への退化に $L=\deg p$ 個の Harvey–Lawson 円錐点を持つ完全 Lagrange 部分集合を作る。重根も許す。非零周期により、双正則同型があれば $T^*S^3$ に移して底を覆う。
-- [命題48.657](papers/sections/cone-sheaves.tex)は通常層から射と二指標を直接計算する。[補題48.658・定理48.659](papers/sections/cone-transport.tex)は全頂点を結ぶ帯に一つの基準対象を構成して (H) を証明する。[補題48.655・定理48.660](papers/sections/cone-descent.tex)で、$y^L=C\ne0$ の少なくとも二つの許される解から得る直交性が特殊化と矛盾する。これにより全ての $L\ge3$ で双正則同型も排除される。wrapped HMS と未知の同型の次数上界は使わない。
-- 定理51.3第六項は二列を四つの互いに重ならない族に整理した。[系50.9](papers/sections/gaaction.tex)で埋め込みを取り直したときの原始導分の線形化も得た。指定した埋め込みを保つ問題とは区別する。
+1. 楕円型は第11–14節、$D_4$ 型は第18・25–27節で必要な証明を完結させた。周囲を与えない問題は [elliptic-logcy](https://github.com/uedakazushi/elliptic-logcy) と [d4-logcy](https://github.com/uedakazushi/d4-logcy) で扱う。これらの稿の内在的認識や toric4-mirror の wrapped HMS を分類の前提にしない。
+2. [系55.3](papers/sections/unmarked-model.tex)と系58.5により、六項の網羅性、アフィン二列に多項式グラフまたは一次の直線型の表示があること (P)、全ての $\deg p\ge3$ に対する $B_p\not\simeq G$ (B) が同値である。三次模型は命題55.1で $Y_h\simeq B_{h/2}$ に統合する。有限非零二値で $M=N=1$ の場合は二項式で扱い、長さの和が三以上の延長定理を適用しない。
+3. [独立稿](papers/quadric-modifications.tex)で (B) より強い双正則非同型の証明を与える。微分同相型の証明（定理3.1）は超局所層から独立である。全次数に一様な排除を使うことで、個別の次数評価を分類の前提から外した。[次数評価の別冊](papers/degree-estimates.tex)は仮想的な同型への代数的制約を保持する。次数法だけで全てを排除する証明は未完成である。
 
-| 分類の入力 | 主な証明の所在 |
-| --- | --- |
-| アフィン化、単元、直線除去 | 第2–3、15–16節、[第51節](papers/sections/summary.tex) |
-| 非分裂な輪型 | 第25–27節、[例外型の排除](papers/sections/exceptional-exclusion.tex) |
-| 分裂な輪型の一列・二列の比較 | [束の認識](papers/sections/torsor-recognition.tex)、[軸と BV](papers/sections/axis-bv.tex)、[二列の交換](papers/sections/nonaffine-iso.tex) |
-| 多項式グラフと直線型 | [第45節](papers/sections/rows.tex)、第46–47節、[定理48.77](papers/sections/line-bv.tex)、[系48.83](papers/sections/polyrow-recognition.tex) |
-| 有限端の非零二値と零を含む場合 | [延長](papers/sections/two-value-extension.tex)、[レンズ空間](papers/sections/lens-sheaf.tex)、[零上の分離](papers/sections/zero-separation.tex)、[三次表示](papers/sections/plane-gap.tex) |
+## 公表前の検証順序
 
-## 公表に向けた優先順位
+| 優先 | 点検する論証 | 具体的な確認箇所 |
+| --- | --- | --- |
+| 1 | 独立稿の[命題5.3・系5.4](papers/sections/quadric-cones.tex) | 重根を含む正の横断性、正則化最大値の Levi 形式、原始形式の完全差、非零周期の移送を追う。 |
+| 1 | [命題7.2・補題7.3](papers/sections/cone-sheaves.tex)と[補題8.2・定理8.3](papers/sections/cone-transport.tex) | 佐藤の三角を積の近傍で再計算し、接触埋め込みの法偏極との比較、全頂点に共通の円周と最後の小周回の補正を照合する。 |
+| 1 | [命題6.1・補題6.2・定理9.1](papers/sections/cone-descent.tex) | Nadler–Shende v4 の定理8.3の三条件を、Li–Nadler–Shende v2 補題3.2.8の摂動を施した族で追う。充満忠実性と自己射の有限性を区別する。 |
+| 2 | 分類稿の第49–55節 | [非零二値の延長](papers/sections/two-value-extension.tex)、[レンズ空間の二重化](papers/sections/lens-sheaf.tex)、[直線型の BV 作用素](papers/sections/line-bv.tex)、[零上の分離](papers/sections/zero-separation.tex)の入力を系55.3から逆にたどる。 |
+| 2 | 構造論 | 楕円型の両端の鎖と相対消滅、Fricke 表示の整係数化と局所欠損、定理31.17の対数変形と同時解消、定理40.14の対数 BMY と等号を検証する。 |
 
-1. **最優先で定理48.659–660を独立に検証する。** [ノート冒頭](01_research_notes.md)に比較の検査箇所を置いた。特に佐藤の三角の第一項の消滅、同じ圏の層での内部射、帯の厚み付けとファイバー偏極、特殊化の一様な弦の条件を別々に追う。併せて退化の非零周期と移送を確認する。比較に破綻があれば (B)・(P) と分類の網羅性を再び条件付きにし、証明が生きる範囲を特定する。
-2. **分類の論理を監査する。** 系48.648から逆に、[非零二値の延長](papers/sections/two-value-extension.tex)、[レンズ空間の障害](papers/sections/lens-sheaf.tex)、零上の交換と除外を点検する。定理51.3の六項について必要性・実現・同型判定・族の重なりの四点を確認する。第25–31節、整数係数の特殊化、外部稿の引用仮定も照合する。
-3. **公表単位を決める。** 周囲の非同型には分類と独立の内容がある。依存を確定し、比較の文献と先取性を調べる。第48節の[固定点の次数法](papers/sections/line-fixed.tex)はこの分類の証明には使わない。個別列挙を増やさず、証明資産を保持し、一般に意味のある評価と仮想的な同型に固有の条件を区別する。
-
-## 周囲を固定した分類と内在的認識
-
-本稿では SL₂ の開部分の網羅と、標準形の間の抽象同型が周囲に延長する条件を扱う。第44節では [周囲そのものの特徴付け](papers/sections/characterization.tex) と、[開部分の不変量による判定](papers/sections/intrinsic-open.tex) を区別する。単元射が標準的な充填を与えても、任意の指定された充填との同型は別に調べる。
-
-- [D₄ 分類稿](https://github.com/uedakazushi/d4-logcy/blob/main/papers/d4-logcy.tex) v0.3 の第6–8節を第18・25–27節に適用する。定理27.1の独立検証では局所欠損和の上界一と、消える平方項があるときの水平面の節点を確かめる。内在的判定・種数二の二系列・導手の検討は同稿の第2–4・9–11節にある。
-- [楕円境界分類稿](https://github.com/uedakazushi/elliptic-logcy/blob/main/papers/elliptic-logcy.tex) v0.3 の命題3.1、補題4.1、命題5.1を第11–14節に適用する。固定した素因子の付値、零ファイバー、SL₂ の座標の復元、同型の延長を本稿で確認する。無限遠の仮定は特異な零ファイバーの排除に先立って適用可能かを区別する。
+独立稿の比較に欠落が見つかった場合、影響する非同型、(P)、分類の網羅性、系57.9の再埋め込みに関する主張を条件付きに戻す。代替の判別にはシンプレクティックコホモロジーを検討する。いずれの議論も $B_p$ 相互の同型分類や、既知のエキゾチック球面の全系列との分離を与えていない。
 
 ## 共通の研究原則と保存許可
 

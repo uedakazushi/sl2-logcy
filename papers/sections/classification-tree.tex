@@ -1,0 +1,46 @@
+% !TeX root = ../sl2-logcy.tex
+\clearpage
+\subsection*{分類の分岐と証明の所在}
+\phantomsection\label{sec:tree}
+太字の番号は定理\ref{th:complete}の各項を表す。$\ell$ は定数を除いた単元階数、
+$X$ は $U$ のアフィン化である。$\ell=1$ のときは原始単元の一般ファイバーを調べる。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=-1cm,font=\small,
+ every node/.style={anchor=west,align=left,inner sep=2pt},
+ fork/.style={draw=black!45,line width=.55pt},
+ stage/.style={fill=blue!6,inner sep=3pt}]
+\node[stage] at (0,0) {厳密な $U\subset G$ \quad $1\le\ell\le3$（定理\ref{th:holes}）};
+\draw[fork] (.25,.36)--(.25,2.15) --(.65,2.15) (.25,1)--(.65,1);
+\node at (.7,1) {\textbf{1}\quad $\ell=3$ なら $\Gm^3$、$\ell=2$ なら円錐曲線束 $W_F$（定理\ref{th:conic}）};
+\node[stage] at (.7,2.15) {$\ell=1$ \quad 一般ファイバーの交叉形式の根基（定理\ref{th:structure}）};
+\draw[fork] (.95,2.51)--(.95,4.4)--(1.35,4.4) (.95,3.28)--(1.35,3.28);
+\node at (1.4,3.28) {\textbf{2}\quad 根基の階数二。楕円型、七次元族（定理\ref{th:ell-main}、\ref{th:quadrics}）};
+\node[stage] at (1.4,4.4) {根基の階数一。輪型の境界直交格子（定理\ref{th:recognition}）};
+\draw[fork] (1.65,4.76)--(1.65,7.8)--(2.05,7.8)
+ (1.65,5.55)--(2.05,5.55) (1.65,6.65)--(2.05,6.65);
+\node at (2.1,5.55) {\textbf{3}\quad $D_4$ 型。Fricke 三次曲面、五次元族（定理\ref{th:all-fricke}、\ref{th:fricke}）};
+\node at (2.1,6.65) {$D_{r\ge5}$ 型は系\ref{cor:D-complete}、$E$ 型は定理\ref{th:etype-none}により除外};
+\node[stage] at (2.1,7.8) {$A$ 型。分裂トーラスと列の数（定理\ref{th:reducible}、\ref{th:axes}）};
+\draw[fork] (2.35,8.16)--(2.35,11.35)--(2.75,11.35)
+ (2.35,8.9)--(2.75,8.9) (2.35,10.05)--(2.75,10.05);
+\node at (2.8,8.9) {\textbf{4}\quad 一般点上 $\Gm^2$。二つの可約値の比（定理\ref{th:reducible}）};
+\node at (2.8,10.05) {\textbf{5}\quad 一列。正規形 (I)(II) と直線除去（系\ref{cor:one-final}、定理\ref{th:standard}、\ref{th:one-row-iso}）};
+\node[stage] at (2.8,11.35) {\textbf{6}\quad 二列。除去する直線と端の型（定理\ref{th:removal-ends}、\ref{th:punctures}）};
+\draw[fork] (3.05,11.71)--(3.05,13.55)--(3.45,13.55) (3.05,12.47)--(3.45,12.47);
+\node at (3.5,12.47) {$U\ne X$ なら (a) の $X^\circ$ のみ（系\ref{cor:two-final}）};
+\node[stage] at (3.5,13.55) {$U=X$ なら (P) を使い、重複を除く（系\ref{cor:single-test}、定理\ref{th:complete}）};
+\draw[fork] (3.75,13.91)--(3.75,17.45)--(4.15,17.45)
+ (3.75,14.6)--(4.15,14.6) (3.75,15.55)--(4.15,15.55) (3.75,16.5)--(4.15,16.5);
+\node at (4.2,14.6) {(a) 式\eqref{eq:family}の $X$（定理\ref{th:necessity}、\ref{th:class}）};
+\node at (4.2,15.55) {(b) $U_{D,B}$（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）};
+\node at (4.2,16.5) {(c) 多項式グラフの (II)（定理\ref{th:polyrow-standard}、\ref{th:polyrow-II-iso}）};
+\node at (4.2,17.45) {(d) 一次の直線型（定理\ref{th:line-row}、命題\ref{prop:line-iso}、\ref{prop:line-row-types}）};
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{第六項の網羅性。}
+直線型は定理\ref{th:line-bv}、有限値がともに非零のときは
+定理\ref{th:two-value-extension}と定理\ref{th:quad-lens}、零を含むときは
+定理\ref{th:zero-separation}と系\ref{cor:zero-finished}を使う。
+残る周囲を命題\ref{prop:one-ambient}で統合すると、(P) は
+\eqref{eq:unmarked-test} と同値になる。別稿の定理\ref{prop:link-test}を使うのはこの段階である。
+\clearpage

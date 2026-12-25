@@ -1,5 +1,5 @@
 # LuaLaTeX documents for sl2-logcy.
-@default_files = ('papers/*.tex');
+@default_files = ('papers/sl2-logcy.tex', 'papers/quadric-modifications.tex', 'papers/degree-estimates.tex');
 
 # Resolve \input and bibliography paths from each main document's directory.
 $do_cd = 1;

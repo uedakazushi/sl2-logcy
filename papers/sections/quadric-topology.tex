@@ -1,0 +1,103 @@
+% !TeX root = ../quadric-modifications.tex
+\section{修正のホモトピー型と微分同相型}
+
+この節では複素点に通常の位相を入れ、ホモロジーの係数を $\Z$ とする。
+次数や多項式の根の重複度は微分同相型に影響しない。
+
+\begin{theorem}\label{th:quadric-topology}
+$B_p$ は $S^3$ とホモトピー同値である。さらに実多様体として
+\[
+ B_p\cong S^3\times\mathbb R^3\cong T^*S^3\cong G
+\]
+という微分同相がある。
+\end{theorem}
+\begin{proof}
+\noindent\textbf{二つの因子の補集合。}
+修正射 $\pi:B_p\to\A^3$ によって
+\[
+ U=B_p\setminus E_p=\A^3\setminus S
+\]
+と同一視する。$\Gamma_p$ に沿う局所座標 $(f,g,b)$ で
+$\Gamma_p=(f=g=0)$ とすると、修正射は
+$(f,l,b)\mapsto(f,fl,b)$ である。従って $\pi^*S=E_p$ は重複度一であり、
+$E_p$ の正の法円は $S$ の正の法円と同じ共役類を $\pi_1(U)$ に与える。
+以下は Kaliman--Zaidenberg \cite[命題3.1と定理3.1の証明]{KZModifications}
+の法円と Thom 同型による比較を、この二つの因子に適用した計算である。
+
+$U$ は連結で、$\pi_1(U)$ は $S$ の一つの法円で正規生成される。
+実際、任意のループを $\A^3$ で円板に延長し、境界を保って $S$ に横断的にする。
+交点の小円板を除くと、元のループは法円とその逆の共役の積で表される。
+$S$ が滑らかで連結なので法円の共役類は一点で計算すればよい。
+一方、実余次元二の $E_p$ を避けるようにループを動かせるから
+$\pi_1(U)\to\pi_1(B_p)$ は全射である。その正規生成元は
+$E_p$ の法円板で消えるので $\pi_1(B_p)=1$ となる。
+
+$S$ はアフィン座標変換で $\sum_{j=1}^3 z_j^2=1$ となり、$S^2$ に変形収縮する。
+一般に $\sum_{j=1}^{n+1} z_j^2=1$ と $TS^n$ の微分同相は
+\[
+ z=x+iy\longmapsto(x/|x|,y),\qquad
+ (u,y)\longmapsto\sqrt{1+|y|^2}\,u+iy
+\]
+で与えられる。複素法直線の向きを用いれば Thom 同型と対の完全列により
+\[
+ H_i(U)\cong H_{i+1}(\A^3,U)\cong H_{i-1}(S)\qquad (i\ge1).
+\]
+従って正次数で非零なのは $H_1(U)$ と $H_3(U)$ の各 $\Z$ である。
+他方、$H_j(B_p,U)\cong H_{j-2}(E_p)$ は $E_p\simeq\A^2$ より
+$j=2$ の $\Z$ だけが非零である。境界写像
+$H_2(B_p,U)\to H_1(U)$ は正の法円板を上の法円の類に移すから同型である。
+よって $B_p$ は $S^3$ と同じ整数ホモロジーを持つ。
+単連結性と Hurewicz の定理から $\pi_2(B_p)=0$、
+$\pi_3(B_p)\to H_3(B_p)$ は同型である。生成元を表す写像
+$S^3\to B_p$ はホモロジー同値で、単連結な CW 型の空間に対する
+Whitehead の定理によりホモトピー同値である。
+
+\smallskip\noindent\textbf{無限遠での単連結性。}
+ここからは $S^3$ とホモトピー同値な任意の滑らかな複素アフィン三次元多様体
+$V$ について論じる。閉代数埋め込み $V\subset\C^N$ を取り、
+一般の $a\in\C^N$ に対して $\rho_a(x)=|x-a|^2$ を制限する。
+これは固有な狭義多重劣調和 Morse 函数である。実際、
+$(x,a)\mapsto d_x\rho_a$ の $a$ 方向の微分は $T_x^*V$ に全射なので、
+零点集合から $a$ への射影の正則値を取ればよい。
+臨界点集合は離散的な半代数的集合だから有限である。
+各臨界点で実 Hessian $H$ は $v\ne0$ に対して
+$H(v,v)+H(Jv,Jv)>0$ を満たす。負定値部分空間はその $J$ による像と
+零でしか交わらず、従って指数は高々三である。
+
+全臨界値より大きい $c$ に対し $W=\{\rho_a\le c\}$ とする。
+外側で $\nabla\rho_a/|\nabla\rho_a|^2$ の流れを使うと、
+固有性から任意の有限の高さまで進めるので
+$V\setminus\operatorname{int} W\cong\partial W\times[0,\infty)$ となる。
+従って $W\hookrightarrow V$ はホモトピー同値で、$V$ は $\operatorname{int} W$ と微分同相である。
+$W$ を $\partial W$ から $-\rho_a$ で構成すると、
+指数 $i$ の臨界点に対応する双対ハンドルは指数 $6-i\ge3$ である
+（\cite[第3節]{MilnorHCobordism}）。
+従って $\partial W\hookrightarrow W$ は連結成分と基本群に同型を誘導し、
+$\partial W$ は連結かつ単連結である。
+
+\smallskip\noindent\textbf{埋め込まれた球面とその補領域。}
+ホモトピー同値 $S^3\to\operatorname{int} W$ に Haefliger の存在定理
+\cite[47頁、存在定理 (a)]{HaefligerEmbedding} を適用する。
+原典の記号で $(n,m,k)=(3,6,0)$ とすれば、連結成分で全単射、基本群で全射であり、
+$m\ge2n-k$ と $2m\ge3(n+1)$ がともに等号で成り立つ。
+よって写像を滑らかな埋め込み $i$ にホモトープにできる。
+法束は向き付け可能な実階数三の束であり、
+$\pi_2(\mathrm{SO}(3))=\pi_2(S^3)=0$ より自明である。
+$\operatorname{int} W$ 内の閉管状近傍 $N\cong S^3\times D^3$ と
+$C=W\setminus\operatorname{int}N$ を取る。
+
+$C$ は $W\setminus i(S^3)$ の変形収縮先である。球面は実余次元三なので、
+道とループを張る円板を一般位置に動かして球面を避けられ、$C$ は連結かつ単連結となる。
+また $N\hookrightarrow W$ はホモトピー同値であるから、切除により
+\[
+ H_*(C,\partial N)\cong H_*(W,N)=0.
+\]
+双対性から $H_*(C,\partial W)=0$ でもある。
+$C$ は次元六で、二つの境界成分 $\partial N=S^3\times S^2$ と $\partial W$ も単連結である。
+従って Smale の $h$-コボルディズム定理
+\cite[定理3.1のコンパクトな場合]{SmaleStructure}、
+\cite[定理9.1]{MilnorHCobordism} により $C$ は $\partial N\times[0,1]$ と微分同相である。
+積の一端の同一視を調整すれば、$W$ は $N$ に襟を付けたものである。
+ゆえに $V\cong\operatorname{int}N\cong S^3\times\mathbb R^3$ を得る。
+これを $V=B_p$ に適用し、$S^3$ の平行化と上の二次曲面の表示の $n=3$ の場合を使えばよい。
+\end{proof}

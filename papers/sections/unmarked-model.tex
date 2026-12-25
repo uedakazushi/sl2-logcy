@@ -1,43 +1,8 @@
 % !TeX root = ../sl2-logcy.tex
 \subsection{例外面を忘れた二つの模型の統合}
 \label{subsec:unmarked-model}
-ここでは周囲の同型だけを問題にする。小節\ref{subsec:relative-quadric}の
-$B_p$ で $(X,Y,Z)=(V,x,t)$、$D=t+1$、$y=tD-Vx$ と書く。
-この $t$ は規格化後の座標であって、除く因子を指定していない。
-$L=\deg p\ge3$、$\ell_p=\lc(p)$ とする。
-
-\begin{proposition}\label{prop:one-ambient}
-$B_p$ は次の二つのチャートを $xu\ne0$ で $(t,x,u)$ により貼ったもののアフィン化である。
-\[
- xb=t^{L-1}-(t+1)u,\quad u\ne0,\qquad
- uW=Q(t,x):=x^L(x-p(t/x)),\quad x\ne0.
-\]
-特に任意の三次多項式 $h$ に対して $Y_h\simeq B_{h/2}$ である。
-\end{proposition}
-\begin{proof}
-$q=(Q+\ell_p t^L)/x$ と置く。次は $B_p$ 上正則である。
-\[
- W=-\ell_p y,\qquad
- u=-Q/(\ell_p y),\qquad b=(-t^{L-1}V+Dq/\ell_p)/y .
-\]
-実際、分子は $\Gamma_p$ の稠密開集合 $x\ne0$ 上で
-$t/x=v,\ x=p(v),\ V=tD/x$ により消える。
-直接計算すると $xb=t^{L-1}-Du$ である。
-$x\ne0$ では中心のイデアルは $(y,Q)$ で、第二のチャートを得る。
-$u\ne0$ では第一のチャートへの射は $x\ne0$ で同型である。
-$x=0$ では $t^{L-1}=Du$ なので $tD\ne0$、$y=tD$ であり、
-$u=t^{L-1}/D$、$b$ は $V$ の可逆な一次式である。
-従ってこの射は全単射であり、標的は滑らかなので Zariski の主定理で同型である。
-$x=u=0$ なら $t=y=0$ で、$p$ の根に対応する有限本の直線の合併に含まれる。
-正規性と余次元二からアフィン化の主張を得る。
-
-$L=3$ で命題\ref{prop:zero-cubic-ambient}の座標を
-$(x_0,X_0,T,u)=(2x,2b,2t-u,u)$ と取れば
-$x_0 X_0=T^2-u(u+4)$ となる。$h=2p$ に対し
-$x_0^3(x_0-h(T/x_0))$ は $u$ を法として $16Q(t,x)$ に等しい。
-従って差を $u$ で割って $16W$ に加えると、第二チャートも可逆に移る。
-\end{proof}
-
+小節\ref{subsec:relative-quadric}の修正と命題\ref{prop:zero-cubic-ambient}の三次模型を比較する。
+\input{sections/quadric-atlas}
 \begin{remark}
 第一チャートの式で $u$ から
 $(t^{L-1}-(-1)^{L-1})/(t+1)$ を引くと、局所化前の三次元多様体は $G$ である。
@@ -85,3 +50,11 @@ $c=0,1$ と $vp(v)$ の臨界値の負を避ければ $\varphi$ は単根しか�
 取り直しも周囲の同型に延び、同命題の交換による排除がそのまま使える。
 このとき $B_\varphi=B_p$ なので、同型が一つでもあれば (P) は偽となる。
 \end{proof}
+
+\begin{theorem}[二次曲面に沿う修正の非同型、{\cite{QuadricModifications}}]\label{prop:link-test}
+任意の $p\in\C[v]$、$\deg p\ge3$ に対し $B_p$ は $G$ と双正則同型でない。
+\end{theorem}
+証明は別稿の最終節にある。そこでは本節の二チャート表示と同じ
+$B_p$ を直接定義し、分類結果を用いない。以下で必要なのは代数的同型を排除する
+\eqref{eq:unmarked-test} のみである。系\ref{cor:single-test}の両向きの議論は
+この非同型定理から独立である。

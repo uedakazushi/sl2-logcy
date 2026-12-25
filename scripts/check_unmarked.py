@@ -88,6 +88,27 @@ def check_cross_ratios():
     assert matrix.subs(w,z)*s.Matrix([1,0,0,1]) == s.zeros(4,1)
 
 
+def check_darboux():
+    # Real coordinates of r, lambda and w.  For a positive real multiplier
+    # sqrt(g), Im(conj(sqrt(g)*z) d(sqrt(g)*z)) = g Im(conj(z) dz).
+    X = s.symbols("r0 r1 l0 l1 w0 w1", real=True)
+    a, b, c, d, e, h = X
+    delta = s.Symbol("delta", positive=True)
+    r2, l2 = a*a+b*b, c*c+d*d
+    triple = (a+s.I*b)*(c+s.I*d)*(e+s.I*h)
+    psi = r2*l2 + e*e+h*h + delta*(r2+l2) - 2*s.re(triple)
+    pullback = (-2*b*(delta+l2), 2*a*(delta+l2),
+                -2*d*(delta+r2), 2*c*(delta+r2), -2*h, 2*e)
+    for i, coord in enumerate(X):
+        lam = (-1 if i % 2 == 0 else 1) * s.diff(psi, X[i ^ 1])
+        assert s.expand(pullback[i] - lam - 2*s.diff(s.im(triple), coord)) == 0
+    # Translation of the root coordinate on the affine quadric.
+    A, B, Z, k, P = s.symbols("A B Z k P")
+    AA, ZZ = A-k*(2*Z+1)+k*k*B, Z-k*B
+    assert s.expand(ZZ*(ZZ+1)-AA*B - (Z*(Z+1)-A*B)) == 0
+    assert s.expand(AA.subs({A:v*(1+v*P), B:P, Z:v*P}) - (v-k)*(1+(v-k)*P)) == 0
+
+
 def check_primitive():
     rho, delta = s.symbols("rho delta", positive=True)
     chi = s.Function("chi")(rho)
@@ -101,7 +122,8 @@ def check_primitive():
 if __name__ == "__main__":
     for degree in range(3, 11):
         check_charts(degree)
+    check_darboux()
     check_primitive()
     check_front()
     check_cross_ratios()
-    print("OK: charts L=3..10, cubic change and involution, radial primitive, front, two characters, Hom matrix")
+    print("OK: charts L=3..10, cubic change and involution, Darboux pullback, translation, radial primitive, front, two characters, Hom matrix")
