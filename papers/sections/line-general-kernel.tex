@@ -1,0 +1,571 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{階数四の線形導分と角方向の重み付き交点数}
+\label{subsec:line-general-kernel}
+
+系\ref{cor:line-common-all}の核と異なる核を与える線形導分が残るとすれば、
+その $V$ 上の階数は四である。従って二つの一次形式を固定するという議論は使えない。
+代わりに、トーラス上の二方向の増分を別々に測り、
+最高部とその微分の交点数を用いる。
+
+\begin{lemma}\label{lem:line-general-bezout}
+標数零の代数閉体上、$x,y$ に正の有理重み $C,w$ を付ける。
+二つの独立な Euler 導分の定数係数一次結合を $D,E$ とする。
+すなわち両者は $x\partial_x,y\partial_y$ の一次結合で、係数行列は正則とする。
+$D$ の $x$ 成分は非零とする。
+トーラスの一点の有限巡回群による対角軌道 $\mathcal O$ は相異なる
+$A\ge2$ 点を含み、その $x$ 座標は一定でないとする。
+\[
+           0<s<\min(C,w),\qquad b>0,\qquad sb<Cw
+\]
+とする。重み付き次数が高々 $W>0$ の非零多項式 $P$ が
+\[
+       (D^i E^j P)(p)=0\quad
+          (p\in\mathcal O,\quad is+jb<W)
+\]
+を満たすなら、$P$ のある非定数既約因子 $F$ は $D$ の固有ベクトルである。
+さらに $\deg_{C,w} F$ を $d_F$ とし、$F$ の零点集合の巡回群による
+軌道の大きさを $a_F$ とすると、$F$ は $\mathcal O$ の点を通り
+\[
+                           a_F d_F\le b
+\]
+となるように取れる。
+\end{lemma}
+\begin{proof}
+$p$ の形式的近傍でトーラスの対数座標に線形変換を施して
+$D=\partial_u,\ E=\partial_v$ とする。
+$u,v$ の重み $s,b$ による最低次数を $n_p$ と書く。積に対して加法的である。
+仮定より $n_p(P)\ge W$ だから、多項式の重み付き次数の加法性により
+\[
+                  \sum_{p\in\mathcal O}n_p(F)\ge A d_F
+\]
+を満たす非定数既約因子がある。特に $d_F>s$ である。
+
+$F$ が $D$ の固有ベクトルでなければ、$DF$ と $F$ は共通因子を持たない。
+各点で $n_p(DF)\ge n_p(F)-s$ であり、交点数の上下界から
+\[
+ \frac{A d_F(d_F-s)}{sb}\le
+ \sum_{p\in\mathcal O}\frac{n_p(F)(n_p(F)-s)}{sb}
+ \le \sum_{p\in\mathcal O} I_p(F,DF)
+ \le \frac{d_F^2}{Cw}.
+\]
+左端には二次函数の凸性を使った。局所的な下界は、$s,b$ を同じ正整数倍で
+整数 $s',b'$ にして $u=U^{s'},v=V^{b'}$ と置くと、通常の重複度の積の下界から従う。
+実際、形式的冪級数環のこの拡大は階数 $s'b'$ の自由拡大である。
+上界も同様に $x=X^{C'},y=Y^{w'}$ と置き、通常の射影平面で
+Bézout の定理を使えばよい。有限射の逆像に共通曲線は生じず、
+トーラス上の各点は $C'w'$ 点に分かれる。
+
+従って $(A-1)d_F<As$ となり $d_F<2s$ である。
+よって $F$ は $1,x,y$ の一次結合である。二項ならトーラス上の零点で
+$DF$ は消えず、$n_p(F)\le s$ となるので不可能である。
+三項なら $F$ の三つの項の固有値が二種類の場合、同じ理由で不可能である。
+三種類なら、各零点で $DF,D^2F$ の少なくとも一方が非零だから
+$n_p(F)\le2s$ である。一方、軌道全体で $F$ が零ならば、
+巡回群上の指標の一次独立性と三つの係数の非零性から
+三つの指標は全て同じになる。これは $x$ が一定でないことに反する。
+従って少なくとも一点では $n_p(F)=0$ であり、$F=DF=0$ となる点は
+二つの一次式の独立性から高々一つである。
+ゆえに和は高々 $(A-2)s+2s=As$ となり矛盾する。
+
+よって $DF$ は $F$ の定数倍である。トーラス内で $F$ は
+単項式の比が定数であることを表す二項式となる。実際、各単項式の指数の差は
+一つの階数一の格子に入り、その原始指標の一変数多項式を分解できる。
+既約性と $D,E$ の独立性により、零点で $EF\ne0$、従って $n_p(F)=b$ である。
+その指標の巡回群での値は $a_F$ 種類あり、零点は $A/a_F$ 個となる。
+結論を得る。
+\end{proof}
+
+\begin{theorem}\label{th:line-general-kernel}
+両模型で定理\ref{th:line-fixed-initial}の剪断後の座標を用いる。
+第一型と第三型では、$V$ を保つ全ての非零線形導分の最高導分の核が共通である。
+\end{theorem}
+\begin{proof}
+系\ref{cor:line-common-all}の核と異なる核を与える線形導分 $\zeta$ があるとする。
+このとき $\zeta$ は階数四であり、定理\ref{th:line-mixed-two}から
+四初項の超越次数は一である。
+補題\ref{lem:line-common-cost}の記号を使う。
+$\lambda_\zeta<0$ なら行列が冪零になり不可能である。
+$\lambda_\zeta=0$ なら形式的な重みごとの対角部分が全て可逆である。
+また $\zeta$ は式 $R$ に対して横断的ではない。
+実際、横断的なら $L_\zeta\ge r$ である。
+第一型では横断的な階数二の導分と比較して $2r\ge T$ に反し、
+第三型では $\eta=\partial_{c,d}$ に対し
+$L_\eta>n-q$ であるから $r>l+q$ に反する。
+
+第一型では重み零が最高なら対角成分 $a,d$ に互いに反対の非零固有値で作用するので、
+$R=a-\kappa d^j$ に横断的となる。
+正の重みが最高なら定理\ref{th:line-common-one}の証明の表により、
+非横断的なのは $n=l$ で二方向を合わせる場合に限る。
+そのとき形式的な流れでの $R$ の零点の位数は二なので
+$L_\zeta\ge m/2\ge q$ だが、横断的な階数二の導分との比較から
+$L_\zeta\le q-1$ であり矛盾する。
+
+第三型は $c_*^u=\kappa d_*^v,\ 2\le u<v,\ \gcd(u,v)=1$ である。
+$n>l$ で正の重みの二方向はともに横断的であるから、
+$\lambda_\zeta=0$ である。$R=c^u-\kappa d^v$ への接条件から
+定数倍と三角な行・列の操作で
+\[
+        \zeta c=lc,\qquad\zeta d=qd,\qquad
+        \zeta b=-lb,\qquad \zeta a=-qa
+\]
+とできる。実際、$c,b$ への作用の低い項は $d$ の定数倍だけであり、
+それぞれ $c,b$ に $d$ の定数倍を加えて除ける。
+行列式の保存から残りも決まる。四初項と $V$ は変わらない。
+以下この座標で $R$ を取り、$w=\nu(R),\ r=ul,\ \chi=r-l-q,\ \xi=b/d$、
+$M=n-q,\ s=s_\zeta$ とする。$M>\chi>0$ で、
+横断的な階数二の導分との比較により
+\[
+                    0<s\le T-1-r=M-\chi-1 .
+\]
+さらに $\eta=\partial_{c,d}$ の最高導分は $\zeta$ の最高導分と独立なので、
+補題\ref{lem:line-common-cost}の二重縮約から
+\[
+    1+s+s_\eta=\nu(lc\,\mathrm dd-qd\,\mathrm dc)
+       \le w-\chi .
+\]
+実際、括弧内の一形式に $u c^{u-1}$ を掛けると
+$rR\,\mathrm dd-qd\,\mathrm dR$ となる。特に $s<w$ である。
+
+$g=\gcd(l,q)$ とする。このとき $g\nmid M$ である。
+実際、$g\mid M$ なら $M>\chi=(uv-u-v)g$ より
+$M$ は $l,q$ の非負整数結合になる。四初項の超越次数は一なので
+$\xi_*$ は $c_*,d_*$ の単項式に比例し、行の剪断で最大次数が下がる。
+
+定理\ref{th:line-next-rings}の第三の場合で $\theta=w$ とし、
+非定数 $H\in\C[f,Y]$ の最高部 $P$ を取る。
+これは $t,\xi,R$ の重み $g,M,w$ での斉次多項式で、重み $W$ は正である。
+$t=1$ に制限すると $x=\xi,y=R$ の重み $M,w$ で次数は高々 $W$ となる。
+ここで $\zeta$ は $t,\xi,R$ に固有値 $g,-l-q,r$ で作用するので、
+$W$ 倍を引いた作用は $t=1$ で
+\[
+       D=-T x\partial_x+(r-w)y\partial_y
+\]
+となる。もう一つの導分に $\xi\partial_\xi$ を取り、$E=x\partial_x$ とする。
+これは $c,d$ を固定し、直線次数の増分は $b_0=M+s_\eta$ である。
+両導分は $d\ne0$ での展開で重みを保ち、$c^u=R+\kappa d^v$ での書換えも保つ。
+従って $(\zeta-W)^i(\xi\partial_\xi)^j H$ の重み $W$ の部分を
+直線次数の初項に代入すれば、$is+jb_0<W$ の限り零である。
+これは $\nu(H)=0$ と各導分の増分の上界による。
+
+ゆえに $t_*,\xi_*,R_*$ を重みに従って $t=1$ に移した点とその
+$\mu_g$ 軌道で補題\ref{lem:line-general-bezout}の消滅条件が成立する。
+必要なら係数体を代数閉拡大する。$g\nmid M$ より $x$ 座標は一定でない。
+さらに
+\[
+        b_0\le M+w-\chi-1-s,\qquad
+        sb_0<s(M+w-s)<Mw .
+\]
+従って上の補題を適用できる。$D$ の二固有値は符号が逆であるから、
+得られる二項式は $x^a y^b-\gamma$ の定数倍で $a,b\ge1$ となる。
+その重み付き次数は少なくとも $M+w>b_0$ であり矛盾する。
+\end{proof}
+
+\subsection{第二型での対角作用と二つの冪の比較}
+\label{subsec:line-general-diagonal}
+
+\begin{proposition}\label{prop:line-general-diagonal}
+第二型で $i\ge1$ とし、形式的な増分 $\lambda_\zeta$ が零である
+半単純な線形導分 $\zeta$ の最高導分の核が系\ref{cor:line-common-all}の核と
+異なるとする。$n>l$ であり、直線次数と四初項を保つ定数行列の操作の後、
+$R=bd^i-\kappa c^j,\ w=\nu(R)$ と置く。
+\[
+      \gamma=\frac{iq}{j+1},\qquad
+      \rho=\max\left(\frac ij,\frac{i+1}{j+1}\right),
+      \qquad s=s_\zeta
+\]
+とすると
+\[
+     s\le l-iq-1,\qquad w\ge s+1+(i-\rho)q .
+\]
+さらに $w=j\gamma$ であるか、次のいずれかが成り立つ。
+\begin{enumerate}
+\item $R_*\sim c_*^a d_*^{(j-a)i/(j+1)}$、$1\le a<j$。
+\item $c_*\sim R_*^b d_*^{-(bj-1)i/(j+1)}$、$b\ge2$、
+$(b-1)w\le l-iq-1-s$。
+\end{enumerate}
+いずれも $d_*$ の指数は整数である。
+\end{proposition}
+\begin{proof}
+$n=l$ は $(j-1)l=iq<l$ より不可能である。
+四初項の超越次数が二なら、最高導分が $V$ の全ての初項を殺すことから、
+補題\ref{lem:line-mixed-plane}の非定数な係数が共通の核を決めてしまう。
+従って超越次数は一である。横断的な階数二の導分
+$\eta=\partial_{c,d}$ と比較すると、$2jl\ge T$ だから
+$\zeta$ は非横断的で $s\le T-1-jl=l-iq-1$ となる。
+$\lambda_\zeta=0$ と $bd^i-\kappa c^j$ への接条件から、
+定数倍と前定理と同じ三角な変換で
+\[
+         \zeta d=(j+1)d,\quad \zeta c=ic,\quad
+         \zeta b=-ib,\quad\zeta a=-(j+1)a
+\]
+とできる。固有値が重なる場合も、半単純性により同じ固有値の間の
+非対角項はない。従って $\zeta R=ijR$ である。
+二重縮約の最高部を比較すると $(j+1)l\ne iq$ より
+$1+s+s_\eta=l+q$ である。
+
+\smallskip\noindent\textbf{もう一つの偏微分。}
+$d,R$ を固定する $\delta=d^{i+1}\partial_c$ を取る。
+これは符号と定数倍を除いて $\partial_{d,R}$ である。
+局所化 $\C[d^{\pm1},c,R]$ で局所冪零であり、
+$b,a$ をそれぞれ $\kappa jdc^{j-1},R+\kappa(j+1)c^j$ に送るので
+$\mathcal A$ 上も局所冪零である。その直線次数の増分 $\sigma$ は
+\[
+                       \sigma\ge(i+1-\rho)q\ge q
+\]
+を満たす。実際、正則函数の $c$ 次数を $N$ としたとき、
+最高係数に $d^{\lfloor\rho N\rfloor}$ を掛けると $\C[d,R]$ に入る。
+定理\ref{th:line-next-rings}の第二の場合の証明で作った基底を用いればよい。
+その各元は $c$ 次数の最高部もただ一つの単項式であり、
+$d,c,dB,cB,R,BR,\ldots,B^{\min(i,j)}R$ の積である。
+実際 $B=\kappa c^j/d^{i+1}$ として、$b,a$ のこの次数の最高部は
+$dB,cB$ であり、同証明の $H_e$ で $a$ を $bc/d$ としたときの
+誤差の $c$ 次数は高々 $ej-1$ である。
+これらの単項式は基底の元ごとに異なり、各生成元で分母指数は
+$c$ 次数の $\rho$ 倍以下である。
+$f,Y$ の少なくとも一方は $c$ 次数 $N>0$ を持つ。
+さもなければ $\delta$ は一般の直線方向の導分の有理函数倍となり、
+$\nu(d)>0$ と $\delta d=0$ に反する。
+その元に $\delta$ を $N$ 回適用し、分母を払った最高係数の
+直線次数が非負であることを使うと上の下界を得る。
+
+もし $\delta,\eta$ の最高導分が独立なら、二重縮約は
+$d^{i+1}\mathrm dd$ の定数倍なので
+$1+\sigma+s_\eta=(i+2)q$、従って
+$\sigma=(i+1)q-l+s<q$ となり矛盾する。
+ゆえに $\delta,\zeta$ の最高導分が独立である。この二つの縮約から
+$1+\sigma+s\le q+w$ となり、所要の下界を得る。
+
+\smallskip\noindent\textbf{共鳴する指数。}
+定理\ref{th:line-next-rings}の第二の場合で $\theta=w$ とし、
+非定数 $H\in\C[f,Y]$ の最高部を $d=1$ に制限する。
+$x=c,\ y=R$ とし
+\[
+       C=l-\frac{i+1}j q,\qquad b_0=w+l-iq-1-s
+\]
+と置く。重み $W$ の各単項式は $x,y$ の重み $C,w$ で次数が
+$W$ 以下である。実際、これは各生成元で直接確かめられる。
+また $C\ge l-iq>s$、$w>s$ より $sb_0<Cw$ である。
+前定理と同様、$\zeta$ を $q/(j+1)$ 倍して $W$ 倍を引いた作用と
+$d,c$ を固定する $R$ の Euler 導分を使う。後者の増分は
+$w+s_\eta-(i+1)q=b_0$ である。従って
+\[
+          D=(\gamma-l)x\partial_x+(j\gamma-w)y\partial_y,
+            \qquad E=y\partial_y
+\]
+とし、初項を $d=1$ に移した点の $\mu_q$ 軌道で
+補題\ref{lem:line-general-bezout}を適用できる。
+実際、$q\nmid l$ は最小性によるので $x$ 座標は一定でない。
+点の座標を含む代数閉拡大体で前の補題を用いても、最高部の係数は複素数だから
+既約因子は定数倍を除き $\C$ 上で取れる。
+
+$w<j\gamma$ なら二つの係数は異符号で、必要な二項式の次数は
+少なくとも $C+w>b_0$ となり矛盾する。$w=j\gamma$ なら結論を得た。
+$w>j\gamma$ ならば二項式は $x^a-\mu y^b$ で、
+$a,b\ge1$ かつ $a(l-\gamma)=b(w-j\gamma)$ である。
+その軌道の大きさを $e$ とすると
+\[
+            (eb-1)w\le l-iq-1-s<l-\gamma .
+\]
+$eb\ge2$ かつ $ea\ge2$ ならば左辺は
+$ebw/2\ge ea(l-\gamma)/2$ より矛盾する。
+従って $e=1$ であり $a,b$ の一方は一である。
+$al-bw=(a-bj)\gamma$ は $q$ の倍数だから $d$ の指数は整数であり、
+$b=1$ なら $w<jl$ より $a<j$ である。
+\end{proof}
+
+\begin{theorem}\label{th:line-general-inverse}
+命題\ref{prop:line-general-diagonal}の仮定の下で
+$h=i/(j+1)$ とする。$c^j$ の係数が $\kappa$ の多項式
+\[
+     P(c,d)=\kappa c^j+
+         \sum_{\substack{0\le a<j\\ (j-a)h\in\Z}}
+              \kappa_a c^a d^{(j-a)h}
+\]
+を適切に取って $R=bd^i-P(c,d),\ w=\nu(R)$ とすれば、
+ある整数 $b'\ge2$ に対して
+\[
+  (b'j-1)h\in\Z,\quad
+  c_*\sim R_*^{b'}d_*^{-(b'j-1)h},\qquad
+           w\ge (b'+1)j\gamma+1+s
+\]
+となる。
+\end{theorem}
+\begin{proof}
+\smallskip\noindent\textbf{補正項。}
+表示した範囲の $P$ のうち $w$ を最小にするものを取る。
+各項の $\zeta$ の固有値は $ij$ で、$c^j$ 以外の重みは
+$jl$ より小さい。さらに $a+(j-a)h\ge\min(i,j)$ である。
+実際 $h\ge1$ なら明らかで、$h<1$ なら左辺は $i-1$ より大きい整数である。
+
+この $R$ に対しても前命題の証明がそのまま使えることを確認する。
+定理\ref{th:line-next-rings}の $H_e$ を作るには
+$(b/d)^eR$ の $P$ の各項で $e$ 個の $b/d$ を $c,d$ に配り、
+$(b/d)c$ を $a$ に、$(b/d)d$ を $b$ に替える。
+項の総次数からこれは可能で、誤差の重みは高々
+$e(n-q)+jl-T$、$c$ 次数は高々 $ej-1$ である。
+後者は一つ以上の $(b/d)c$ を $1/d$ に替えることによる。
+従って元の基底を作る際の二次錐の最高部は変わらず、
+補正後の $H_e$ の新しい最高部も $B^eR$ のままである。
+この基底の元は全て $\zeta$ の固有ベクトルである。
+また $d^{i+1}\partial_c$ は $b,a$ をそれぞれ
+$dP_c,R+P+cP_c$ に送る。以上で前命題の計算は全て成立する。
+
+第一の選択肢は $w$ の最小性に反する。
+第二の選択肢なら $l=b'(w-j\gamma)+\gamma$ を
+$(b'-1)w\le l-iq-1-s$ に入れると結論を得る。
+
+\smallskip\noindent\textbf{定数に近づく場合。}
+従って $w=j\gamma$ だけを除けばよい。このとき
+補題\ref{lem:line-general-bezout}の固有因子は $y-\mu$ である。
+よって $R_*\sim d_*^{jh}$ であり、$A$ を $h$ の既約分母とすると、
+因子の軌道の大きさは $q/\gcd(q,w)=A$ である。
+$A=1$ なら $P$ の $a=0$ の項を替えて $w$ を下げられるので $A\ge2$、
+また同補題から
+\begin{equation}\label{eq:line-general-price}
+              l-iq\ge (A-1)w+1+s
+\end{equation}
+となる。
+
+$d$ の $(j+1)$ 乗根を添加し、
+\[
+             x=c d^{-h},\qquad u=R d^{-jh},\qquad y=u-\mu
+\]
+とする。根の選択に応じて $\mu$ を選び、$\nu(y)=-\epsilon<0$ とできる。
+ここで次数と微分の評価は $Z^{-1}$ に関する Puiseux 級数で行う。
+実際 $d$ の最高係数の根を添加して二項展開すれば、
+微分はもとの係数体での微分の一意な延長と $Z$ 微分で計算できる。
+二重縮約で $d,R$ の微分の一次結合は、定数倍を除き
+$d\,\mathrm dR-jh R\,\mathrm dd=d^{1+jh}\mathrm dy$ である。
+従って前命題の $\sigma$ の下界と合わせて
+\[
+         1+\sigma+s\le q+w-\epsilon,\qquad
+         1+s+\epsilon\le(\rho-h)q\le hq
+\]
+を得る。
+
+\smallskip\noindent\textbf{補正後の次数の評価。}
+$d,x,y$ に $q,L=l-\gamma,-\epsilon$ の重みを付ける。
+$d$ に分数指数を許し、非定数の正則函数の最高部の重みを $W$ とする。
+\[
+       K_0=\frac{i+1}j,\qquad C'=L-K_0 q,\qquad Z'=Aw-\epsilon
+\]
+と置くと、$W>0$ であり、最高部の各項 $d^\alpha x^\beta y^p$ は
+\begin{equation}\label{eq:line-general-negative}
+                     C'\beta+Z'p\le W
+\end{equation}
+を満たす。以下これを証明する。
+
+$d^\alpha$ ごとにまとめ、$d^\alpha Q(x,u)$ と書く。
+これは $\zeta$ の固有成分である。
+$B_1=\deg_x Q,\ J=\deg_u Q$ とする。
+先に確認した基底でこの成分を展開し、
+各基底元の $c$ 次数とその最高係数の $R$ の指数を $\beta_0,p_0$ と書く。
+それぞれの $u$ 次数は $\beta_0/j+p_0$ 以下である。
+実際 $b,a$ の $u$ 次数は一、$H_e$ の $u$ 次数は高々 $e+1$ であり、
+各生成元でこの不等式が成り立つ。
+基底元の $c$ 次数での最高単項式は異なるので
+$\beta_0\le B_1$ である。また前命題での $C=l-K_0q$ を用いて
+\[
+        \alpha q+\beta_0 L\ge C\beta_0+wp_0
+\]
+となる。これは $w=j\gamma$ で $u$ の旧重みが零であることによる。
+$L\ge C$ だから、$J$ の上界を合わせて
+\[
+       \alpha q+B_1 L\ge C B_1+w(J-B_1/j)= C' B_1+wJ .
+\]
+一方 $Q$ の $x^{B_1}$ の係数で $u$ の指数は全て
+法 $A$ で等しい。実際、もとの $d,c,R$ 表示の $d$ の指数は整数で、
+$jh$ の分母は $A$ である。従ってこの係数の $\mu\ne0$ における
+消滅位数は $J/A$ 以下である。
+この成分の新しい重みは少なくとも
+$\alpha q+B_1 L-\epsilon J/A\ge C' B_1+Z' J/A$ で、
+最高部の各項では $\beta\le B_1,\ p\le J/A$ となる。
+異なる $\alpha$ の間では単項式の相殺がなく、
+$B_1=J=0$ の成分は $\C[d]$ に入るので主張を得る。
+実際 $\mathcal A\cap\C[d^{\pm1}]=\C[d]$ は $d=0$ の因子を見るだけでよい。
+
+\smallskip\noindent\textbf{一点での交点数。}
+式\eqref{eq:line-general-price}より $C'\ge Aw-K_0q+1+s$ である。
+$A\mid j+1$ より $Aj\ge6$、また $K_0q\le Aw/2$ である。
+後者は $j=2$ なら $A=3$、$j\ge3$ なら
+$K_0q/(Aw)\le 2(j+1)/(Aj^2)$ から従う。特に
+\[
+       C'>Aw/2,\qquad Z'>5Aw/6,\qquad s<Aw/6 .
+\]
+非定数 $H\in\C[f,Y]$ の最高部を $d=1$ に制限し、
+$\zeta$ の $q/(j+1)$ 倍から $W$ 倍を引いた作用と $y\partial_y$ を使う。
+前者は $D=-Lx\partial_x+\epsilon y\partial_y$ となり、
+後者の増分は $\eta=d^{1+h}\partial_y$ より
+\[
+              b_1=L-\epsilon-1-s,\qquad 0<b_1<2C'
+\]
+である。従って $s/\min(C',Z')+sb_1/(C'Z')<1$ となる。
+補題\ref{lem:line-general-bezout}の証明を初項の一点だけで使える。
+実際、式\eqref{eq:line-general-negative}により
+$n_p(F)\ge d_F$ の因子があり、固有因子でなければ交点数の評価から
+$1-s/d_F\le sb_1/(C'Z')$ となり、$d_F\ge\min(C',Z')$ に反する。
+しかし固有因子は二つの符号から次数が少なくとも
+$C'+Z'>b_1$ となり、$n_p(F)=b_1$ に反する。
+これで $w=j\gamma$ も除かれた。
+\end{proof}
+
+\begin{theorem}\label{th:line-general-semifinal}
+第二型で $i\ge1$ のとき、半単純で $\lambda_\zeta=0$ である
+線形導分の最高導分も系\ref{cor:line-common-all}と同じ核を持つ。
+\end{theorem}
+\begin{proof}
+反対なら前定理を使う。再び $d$ の $(j+1)$ 乗根を添加し、
+$\zeta$ を $j+1$ で割って $d$ の固有値を一とする。
+以下 $X,Y$ はこの導分が固定する二変数であり、底の函数と区別する。
+$d$ を可逆にした被覆の環は $d$ の根の Laurent 多項式環に
+$X,Y$ を添加したもので、体積形式は定数倍を除き
+$\mathrm d\log d\wedge\mathrm dX\wedge\mathrm dY$ である。
+最初は
+\[
+ X=c d^{-h},\qquad Y=R d^{-jh},\qquad
+ M=l-\gamma,\quad N=w-j\gamma,\quad
+ A=(i+1)q/j-\gamma,\quad B=j\gamma
+\]
+とする。$M=\nu X,\ N=\nu Y$ である。
+前定理から $M=kN,\ k=b'\ge2,\ N\ge kB+s+1$ であり、
+$X_*\sim Y_*^k$、$0<A\le B$ である。
+$X,Y$ は被覆群の指標で変換し、$X$ と $Y^k$ の指標は同じである。
+$d^{B/q}Y$ はもとの環で正則である。
+また $\partial_X$ の最高導分は $\zeta$ の最高導分と独立である。
+実際、命題\ref{prop:line-general-diagonal}の $\delta$ の函数倍である。
+
+\smallskip\noindent\textbf{交換に使う評価。}
+任意の正則函数の各 $\zeta$ 固有成分 $d^\alpha Q(X,Y)$ を考える。
+重み $(M,N)$ に関する $Q$ の最高部の全ての項 $X^uY^v$ に対して
+\begin{equation}\label{eq:line-general-carry}
+                    \alpha q\ge -Au+Bv
+\end{equation}
+が成立する。最初は前命題の $C,w$ による評価そのものである。
+これまでに挙げた性質を保って
+\[
+           X'=Y,\qquad Y'=X-P_1(Y)
+\]
+と交換する。ここで $P_1$ は次数 $k$ で $X$ と同じ被覆群の指標を持ち、
+$N'=\nu Y'<M$ を最小にするものとする。
+$M'=N,\ A'=A/k,\ B'=kB$ と置く。
+$d^{B'/q}Y'$ は正則である。実際 $d^{B'/q}X$ は最初は
+$B'\ge\gamma$ により、以後は前段階の正則性により正則である。
+$P_1$ の各項にも $d^{B/q}Y$ の正則性が使え、余る $d$ の指数は
+指標の条件で整数になる。従って $N'\ge-B'$ で、次数の値は
+離散的だから最小値も存在する。
+
+$Q$ の旧最高部を $ku+v=T$ とし、$X=\lambda Y^k$ に沿う
+消滅位数を $p$ とする。$\lambda$ は $P_1$ の最高係数である。
+$X$ の最大指数と最小指数の差は少なくとも $p$ であるから、
+$v\ge kp$ の項がある。式\eqref{eq:line-general-carry}より
+\begin{equation}\label{eq:line-general-shift}
+             \alpha q\ge -A'(T-kp)+B'p .
+\end{equation}
+交換後は全ての項 $X'^uY'^v$ が $u+kv\le T$ を満たし、
+$(u,v)=(T-kp,p)$ の項がある。
+従って $X'$ の最大指数 $D$ は $T-kp$ 以上で、
+その係数の $Y'$ 次数は $p$ 以下である。
+また新しい最高部の項に対しては
+\[
+             v\le p,\qquad
+             u\ge T-kp+(p-v)N'/M'
+\]
+である。$B'+A'N'/M'\ge0$ だから
+式\eqref{eq:line-general-shift}は新しい
+式\eqref{eq:line-general-carry}を与える。
+
+\smallskip\noindent\textbf{偏微分の増分。}
+$\partial_{X'}$ の増分は少なくとも $-A'$ である。
+実際、$X'$ 次数が正の底の函数 $H$ を取る。
+存在するのは $\partial_{X'}$ が $d$ を固定し、
+底を固定する非零導分が $d$ を動かすからである。
+$H$ の $X'$ 次数を $D$ とし、その最高係数を取る。
+各固有成分の寄与 $d^\alpha Q_D(Y')$ で
+$\deg Q_D\le p,\ \alpha q+A'D\ge B'p$ が成り立つ。
+この評価から最高係数全体に $d^{A'D/q}$ を掛けたものの
+直線次数は非負である。実際、$d^{B'/q}Y'$ の多項式に
+非負の有理冪の $d$ を掛けた項の和であり、指標が共通なので
+共通の $d$ の非負の分数冪を括り出せば正則である。
+従って $\partial_{X'}$ を $D$ 回適用すると増分の下界を得る。
+
+$\partial_{Y'}=\partial_X$ の最高導分は $\zeta$ の最高導分と独立で、
+二重縮約により増分は $M'-1-s$ である。
+$\partial_{X'}$ の最高導分が $\zeta$ のものと従属なら、
+二つの偏微分の二重縮約は $\mathrm d\log d$ であるから
+$\partial_{X'}$ の増分が $s-M'<-A'$ となり矛盾する。
+ゆえに $\partial_{X'}$ の最高導分も $\zeta$ のものと独立である。
+その二重縮約が $\mathrm dY'$ を与えるから
+\[
+                         N'\ge 1+s-A'
+\]
+を得る。ここでは $N'=0$ で最高係数が定数のときも、
+$\nu(\mathrm dY')\le N'$ のみを使った。
+
+\smallskip\noindent\textbf{次の交換。}
+以下プライムを省略して交換後の記号で書く。従って
+\[
+ M\ge B+1+s,\qquad A\le B/4,\qquad N\ge 1+s-A .
+\]
+式\eqref{eq:line-general-carry}により、正則函数の最高部は
+$d=1$ 上で重み $C=M-A,\ Z_0=N+B$ による次数が
+もとの重み以下である。非定数ならもとの重みは正である。
+実際、$X,Y$ を含まない最高項 $d^\alpha$ では $\alpha\ge0$ であり、
+重み零の固有成分では、最高項が定数ならその定数を引いて同じ評価を使える。
+$q\zeta$ から重み倍を引いた作用と $Y\partial_Y$ は
+\[
+        -MX\partial_X-NY\partial_Y,\qquad Y\partial_Y
+\]
+を与え、後者の増分は $b_0=M+N-1-s$ である。
+$C,Z_0>s$ かつ $b_0<C+Z_0-s$ なので $sb_0<CZ_0$ である。
+
+$d=1$ に移した初項の点には、重みの作用と被覆変換を合わせて
+補題\ref{lem:line-general-bezout}を使える。
+詳しくは $d^{1/(j+1)}$ を一に戻すように被覆変換を合わせ、
+重みの作用で各元 $g$ の初項を
+$\exp(2\pi\sqrt{-1}\,\nu(g)/q)$ 倍する。
+これは最高部を定数倍する巡回作用である。
+最初の $X$ の指標は $c$ のもの、従って $q\nmid l$ より非自明である。
+交換のたびに旧 $X$ と新 $X$ の $k$ 乗の指標が一致するので、
+やはり $X$ 座標は一定でない。
+
+$N<0$ なら固有因子の次数は $C+Z_0$ 以上で不可能である。
+$N>0$ なら $X^a-\mu Y^b$ の形で $aM=bN$、軌道の大きさを $e$ として
+$ebZ_0\le b_0$ となる。従って $(eb-1)N<M$ で、
+$eb\ge2$ かつ $ea\ge2$ は不可能である。
+ゆえに $e=1$、$a,b$ の一方は一である。
+$e=1$ と $aM=bN$ により $X^a,Y^b$ の被覆群の指標が一致する。
+$b=1$ なら旧 $P_1$ に $X^a$ の定数倍を追加でき、最小性に反する。
+よって $a=1,\ b\ge2$ である。
+$M=bN$ を代入すれば $N\ge bB+1+s$ であるから、
+$k=b$ として再び交換できる。
+
+\smallskip\noindent\textbf{重み零の排除。}
+$N=0$ なら $Y_*=\mu\in\C^*$ である。
+固有因子 $Y-\mu$ の軌道の大きさを $e$ とすると、
+これは $Y$ の被覆群での指標の位数に等しく、
+$e=1$ なら旧 $P_1$ の定数項を替えられる。よって $e\ge2$ で
+$eB\le M-1-s$ である。
+$y=Y-\mu,\ \nu(y)=-\epsilon$ とすると、
+偏微分の増分を得た二重縮約で $\mathrm dY=\mathrm dy$ だから
+$1+s+\epsilon\le A$ である。
+
+式\eqref{eq:line-general-shift}の直後の $D,p$ を使う。
+$X^D$ の係数の $Y$ の指数は法 $e$ で等しく、次数は $p$ 以下だから
+$\mu$ での消滅位数は $p/e$ 以下である。従って $y$ に替えた重みでは、
+各固有成分の最高部の項 $d^\alpha X^u y^v$ に対して
+\[
+   \alpha q+Mu-\epsilon v
+       \ge\alpha q+MD-\epsilon p/e
+       \ge (M-A)D+(eB-\epsilon)p/e .
+\]
+$u\le D,\ v\le p/e$ なので、前定理の最後と同じく
+重み $C=M-A,\ Z'=eB-\epsilon$ が使える。
+$y\partial_y$ の増分 $b_1=M-1-s-\epsilon$ は正で $2C$ 未満、
+$C,Z'> 3B/2,\ s<B/4$ だから
+$s/\min(C,Z')+sb_1/(CZ')<1$ である。
+前定理の一点での交点数の議論により、
+二つの符号が異なり $C+Z'>b_1$ となることに矛盾する。
+
+以上で交換が無限に続く。しかし $M$ は毎回二以上の整数で割られ、
+$M>1$ であり続けるから矛盾する。
+\end{proof}

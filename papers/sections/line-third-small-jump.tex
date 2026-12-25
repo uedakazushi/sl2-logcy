@@ -1,5 +1,5 @@
 % !TeX root = ../sl2-logcy.tex
-\subsection{平面の最初の関係に沿う微分と四次の場合の分母の増加}
+\subsection{平面の最初の関係に沿う微分と小さい次数での分母の増加}
 \label{subsec:line-third-small-jump}
 
 第三型の四初項の超越次数を二とする。
@@ -109,28 +109,30 @@ $(1+s)/T_0$ 未満となり、矛盾する。
 \end{proof}
 
 \begin{theorem}\label{th:line-third-small-jump}
-定理\ref{th:line-third-constant-jump}の直前の設定で $U=4$ とする。
+定理\ref{th:line-third-constant-jump}の直前の設定で $U=3,4$ または $U=2,\ r\ge6$ とする。
 最初に分母の指数を増やした後、同じ指数のままの補正を含めて、
 $L'>C$ ならば $Q'_*\in\C[t_*^{\pm1},R_*]$ である。
 \end{theorem}
 \begin{proof}
 定理\ref{th:line-third-constant-jump}により、分母の最大を取る項は
 $a\ge1$ としてよい。その項に対応する標準単項式を $C_b$ とすると
-$b=4a+i$、$0\le i<4$ である。
+$b=Ua+i$、$0\le i<U$ である。
 $Q'_*$ が非整と仮定し、以下の無次元量を使う。
 \[
  \begin{gathered}
  y=q/\alpha,\quad z=D/\alpha,\quad d_0=l/\alpha,\quad
  Q_1=\min(y,1),\quad H_1=\max(y,1),\\
  x=Jy,\quad t=J'y,\quad p=L/\alpha,\quad n=L'/\alpha,\\
- c_0=C/\alpha,\quad B_0=B/\alpha=4-Q_1-c_0,\quad V(j)=V_j/\alpha .
+ c_0=C/\alpha,\quad B_0=B/\alpha=U-Q_1-c_0,\quad V(j)=V_j/\alpha .
  \end{gathered}
 \]
-$u=2,4$、$ud_0=vy$、$d_0>1$ である。平面の列から
+$u\mid U$、$ud_0=vy$、$d_0>1$ である。平面の列から
 \[
  \begin{aligned}
- V(4k+i)&=4k+(0,d_0,4-z-d_0,4-z)_i,\\
- (4-z)/3&\le d_0\le2-z,\qquad
+ V(2k+i)&=2k+i d_0,\qquad d_0=2-z\quad(U=2),\\
+ V(3k+i)&=3k+i d_0,\qquad d_0=(3-z)/2\quad(U=3),\\
+ V(4k+i)&=4k+(0,d_0,4-z-d_0,4-z)_i\quad(U=4),\\
+ (4-z)/3&\le d_0\le2-z\quad(U=4),\qquad
            d_0=(4-z)/3\quad(u=4)
  \end{aligned}
 \]
@@ -145,11 +147,11 @@ $z$ と $d_0$ の間にある。
 である。特に $c_0<1$ である。停止段の条件と補正の定義から
 \[
  \begin{gathered}
- x<\min(4+y,V(r)-4+y+z),\qquad x\le4d_0\quad(u=4),\\
+ x<\min(U+y,V(r)-U+y+z),\qquad x\le Ud_0\quad(u=U),\\
  t\ge x+y,\qquad c_0<n<p=V(b)+Q_1-t<V(r)+Q_1-x .
  \end{gathered}
 \]
-$u=4$ の場合 $(J-1)y<4<4d_0=vy$ なので $J\le v$ を使った。
+$u=U$ の場合 $(J-1)y<U<Ud_0=vy$ なので $J\le v$ を使った。
 
 以下の必要条件を組み合わせる。$f(j,X,P)$ を
 \[
@@ -157,9 +159,9 @@ $u=4$ の場合 $(J-1)y<4<4d_0=vy$ なので $J\le v$ を使った。
 \]
 とし、$X=y$ では最後の最小値を一とする。
 補題\ref{lem:line-third-pole}の $\beta/\alpha$ の下界として
-$\max(f(r,x,p),4-H_1)$ が取れる。
-実際、$r-x>3-y$、$e/\alpha=x+p-Q_1\ge x-y+p$ である。
-この下界で $x$ を割ったものを $k$、$s=4/(1+k)$ と置く。
+$\max(f(r,x,p),U-H_1)$ が取れる。
+実際、$r-x>U-1-y$、$e/\alpha=x+p-Q_1\ge x-y+p$ である。
+この下界で $x$ を割ったものを $k$、$s=U/(1+k)$ と置く。
 定理\ref{th:line-third-positive-jump}のグラフの次数の議論で
 $p+c_0\ge as$ である。補題\ref{lem:line-third-two-poles}より
 \begin{equation}\label{eq:line-third-small-box}
@@ -186,14 +188,44 @@ $b-t+Q_1>0$ なら $b y/(t-y)\ge Q_1$ であり、
 となる。$y\ge1$ なら $2J'>b+1$ である。実際、逆なら
 $b-t+1\ge J'(2-y)>2J'c_0$ となり、第一式に反する。
 
+さらに $U=3,\ y\ge1$ なら $6J'>5(b+1)$ である。
+実際、$z=3-2d_0\le3-8y/3$ より $c_0<2-5y/3$ かつ $B_0>5y/3$ である。
+逆なら $b-t+1\ge J'(6/5-y)>3J'c_0/5$ となり第一式に反する。
+
 まず $b$ に一様な上界を与える。
-$b-t+Q_1>p+c_0-H_1$、$t<4a+4+y-(p+c_0)$ だから
+$b-t+Q_1>p+c_0-H_1$、$t<Ua+U+y-(p+c_0)$ だから
 \[
-        (4-Q_1)(as-H_1)<(4a+4+y-H_1)c_0 .
+        (U-Q_1)(as-H_1)<(Ua+U+y-H_1)c_0 .
 \]
-$y\le1$ では $s>3/2$ なので $3(3a/2-1)<4a+4$、
+$U=4$ では $y\le1$ なら $s>3/2$ なので $3(3a/2-1)<4a+4$、
 $y\ge1$ では $s>1$ なので $3(a-2)<(4a+4)/2$ である。
 従って $4\le b\le55$ で十分である。
+
+$U=3$ では $3\le b\le47$ としてよいことを示す。
+$s>(3-H_1)/2\ge9/10$ であり、
+$r\le5$ なら $p<V(r)\le3+2d_0<31/5$ だから $a<8$ である。
+$r\ge6$ とし、$s\ge3(1-x/(r+Q_1))$ を使う。
+$y\ge1$ なら $s>6/5,\ c_0<1/3$ より $2(6a/5-6/5)<a+1$ で十分である。
+$y\le1$ なら $x\le3d_0,\ y\le3d_0/4,\ c_0<3-2d_0$ より
+\[
+ (3-y)s-3c_0>
+ (3-3d_0/4)(3-3d_0/2)-3(3-2d_0)
+       =9d_0^2/8-3d_0/4\ge3/8 .
+\]
+従って $3a/8<3-y+(2+y)c_0\le6$ である。
+
+$U=2,\ r\ge6$ では $2\le b\le35$ としてよい。
+$V(2j+i)=2j+i d_0$、$d_0=2-z$、$y\le2d_0/3$ であり、
+$s\ge2(1-x/(r+Q_1))>6/7$ である。
+$r\le11$ なら $p<V(r)<13$ なので $a<14\cdot7/6$ で十分である。
+$r\ge12$ かつ $y\ge1$ なら $s>18/13$ より
+$18a/13-2<(2a+2)/2$ である。
+$r\ge12$ かつ $y\le1$ なら $s\ge2-d_0/3$ なので
+\[
+  (2-y)s-2c_0>
+  (2-2d_0/3)(2-d_0/3)-2(2-d_0)=2d_0^2/9 .
+\]
+よって $2a/9<2-y+(1+y)c_0\le4$ となる。
 
 次に補題\ref{lem:line-third-many-points}を使う条件を記す。
 $A=\lambda C_r+P$ の単項式重みによる最高部は、
@@ -219,15 +251,18 @@ $s_1=(m_1+Q_1-n)/(d_0-z)$、$T_1=m_1+d_0+y$ とすると
 \]
 が全て成り立てば式\eqref{eq:line-third-many-points}により矛盾する。
 
+\input{sections/line-third-low}
+
 \smallskip\noindent\textbf{有理区間による残りの不等式の検証。}
 変数 $(y,z,d_0,x,t)$ の直方体を二分する。以下に検証の全コードを記す。
 各区間の下端と上端を小文字と大文字で表す。
 コード中の \texttt{R} は $b$、\texttt{q,Q} は $Q_1$ の両端、
 \texttt{B} は $B_0$ の下界、\texttt{c} は $c_0$ の上界である。
 \texttt{cut} は $y$ の整数倍であることから両端を狭める。
-$r\ge8$ は $r=8$ にまとめ、この場合 $V(r)$ による $x,p$ の制限を
+$U=3,4$ なら $r\ge8$ を $r=8$ に、$U=2$ なら $r\ge12$ を $r=12$ にまとめる。
+これらの場合は $V(r)$ による $x,p$ の制限を
 使わない（\texttt{M=100} とすれば $x\le6,\ p\le V(b)+1<60$ より
-両方とも自明になる）。またこの場合には多点の評価を使わない。
+両方とも自明になる）。またこれらの場合には補正前の $Q$ を独立変数とするものを除き、多点の評価を使わない。
 
 式\eqref{eq:line-third-small-box}で区間を狭める操作を四回行う。
 \texttt{k,n,H} は順に $k,n,c_0$ の上界で、最後には $c_0<n$ も使う。
@@ -239,7 +274,8 @@ $f$ の中の $t$ を上端、$y$ を下端に替えると $n$ の凹関数で�
 一次式となる。零での比較は \texttt{R-T+q>0} で既に済んでいる。
 \texttt{graph} は $j$ の全候補について上の四条件を下端と上端で確認する。
 \texttt{check} は捨てられた直方体の個数を返す。
-Python~3 の有理数演算で $u=4,2$ の順に $17777,62924$ となり、
+Python~3 の有理数演算で、$(U,u)=(2,2),(3,3),(4,4),(4,2)$ の順に
+$76623,119345,17777,62124$ となり、
 いずれも深さ $48$ までで全て捨てられる。これで非整性が否定された。
 \begingroup\small
 \begin{verbatim}
@@ -249,35 +285,39 @@ def cut(a,b,y,Y):
  if y==0: return a,b
  return max(a,ceil(a/Y)*y),min(b,floor(b/y)*Y)
 
-def done(u,r,R,L):
+def done(U,u,r,R,L):
  (y,Y),(z,Z),(d,D),(x,X),(t,T)=L
- d=max(d,(4-Z)/3,y*(u+1)/u)
- D=min(D,(4-z)/3 if u==4 else 2-z)
+ d=max(d,(U-Z)/(U-1),y*(u+1)/u)
+ D=min(D,(U-z)/(U-1) if u==U else 2-z)
  d,D=cut(u*d,u*D,y,Y)
  d/=u
  D/=u
- z=max(z,4-3*D,-Y/(u*(u-1)))
- Z=min(Z,4-3*d if u==4 else 2-d)
+ z=max(z,U-(U-1)*D,-Y/(u*(u-1)))
+ Z=min(Z,U-(U-1)*d if u==U else 2-d)
  if d>D or D<=1 or z>Z or z>=1: return True
  q,Q=min(y,1),min(Y,1)
  c=min(Z+Y-Q,1-y/2 if y>=1 else F(1))
- B=4-Y-Z
+ B=max(U-Y-Z,d/3) if U==2 else U-Y-Z
  if c<=0: return True
- low=[0,d,4-Z-D,4-Z]
- top=[0,D,4-z-d,4-z]
- M=100 if r==8 else 4+top[r%4]
- a=R//4
- g,G=4*a+low[R%4],4*a+top[R%4]
- X=min(X,4+Y,M-B,4*D if u==4 else 6)
+ low=[0,d,4-Z-D,4-Z] if U==4 else [0,d,2*d]
+ top=[0,D,4-z-d,4-z] if U==4 else [0,D,2*D]
+ M=100 if r==(12 if U==2 else 8) else r//U*U+top[r%U]
+ a=R//U
+ g,G=U*a+low[R%U],U*a+top[R%U]
+ X=min(X,U+Y,M-B,U*D if u==U else 6)
  x,X=cut(max(x,y),X,y,Y)
  t,T=cut(max(t,x+y,B),min(T,G+Q),y,Y)
  p,P=max(0,g+q-T),min(M+Q-x,G+Q-t)
  for _ in range(4):
   if x>X or t>T or p>P or P<=0: return True
-  if y>=1 and (R+2)*y>2*T: return True
+  if y>=1:
+   j0=5*(R+1)//6 if U==3 else (R+1)//2
+   if (j0+1)*y>T: return True
   h=min(1,y*min(r,X-y+p)/(X-y)) if X>y else 1
-  k=X/max(r-X+h,4-max(1,Y))
-  s=4/(1+k)
+  base=max(r-X+h,U-max(1,Y))
+  if U==2: base=max(base,p+z-1)
+  k=X/base
+  s=U/(1+k)
   p=max(p,a*s-c,a*s/2)
   t,T=cut(max(t,g+q-P),min(T,G+Q-p),y,Y)
   p=max(p,g+q-T)
@@ -286,6 +326,7 @@ def done(u,r,R,L):
   P=min(P,M+Q-x,G+Q-t)
   n=min(P,c*T/B)
   A=B+x-k*P
+  if U==2 and B+2*x>=T+2*k*P: return True
   if A>0: n=min(n,c*(T-x+k*P)/A)
   if n<=0: return True
   H=min(c,n)
@@ -295,37 +336,97 @@ def done(u,r,R,L):
    h=min(1,y*min(R,T-y+f)/(T-y))
    return (B+t)*(R-T+h)>T*(f+H)
   if R-T+q>0 and T>y and test(n) and test(H): return True
- def extra(j):
-  return z<=0 and j%u==u-1
- def graph(j):
-  m=j*d-X
-  A=j*D-x+D+Y
-  h=j//u
-  s=(m+q-n)/(D-z)
-  return (m>(R+extra(R))*D-t and m>0 and s>=h
-          and (1+s)*m>h*A and u*h*d+u*m/j>A)
- return (r<8 and x>D+Y and graph(r)
-         and (not extra(r) or graph(r+1)))
+  if U==2 and P<=z+y-Q: return True
+  if U!=3 or r>=6: continue
+  if P<=z+y-Q: return True
+  if z>0:
+   def aux(b,X,e):
+    f=min(b,X/y-1) if y>0 else b
+    f=max(0,f)
+    c=b-X
+    return min(e,c+y,(e+f*c)/(1+f),b*(1-X/(b+1)))
+   l=aux(r,X,p+x-Q)
+   f=H
+   if R-T+q>0 and T>y:
+    for _ in range(5):
+     f=max(f,(1+B/T)*(R-T+min(1,y*min(R,T-y+f)/(T-y)))-H)
+   if R>r:f=max(f,min(aux(R,T,H+t-Q),P+l*(R-r)/r-H))
+   if l>0 and l*(r+U-max(0,R-r)*H/f)>P*(1+H/f)*r:return True
+ if U==2:
+  if R==2:
+   return 4*P<max(r-X+h,U-max(1,Y),p+z-1)
+  if z<=0 and R!=3:return False
+  f=H
+  if R-T+q>0 and T>y:
+   for _ in range(3):
+    f=max(f,(1+B/T)*(R-T+min(1,y*min(R,T-y+f)/(T-y)))-H)
+  pi=k*P*(1+H/f)
+  m=R*d-T+x
+  A=R*D-t+Y+pi
+  if R==3:
+   if not (t>D+Y+pi and t+2*x>3*Y+3*pi and
+           2*P<max(r-X+h,U-max(1,Y),p+z-1)):return False
+   if z<=0:
+    m=4*d-T+x
+    A=4*D-t+Y+pi
+    if not (4*d>A and 3*m>2*A and 4*d+m/2>A):return False
+   return True
+  return R*d>A and (1+a)*m>a*A and 2*a*d+2*m/R>A
+ if U==4 or r>=6:
+  def extra(j):
+   return z<=0 and j%u==u-1
+  def graph(j):
+   m=j*d-X
+   A=j*D-x+D+Y
+   h=j//u
+   s=(m+q-n)/(D-z)
+   return (m>(R+extra(R))*D-t and m>0 and s>=h
+           and (1+s)*m>h*A and u*h*d+u*m/j>A)
+  return (r<8 and x>D+Y and graph(r)
+          and (not extra(r) or graph(r+1)))
+ if z<=0:return False
+ a=R//3
+ m=r*d-X
+ M=r*D-x
+ w=R*d-T
+ W=R*D-t
+ def graph(m,M,j,h,lo):
+  s=max(lo,(m+q-n)/(D-z))
+  A=M+D+Y
+  return j*d>A and (1+s)*m>h*A and 3*h*d+3*m/j>A
+ if M>=w and not graph(m,M,r,1,a): return False
+ if a==1 or m>W: return True
+ if (R-r)%3==0 and M>=w and not graph(m,M,R,1,a):
+  if not (r==5 and R==8 and 3*D<5*y and x>3*Y): return False
+ if 3*(a-1)*(D-z)<=y or graph(w,W,R,a,a):return True
+ s0=min(a-y/(3*(D-z)),(M+Q-p)/(d-Z) if d>Z else a)
+ A=W+Z+Y
+ if a==2 and R>=6 and R*d>W+D+Y and 6*d+3*w/R>W+D+Y:
+  A=min(A,2*(D+Y)+Z+Y)
+  if a*m>A and 18*(D-z)<3*d:
+   return True
+ return (a*m>A and a*3*d>s0*A or
+         a*(m+y/3)>A and a*(3*d-Y)>s0*A)
 
-def check(u,r,R,L,i=0):
- if done(u,r,R,L): return 1
+def check(U,u,r,R,L,i=0):
+ if done(U,u,r,R,L): return 1
  assert i<48,(u,r,R,L)
- j=max([0,1,3,4]+([2] if u==2 else []),
+ j=max([0,1,3,4]+([2] if u!=U else []),
        key=lambda k:L[k][1]-L[k][0])
  a,b=L[j]
  m=(a+b)/2
- return sum(check(u,r,R,L[:j]+[I]+L[j+1:],i+1)
+ return sum(check(U,u,r,R,L[:j]+[I]+L[j+1:],i+1)
             for I in [(a,m),(m,b)])
 
-for u in [4,2]:
+for U,u in [(2,2),(3,3),(4,4),(4,2)]:
  count=0
- for r in range(4,9):
-  for R in range(4,56):
+ for r in (range(6,13) if U==2 else range(U,9)):
+  for R in range(U,{2:36,3:48,4:56}[U]):
    for y in [0,1]:
-    L=[(0,1) if y==0 else (1,2 if u==2 else F(12,11)),
+    L=[(0,1) if y==0 else (1,F(u*(u-1),u*(u-1)-1)),
        (-y,1),(1,3),(0,6),(0,R+4)]
-    count+=check(u,r,R,[tuple(map(F,I)) for I in L])
- print(u,count)
+    count+=check(U,u,r,R,[tuple(map(F,I)) for I in L])
+ print(U,u,count)
 \end{verbatim}
 \endgroup
 \end{proof}

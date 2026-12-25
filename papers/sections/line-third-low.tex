@@ -1,0 +1,231 @@
+% !TeX root = ../sl2-logcy.tex
+\smallskip\noindent\textbf{三次の場合の小さい $r$ に対する補助次数。}
+ここから検証コードの前まで $U=u=3,\ 3\le r\le5,\ z>0$ とする。
+このとき $A,G$ は $c$ 次数が $r,b$ で、各最高係数は非零定数である。
+以下、非定数 $H\in\C[f,Y]$ の $\xi$ 次数を $N$、
+$Q,Q'$ 展開の最高重みを $W,W'$、後者での $Q'_*$ の重複度を $K$ とする。
+$W'\le\alpha(n+c_0)K$、$W\le W'+\alpha(p-n)N$ である。
+
+一般に $\widetilde Q=d^{J_0}\xi-A_0$ で $A_0$ が $c$ 次数 $j$、
+その最高係数が非零定数とする。$X=J_0 y,\ E=\nu(\widetilde Q)/\alpha$ とし、
+$\delta=j-X,\ h=\min(j,J_0-1)$ と置く。
+\[
+ \Lambda(j,X,E)=\min\left(E,\ \delta+y,\
+              \frac{E+h\delta}{1+h},\ j\left(1-\frac X{j+1}\right)\right).
+\]
+$c,d,\xi$ の重み $1,0,j$ での $H$ の最高重みを $I_j$ とすると、
+$\widetilde Q$ 展開での最高重み $\widetilde W$ は
+\begin{equation}\label{eq:third-low-aux}
+             \widetilde W/\alpha\ge \Lambda(j,X,E) I_j/j
+\end{equation}
+を満たす。
+
+実際、$H$ のこの補助重みでの最高部は
+\[
+  d^{s+J_0 i}c^{I_j-ji}\xi^i,\quad
+  s+J_0 i\ge0,\qquad i\le s+J_0 i+I_j-ji
+\]
+の線形結合である。$s$ を固定し、現れる $i$ の両端を $a_0,a_0+k$ とする。
+$\xi=d^{-J_0}(\widetilde Q+A_0)$ で $\widetilde Q$ に重み $j$ を付けると、
+この最高部からある $0\le i'\le k$ について
+$d^s c^{I_j-ji'}\widetilde Q^{i'}$ が現れる。
+これは $c=1$ で非零点における根の重複度を調べれば分かる。
+この係数の $c$ 次数は最大なので、平面の標準表示にも
+$d^s C_{I_j-ji'}$ が残る。$I_j=j(a_0+k)+b_0$ と書けば、
+上の二つの端の条件から
+$s\ge-J_0 a_0+\max(0,a_0-b_0-hk)$ である。従って
+\[
+ \widetilde W/\alpha\ge
+ \delta a_0+b_0+\min(E,j)k+y\max(0,a_0-b_0-hk).
+\]
+これと $I_j$ の比較は、非負の $(a_0,b_0,k)$ の領域を
+$a_0=b_0+hk$ で分ければ、両側の錐の辺
+$(1,0,0),(0,1,0),(0,0,1),(1,1,0),(h,0,1)$ 上の比較で済む。
+これが式\eqref{eq:third-low-aux}である。
+$E>j$ でも $(j+h\delta)/(1+h)\ge j(1-X/(j+1))$ を使える。
+
+$H=\sum B'_k Q'^k$ であるとする。非整性から $k\ge K$ で
+$\deg_c B'_k\ge3K$ の項がある。
+他方、$Q$ 展開で各係数の $c$ 次数は $I_r-rj$ 以下であるから、
+$Q=d^{J-J'}(Q'+G)$ を代入すると
+\[
+ 3K\le I_r-rK+\max(0,b-r)(N-K).
+\]
+従って $\lambda$ を $\Lambda(r,x,p+x-Q_1)$ の正の下界とし、
+$D_1=\lambda\max(0,b-r)/r$ とすると、式\eqref{eq:third-low-aux}より
+\begin{equation}\label{eq:third-low-ineq}
+ \frac{\lambda}{r}(r+3)+D_1
+       \le n+c_0+(p+D_1-n)\frac{N}{K}.
+\end{equation}
+また $b>r$ なら $A'$ の $c$ 次数は $b$ であり、
+$I_b\ge bN$ なので
+\[
+ \frac{N}{K}\le
+ \frac{n+c_0}{\max(n,\Lambda(b,t,n+t-Q_1))}.
+\]
+$b\le r$ でも分母を $n$ とした評価は使える。
+
+検証での区間評価を正確に述べる。$P,H_1'$ を $p,c_0$ の正の上界、
+$P_1=P+D_1$ とし、$f_1\ge H_1'$ を選ぶ。次の三つのいずれかを満たせば
+式\eqref{eq:third-low-ineq}の右辺は $P_1(1+H_1'/f_1)$ 以下である。
+\[
+ \begin{gathered}
+ f_1=H_1',\qquad f_1\le n,\qquad\text{または}\\
+ b>r,\quad f_1\le\min\{\Lambda(b,t,H_1'+t-Q_1),P_1-H_1'\}.
+ \end{gathered}
+\]
+実際、最初の二条件のいずれかまたは $n\ge f_1$ の場合には
+$c_0/n\le H_1'/f_1$ を使えばよい。
+第三条件で $H_1'\le n\le f_1$ なら、右辺は
+$(n+H_1')(f_1+P_1-n)/f_1$ 以下で、これは $f_1\le P_1-H_1'$ より
+$n=f_1$ まで非減少である。$n<H_1'$ なら、
+$\Lambda(b,t,n+t-Q_1)$ は $n$ に関して凹で、零でも非負であるから、
+$N/K\le2H_1'/f_1$ となる。従って
+$2n+(P_1-n)2H_1'/f_1$ の $n=H_1'$ での値を使えばよい。
+
+コード中の \texttt{aux} は $\Lambda$ の下界を取る。
+$h$ を上界で置き換えてよいのは、$E<\delta$ なら最小値に $E$ が既に入っているからである。
+\texttt{l,H,f} は $\lambda,H_1',f_1$ である。
+$f_1$ を $H_1'$ から始め、式\eqref{eq:line-third-small-second}の第二式を
+$n$ について解いた右辺に順次代入する。初回に値が増せば $n>H_1'$ である。
+実際、$0\le n\le H_1'$ では $c_0\le n$ を用い、左辺の下界の凹性により
+両端での矛盾が区間全体での矛盾を与える。
+以後は右辺の単調性により下界を改善できる。
+最後に第三条件で可能ならさらに $f_1$ を増す。
+なお $L-L'$ は正整数なので $p>z+y-Q_1$ も使う。
+
+\smallskip\noindent\textbf{二つの最高部の比較。}
+$\Delta=d_0-z=3(d_0-1)$ とし、
+\[
+ m_0=rd_0-x,\qquad m_2=bd_0-t,\qquad
+ s_0=\frac{m_0+Q_1-p}{\Delta}=a+\frac{m_0-m_2}{\Delta}>1 .
+\]
+最後は $p<V(r)+Q_1-x$ による。
+$G$ の単項式重みによる最高部は $C_b$ の最高部の非零定数倍である。
+実際、これ以外の $d^k C_i$ が同じ単項式重みを持てば、
+$il-V_i=\lfloor i/3\rfloor\alpha\Delta$ から
+$\lfloor i/3\rfloor=a$ が必要で、さらに $(b-i)l=kq$ から $i=b$ となる。
+
+従って $Q'$ に対して補題\ref{lem:line-third-many-points}を
+次の表の $m/\alpha,j,h$ で用いる。
+\[
+\begin{array}{c|ccc}
+ &m/\alpha&j&h\\\hline
+ m_0>m_2&m_0&r&1\\
+ m_0=m_2&m_0&b&1\\
+ m_0<m_2&m_2&b&a
+\end{array}
+\]
+どの行でも補題の $s$ は $a$ より大きい。
+第二行では $a>1$ かつ $3\mid b-r$ である。
+このとき $\Phi$ は二項の和だが、その次数は $b$ で、
+$x^3=\kappa$ の各点での消滅位数は一であるから同じ証明が通る。
+同補題の比較は $T_0-1$ を用いているため、
+$jl>T_0,\ (1+s)m>hT_0,\ uhl+um/j>T_0$ は等号を許してもよい。
+特に第二行の $(r,b,v,J)=(5,8,4,4)$ では
+$m_0=2d_0,\ y=3d_0/4$ で最後は等号になるが矛盾が従う。
+コードでは $3d_0<5y,\ x>3y$ のとき $v=J=4$ を使う。
+
+第三行ではさらに補正前の $Q$ に対し多点の比較を使う。
+このとき $m_2-m_0$ は $y/3$ の正整数倍なので
+$s_0\le a-y/(3\Delta)$ である。
+補題\ref{lem:line-third-many-points}の証明の $I,n_0$ に対応する量を
+$I_0,n_1$ とする。$Q$ 展開での最高部における $Q_*$ の重複度を $K_0$ とすれば、
+$R_*$ 次数が $aK_0$ 以上の項があるので
+\[
+ I_0\ge W+\alpha a\Delta K_0,\quad
+ W\ge I_0-\alpha\Delta n_1,\quad W\le\alpha(p+c_0)K_0 .
+\]
+右から二番目は補題と同じ微分による評価である。
+ゆえに $A_1=m_2+z+y>p+c_0+a\Delta$ とすると
+\[
+           \frac{\alpha n_1}{I_0}>\frac a{A_1}.
+\]
+他方、$0\le\theta\le y$ とする。
+補題での最高部 $F$ は、重み $(d_0-\theta,m_0+\theta)$ で次数が
+$I_0/\alpha$ 以下である。実際、定理\ref{th:line-third-odd}の証明にある
+標準単項式の $j\le i+\ell$ を使えばよい。
+$F$ から第二変数の冪をくくり、その変数を零に制限すると、三点の消滅位数から
+\[
+ \frac{\alpha n_1}{I_0}\le
+ \max\left(\frac1{m_0+\theta},\frac{s_0}{3(d_0-\theta)}\right)
+\]
+である。コードでは $\theta=0,y/3$ を使う。
+
+$a=2$ で第三行の $bd_0>A_1+\Delta,\ 6d_0+3m_2/b>A_1+\Delta$
+だけが確認できた場合、残る不等式が成り立たないためには
+$m_2<2(d_0+y)$ が必要である。
+従って $A_1<2(d_0+y)+z+y\le3d_0+3y$ としてよい。
+さらに $18\Delta<3d_0$ なら $s_0 A_1<6d_0$ となる。
+実際、$A_1\le3d_0$ なら明らかで、それ以外では
+$s_0\le2-y/(3\Delta)$ と $A_1/(3\Delta)>6$ を使えばよい。
+これらがコードで \texttt{s0,A} を使う最後の判定である。
+
+\smallskip\noindent\textbf{二次の場合の変数の取り替え。}
+以下は $U=u=2,\ r\ge6$ とする。$p>z+y-Q_1$ は先と同じである。
+$\beta_0=\max(f(r,x,p),2-H_1,p+z-1)$ と取り直して $k=x/\beta_0$ とする。
+実際、$r-x+Q_1>p+z-1$ だからこれも $\beta/\alpha$ の下界である。
+また $B_0>d_0-y\ge d_0/3$ である。
+式\eqref{eq:line-third-small-box}と $n>c_0$ より
+\[
+                t>B_0+2x-2kp .
+\]
+$b=2$ なら $4p<\beta_0$ は不可能である。
+実際、$y\le1$ では $p=2+y-t>z$ より $(J'-1)y<d_0$ であり、
+$v$ が奇数なので $t\le d_0+y/2$ となる。
+$y\ge1$ では $d_0=3y/2$ であり、$p=3-t>1-y/2$ から
+$t<2+y/2$、従って $J'\le2$ なのでこの場合も $t\le d_0+y/2$ である。
+ところが $4p<\beta_0$ なら $t>d_0-y+3x/2\ge d_0+y/2$ となる。
+
+$b\ge3$ では、補正前の $Q$ を独立変数として多点での比較を行う。
+$H$ の $Q$ 展開での最大の極の位数を $m_p$ とすると
+$H_0=d^{m_p}H\in\C[c,d,Q]$ である。補題\ref{lem:line-third-pole}より
+\[
+    \frac{m_p q}{\alpha K}\le \frac{kW}{\alpha K}
+       \le kp(1+c_0/n)\le \pi .
+\]
+最後の上界には前と同じ $P,H_1'$ を用い、
+$f_1=H_1'$ または $H_1'\le f_1\le n$ となる反復を三回まで行って
+$\pi=kP(1+H_1'/f_1)$ を使う。
+
+$z>0$ または $b=3$ とする。
+$G$ の単項式重みによる最高部は $C_j$ の最高部の定数倍で、
+$j=b$、ただし $b=3,\ z\le0$ では $j=4$ も許す。
+実際、$b$ 以下の次数の項については三次の場合と同じく、
+$il-V_i=\lfloor i/2\rfloor\alpha(d_0-z)$ と $v$ が奇数であることを使う。
+$b$ を超える次数の項は既に調べた通り $C_{b+1}$ に限られる。
+\[
+   h=\lfloor j/2\rfloor,\quad m_3=jd_0-t+x,\quad T_3=jd_0-t+d_0+y+\pi
+\]
+と置く。このとき次の三条件が全て成立すれば矛盾する。
+\[
+        jd_0>T_3,\qquad (1+h)m_3>hT_3,\qquad
+               2hd_0+2m_3/j>T_3 .
+\]
+実際、$Q'=d^{J'-J}Q-G$ とし、補題\ref{lem:line-third-many-points}の
+$\xi$ を $Q$ に替え、$H_0$ に適用する。
+$Q$ の単項式重みには $\alpha m_3$ を用いる。
+$Q'$ 展開の最高重みは $W'+m_p q\le\alpha(n+c_0+\pi)K$ であり、
+$R,Q'$ の指数がともに $K$ 以上の項も保たれる。
+局所座標の第二の重みは
+\[
+ s=\frac{jd_0-t+Q_1-n}{d_0-z}
+   =h+\frac{p-n+V(j)-V(b)}{d_0-z}.
+\]
+ここで $m_3>0$ は、$j=b$ なら $V(b)>t-Q_1+n$ から、
+$j>b$ なら $bd_0-t+x>0$ から従う。
+補題の最低重みの下界での分母は、$\alpha$ で割れば
+$(1+s)(d_0-z)+n+c_0+\pi=T_3-1/\alpha$ となる。
+よって $s\ge h$ なら補題の証明がそのまま通る。
+$s<h$ は $j=4,\ b=3,\ z<0$ に限られ、$s>2+z/(d_0-z)>1$ である。
+この場合は $F$ から第二変数の冪をくくり、その変数を零に制限する。
+第二変数の最低重みは $s$ で、制限の際の消滅位数は最低重み以上だから、
+補題の $\alpha n_0/I$ は $\max(s/m_3,1/(2d_0))$ 以下である。
+これも $(1+h)m_3>hT_3,\ T_3<4d_0$ より $(1+s)/T_3$ 未満となる。
+
+$b=j=3$ では $p=2+d_0+Q_1-t>z+y-Q_1$ なので
+$t<2d_0+y$、従って $t\le2d_0$ である。
+上の三条件のうち第二は $2p<\beta_0$ なら
+$2m_3-T_3=2d_0-t+2x-y-\pi>0$ から従う。
+ここでは上界 $\pi$ を中間の値 $kp(1+c_0/n)$ に下げてよい。
+残る二条件は $t>d_0+y+\pi,\ t+2x>3y+3\pi$ と書ける。

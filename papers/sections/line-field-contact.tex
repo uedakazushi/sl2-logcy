@@ -1,0 +1,385 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{最初の高次項が定める平面曲線と補正次数の下界}
+\label{subsec:line-field-contact}
+
+定理\ref{th:line-field-collision}で存在を示した高次項のうち、
+重みを変えたとき最初に二次項と同じ重みになるものを全て取る。
+これにより補正次数の上界を仮定せずに、平面曲線に沿う接触を得る。
+次数の上界と局所的な消滅位数を比較するため、次の評価を用いる。
+
+\begin{lemma}\label{lem:line-contact-delta}
+既約な平面曲線 $g=0$ の全次数を $n$ とし、原点を通るとする。
+原点の形式座標 $x,T$ の正整数重み $s,t$ による $g$ の最低次数を $w$ とする。
+このとき原点でのデルタ不変量 $\delta_0$ は
+\[
+     (n-1)(n-2)\ \ge\ 2\delta_0\ \ge\
+                  \frac{w(w-s-t+\gcd(s,t))}{st}
+\]
+を満たす。
+\end{lemma}
+\begin{proof}
+左側は射影閉包の正規化完全列と平面曲線の算術種数による。
+右側は重みを同時に割って $\gcd(s,t)=1$ として示す。
+$R=\C[[x,T]]/(g)$、$\widetilde R$ をその正規化とする。
+枝 $\beta$ ごとの位数を $\ord_\beta$ とし、
+$r_\beta=\min(\ord_\beta x/s,\ord_\beta T/t)$ と置く。
+一般の二項式 $T^s-\lambda x^t$ との交点数を、その二項式の径数表示と
+$g$ の各枝で計算すると
+\[
+                      w=st\sum_\beta r_\beta .
+\]
+実際、$x=u^s,\ T=\lambda^{1/s}u^t$ で最低部は消えず、
+各枝でも一般の $\lambda$ では相殺しない。
+枝での計算は正規化完全列に二項式の乗算を施せばよい。
+有限長の商における核と余核の長さは等しい。
+
+重みが $kw$ 以上の級数の $R$ での像を $I_k$ とする。
+各枝で $I_k$ は位数 $kwr_\beta$ 以上だから
+\[
+         \delta_0+\dim_\C R/I_k\ge kw^2/(st).
+\]
+一方、$N(k)=\#\{(i,j)\in\Z_{\ge0}^2:si+tj<kw\}$ とすると
+$\dim_\C R/I_k=N(k)-N(k-1)$ である。これは積の最低次数の加法性による。
+$k=1,\ldots,m$ と足し、$m$ を $st$ の倍数に取る。
+軸との交点が格子点となる三角形の格子点を数えると
+\[
+        N(m)=\frac{m^2w^2+mw(s+t-1)}{2st}.
+\]
+実際、長方形を斜辺で二分し、斜辺上の $mw/(st)+1$ 点を除けばよい。
+これを代入して右側の評価を得る。
+\end{proof}
+
+\begin{theorem}\label{th:line-field-contact}
+定理\ref{th:line-field-square}の仮定、すなわち第二型で $b_*=\kappa c_*$、
+$c_*,d_*$ が独立で、$d$ の冪を分母とする一次の補正が完了する場合を考える。
+定理\ref{th:line-field-collision}と同じく $l=Kq+v,\ 2\le v<q$ とし、
+$P_0$ の項 $h^i d^{-e}$ について
+\[
+    \alpha=\min_{i\ge3}\frac{e}{i-2},\qquad
+    m=\min\{i\ge3:e=(i-2)\alpha\}
+\]
+と置く。すると $v/q<\alpha\le1$ で、次の必要条件が成り立つ。
+\begin{enumerate}
+\item $\alpha<1$ なら $e=(m-2)\alpha$ に対し
+\[
+           1\le(e-2K+1)q-mv\le v-2 .
+\]
+\item $\alpha=1$ なら $K=1,\ v=2$ は起こらない。
+さらに $N=2K+1$ として、全ての $2\le i\le\lfloor Nq/(q-v)\rfloor$ で
+\[
+          [h^i d^{2-i}]Z_1=\frac{\lambda^{i-1}}{\kappa^{i-2}},
+          \qquad Z_1=d^{1-K}(b-\kappa c)
+\]
+となる。ここで $h=c/d^K$ であり、$B$ を含まない項の係数を表す。
+\end{enumerate}
+特に $K=1,\ v=2$ は補正次数によらず排除される。
+全ての場合に $r=\deg_c P\ge5$ である。
+$r=5$ なら $B_p$ の模型で $K=2,\ v=2,\ q=2L_p>12$ に限られる。
+\end{theorem}
+
+\begin{proof}
+\smallskip\noindent\textbf{指標による制限。}
+定理\ref{th:line-field-collision}と $iv-eq<2v$ から $\alpha$ の範囲を得る。
+$\rho=v/q$ と書く。
+定理\ref{th:line-field-laurent}と定理\ref{th:line-field-plane}の表より、
+三次模型なら $(q,v)=(6,3),(6,4)$、
+$B_p$ なら $q=2L_p$ かつ $v=2,q-1$ のいずれかである。
+実際、$c_*=t_{\mathrm{cov}}^l(\lambda_1 X+\mu_1)$ の一次の項の指標を使えばよい。
+以下 $t_{\mathrm{cov}}$ は被覆変数である。
+
+$K=1,\ v=2$ ならさらに $q=6$ である。実際、
+$z=b-\kappa c$ は直線次数四で、$z_*\sim t_{\mathrm{cov}}^4X^2$ となる。
+$X$ は被覆表の $w_{\mathrm{cov}}=1$ 上で $v_{\mathrm{cov}}+\sigma(u)$、
+$\sigma$ の非零項は次数 $qj-2$（$j\ge1$）である。
+定理\ref{th:line-semigroup}により $u^a v_{\mathrm{cov}}^b$ が直線次数四で現れるには
+$a-2b\le4$ が必要だから $\sigma=0$ となる。
+従って $z_*\sim Z^4/Y^2$ であり、修正前の $Q_f/Y$ の二乗の定数倍を引くと
+直線次数は三以下となる。
+$L_p\ge4$ なら差は修正前の環に入る。
+実際、定理\ref{th:line-semigroup}から $f$ の負冪はなく、
+$Y$ の分母は第\ref{subsec:four-inverse}小節冒頭のモニック除算で消える。
+ゆえに $z$ 自身も修正前の環に入り定理\ref{th:orbit-two-constant}に反する。
+従って $K=1$ のときは $\rho\ge1/2$ または $(q,v)=(6,2)$ である。
+
+\smallskip\noindent\textbf{最高部から平面曲線へ。}
+$d,c,B$ の重みを順に $1,K+\alpha,K-1+2\alpha$ とする。
+$h=c/d^K$ の重みは $\alpha$ である。
+$z$ の最高部を $d=1$ として書けば
+\[
+    \psi(x)+T,\qquad x=c,\quad T=B,\qquad
+    \psi(x)=\lambda x^2+
+      \sum_{\substack{i\ge3\\e=(i-2)\alpha}}
+      [h^i d^{-e}]P_0\cdot x^i .
+\]
+ここで $d=1$ は最高部を斉次性で復元できる表示である。
+$\alpha<1$ では $y=z$、$\alpha=1$ では $y=b$ と書き、
+それぞれ $\phi(x)=\psi(x),\ \kappa x+\psi(x)$ とすれば $y=\phi(x)+T$ である。
+
+$H\in\C[f,Y]$ は非定数で、$d,c,B$ の Laurent 展開のうち
+$B$ を含まない部分の直線次数が負となるように選ぶ。
+実際、$f,Y$ の直線次数零の部分で $B=0$ とすると、
+ともに $d,c$ の直線次数零の Laurent 単項式の張る環に入る。
+その超越次数は一以下なので二つの像の代数関係を取ればよい。
+$f,Y$ 自身は独立で、$d_*,c_*,B_*$ の独立性から負次数の項しか残らない。
+
+補助重みでの $H$ の最高部を $d=1$ で $G(x,y)$、その重みを $D$ とする。
+$s=q\alpha-v,\ t=(2K-1+2\alpha)q+v-1$ とし、
+多項式 $g(x,y)$ に対し $g(x,\phi(x)+T)$ の重み $s,t$ での最低次数を $w(g)$ とする。
+最高部の $x^iT^j$ の直線次数は $qD-si-tj$ だから
+\begin{equation}\label{eq:line-contact-weight}
+      w(G)\ge qD,\qquad s\ord_0 G(x,\phi(x))>qD
+\end{equation}
+となる。零の位数は無限大とする。以下では両場合で $D>0$ となり、
+$G$ は非定数であることも分かる。
+
+\smallskip\noindent\textbf{第一の場合、$\alpha<1$。}
+$A=K-1/2+\alpha,\ B_0=K-1+2\alpha$ と置き、$x,y$ の重み
+$A,B_0$ での最大次数を $D(g)$ とする。
+$H$ の標準単項式は $d^b c^\delta a^j z^k,\ \delta=0,1$ と取れる。
+$a$ の最高部は $\kappa c^2/d$ であるから、これらの最高部は独立であり、
+次数環と次数の上界は
+\[
+ \C[d,c,a,z]/(ad-\kappa c^2),\qquad
+ D(G)\le D=\max\{b+\delta/2+(2j+\delta)A+kB_0\}>0
+\]
+である。このため式\eqref{eq:line-contact-weight}と最大・最低次数の加法性により
+$w(g)\ge qD(g)$ となる非定数既約因子 $g\mid G$ がある。
+そのような因子を一つ取り、$D_g=D(g)$ と書く。
+
+$S=s/q=\alpha-\rho,\ V=t/q=2A+\rho-1/q$ とする。
+$x,y$ は $S<A,\ 2S<B_0$ によりこのような因子ではない。
+$g(x,0)$ は非零で、定数項も一次項もない。
+実際、$x$ の項の最低重み $s$ は $y$ を含む項で消せない。
+従って $D_g\ge2A$ である。
+$g$ と $g_y$ に重み付きの交点数の上下界を使うと
+\[
+      \frac{D_g(D_g-V)}{SV}\le
+             I_0(g,g_y)\le\frac{D_g(D_g-B_0)}{A B_0}.
+\]
+左端が正のときは $w(g_y)\ge w(g)-t$ を使った。
+実際、局所座標 $x,T$ をそれぞれ重みの整数倍表示に従って新変数の冪で置換すれば、
+原点での通常の重複度の積が使える。
+上界には $x,y$ を同じく $A,B_0$ の整数倍表示で置換し通常の Bézout を使う。
+いずれも有限自由な置換の階数で割る。$g$ が $y$ に依存しないなら
+原点を通る既約性から $x$ に比例するので除外済みである。
+
+よって
+\[
+ \frac{D_g}{A}\le\frac{B_0(V-B_0)}{AB_0-SV}<3,\qquad
+ AB_0-SV=(K-1)A+(2A-\alpha+\rho)\rho+S/q .
+\]
+最後の不等式を確かめる。$K\ge2$ なら
+$KB_0<3(K-1)A,\ B_0<3(2A-\alpha+\rho)$ を使う。
+$K=1$ なら右側の分数は
+$2\alpha(1+\rho-1/q)/((1+\alpha+\rho)\rho)$ より小さい。
+これは $\alpha=1$ に増やしても $\rho\ge1/2$ または $(q,v)=(6,2)$ なら三以下である。
+
+従って $g(x,0)$ は $x^2$ の定数倍である。
+$2s<2Aq$ なので $y$ の一次項が必要であり、
+$w(g)\le t$、特に $D_g\le V$ となる。
+$V<3B_0,\ V<A+2B_0,\ V<2A+B_0$ は $K\ge2$ では直接従い、
+$K=1$ でも $\alpha>\rho\ge1/3$ から従う。
+従って $g$ は二次式であり、$m\ge4$ と $3S<2A$ より $xy$ の項もない。
+ゆえに定数倍を除き
+\[
+                 g=y-\lambda x^2+\gamma y^2 .
+\]
+$\gamma\ne0$ とすると $4S<2A$ から $m=4$ が必要となる。
+従って $\alpha=1/2$、$A=B_0=K$ となる。
+
+\smallskip\noindent\textbf{二次曲線と二面体群。}
+この $\gamma\ne0$ の場合を排除する。$d=1$ での $g$ を次数環に戻した式
+\[
+             F=d^K z-\lambda a/\kappa+\gamma z^2
+\]
+は素元である。実際、$a$ を消去し、$z$ の平方を完成して定数倍を調整すると、
+商は
+\[
+                     C^2=d(U^2-d^{2K})
+\]
+の環である。従って $d$ を逆にした環における整除性から、$F$ は $H$ の最高部を割る。
+ここで $g$ は重み $K,K$ の変数で書いたので、$d=1$ からの復元では
+$x=c/d^{K+1/2}$ の平方根の選択が問題にならない。
+より明示的には $d^{1/2}$ を付加した環での整除性を有限自由性で降ろせばよい。
+
+十分大きい $a_0$ に対する $(fY)^{a_0}\partial_Z$ の最高導分は
+非零斉次局所冪零導分で、核の因子閉性により $F$ を殺す。
+$F$ の冪で割れるだけ割って商環に降ろすと非零斉次局所冪零導分を得る。
+これが不可能であることを直接示そう。
+平面座標 $u_1,u_2$ に対し
+\[
+ d=(u_1u_2)^2,\quad U=(u_1^{4K}+u_2^{4K})/2,\quad
+ C=u_1u_2(u_1^{4K}-u_2^{4K})/2
+\]
+とすると、この環は
+$(u_1,u_2)\mapsto(\zeta u_1,\zeta^{-1}u_2),(u_2,-u_1)$
+が生成する群の不変環である。ここで $\zeta$ は原始 $4K$ 乗根である。
+実際、第一の変換での不変環は $u_1u_2,u_1^{4K},u_2^{4K}$ で生成され、
+後二者を和と差に替えると第二の変換は積と差の符号を変える。
+差の平方を消せば表示を得る。重みは通常の次数を四で割ったものである。
+この群は原点外で自由に作用し、不変な直線を持たない。
+曲面上の非零斉次局所冪零導分の核には正次数の斉次元がある。
+その非零値上の一般軌道は原点を避け、平面に持ち上がる。
+実際、軌道径数のアフィン直線上の有限エタール被覆は自明である。
+ところがこの斉次元は平面上で二つ以上の比例しない一次式を因子に持ち、
+各因子は持ち上げた軌道上で単元、従って定数となる。これは矛盾である。
+
+\smallskip\noindent\textbf{厳密な下界。}
+従って $w(g)\ge qD_g$ の因子は全て $y-\lambda x^2$ に比例する。
+この因子の $w(g)$ は $\min(t,ms)$ である。
+もし $ms=2Aq$ なら、式\eqref{eq:line-contact-weight}の第一の不等式から
+$G$ はこの因子の冪の定数倍で、$D(G)=D$ となる。
+これは同式の第二の不等式に反する。従って $ms>2Aq$ である。
+一方、$h^m d^{-e}$ に対応する $P$ の項は直線次数 $1-l$ より大きいので
+$ms<t$ である。$ms-2Aq=(e-2K+1)q-mv$ は整数であり、第一の結論を得る。
+
+\smallskip\noindent\textbf{第二の場合、$\alpha=1$。}
+$N=2K+1$ とし、$x^i y^j$ の二つの重み
+$(K+1)i+Kj,\ Ki+(K+1)j$ に関する最大値を $A(g),B_0(g)$ とする。
+$D(g)=(A(g)+B_0(g))/2$ と置く。
+次数環は $ad=bc$ の錐である。$d=1$ では $a=xy$ なので両方の重みで
+$A(G),B_0(G)\le D$ である。実際、$d$ を可逆にして斉次式を表示すると
+$d=1$ への制限は単射で、重み $1,K+1,K+1,N$ の生成元のどの積もこの上界を満たす。
+全ての生成元の重みが正なので $D>0$ である。
+再び $w(g)\ge qD(g)$ となる既約因子を取る。
+さらに $s\ord_0 g(x,\phi(x))>qD(g)$ としてよい。
+実際、$w(g)>qD(g)$ の因子があればそれを使える。
+なければ全因子で等号かつ $D(G)=D$ であり、
+式\eqref{eq:line-contact-weight}の厳密不等式から選べる。$n=\deg g$ とする。
+$D(g)\ge Nn/2$ だから $w(g)\ge qNn/2$ である。
+
+$n\ge4$ を排除する。補題\ref{lem:line-contact-delta}を用いる。
+$K\ge2$ なら $st\le Nq^2,\ s+t<(N+1)q$ より
+\[
+    2\delta_0 \ge Nn(n-2)/4-n/2 > (n-1)(n-2).
+\]
+これは $n=3$ にも成り立つ。$K=1,\ \rho\ge1/2$ なら $st\le7q^2/4$ より
+$2\delta_0\ge(3n/2)(3n/2-4)\cdot4/7$ であり、
+$K=1,\ (q,v)=(6,2)$ なら $(s,t)=(4,19)$ より
+$2\delta_0\ge9n(9n-22)/76$ である。いずれも $n\ge4$ では算術種数の二倍を超える。
+$K=1,\ n=3$ では $w(g)\ge9q/2>\max(3s,s+t)$ なので、
+$x,T$ に重み $1,2$ を与えた最低次数は四以上である。
+同補題で $2\delta_0\ge4$ となり、これも不可能である。
+
+一次式は $w(g)\le 2s< qN/2$ となるので除かれる。
+実際、線形項が $\kappa$ によって消えても $\lambda x^2$ が残る。
+従って $n=2$ である。原点を通る既約二次式は一次項を持ち、
+$w(g)>s$ より一次項は $y-\kappa x$ の非零定数倍である。こうして
+\begin{equation}\label{eq:line-contact-jet}
+ \begin{gathered}
+  g=y-\kappa x+g_2(x,y),\qquad g_2\ \text{は斉次二次式},\\
+  N\le D(g)\le t/q=N+(v-1)/q,\qquad
+  \ord_0 g(x,\phi(x))>\frac{qD(g)}{q-v}
+ \end{gathered}
+\end{equation}
+を得る。上界には $T$ 自身の係数が一であることを用いた。
+
+\smallskip\noindent\textbf{二次の項が純冪の場合。}
+まず $K\ge2$ または $\rho\ge1/2$ のとき、
+$g_2$ が $x^2$ または $y^2$ の定数倍だけからなる場合を排除する。
+$x^2$ の場合を考える。$A(g)=N+1,\ B_0(g)=N-1$ である。
+$G=g^bG_1,\ g\nmid G_1$ と書く。
+$G_1$ を $g=0$ 上に制限すると $x$ の非零多項式となり、
+その次数は $x^iy^j$ の各項で $i+2j\le2(Ki+(K+1)j)/(K+1)$ だから
+$2 B_0(G_1)/(K+1)$ 以下である。
+一方、この曲線で $x$ の位数は一、$T=y-\phi(x)$ の位数は $qN/s$ より大きい。
+従って制限の位数は少なくとも $w(G_1)N/((N+\rho)s)$ である。
+ゆえに
+\[
+ \Lambda=\frac{2(1-\rho)(N+\rho)}{(K+1)N},\qquad
+ D\le (N+\rho)b+\Lambda\big(D-(N-1)b\big).
+\]
+しかも $A(G_1)\le D-(N+1)b,\ B_0(G_1)\le D-(N-1)b$ であり、
+$B_0(G_1)\le(K+1)A(G_1)/K$ である。
+ここで $D$ は $A(G),B_0(G)$ の共通上界に過ぎないので、
+$D\ge2Nb$ は自動的には従わない。そこで
+\[
+ D\le (N+\rho)b+\Lambda\min\left(D-(N-1)b,
+                  \frac{K+1}K(D-(N+1)b)\right)
+\]
+の右辺を $0\le b\le D/(N+1)$ で最大化する。
+二つの直線の交点 $b=D/(2N)$ では
+$(N+1)\Lambda<N-\rho$ により右辺は $D$ 未満である。
+この不等式は $K\ge2$ なら $\rho=0$ から、
+$K=1$ なら $\rho=1/2$ から従う。実際、差は $\rho$ について増加する。
+両端でも $\Lambda<1,\ \rho<1$ から $D$ 未満であり矛盾する。
+$y^2$ の場合は $x,y$ と $A,B_0$ を交換する。$g=0$ 上で $y$ が径数になり、
+$x$ の位数は一、$y-\phi(x)$ の位数は式\eqref{eq:line-contact-jet}と同じである。
+
+\smallskip\noindent\textbf{二次の項が二つの場合。}
+式\eqref{eq:line-contact-jet}から $x^2,y^2$ は共存しない。
+$x^2,xy$ がともに現れるなら $A(g)=N+1,\ B_0(g)=N$ であり、
+$D(g)=N+1/2$ より $\rho>1/2$ となる。今度は $g=0$ 上で
+$y$ が $x$ の二次式と一次式の比であり、分母は原点で単元となる。
+$G_1$ の制限でこの分母を $\deg_y G_1$ だけ払った分子の次数は
+\[
+             \deg_y G_1+\deg G_1
+                  \le\left(\frac1{K+1}+\frac1K\right)B_0(G_1)
+\]
+以下である。ここで $\deg$ は通常の全次数である。
+$T$ の位数が $q(N+1/2)/s$ より大きいことから、先と同じ比較で
+\[
+ \begin{gathered}
+ \Lambda'=\left(\frac1{K+1}+\frac1K\right)
+                    \frac{(1-\rho)(N+\rho)}{N+1/2},\\
+ D\le (N+\rho)b+\Lambda'\min\left(D-Nb,\frac{K+1}K(D-(N+1)b)\right)
+ \end{gathered}
+\]
+となる。二つの直線の交点は $D=(N+K+1)b$ である。
+$K\ge2$ なら $\Lambda'\le5/12<1-\rho/(K+1)$ であり、
+$K=1$ なら $\rho\ge2/3$ だから
+$\Lambda'\le (12/7)(1-\rho)<1-\rho/2$ となる。
+従って交点でも両端でも右辺は $D$ より小さい。
+$y^2,xy$ の場合も $x,y$ を取り替えて同じ矛盾を得る。
+
+\smallskip\noindent\textbf{$K=1,\ v=2$ の排除。}
+$q=6$ であり $D(g)\le19/6$ だから $D(g)=3$、従って $g_2$ は一項である。
+$g_2$ が $x^2$ の定数倍なら $(A(g),B_0(g))=(4,2)$ となる。
+$G=g^b G_1$ とし $g\nmid G_1$ とする。$g=0$ 上で $y$ は $x$ の二次式なので、
+$G_1$ の制限は非零で次数は $B_0(G_1)$ 以下である。
+この二次式と $\phi(x)$ の差の位数は五以上で $4\cdot5>19$ だから、
+制限の位数は $w(G_1)/4$ 以上である。従って
+\[
+       6D\le19b+4B_0(G_1)
+                \le19b+4\min(D-2b,2D-8b),
+\]
+ただし $B_0(G_1)\le2A(G_1)$ を用いた。これは
+$b\ge 2D/11,\ b\le2D/13$ を同時に要求する。
+$y^2$ の定数倍の場合にも $g=0$ 上で $x$ が $y$ の二次式となる。
+この場合も $x$ の位数は一、$y-\phi(x)$ の位数は五以上であるから、
+$A,B_0$ を交換して同じ矛盾を得る。
+
+従って $g_2$ は $xy$ の定数倍で、
+$\phi(x)=\kappa x+\lambda x^2+\mu x^3+\cdots$ と書くと
+$\mu=\lambda^2/\kappa$ である。
+ここで $h=c/d$ とし、定理\ref{th:line-field-square}の変換で $Q$ を定数に取って
+$z$ を保ちながら $h$ を平行移動し、$z$ の $d^0$ の項から一次の項を除く。
+$e\ge i-2$ および $\nu(h)=2,\ \nu(d)=6$ より
+\[
+        z=\lambda h^2+\eta+d^{-1}(\mu h^3+\beta h^2)+E,\qquad
+                  \nu(E)\le-4
+\]
+となる。実際、$e\ge2$ の項は $2i-6e\le4-4e$、$\nu(B)=-7$ である。
+従って正則函数
+\[
+         a-\frac{\kappa}{\lambda}d(z-\eta)
+                           +\frac{\kappa\beta}{\lambda^2}z
+\]
+の直線次数は二以下である。$a=hz+\kappa dh^2+d^{-1}$ を用いると
+$h^3,h^2$ がともに消えるからである。
+この函数は $c,d$ を固定する行の加法群作用で一次であり、
+実際その導関数は $c-\kappa d^2/\lambda+\kappa\beta d/\lambda^2$ で零ではない。
+直線次数が $L_p=3$ 未満なので修正前の環に入り、
+定理\ref{th:unipotent-linear}に反する。
+
+\smallskip\noindent\textbf{次数の下界。}
+$\alpha<1$ では $e\ge2K$ かつ $e<m-2$ だから $m\ge5$ である。
+$\alpha=1$ では式\eqref{eq:line-contact-jet}の最後の右辺は五を超える。
+実際、$K\ge2$ では $N\ge5$、$K=1$ では $\rho\ge1/2$ である。
+以上で $g_2$ は $xy$ の定数倍に限られたので、$\phi$ は
+$\kappa x/(1-\lambda x/\kappa)$ と次数 $\lfloor N/(1-\rho)\rfloor$ まで一致する。
+従って $\deg\phi\ge5$ である。
+最後に $r=5$ のとき、$\alpha<1$ なら $m=5,\ K=1,\ e=2$ となり
+$0<q-5v$ に反する。$\alpha=1$ なら $N/(1-\rho)<6$ より $K=2,\ \rho<1/6$、
+指標の制限から $v=2,\ q=2L_p>12$ である。
+\end{proof}

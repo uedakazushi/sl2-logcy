@@ -255,6 +255,70 @@ def terminal_tests():
     print("collision substitution and two roots: K=1..7")
 
 
+def contact_tests():
+    from math import gcd
+    # Count lattice points in the triangle used in the normalization estimate.
+    count = 0
+    for s, t in product(range(1, 14), repeat=2):
+        if gcd(s, t) != 1:
+            continue
+        for mult in range(1, 8):
+            u = s*t*mult
+            size = sum((u-i*s+t-1)//t for i in range(t*mult))
+            assert 2*s*t*size == u*(u+s+t-1)
+            count += 1
+    print("delta triangles:", count)
+
+    # Check the strict estimates on the first face and the possible
+    # conic on the wall. The restrictions on the chart precede the test.
+    cases = wall = 0
+    pairs = [(6, 3), (6, 4)]
+    for q in range(6, 43, 2):
+        pairs.extend([(q, 2), (q, q-1)])
+    for K in range(1, 9):
+        for q, v in pairs:
+            if K == 1 and v == 2 and q > 6:
+                continue
+            rho = F(v, q)
+            N = 2*K+1
+            for m in range(4, 22):
+                for e in range(1, m-2):
+                    alpha = F(e, m-2)
+                    if alpha <= rho:
+                        continue
+                    A = K-F(1, 2)+alpha
+                    B = K-1+2*alpha
+                    S = alpha-rho
+                    V = 2*A+F(v-1, q)
+                    assert A*B-S*V > 0
+                    assert B*(V-B) < 3*(A*B-S*V)
+                    assert V < min(3*B, A+2*B, 2*A+B)
+                    assert 4*S < 2*A
+                    if 2*A < m*S < V:
+                        assert 1 <= (e-2*K+1)*q-m*v <= v-2
+                        assert m > 5
+                    cases += 1
+            s, t = q-v, N*q+v-1
+            if (K,v) != (1,2):
+                assert F(q*N,s) > 5
+                if N*q//s == 5:
+                    assert K == 2 and v == 2 and q > 12
+                pure = 2*(1-rho)*(N+rho)/((K+1)*N)
+                assert (N+1)*pure < N-rho and pure < 1
+            if F(1,2) <= F(v-1,q):
+                assert F(q*(2*N+1),2*s) > 10
+                mixed = (F(1,K+1)+F(1,K))*(1-rho)*(N+rho)/(N+F(1,2))
+                assert mixed < 1-rho/(K+1)
+            for n in range(3, 101):
+                w = F(n*N*q,2)
+                if n == 3 and K == 1:
+                    assert w > max(3*s, s+t)
+                else:
+                    assert w*(w-s-t+gcd(s,t)) > s*t*(n-1)*(n-2)
+                wall += 1
+    print("contact bounds:", cases, "first faces,", wall, "genus bounds")
+
+
 if __name__ == "__main__":
     diagonal()
     third()
@@ -263,3 +327,4 @@ if __name__ == "__main__":
     new_endpoints()
     norms_and_groups()
     terminal_tests()
+    contact_tests()
