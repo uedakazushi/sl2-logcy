@@ -3,17 +3,10 @@
 \label{subsec:line-power-cylinder}
 
 \begin{theorem}\label{th:line-power-cylinder}
-定理\ref{th:line-power-two}で $k=L$ とする。
-命題\ref{prop:line-power-residue}の記号の下で
-\[
-                  \beta b_0=0 .
-\]
-特に $Y=0$ 上の二次式 $\delta t^2+At+\beta$ は
-零を根に持つか、重根を持つ。
-$b_0\ne0$ なら $A\ne0,\ \beta=0$ であり、
-$\lambda=0$ において $t=-A/\delta$ の成分の留数は一、
-$t=0$ に対応する $R$ の値は零である。
-このとき $G_{d=0}$ に前者の直線だけを加えた曲面は平面である。
+定理\ref{th:line-power-two}の $k=L$ とし、命題\ref{prop:line-power-residue}の
+記号で $b_0\ne0$ とする。零切断の二根に対する $R$ の値は順序を除いて $0,1$ である。
+値が一の根 $t_*$ が非零なら、$G_{d=0}$ にその直線だけを加えた曲面は平面であり、
+ある座標 $x,y$ について $x=c^{\pm1}$、$a=P_0(x^{-1})+xy$ と書ける。
 \end{theorem}
 
 \begin{proof}
@@ -82,12 +75,14 @@ $\nu_i\ne0$ なら $S_i\le m_i$ であり、さらに
 少なくとも半数の共役で差は極を持ち、残りの位数は高々一である。
 現れなければ全ての位数が一である。
 
-次の二つの場合に
+$\nu_i=0$ の一本のみを $r_i=1$ で用いる場合と、
+$\nu_1,\nu_2$ が逆符号で $r_1=m_2,\ r_2=m_1$ とする場合を考える。
+$a$ の極の位数を $\ell_i\ge0$ とすれば、それぞれ
 \begin{equation}\label{eq:line-power-cyl-square}
-                         v^2=-\sum_i r_i^2 S_i
+           v^2=-S_i-2m_i\ell_i,\qquad
+           v^2=-\sum_i r_i^2 S_i
 \end{equation}
-が成り立つ。一つは $\nu_i=0$ の一本のみを $r_i=1$ で用いる場合、
-もう一つは $\nu_1,\nu_2$ が逆符号で $r_1=m_2,\ r_2=m_1$ とする場合である。
+である。
 実際、円筒の外での双有理変換を考える。$\mathbb P^1_c\times\mathbb P^1_a$ から曲面の固有完備化への
 有理写像を円筒の外での点のブローアップで解消する。
 $v$ を作る鎖の上では両曲面の比較に余分な中心を避けてよい。
@@ -104,16 +99,18 @@ $a$ が極なら $1/a$ に変えるため各項に $2\ell_i$ が加わること�
 二本を用いるときその中心は $c=0,\infty$ に分かれている。
 従って補題\ref{lem:line-power-chart}と同じ無限近点の交点数公式により
 \[
-       v^2=2d_c d_a-\sum_i r_i^2(S_i+2m_i\ell_i)=-\sum_i r_i^2 S_i .
+       v^2=2d_c d_a-\sum_i r_i^2(S_i+2m_i\ell_i) .
 \]
 ここで円筒内の鎖は境界の全変換との交叉に寄与しない。
 
 \smallskip\noindent\textbf{二つの式の比較。}
-$\nu_i=0$ なら前者の式から $v^2\ge0$ で
-式\eqref{eq:line-power-cyl-shift}に矛盾する。
+$\nu_i=0$ では $S_i+2m_i\ell_i=2$ が必要である。
+特に $S_i\ge-m_i\ell_i$ から $m_i\ell_i\le2$ である。
+この場合には式\eqref{eq:line-power-cyl-square}の $2m_i\ell_i$ は消えない。
+
 $\beta\ne0$ なら二根とも非零で、命題\ref{prop:line-power-residue}により
-$\nu_1+\nu_2=\pm1$ である。よって逆符号であり、$m_1,m_2$ は互いに素である。
-後者を適用して
+$\nu_1+\nu_2=\pm1$ である。両方が非零なら逆符号であり、$m_1,m_2$ は互いに素である。
+式\eqref{eq:line-power-cyl-square}の後者を適用して
 \[
                 m_2^2(S_1-2)+m_1^2(S_2-2)=0
 \]
@@ -121,11 +118,13 @@ $\nu_1+\nu_2=\pm1$ である。よって逆符号であり、$m_1,m_2$ は互い
 $S_i\le m_i$ より $j=0$ であり、式\eqref{eq:line-power-cyl-contact}から
 $m_1=m_2=2$ となり矛盾する。
 
-従って $\beta=0,\ A\ne0$ である。このとき $R$ は非定数であり、
+従って $\beta\ne0$ のとき一方の位数は零であり、主張の二つの値を得る。
+$\beta=0$ なら $A\ne0$ である。このとき $R$ は非定数であり、
 $z\ne0$ での零点は $\lambda=0$ の二点に限られる。
 また $R(\infty)=1/2$ なので少なくとも一つ零点を持つ。
-$t=-A/\delta$ では $\nu_i\ne0$ であるから、零点は $t=0$ の方である。
-従って他方の値は一、$|\nu_i|=1$ である。
+従って他方の値は一である。
+
+値一に対応する $t_*$ が非零なら $|\nu_i|=1$ である。
 最後にこの一本を加えた曲面で $x=c^{\pm1}$ の符号を
 $\operatorname{div}(x)=C_i$ となるよう選ぶ。
 系\ref{cor:line-section-single}の証明と同じく
