@@ -388,6 +388,38 @@ def shifted_tests():
     print("shifted: resultant 5, faces", faces, "widths", widths)
 
 
+def second_width_tests():
+    pairs = cases = 0
+    for L in range(4, 36):
+        for t in [0, *range(2, L)]:
+            minimum = F(L*L+L*t-t*t, 2*L-t)
+            assert minimum >= F(L+t, 2)
+            for m in range(1, 21):
+                for a in range(m+1):
+                    assert t*m + max((L-t)*a, L*(m-a)) >= minimum*m
+                    pairs += 1
+            if not t or L < 5:
+                continue
+            sigma = 1-1/minimum
+            assert sigma*L/2-1 > (1-sigma)*t
+            assert sigma*t >= t-1
+            for n, extra in product(range(2, 9), range(13)):
+                D = n*t+F(extra, 2)
+                w = int(sigma*D)+1
+                upper = int(F(2, L)*((2*n-1)*D-t*n*n))
+                assert F(w*(w-t), t) > upper
+                cases += 1
+    # L=4, t=2. The graph factor has A=4, B=2, P=1, and order 2.
+    assert F(4,4) + F(2,3) + F(1,3) == 2
+    for i, j in product(range(-16, 17), range(17)):
+        A, B, P = 4*i+2*j, -4*i+2*j, i+j
+        assert 8*P == 3*A+B
+    for D in range(1, 101):
+        for m in range(3*D//10+1):
+            assert F(D,4)+F(D,3)+F(D-m,6) <= D-m
+    print('second width: denominator', pairs, 'resultant', cases)
+
+
 if __name__ == "__main__":
     diagonal()
     third()
@@ -399,3 +431,4 @@ if __name__ == "__main__":
     contact_tests()
     width_tests()
     shifted_tests()
+    second_width_tests()
