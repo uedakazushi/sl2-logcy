@@ -1,0 +1,177 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{二つの補助次数と負の次数差}
+\label{subsec:line-upower-negative}
+
+系\ref{cor:line-upower-kernel-u}の記号を用いる。
+$R=P_s$、$i=up+j,\ 0\le j<u,\ \eta_{ie}=j\gamma-e$ と書く。
+剪断後に $B=b-P$、$P=\sum p_{ie}c^jR^p d^{-e}$、$e\ge0$ である。
+ここで $p$ は指数であり、模型の多項式とは区別する。
+
+\begin{lemma}\label{lem:line-upower-negative}
+$U=u,\ t\le0$ とし、$P$ の台に $p\ge1,\ \eta_{ie}>0$ の点があるとする。
+函数体上の次数 $\omega$ が次の条件を満たすと仮定する。
+\[
+ \begin{gathered}
+ \omega(f),\omega(Y)\le0,\qquad
+ (\omega(d),\omega(c),\omega(R),\omega(B))=(1,\gamma,ux',\delta),
+ \qquad 0\le\delta<1/u,\\
+ x'\in\{1-1/u^2,\,1-1/u\},\qquad
+ d,R,B\ \text{の初項は代数的に独立}.
+ \end{gathered}
+\]
+このような $\omega$ は存在しない。
+\end{lemma}
+
+\begin{proof}
+$\beta_{ie}=pux'+\eta_{ie}$ とし、$\beta_{ie}\le\delta$ の項を $P$ から除き、$B$ に加える。
+初項の独立性は保たれる。実際 $c$ の初項は $d$ の初項の代数拡大に入る。
+残った台で $W=\max(i\gamma-e)$ と置くと、
+仮定の点が残るので $W\ge u\gamma+1/u$ である。
+従って最大点では $p\ge1$ である。
+$A=\gamma-x',\ \epsilon'=1-x'$ とする。
+
+\smallskip\noindent\textbf{補助次数での位数。}
+非定数 $H\in\C[f,Y]$ は $\omega(H)\le0$ を満たす。
+$c$ の指数を $u$ 未満にした $c,d^{\pm1},R,B$ での展開では
+標準単項式の初項が一次独立である。
+実際、$c$ の初項の $u$ 乗は $d$ の初項の $u+1$ 乗の定数倍であり、
+$u,u+1$ は互いに素である。従って $c^jR^p d^{-e}B^b$ の各項について
+\[
+                       e\ge j\gamma+pux'+\delta b
+\]
+である。補題\ref{lem:line-upower-wall}の $\lambda=\gamma,\ \rho'=1$
+で使う補正後の評価はこれだけであり、
+同じ二次錐上の重みで $M\ge WN$、さらに
+$\psi=z^u-\kappa$ の各根 $\zeta$ で
+\[
+   \min_b\{u A\ord_\zeta[V^b]F(z,V+C_*(z))+(W-\delta)b\}\ge M,
+   \qquad C_*=z^j\sum_{p\ge1} c_p\psi^p
+\]
+となる。ここで $C_*$ は最大点から来る多項式であり、$j$ は共通である。
+従って定理\ref{th:line-upower-wall}の証明は $x,t$ を $x',-\delta$ に替えて通る。
+系\ref{cor:line-upower-wall-first}の証明のうち、
+$C_*$ を各占有指数まで切って適用する部分から、各最大点で
+\[
+                  ix'-e\le 1-x'/\gamma
+\]
+を得る。この部分には $x'$ の狭義下界を使わない。
+
+\smallskip\noindent\textbf{核と離散性。}
+最小の占有指数を $p$ とする。
+\[
+     \beta_{ie}=W-uAp=ix'-e+jA\le A/\gamma+(u-1)A .
+\]
+$u\ge3$ なら右辺は $2/(u+1)+2(u-1)/u<2$ 以下であり、
+$Wx'/\gamma>u-1$ である。
+$u=2,\ x'=3/4$ でも右辺は $5/4<Wx'/\gamma$ となる。
+$u=2,\ x'=1/2$ なら右辺は $5/3$ であり、$p\ge2$ なら
+$W\le2p+5/3<3p$ から $\beta_{ie}<Wx'/\gamma$ である。
+$p=1$ なら $7/2\le W\le 2+5/3$ より $W=7/2$、
+従って $(i,e)=(3,1)$ となる。同じ重みで $p\ge2$ は $\beta_{ie}<0$
+なので、この場合は最大点が一つである。
+
+ほかの場合は全て
+\[
+                   \min(W-\delta,uAp)>-\delta+AW/\gamma
+\]
+となる。従って定理\ref{th:line-upower-kernel}の証明と同じく
+全ての $F$ は $v$ で割れ、少なくとも一つは $\psi$ で割れる。
+この二因子から同定理の二次錐上の核 $\C[b,a^u-\kappa b^u d]$ が従う。
+その「位数の再評価」で $uAp<W-\delta$ は切り詰めから成立しているので、
+最小の占有指数で $\beta_{ie}<1-x'$ を得る。
+しかし $ux'$ と $\eta_{ie}$ は $1/u$ の倍数で、
+$0<\beta_{ie}<1-x'\le1/u$ は不可能である。
+
+\smallskip\noindent\textbf{二次の関係と有理函数の代入。}
+残る $u=2,\ x'=1/2,\ W=7/2$ の場合には
+$C_*=\rho z\psi,\ \psi=z^2-\kappa,\ \rho\ne0$ である。
+$z,v$ の重みを $3/2,5/2$ とすると、補題\ref{lem:line-upower-wall}の
+正則性の評価から $F$ の重みは $M$ 以下である。
+\[
+         F=(zv-\rho\kappa\psi)^a G,\qquad
+         G(z,\rho\kappa\psi/z)\ne0
+\]
+と書く。この因子の重みは四だから、$G$ の重みは $M-4a$ 以下であり、
+$b=\deg_v G$ とすると $b\le N-a\le 2M/7-a$ である。
+一方、補正後の因子は $zV+\rho\psi^2$ である。
+$\psi$ の各根で $z-\zeta,V$ に重み $2,7/2-\delta$ を付けた最低重みは
+$7/2-\delta$ になる。この最低重みは積で加法的だから、
+$G(z,V+C_*)$ の最低重みは $M-(7/2-\delta)a$ 以上である。
+
+ここで $V=-\rho\psi^2/z$ を代入する。各根でこの有理函数の最低重みは
+$4>7/2-\delta$ であり、代入しても下界は保たれる。
+従って零でない多項式
+\[
+                        z^b G(z,\rho\kappa\psi/z)
+\]
+は二根を合わせて少なくとも $M-(7/2-\delta)a$ 個の零を重複度込みで持つ。
+しかし各項 $z^i v^j$ で $i+j\le 2(M-4a)/3$ だから、その次数は高々
+\[
+             b+\frac{2(M-4a)}3
+              \le \frac{20M}{21}-\frac{11a}{3}
+              < M-(7/2-\delta)a
+\]
+である。これが求める矛盾である。
+\end{proof}
+
+\begin{theorem}\label{th:line-upower-negative}
+定理\ref{th:line-field-laurent}の第一条件の下で、
+系\ref{cor:line-upower-kernel-u}の $B_p$ の第一行、
+すなわち $U=u,\ I=2L_p,\ D=-1$ は起こらない。
+\end{theorem}
+\begin{proof}
+$L=L_p,\ m=u^2-1$ とし、$Q_f=Z(Z+1)-f$ と書く。
+定理\ref{th:line-field-plane}の表の第二行の被覆変数を $t_{\rm cov}$ と書くと
+$t_{\rm cov}^{2L}=Z^{2L}/(fY^L)$ であり、$w=2Lm-1$ である。
+定理\ref{th:line-field-laurent}で $R_*/t_{\rm cov}^w$ の指標は一なので
+表の $x$ の定数倍である。同定理の $B_*$ は $t_{\rm cov}^2$ と
+$\lambda z+P_0(x)$ の積で、$\lambda\ne0$ である。
+$P_0$ の指数は法 $2L$ で $-2$ なので $t_{\rm cov}^2P_0(x)$ の $Y$ 指数は
+$L-2$ 以上である。従って定数倍を除き
+\[
+ d_*\sim\frac{Z^{2Lu}}{f^u Y^{Lu}},\quad
+ c_*\sim\frac{Z^{2L(u+1)}}{f^{u+1}Y^{L(u+1)}},\quad
+ R_*\sim\frac{Z^{2Lm-1}}{f^mY^{Lm-1}},\quad [Y^{-1}]B_*\sim Z^2 .
+\]
+
+$J$ を $P$ の最大の分母指数とすると $d^J B$ は正則である。
+定理\ref{th:line-semigroup}より、正則な $g$ の $Y$ の極は
+$\lfloor\nu(g)/2\rfloor$ 以下で、各 $Y^{-h}$ 係数は $Q_f^h$ で割れる。
+従って上の $d_*,c_*$ の表示で $Z^2$ を $Q_f$ に替えたものが
+$d,c$ の $Y$ の最高極の項であり、同様に
+\[
+ \begin{split}
+ [Y^{1-Lm}]R&=\lambda_1 f^{-m} Q_f^{Lm-1}(Z+\alpha(f)),\\
+ [Y^{-LuJ-1}](d^J B)&=\lambda_2 f^{-uJ} Q_f^{LuJ+1}
+ \end{split}
+\]
+である。$\alpha\in\C[f^{\pm1}]$、$\lambda_1\lambda_2\ne0$ である。
+実際、それぞれ $Q_f$ の冪を除けば $Z$ 次数は高々一と零であり、
+最高係数は直線次数の初項から分かる。
+
+$Z=-\alpha(f)$ は $\C(f)$ 上で $Q_f$ の根ではない。
+判別式 $1+4f$ が平方でないからである。
+$N_0=L(u-1)-1>0$ とし、独立な不定元 $T$ を使って
+\[
+       Y^{Lm-1} R=T Y^{N_0},\qquad Z|_{Y=0}=-\alpha(f)
+\]
+を満たす $Z\in\C(f,T)[[Y]]$ を取る。
+左辺は $Y$ について正則であり、初期値での $Z$ 微分が非零なので
+係数を順次一意に決定できる。$R$ の式から $T$ が復元できるので函数体の埋め込みである。
+この展開で $\omega=-\ord_Y/(Lu)$ とする。$Q_f$ の定数項を $Q_0$ とすれば
+\[
+ d\sim (Q_0^L/f)^u Y^{-Lu},\qquad
+ c\sim (Q_0^L/f)^{u+1}Y^{-L(u+1)},\qquad
+ B\sim Q_0 Y^{-1},\qquad
+ R=T Y^{-L(u^2-u)}
+\]
+が初項の表示である。$d,B$ の初項から $f^u$ が復元でき、
+$R$ の係数は独立な $T$ なので、三初項は代数的に独立である。
+
+最後に定理\ref{th:line-next-adjacent}では $U=u$ なので停止段は $s$ である。
+剪断で消せない $b_*$ の項は $p\ge1$ を満たし、
+同定理の $\chi-w<Bg$（ここでの $B$ は同定理の指数）から
+$q(\eta_{ie}-1)>-q-D$ を得る。従って $\eta_{ie}>0$ であり、
+この項は $P$ に残る。補題\ref{lem:line-upower-negative}を
+$x'=1-1/u,\ \delta=1/(Lu)$ に適用して結論を得る。
+\end{proof}

@@ -1,0 +1,202 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{もう一方の軸での次数と平面の次数の増加}
+\label{subsec:line-upower-positive}
+
+\begin{theorem}\label{th:line-upower-positive}
+定理\ref{th:line-field-laurent}の第一条件の下で、$B_p$ の $D=0,1$ の場合には
+\begin{equation}\label{eq:line-upower-positive}
+                \frac1U < \frac1u-(u-1)\left(1-\frac{\tau}{qU}\right).
+\end{equation}
+特に $U=u$ は不可能である。
+\end{theorem}
+
+\begin{proof}
+定理\ref{th:line-upower-unit}より $v=u+1$、$x<1$ である。
+$x'=\tau/(qU)$ と置く。$x'\le x$ であり、
+$\tau/q\ge(u-1)\gamma+(U-u)x'$ だから
+\[
+                       1-1/u^2\le x'<1 .
+\]
+最終段の $R=P_s$ だけの重みを $Ux$ から $Ux'$ に替え、
+$V'_i$ をこのときの標準単項式 $C_i$ の重みとする。
+すなわち $V'_i=(V_i-D\lfloor i/U\rfloor)/q$ である。
+$w_j$（$j<s$）と $\tau$ は $I$ の倍数であり、
+$V'_i\in\frac1U\Z$ である。
+
+\smallskip\noindent\textbf{$D=1$ の補助次数。}
+指標より $I=L_p=L$ となる。$m=\tau/L$ とする。
+$Y,Z$ を固定して修正前の曲面 $f=0$ の一般点で
+$\omega=-\ord_f/U$ と取る。特に $\omega(f)=-1/U,\ \omega(Y)=0$ である。
+模型の多項式を $H_0=Y^L(p(Z/Y)-Y)$ と書く。
+
+定理\ref{th:line-field-plane}の表の第三行で
+$t_{\rm cov}^L=Z^L/f$ であり、$w=mL+1$ である。
+定理\ref{th:line-field-laurent}で $R_*/t_{\rm cov}^w$ の指標は $-1$ だから、
+これは表の $x$ の定数倍で、他方の座標は $Y$ である。
+また $S=q$ なので $B_*=d_*\eta_*$ に被覆変数 $t_{\rm cov}$ の冪は残らない。
+従って直線次数の初項は
+\[
+ \begin{gathered}
+ d_*\sim (Z^L/f)^U,\qquad (P_j)_*\sim (Z^L/f)^{w_j/L}\quad (j<s),\\
+ R_*\sim (Z^L/f)^m Z/Y,\qquad
+ B_*=\lambda Y+F_0(f/Y^L),\qquad
+             \lambda\in\C^*,\quad F_0\in\C[T] .
+ \end{gathered}
+\]
+実際、$x$ のみの項は指標零なので $x^L=f/Y^L$ の多項式である。
+切り詰めにより次数零の補正を $B$ に戻していても、
+その項は $d$ の冪で分母を払った平面の標準単項式から来るため、
+被覆上では同じく $x^L$ の多項式になる。
+
+$J$ を補正の最大の分母指数とすれば、$d,P_j,R,d^J B$ はいずれも正則である。
+定理\ref{th:line-semigroup}とその証明の $f$ の負冪の整除性から、
+$\omega$ に関する初項は非零定数 $a$ と $G\in\C[Y^{\pm1}]$ を用いて
+\[
+ \begin{aligned}
+ \operatorname{in}_\omega d&\sim (H_0/f)^U,&
+ \operatorname{in}_\omega P_j&\sim (H_0/f)^{w_j/L}\quad (j<s),\\
+ \operatorname{in}_\omega R&=(H_0/f)^m(a Z/Y+G(Y)),&
+ \operatorname{in}_\omega B&=\lambda Y+F_0(0)
+ \end{aligned}
+\]
+と書ける。実際、極位数は順に $U,w_j/L,m,UJ$ 以下であり、
+各行から $H_0$ の対応する冪を除けば $Z$ 次数は順に高々 $0,0,1,0$ である。
+従って直線次数の初項が各商の最高係数を決める。
+最後の表示では $d^J B$ の初項を $d$ の初項の $J$ 乗で割った。
+
+これで $d,R,B$ の三初項は代数的に独立である。
+実際、最初のものから $H_0/f$ が代数的に復元され、
+最後のものから $Y$、さらに $R$ の初項から $Z$ が復元される。
+$R$ より前の標準桁の重みの法一での剰余は互いに異なるため、
+$C_i d^{-e}B^b$ の初項は一次独立である。
+
+\smallskip\noindent\textbf{切り詰め後に残る項。}
+$D=1$ なら $P$ で $V'_i-e\le0$ の項を $B$ に戻す。
+三初項の独立性は保たれる。$D=0$ ではもとの $\nu/q$ を用い、
+$t=-1/q$ であり、切り詰めを変えない。
+いずれも残った項は $V'_i-e>0$ を満たす。
+さらに各 $H\in\C[f,Y]$ の $C_i d^{-e} B^b$ での標準展開では
+\[
+                              e\ge V'_i
+\]
+である。$D=1$ では $\omega(H)\le0$、$D=0$ では
+式\eqref{eq:line-upower-face-weight}による。
+
+もとの $n$ を与える項が少なくとも一つ残ることを確かめる。
+$D=0$ では明らかである。$D=1$ では定理\ref{th:line-next-adjacent}の
+停止段を $j_0$ とする。剪断で消せない初項を表す標準単項式を取る。
+実際、停止段が $s$ より前なら $p<a_{j_0}$、終段なら $R_*$ は超越的なので、
+どちらでもその項は標準展開で一意であり、$d$ の正冪を含む項ではない。
+$j_0<s$ なら $R$ を含まず $V'_i-e=n/q$ である。
+$j_0=s$ なら $n-pw=q+Bg>-D=-1$ である
+（$B$ は同定理の指数）。従って
+$q(V'_i-e)=n-p\ge p(w-1)>0$ となる。
+
+\smallskip\noindent\textbf{最初の重みと中間の桁。}
+残った項で $W=\max(i\gamma-e)$ と取る。
+$W\ge n/q>u-1/u$ は定理\ref{th:line-upower-cyclic}による。
+従って最大点では $i=up+j,\ p\ge1,\ 0\le j<u$ である。
+定理\ref{th:line-upower-kernel}の最初の重みでの証明を
+$x',0$ で使えることを確認する。
+補題\ref{lem:line-upower-wall}の $\lambda=\gamma,\ \rho'=1$ の
+正則性と $M\ge WN$ は補正に依存しない。
+補正後の評価は上の $e\ge V'_i$ と
+$V'_i\ge j\gamma+pux'$ から従い、各根での位数の係数は
+$u(\gamma-x')$ である。
+従って系\ref{cor:line-upower-wall-first}の切り詰めにより
+$ix'-e\le1-x'/\gamma$ を得る。
+二因子の議論に必要な $x'>1/2$ と $(u-1)(\gamma-x')\le x'$ は
+冒頭の下界で満たされている。
+よって同じ核の決定と位数の再評価から、各最大点で
+\[
+                  j\gamma+pux'-e<1-x'
+\]
+となる。ここで $u(\gamma-x')p\ge W$ の場合は左辺が非正なのでよい。
+
+一方、$c$ の桁を除いて積み上げると
+\[
+ 0\le V'_i-j\gamma-pux'
+    \le\sum_{1\le h<s}(a_h-1)(w_h/q-U_hx')
+    =\frac1u-u(1-x') .
+\]
+従って $1/U\le V'_i-e<1/u-(u-1)(1-x')$ を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:line-upower-growth}
+両模型のいずれでも、一次 Laurent 補正が $d$ の局所化で完了し
+$D\le1$ なら、第三型で $v=u+1$、かつ
+\[
+                          u\mid U,\qquad U\ge2u
+\]
+である。特に $q/I$ が素数ならこの場合はない。
+さらに定理\ref{th:line-upower-unit}の $m_0$ について次が成り立つ。
+\begin{enumerate}
+\item $m_0=U$ なら三次模型は起こらない。
+$B_p$ では $I=L_p,\ D\in\{0,1\}$ または $I=2L_p,\ D=-1$ である。
+$D=0$ なら $I>U$、$D=-1$ なら $I>2U-1$ が必要である。
+\item 三次模型では
+\[
+              \frac U{m_0}>1+\frac{m_0}2,\qquad
+              U\ge u\bigl(\lfloor u/2\rfloor+2\bigr).
+\]
+\item $U=2m_0$ なら $B_p$ であり、$a_k=2$ である。
+$w_k=m_0 q-bI$ と書くと次の二通りに限られる。
+\begin{itemize}
+\item $b=1$。このとき $I=L_p,\ D\in\{0,1\}$ または $I=2L_p,\ D=-1$ であり、
+$m_0(1-D)<I$ である。
+このうち $m_0=u,\ D\ge0$ なら $u=2$ に限る。
+\item $m_0=2,\ b=3,\ I=2L_p,\ D=-I-1$。
+\end{itemize}
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+定理\ref{th:line-upower-unit}より第三型で $v=u+1$ である。
+$U$ は初めの $u$ にその後の各桁の底を掛けたものである。
+$U=u$ なら系\ref{cor:line-upower-kernel-u}の二行しかないが、
+定理\ref{th:line-upower-negative}、\ref{th:line-upower-positive}でともに除かれた。
+定理\ref{th:line-field-laurent}より $q/I=U$ である。
+
+一般に $r=Uq-\tau$ と置くと、$q(1-x)=(r-D)/U$ である。
+定理\ref{th:line-upower-unit}より
+\[
+               1-D<q(1-x_k)\le q(1-x),\qquad
+               (U-1)D>U-r .
+\]
+$m_0=U$ なら $k$ 以降の全ての底は一なので
+$\tau=\tau_k=Uq-I$、従って $r=I$ である。
+$U\ge4$ だから、三次模型の $I=6$ では $D\ge0$ が必要である。
+一方、系\ref{cor:line-upower-kernel-u}の指標の議論は
+$\tau\equiv0\bmod I$ だけで使え、$D\equiv-2,-3\bmod6$ に反する。
+$B_p$ では $I=L_p$ なら $D\equiv 1,0$、
+$I=2L_p$ なら $D\equiv-1,2$（いずれも法 $I$）であり、
+$(U-I)/(U-1)<D\le1$ に入るのは主張の値だけである。
+
+$e=U/m_0>1$ とする。$k$ 以降で $a_h>1$ となる最初の $h$ を取る。
+$U_h=m_0,\ g_h=eI,\ \tau_h=\tau_k=m_0q-eI$ である。
+$w_h$ は $I$ の倍数だが $eI$ の倍数ではないので、
+$w_h=m_0q-bI$ と書けば $e\nmid b$ である。
+$D_h=(e-b)I>D$ と $1-D<q(1-x_k)\le q(1-x_h)$ を併せると
+\begin{equation}\label{eq:line-upower-growth}
+                     m_0(1-D)<bI<eI-D .
+\end{equation}
+
+三次模型では $D=-6z-c$、$z\ge0$ は整数、$c=2,3$ である。
+式\eqref{eq:line-upower-growth}より
+$m_0(z+1/2)<b\le e+z$ である。
+$z=0$ では $b\ne e$ だから $m_0/2<e-1$ となる。
+$z\ge1$ でも $e>m_0/2+(m_0-1)z\ge m_0/2+1$ を得る。
+$m_0$ は $u$ の倍数だから第二の不等式も従う。
+
+最後に $e=2$ なら $b$ は正の奇数であり、
+式\eqref{eq:line-upower-growth}より
+$(m_0-1)b<2m_0-m_0/I$ となる。
+従って $b=1$ または $(m_0,b)=(2,3)$ に限られる。
+前者では $1-I/m_0<D\le1$、後者では $1-3I/2<D<-I$ なので、
+上記の指標の合同式を使えば表記の値だけが残る。
+$k<h$ なら $m_0 q-w_k$ は $m_0(1-D)$ より大きく $bI$ より小さい
+$2I$ の正の倍数である。$b=1$ では明らかに不可能であり、
+$b=3$ でも $m_0(1-D)=2(I+2)>2I$ なので不可能である。
+さらに $b=1,\ m_0=u$ なら $\tau=\tau_k+w_k=Uq-3I$ である。
+$D\ge0$ では式\eqref{eq:line-upower-positive}から
+$1/(2u)<1/u-3(u-1)/(4u^2)$、従って $u<3$ となる。
+\end{proof}

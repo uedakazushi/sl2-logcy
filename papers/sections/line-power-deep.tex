@@ -1,0 +1,285 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{軸の二重被覆と共通の分数冪展開}
+\label{subsec:line-power-deep}
+
+\begin{theorem}\label{th:line-power-deep}
+定理\ref{th:line-power-two}の二乗型で $n_s n_l\ne0,\ h=2$ とする。
+軸の射影正規化上で $Z=\infty$ の上には二点ある。
+\end{theorem}
+
+以下、一点であると仮定する。$\chi$ がそこに零を持てば
+$S=\deg_a Y>s(L-1)\ge l$ なのに極位数の和が $l$ となる。
+従って定理\ref{th:line-power-both}を使える。同定理の記号を引き継ぎ、
+この節では $D=D_1,\ A=LD-1,\ S=sA,\ E=S-l,\ B=K'=N-lL$ と略記する。
+特に $B>LE$ である。
+
+\begin{lemma}\label{lem:line-power-deep-contact}
+$\nu=\ord_{1/\chi}$ とし、長い側の水平部の外根を $a_i$、
+軸の外根を $q_j$ とする。
+$\mu=\max_{i,j}\nu(a_i-q_j)$ と置くと $\mu>\lambda/l$ である。
+これらの根を $\mu$ 未満の指数で切り詰めて得る級数の集合は、二つの側で一致する。
+その相異なるものの数を $n$ とすると
+\[
+      n\mid\gcd(B,E),\qquad E/n\mid4,\qquad J=B\mu\in\mathbb Z,
+      \qquad \gcd(B/n,J)\mid L .
+\]
+特に $\gcd(B/n,L)=1$ なら
+\begin{equation}\label{eq:line-power-deep-pole}
+           P=kL+\deg(w^2)/2-1=4B/E+J .
+\end{equation}
+\end{lemma}
+\begin{proof}
+定理\ref{th:line-power-both}で軸と水平部の外根は中心への平均接触 $\rho$ が等しく、
+従って最大接触 $\lambda$ も等しい。一方、相互の平均は $\rho$ より大きい。
+最大が $\lambda/l$ 以下なら $q_j$ を最近の中心で置き換えても
+各差の位数は変わらないから $\mu>\lambda/l$ である。
+両方が一つずつの巡回軌道なので、共通の切断も一軌道をなし、
+各切断には $m=B/n$ 本と $u=E/n$ 本が属する。
+
+$I=\sum_{i,j}\nu(a_i-q_j)$ とする。一切断と他の全切断との差の
+$\nu$ の和を $\gamma$ とする。各切断は $(1/\chi)^{1/n}$ の Laurent 多項式なので
+$n\gamma$ は整数である。同じ切断に属する異種の根の差の位数は
+ちょうど $\mu$ であり、$I=B E(\mu+\gamma)/n$ となる。
+また $n\rho$ は整数である。実際、一つの中心から全切断への $z$ 位数の和であり、
+$\chi=z^{-l}$ の下で差の積は $z$ の Laurent 級数となる。
+
+$f,Y$ の最高係数を $\chi^b,\chi^C$ の定数倍と書く。
+軸と水平部でそれぞれ一次因子の積を取れば
+\[
+           I=E b-LE\rho-4=B C-B\rho-L .
+\]
+$\mu$ は分母が $B$ または $E$ を割る。$E\mu$ が整数なら $m\mid I$ より
+$m\mid L$ となり $m>Lu$ に反する。従って $J=B\mu$ は整数であり、
+$I=u(J+B\gamma)$ から $u\mid4,\ uJ\equiv-L\pmod m$ を得る。
+
+$\gcd(m,L)=1$ なら一切断の $m$ 本の $a_i$ は $\mu$ 次で相異なる。
+実際、$\mu$ 次は $q_j$ には現れず、$a_i$ では一周の $n$ 乗で
+係数が原始 $m$ 乗根倍される。
+従って $a_i$ から他の水平部の外根への $\nu$ の和は
+$m(\mu+\gamma)-\mu$ となる。$f_a$ の積で極位数を求めると
+$P=B(b-L\rho-I/E+\mu)=4B/E+J$ となる。
+\end{proof}
+
+\begin{lemma}\label{lem:line-power-deep-numbers}
+一点の仮定の下では $s=2,\ l=1,\ k\ge2$ かつ $\lambda\ge2$ である。
+\end{lemma}
+\begin{proof}
+短い側の $H=N-sL$ 本の外根に対し、最近の中心との接触を $\lambda_s$ とする。
+定理\ref{th:line-power-constant}の微分評価から
+\begin{equation}\label{eq:line-power-deep-short}
+      P\le L^2/A+(H/s)(k/A+\lambda_s),\qquad
+      \lambda_s<2/L .
+\end{equation}
+この評価は最近の中心が一意でも使える。
+$s=D=1$ なら一中心なので $A(1-\lambda_s)=k+L/H$ であり、
+右辺は $N$ となる。
+
+$T=T(\rho)$ とすると $E\rho=lC-3-\sigma$ であり、
+式\eqref{eq:line-power-both-Y}と式\eqref{eq:line-power-both-each}より
+\[
+ (B-LE)T=Bk+lL(L-4),\qquad
+ t:=B/E-L=\frac{Sk-2l}{S(3+\sigma)-l^2 C}.
+\]
+実際 $E(T-k)=L(S(3+\sigma)-l^2C)$ である。
+$Sk>2l$ は $S=s(LD-1)$ と、$L=3$ なら $E>0,\ 2\mid kD$（$s=2$ のとき）
+から従う。従って分母は正である。
+前補題より $4t$ は整数である。
+$s=2$ なら $E$ は奇数なので $t$ は整数であり、
+$s\mid N$ と $N=LS+tE$ より $t$ は偶数である。
+また終結式から $S\mid NC+2$ である。
+
+\smallskip\noindent\textbf{$s=2,\ l=3$ の場合。}
+定理\ref{th:line-power-both}の $\sigma=2q$ を使うと $\rho<q$ は不可能である。
+実際、そのとき $\rho=\lambda$ は全中心との接触であり、
+$z$ の三の倍数の指数を中心から引いておけば $E\rho/3$ は整数となる。
+しかし $E\rho=3C-3-2q$ で $3\nmid q$ である。
+$\rho>q$ でも最近の中心の一意性から $3\mid E,B$ となり
+$S\mid NC+2$ に反する。よって $\rho=q$ である。
+従って $3C=3+(S-1)q$ より $C>0$ と $S\ge6$ を使って $q=1,2$ となる。
+$C=kD/2+A a_0$ を代入すれば
+\[
+        (3+6a_0-4q)A=3+6D-2q .
+\]
+$q=1$ なら左辺の係数は正で五以上となり $A\ge3D-1$ に反する。
+$q=2$ なら係数は一または七以上なので $a_0=1,\ L=6$ となる。
+このとき $t=(48D-14)/(12D-5)$ は整数でない。
+
+\smallskip\noindent\textbf{$s=1,\ l=2$ の場合。}
+$y=3+\sigma$ は六以下の偶数であり、
+$t=(kA-4)/(yA+8D-4)$ である。
+分母の正値性から $y\ge-2$ である。
+$y=-2$ なら $L=3,\ D\ge2$ で、$\rho=(2C-y)/E=-4/3>\sigma$ となる。
+従って $2\mid E$ だが $E=3D-3$ は奇数である。
+$y=0$ ならやはり $\rho=(2-4D)/E>\sigma=-3$ なので
+$2\mid E$、従って $D=1,\ L$ は奇数となる。
+このとき $4B/E=(L+2)(L-1)$ は $L$ と互いに素だから
+$B/n\mid4B/E$ と式\eqref{eq:line-power-deep-pole}を使える。
+$\lambda=2\rho-\sigma=3-4/E$ より
+\[
+      P>B(4/E+\lambda/2)=B(3/2+2/E)>B+2L=N
+\]
+であり、式\eqref{eq:line-power-deep-short}に反する。
+
+$y=2,4,6$ なら $p_1=4t$ とし、$2j=4k-p_1y$ と置く。
+$jA=p_1(4D-2)+8$ なので $0<j<8$ である。
+上界には $p_1<2k$ を使う。
+$p_1$ を消去して
+\[
+              L(aD-8)=cD+d,\qquad
+              a=16-jy,\quad c=8j+32,\quad d=-jy-8y-4j-16
+\]
+を得る。以下に小さい整除計算の全条件を記す。
+$a=0$ は $y=j=4$ で、このとき $L=10-8D<3$ である。
+他では $W=ad+8c\ne0$ であり、$aD-8$ は $W$ の符号付き約数となる。
+\[
+\begin{array}{c|c}
+ y & (j,D,L,p_1)\\ \hline
+ 2 & \varnothing\\
+ 4 & \varnothing\\
+ 6 & (2,1,9,4)
+\end{array}
+\]
+表は各 $1\le j\le7$ で $W$ の符号付き約数 $v$ について
+$D=(v+8)/a,\ L=(cD+d)/v,\ p_1=(4L-8-2j)/y$ を順に求め、
+全て正整数、$D$ は一または偶数、$L\ge3,\ E=LD-3>0,\ 4\mid E p_1$
+を課したものである。残るものも $N=78,\ C=-1,\ S=8$ で
+$S\nmid NC+2$ となる。
+
+\smallskip\noindent\textbf{$s=2,\ l=1$ の場合。}
+$t=2v,\ m_0=11-2a_0$ とすれば
+\[
+        v(m_0 A+2D-1)=2k A-2,\qquad
+        j A=v(2D-1)+2,\qquad j=2k-vm_0 .
+\]
+$A>2D-1$ より $m_0>0$、また $j$ は正整数である。
+$m_0\ge5$ なら $v<2k/5$ から $v(2D-1)+2<A$ となり矛盾する。
+従って $a_0\ge4$、特に $\lambda=\rho=(C-3)/E\ge2$ である。
+$k=1$ なら $m_0=v=j=1,\ D=2$ に限られ、
+$E=9,\ B=45,\ n=E$ である。
+式\eqref{eq:line-power-deep-pole}より $P>2B$ だが
+式\eqref{eq:line-power-deep-short}より $P<20$ で矛盾する。
+\end{proof}
+
+\begin{proof}[定理\ref{th:line-power-deep}の証明]
+前補題から $s=2,\ l=1,\ k\ge2$ である。
+$E=2A-1$ は奇数なので $n=E$ である。
+軸の $Z=\infty$ の点での $Y_a$ の符号付き極位数を $P_Y$ とする。
+$E$ 本の $q_j$ は互いに異なる切断を持つ。
+従って $Y_a(q_j)$ の積での他の根への接触の和は $\gamma$ であり、
+$Y(a_i)$ での同じ和は $\gamma+\mu$ となる。
+$Z=-1$ 上から来る一本への接触は両者で変わらないので
+\[
+                P_Y/E=L/B+\mu>\lambda\ge2 .
+\]
+これに反する上界を軸の二重被覆から示す。
+
+\smallskip\noindent\textbf{軸の二次式。}
+この証明では $D$ を元の多項式 $f^2 d$ の意味に戻す。
+$F(X,Z)=D(X,0,Z)/Z^2$ は $X$ の二次式である。
+軸の函数体における $Z$ 上の共役を上線で表し、
+\[
+                  R=\frac{(Z+1)(\chi-\overline\chi)}{F_X}
+\]
+を取る。$F_X$ は共役で符号を変える。$Z=-1$ の上の一点で
+$\chi$ が一位の極を持つから $R$ は $Z$ の非零有理函数である。
+以下 $R$ が有限点で極を持たないことを示す。
+$Z=-1$ では二次係数は単純零で定数係数は単元、
+一次係数も消えるから $F_X$ は枝の径数で一位の零を持つ。
+従って $R$ は正則である。
+$Z\ne0,-1$ で二次係数が単元なら $\chi$ は局所的に $X$ の多項式であり、
+共役差は $X-\overline X$ で割れるのでよい。
+
+残る点の比較には円筒上の体積形式を使う。軸に沿って
+\begin{equation}\label{eq:line-deep-axis-form}
+ \frac{\mathrm d\log\chi\wedge\mathrm da}{\mathrm dY\wedge\mathrm dZ}
+        \sim \frac{f}{D_X}=\frac{Z+1}{Z F_X},\qquad
+     Y_a\sim \frac{Z F_X}{Z+1}\frac{\mathrm d\log\chi}{\mathrm dZ}
+\end{equation}
+である。第一式は $\mathrm dX\wedge\mathrm dY\wedge\mathrm dZ/f$ を
+$d=0$ に沿って制限したものである。以下、局所展開での比例は単元倍を許す。
+
+\smallskip\noindent\textbf{有限非零の $Z(Z+1)$ での発散。}
+二次係数が消える $Z=\zeta\ne0,-1$ を取る。
+定理\ref{th:line-axis-norm}より $X$ に極を持つ根があり、各々について
+短い側の表示
+\[
+   z=\tau^L,\quad \chi=z^2,\quad a=Q_s(z)+\tau^2 v,\quad
+   f|_{\tau=0}=c_7v^L,\qquad \tau^k X|_{\tau=0}=c_8 v
+\]
+で $v$ は有限非零値に向かう。
+従って $(\tau,f)$ を座標に取れる。円筒上の $Z$ をこの座標で
+$Z_c(\tau,f)$ と書き、軸上の基底変数を $Z$ として
+\[
+         G=Z_c(\tau,Z(Z+1))-Z
+\]
+を考える。一つの $v$ の極限を選んだ表示で、$g=\gcd(2,L)$ とすると
+$G$ は $b=\tau^g$ の正則函数である。実際、$\tau\mapsto\epsilon\tau$、
+$\epsilon^L=1$ で同じ $a$ を与えるには $v\mapsto\epsilon^{-2}v$ となり、
+選んだ極限を保つ部分群の位数が $g$ である。
+また $z$ の符号の異なる二表示は中心間の差に極があるので重ならない。
+従って一般の近くの $Z$ で $G=0$ の小さい $b$ の根は相異なる軸の点を与え、
+高々二本である。これらの根は単純である。実際、$\tau\ne0$ で
+$XY=Z_c(Z_c+1)-f$、$X$ は非零であり、$f=Z(Z+1)$ と $Z_c=Z$ を連立することは
+$Y=0$ と $Z_c=Z$ を連立することと同値である。
+$G$ の $b$ に関する Weierstrass 多項式の次数も高々二である。
+ここで $G(0,Z)=J_0(Z(Z+1))-Z$ は恒等的に零でなく、
+$G(b,\zeta)$ も恒等的に零なら軸に $Z$ 一定の成分ができてしまう。
+
+式\eqref{eq:line-deep-axis-form}で円筒の二形式は
+$\tau\,\mathrm d\tau\wedge\mathrm df$ の単元倍であり、
+軸上の $\mathrm dY\wedge\mathrm dZ_c$ は
+$\tau^k(\partial_\tau Z_c)\,\mathrm d\tau\wedge\mathrm df$ の単元倍である。
+よって
+\[
+    F_X\sim b^{(k+g-2)/g} G_b,\qquad \chi=b^{2L/g}.
+\]
+特に $F_X$ は消えるから、二根とも $X$ が発散する。
+実際、一根だけが発散するなら一次係数が単元であり $F_X$ も単元となる。
+二根が同じ表示にあれば $G_b$ は両根の差の単元倍なので
+$\chi-\overline\chi$ の差でこれを消せる。
+具体的には $b$ の位数が小さい方で評価すると、
+差を除いた後にもその位数の $2L/g-1$ 倍以上が残る。
+別の表示なら $G_b$ は単元であり、小さい方の位数の $2L/g$ 倍以上が
+分子にある。いずれも $R$ は正則である。
+
+\smallskip\noindent\textbf{原点。}
+$k\ge2$ で $r=1$ なので $\beta$ と短い側の $V$ は非零定数である。
+$F(X,0)=\beta(X)$ より二根とも $X$ が発散する。
+定理\ref{th:line-short-count}の二変数表示を取り直し前の形で使う。
+\[
+      f=t^k,\qquad y=w^{-k},\qquad z=t w^L\theta(t,w),\qquad
+      X=w^{-k}\cdot(\text{単元}),\qquad \chi=t^2 w^{2L}\theta^2 .
+\]
+$\theta$ は正則な単元で、定数項の選択は $k$ 通りある。
+両根ともこのいずれかの表示に入る。
+実際、定理\ref{th:line-axis-norm}の原点での計算により
+$y$ は発散し、$f/(z^k y^L)$ は非零定数に向かう。
+$Z=Z(t)$ を $Z(Z+1)=t^k$ の零に向かう解とし、
+円筒上の $Z$ を $Z_c(t,w)$ と書く。
+$G=(Z_c-Z(t))/t$ は正則で、$G(0,w)$ は $w^2$ の単元倍である。
+実際、$[t]Z_c=[t]f+X(0,w)[t]Y$ で
+$[t]Y=w^L\theta(0,w)V$、$L-k=2$ である。
+また $G(t,0)$ は $J_0(t^k)\ne Z(t)$ より恒等的には零でない。
+
+今度は $\mathrm d\log\chi\wedge\mathrm da$ が
+$\mathrm dz\wedge\mathrm dy$ の定数倍、従って
+$w\,\mathrm dt\wedge\mathrm dw$ の単元倍である。
+$\mathrm dY\wedge\mathrm dZ_c$ は軸上で
+$w^k t^k G_w\,\mathrm dt\wedge\mathrm dw$ の単元倍なので
+式\eqref{eq:line-deep-axis-form}より $F_X\sim w^{k-1}G_w$ となる。
+各表示で $G$ の二根は一般の $t$ で単純である。
+これは $w\ne0,\ t\ne0$ で座標変換が局所同型であり、
+先と同じく一般の $Z$ 上で軸が被約なことによる。
+二根が異なる軸の点を与えれば、先と同じく分子の差から $G_w$ を除いた後も
+$w$ の小さい方の位数の $2L-1$ 倍以上が残る。
+二根が同一点を与える表示では $z$ は同じで $y$ も同じだから
+二つの $w$ は異なる $k$ 乗根倍である。従って $G_w$ は $w$ の単元倍である。
+両点が別々の表示から来る場合も、二点で $w$ の位数を比較して
+小さい方で評価すれば $R$ は正則である。
+
+以上より $R$ は非零多項式である。
+唯一の無限遠では $Z$ が二位の極、$\chi$ が $E$ 位の極を持つので
+$F_X$ の符号付き極位数は高々 $E+2$ である。
+$\mathrm d\log\chi/\mathrm dZ$ は二位で消えるから
+式\eqref{eq:line-deep-axis-form}より $P_Y\le E$ となり、最初の下界に反する。
+\end{proof}

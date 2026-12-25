@@ -304,10 +304,11 @@ $\beta$ が定数なら $n_s\in\{2,3,4\}$、一次なら $|n_s|=k$ となる
 両指数が非零でこの等号が成り立つには $h\ge4$ が必要である
 （定理\ref{th:line-power-axiszero}、\ref{th:line-power-finitevalue}、
 \ref{th:line-power-finitevalue-three}）。
-逆にこの等号を外し、両指数が非零で $h=2$、軸の無限遠に $\chi$ の零がないとする。
-長い側には中心への平均接触が水平部の外根と等しく、その外根とさらに深く
-接触する軸の枝が必要になる。無限遠が一点なら $\deg_a f>L_p\deg_a Y$ でもある
-（命題\ref{prop:line-power-both}、定理\ref{th:line-power-both}）。
+さらに、両指数が非零で $h=2$ なら、軸の射影正規化上で
+$Z=\infty$ の上には二点ある。実際、一点なら長い側で水平部と軸の外根に
+共通の分数冪展開の切断が現れ、その長さと軸上の微分の極の比較が矛盾する
+（命題\ref{prop:line-power-both}、定理\ref{th:line-power-both}、
+\ref{th:line-power-deep}）。
 短い側の指数が非零なら、両枝の展開を比較して、短い中心の個数を $M$ とすると
 $\beta^M$ は $p$ を法として非零定数となる。重根も含む
 （補題\ref{lem:line-power-beta-congruence}、系\ref{cor:line-power-beta-constant}）。
@@ -329,18 +330,26 @@ $t>0$ では分母のない部分を別に扱い、上辺の係数を制限す�
 この重み以上を $b$ に与えたときの最高導分の核は
 $\C[b,a^u-\kappa b^u d]$ である
 （系\ref{cor:line-upower-wall-first}、定理\ref{th:line-upower-kernel}）。
-従って $t\le0$ かつ $U=u$ なら三次模型は起こらず、
-$B_p$ では $D=\pm1$ に限る（系\ref{cor:line-upower-kernel-u}）。
-さらに $t\le0$ なら $U$ の大小によらず最初の最高項は最後の分母の
-最高次項ただ一つであり、実際の直線次数を与えるまでに必ず他の項に交代する
-（定理\ref{th:line-upower-corner}）。このとき $\lfloor r/u\rfloor\ge u+1$ で、
-$U=u$ なら $1\le\lambda<\gamma$ で交点は高々一つである
-（定理\ref{th:line-upower-cyclic}、\ref{th:line-upower-same}）。
-さらに $D=1,\ U=u$ なら $n$ を与える項の指数は
-$i=up+j,\ p\ge1,\ 1\le j<u,\ 0\le e\le j$ を満たす
-（定理\ref{th:line-upower-same-below}）。
-この場合 $u=2$ は、例外面上に制限した二次式の一次係数の極と
-二つの軸での整除性を比較して除かれる（定理\ref{th:line-upower-switch}）。
+特に $t\le0$ なら、平面の列の終段の次数は
+\textbf{必ず $U\ge2u$} である。三次模型ではさらに
+$U\ge u(\lfloor u/2\rfloor+2)$ であり、$U=2u$ も起こらない
+（系\ref{cor:line-upower-growth}）。
+実際、$U=u$ を仮定すると三次模型は除かれ、
+$B_p$ では $D=\pm1$ の二行に限られる（系\ref{cor:line-upower-kernel-u}）。
+$D=1$ では $f=0$ の一般点、$D=-1$ では $Y=0$ 上で
+関係式の先頭係数が消える点に沿って新しい次数を取ると、
+いずれも補正の最高項の位数評価と指数の離散性が両立しない
+（補題\ref{lem:line-upower-negative}、定理\ref{th:line-upower-negative}、
+\ref{th:line-upower-positive}）。
+実際には $B_p$ で $D=0,1$ なら中間の桁を含めても
+$1/U<1/u-(u-1)(1-\tau/(qU))$ を得る。
+また $U=u$ を仮定した場合の一を境とする重みの比較もある
+（定理\ref{th:line-upower-same}、\ref{th:line-upower-same-below}）。
+$D=1,\ u=U=2$ には例外面の極による別証もある（定理\ref{th:line-upower-switch}）。
+一般の $U$ で $t\le0$ のとき、最初の最高項は最後の分母の
+最高次項ただ一つであり、実際の直線次数を与えるまでに必ず他の項に交代する。
+また $\lfloor r/u\rfloor\ge u+1$ である
+（定理\ref{th:line-upower-corner}、\ref{th:line-upower-cyclic}）。
 第一型と第二型の補正の支持には別の制限がある（定理\ref{th:line-upower-transverse-face}）。
 
 一次補正の完了を仮定しなくても、行の導分による微分から
@@ -356,10 +365,14 @@ $G_H$ の零の位数には係数体の各拡大から下界が付く。
 $b$ を独立に扱った次数環でも、持ち上げた最高導分の核が決まる。
 特に最初の補正は $\C[c/d,d]$ に属する
 （命題\ref{prop:line-upower-digits}、定理\ref{th:line-upower-residual}）。
-他方、四初項の超越次数が一で第二型の $i=0$ なら、
-巡回被覆上で関係式の重みを変えることで
-$(D-1)/q>\min\{1/4,1/(j+1),l/q-1\}$ を得る
-（定理\ref{th:line-upower-return}、\ref{th:line-upower-small-positive}、\ref{th:line-upower-small}）。
+他方、四初項の超越次数が一なら、第一型と第二型の両方で
+$D>1+\gcd(l,q)$ となる。実際、巡回被覆上で関係式の重みを戻し、
+第一型では $(D-1)/q>l/q-1+l/(q(j+1))$、
+第二型の $i=0$ では $(D-1)/q>1/(j+1)$ を得る
+（定理\ref{th:line-upower-return}、\ref{th:line-upower-small-positive}、
+\ref{th:line-upower-small}、\ref{th:line-upower-return-first}、
+命題\ref{prop:line-upower-return-zero}、定理\ref{th:line-upower-return-second}、
+系\ref{cor:line-upower-return-half}）。
 初項が従属して局所化で補正が終わる場合と、初項の独立性によらず補正が終わらない場合が残り、
 他の型を含む固定点全体の排除は未解決である。
 
