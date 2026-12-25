@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.125（研究草稿）}
+\date{2026年12月26日\quad v0.126（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -840,7 +840,10 @@ $\beta$ が定数なら $n_s\in\{2,3,4\}$、一次なら $|n_s|=k$ となる
 ここで零を取らないと仮定するだけでも、$\deg_a f=|n_l|L_p>|n_s|L_p$ は
 除かれる（系\ref{cor:line-power-finite}）。
 さらに $\deg_a f=\max(|n_s|,|n_l|)L_p$ なら、軸の $Z=\infty$ 上に
-有限非零値が現れ、零もあれば $h\ge3$ となる（定理\ref{th:line-power-axiszero}）。
+有限非零値が現れる。両端とこの有限値で根の接触を比較すると、
+両指数が非零でこの等号が成り立つには $h\ge4$ が必要である
+（定理\ref{th:line-power-axiszero}、\ref{th:line-power-finitevalue}、
+\ref{th:line-power-finitevalue-three}）。
 短い側の指数が非零なら、両枝の展開を比較して、短い中心の個数を $M$ とすると
 $\beta^M$ は $p$ を法として非零定数となる。重根も含む
 （補題\ref{lem:line-power-beta-congruence}、系\ref{cor:line-power-beta-constant}）。
@@ -866,7 +869,22 @@ $\C[b,a^u-\kappa b^u d]$ である
 $B_p$ では $D=\pm1$ に限る（系\ref{cor:line-upower-kernel-u}）。
 さらに $t\le0$ なら $U$ の大小によらず最初の最高項は最後の分母の
 最高次項ただ一つであり、実際の直線次数を与えるまでに必ず他の項に交代する
-（定理\ref{th:line-upower-corner}）。
+（定理\ref{th:line-upower-corner}）。このとき $\lfloor r/u\rfloor\ge u+1$ で、
+$U=u$ なら $1\le\lambda<\gamma$ で交点は高々一つである
+（定理\ref{th:line-upower-cyclic}、\ref{th:line-upower-same}）。
+さらに $D=1,\ U=u$ なら $n$ を与える項の指数は
+$i=up+j,\ p\ge1,\ 1\le j<u,\ 0\le e\le j$ を満たす
+（定理\ref{th:line-upower-same-below}）。
+第一型と第二型の補正の支持には別の制限がある（定理\ref{th:line-upower-transverse-face}）。
+
+一次補正の完了を仮定しなくても、行の導分による微分から
+$D\le1$ では第三型だけが残り、$v=u+1,\ x<1$ となる。
+平面の平均次数が初めて一を下回る段で $T_0=P_k/d^{U_k}$ と置くと、
+これは $\C[c/d,d]$ の座標である。全ての非定数 $H\in\C[f,Y]$ の
+$\xi$ に関する最高項は $b^N G_H(T_0)$ の形を持ち、
+行の次数で取った直線方向の最高導分の核は $b\ne0$ 上で
+$\C[b^{\pm1},T_0]$ である（命題\ref{prop:line-upower-transverse}、
+定理\ref{th:line-upower-unit}、系\ref{cor:line-upower-coordinate}）。
 初項が従属して局所化で補正が終わる場合と、初項の独立性によらず補正が終わらない場合が残り、
 他の型を含む固定点全体の排除は未解決である。
 
@@ -1418,6 +1436,11 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/line-upower-offset}
 \input{sections/line-upower-wall}
 \input{sections/line-upower-kernel}
+\input{sections/line-upower-cyclic}
+\input{sections/line-upower-unit}
+\input{sections/line-upower-same}
+\input{sections/line-upower-below}
+\input{sections/line-power-finitevalue}
 \input{sections/involution}
 \input{sections/gaaction}
 \input{sections/summary}

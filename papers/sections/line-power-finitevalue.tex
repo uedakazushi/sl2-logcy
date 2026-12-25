@@ -1,0 +1,316 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{有限非零値と長い側の外根との同時比較}
+\label{subsec:line-power-finitevalue}
+
+\begin{theorem}\label{th:line-power-finitevalue}
+定理\ref{th:line-power-axiszero}の仮定で、軸の $Z=\infty$ 上で
+$\chi$ が零を持たなければ、そこに $\chi$ の極が少なくとも二点ある。
+特に $N=\max(s,l)L$ なら常に $h\ge3$ である。
+\end{theorem}
+
+\begin{proof}
+系\ref{cor:line-power-finite}により
+\[
+ N=sL,\qquad l=s-1\ge1,\qquad s\mid k,\qquad
+ S=\deg_a Y=s(LD_1-1).
+\]
+$Z=-1$ での $\chi$ の極位数は $l$ なので、$Z=\infty$ 上でも
+合計 $E=S-l\ge2$ 位の極がある。これが一点であると仮定し、
+そこでの $Z$ の極位数を $d$ とする。他に $\chi$ が有限非零値 $\alpha$ を
+取る点があるので $1\le d\le h-1$ である。
+
+\smallskip\noindent\textbf{長い側の二つの軌道。}
+$\chi=z^{-l}$ とし、$l$ 個の長い中心を $Q_j$ と書く。
+一中心から他の各中心への差の $z$ 位数の和を $\sigma$ とする。
+定理\ref{th:line-long-face}で $d=1$（同定理の記号）なので、
+定理\ref{th:line-axis-norm}の証明の通り二中心の差の位数は $2h-1$ 以下である。
+$f=0$ では各中心に差の位数 $2h+1$ 以上の根が $L$ 本ずつあり、
+外側に $u=\infty$ の一点から来る $L$ 本の根 $a_i$ がある。
+$Y=0$ では各中心に差の位数 $2h$ の根が一本あり、
+外側に上の一点から来る $E$ 本の根 $q_b$ がある。
+外側の根はいずれも中心からの差の位数が $2h-h/L$ 未満である。
+実際、定理\ref{th:line-long-end}の端の拡大率で有界なら
+$f$ は有界で $Y$ は零に向かうが、$a_i$ では $Y=p(u)$ に、
+$q_b$ では $f=Z(Z+1)$ に極がある。
+
+$a_i$ と各中心の差の $z$ 位数の最大と平均を $\lambda,\rho$、
+$q_b$ に対する同じ量を $\lambda',\rho'$ と書く。
+また $a_i$ と $q_b$ の差の位数の全組にわたる平均を $c$ とする。
+各集合は $\chi=\infty$ の周りの一周で一つの巡回軌道をなすので、
+平均は片方の根を固定しても同じである。
+最近の中心を $Q_1$ とすれば
+\[
+ l\rho=\lambda+\sum_{j\ne1}\min\{\lambda,\ord_z(Q_1-Q_j)\}
+\]
+であり、$\rho$ は $\lambda$ の狭義増加函数である。
+$\lambda<\lambda'$ なら $q_b$ をその最近の中心に置き換えても
+$a_i$ との差の位数は変わらず、従って $c=\rho$ である。
+逆に $\lambda>\lambda'$ なら $c=\rho'$、
+等しい場合は同じ置き換えから $c\ge\rho=\rho'$ となる。
+
+$f,Y$ の $a$ に関する最高係数の $\chi=\infty$ での符号付き極位数を
+$b_\infty,C_\infty$ とする。補題\ref{lem:line-long-chart}と
+命題\ref{prop:line-long-scale}で一般の $y,W$ における一次因子の積を取ると
+\[
+ lb_\infty=L(2h+\sigma)+L\rho-h,\qquad
+ lC_\infty=2h+\sigma-1+E\rho' .
+\]
+そこで $D=lb_\infty-N\rho=L(2h+\sigma-l\rho)-h$ とする。
+$D\ge L(2h-\lambda)-h>0$ である。
+$q_b$ での $f$ の極位数は $2ld/E$、$a_i$ での $Y$ の極位数は $l$ なので
+\begin{equation}\label{eq:line-power-finitevalue-contact}
+ \frac{2ld}E=D-lL(\rho'-\rho)-L(c-\rho),\qquad
+ l=\frac{D-k}L+E(\rho'-c).
+\end{equation}
+$\rho'<\rho$ なら $D=lL+k<2ld/E$ となり $d<L,\ E\ge2$ に反する。
+$\rho'=\rho$ なら $D\ge lL+k$ かつ
+$(E-1)D=2ld-lL-k$ なので再び $E(lL+k)\le 2ld$ となり矛盾する。
+従って $\rho'>\rho$ であり、$c=\rho$ を代入して
+\[
+ 0<D=\frac{l(lL+k+2d)}S
+ \le\frac{(s-1)(sL+h-2)}{s(L-1)}<s\le k .
+\]
+真の不等式では $h\le L-s$ を使った。
+
+従って $\lambda'>\lambda>2h-1$ であり、双方に一意な最近の中心がある。
+巡回置換と可換な対応だから $l\mid L,\ l\mid E$ である。
+一方 $l\mid S=s(LD_1-1)$、$\gcd(l,s)=1$ より $l=1,\ s=2$ となる。
+$L\lambda$ は整数なので $D=L(2h-\lambda)-h$ も整数であり、$D=1$ を得る。
+$2(LD_1-1)=2L-h+2d$ より $D_1=1,\ 2d=h-2$ である。
+特に $h\ge4$ は偶数であり、$E=2L-3$ となる。
+式\eqref{eq:line-power-finitevalue-contact}より
+\[
+    L(2h-\lambda')=h+2d/E .
+\]
+$E\lambda'$ は整数なので $L\mid hE+2d$、従って $L\mid 2h+2$ である。
+$k\ge2$ より
+\begin{equation}\label{eq:line-power-finitevalue-left}
+    L=2h+2,\qquad k=h+2,\qquad \lambda=2h-1/2 .
+\end{equation}
+
+\smallskip\noindent\textbf{二つの無限遠を結ぶ積。}
+水平部の $u=\infty$ 上で $\chi\to\alpha$ となる枝における
+$\chi-\alpha$ の零位数を $m$ とし、$\chi$ のこの解を $\chi_\alpha(u)$ と書く。
+もう一方の枝では $z=1/\chi$ であり、特性方程式の積から
+\[
+                  zY(a_i)=zp(u)=\chi_\alpha(u)/C_0 .
+\]
+ここで $s-l=1$ を使った。$Q=Q_1$ とし、$a=Q+z^\lambda v$ と置く。
+$Y$ の全根で中心からの差の位数は $\lambda$ より大きいので、
+$zY(Q+z^\lambda v)$ の零次は非零定数倍の $v^S$ である。
+実際、$v_i=(a_i-Q)/z^\lambda$ は単元で、そこで $zY$ は単元になる。
+$L$ 本の $a_i$ で $v_i$ の定数項は二値を各 $L/2$ 回取る。
+これは $z$ の一周で $a_i$ が巡回し、半整数 $\lambda$ により
+先頭係数の符号が変わるからである。
+定数項が同じ二根では $zY$ の差が $1/u$ 位数で $m$ 以上であるから、
+$v_i-v_{i'}$ も同じく $m$ 位以上である。
+実際、$v^S$ の微分はこの定数項で消えない。位数は共通の局所径数
+$z^{1/L}$ で比較している。
+
+定理\ref{th:line-power-constant}の微分の計算により
+$P=kL+\deg(w^2)/2-1$ とすれば、$f_a$ の $1/u$ に関する符号付き極位数は
+$\chi=\infty$ で $P$、$\chi=\alpha$ で $P-m$ である。
+$\chi=\infty$ で $a_i$ と残り $N-1$ 本との差の $z$ 位数は
+$\lambda$ 以上であり、同じ先頭を持つ $L/2-1$ 本には上の改善があるから
+\[
+ kL-1\le P\le L(D+\lambda)-(L/2-1)m
+       =L(2h+1/2)-hm .
+\]
+従って $hm\le L(h-3/2)+1=h(L-3)-2$、特に $m\le L-4$ となる。
+
+\smallskip\noindent\textbf{有限非零値での発散根。}
+$\chi=\alpha$ での $f,Y$ の最高係数の零位数を $B,C$ とする。
+水平部の $Y$ の極位数の和は $L$、軸の $f$ の極位数の和は
+$2(h-d)=k$ なので、終結式より
+\[
+      SB-NC=L-k=h,\qquad L(B-C)=B+h/2.
+\]
+$f$ の発散根は $m$ 本で、$\chi-\alpha$ に関する極位数は各 $B/m$ である。
+実際、$f(\alpha,a)$ は恒等的には零でなく、全て同一点から来るので、
+一次因子の積で極位数を足せば $B$ となる。
+$Y$ についても同様に、軸の一点での $a$ の極位数を $C_j$、
+$\chi-\alpha$ の零位数を $e_j$、$Z$ の極位数を $d_j$ とすれば
+$\sum C_j=C$、$\sum 2d_j=k$ である。
+
+$C_j/e_j\ne B/m$ なら、そこでの $f$ の極位数は
+$C_j/e_j<B/m$ のとき $(N-m)C_j$、
+$C_j/e_j>B/m$ のとき $NC_j-Be_j>(N-m)C_j$ である。
+いずれも $N-m>L>k$ に反する。
+従って $e=\sum e_j=mC/B$ である。
+$t=B-C>0$ と置くと $B=Lt-h/2$、従って
+\[
+           0<m-e=mt/B<2
+\]
+となる。ゆえに $e=m-1,\ B=mt,\ (L-m)t=h/2$ である。
+
+最後に発散する $m$ 本の $f$ の根を $A_i$、$e$ 本の $Y$ の根を $R_b$ とし、
+$\nu=\ord_{\chi-\alpha}$ と置く。
+$\eta=\min_b\max_i\nu(R_b-A_i)$ を取る。
+$\nu(A_i-A_{i'})\ge\eta$ で分けた同値類に、各 $R_b$ はちょうど一つの類を
+対応させる。巡回置換は $A_i$ の上で推移的であり、この対応は置換と可換なので、
+類の数は $m,e$ の両方を割る。従って類は一つである。
+最小値を与える $R_b$ から全 $A_i$ への差の位数はちょうど $\eta$ である。
+対応する点を $j$ とすれば、$f(R_b)$ の積から
+\[
+          m(t+\eta)=(N-m)t-2d_j/e_j .
+\]
+全 $A_i$ 相互の差の位数は $\eta$ 以上なので、今度は $f_a(A_i)$ の積より
+\begin{align*}
+ P &\le (N-1)B-m(B-1)-m(m-1)(t+\eta)\\
+   &=(N-2m)t+m+(m-1)2d_j/e_j\\
+   &\le h+m+(m-1)k < kL-1 .
+\end{align*}
+最後は $m\le L-4,\ L=2h+2,\ k=h+2$ より $h+L-4-5k<-1$ を使った。これは $P\ge kL-1$ に反する。
+$\chi$ が零を持つ場合は定理\ref{th:line-power-axiszero}を適用すればよい。
+\end{proof}
+
+\begin{theorem}\label{th:line-power-finitevalue-three}
+定理\ref{th:line-power-two}の二乗型で $n_s n_l\ne0,\ 2\le h\le3$ なら
+\[
+                         N>\max(s,l)L .
+\]
+\end{theorem}
+\begin{proof}
+前定理により $h=3,\ N=\max(s,l)L$ の場合を排除すればよい。
+軸の $Z=\infty$ 上で $\chi$ が零を持たなければ
+$s\mid k,\ N=sL,\ S=s(LD_1-1)$ であり、極が二点以上ある。
+従って有限非零値 $\alpha$ での $Z$ の極位数の和は一となる。
+$\alpha$ での終結式より $s\mid L-2$ となり、
+$s\mid k=L-3,\ s\ge2$ に反する。
+
+そこで $Z=\infty$ 上に $\chi$ の零があるとする。
+定理\ref{th:line-power-axiszero}より、零と極と有限非零値の各一点で
+$Z$ が単純極を持つ。最初の二点での $\chi$ の零位数と極位数を
+それぞれ $E_0,E$ とすれば
+\[
+      A=LD_1-1,\qquad S=\deg_a Y=sA+E_0=l+E .
+\]
+水平部の微分の極位数を前証明と同じく $P$ とする。
+$w^2$ は定数ではない。定数なら定理\ref{th:line-power-constant}の証明の通り
+二切断で $\chi$ は $p^s,p^{-l}$ の定数倍となり、$N=(s+l)L$ となる。
+従って $w^2\equiv g_0^2\bmod p$ より
+\begin{equation}\label{eq:line-finitevalue-pole}
+               P\ge kL+L/2-1 .
+\end{equation}
+
+\smallskip\noindent\textbf{両端の接触の記号。}
+$\chi=\infty$ では前証明と同じ記号を使う。
+$\chi=0$ でも $\chi=z^s$ として短い $M=s/r$ 中心に対し
+$\sigma,\lambda,\rho,\lambda',\rho',c$ を同じ規則で定める。
+以下、これらの記号は各端で独立に用いる。
+両端とも $Y$ の外側の根は一軌道で、その本数はそれぞれ $E,E_0$ である。
+$f$ の外側の根は片方の端にだけ $L$ 本あり、
+これがない端では $\lambda,\rho,c$ を使わない。
+短い側の外根と中心との差の位数は $1-k/(rL)$ 未満である。
+実際、式\eqref{eq:line-axis-leading}の拡大率で有界なら
+$f$ は有界で $Y$ は零に向かう。
+
+$f$ の外根がある端で次の整数を置く。
+\[
+ D=\begin{cases}
+ L(6+\sigma-l\rho)-3 & (\chi=\infty),\\
+ rL(1+\sigma-M\rho)-k & (\chi=0).
+ \end{cases}
+\]
+ここで $L\rho$ は一中心から外根全体への位数の和なので整数である。
+実際、$z$ の一周が根の集合を保つので差の積は $z$ の Laurent 級数となる。
+同じ理由で $E\rho'$ または $E_0\rho'$ も整数である。
+$D$ は順に $L(6-\lambda)-3$ または $rL(1-\lambda)-k$ 以上なので正である。
+微分には次の上界がある。
+\begin{equation}\label{eq:line-finitevalue-contact-bound}
+ P\le\begin{cases}
+      L(D+\lambda)/l &(\chi=\infty),\\
+      L(D+\lambda)/s &(\chi=0).
+      \end{cases}
+\end{equation}
+実際、定理\ref{th:line-power-constant}の最近の中心で平均する議論により、
+外根一本から他の外根への差の位数の和は $L\rho-\lambda$ 以上である。
+$f$ の最高係数の $z$ 位数は
+一中心での一般の $y$ の積から順に
+$3-L(6+\sigma)-L\rho$ または $k-rL(1+\sigma)-L\rho$ である。
+これらを $f_a$ の積に代入すればよい。
+
+\smallskip\noindent\textbf{$N=sL,\ l=s-1$ の場合。}
+長い側の式\eqref{eq:line-power-finitevalue-contact}で $d=1$ とする。
+$E\ge s(L-1)+1-l>2l$ なので、前証明と同じく $\rho'>\rho$ であり
+\[
+                  D=l(sL-1)/S<lL/(L-1).
+\]
+$Y$ の外根に対して
+$L(6+\sigma-l\rho')-3=2l/E<k$ となるから
+$\lambda'>5$ で、最近の中心は一つである。
+従って $l\mid E$ かつ $E\lambda'/l$ は整数であり、
+$L(6-\lambda')=3+2l/E$ より
+\[
+                 3S/l\equiv1\pmod L .
+\]
+特に $D(S/l)=sL-1$ より $D\equiv-3\pmod L$、従って $D\ge k$ かつ $l\ge k$ である。
+一方、短い側には $f$ の外根がなく、$Y$ の外根での $f$ の極位数から
+\[
+        2s/E_0=rL(1+\sigma-M\rho')-k
+\]
+を得る。従って $L\mid 2s+kE_0$、すなわち $3S\equiv-s\pmod L$ である。
+長い側と合わせて $L\mid 2l+1$、特に $L\ne4$ となる。
+
+式\eqref{eq:line-finitevalue-pole}, \eqref{eq:line-finitevalue-contact-bound} と
+$\lambda<6-3/L$ から
+\[
+         l\left(k+\frac12-\frac1L-\frac L{L-1}\right)<6-3/L .
+\]
+$k\ge3$ なら括弧内は二より大きく、$l\ge k$ に反する。
+$k=2,\ L=5$ なら $2\le l\le5$、$5\mid 2l+1$ より $l=2$ である。
+従って $D=2,\ S=14,\ s=3,\ E_0=2$ となる。
+$r\mid s,\ r\mid k$ より $r=1$ なので短い側で
+$3=2s/E_0\ge L(1-\lambda')-k$、すなわち $\lambda'\ge0$ となる。
+短い中心間の差の位数は負だから最近の中心が一意であり、
+$s\mid E_0$ となって矛盾する。
+
+\smallskip\noindent\textbf{$N=lL,\ l=s+1$ の場合。}
+今度は長い側には $f$ の外根がなく、
+\[
+        2l/E=L(6+\sigma-l\rho')-3,\qquad 3S\equiv l\pmod L .
+\]
+特に $2l/E<k$ なら $\lambda'>5$ なので $l\mid S$ である。
+短い側では一般の $a=Q_1+z^{1-k/(rL)}v$ での $Y$ の位数 $k/L$ から、
+$Y$ の最高係数の $z$ 位数は $kD_1-rA(1+\sigma)-E_0\rho'$ である。
+これは式\eqref{eq:line-bound-short}の積に外根を加えたものである。
+$Y$ の外根での $f$ と $f$ の外根での $Y$ の極位数を比較すれば
+\[
+    2s/E_0=D-sL(\rho'-\rho)-L(c-\rho),\qquad
+    s=(AD-k)/L+E_0(\rho'-c).
+\]
+また $\lambda<1-k/(rL)\le1-1/L$ と微分の上下界から
+\begin{equation}\label{eq:line-finitevalue-lower}
+             D>s(k+1/2-1/L)-1+1/L .
+\end{equation}
+
+$\rho'\ne\rho$ なら $c=\min(\rho,\rho')$ なので
+\[
+ D=\begin{cases}
+    s(lL-1)/S & (\rho'>\rho),\\
+    (sL+k)/A & (\rho'<\rho).
+   \end{cases}
+\]
+$k\ge2$ のとき両式とも $D<2s$ である。
+実際、第一式では $S\ge s(L-1)+1$、第二式では $A\ge L-1$ を使う。
+式\eqref{eq:line-finitevalue-lower}から $k=2,\ s\le2$ に限られる。
+$s=1$ なら $D>3/2$ なので整数性に反し、
+$s=2$ なら $D>19/5$ なのでやはり矛盾する。
+$k=1,\ L=4$ のとき長い側の合同式から $E_0\equiv3\pmod4$ である。
+$\rho'>\rho$ なら $2s/E_0=rL(1+\sigma-M\rho')-k$ より
+$4\mid 2s+E_0$ となり不可能である。
+$\rho'<\rho$ なら $D<2s/E_0\le2s/3$ となるが、
+$s\ge2$ では式\eqref{eq:line-finitevalue-lower}に、
+$s=1$ では正整数性に反する。
+
+最後に $\rho'=\rho$ なら
+\[
+             (A-E_0)D=(L-2)s+k=(L-2)l-1 .
+\]
+特に $A>E_0$ である。
+$k\ge2$ なら $E\ge s(L-2)>2l/k$ であり、
+$k=1$ でも $E_0\equiv3\pmod4$ と $A>E_0$ より
+$A\ge7$ なので $E>2l$ となる。
+従って $l\mid S$、すなわち $l\mid A-E_0$ である。
+しかし上式の右辺は $l\ge2$ で割れない。これで全ての場合が排除された。
+\end{proof}

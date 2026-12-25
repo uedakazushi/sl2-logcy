@@ -1,0 +1,249 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{行の導分に横断的な二型の排除と最初の指数の下界}
+\label{subsec:line-upower-cyclic}
+
+\begin{proposition}\label{prop:line-upower-transverse}
+定理\ref{th:line-fixed-initial}、\ref{th:line-fixed-all}、
+\ref{th:line-fixed-kernel}の座標に対して、平面の列の終端の $D$ は
+\[
+  \text{第一型では}\quad D>1+l-q,\qquad
+  \text{第二型では}\quad D>1+iq
+\]
+を満たす。特に $D\le1$ なら必ず第三型である。
+この主張には定理\ref{th:line-field-laurent}の第一条件を要しない。
+\end{proposition}
+
+\begin{proof}
+第一型または第二型とし、この型の関係式を $R_0$ とする。
+行の導分 $\partial_\xi$ は $a,b$ をそれぞれ $c,d$ に送り、$c,d$ を殺す。
+その形式的な重みの増分は $q-n$ であり、最高導分は
+$R_0$ を第一型では $c$ に、第二型では $d^{i+1}$ に送る。
+いずれも四初項の点で消えない。
+
+非定数 $H\in\C[f,Y]$ の最高部を $P_H$、その重みを $M$、
+$K=\ord_{(R_0)}P_H$ と置く。系\ref{cor:line-fixed-common}の証明より
+$P_H/R_0^K$ は四初項の点で非零である。
+従って補題\ref{lem:line-common-cost}の後半の議論は
+超越次数が一でも二でも使える。補題\ref{lem:line-field-symbol}により
+\[
+ M+K(q-n)=\nu(\partial_\xi^K H)\le K(q+D-1),\qquad
+ M\ge K\,\mathrm{wt}(R_0)\ge Kn .
+\]
+従って $n+D-1\ge\mathrm{wt}(R_0)$ である。
+等号なら全ての $H$ について $M=K\,\mathrm{wt}(R_0)$ である。
+ところが $(fY)^N\partial_Z$（$N$ は十分大）の形式的な最高導分の核は
+正の重みを持つ二生成元の多項式環であり、$R_0$ はその一方である。
+従って $P_H$ は $R_0^K$ の定数倍に限られる。
+各重みの次数商の次元が高々一となり、
+定理\ref{th:line-upower-face}末尾と同じ単項式の個数の比較に反する。
+$\mathrm{wt}(R_0)$ は順に $m=n+l-q$、$n+iq$ なので主張が従う。
+\end{proof}
+
+\begin{theorem}\label{th:line-upower-cyclic}
+定理\ref{th:line-upower-corner}の仮定と記号の下で
+\[
+      \frac nq>u-\frac1u,\qquad
+      p_1=\lfloor r/u\rfloor\ge u+1 .
+\]
+\end{theorem}
+
+\begin{proof}
+$t\le0$ なので命題\ref{prop:line-upower-transverse}から
+$ul<T=n+l$ である。定理\ref{th:line-upower-kernel}の
+$\gamma=1+1/u$ より第一の不等式を得る。
+定理\ref{th:line-upower-face}の剪断では $c,d$ は変わらず、
+平面の標準表示の一部を引くので $b$ の次数は増えない。
+もし下がれば $ad=1+bc$ により $a$ の次数も下がり最小性に反する。
+従って剪断後も $n=\max_{\mathcal S}(V_i-eq)$ である。
+
+$\epsilon=1-x$ と置く。系\ref{cor:line-upower-wall-first}の証明と
+式\eqref{eq:line-upower-kernel}より
+\begin{equation}\label{eq:line-upower-cyclic-upper}
+     0<\epsilon<\frac1{u(u-1)},\qquad
+     W=r\gamma-J<p_1+(up_1+1)\epsilon .
+\end{equation}
+$n=V_i-eq$ となる点を取る。$i<u$ なら $V_i=il\le(u-1)l<n$ なので
+$p=\lfloor i/u\rfloor\ge1$ である。
+定理\ref{th:line-upower-corner}よりこの点は $(r,J)$ と異なるので
+$i\gamma-e\le W-1/u$ である。同定理の証明の
+$\delta/q=1/u-u\epsilon$ と $D/q> -\epsilon$ より
+\[
+ \frac nq\le i\gamma-e-pu(\gamma-x)+\frac{\delta-D}q
+       < W-1-(2u-1)\epsilon .
+\]
+従って
+\[
+      W>u+1-1/u+(2u-1)\epsilon .
+\]
+$p_1\le u-1$ なら式\eqref{eq:line-upower-cyclic-upper}より
+$W<u+1/(u(u-1))\le u+1-1/u$ となって矛盾する。
+
+$p_1=u$ なら両側を比較して
+\[
+    \epsilon>\frac{u-1}{u((u-1)^2+1)} .
+\]
+$u\ge3$ では $(2u-1)(u-1)\ge2((u-1)^2+1)$ だから
+$W>u+1+1/u$ となる。一方
+\[
+    W<u+\frac{u^2+1}{u(u-1)}\le u+1+2/u .
+\]
+これは $W\in\frac1u\Z$ に反する。
+
+\smallskip\noindent\textbf{$u=p_1=2$ の場合。}
+式\eqref{eq:line-upower-cyclic-upper}と $W$ の下界より
+$1/4<\epsilon<1/2$、$W\in\{7/2,4\}$ である。
+$U_k=2$ となる最後の段を $k$ とする。
+$\tau_k=l$ なので $V_2=w_k=l+D_k$ であり、
+上で用いた平面の標準単項式の評価から
+\[
+   \frac{V_2}q\le 2x+\frac{\delta-D}q<\frac52-3\epsilon .
+\]
+$n$ を与える点では $p=1$ だから $i=2,3$ のいずれかである。
+
+$W=7/2$ なら $r=5,\ J=4,\ \epsilon>3/10$ であり、
+$i\gamma-e\le3$ なので $i=3$ なら $e\ge2$ となる。
+$V_3=V_2+l$ と $n>l$ より $i=2,\ e=0$ が必要である。
+従って $0<D_k/q<1/10$ である。
+$k<s$ なら $D_k$ は $q/(2a_k)$ の倍数なので $a_k>5$ である。
+$k=s$ でも $k<s$ でも $C_5=cP_k^2$ となり、
+$V_5-4q>q/2$ は定理\ref{th:line-upower-corner}に反する。
+
+$W=4$ なら $r=4,\ J=2,\ \epsilon>2/5$ である。
+$V_2/q<13/10$ より $n$ を与える点は $(3,1)$ に限られる。
+ここで定理\ref{th:line-upower-wall}を $\lambda=9/8,\ \rho'=1$ で使う。
+$x_k=V_2/(2q)<\lambda<\gamma$ であり、$1\le h<k$ では
+$D_h$ が $q/2$ の倍数だから $x_h$ は $1/4$ の倍数である。
+従って $U'=2,\ a'=1,\ \psi(z)=z$ である。
+この重みで $(3,1)$ の項は $2\lambda+1/2$、
+$(4,2)$ の項は $4\lambda-2$、$i\le2$ の項は高々 $2\lambda$ なので、
+補正の最高重みは $W_\lambda=2\lambda+1/2$ で $P^\circ(z)\sim z$ となる。
+$C=P^\circ$ と取ると $L=2\lambda,\ r_0=W_\lambda+t$ で
+\[
+  K=2x+1/2+t,\qquad
+  K-b_0=2x-1/2+x/\lambda>0,\qquad
+  K-T=1/2+t-x/(2\lambda)<0 .
+\]
+最後は $x>1/2$ と $t<D/q\le\delta/q=1/2-2\epsilon<-3/10$ による。
+これは式\eqref{eq:line-upower-wall-gap}に反する。
+\end{proof}
+
+\subsection{第一型と第二型での補正の支持}
+\label{subsec:line-upower-transverse-face}
+
+\begin{theorem}\label{th:line-upower-transverse-face}
+命題\ref{prop:line-upower}の仮定の下で第一型または第二型とする。
+$\gamma=l/q=v/u$ とし、$(j_0,e_0)$ を
+第一型では $(u-1,v-j-1)$、第二型では $(j,i)$ と定める。
+このとき
+\[
+  1\le j_0<u,\quad e_0\ge0,\qquad
+  \frac nq=j_0\gamma-e_0\le(u-1)\gamma .
+\]
+剪断後の支持 $\mathcal S$ では $i\ge u$ なら必ず $e>t$ であり、
+\[
+                   \max_{\mathcal S} i\le\max(r,u-1).
+\]
+
+さらに $x>1$ とする。$W=\max_{\mathcal S}(i\gamma-e)$ を与える点のうち
+$i$ が最大のものを $(I,E)$ とする。次の二通りに限られる。
+\begin{enumerate}
+\item $I<u$ で、唯一の最大点は $(j_0,e_0)$、
+$W=n/q$ かつ $e_0<t$ である。
+\item $u\le I\le r$ で、$V_i-eq=n$ を満たす全ての点は $i<I$ である。
+さらに次のいずれかを要する。
+\[
+       E>Ix,\qquad\text{または}\qquad
+       v=u+1,\quad E=I,\quad I^2(x-1)\le t<\frac1{u-1}.
+\]
+\end{enumerate}
+後者には第一型で $r\ge un/q$、第二型で $r>uj$ が必要である。
+特に $r<u$ なら第一の場合に限る。
+\end{theorem}
+
+\begin{proof}
+第一型では $b_*\sim d_*^{j+1}/c_*\sim c_*^{u-1}d_*^{j+1-v}$ である。
+$j+1>v$ なら $b$ から $d$ で割れる平面多項式を引く行の剪断で
+最大直線次数を下げられる。第二型でも $j\ge u$ なら
+$b_*\sim c_*^{j-u}d_*^{v-i}$ で $v>i$ なので同様である。
+従って $(j_0,e_0)$ と $n$ の主張を得る。
+平面の列の評価
+$ux\ge (u-1)\gamma+D/q$ から、$i\ge u$ なら
+\[
+            e\ge V_i/q-n/q\ge ux-(u-1)\gamma\ge D/q>t .
+\]
+ここで式\eqref{eq:line-upower-face-envelope}の証明は $-qt<q$ のみを要し、
+$t>0$ にも適用できる。$i$ が最大でその中で $e$ が最大の点に
+定理\ref{th:line-upower-face}を使えば $i$ の上界も従う。
+
+$x>1$ とすると定理\ref{th:line-field-chain}から $t>0$ である。
+$I<u$ なら法一での剰余から最大点は一つである。
+$V_I=Il$ より $W=n/q$、従って同じ剰余の比較で $(I,E)=(j_0,e_0)$ となる。
+
+\smallskip\noindent\textbf{分母が大きいときの制約。}
+$E\ge t$ とする。$\chi=Ix-E$ と置く。
+$0<\lambda<1/\gamma$ を $1/\gamma$ に十分近い有理数に取って
+$I-\lambda E$ を一意の最大値にする。
+定理\ref{th:line-upower-face-negative}の証明で $c,y,b$ の重みに
+$1,-\lambda,I-\lambda E$ を用いた比較を行う。
+$C_i$ の最高部が $c^i$ であることと正則函数の非定数標準単項式の重みの
+正値性は $t$ によらない。すなわち $b=c^I y^E v'$ と置き、各最高部の
+$c^a y^z F(v')$ という非零の項群について、
+$h,N$ を $F$ の最低次数と最高次数、$m$ を $p_{IE}$ での零点の位数とすれば
+\[
+ a\ge IN,\quad z\le\min\{(E+1)h,a-(I-E)h\},\quad
+ ax-z\le(\chi+t)m,\quad m\le N-h,\quad N>0 .
+\]
+$\chi\ge0$ とする。$z$ の二つの上界と $x>1$ を使うと
+\[
+       (E-t)(N-h)\le(1-\chi)h,\qquad
+       \chi h\le(I-E+t)(N-h) .
+\]
+第二式では $ax-z\ge (x-1)IN+(I-E)h$ とした。
+
+$I=1$ なら $W\ge\gamma$ より $E=0<t$ なので $I\ge2$ である。
+$I<u$ なら $E\ge t$ と $W=n/q$ および
+$u(\gamma-x)\le\gamma-D/q$ より $\chi>t$ である。
+$h=0$ のときは $E=t,\ a=IN,\ z=0,\ m=N$ となる。
+全ての項群がこの形なら各重みで
+$c^{IN}(v'-p_{IE})^N$ の定数倍しかなく、次数商の次元に反する。
+従って $h>0$ の項群があり、$\chi\le1$ である。
+$\chi>0$ なら $N>h$ であり、両式を合わせると
+\begin{equation}\label{eq:line-upower-transverse-face}
+        (I-1)\chi\le t-I(x-1)
+\end{equation}
+を得る。特に $\chi<t$ なので $I<u$ は不可能である。
+
+今や $I\ge u$、従って $E>t$ である。
+$\chi=0$ で $I(x-1)>t$ とすると、第二式より常に $N=h$ で、
+$a=IN,\ z=EN$ が必要になる。すると最高部は常に $b^N$ の定数倍となり、
+再び次数商の次元に反する。従って $\chi\ge0$ なら
+$I(x-1)\le t$ である。
+
+\smallskip\noindent\textbf{整数条件。}
+$v\ge u+2$ なら
+\[
+ u(x-1)\ge (u-1)(\gamma-1)-1+D/q>t
+\]
+なので、$\chi\ge0$ なら $v=u+1$ であり $u(x-1)>t-1/u$ である。
+$\chi\le1$ と $x>1$ から $E\ge I$ である。
+$E\ge I+1$ なら $t\ge I(x-1)\ge1$、かつ
+$I/u-1\ge W\ge\gamma$ より $I\ge2u+1$ である。
+すると $I(x-1)>(2+1/u)(t-1/u)>t$ となり矛盾する。
+従って $E=I$ で $\chi=I(x-1)>0$ となる。
+式\eqref{eq:line-upower-transverse-face}から $I^2(x-1)\le t$ であり、
+$u(x-1)>t-1/u$ と合わせて $t<1/(u-1)$ となる。
+
+最後に $I\ge u$ なら $\chi<0$ の場合も含めて $\chi<t$ である。
+$i\ge I$ なら全ての支持点で $ix-e\le\chi$ だから
+$V_i/q-e\le\chi+x-D/q<x<\gamma$ である。
+
+$E>Ix$ のときは
+\[
+       n/q\le W<I(\gamma-x)\le I(\gamma-D/q)/u
+\]
+である。命題\ref{prop:line-upower-transverse}より第一型なら
+$\gamma-D/q<1$、第二型なら $\gamma-D/q<\gamma-i$ である。
+後者では $n/q=j\gamma-i\ge j(\gamma-i)$ も使えばよい。
+$E=I$ のときは $I=uW\ge un/q$ である。
+第二型では $i<t<1/(u-1)$ より $i=0$ なので $I\ge uj\gamma>uj$ となる。
+\end{proof}

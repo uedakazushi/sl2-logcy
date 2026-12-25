@@ -1,0 +1,185 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{平均次数一での行の最高係数}
+\label{subsec:line-upower-unit}
+
+ここでは定理\ref{th:line-field-laurent}の第一条件を仮定しない。
+定理\ref{th:line-field-chain}までの平面の列を使い、
+$x_j=w_j/(qU_j),\ x=x_s,\ t=(D-1)/q$ とする。
+
+\begin{theorem}\label{th:line-upower-unit}
+$D\le1$ とする。このとき第三型で $v=u+1,\ x<1$ である。
+$x_k<1$ となる最初の $k$ を取り、$m_0=U_k,\ T_0=P_k/d^{m_0}$ と置くと
+\[
+ \frac{\tau_k}{q}=m_0-\frac1{m_0},\qquad
+ 0<1-x<\frac1{m_0(m_0-1)} .
+\]
+全ての非定数 $H\in\C[f,Y]$ について $N=\deg_\xi H$ とすれば、
+\begin{equation}\label{eq:line-upower-unit}
+ [\xi^N]H=d^N G_H(T_0),\qquad G_H\in\C[T_0],\qquad
+ \frac{-tN}{m_0(1-x_k)}\le\ord_0 G_H\le\deg G_H\le N/m_0 .
+\end{equation}
+さらに $-t<1-x_k$ である。
+一次 Laurent 補正が完了する場合、補題\ref{lem:line-upower-wall}で
+$\lambda=1$ とした最高重みは全ての $H$ について $M=WN$ である。
+\end{theorem}
+
+\begin{proof}
+\smallskip\noindent\textbf{平均次数の等号。}
+命題\ref{prop:line-upower-transverse}により第三型であり、
+定理\ref{th:line-next-tower}の次数差の下界から $v=u+1$ となる。
+定理\ref{th:line-field-chain}より $x\le1$ である。
+$x=1$ なら $D=1,\ \tau=Uq-1$ なので $g\mid q,\ g\mid\tau$ より $g=1$ である。
+定理\ref{th:line-field-plane}で $t_*=t_{\mathrm{cov}}A(X)$ の不変性から
+$X$ の指標は $\mu_I$ 上忠実である。表で三次模型の重み $2,3$、
+$B_p$ の第二行の重み $-2$ と第三行の重み $0$ はいずれも忠実ではない。
+従って $B_p$ で $X=x_{\mathrm{cov}},\ X'=z$ となる。
+
+$A_N=[\xi^N]H$ は $(c,d)^N$ に入る。$i=\deg_c A_N$ とすれば
+$c$ についての最高係数が $d^{\max(0,N-i)}$ で割れ、
+平面の標準単項式の重みは $V_i\ge iq$ であるから、$\nu(A_N)\ge Nq$ である。
+一方で $\nu(\partial_\xi^N H)\le Nq$ だから、最高導分の $N$ 乗は $H_*=H$ を殺さない。
+ところが式\eqref{eq:line-field-derivative}によれば、この導分は
+$z$ によらない係数と $\partial_z$ の積である。
+$H=Y$ は表のどちらの行でも $z$ の一次式なので $N\le1$ となり、
+定理\ref{th:unipotent-linear}に反する。
+
+\smallskip\noindent\textbf{平均次数一までの桁。}
+$j\le k$ として
+\[
+  E_j=\sum_{i<j}(a_i-1)(w_i/q-U_i)=\tau_j/q-(U_j-1)
+\]
+と置く。$x<1$ より $D/q>x-1$ なので
+\[
+ E_j+(U_j-1)(1-x)\le\sum_{i<s}(a_i-1)(w_i/q-U_i x)
+           =x-D/q<1 .
+\]
+一方、$i<j$ の標準桁の積の重みからその $c$ 次数を引いたものは
+$[0,E_j]$ に属し、法一で $1/U_j$ の全ての倍数を一度ずつ取る。
+従って $E_j=1-1/U_j$ である。特に $j=k$ で二つの数値評価を得る。
+また $i<k$ において $P_i^{a_i}$ から引く標準単項式で
+$d,P_h$ にそれぞれ $1,U_h$ を与えた次数は
+$a_i w_i/q-E_i$ 以上、従って整数で $a_i U_i$ 以上となる。
+特に $P_j\in(c,d)^{U_j}$ であり、標準表示への書き換えでこの次数は下がらない。
+
+\smallskip\noindent\textbf{中間の次数環。}
+$d$ の重みを一、$P_i$（$i<k$）を $w_i/q$、$P_k$ を $m_0$ とし、
+$b$ に有理数 $\omega>n/q$ を与える。$\xi$ の重みは $\omega-1$ である。
+$x_{k-1}=1$ の場合にも $P_{k-1}^{a_{k-1}}$ から同重みの項を引いた
+$P_k$ を変数に取れる。実際このとき $a_{k-1}=1$ であり、
+引いた単項式は重みの剰余から $d^{m_0}$ の定数倍である。
+従ってこれは補題\ref{lem:line-upower-wall}の $\lambda=1$ の変数の平行移動である。
+
+最高部において
+\[
+          d=X^{m_0},\quad b=V,\quad P_k=X^{m_0^2}T_0
+\]
+と置く。ここでの $X$ は上の被覆の座標とは別である。
+次数環は $\C[X,V,T_0]$ の部分環で、
+$X^a V^j T_0^h$ が現れるためには
+\begin{equation}\label{eq:line-upower-unit-cone}
+          a\ge0,\qquad \Delta=a+m_0j-m_0^2h\ge0
+\end{equation}
+が必要である。実際、式\eqref{eq:line-tower-ring}の証明を適用できる。
+$i<k$ の標準桁に対し $P_i$ は $X^{m_0 w_i/q}$ の定数倍に移り、
+生成元は $d,P_i,P_k$ にそれぞれ $1,U_i,m_0$ 個までの $\xi$ を掛けたものとなる。
+ただし $x_{k-1}=1$ なら $P_{k-1}$ は標準桁から外す。
+前段落で確認した書き換えの次数が $\xi$ を配る個数を保証する。
+各持ち上げの誤差の重みは主項より少なくとも
+$\omega+D_i/q$ だけ小さく、最後は $D_k/q$ を
+$m_0-\tau_k/q=1/m_0$ に替える。これらは正であり、
+同重みの平行移動でもこの評価は保たれる。
+生成元で直接式\eqref{eq:line-upower-unit-cone}が従う。
+
+この次数環の非零斉次局所冪零導分は補題\ref{lem:line-next-lift}で
+$\C[X,V,T_0]$ に延びる。実際 $d$ を逆にすれば
+$\C[X^{\pm1},V,T_0]$ となり、指数錐は非負の八分空間と
+$\Delta\ge0$ の交わりである。四つの端は $d,b,P_k,\xi^{m_0}P_k$ で実現される。
+$d=0$ の成分は $a=0$ と $\Delta=0$ で、後者では
+原始的な $\Delta$ の正の値は全て二以上である。
+実際 $i<k$ では $m_0 w_i/q\ge m_0$ であり、分母の値は零である。
+よってこの面は非正則で、補題\ref{lem:line-next-charts}と同様に作用で保たれる。
+
+\smallskip\noindent\textbf{行の導分での比較。}
+$H$ のこの重みによる最高部を $F$、重みを $M$ とする。
+$A_N\in(c,d)^N$ から $M\ge\omega N$ である。
+もし $F|_{T_0=0}\ne0$ なら、その $V$ 次数を $j$ として
+\[
+          \nu(\partial_\xi^j H)/q=M-j(\omega-1)\le j(1+t).
+\]
+実際、微分後に残った最高部のうち $V,T_0$ ともに現れない項だけが
+そのまま直線次数を与える。$V$ の重みは実際には $n/q<\omega$、
+$P_k$ の重みも $m_0x_k<m_0$ であり、以前の標準桁だけの部分は
+同一重みで相殺しないからである。
+従って $t=0,\ M=\omega N,\ j=N$ を要し、制限は $V^N$ の定数倍となる。
+全ての非定数 $H$ で制限が非零なら各次数商の次元から矛盾する。
+よってある $F$ を $T_0$ が割る。
+
+十分大きな $b_0$ に対する $(fY)^{b_0}\partial_Z$ の最高導分を持ち上げると、
+これは全ての $F$ を殺すので $T_0$ を殺す。
+最高導分の存在と局所冪零性は上の有限個の斉次生成元の持ち上げについて
+増分の最大値を取れば従う。
+もし $M>\omega N$ となる $H$ があれば、その $F$ は $X$ を因子に持つ。
+すると $X$ も固定され、全ての $F$ が $V$ を含まない。
+
+$\omega$ を十分大きく取ると、固定した一つの非定数 $H$ で
+最高部は $V$ を含むので、全ての $H$ で $M=\omega N$ となる。
+従って $A_N$ の平面重みは $N$ である。
+$(c,d)^N$ の標準表示の各項の重みは $N$ 以上であり、
+以前の桁を含めば $N$ を超える。実際 $x_i=1$ なら $a_i=1$ である。
+ゆえに最高部だけでなく $A_N$ 自身が式\eqref{eq:line-upower-unit}の形となる。
+$\nu(T_0)/q=-m_0(1-x_k)$ と $\nu(A_N)\le q(1+t)N$ から位数評価を得る。
+$-t=1-x_k$ なら全ての $G_H$ が $T_0^{N/m_0}$ の定数倍となり、
+$\xi$ 次数による各次数商が高々一次元になるから等号は取れない。
+
+\smallskip\noindent\textbf{補正の重みでの等号。}
+一次補正が完了する場合、剪断後も $A_N$ は変わらない。
+$\omega=W$ とし、$W=n/q$ でもよい。
+補題\ref{lem:line-upower-wall}を用い、$X=1$ で $T_0=0$ に制限する。
+$P^\circ$ も平行移動後の変数で書く。
+式\eqref{eq:line-upower-wall-ord}により非零の制限は
+$t=0,\ M=WN$ で $(V-P^\circ(0))^N$ の定数倍に限る。
+再びある $F$ を $T_0$ が割る。
+$M>WN$ のものがあれば先と同様に全ての $F$ が $V$ を含まないが、
+そのとき式\eqref{eq:line-upower-unit-cone}と式\eqref{eq:line-upower-wall-ord}より
+\[
+      M\le m_0(1-x)\ord_0 F(1,T_0)
+             \le m_0(1-x)\deg_{T_0} F(1,T_0)\le (1-x)M .
+\]
+ここでは $V$ を含まない $F$ を $X,T_0$ の式と見た。これは不可能である。
+\end{proof}
+
+\begin{corollary}\label{cor:line-upower-coordinate}
+定理\ref{th:line-upower-unit}の仮定の下で、$h<k$ を $a_h>1$ となる
+最後の添字とし、$s_0=c/d,\ X_0=P_h/d^{U_h}$ とする。このとき
+\[
+    \C[s_0,d]=\C[X_0,T_0],\qquad
+    \nu(X_0)=q/m_0,\qquad \nu(T_0)=q m_0(x_k-1)<0 .
+\]
+さらに、$\xi$ 次数で取った $(fY)^e\partial_Z$（$e$ は十分大きな整数）の
+最高導分は、行列成分 $b=d\xi$ を逆にした二次錐上で
+$\C[b^{\pm1},T_0]$ を核とする。
+\end{corollary}
+\begin{proof}
+$Q_i=P_i/d^{U_i},\ \delta_i=w_i/q-U_i$ と書く。
+前証明の $E_i=1-1/U_i$ の差から、$i<k,\ a_i>1$ なら
+$\delta_i=1/U_{i+1}$ である。初めに $Q_0=s_0,\ Q_1=s_0^u-\kappa d$
+は座標対である。$1\le i<k$ において、$j<i$ を $a_j>1$ となる最後の添字とし、
+$Q_j,Q_i$ が座標対であるとする。
+$D_i/q=1/U_i+\delta_i<D_j/q=(a_j+1)/U_i$ である。
+$a_i=1$ なら $a_i\delta_i=b_i/U_i,\ 0\le b_i<a_j$ であり、
+$a_i>1$ なら $a_i\delta_i=1/U_i$ なので $b_i=1$ と置ける。
+$Q_i^{a_i}$ から引く単項式は、標準桁の重みの法一での一意性と
+$\delta_j=1/U_i$ より $Q_j^{b_i}$ の定数倍である。
+実際、残りの $d$ の指数は重みの一致により零である。
+従って $a_i=1$ なら $Q_j$ を、$a_i>1$ なら $Q_i$ を残して
+$Q_{i+1}$ を加えれば再び座標対である。
+
+$\xi$ 次数の次数環は $a=c\xi,\ b=d\xi$ の二次錐であり、
+$b$ を逆にすると $s_0=a/b$ なので
+$\C[b^{\pm1},X_0,T_0]$ となる。
+式\eqref{eq:line-upower-unit}より $H$ の最高部は $b^N G_H(T_0)$ である。
+同じ $N$ に対して一次独立な二つの最高部が存在する。
+そうでなければ $\xi$ 次数による各次数商が高々一次元となるからである。
+この比は $T_0$ の非定数有理函数なので、最高導分は分数体上 $T_0$ を殺し、
+従って $b$ も殺す。非零性から所要の核が決まる。
+\end{proof}

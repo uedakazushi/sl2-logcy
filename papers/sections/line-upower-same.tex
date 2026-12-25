@@ -1,0 +1,170 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{平面の次数が増えないときの最高項の交代}
+\label{subsec:line-upower-same}
+
+$t\le0,\ U=u,\ \epsilon=1-x$ とする。
+$i=up+j,\ 0\le j<u$ に対し
+\[
+    \eta_{ie}=j\gamma-e,\qquad
+    \beta_{ie}=V_i/q-e=pu x+\eta_{ie},\qquad
+    W_{ie}(\lambda)=pu\lambda+\eta_{ie}
+\]
+と書く。$W(\lambda)$ は $\mathcal S$ 上の $W_{ie}(\lambda)$ の最大値である。
+最大を与える点に限れば $p$ が決まると $j,e$ も決まる。
+同じ $p$ で $j\gamma-e$ が等しければ $j$ が法 $u$ で等しいからである。
+
+\begin{theorem}\label{th:line-upower-same}
+$1\le\lambda<\gamma$ で $W(\lambda)$ を与える点を $p$ の小さい順に並べ、
+最初の点の値を $p,\eta,\beta$ と書く。
+\begin{enumerate}
+\item 一点だけなら
+\[
+                   \beta<\epsilon\qquad\text{または}\qquad
+                   \eta>\frac{-t}{\epsilon}
+\]
+である。後者が成り立つときは $1\le j<u,\ 0\le e\le j$ である。
+\item 二点以上なら、二番目の点の $\beta_{ie}$ を $\beta'$ として
+\[
+                  -t<\beta'<\epsilon\min(1,\eta)
+\]
+である。特に $\eta>0$ であり、最初の点以外は全て $\beta_{ie}<\epsilon$ である。
+\end{enumerate}
+従って開区間 $1<\lambda<\gamma$ で最高項が交代するのは高々一回である。
+交代があれば、$\lambda$ を下げて初めて $(r,J)$ から替わる相手が、
+そのまま $\lambda=1$ まで最高重みを与える。
+\end{theorem}
+
+\begin{proof}
+有理数 $\lambda$ について示せばよい。交点は有理数であり、
+一つの点が単独で最大となる条件は開条件だからである。
+$W=W(\lambda)$ とする。
+
+\smallskip\noindent\textbf{次数環と変数の選択。}
+補題\ref{lem:line-upower-wall}の $k$ を取り、$Q=P_k$ とする。
+$U=u$ より $U_k=u,\ a'=1$ である。
+$Q$ は $c^u-\kappa d^{u+1}$ から
+$c^i d^m,\ 0\le i<u,\ u<i\gamma+m<u+1$ の定数倍を順に引いたものなので、
+これらの項では $i+m=u$ である。
+$X$ を重み $1/u$ の助変数として
+\[
+    d=X^u,\quad c=\kappa^{1/u}X^{u+1},\quad
+    b=v,\quad Q=X^{u^2}T_0,\qquad
+    \mathrm{wt}(X,v,T_0)=(1/u,W,\sigma),\quad \sigma=u(\lambda-1)
+\]
+と最高部を表す。このとき次数環は定理\ref{th:line-next-rings}の第三の場合の
+$R$ を $Q$ に替えた半群環である。
+実際、同証明で $c^u$ を書き換えるとき $c,d$ の総次数に対する下界は保たれ、
+$\xi^h Q$（$0\le h\le u$）は $Q$ の各項の $h$ 個の因子 $c,d$ を
+それぞれ $a,b$ に替えて持ち上げられる。
+$a=c\xi+1/d$ の第二項を使う誤差の重みは
+\[
+      h(W-1)+u\gamma-(W+\gamma)<h(W-1)+u\lambda
+\]
+の左辺以下である。従って同じく $\xi$ 次数に関する帰納法が通る。
+
+$\psi(z)=z-\zeta$ とし、$T=T_0-\zeta X^{u\sigma}$ と置く。
+$\zeta\ne0$ なら $\lambda=x_k,\ k<s$ であり、$w_k$ は $q/u$ の倍数なので
+$u\sigma$ は非負整数である。$\zeta=0$ のときは $T=T_0$ とする。
+補題\ref{lem:line-next-charts}より最高導分は $\C[X,v,T]$ に持ち上がる。
+さらに非定数 $H\in\C[f,Y]$ の最高部 $\widetilde F$ の各単項式
+$X^{ua}v^b T^h$ は
+\begin{equation}\label{eq:line-upower-same-cone}
+             a\ge0,\qquad uh\le a+b,\qquad a+Wb+\sigma h=M
+\end{equation}
+を満たす。$T_0$ から $T$ への書換えは $X$ 指数を減らさず $T$ 指数を増やさない。
+$X=1$ としたものを $F(T,v)$ と書く。式\eqref{eq:line-upower-wall-ord}は
+\begin{equation}\label{eq:line-upower-same-ord}
+  \min_b\{L\ord_0[v^b]F(T,v+C_*(T))+(W+t)b\}\ge M,\quad
+        L=u(\lambda-x),\quad C_*=\sum_{p'} c_{p'}T^{p'}
+\end{equation}
+となる。ここで $p'$ は最高重みを与える点を走り、$c_{p'}\ne0$ である。
+
+\smallskip\noindent\textbf{最高項が一つの場合。}
+$F$ の項を $h+pb=l'$ ごとにまとめ、$v=T^p v_0$ を入れて
+$T^{l'}G(v_0)$ と書く。$G$ の最低次数を $b_0$、最高次数を $b_1$ とし、
+$h_1=l'-pb_1,\ a_1=M-Wb_1-\sigma h_1$ とする。
+式\eqref{eq:line-upower-same-cone}を $b=b_0$ に適用すると
+\[
+             u h_1\le a_1+\eta(b_1-b_0)+b_0 .
+\]
+一方、$G(v_0+c_p)$ の最低次数は高々 $b_1-b_0$ であり、
+異なる $l'$ からの相殺はない。$W+t-Lp=\beta+t>0$ だから
+式\eqref{eq:line-upower-same-ord}より
+\[
+          M\le L l'+(\beta+t)(b_1-b_0).
+\]
+両式から
+\begin{equation}\label{eq:line-upower-same-gap}
+ (1-\epsilon)a_1+(-t-\epsilon\eta)(b_1-b_0)
+                          +(\beta-\epsilon)b_0\le0
+\end{equation}
+を得る。$\beta\ge\epsilon,\ -t\ge\epsilon\eta$ と仮定する。
+二つの等号は同時には成立しない。実際、$p=0$ なら
+$\beta=W\ge\gamma$、$p\ge1$ で $\eta=-t/\epsilon$ なら $\beta\ge ux>\epsilon$ である。
+従って $a_1=0$ かつ $b_1=b_0$ または $b_0=0$ の一方が全ての項で必要である。
+前者なら $u h_1=b_1$ で $G$ は単項式、後者なら
+$u h_1=\eta b_1$ で $G$ は $(v_0-c_p)^{b_1}$ の定数倍となる。
+いずれも $M$ が $b_1,h_1$ を決定し、各次数商が高々一次元となる。
+これは定理\ref{th:line-upower-face}末尾の次元比較に反する。
+$\eta>0$ なら $e\ge0$ と $j\gamma<j+1$ より $j\ge1,\ e\le j$ である。
+
+\smallskip\noindent\textbf{交点での二つの不変式。}
+二番目の指数を $p'>p$ とする。
+定理\ref{th:line-upower-wall}で $\rho'=1,\ C(z)=c_p(z-\zeta)^p$ と取る。
+$\beta'>-t$ により同定理の $r_0$ は $Lp'$ であり、
+同定理の $K$ は
+\[
+     K=(\lambda-x)\left(u(p'-p)
+                        -\frac{\max(0,\eta-1)}{\lambda}\right)
+       >\frac{\lambda-x}{\lambda}\ge t+1-\frac{x}{\lambda}
+\]
+となる。ここでは $\eta\le (u-1)\gamma<u\lambda$ を使った。
+従って $F$ は $v-c_p T^p$ で割れる。
+$A=W-\sigma p=up+\eta=\beta+u\epsilon p>0$ は $1/u$ の倍数だから、
+斉次性から $\widetilde F$ は
+\[
+                         v_1=v-c_p X^{uA}T^p
+\]
+で割れる。実際、$v=c_p X^{uA}T^p$ とした後も同一重みでの
+$X=1$ による特殊化は単射である。
+従って十分大きな $m$ に対する $(fY)^m\partial_Z$ の最高導分を
+持ち上げた局所冪零導分は、核の因子閉性により $v_1$ を殺す。
+
+この導分は $T$ も殺す。実際、式\eqref{eq:line-upower-same-ord}で
+$T=0$ とすると、$F(0,v)$ が非零なら
+$M\le(W+t)\deg_v F(0,v)$ である。
+補題\ref{lem:line-upower-wall}の $M\ge W\deg_b H$ より
+$t=0,\ M=W\deg_b H$ となり、
+$F(0,v)$ は $(v-C_*(0))^{\deg_b H}$ の定数倍である。
+全ての非定数 $H$ でこの制限が非零なら各次数商は高々一次元となる。
+従ってある $\widetilde F$ は $T$ で割れ、主張が従う。
+
+\smallskip\noindent\textbf{交点の先の項の評価。}
+$X,v_1,T$ は多項式座標であり、持ち上げた導分は非零だから
+$\widetilde F\in\C[v_1,T]$ である。項 $v_1^b T^h$ ごとに
+\[
+              Wb+\sigma h=M,\qquad uh\le\min(1,\eta)b
+\]
+である。第二式は展開の $v$ 次数 $b$ と零の両端に
+式\eqref{eq:line-upower-same-cone}を適用したものである。
+異なる項からの相殺は $A>0$ により $X$ 指数と $v$ 次数を見れば起こらない。
+特に $b>0$ である。
+
+式\eqref{eq:line-upower-same-ord}で $v=0$ とすると、
+各項の位数は $h+p'b$ である。これらは相異なる。
+実際、重みとこの位数から $b,h$ が決まることは
+$W-\sigma p'=\beta'+u\epsilon p'>0$ による。
+従って各項について
+\[
+            Wb+\sigma h=M\le L(h+p'b),\qquad
+            \beta'b\le u\epsilon h\le\epsilon\min(1,\eta)b .
+\]
+両端で等号なら再び $M$ が $b,h$ を決定するから、狭義不等式を得る。
+
+最後に $\lambda$ を小さくすると最高重みを与える $p$ は交点で減少する。
+交点で新たに選ばれる最小の $p$ では $\eta>0$ だから、
+$p\ge1$ なら $\beta\ge ux>\epsilon$、$p=0$ でも $\beta=W\ge\gamma$ となる。
+従ってこの点が次の交点で最小以外の点になることはない。
+定理\ref{th:line-upower-corner}より $\gamma$ での唯一の最大点は $(r,J)$ なので、
+交代回数についての主張も従う。
+\end{proof}

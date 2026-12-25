@@ -1,0 +1,109 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{平均次数一の直下での二変数の核}
+
+\begin{theorem}\label{th:line-upower-same-below}
+定理\ref{th:line-upower-same}の記号と仮定で $x_k<1$ となる最初の段を $k$ とする。
+$x_k<\lambda<1$ で $W(\lambda)$ を与える点について、$\beta_{ie}\ge\epsilon$ の点が
+あればただ一つであり、その点の値を $p,\eta,\beta$ とすると
+\[
+       \max\bigl(\{-t\}\cup
+            \{\beta_{i'e'}\mid (i',e')\ne(i,e),\
+                              W_{i'e'}(\lambda)=W(\lambda)\}\bigr)
+                           <\epsilon\min(1,\eta).
+\]
+特に $D=1$ なら $k=s$ で、$\lambda=x$ で $n/q$ を与える点は一つであり、
+その点は $p\ge1,\ 1\le j<u,\ 0\le e\le j$ を満たす。
+\end{theorem}
+
+\begin{proof}
+有理数 $\lambda$ について示す。$W=W(\lambda),\ \sigma=u(\lambda-1)<0$ とする。
+前定理で $Q=P_k$ とし、$\psi=z,\ T=T_0$ を用いる。
+$Q$ の補正項に $d^u$ も許すほかは次数環の議論は同じである。
+持ち上げの誤差については
+$u(\gamma-\lambda)<1+u\epsilon<1+1/(u-1)<W+\gamma$ を使う。
+従って式\eqref{eq:line-upower-same-cone}、\eqref{eq:line-upower-same-ord}が成立する。
+最高導分はやはり $T$ を殺す。
+実際、$F(0,v)\ne0$ のとき、前者から
+$M\ge W\deg_v F(0,v)$、後者から逆の不等式が従うので
+前定理と同じ制限の議論が通る。
+
+\smallskip\noindent\textbf{二変数上での核。}
+$\C(T)$ の代数閉包を $K$ とし、最高導分を $K[X,v]$ に延ばす。
+式\eqref{eq:line-upower-same-cone}より、$\widetilde F$ の各項で
+\[
+                 0<M\le a+Wb\le M/\lambda<2M
+\]
+である。実際 $-\sigma h\le(1-\lambda)(a+b)$ であり $W>1,\ \lambda>x>1/2$ である。
+従って原点を通る $\widetilde F$ の既約因子 $Q_1$ があり、因子閉性より不変である。
+導分の二つの係数の最大公約数を除いておく。
+その各既約因子は導分で自身の倍数に移るので不変であり、
+割った後も局所冪零である。
+すると各不変既約曲線に非零の局所冪零導分が誘導される。
+その座標環は $K$ 上の一変数多項式環である。
+実際、核は超越次数零なので $K$ であり、導分で非零定数に移る元を定数倍して
+一に移る元を取れば、その冪による帰納法で従う。
+従って各曲線は滑らかで、二つの異なる不変曲線は交わらない。
+交わりは有限で固定点からなるが、各曲線上の作用は非自明な平行移動だからである。
+
+$X,v$ の重みを $1/u,W$ として最大重みと最小重みを比較する。
+$\widetilde F=Q_1^m Q_2$ とし $m$ を最大に取ると、上の議論から $Q_2$ の最小重みは零である。
+積で両重みが加法的なので $Q_1$ の最大重みは最小重みの二倍未満である。
+滑らかさから最小重みは $W$ 以下であり、従って $\deg_v Q_1\le1$ である。
+もし $Q_1\sim X$ なら全ての $\widetilde F$ は $v$ を含まない。
+このとき二つの評価式から
+$M\le u(\lambda-x)\deg_T F\le (\lambda-x)M/\lambda$ となり不可能である。
+従って $Q_1=q_1(X)v+q_0(X)$ と書ける。
+$q_1,q_0$ が互いに素なので $q_1$ はこの曲線上で可逆、従って定数である。
+以上より核は $K[v-C(X,T)]$ で、$C\in K[X],\ C(0,T)=0$ である。
+この $C$ は一意であり、実際 $\widetilde F$ の $v$ の最高次数を $N'$ とすれば
+\[
+ C(X,T)=-\frac{[v^{N'-1}](\widetilde F(X,v,T)-\widetilde F(0,v,T))}
+                      {N'[v^{N'}]\widetilde F(0,v,T)} .
+\]
+従って斉次性より
+\[
+ C=\sum_d c'_d X^{u(W-\sigma d)}T^d,\qquad
+ \widetilde F=\sum_b f_b T^{h_b}(v-C)^b,\qquad Wb+\sigma h_b=M .
+\]
+ここで $d$ は整数、$W-\sigma d>0$ である。後者の係数は $X=0$ で読めるので
+$h_b\ge0,\ uh_b\le b$ であり、特に $b>0$ である。
+
+\smallskip\noindent\textbf{補正の項の決定。}
+$h_b/b$ は $b$ とともに増加する。
+$C\ne0$ なら最大の $d$ を $d_+$ とする。
+$h_b+d_+b$ は $W-\sigma d_+>0$ より $b$ とともに真に増加する。
+従って $X=1,v=0$ での最高 $T$ 次数は最大の $b$ の項だけが与える。
+これに式\eqref{eq:line-upower-same-cone}を使うと、全ての $b$ で
+\[
+                u h_b/b\le \min(1,W-u\lambda d_+)=: E
+\]
+となる。$C=0$ なら $E=1$ としてよい。
+他方、$C_*(T)-C(1,T)$ の最低指数を $d_-$ とする。
+差が非零なら $W-\sigma d_->0$ である。
+実際 $C_*$ の各指数 $d$ でも $W-\sigma d=\beta_{ie}+u\epsilon d>0$ である。
+従って式\eqref{eq:line-upower-same-ord}の $v=0$ での最低位数は
+最小の $b$ の項だけが与える。この項への評価と、
+最大の $b$ の $v^b$ 係数への評価からそれぞれ
+\[
+    W-u(\lambda-x)d_-\le u\epsilon h_{b_{\min}}/b_{\min},
+           \qquad -t\le u\epsilon h_{b_{\max}}/b_{\max}
+\]
+を得る。差が零なら第一の評価は不要である。
+両左辺はそれぞれ $\epsilon E$ より真に小さい。
+等号なら $M$ から対応する端の $b,h_b$ が決まり、
+その係数を消去すれば各次数商は高々一次元となるからである。
+
+従って $\beta_{ie}\ge\epsilon$ の項は $C(1,T)$ に同係数で現れる。
+その指数 $p$ は $\eta=W-u\lambda p\ge E>0$ を満たす。
+正の $\eta$ は $1/u$ 以上 $u-1/u$ 以下だが、
+異なる指数での差は $u\lambda\ge ux>u-2/u$ 以上なので該当するのは一点だけである。
+最後の不等式は $\epsilon=(I-D)/(u^2 I)$ と系\ref{cor:line-upower-kernel-u}による。
+他の点は $\eta<0$ なので $C(1,T)$ には現れず、先の第一の評価で所望の主張を得る。
+
+$D=1$ なら $1\le h<s$ に対し $D_h$ は $I$ の正の倍数だから $x_h\ge1$ である。
+$\lambda=x$ での最大点が一つであることは定理\ref{th:line-next-adjacent}による。
+実際 $U=u$ なので停止段は $s$、$b_*$ の剪断で消せない部分は
+$P_s$ の正の冪を含む一項である。剪断で消せる項は標準表示で $e<0$ に限る。
+従って $x$ のすぐ右でこの点が最大となる。
+$\beta=n/q\ge\gamma$ より $\eta>0$ であり、$j,e$ の主張が従う。
+\end{proof}

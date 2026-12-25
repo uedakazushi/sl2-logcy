@@ -1,6 +1,6 @@
 # SL₂ の厳密 log CY 開部分の分類
 
-2026-12-25 / v0.125
+2026-12-26 / v0.126
 
 ## 研究固有の方針
 
@@ -116,7 +116,11 @@
 - **[定理48.591–系48.593](papers/sections/line-power-axiszero.tex)**。二乗型で両指数が非零かつ $N=\max(s,l)L$ なら軸の $Z=\infty$ 上に $\chi$ の有限非零値があり、零もあれば極もあって $h\ge3$。$n_s\ne0$ だけで、短い中心の個数を $M$ とすると $\beta^M$ と水平部のトレースの分子 $P_0$ は $p$ を法として非零定数（重根を含む）。従って $\deg\beta=1$ なら $p$ は単根で $M\ge L$。
 - **[定理48.594–系48.596](papers/sections/line-upower-offset.tex)**。両模型の従属する場合で一次 Laurent 補正が完了し $t>0$ なら、分母のない部分を引いた後の正則函数の基底で、分母指数と $c$ 次数を比較できる。$0<t\le1$ で分母のない部分の次数 $R$ が $r$ を超えれば、上辺の最初の係数に等比数列の条件を得る。
 - **[補題48.597–系48.599](papers/sections/line-upower-wall.tex)・[定理48.600・系48.601](papers/sections/line-upower-kernel.tex)**。同じ一次補正の下で、平面の平均次数を $\gamma$ から $x$ まで下げる各段で、補正の打切りと最高部の接触を評価した。$t\le0$ では $W=\max(i\gamma-e)>n/q$。$b$ の重みが $W$ 以上で $c,d$ の重みが $\gamma,1$ なら、直線方向の作用の最高導分の核は $\mathbb C[b,a^u-\kappa b^u d]$。これを用いて **$t\le0,\ U=u$ の三次模型を排除**。同条件で $B_p$ は $I=2L_p,\ D=-1$ または $I=L_p,\ D=1$ に限る。$U=u$ は最初の関係後に平面の列の $c$ 次数が増えないという条件で、段数一より広い。
-- **[定理48.602](papers/sections/line-upower-kernel.tex)**。$t\le0$ では $U>u$ も含め、剪断後の $i\gamma-e$ の最大点は最後の分母の $(r,J)$ ただ一つ。$1-D<V_r-Jq<q/u$ であり、他の項は全て $\lfloor i/u\rfloor<\lfloor r/u\rfloor$。平均次数を下げると最高項が必ず交代する。$\lfloor r/u\rfloor=1$ なら $r=u=2,\ J=1,\ n=l,\ x<2/3$ で、最初の次数増加で三倍以上になる。
+- **[定理48.602](papers/sections/line-upower-kernel.tex)**。$t\le0$ では $U>u$ も含め、剪断後の $i\gamma-e$ の最大点は最後の分母の $(r,J)$ ただ一つ。$1-D<V_r-Jq<q/u$ であり、他の項は全て $\lfloor i/u\rfloor<\lfloor r/u\rfloor$。平均次数を下げると最高項が必ず交代する。[定理48.604](papers/sections/line-upower-cyclic.tex) により $n/q>u-1/u,\ \lfloor r/u\rfloor\ge u+1$。
+- **[命題48.603・定理48.605](papers/sections/line-upower-cyclic.tex)**。行の導分の増分を使うと、一次 Laurent 補正が完了するかによらず、平面の列の終端で第一型なら $D>1+l-q$、第二型なら $D>1+iq$。完了する場合には両型の指数 $i\ge u$ の補正項は全て $e>t$ となる（$c_*,d_*$ が従属する場合）。
+- **[定理48.606・系48.607](papers/sections/line-upower-unit.tex)**。両模型で $D\le1$ なら、一次補正の完了を仮定せず第三型、$v=u+1,\ x<1$。平均次数が一を下回る最初の段で $m_0=U_k,\ T_0=P_k/d^{m_0}$ とすると、$T_0$ は $\mathbb C[c/d,d]$ の座標であり、全ての $H\in\mathbb C[f,Y]\setminus\mathbb C$ の $\xi$ に関する最高項は $b^N G_H(T_0)$。行の次数で取った最高導分の核が $b\ne0$ 上で決まる。
+- **[定理48.608](papers/sections/line-upower-same.tex)・[定理48.609](papers/sections/line-upower-below.tex)**。一次補正が完了し $t\le0,\ U=u$ なら、$1\le\lambda<\gamma$ の最高項の交点は高々一つ。$x_k<\lambda<1$ でも $V_i/q-e\ge1-x$ の最高項は高々一つ。$D=1$ なら $n$ を与える点は $i=up+j,\ p\ge1,\ 1\le j<u,\ 0\le e\le j$。
+- **[定理48.610–611](papers/sections/line-power-finitevalue.tex)**。$B_p$ の二乗型で $n_s n_l\ne0,\ N=\max(s,l)L$ なら **$h\ge4$**。軸の無限遠に $\chi$ の零がなければ、そこでの $\chi$ の極は二点以上。有限非零値、長い側、短い側での外根との接触を同時に使う。$N>\max(s,l)L$ の場合にこの下界は示していない。
 - [定理48.489–491](papers/sections/line-edge-repeat.tex) の反復と [定理48.492](papers/sections/line-edge-graded.tex) の根の座標の初項の同定は、仮定した表示のもとでの追加の構造である。比例する場合の排除には不要で、これらの表示の実在も主張しない。
 - **[定理48.454–455](papers/sections/line-third-repeat.tex)・[補題48.468–定理48.471](papers/sections/line-third-increase.tex)**。第三型、超越次数二では分母指数 $J$ を保つ全補正で整性が続く。最初の増加量を決める項の $R_*$ 指数が $a=0$ なら全範囲で $L'>C$ の下で環に属する。$a\ge1,\ U\ge5$ なら $L'$ の大小によらず整で、$L'>C$ なら環に属する。[補題48.534・定理48.535](papers/sections/line-third-small-jump.tex) と[小指数の評価](papers/sections/line-third-low.tex)により $U=3,4$ および $U=2,\ r\ge6$ でも $L'>C$ なら同じ環への所属を得る。系48.538では $J\le U+2$ または $r\le U+1$ の下で、初回 $a=0$、以後 $a=0$ または $(a,i)=(1,0)$ の増加を任意回扱う。所定の位数条件を満たす純冪の場合には $v\ge u+2$ または $U=u=2,\ \alpha>q$ で、$a=0$ の増加を任意回まとめられる。
 - **三次模型の型 (ii)**。[尖点と直線次数の間の重み](papers/sections/line-cusp-next.tex)を独立な二つの一次形式が生成する環全体で調べた。最後の重み $\rho_0>5/3$ は達成され、奇整数でなければ全ての最高係数の $f$ 指数が $[-\nu/3,-\nu/4]$ に入る。固定点での非同型判定は未解決。
@@ -128,9 +132,9 @@
 
 完全分類の残りはアフィン二列での (P) に集中する。例外型では個々の根を標識した曲線の有界性から一歩進み、全根での一への接触次数の等式を使うと悪い値の位置が消えた。二列でも、未知の同型の次数には上界がないので、次数ごとの候補の列挙より全ての次数に通用する切断の制約を優先する。
 
-1. (P) には $B_\varphi,Y_h$ の周囲を $G$ から区別すれば十分。[定理48.395](papers/sections/line-fixed.tex) の固定点を排除する。三型で [系48.517](papers/sections/line-common-linear.tex) により、どの二元環でも独立な第三の初項を作れない。[系48.553](papers/sections/line-cubic-exclusion.tex) により、[定理48.472](papers/sections/line-field-laurent.tex) の一次補正が $d$ の局所化で完了する場合は必ず $c_*,d_*$ が従属し、被覆上 $d_*\sim t^{UI},\ U>1$ となる。独立な場合をこれ以上分ける必要はない。両模型で [定理48.598](papers/sections/line-upower-wall.tex) の比較を使う。$t\le0$ なら [定理48.600–602](papers/sections/line-upower-kernel.tex) が出発点。$U>u$ でも最初の最高項は $(r,J)$ に決まった。次は [ノート](01_research_notes.md) の最初の交点 $\lambda_*$ で、補正の低い冪を引いた後に強制される因子と二次錐の核を比較する。$\lfloor r/u\rfloor=1$ なら $\lambda_*=5/4$、$U=u$ なら $B_p$ の二つの合同類に限る。$t>0$ では [系48.596](papers/sections/line-upower-offset.tex) の上辺の係数条件を使う。
+1. (P) には $B_\varphi,Y_h$ の周囲を $G$ から区別すれば十分。[定理48.395](papers/sections/line-fixed.tex) の固定点を排除する。三型で [系48.517](papers/sections/line-common-linear.tex) により、どの二元環でも独立な第三の初項を作れない。[系48.553](papers/sections/line-cubic-exclusion.tex) により、[定理48.472](papers/sections/line-field-laurent.tex) の一次補正が $d$ の局所化で完了する場合は必ず $c_*,d_*$ が従属し、被覆上 $d_*\sim t^{UI},\ U>1$ となる。独立な場合をこれ以上分ける必要はない。まず $D\le1$ では、一次補正が完了するかによらず [系48.607](papers/sections/line-upower-unit.tex) の座標で $b$ 次数の次の係数と $b=0$ の正則性を比較する。[ノート](01_research_notes.md) の $s_0=c/d$ と $a/b$ の差による補正を使う。完了し $U=u$ なら $B_p$ の二つの合同類だけが残る。$D=1$ で [定理48.609](papers/sections/line-upower-below.tex) の唯一の $n$ の項から、交点での二項の退化を調べる。$D=-1$ で途中の $D_j=0$ があるときには $P_s$ の原点位数が下がり得る。$D>1$ は [定理48.605](papers/sections/line-upower-cyclic.tex) の二択と [系48.596](papers/sections/line-upower-offset.tex) の上辺の条件を合わせる。
 
-   $B_p$ の二乗型は $h\ge2$。[補題48.592](papers/sections/line-power-axiszero.tex) の合同式を使い、まず $N=\max(s,l)L$ で有限非零値 $\alpha$ における $\chi-\alpha$ の位数を調べる。$N>\max(s,l)L$ で軸の $Z=\infty$ に $\chi=0$ がある場合には、水平部の外側の根との接触を $f$ の極位数の総和と比較する。短い側の指数が零のときは [定理48.573](papers/sections/line-power-vertical.tex) の商表示を別に使う。
+   $B_p$ の二乗型は両指数非零で $h=2,3$ なら [定理48.611](papers/sections/line-power-finitevalue.tex) により $N>\max(s,l)L$ に集中できる。両端の外根について、水平部から中心への平均接触と、軸の各枝から中心への平均接触を比較する。同じ平均接触となる枝での相殺を分ける。$N=\max(s,l)L,\ h\ge4$ では複数の極と有限非零値での接触が残る。短い側の指数が零のときは [定理48.573](papers/sections/line-power-vertical.tex) の商表示を別に使う。
 
    局所化で終わらない $E=1$ では $\Phi$ が欠く有限値に初めて極を持つ段、$E>1$ では [系48.449](papers/sections/line-field-chain.tex) の次数差と系48.453の軌道次数を使う。第三型で最初の分母増加後の $L'>C$ での環への所属は $a\ge1,\ U=2,\ 2\le r\le5$ の一部が未決。第一型の超越次数二では非対角の純冪 $h=2,\ N=3$ の [三つの場合](papers/sections/line-off-cubic.tex) と混合項 $z_*R_*^h\sim v_*$ を区別する。[研究ノート](01_research_notes.md)を参照。
 2. 独立な検査として、$Y_h$ の七次での分岐、$B_p$ の最小切断の負定値部分、周期汎函数の直交補を使う。$M=4$ の単項式の例では順序付き被覆に埋め込み Lagrange 球面がなく、$Z_k$ の議論の直接適用はできない。
