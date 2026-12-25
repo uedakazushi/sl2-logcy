@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-25 / v0.124　研究草稿
+2026-12-25 / v0.125　研究草稿
 
 [研究方針](00_research_plan.md)から再開する。[主原稿](papers/sl2-logcy.tex)と[研究ノート](01_research_notes.md)をこのリポジトリの main で管理する。
 
@@ -80,6 +80,7 @@
 - **[定理48.591–系48.593](papers/sections/line-power-axiszero.tex)**。二乗型で両指数が非零かつ $N=\max(s,l)L$ なら軸の $Z=\infty$ 上に $\chi$ の有限非零値があり、零もあれば極もあって $h\ge3$。$n_s\ne0$ だけで、短い中心の個数を $M$ とすると $\beta^M$ と水平部のトレースの分子 $P_0$ は $p$ を法として非零定数（重根を含む）。従って $\deg\beta=1$ なら $p$ は単根で $M\ge L$。
 - **[定理48.594–系48.596](papers/sections/line-upower-offset.tex)**。両模型の従属する場合で一次 Laurent 補正が完了し $t>0$ なら、分母のない部分を引いた後の正則函数の基底で、分母指数と $c$ 次数を比較できる。$0<t\le1$ で分母のない部分の次数 $R$ が $r$ を超えれば、上辺の最初の係数に等比数列の条件を得る。
 - **[補題48.597–系48.599](papers/sections/line-upower-wall.tex)・[定理48.600・系48.601](papers/sections/line-upower-kernel.tex)**。同じ一次補正の下で、平面の平均次数を $\gamma$ から $x$ まで下げる各段で、補正の打切りと最高部の接触を評価した。$t\le0$ では $W=\max(i\gamma-e)>n/q$。$b$ の重みが $W$ 以上で $c,d$ の重みが $\gamma,1$ なら、直線方向の作用の最高導分の核は $\mathbb C[b,a^u-\kappa b^u d]$。これを用いて **$t\le0,\ U=u$ の三次模型を排除**。同条件で $B_p$ は $I=2L_p,\ D=-1$ または $I=L_p,\ D=1$ に限る。$U=u$ は最初の関係後に平面の列の $c$ 次数が増えないという条件で、段数一より広い。
+- **[定理48.602](papers/sections/line-upower-kernel.tex)**。$t\le0$ では $U>u$ も含め、剪断後の $i\gamma-e$ の最大点は最後の分母の $(r,J)$ ただ一つ。$1-D<V_r-Jq<q/u$ であり、他の項は全て $\lfloor i/u\rfloor<\lfloor r/u\rfloor$。平均次数を下げると最高項が必ず交代する。$\lfloor r/u\rfloor=1$ なら $r=u=2,\ J=1,\ n=l,\ x<2/3$ で、最初の次数増加で三倍以上になる。
 - [定理48.489–491](papers/sections/line-edge-repeat.tex) の反復と [定理48.492](papers/sections/line-edge-graded.tex) の根の座標の初項の同定は、仮定した表示のもとでの追加の構造である。比例する場合の排除には不要で、これらの表示の実在も主張しない。
 - **[定理48.454–455](papers/sections/line-third-repeat.tex)・[補題48.468–定理48.471](papers/sections/line-third-increase.tex)**。第三型、超越次数二では分母指数 $J$ を保つ全補正で整性が続く。最初の増加量を決める項の $R_*$ 指数が $a=0$ なら全範囲で $L'>C$ の下で環に属する。$a\ge1,\ U\ge5$ なら $L'$ の大小によらず整で、$L'>C$ なら環に属する。[補題48.534・定理48.535](papers/sections/line-third-small-jump.tex) と[小指数の評価](papers/sections/line-third-low.tex)により $U=3,4$ および $U=2,\ r\ge6$ でも $L'>C$ なら同じ環への所属を得る。系48.538では $J\le U+2$ または $r\le U+1$ の下で、初回 $a=0$、以後 $a=0$ または $(a,i)=(1,0)$ の増加を任意回扱う。所定の位数条件を満たす純冪の場合には $v\ge u+2$ または $U=u=2,\ \alpha>q$ で、$a=0$ の増加を任意回まとめられる。
 - **三次模型の型 (ii)**。[尖点と直線次数の間の重み](papers/sections/line-cusp-next.tex)を独立な二つの一次形式が生成する環全体で調べた。最後の重み $\rho_0>5/3$ は達成され、奇整数でなければ全ての最高係数の $f$ 指数が $[-\nu/3,-\nu/4]$ に入る。固定点での非同型判定は未解決。

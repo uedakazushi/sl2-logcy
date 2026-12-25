@@ -147,3 +147,85 @@ $I=L_p$ なら $D\equiv1,0\bmod I$ であり、$D=0$ は $0<m<I/u$ に反する�
 第二行で $p_1=1$ なら $m=1$ であり、
 $W=m/q+u(\gamma-x)=1+1/u$ となって系\ref{cor:line-upower-wall-first}に反する。
 \end{proof}
+
+\subsection{最後の分母と最初の最高項の一致}
+\label{subsec:line-upower-corner}
+
+\begin{theorem}\label{th:line-upower-corner}
+$t\le0$ とする。$U=u$ は仮定しない。
+剪断後の $\mathcal S$ 上で $i\gamma-e$ を最大にする点は
+$(r,J)$ ただ一つである。$g_1=q/u,\ p_1=\lfloor r/u\rfloor$ と置くと
+\[
+  1-D<V_r-Jq<g_1,\qquad
+  (i,e)\ne(r,J)\ \Longrightarrow\ \lfloor i/u\rfloor<p_1 .
+\]
+特に全ての $\theta\ge-1/\gamma$ で $i+\theta e$ の最大点は共通であり、
+補題\ref{lem:line-upower-wall}の $\lambda$ を $\gamma$ から $x$ まで下げると、
+途中で必ず他の項と最高重みが一致する。
+
+$p_1=1$ なら次の全てが必要である。
+\[
+        u=r=2,\quad J=1,\quad n=l,\quad x<2/3,\quad U>u .
+\]
+さらに $U_k=u$ となる最後の $k$ で $a_k\ge3$ かつ
+$-g_1/2<D_k<0$ である。
+\end{theorem}
+
+\begin{proof}
+$\epsilon=1-x>0,\ \delta=uqx-(u-1)l=g_1-uq\epsilon$ と置く。
+$i=up+j,\ 0\le j<u$ と書くとき
+\[
+           0\le V_i-jl-puqx\le\delta-D .
+\]
+実際、$P_0$ の指数を $j$ に固定したので、
+$qx$ を基準にした残りの桁の超過分の総和は高々
+\[
+ \sum_{1\le h<s}(a_h-1)(w_h-U_h qx)
+  =\tau-(u-1)l-(U-u)qx=\delta-D
+\]
+となる。従って全ての点について
+\[
+   B_{ie}:=jl+puqx-eq=q(i\gamma-e)-puq(\gamma-x)>1-\delta
+\]
+である。これは切り詰め $V_i-eq>1-D$ による。
+
+一つの最大点を $(i_0,e_0)$、$p_0=\lfloor i_0/u\rfloor$ とすると
+式\eqref{eq:line-upower-kernel}から $B_{i_0 e_0}<q\epsilon$ である。
+$p\ge p_0$ の他の点でも
+\[
+           1-\delta<B_{ie}\le B_{i_0e_0}-(p-p_0)uq(\gamma-x)<q\epsilon .
+\]
+この開区間の長さは $g_1-(u-1)q\epsilon-1<g_1$ であり、
+$uq(\gamma-x)>q$ なので $p=p_0$ を要する。
+このとき二つの $B_{ie}$ の差は $g_1$ の倍数だから零に限られる。
+従って $jl-eq$ も同じであり、$0\le j<u$ より二点は等しい。
+特に $i_0$ は全支持で最大かつその次数に現れるのはこの一点だけである。
+定理\ref{th:line-upower-face}より $i_0=r$、従って $e_0=J$ となる。
+また $D/q>x-1$ より
+\[
+       V_r-Jq<q\epsilon+\delta-D
+                    < g_1-(u-2)q\epsilon\le g_1 .
+\]
+$\theta$ についての主張は $\theta=-1/\gamma$ と $e\le J$ から従う。
+各点の重み $\widehat V_i-e$ は式\eqref{eq:line-upower-wall-C}で
+各段の端でも連続である。実際、$x_k$ では $w_k/q=U_kx_k$ なので
+繰り上げ前後の重みは一致する。$\lambda=x$ では $n>g_1$ より
+$(r,J)$ は最大点でないから途中に交点がある。
+
+\smallskip\noindent\textbf{最初の関係式が一乗だけ現れる場合。}
+$p_1=1$ とする。$W>\gamma$ は $1/u$ の倍数なので
+\[
+            1+2/u\le W<1+(u+1)\epsilon,\qquad
+            \epsilon<1/(u(u-1)).
+\]
+後者は系\ref{cor:line-upower-wall-first}の証明による。
+$u\ge3$ では両立しないので $u=2,\ W=2,\ x<2/3$ であり、
+$r\gamma-J=2$ から $r=2,\ J=1$ を得る。
+他の項は $i<2$ だから $n=l$ である。
+系\ref{cor:line-upower-kernel-u}より $U>u$ が必要となる。
+
+$U_k=u$ である最後の段を取り、$a=a_k>1$ と書く。
+$C_2=P_k$ だから $V_2-q=g_1+D_k$ となる。
+先の両側評価と $D<D_k$ から $-g_1/2<D_k<0$ である。
+$D_k=w_k-\tau_k$ は $g_{k+1}=g_1/a$ の倍数なので $a\ge3$ となる。
+\end{proof}
