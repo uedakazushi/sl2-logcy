@@ -166,40 +166,32 @@ $g,h$ について $\partial_{g,h}$ の最高導分の核は共通である。
 その条件の下で $c_*,d_*$ が独立なら、最高係数の分母の評価が得られ、
 さらに $b_*\sim c_*$ ならば二次の項が必要となる
 （定理\ref{th:line-field-denominator}、\ref{th:line-field-square}）。
-この $b_*\sim c_*$ の場合はさらに三次以上の項も必要で、
-三次模型では四次以上となる（定理\ref{th:line-field-collision}）。
-さらに平面曲線の接触を局所的な種数の寄与と比較すると、両模型とも補正は五次以上となる。
-五次に残る $B_p$ の場合も、$d=0$ での整除性が無限遠での指数の幅を制限するため、
-$K=2,\ v=2,\ q\ge8$ とともに排除できる。従って補正は六次以上であり、
-六次なら三次模型で $(K,q,v)=(1,6,3)$ に限られる
-（補題\ref{lem:line-contact-delta}、定理\ref{th:line-field-contact}）。
-この六次の候補と三次模型の $K=1$ は、中心上の長さ三の環を使って排除できる
-（定理\ref{th:line-six-fibre}、\ref{th:line-four-fibre}）。
-さらに、平行移動した二成分の最高部の積が定数になる双曲線上で終結式を調べると、
-$v=2,3$ は補正次数を問わず排除される（定理\ref{th:line-field-higher}）。
-底の函数の次数を負にする補助次数を使えば三次模型の $v=4$ も排除でき、
-この場合に残るのは $B_p$ の $q=2L_p,\ v=q-1$ のみである
-（補題\ref{lem:line-shift-start}、定理\ref{th:line-field-shifted}）。
-このとき補正の次数は $(2K+1)q\ge18$ 以上であり、
-$K\ge3$ なら簡約後の $a$ の初項は $c_*/d_*$ に比例する。
-このとき初項を消した後の多項式 $U_2$ の全次数も $K$ に決まる
-（定理\ref{th:line-field-slope}、\ref{th:line-field-edge}）。
-さらに $f=Y=0$ の座標環から根のスキームを復元し、重複度を込めて
+
+この比例の場合は両模型で全ての補正次数を排除できる
+（定理\ref{th:line-edge-exclusion}）。
+まず平面曲線の接触次数と双曲線上の終結式を比較して三次模型を排除し、
+$B_p$ では $q=2L_p,\ v=q-1$ に限る
+（定理\ref{th:line-field-contact}、\ref{th:line-field-higher}、\ref{th:line-field-shifted}）。
+次に $d$ の逆数を座標とするアフィン三次元空間を貼ると、
+$f=Y=0$ の直線が根のスキーム $\operatorname{Spec}\C[u]/(p(u))$ 上の
+射影直線の族に延びる。$K=\lfloor(l-1)/q\rfloor$ とすると、
+切断の方程式から
 \[
-              \deg p=\binom{2K+2}{K+1}
+ \deg p=\binom{2K+2}{K+1},\qquad
+ \operatorname{gr}\C[u]/(p(u))
+       \simeq H^{2\bullet}(\operatorname{Gr}(K+1,2K+2),\C)
 \]
-を得る（定理\ref{th:line-edge-one}）。これは重根も許し、最初の値は $6,20,70,252$ である。
-従って $K$ は $\deg p$ から一意に決まり、全ての $K$ で $W_*\sim c_*/d_*$ を得る。
-$K\ge2$ では最初の二回の補正に同じ行列成分を使える
-（定理\ref{th:line-edge-two}、\ref{th:line-edge-side}）。
-さらに $K\ge6$ では定理\ref{th:line-edge-repeat}によりこれを反復し、
-最後の切り詰めに残る項は $d^r$ を除くと $dh,d^2h,dh^2$ の三つに限られる。
-根のスキームの座標環には行列成分から重みが入り、$n=K+1$ として
-その随伴次数環は $\operatorname{Gr}(n,2n)$ の偶数次コホモロジー環となる。
-$K\ge2$ では根の座標の初項が、補正に使う成分に応じて普遍商束または
-普遍部分束の最高 Chern 類の非零定数倍となり、$K=1$ では両者の差の非零定数倍も残る。
-全ての場合で根の座標の $n$ 乗は最高次数 $n^2$ に達する（定理\ref{th:line-edge-graded}）。
-正則な座標変換への移行と固定点の排除は未解決である。
+が必要であり、$c(0)$ の初項は普遍商束の最高 Chern 類の非零定数倍となる
+（定理\ref{th:line-edge-one}、\ref{th:line-edge-graded}）。
+他方 $(Y,Z+1)$ が穴あき平面への射として延びるので、
+補題\ref{lem:line-edge-unit}により $c(0)$ は重根を含めて定数となり矛盾する。
+
+比例を仮定しなくても $B_p$ の $q=2L_p$ の場合には、
+変数を一つ減らして式\eqref{eq:line-edge-length}の長さの上界を得る
+（定理\ref{th:line-edge-length}）。
+初項が比例しない場合の一括排除、局所化で補正が終わらない場合、
+他の型を含む固定点全体の排除は未解決である。
+
 固定の場合の一つには定理\ref{th:line-six-jets}の比較と
 定理\ref{th:line-norm}のノルムの計算があり、系\ref{cor:line-minimal}の
 等号の場合には定理\ref{th:line-four}の四つの添字だけが残る。

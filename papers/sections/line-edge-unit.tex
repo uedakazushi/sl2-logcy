@@ -1,0 +1,244 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{無限遠に延びる射と切断上の単元}
+\label{subsec:line-edge-unit}
+
+行列成分の展開から根のスキームの座標環を計算できる。一方、
+各根に対応する直線に無限遠の点を付け加えると射影直線の族を得る。
+後者に代数的 $K_1$ の類を制限すると、前者の計算と両立しない。
+重根の場合に必要なのは単元の値を有限スキーム上で比較することである。
+
+\begin{lemma}\label{lem:line-edge-unit}
+$G=\{ad-bc=1\}$ に、$d\ne0$ 上での同型を使って
+$V=\A^3_{s,h,w}$ を $s\ne0$ に沿って貼り、$s=1/d$ とする。
+得られた多様体を $\mathcal W\to\mathbb P^1$ と書く。
+射 $\rho:G\to\A^2\setminus\{0\}$ が整数係数の第三ホモロジーで同型を誘導し、
+$\mathcal W$ 全体に同じ行き先をもつ射として延びると仮定する。
+
+任意の有限次元可換 $\C$ 代数 $S$ と $\mathbb P^1$ 上の射
+$\sigma:\mathbb P^1_S\to\mathcal W$ に対し、
+\[
+                     (\sigma^*c)|_{d=0}=\gamma\in\C^*
+\]
+となる。ただし $\gamma$ は $\sigma,S$ によらない。
+\end{lemma}
+
+\begin{proof}
+$\mathcal W$ は底の二つの標準開集合の上でアフィンであり、滑らかな準射影多様体である。
+以下 $K$ は完全複体の代数的 $K$ 理論とする。
+正則な多様体では連接層の $K$ 理論と一致する。
+局所化とホモトピー不変性には \cite[\S7, Proposition 3.2, Remark 3.4, Proposition 4.1]{QuiHigherOne}
+を用いる。
+
+\smallskip\noindent\textbf{原始性。}
+第二行を取る $G\to\A^2\setminus\{0\}$ は局所自明なアフィン直線束だから、
+$K_1$ で同型を誘導する。普遍行列の類に対応する元を $\xi$ とする。
+$G$ 上では $\rho$ を第二行とする行列 $M:G\to G$ を取れる。
+これは $G$ がアフィンで、二成分の生成するイデアルが単位イデアルだからである。
+従って $\rho^*\xi|_G=[M]$ で、$M$ 自身も第三ホモロジーで同型を誘導する。
+
+$K_1(G)$ 上には、行列を連続写像と見て第三ホモロジーへの作用を取る準同型
+$\epsilon:K_1(G)\to\Z$ があり、普遍行列での値は一である。
+実際、$\mathrm{SU}(2)\to G$ はホモトピー同値で、
+$\mathrm{SU}(2)\to\mathrm{U}(2)$ は行列式写像に切断があることから
+第三ホモロジーで同型である。さらに
+$\mathrm{U}(r+1)/\mathrm{U}(r)=S^{2r+1}$ により $r\ge2$ の安定化も
+第三ホモロジーで同型である。基本行列は定値写像にホモトピックであり、
+ブロック和は第三ホモロジーで和を与える
+（$G$ の第一、第二ホモロジーは零である）。
+これで安定一般線形群によるアフィン環の $K_1$ の表示から主張を得る。
+特に $\epsilon([M])=\pm1$ である。
+
+\smallskip\noindent\textbf{特殊ファイバーからの押し出し。}
+$i:D=(d=0)\hookrightarrow\mathcal W$ とする。補集合は $V$ で、
+$D=\operatorname{Spec}\C[c^{\pm1},a]$ である。従って
+\[
+ K_1(V)=\C^*,\qquad K_1(D)=\C^*\cdot c^\Z .
+\]
+後者には一変数 Laurent 多項式環上での基本変形を使った。
+局所化完全列により定数の類 $\xi_0$ と $\alpha\in\C^*,\ r\in\Z$ があって
+\[
+               \rho^*\xi=\xi_0+i_*[\alpha c^r].
+\]
+$G$ に制限すると $i_*[\alpha]$ は消える。実際、$G$ 上での
+$\mathcal O_D$ の自由分解は $d$ による二項複体であり、
+両項のスカラー作用が相殺する。従って $\epsilon$ を適用すると
+$\pm1=r\epsilon((i_*[c])|_G)$ となり、$r=\pm1$ である。
+
+\smallskip\noindent\textbf{切断の族への制限。}
+$d$ は $S[d]$ で非零因子なので、$\sigma$ と $i$ の交わりは Tor 独立である。逆像は底上の射という仮定からちょうど $\operatorname{Spec} S$ である。
+$C=(\sigma^*c)|_{d=0}\in S^*$、$i_0:\operatorname{Spec} S\hookrightarrow
+\mathbb P^1_S$ を零切断とすると、完全複体の底変換
+\cite[Proposition 3.18]{TTschemes} により
+\[
+       \sigma^*\rho^*\xi=\xi_0+(i_0)_*[\alpha C^r].
+\]
+実際、両側の閉埋め込みは有効 Cartier 因子であり、押し出しは完全性を保つ。
+$\mathbb P^1_S$ の大域函数は $S$ であり、二成分は零切断に制限しても
+単位イデアルを生成する。従って左辺は底からの引き戻しである。
+他方、射影束公式 \cite[Theorem 4.1]{TTschemes} の基底
+$\mathcal O,\mathcal O(-1)$ で、右辺第二項の成分は
+$([\alpha C^r],-[\alpha C^r])$ である。これは $i_0$ の二項分解から従う。
+従って $K_1(S)$ で $[\alpha C^r]=0$ であり、
+行列式を取れば $S$ 自身で $\alpha C^r=1$ となる。
+ここで $S$ の被約化を取っていないことが重要である。
+\end{proof}
+
+\begin{theorem}\label{th:line-edge-exclusion}
+$B_p,Y_h$ のいずれでも、定理\ref{th:line-fixed-initial}、\ref{th:line-fixed-all}
+の最小化と剪断の後、第二型で $c_*,d_*$ が代数的に独立、
+$b_*=\kappa c_*$ なら、$d$ の冪だけを分母とする一次の補正は完了しない。
+すなわち $\xi=b/d$ に対して
+$\xi-z_0$ の初項が $\C(c_*,d_*)$ 上超越的となる
+$z_0\in\C[c,d^{\pm1}]$ は存在しない。
+\end{theorem}
+
+\begin{proof}
+完了すると仮定する。定理\ref{th:line-field-square}、
+\ref{th:line-field-higher}、\ref{th:line-field-shifted}により
+$B_p$ の $q=2L_p,\ v=q-1$ だけを扱えばよい。
+定理\ref{th:line-edge-one}の $s,h,w$ を使って補題\ref{lem:line-edge-unit}の
+$\mathcal W$ を作る。
+実際 $s=1/d,\ h=c/d^K,\ w=d^{K+1}B$ は $d\ne0$ で可逆な座標変換である。
+命題\ref{prop:leading-lattice}の証明で使った
+$\rho=(Y,Z+1)$ は $G$ 上で同時零点を持たず、第三ホモロジーで同型を誘導する。
+定理\ref{th:line-edge-one}の証明から $Y,Z$ は $V$ 上正則で
+$s=0$ ではともに零なので、$\rho$ は $\mathcal W$ に延びる。
+
+$S=S_0=\C[u]/(p(u))$ とする。$f=Y=0$ の上の $\operatorname{Spec} S[d]\to G$ は
+$\sigma:\mathbb P^1_S\to\mathcal W$ に延びる。
+実際、式\eqref{eq:line-edge-one-ring}の記号で $h=H(s)$ であり、
+\[
+       w=-\sum_{i\ge2K}\chi(A_i)s^{i-2K}
+\]
+も多項式である。従って補題\ref{lem:line-edge-unit}より
+$\chi(H_K)=c(0)\in\C^*$ となる。
+
+しかし定理\ref{th:line-edge-graded}の証明の最初の環の同型の下で、
+$H_K$ の重み $K+1$ の像は $-(\kappa/\lambda)b_{K+1}\ne0$ である。
+実際、同次関係式は全て重み $K+2$ 以上である。これが矛盾である。
+この議論には $u$ の初項の決定も、定理\ref{th:line-edge-two}から
+\ref{th:line-edge-repeat}までの補正の反復も必要ない。
+\end{proof}
+
+\subsection{比例を仮定しない場合の中心の長さ}
+\label{subsec:line-edge-length}
+
+\begin{theorem}\label{th:line-edge-length}
+$B_p$ について定理\ref{th:line-field-laurent}の第一条件と
+$c_*,d_*$ の代数的独立性を仮定し、$q=2L_p$ とする。
+ここでは $b_*$ と $c_*$ の比例は仮定しない。
+定理\ref{th:line-field-coefficient}の形で
+\[
+   B=b-P(c,d^{-1}),\qquad l=Kq+v,\quad 1\le v\le q,\qquad n=\nu(b)
+\]
+と書く。このとき $v=2$ または $q-1$ である。
+$C(d)=\sum_{i=0}^K H_i d^{K-i}$ とし、
+$F_j=[d^{-j}]P(C(d),d^{-1})$ と置くと
+\begin{equation}\label{eq:line-edge-general}
+  \C[H_0,\ldots,H_K]/(F_1,\ldots,F_K,1+H_K F_0)
+              \simeq\C[u]/(p(u)).
+\end{equation}
+この環で $H_K$ は非零定数である。従って
+\begin{equation}\label{eq:line-edge-length}
+ L_p\ \le\ \min\left\{(\deg_c P)^K,\
+              \prod_{j=1}^K\frac{n+jq}{v+(j-1)q}\right\}.
+\end{equation}
+とくに $v=q-1$ のとき、第二型の指数を
+$b_*d_*^i=\kappa c_*^j$ と書けば
+\[
+ L_p\le\binom{j(K+1)-i+K}{K}.
+\]
+\end{theorem}
+
+\begin{proof}
+\smallskip\noindent\textbf{無限遠の二つの座標。}
+定理\ref{th:line-field-laurent}と定理\ref{th:line-field-plane}の表から
+$w_{\mathrm{cov}}=1$ の被覆で $d_*\sim t^q$ となる。
+$c_*/t^l$ の非定数項は $x$ または $\zeta+\sigma(x)$ の定数倍で、
+指標はそれぞれ $1,-2$ である。従って $v=q-1,2$ のいずれかである。
+$s=1/d,\ h=c/d^K,\ w=d^{K+1}B$ と置くと
+\[
+             (\nu(s),\nu(h),\nu(w))=(-q,v,q+1-v).
+\]
+$h,w$ のうち次数二のものを $h_2$、他方を $h_{q-1}$ と呼ぶ。
+平面の第二の座標は第一の座標の多項式を加えた形であり、
+指標を比較すると
+\[
+    (h_2)_*=t^2(\rho_2\zeta+\sigma_2(x)),\qquad
+    (h_{q-1})_*=\rho_1 t^{q-1}x,\qquad
+    \rho_1\rho_2\ne0,\quad \sigma_2(0)=0 .
+\]
+実際、$v=2$ の場合に第二の座標に加わり得る
+$\zeta+\sigma(x)$ の多項式は、各項の指標が偶数なので指標一にはならない。
+
+従って定理\ref{th:line-edge-one}の証明のうち、$D=fd$ の表示から
+無限遠の三角形の座標変換までは $w,h$ をそれぞれ
+$h_2,h_{q-1}$ としてそのまま成り立つ。すなわち $f=Y=0$ 上の環は $S_0[d]$ であり、
+$X,Y,Z,f$ は $V=\operatorname{Spec}\C[s,h,w]$ で正則、
+$s=0$ では $Y=Z=f=0$ で
+\[
+             X=\rho_2^{-1}h_2+\beta_0,\qquad
+             Y/s=\epsilon h_{q-1}+Q(h_2),\qquad\epsilon\ne0
+\]
+となる。ここで $d$ の表示には $d_*\sim Z^q/(fY^{L_p})$ だけを用い、
+体積形式の比較では $b$ の $w$ 係数が $s^{K+1}$ であることを使う。
+
+\smallskip\noindent\textbf{切断の方程式。}
+同じ形式的持ち上げで $S_0[[s]]$ 上 $X=u,\ Y/s=0$ とできる。
+その上で $f=Z=0$ であり、$h=s^K c$ は $s$ 次数 $K$ 以下となる。
+$c=C(d)$ と書けば $b=P(C(d),d^{-1})+s^{K+1}w$ は $d$ の多項式なので
+$F_1=\cdots=F_K=0$、行列式から $1+H_K F_0=0$ を得る。
+逆にこれらの式を課した環上で $b$ を $P(C(d),d^{-1})$ の
+$d$ の非負冪の部分と取れば、$a=(1+bC(d))/d$ は多項式であり、
+$w=-\sum_{j\ge K+1} F_j s^{j-K-1}$ も正則である。
+従って切断ができ、$X,Y,Z,f$ は切断上で $d$ によらず、後三者は零である。
+二つの構成は $C(d)$ の係数と $X$ の値を比較すれば互いに逆である。
+これで式\eqref{eq:line-edge-general}が従い、$u$ は $v=2$ なら $H_0$、
+$v=q-1$ なら $-F_{K+1}$ の可逆な一次式になる。
+補題\ref{lem:line-edge-unit}を再び $(Y,Z+1)$ に適用し $H_K=\gamma\in\C^*$ を得る。
+
+\smallskip\noindent\textbf{変数を一つ減らした上界。}
+$H_K=\gamma$ を代入すると、残る $K$ 変数で
+$F_0+\gamma^{-1},F_1,\ldots,F_K$ が長さ $L_p$ のスキームを定める。
+通常の次数は全て $\deg_c P$ 以下である。
+また、$H_i$ に重み $v+iq$ を付けると $F_j$ の重みは $n+jq$ 以下である。
+実際、$c^a d^{-e}$ は $al-eq\le n$ を満たし、
+$d^{-j}$ に寄与する項の重みは $al-eq+jq$ 以下である。
+
+$1\le j\le K$ について先頭から $j+1$ 本の一般の一次結合を一本ずつ選び、
+もとの共通零点を全て孤立零点にできる。
+各共通零点の局所環では残り $K-j$ 本で零次元になるから、高さ定理より
+先頭 $j+1$ 本の高さは $j$ 以上である。従って各段で、既に選んだ $j-1$ 本の
+零点集合のうち、もとの共通零点を通る各成分上で恒等的に消えない一次結合を同時に選べる。
+この $K$ 本で定まる孤立零点の長さの和はもとの長さ以上である。
+ここで $K$ 本に対する Bézout の不等式は孤立零点だけに適用できる。
+実際、各式を次数上界まで斉次化して一般の同次式の $t$ 倍を加えれば、
+$\C((t))$ 上では積の次数の完全交叉となる。
+各孤立零点での完備局所環では $K$ 本の式と $t$ がパラメータ系であり、
+正則局所環なので正則列となる。
+従って変形した商は $\C[[t]]$ 上有限自由で、
+階数はその零点の長さである。実際、法 $t$ の基底を持ち上げ、
+完備性で生成と $t$ の非零因子性で独立性を得る。
+各点を合わせても法 $t$ の基底は中国剰余定理で多項式から持ち上がるので、
+階数の和は一般ファイバーの長さ以下となる。
+この不等式を直接使い、次いで $H_i=T_i^{v+iq}$ という
+階数 $\prod_{i=0}^{K-1}(v+iq)$ の有限自由な置換の後にも使えば
+式\eqref{eq:line-edge-length}を得る。
+最後に $v=q-1$ とし $M=j(K+1)-i$ と置く。
+$0\le i\le K$ なので $M\ge1$ である。
+$L_p>\binom{M+K}{K}$ と仮定すれば
+$q-1=2L_p-1>M+K$ となる。
+今度は $H_i$ の重みを $i+1$ に変更する。
+元の重みは新しい重みの $q-1$ 倍以上で、
+$n=Mq-j$ だから、$F_a$ の新しい重みは
+\[
+   \left\lfloor\frac{(M+a)q-j}{q-1}\right\rfloor\le M+a
+          \qquad (0\le a\le K)
+\]
+で抑えられる。従って先ほどと同じ $K$ 本から
+$K!\,L_p\le\prod_{a=1}^K(M+a)$ となり矛盾する。
+とくに $j=1,i=0$ なら
+$\binom{2K+1}{K}=\frac12\binom{2K+2}{K+1}$ が上界となる。
+これは定理\ref{th:line-edge-one}と両立せず、
+随伴次数環の同定を省いた定理\ref{th:line-edge-exclusion}の別証明を与える。
+\end{proof}

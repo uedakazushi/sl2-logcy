@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.103（研究草稿）}
+\date{2026年12月25日\quad v0.104（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -707,47 +707,39 @@ $c_*,d_*$ が独立なら、さらに $d=0$ での正則性と直線次数を比
 剪断後の $b-\kappa c$ の初項は $c_*^2/d_*^{K+1}$ に比例する。
 一次の場合を行列式を保つ変換で排除し、三次以上を微分の評価で排除する
 （補題\ref{lem:line-field-double}、定理\ref{th:line-field-square}）。
-この二次の初項があっても補正多項式そのものは三次以上である。
-二つの重みで底の函数の最高部を比較し、二根が合流する点で消滅位数を数えると、
-必ず三次以上の項の一つが所定の分母の上界を満たす。
-三次で終わるなら $B_p,\ q=2L_p,\ l=q+2$ に限られる
-（定理\ref{th:line-field-collision}）。
-さらに平面曲線の接触を局所的な種数の寄与と比較すると、両模型とも補正は五次以上となる。
-五次に残る $B_p$ の場合も、$d=0$ での整除性が無限遠での指数の幅を制限するため、
-$K=2,\ v=2,\ q\ge8$ とともに排除できる。従って補正は六次以上であり、
-六次なら三次模型で $(K,q,v)=(1,6,3)$ に限られる
-（補題\ref{lem:line-contact-delta}、定理\ref{th:line-field-contact}）。
-この六次の候補と三次模型の $K=1$ は、中心上の長さ三の環を使って排除できる
-（定理\ref{th:line-six-fibre}、\ref{th:line-four-fibre}）。
-さらに、平行移動した二成分の最高部の積が定数になる双曲線上で終結式を調べると、
-$v=2,3$ は補正次数を問わず排除される（定理\ref{th:line-field-higher}）。
-底の函数の次数を負にする補助次数を使えば三次模型の $v=4$ も排除でき、
-この場合に残るのは $B_p$ の $q=2L_p,\ v=q-1$ のみである
-（補題\ref{lem:line-shift-start}、定理\ref{th:line-field-shifted}）。
-このとき補正の次数は $(2K+1)q\ge18$ 以上であり、
-$K\ge3$ なら簡約後の $a$ の初項は $c_*/d_*$ に比例する。
-このとき初項を消した後の多項式 $U_2$ の全次数も $K$ に決まる
-（定理\ref{th:line-field-slope}、\ref{th:line-field-edge}）。
-さらに $f=Y=0$ の座標環から根のスキームを復元し、重複度を込めて
+
+この比例の場合は両模型で全ての補正次数を排除できる
+（定理\ref{th:line-edge-exclusion}）。
+まず平面曲線の接触次数と双曲線上の終結式を比較して三次模型を排除し、
+$B_p$ では $q=2L_p,\ v=q-1$ に限る
+（定理\ref{th:line-field-contact}、\ref{th:line-field-higher}、\ref{th:line-field-shifted}）。
+次に $d$ の逆数を座標とするアフィン三次元空間を貼ると、
+$f=Y=0$ の直線が根のスキーム $\operatorname{Spec}\C[u]/(p(u))$ 上の
+射影直線の族に延びる。$K=\lfloor(l-1)/q\rfloor$ とすると、
+切断の方程式から
 \[
-              \deg p=\binom{2K+2}{K+1}
+ \deg p=\binom{2K+2}{K+1},\qquad
+ \operatorname{gr}\C[u]/(p(u))
+       \simeq H^{2\bullet}(\operatorname{Gr}(K+1,2K+2),\C)
 \]
-を得る（定理\ref{th:line-edge-one}）。これは重根も許し、最初の値は $6,20,70,252$ である。
-従って $K$ は $\deg p$ から一意に決まり、全ての $K$ で $W_*\sim c_*/d_*$ を得る。
-$K\ge2$ では最初の二回の補正に同じ行列成分を使える
-（定理\ref{th:line-edge-two}、\ref{th:line-edge-side}）。
-さらに $K\ge6$ では定理\ref{th:line-edge-repeat}によりこれを反復し、
-最後の切り詰めに残る項は $d^r$ を除くと $dh,d^2h,dh^2$ の三つに限られる。
-根のスキームの座標環には行列成分から重みが入り、$n=K+1$ として
-その随伴次数環は $\operatorname{Gr}(n,2n)$ の偶数次コホモロジー環となる。
-$K\ge2$ では根の座標の初項が、補正に使う成分に応じて普遍商束または
-普遍部分束の最高 Chern 類の非零定数倍となり、$K=1$ では両者の差の非零定数倍も残る。
-全ての場合で根の座標の $n$ 乗は最高次数 $n^2$ に達する（定理\ref{th:line-edge-graded}）。
-ここで用いるコホモロジー環の表示は古典的である\cite[式(1)--(2)]{BCF97Grass}。
-本稿では $d$ に沿う二つの表示を比較し、重根を許す中心からこの表示と
-二つの Chern 類がどのように生じるかを示す。
-この補正では一般に $c,d$ の分母を許し、もとの行列の次数を下げる
-正則な剪断が得られるかは未解決である。
+が必要であり、$c(0)$ の初項は普遍商束の最高 Chern 類の非零定数倍となる
+（定理\ref{th:line-edge-one}、\ref{th:line-edge-graded}）。
+他方 $(Y,Z+1)$ が穴あき平面への射として延びるので、
+補題\ref{lem:line-edge-unit}により $c(0)$ は重根を含めて定数となり矛盾する。
+ここで Grassmann 多様体の環の表示は古典的である\cite[式(1)--(2)]{BCF97Grass}。
+代数的 $K$ 理論では Quillen の局所化とホモトピー不変性
+\cite[\S7]{QuiHigherOne}、Thomason--Trobaugh の完全複体に対する
+底変換と射影束公式\cite[Proposition 3.18, Theorem 4.1]{TTschemes}を用いる。
+本稿の議論の要点は、第三ホモロジーでの原始性から特殊ファイバー上の
+単元の指数を $\pm1$ に決め、これを非被約な底の上でも比較できることにある。
+補正をさらに反復して根の座標 $u$ 自身の初項を定める議論
+（定理\ref{th:line-edge-two}から\ref{th:line-edge-graded}）は、排除には不要である。
+
+比例を仮定しなくても $B_p$ の $q=2L_p$ の場合には、
+変数を一つ減らして式\eqref{eq:line-edge-length}の長さの上界を得る
+（定理\ref{th:line-edge-length}）。
+初項が比例しない場合の一括排除、局所化で補正が終わらない場合、
+他の型を含む固定点全体の排除は未解決である。
 
 三次模型の有限自由射では、二つの軸でのノルムを計算すると一方で巻き数の絶対値が一となる。
 最大次数三十の配置では、重み $(5,3,4)$ の射影平面上の節曲線に続いて、
@@ -1252,6 +1244,7 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/line-edge-side}
 \input{sections/line-edge-repeat}
 \input{sections/line-edge-graded}
+\input{sections/line-edge-unit}
 \input{sections/line-common-linear}
 \input{sections/line-general-kernel}
 \input{sections/line-off-power}

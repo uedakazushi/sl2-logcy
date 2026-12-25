@@ -466,6 +466,27 @@ def edge_determinant_tests():
     print("length six with a repeated root: inverse determinants of degree three checked")
 
 
+def section_bound_tests():
+    from math import comb
+    # Test the integral reweighting at the first length above the bound.
+    checked = 0
+    for K in range(1, 31):
+        assert 2*comb(2*K+1, K) == comb(2*K+2, K+1)
+        for j in range(1, 11):
+            for i in range(K+1):
+                if j == 1 and i:
+                    continue
+                M = j*(K+1)-i
+                L = comb(M+K, K)+1
+                q = 2*L
+                n = j*(K*q+q-1)-i*q
+                deg = [(n+a*q)//(q-1) for a in range(K+1)]
+                assert all(z <= M+a for a,z in enumerate(deg))
+                assert prod(deg[1:]) < L*prod(range(1,K+1))
+                checked += 1
+    print('section bounds:', checked, 'cases and 30 half-length identities')
+
+
 def edge_tests():
     import sympy as sp
     from math import comb
@@ -601,4 +622,5 @@ if __name__ == "__main__":
     second_width_tests()
     edge_tests()
     edge_determinant_tests()
+    section_bound_tests()
     repeated_edge_tests()
