@@ -1,0 +1,123 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{例外面の直線に沿う二次と三次の係数}
+\label{subsec:line-upower-switch}
+
+\begin{theorem}\label{th:line-upower-switch}
+定理\ref{th:line-field-laurent}の第一条件を仮定し、
+系\ref{cor:line-upower-kernel-u}の $B_p$ の第二行、すなわち
+$U=u,\ I=L_p,\ D=1$ では $u\ge3$ である。
+\end{theorem}
+
+\begin{proof}
+$u=2$ とする。$I=\deg p$ とし、
+\[
+ P=Y^I(p(Z/Y)-Y),\qquad Q_f=Z(Z+1)-f
+\]
+と書く。以下 $[f^i]$ は $Y,Z$ を固定した Laurent 展開の係数である。
+$D=1$ より $1\le h<s$ で $D_h$ は $I$ の正の倍数だから、
+定理\ref{th:line-upower-same-below}と同様に
+$R=P_s=c^2+\alpha cd+\beta d^2-\kappa d^3$ である。
+$d$ を $\kappa d$、$c$ を $\kappa(c+\alpha d/2)$ に替え、
+$R$ も定数倍して
+\[
+                        R=c^2+\beta_0 d^2-d^3
+\]
+とする。
+
+定理\ref{th:line-field-plane}、\ref{th:line-field-laurent}より、
+非零定数 $a_0,b_0,c_0$ について
+\[
+       d_*=a_0 Z^{2I}/f^2,\qquad c_*=b_0 Z^{3I}/f^3,\qquad
+       R_*=c_0 Z^{3I+1}/(f^3Y),\qquad b_0^2=a_0^3 .
+\]
+実際、表の第三行で $t^I=Z^I/f$ であり、
+$w=3I+1$ なので $R_*/t^w$ の指標は $-1$ である。
+従ってこの因子は表の $x$ の定数倍である。
+
+\smallskip\noindent\textbf{最小の二行。}
+$p_I$ を $p$ の最高係数とする。
+定理\ref{th:line-semigroup}とその証明の二つの整除性から
+\[
+ \begin{split}
+ [f^{-2}]d&=a_0 P^2/p_I^2,\qquad
+ [f^{-3}]c=b_0 P^3/p_I^3,\qquad
+ [f^{-1}]d=P H(Z,Y),\\
+ [f^{-3}]R&=P^3\bigl(c_0(Z+1)/(p_I^3Y)+g(Y)\bigr),
+ \qquad g\in\C[Y],\quad \deg_Z H\le I-1 .
+ \end{split}
+\]
+ここで $H\in\C[Z,Y^{\pm1}]$ であり、
+\begin{equation}\label{eq:line-upower-switch-H}
+                  (Z+1)^j\mid H_j(Z):=[Y^{-j}]H
+                           \qquad(j>0).
+\end{equation}
+実際、$d,c,R$ の $f$ の極はそれぞれ高々 $2,3,3$ であり、
+最小の行では $P$ の必要な冪を除いた後の $Z$ 次数はそれぞれ高々 $0,0,1$ である。
+$R$ の最後の一次式で $Z$ の係数は $c_0/(p_I^3 Y)$ である。
+$[Y^{-j}]R$ は $Q_f^j$ で割れるから、その $f^{-3}$ 係数は
+$(Z+1)^j$ で割れる。$P(Z,0)=p_I Z^I$ は $Z+1$ と互いに素なので、
+最も深い負冪から見れば一次式には $Y^{-2}$ 以下の冪がなく、
+$Y^{-1}$ 係数は $Z+1$ の定数倍でなければならない。
+$d$ の負の $Y$ 列では $f^{-2}$ 係数がないので、
+同じく $[Y^{-j}](P H)$ は $(Z+1)^j$ で割れる。
+$j$ の大きい方から帰納すれば式\eqref{eq:line-upower-switch-H}を得る。
+
+\smallskip\noindent\textbf{例外面への制限。}
+$f=0$ の上で $Y=p(v),\ Z=vp(v)$ とし、
+$Y\ne0$ での直線座標 $W=(p(Z/Y)-Y)/f$ を使う。
+\[
+ z_0=\frac{b_0}{a_0p_I}\,p(v)^I W
+\]
+と置く。制限した $d,c$ は $z_0$ について二次、三次のモニック多項式である。
+実際、各負の $f$ 行の $P/f$ を $p(v)^I W$ に置き換えればよい。
+$d$ の一次係数の半分を $A(v)$ とし、$z=z_0+A$ とすると
+\[
+   A=\frac{a_0p_I}{2b_0}H(vp(v),p(v)),\qquad
+   d=z^2+B,\qquad
+   c=z^3+\frac{3B-\beta_0}{2}z+\frac{Q}{2}.
+\]
+最後の式は $R$ の $z$ 次数が三であることから、五次、四次、三次の係数を
+順に比較して得られる。ここで三次係数 $Q$ は非零定数倍を除いて
+\[
+                 Q\sim v+\frac{1}{p(v)}+g_1(p(v)),\qquad g_1\in\C[Y]
+\]
+である。
+
+$p$ の各根 $\theta$ の重複度を $m$ とする。
+修正前の座標 $X$ は $XY=Z(Z+1)-f$ を満たす。
+$Z+1\ne0$ の近傍では
+\[
+ W'=\frac{p(X/(Z+1))-Y}{f}
+\]
+が例外面の直線座標である。実際、修正前のこの近傍で
+$v'=X/(Z+1)$ とすれば $Z=v'Y+f/(Z+1)$ であり、
+$f=0$ の上では中心の方程式が $p(v')-Y=0$ となる。
+例外面の二つの座標は
+\[
+                 W-W'=\frac{p'(v)}{p(v)(1+vp(v))}
+\]
+を満たす。従って $W'=0$ の切断上で $z_0$ は $\theta$ で正則である。
+この切断上で $z$ を $z_1$ と書くと、
+$d,c$ の正則性より $z_1^2+B$ と
+\[
+                     -z_1^3+(3d-\beta_0)z_1+Q
+\]
+が正則である。$Q$ の極の位数は $m$ なので $z_1$ の極の位数は
+ちょうど $m/3$ である。従って $A$ の極の位数も $m/3$ である。
+
+\smallskip\noindent\textbf{極の分子の次数。}
+$H(vY,Y)$ を $Y$ の Laurent 多項式とする。
+$Y^{-h}$（$h>0$）の係数は $v$ の次数が $I$ 未満である。
+最も深い負冪が $Y^{-h}$ で $h\ge2$ なら、
+$Y=p(v)$ の代入後に極の位数が各根で $m/3$ となるには、
+その係数が各根で少なくとも $m$ 次の零を持たなければならない。
+これは次数に反する。よって $Y^{-1}$ だけが残る。
+$v$ の各冪を見れば $Z^{j-1}\mid H_j(Z)$ である。
+式\eqref{eq:line-upower-switch-H}より $H_j\ne0$ なら
+$2j-1\le I-1$ となる。従って
+\[
+           0\ne [Y^{-1}]H(vY,Y)=\sum_{j>0}[Z^{j-1}]H_j(Z)\,v^{j-1}
+\]
+の次数は高々 $I/2-1$ である。しかしこの多項式は各根で $2m/3$ 次の零を持つから
+少なくとも次数 $2I/3$ が必要であり矛盾する。
+\end{proof}

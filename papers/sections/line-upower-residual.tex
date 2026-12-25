@@ -1,0 +1,114 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{負の重みを持つ座標と最初の補正の分母}
+\label{subsec:line-upower-residual}
+
+定理\ref{th:line-upower-unit}の $D\le1$ の場合を考える。
+以下では一次 Laurent 補正が完了するとは仮定しない。
+$m_0=U_k,\ r_0=-\nu(T_0)>0,\ c_0=1-D$ と書く。
+まず係数体を拡大する場合にも使える、個々の最高係数の零の位数を記す。
+
+\begin{proposition}\label{prop:line-upower-digits}
+定理\ref{th:line-field-chain}の記号で
+$N=\deg_\xi H=\sum_{i=1}^r b_i n_i$（$i<r$ では $0\le b_i<h_i$、
+$b_r\ge0$）とし、$\mathcal B=S+z_r/n_r$ とする。
+非定数 $H\in\C[f,Y]$ について
+\[
+ r_0\ord_0 G_H\ \ge\ (c_0+\mathcal B)N+
+ \sum_{i<r} b_i n_i\left(\frac{z_i}{n_i}-\frac{z_r}{n_r}\right),
+ \qquad c_0+\mathcal B<r_0/m_0 .
+\]
+特に $[L_0:K_0]\nmid N$ なら第一式の和は正である。
+\end{proposition}
+\begin{proof}
+モニックな基底での $N$ に対応する項の次数は
+$\nu(d^N G_H(T_0))+\sum_i b_i z_i=qN-r_0\ord_0G_H+\sum_i b_i z_i$
+であり、同定理の証明から $\nu(H)=0$ 以下である。
+$z_i/n_i$ は真に減少し、$n_r=[L_0:K_0]$ だから第一式と最後の主張を得る。
+$c_0+\mathcal B\ge r_0/m_0$ なら式\eqref{eq:line-upower-unit}より
+$G_H$ は必ず $T_0^{N/m_0}$ の定数倍となり、各次数商が高々一次元となる。
+\end{proof}
+
+\begin{theorem}\label{th:line-upower-residual}
+$x_k<1$ となる最初の段で既に $k=s$ とする。
+$U=m_0,\ g=q/U$ とし、定理\ref{th:line-next-adjacent}の行の剪断を施す。
+平面の標準単項式 $C_i$ を用いて
+\[
+ b_*\sim (C_i)_*d_*^{-e}R_*^p,\qquad
+           0\le i<U,\quad p,e\ge0,\qquad \eta=V_i/q-e
+\]
+と書ける。停止段が $s$ より前ならここで $p=0$ とする。
+このとき
+\begin{equation}\label{eq:line-upower-residual-gap}
+       \frac{Uc_0}{r_0}<\min(1,\eta),\qquad e\le i .
+\end{equation}
+特に第一の補正 $C_i d^{-e}R^p$ は $\C[c/d,d]$ に属する。
+
+より詳しく、平面には実際の直線次数を付け、$b$ に独立に重み $n$ を付ける。
+最高部の表示を
+\[
+      d=X^U,\quad R=X^{U^2}T,\quad b=V,\qquad
+      \mathrm{wt}(X,T,V)=(g,-r_0,n)
+\]
+とし、$b_*$ の上の表示を $\kappa X^A T^p$ と書く。
+$B=V-\kappa X^A T^p$ と置くと、$(fY)^m\partial_Z$（$m$ は十分大）の
+最高導分を $\C[X,T,V]$ に延ばしたものの核は $\C[T,B]$ である。
+非定数 $H\in\C[f,Y]$ のこの重みに関する最高部は
+\begin{equation}\label{eq:line-upower-residual-band}
+      \sum_j \lambda_j B^j T^{h_j},\qquad
+      M=nj-r_0h_j>0,\qquad
+      \frac{c_0}{r_0}\le\frac{h_j}{j}\le\frac{\min(1,\eta)}{U}
+        \quad(\lambda_j\ne0)
+\end{equation}
+の形になる。
+\end{theorem}
+\begin{proof}
+停止段が $s$ なら最初の表示は定理\ref{th:line-next-adjacent}そのものである。
+それより前なら停止段の指数はその桁の底未満なので、積全体が
+$s$ より前の標準桁の積となる。いずれでも
+\[
+                Ag=n+pr_0>0,\qquad A=U\eta+U^2p .
+\]
+また $X_*,T_*$ は代数的に独立である。ここで $X_*$ は標準桁の
+初項を表す共通の助変数である。
+
+定理\ref{th:line-upower-unit}の証明の次数環で、$P_k$ の重みを
+$Uq$ から実際の $w=Uq-r_0$ に戻し、$b$ の重みを $n$ としたものを使う。
+標準表示で $\xi$ の因子を配る個数は同じであり、
+式\eqref{eq:line-tower-ring}の持ち上げの誤差は最後でも $n+D>0$ だけ低い。
+従って半群環自体と式\eqref{eq:line-upower-unit-cone}は変わらず、
+同じ証明で最高導分は非零局所冪零導分として $\C[X,T,V]$ に延びる。
+
+$H$ の最高部を $F$ とする。式\eqref{eq:line-upower-unit}より
+\[
+         M\ge nN-r_0\ord_0G_H\ge (n-r_0/U)N>0 .
+\]
+実際の直線次数は零なので $F$ は $B$ で割れる。その重複度を $K$ とする。
+$d,c$ を固定した $\partial_b=d^{-1}\partial_\xi$ について
+\begin{equation}\label{eq:line-upower-residual-der}
+    M-nK=\nu(\partial_b^K H)\le -c_0 K .
+\end{equation}
+左の等号は $\partial_V^K F$ が $V=\kappa X^A T^p$ で消えず、
+平面の初項にこれ以上の関係がないことによる。
+右は補題\ref{lem:line-field-symbol}である。
+
+最高導分は $F$ を殺すので因子閉性から $B$ を殺す。
+$F/B^K$ が $T$ で割れなければ、式\eqref{eq:line-upower-residual-der}より
+$M=nK$ であり、$F/B^K$ の $T=0$ への制限は非零定数である。
+実際 $X,V$ はともに正の重みを持つ。
+全ての $H$ でこうなれば、同じ $M$ でこの定数を消したときに
+重みが下がる。さもなければ $K=M/n$ は変わらず制限だけが消えてしまう。
+従って各次数商は高々一次元になり不可能である。
+よってある $F$ を $T$ が割り、最高導分は $T$ も殺す。
+$X,T,B$ が多項式座標なのでこれで核が決まる。
+
+斉次性から式\eqref{eq:line-upower-residual-band}の表示が従い、
+$h_j/j=(n-M/j)/r_0$ は $j$ とともに増加する。
+最小の $j=K$ に式\eqref{eq:line-upower-residual-der}を適用して下界を得る。
+$X=0$ と $V=0$ への制限で、各項からそれぞれ
+$V^jT^{h_j}$ と $X^{Aj}T^{pj+h_j}$ の非零定数倍が相殺なしに残る。
+式\eqref{eq:line-upower-unit-cone}により $Uh_j\le j,\ Uh_j\le\eta j$ である。
+上下界が一致すれば $M$ から $j,h_j$ が一意に決まり再び矛盾する。
+最後に定理\ref{th:line-upower-unit}の標準桁の比較で
+$0\le V_i/q-i<1$ だから $e\le i$ である。
+$C_i\in(c,d)^i$ と合わせて多項式性も従う。
+\end{proof}

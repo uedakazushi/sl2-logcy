@@ -1,0 +1,194 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{水平部の両端に外根がある場合の整数比較}
+\label{subsec:line-power-both}
+
+定理\ref{th:line-power-two}の二乗型で $h\ge2,\ n_s n_l\ne0$ とし、
+$s=|n_s|,\ l=|n_l|$ と置く。短い枝で消えるように $\chi=x^{\pm1}$ を取り、
+\[
+ N=\deg_a f>\max(s,l)L,\qquad H=N-sL,\quad K'=N-lL
+\]
+とする。軸の $Z=\infty$ 上に $\chi$ の有限非零値はない
+（系\ref{cor:line-power-finite}の証明）。
+そこでの $\chi$ の零位数と極位数の和をそれぞれ $E_0,E_\infty$ とし、
+両者に対応する $Z$ の極位数の和を $d_0,d_\infty$ とする。
+$A=LD_1-1$ とすれば
+\[
+       S=\deg_a Y=sA+E_0=l+E_\infty,\qquad d_0+d_\infty=h .
+\]
+
+$\chi=z^s$ で短い側、$\chi=z^{-l}$ で長い側を考える。
+定理\ref{th:line-power-finitevalue-three}の接触の記号を使い、
+それぞれの端で水平部の外根の本数を $B=H,K'$ と書く。
+一つの外根から中心への差の $z$ 位数の平均を $\rho$、最大を $\lambda$ とする。
+軸の $Z=\infty$ の点 $j$ ごとに $Z$ の極位数を $d_j$、
+$\chi$ の零または極の位数を $e_j$ とする。
+この点から来る $e_j$ 本の根の一本に対して、中心への同じ量を
+$\rho_j,\lambda_j$、水平部の外根への差の位数の平均を $c_j$ とする。
+各平均は巡回置換により根の選択によらない。
+
+\begin{proposition}\label{prop:line-power-both}
+両端で $\Delta_j=B e_j(\rho-c_j)$ は整数であり、
+\begin{equation}\label{eq:line-power-both-cong}
+       \sum_j\Delta_j\equiv(l-s)(h-2d_0)\pmod L .
+\end{equation}
+$\Delta_j<0$ は $\rho_j=\rho$ かつ $c_j>\rho$ と同値である。
+$\Delta_j>0$ は $\rho_j<\rho$ と同値であり、このとき
+$\Delta_j$ は短い側で $2s d_j$ 未満、長い側で $2l d_j$ 未満である。
+特に両端の全ての $j$ で $\rho_j>\rho$ なら $2d_0=h$ かつ $L\mid hS$ である。
+\end{proposition}
+
+\begin{proof}
+各端で一中心と他の中心の差の位数の和を $\sigma$ とする。
+$M=s/r$ とし、中心への平均 $v$ に対して
+\[
+ T(v)=\begin{cases}
+       rL(1+\sigma-Mv)-k &(\chi=0),\\
+       L(2h+\sigma-lv)-h &(\chi=\infty)
+      \end{cases}
+\]
+と置く。$T(\rho_j)>0$ である。実際、最近の中心を使うと
+短い側では $T(\rho_j)\ge rL(1-\lambda_j)-k$、
+長い側では $T(\rho_j)\ge L(2h-\lambda_j)-h$ であり、
+式\eqref{eq:line-axis-leading}と定理\ref{th:line-long-end}によって
+それぞれ $\lambda_j<1-k/(rL),\ \lambda_j<2h-h/L$ である。
+同様に $T(\rho)>0$ となる。
+
+一中心での一般の $y$ での $f$ の積を取ると、
+最高係数の $z$ 位数は短い側で $k-rL(1+\sigma)-B\rho$、
+長い側で $h-L(2h+\sigma)-B\rho$ である。
+従って点 $j$ の根で $f=Z(Z+1)$ の極を比較すると
+\begin{equation}\label{eq:line-power-both-each}
+       e_j T(\rho_j)+\Delta_j=
+       \begin{cases}2s d_j &(\chi=0),\\ 2l d_j &(\chi=\infty).\end{cases}
+\end{equation}
+$e_j\rho_j$ は一中心から点 $j$ の全根への位数の和で、
+差の積が $z$ の Laurent 級数なので整数である。
+よって $\Delta_j$ は整数であり、各端の和は法 $L$ で順に
+$2s d_0+k E_0,\ 2l d_\infty+h E_\infty$ に等しい。
+$E_0=S-sA,\ E_\infty=S-l$ から式\eqref{eq:line-power-both-cong}を得る。
+符号の主張は定理\ref{th:line-power-finitevalue}の
+$c_j=\min(\rho_j,\rho)$（$\rho_j\ne\rho$ のとき）と
+$c_j\ge\rho$（$\rho_j=\rho$ のとき）による。
+最後の主張には $|l-s|=1,\ h<L$ と各端の合同式を用いる。
+\end{proof}
+
+\begin{theorem}\label{th:line-power-both}
+二乗型で $n_s n_l\ne0,\ h=2$ とし、
+軸の $Z=\infty$ 上で $\chi$ は零を持たないとする。
+このとき長い側に $\rho_j=\rho,\ c_j>\rho$ となる点 $j$ がある。
+特に $Z=\infty$ 上が一点なら $N>LS$ である。
+\end{theorem}
+\begin{proof}
+定理\ref{th:line-power-finitevalue-three}により両端に水平部の外根がある。
+軸では $d_\infty=2,\ E=E_\infty=S-l$ である。
+系\ref{cor:line-power-finite}と系\ref{cor:line-power-beta-constant}より
+$r=1,\ s\mid 2$ である。
+$D_1=\deg(Z-J_0(Z(Z+1)))$ は一または正の偶数であり、
+$Y$ の最高係数は $\chi^C$ の定数倍である。
+短い側で一中心と他の中心との差の位数の和を $\sigma_s$ とすれば
+\[
+              sC=kD_1-A(1+\sigma_s),\qquad S=sA .
+\]
+特に $s=1$ なら $C=1-2D_1$ であり、$s=2$ なら
+$\sigma_s$ は負の奇数なので
+\[
+              C=kD_1/2+A a_0,\qquad a_0\in\mathbb Z_{\ge0},\quad 2\mid kD_1 .
+\]
+以下の $\sigma$ は長い側のものとする。
+長い側の一般の $W$ で $Y$ の積を取ると
+$l C=3+\sigma+\sum e_j\rho_j$ である。
+$\Delta=\sum\Delta_j$ とし、式\eqref{eq:line-power-both-each}を使えば
+\begin{equation}\label{eq:line-power-both-C}
+           l^2 C=S(4+\sigma)-l-(2S+2l-\Delta)/L .
+\end{equation}
+
+全点で $\Delta_j\ge0$ と仮定する。このとき
+\[
+         0<\Delta<4l,\qquad \Delta\equiv 2(l-s)\pmod L .
+\]
+零にならないのは $L\ge3$ による。
+長い側の水平部の外根で $Y=p(u)$ の極位数を比較すると
+\begin{equation}\label{eq:line-power-both-Y}
+          \frac{lL}{K'}=\frac{T(\rho)-k}L+\sum e_j(\rho_j-c_j).
+\end{equation}
+従って全ての $\rho_j$ が $\rho$ 以下なら $c_j=\rho_j$ であり、
+$T(\rho_j)\ge T(\rho)>k$ なので
+\begin{equation}\label{eq:line-power-both-small}
+                         \Delta<4l-kE .
+\end{equation}
+他方、$\rho_j>\rho$ の点もあれば $\Delta>0$ より
+$\rho_i<\rho$ の点 $i$ と合わせて二点であり、$d_i=d_j=1$、
+$0<\Delta=\Delta_i<2l$ となる。
+
+\smallskip\noindent\textbf{$s=1,\ l=2$ の場合。}
+$\rho_j>\rho$ の点があれば $\Delta<4$ なので $\Delta=2$ である。
+なければ $\Delta<8-kE$ である。$L\ge4$ では $E\ge L-3$ より
+$\Delta<2+L$、$L=3$ でも $E=3D_1-3>0$ より $\Delta<5$ である。
+よって常に $\Delta=2$ となり、式\eqref{eq:line-power-both-C}から
+\[
+                 A(4+\sigma)=6(1-D_1).
+\]
+$\sigma$ は二中心の差の位数なので奇数である。
+$D_1=1$ は不可能であり、$D_1\ge2$ なら $0<6(D_1-1)/A<2$ より
+$(6-L)D_1=5$ となって $D_1$ の偶数性に反する。
+
+\smallskip\noindent\textbf{$s=2,\ l=1$ の場合。}
+$E=2LD_1-3$ であり、$L=3$ なら $D_1$ は偶数なので
+いずれでも $kE\ge4$ である。従って式\eqref{eq:line-power-both-small}は不可能で、
+$0<\Delta<2$ となる。合同式より $\Delta=1,\ L=3$ である。
+$\sigma=0$ より式\eqref{eq:line-power-both-C}は $C=20D_1-8$ を与える。
+従って $a_0=(39D_1-16)/(6D_1-2)$ が六と七の間にあり矛盾する。
+
+\smallskip\noindent\textbf{$s=2,\ l=3$ の場合。}
+三中心は三乗根の作用で巡回するので $\sigma=2q$ であり、
+$q$ は三で割れない整数で $q\le2$ である。
+実際、三の倍数でない最初の指数が各差の位数であり、四未満である。
+$\Delta=2+bL$ とすれば $0\le b\le3$ である。
+式\eqref{eq:line-power-both-C}は
+\begin{equation}\label{eq:line-power-both-three}
+                   A(7+4\sigma-18a_0)=15-10D_1-2b
+\end{equation}
+となる。
+$D_1=1$ なら $L$ は偶数で $L\ge4$ である。
+$A=L-1$ が $5-2b$ を割り、$bL<10$ なので
+$(L,b)=(4,1),(6,0)$ に限られる。
+前者では $\Delta=6$ なので式\eqref{eq:line-power-both-small}が必要だが
+$E=3$ で矛盾する。後者では $2\sigma-9a_0=-3$ となり $3\mid q$ に反する。
+
+$D_1\ge2$ なら $0<(10D_1-15+2b)/A<4$ である。
+式\eqref{eq:line-power-both-three}からこの比は奇数で、
+一なら $2\sigma-9a_0=-4$、三なら $2\sigma-9a_0=-5$ となる。
+$\sigma$ は四以下の偶数で $a_0\ge0$ なので
+順に $\sigma=-2,2$ である。
+式\eqref{eq:line-power-both-small}が成り立つには
+$E=2LD_1-5$ より $L=3$ が必要である。
+比が三なら $(10-3L)D_1=12-2b$ より $D_1\ge6$ なので
+式\eqref{eq:line-power-both-small}は不可能である。
+比が一なら $q=-1$ であり、各点で
+$L(4-\lambda_j)-2\le T(\rho_j)\le12$ から $\lambda_j>-1$ を得る。
+従って各点の根の最近の中心は一意で、$3\mid E$ となり $L=3$ に反する。
+
+残る二点の場合は $\rho_i<\rho<\rho_j$ と書く。
+$\Delta=2+bL<6$ なので $T(\rho_i)=(6-\Delta)/e_i\le4$ であり、
+$\lambda_i\ge4-6/L\ge2>q$ である。
+ゆえに $\lambda>\lambda_i$ についても最近の中心は一意である。
+従って $3\mid K',\ 3\mid e_i$ で、$K'\lambda/3,\ e_i\lambda_i/3$ は整数となる。
+ここで $3\rho=\sigma+\lambda,\ 3\rho_i=\sigma+\lambda_i$ より
+\[
+            \Delta=K'e_i(\lambda-\lambda_i)/3
+\]
+は三の倍数である。ところが $2+bL<6,\ L\ge3$ のもとでは二または五に限られ、
+矛盾する。
+
+\smallskip\noindent\textbf{一点の場合の次数。}
+一点なら $\rho_j=\rho,\ c_j>\rho$ である。
+$T=T(\rho)$ と略記すると式\eqref{eq:line-power-both-each}より
+$T>4l/E$ であり、式\eqref{eq:line-power-both-Y}を合わせて
+\[
+      (K'-LE)(T-4l/E)=lL^2+K'(k-4l/E)
+\]
+となる。$K'\le LE$ なら右辺は正である。
+実際、$k-4l/E<0$ の場合でも下界は $L(l(L-4)+kE)$ であり、
+$L=3$ では既に見たように $D_1\ge2$ で $E>l$ である。
+この矛盾から $K'>LE$、すなわち $N>LS$ が従う。
+\end{proof}

@@ -304,6 +304,10 @@ $\beta$ が定数なら $n_s\in\{2,3,4\}$、一次なら $|n_s|=k$ となる
 両指数が非零でこの等号が成り立つには $h\ge4$ が必要である
 （定理\ref{th:line-power-axiszero}、\ref{th:line-power-finitevalue}、
 \ref{th:line-power-finitevalue-three}）。
+逆にこの等号を外し、両指数が非零で $h=2$、軸の無限遠に $\chi$ の零がないとする。
+長い側には中心への平均接触が水平部の外根と等しく、その外根とさらに深く
+接触する軸の枝が必要になる。無限遠が一点なら $\deg_a f>L_p\deg_a Y$ でもある
+（命題\ref{prop:line-power-both}、定理\ref{th:line-power-both}）。
 短い側の指数が非零なら、両枝の展開を比較して、短い中心の個数を $M$ とすると
 $\beta^M$ は $p$ を法として非零定数となる。重根も含む
 （補題\ref{lem:line-power-beta-congruence}、系\ref{cor:line-power-beta-constant}）。
@@ -335,6 +339,8 @@ $U=u$ なら $1\le\lambda<\gamma$ で交点は高々一つである
 さらに $D=1,\ U=u$ なら $n$ を与える項の指数は
 $i=up+j,\ p\ge1,\ 1\le j<u,\ 0\le e\le j$ を満たす
 （定理\ref{th:line-upower-same-below}）。
+この場合 $u=2$ は、例外面上に制限した二次式の一次係数の極と
+二つの軸での整除性を比較して除かれる（定理\ref{th:line-upower-switch}）。
 第一型と第二型の補正の支持には別の制限がある（定理\ref{th:line-upower-transverse-face}）。
 
 一次補正の完了を仮定しなくても、行の導分による微分から
@@ -345,6 +351,15 @@ $\xi$ に関する最高項は $b^N G_H(T_0)$ の形を持ち、
 行の次数で取った直線方向の最高導分の核は $b\ne0$ 上で
 $\C[b^{\pm1},T_0]$ である（命題\ref{prop:line-upower-transverse}、
 定理\ref{th:line-upower-unit}、系\ref{cor:line-upower-coordinate}）。
+$G_H$ の零の位数には係数体の各拡大から下界が付く。
+その段で平面の初項が独立になれば、平面に直線次数を付けたまま
+$b$ を独立に扱った次数環でも、持ち上げた最高導分の核が決まる。
+特に最初の補正は $\C[c/d,d]$ に属する
+（命題\ref{prop:line-upower-digits}、定理\ref{th:line-upower-residual}）。
+他方、四初項の超越次数が一で第二型の $i=0$ なら、
+巡回被覆上で関係式の重みを変えることで
+$(D-1)/q>\min\{1/4,1/(j+1),l/q-1\}$ を得る
+（定理\ref{th:line-upower-return}、\ref{th:line-upower-small-positive}、\ref{th:line-upower-small}）。
 初項が従属して局所化で補正が終わる場合と、初項の独立性によらず補正が終わらない場合が残り、
 他の型を含む固定点全体の排除は未解決である。
 

@@ -1,0 +1,86 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{巡回被覆の小さい二指数}
+\label{subsec:line-upower-small}
+
+\begin{theorem}\label{th:line-upower-small}
+四初項の超越次数が一、第二型の $i=0$ とする。
+$u=2,3$ のときにも
+$(D-1)/q>1/4$ が必要である。
+\end{theorem}
+\begin{proof}
+$t\le1/4$ とする。定理\ref{th:line-upower-small-positive}と同じく $2\le N\le u$ である。
+重みを $q$ で割ると $s=v/u,\ A=s-1/N,\ B=1/N$、
+$L=uA$ で $L-n/q\ge s-1>t$ となる。
+
+\smallskip\noindent\textbf{対合の障害。}
+$u=N=2$ のとき $v$ は三以上の奇数である。
+$X,Y,R$ の重みを $v-1,1,v-1$ とすると、
+$(X,Y,R)\mapsto(-X,-Y,R)$ と可換な非零斉次局所冪零導分は
+$X^2+\alpha R^2+\beta Y^{2v-2}$（$\alpha\beta\ne0$）を殺さない。
+実際、殺すならこの式の最大の共通冪で導分を割れば、零ファイバーに
+非零斉次局所冪零導分が誘導される。
+$X^2+\alpha R^2$ の一次因子を $U,V$ として
+$UV=-\beta Y^{2v-2}$ と書く。対合は $U,V$ を定数倍を除いて交換する。
+非定数の斉次不変式を一つ取り、
+定理\ref{th:line-fixed-kernel}の証明と同じく一般軌道上で
+$U=p^{2v-2},\ V=-\beta q'^{\,2v-2},\ Y=pq'$ と多項式表示する。
+この不変式の引き戻しは通常の斉次二元式であり、
+その一次因子は全て軌道上定数なので一種類しかない。
+被覆変換 $(p,q')\mapsto(\zeta p,\zeta^{-1}q')$ でこの直線が保たれ、
+$2v-2\ge4$ だから $p$ または $q'$ が定数となる。
+従って $U,V$ の一方が不変であり、対合により他方も不変となり矛盾する。
+
+\smallskip\noindent\textbf{$h=0$ の排除。}
+$L\ge2s$ なら定理\ref{th:line-upower-return}を使う。
+それ以外なら $(u,N)=(2,2)$ または $(u,v,N)=(3,4,2)$ である。
+$h=0$ なら同定理の交点で $L-s<\theta<s$ となる。
+$\theta>B$ だから同証明の原始整数重みは $e_R>e_Y$ を満たし、
+$e_R\ge2$ を要する被覆上の点の議論もそのまま通る。
+よって交点の因子 $F$ の重みは $s+\theta$ 未満である。
+$R$ の一次の係数が非零なら、同証明の行の微分で矛盾する。
+従って $\deg_R F\ge2$ である。
+
+$F|_{R=0}$ は $X^u-\lambda Y^{2v-u}$ の非零の倍数である。
+$\mathrm{wt}(F)<2s$ だから、
+$(u,v)=(3,4)$ なら $2s-L=1/6$ より定数倍しかない。
+このとき奇指標なので
+$\mathrm{wt}(F)\ge2\theta+1/2>2(7/6)+1/2>2s$ となる。
+$u=2$ なら $2s-L=1$ より二項式に掛かるのは定数か $Y$ の定数倍である。
+後者では奇指標から
+$2\theta+1/2\le\mathrm{wt}(F)=2s-1/2<s+\theta$ となり矛盾する。
+前者では $\mathrm{wt}(F)=2s-1$、$\theta>s-1$ なので
+$3\theta>2s-1$ であり、二次係数の重みは一未満である。
+偶指標と $A\ge1$ からこれは定数に限る。
+従って $\theta=s-1/2$ となり、重みを二倍して上の対合の障害を適用できる。
+
+\smallskip\noindent\textbf{$h>0$ の排除。}
+定理\ref{th:line-upower-small-positive}の証明で
+$L>s,\ t\le1/N,\ t\le1/4$ は保たれる。
+同じ議論で $h=1$ と $k=1$ を除き、$k\ge2$ とする。
+正の $R$ 冪の係数に $X$ が現れる場合の
+$h\ge1+u(k-2)$ は $u=3$ なら $h\ge2k-2$ を与える。
+$u=2$ なら $X$ の重みは整数で、$Y$ の奇数冪の重みは
+半整数で $s$ 未満なので $A=s-1/2$ より小さい。
+従って $X$ を係数とする項がこれらより小さい正の $R$ 指数を持ち、
+$h\ge2+2(k-2)$ である。
+従って $k\ge3,\ \omega>3/8$ と合わせて
+$1/2+(h-k)\omega>1/2+3(k-2)/8>k/4$ となり矛盾する。
+
+残りは前定理の証明の通り $\omega$ が整数であり、
+$X^aY^b$ の項には $u\mid a$ が必要である。
+$uA=L\ge2s$ なら $W<s+\omega<2s$ より $a=0$ であり、
+$(u,v,N)=(3,4,2)$ でも $\omega=1$ だから $W<7/3<L$ である。
+$a=0$ の項しかなければ定理\ref{th:line-upower-small-positive}と同じく重根に反する。
+
+従って $u=N=2$ かつ $X$ を含む項がある。
+$2s-1\le W<s+\omega$ と整数性から $\omega=s-1/2$ で、
+$2\omega\le W<2\omega+1/2$ より $W=2\omega$ である。
+従って $F$ は定数倍を除き
+\[
+              R^2+\alpha Y^{v-1}R+\beta Y^{2v-2}+\delta X^2,
+                      \qquad \delta\ne0
+\]
+である。$R$ の平行移動で平方完成すると、$X_*\ne0$ での重根により
+$Y^{2v-2}$ の係数は零でない。対合と可換な移動なので
+上の対合の障害に反する。
+\end{proof}
