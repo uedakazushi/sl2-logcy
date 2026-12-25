@@ -1,0 +1,275 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{第二の補正で許される側と次の分母}
+\label{subsec:line-edge-side}
+
+\begin{theorem}\label{th:line-edge-side}
+定理\ref{th:line-field-edge}の $K\ge3$ の場合を考え、$L=K+1$ とする。
+同定理の証明で $C=xy+R_0(d)$ とした後、必要なら $x,y$ を交換し、
+$dW$ の $d=0$ での値が $1+x(y+\beta)$ となるようにする。
+$d=1$ での $x$ の最高部を $X$ とする。従って $u=c$ なら $X=h-p_0$、
+$u=b$ なら $X=p_0q_0/(h-p_0)$ である。
+このとき
+\[
+              \psi_2(h)\equiv a+\gamma X\pmod {h^K},\qquad \gamma\ne0 .
+\]
+特に $X,X^{-1}$ の両方が現れることはない。
+
+さらに $dC-\gamma x$ のうち $T_0$ と $h$ を含まず $d$ 指数が二以上の項の和を
+$E_3(d)$ とし、$C_3=dC-\gamma x-E_3(d)$ と置く。$C_3$ のうち $T_0$ を含まず
+$d$ 指数が二以上の項の和を $U_3$ とする。
+$K\ge4$ なら $U_3$ は非零で全次数は $K$ である。
+その次数 $K$ の部分を $d=1$ で $\psi_3(h)$ と書くと
+\[
+             \psi_3(h)\equiv\lambda X+\mu\pmod{h^{K-1}},
+                    \qquad \lambda\ne0
+\]
+となる。
+\end{theorem}
+
+\begin{proof}
+\smallskip\noindent\textbf{反対側の指数に対する追加の評価。}
+まず $t=L-1$ とし、定理\ref{th:line-field-edge}の証明の $F=d^mH$、最大重み $D$ および
+最高部 $G(X,Y)$ を使う。$Y=\psi_2(h)+V_2$ であり、$w$ は代入後の
+$h,V_2$ につき重み $1,t$ を付けた最低次数である。
+交換後でも $X-X|_{h=0}$ は局所座標である。
+$I=\deg_x F,\ J=\deg_y F$ とすれば
+\[
+           J\le D/t,\qquad D\ge tI+\frac{L}{L+1}m .
+\]
+実際、$x^I$ の係数が初めて現れる $d$ 指数を $s$ とし、
+$m'=\max(m-s,0)$ と置く。$[d^s]F$ は $(1+x(y+\beta))^{m'}$ で割れるので、
+その $x^I$ の係数の $y$ 指数の幅は $m'$ 以上である。
+$x^I$ の項では $C$ の各因子から $xy$ を取る必要がある。
+従って $y$ 指数の最小値を $p$、$b=I-p$ とすれば
+\[
+     D\ge s+tI+\max\{b,L(m'-b)\}
+                \ge s+tI+\frac{L}{L+1}m' .
+\]
+ここで第一の不等式は $b<0$ または $b>m'$ でも成り立つ。
+また標準表示の各 $d^s C^j y^b$ について
+\[
+                           b\le J-m+s
+\]
+である。実際、$[d^s]F$ の上記の因子のどの項でも $y$ の指数は $x$ の指数を超えず、
+余因子の $y$ 次数は $J-m'$ 以下である。
+$xy=C-R_0(d)$ を用いた書き直しで指数差は不変で $d$ 指数は減らない。
+
+Laurent 多項式に対し、現れる $X^iY^j$ での最大値を使い
+\[
+   P=\max(i+j),\quad B'=\max(-(L+1)i+tj),\quad
+   E=\frac{(L+1)P+B'}{2L}
+\]
+と置く。これらは積に対して加法的で、
+\[
+           P(G)\le I,\qquad B'(G)\le D+J-m .
+\]
+第二の評価は、負の指数 $i=-b$ に対し $Lb+tj+s=D$ と $b\le J-m+s$ から従う。
+正の側でも $J\ge m$ に注意する。
+
+定理\ref{th:line-field-edge}より、$\psi_2$ と $h^t$ を法として一致する
+$\ell(X)\in\langle1,X,X^{-1}\rangle$ がある。$X^{-1}$ の係数が非零と仮定する。すると $g=Y-\ell(X)$ で
+$w(g)=t,\ P(g)=1,\ B'(g)=L+1$ となる。
+$g$ で割れない $G_1$ を $Y=\ell(X)$ に制限すれば、
+$V_2$ に位数 $t$ 以上の式を代入したことになるので
+\[
+ \begin{split}
+  w(G_1)&\le\ord_{h=0}G_1(X,\ell(X))\\
+    &\le P(G_1)+\max_{G_1}(-i+j)\le 2E(G_1).
+ \end{split}
+\]
+実際、零の位数は Laurent 指数幅以下であり、各項で
+$j\le E,\ -i+j\le B'/(L+1)+(1-t/(L+1))E$ である。
+従って $G$ から $g$ の冪を取り出し、$tL/(L+1)\ge2$ を使うと
+\[
+  w(G)\le\frac{tL}{L+1}E(G)
+       \le\frac{(2L+1)D-(2L-1)m}{2(L+1)}
+       \le D-m .
+\]
+最後には式\eqref{eq:line-edge-denom}による $D\ge3m$ を用いた。
+これは $w(G)>D-m$ に反する。これで第一の結論を得た。
+
+\smallskip\noindent\textbf{片側だけを変える。}
+以下 $L\ge5$ とし、$y_1=dy-\gamma$ と置く。すると
+\[
+       C_3=xy_1+R_1(d),\qquad R_1=dR_0-E_3,\qquad
+       R_1(0)=0,\qquad\deg R_1=2L+1 .
+\]
+実際、$dC$ のうち $T_0$ を含まず $d$ 指数が二以上の項は $dU_2$ から来る。
+この範囲では $x$ の重み $L$ の部分が $X$ と $h^K$ を法として一致するので、
+$E_3$ の次数は高々 $L$ であり、$U_3$ の全次数は $L-1$ 以下である。
+$V_3=C_3-U_3$ とすれば、$\nu'(V_3)=1$ であり、初項に $-p_0d^2T_0$ が現れる。
+従って $d,h,V_3$ の初項は独立である。
+ここから $t$ を $U_3$ の全次数とし、$U_3=0$ なら $t=1$ とする。
+$t>1$ なら $3\le t\le L-1$ である。以下 $\ell=L+1$ とする。
+
+$F$ が $d$ で割れる場合は $m=0$ なので、先にその因子を全て除き $F(0,x,y)\ne0$
+としてよい。$F_1=d^nF\in\C[d,x,y_1]$ となる最小の $n\ge0$ を取る。
+$y=(y_1+\gamma)/d$ を代入すると
+\[
+          n=\max_s\big(\deg_y [d^s]F-s\big)\ge m .
+\]
+実際、同じ $d$ 指数の中では $x^i(y_1+\gamma)^j$ の独立性が使える。
+$m>0$ では $F(0,x,y)$ の整除性が最後の不等式を与える。
+$N=m+n,\ \eta=N/2$ と置く。
+
+$F_1$ を $d^s C_3^j x^i,\ d^s C_3^j y_1^i$ で一意に書き、
+$D$ をそれぞれの重み $s+tj+Li,\ s+tj+\ell i$ の最大値とする。
+$d,h,V_3$ の重みを $1,1,t$ とすれば、$x,y_1$ は重み $L,\ell$ であり、
+$d=1$ での最高部は $X,p_0q_0/X$ となる。
+実際、$x,y_1$ のうち $c$ から得た成分は直接に、他方は積の式から求まる。
+$U_3$ の重み $t$ の部分を $d=1$ で $\psi(h)$ と書けば、
+$F_1$ の最高部は Laurent 多項式 $G(X,Y)$、$Y=\psi(h)+V_3$ である。
+$\nu'(F_1)<N$ より、$h,V_3$ の重み $1,t-1$ での最低次数 $w$ に対し
+\[
+                 w(G)>D-N .
+\]
+ここでも $c$ から得た成分の逆冪を定理\ref{th:line-field-higher}と同様に展開する。
+特に $D>0$ である。以下 $D$ や $G$、$w$ はこの新しい表示について使う。
+
+\smallskip\noindent\textbf{二つの中心での位数。}
+$z=L-t,\ a=\ell/(\ell+z)$ と置く。まず
+\begin{equation}\label{eq:line-side-basic}
+                       D\ge La n\ge La\eta
+\end{equation}
+を示す。$F_1(0,x,y_1)$ で $x^i$ の係数が非零とする。
+これは $(y_1+\gamma)^n$ で割れ、さらに $m>i$ なら $(y_1+\gamma)^{n+m-i}$ で割れる。
+実際、$(y_1+\gamma)^{n+s}$ の係数は $[d^s]F$ の最高 $y$ 係数から来て、
+$s<m$ なら $x^{m-s}$ で割れるからである。
+従ってこの $x^i$ の係数の $y_1$ 指数の幅は $b=\max(n,N-i)$ 以上である。
+一方 $R_1(0)=0$ により、ここに現れる $y_1$ 指数 $j$ は
+\[
+             L(i-j)_++\ell(j-i)_++t\min(i,j)\le D
+\]
+を満たす。ただし $u_+=\max(u,0)$ とする。
+最小と最大の $j$ にこの式を使えば
+\[
+               D\ge ti+za b,\qquad
+               D\ge\ell b-(\ell-t)i
+\]
+を得る。実際、最小値を $j_0$ として $D-ti$ は
+$z(i-j_0)$ と $\ell(b-i+j_0)$ の双方以上である。
+その最大値は $za b$ 以上であり、第二式には $j_0\ge0$ を使う。
+$b\ge n$ から二式を $i=an$ の前後で使えば式\eqref{eq:line-side-basic}となる。
+
+$t=1$ なら $za>1$ で、$b=\max(n,N-i)$ を保つと $D\ge m+za n$ となる。
+$w(G)$ は $Y$ の任意の非零係数の $X$ の指数幅以下だから、
+\[
+ w(G)\le(1/L+1/\ell)D,\qquad N\le 2D/(1+za)
+\]
+である。$L\ge5$ より $1/L+1/\ell+2/(1+za)\le1$ となり矛盾する。
+
+次に $I=\deg_x F_1=\deg_x F\ge m$ に着目する。$[x^I]F_1$ に現れる最小の
+$d$ 指数を $r$ とする。$y_1=-\gamma-\beta d+Z$ と置けば $y+\beta=Z/d$ である。
+$[x^I d^s]F$ は $(y+\beta)^{\max(m-s,0)}$ で割れるから、
+$[x^I]F_1$ の $d^r Z^j$ に寄与する項では
+\[
+             r=n+s-j,\qquad j\ge m-s,\qquad 2j\ge N-r
+\]
+となる。$r$ の最小性から $d^r$ の係数では $y_1=-\gamma+Z$ としてよく、
+$\gamma\ne0$ より元の $y_1$ 指数の幅は $\eta-r/2$ 以上である。
+一方、標準表示から $x^I$ を得るには全ての $C_3$ から $xy_1$ を取る必要がある。
+これは同じ指数差で最大の $C_3$ 指数の項が最高の $x$ 次数で消えないためである。
+従って先と同じ両端の比較から
+\[
+           D\ge r+tI+za(\eta-r/2),\qquad
+           D\ge tI+\min(za,2)\eta .
+\]
+第二式は $r\ge2\eta$ なら $D\ge r+tI$ からも従う。
+特に $z=1,2$ なら $za<2$ なので、
+$D\ge t m+za\eta$ と式\eqref{eq:line-side-basic}を合わせて
+\[
+                     D\ge\frac{La(2t+za)}{La+t}\eta
+\]
+を得る。
+
+\smallskip\noindent\textbf{重み三。}
+$t=3$ とする。$\psi$ は一次だから $h^2$ を法として $\lambda X+\mu$ と一致し、
+$\lambda\ne0$ である。$P=\max(i+j),\ B'=\max(-\ell i+3j)$ と置くと
+\[
+            w(G)\le 2\frac{\ell P(G)+B'(G)}{\ell+3}
+                  \le \frac23 D-\frac{2\ell\min(za,2)}{3(\ell+3)}\eta .
+\]
+実際、最初の不等式は $Y-\lambda X-\mu$ で等号となり、これを因子に持たなければ
+$Y=\lambda X+\mu$ への制限で $w(G)\le P(G)+B'(G)/\ell$ となる。
+第二の不等式には $P(G)\le I,\ B'(G)\le D$ を使った。
+$L=5$ なら $D\ge25\eta/6,\ za=3/2$、$L\ge6$ なら
+$D\ge La\eta\ge21\eta/5,\ za\ge2$ である。
+いずれも右辺は $D-2\eta$ 以下となり矛盾する。
+
+\smallskip\noindent\textbf{重み四以上の比較。}
+まず $4\le t\le L-1,\ L\ge6$ とする。$h_0=t-1,\ b=1/L+1/\ell$ とし、
+\[
+      \sigma=\begin{cases}
+               1-2/(La) & (z\ge3),\\
+               1-2(La+t)/(La(2t+za)) & (z=1,2)
+              \end{cases}
+\]
+と置けば $w(G)>\sigma D$ である。各 Laurent 多項式に対し
+\[
+       A=\max(Li+tj),\quad B'=\max(-\ell i+tj),\qquad
+       D'=\frac{\ell A+L B'}{L+\ell}
+\]
+と置く。$D'$ は積に対し加法的で $D'(G)\le D$ だから、
+$w(g)>\sigma D'(g)$ となる非単元既約因子 $g$ がある。
+$e=D'(g),\ k=\deg_Yg$ とする。$k=0$ なら $e=1/b$ かつ $w(g)\le1$ なので矛盾する。
+ここでは次の数値評価を使う。
+\[
+ \begin{gathered}
+   \sigma(2\sigma-h_0/t)\ge b h_0/t,\qquad
+   \sigma/b-1> h_0-\sigma t,\qquad \sigma>b,\qquad \sigma t\ge t-2,\\
+   \sigma L(c_0\ell+t)/(L+\ell)>h_0,\qquad
+   c_0=\begin{cases}1&(z\ge2),\\2&(z=1).\end{cases}
+ \end{gathered}
+\]
+実際、$z\ge3$ では $t=u+4,\ L=u+v+7$、
+$z=1,2$ では $L=u+6,\ t=L-z$ と書く。
+各式の左辺から右辺を引き、分母を払うと、いずれも
+$u,v$ について全係数が非負で定数項が正の多項式になる。
+
+$k\ge2$ なら定理\ref{th:line-field-higher}の終結式の比較で
+\[
+    w(g)(w(g)-h_0)/h_0\le b((2k-1)e-tk^2)\le b e(e-t)/t .
+\]
+実際、終結式の最高指数と最低指数をそれぞれ $A/L,-B'/\ell$ を使って抑える。
+$e\ge2t$ だから $w(g)>\sigma e$ を代入すれば
+$\sigma(\sigma e-h_0)<b h_0(e-t)/t$ となり、第一の数値評価に反する。
+ここで両辺の差は $e=2t$ で非負で傾きも正である。
+
+$k=1$ なら $Y$ の係数の指数幅 $b_1$ に対し
+$\sigma(t+b_1/b)<w(g)\le h_0+b_1$ である。
+第二の数値評価から $b_1=0$ となる。従って単元倍で $g=Y-\ell_1(X)$ と書ける。
+$\ell_1$ が定数なら $\psi$ が非定数で次数が $t-2$ 以下であることから
+$w(g)\le t-2\le\sigma t$ となり、矛盾する。
+また $\ell_1$ に絶対値 $c_0$ 以上の指数があれば
+$e\ge L(c_0\ell+t)/(L+\ell)$ だから最後の数値評価に反する。
+従って $z=1$、すなわち $t=L-1$ が必要であり、
+$w(g)>\sigma t\ge t-2$ から
+\[
+       \psi(h)\equiv\ell_1(X)=\lambda X+\mu+\delta X^{-1}\pmod{h^{t-1}}
+\]
+を得る。残る $L=5,\ t=4$ でも $1,X,X^{-1}$ が
+$\C[h]/(h^3)$ の基底であるからこの合同が成り立つ。
+
+\smallskip\noindent\textbf{再び反対側の排除。}
+$L\ge5,\ t=L-1$ とし、$\delta\ne0$ と仮定する。
+$P=\max(i+j),\ B'=\max(-\ell i+tj)$ とすると
+\[
+       w(G)\le\frac{t-1}{2\ell}\big(\ell P(G)+B'(G)\big)
+             \le\frac{t-1}{2\ell}\left(\ell\frac{D-a\eta}{t}+D\right).
+\]
+実際、$Y-\ell_1(X)$ で第一式は等号となる。この因子を持たなければ
+証明の冒頭と同じ Laurent 指数幅の比較により
+$w(G)\le2(\ell P(G)+B'(G))/(\ell+t)$ であり、
+$(t-1)(\ell+t)\ge4\ell$ を使えばよい。
+第二式は $P(G)\le I,\ B'(G)\le D$ と $D\ge tI+a\eta$ から従う。
+一方、$D\ge La(2t+a)\eta/(La+t)$ を代入すると
+\[
+ \begin{aligned}
+   D-2\eta-w(G)
+      &\ge \frac{2L-1}{L^2-1}D-\left(2-\frac{(t-1)a}{2t}\right)\eta\\
+      &\ge\frac{L^3-3L^2-8L+6}{2(L+2)(L^2+L-1)}\eta\ge0 .
+ \end{aligned}
+\]
+これは $w(G)>D-N$ に反する。よって $\delta=0$ であり、$\psi=\psi_3$
+は非定数で次数が $K-2$ 以下だから $\lambda\ne0$ である。
+\end{proof}

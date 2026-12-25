@@ -420,6 +420,112 @@ def second_width_tests():
     print('second width: denominator', pairs, 'resultant', cases)
 
 
+def edge_tests():
+    import sympy as sp
+    from math import comb
+    # Weighted initial equations of the central fibre for lambda=kappa=1.
+    # Count standard monomials directly, without using the length formula.
+    for K in range(1, 4):
+        h = sp.symbols('h0:'+str(K+1))
+        jet = []
+        for i in range(2*K):
+            a = sum(h[j]*h[i-j] for j in range(K+1) if 0 <= i-j <= K)
+            a += sum(h[j]*jet[i-1-j] for j in range(min(i, K+1)))
+            jet.append(sp.expand(a))
+        eq = jet[K:] + [h[K]**2+h[K]*jet[K-1]]
+        gb = sp.groebner(eq, *h, order='grevlex', domain=sp.QQ)
+        assert gb.is_zero_dimensional
+        lead = [p.LM(order=gb.order).exponents for p in gb.polys]
+        current = {(0,)*(K+1)}
+        count = 0
+        while current:
+            count += len(current)
+            new = set()
+            for a in current:
+                for i in range(K+1):
+                    b = a[:i] + (a[i]+1,) + a[i+1:]
+                    if not any(all(x >= y for x, y in zip(b, t)) for t in lead):
+                        new.add(b)
+            current = new
+        assert count == comb(2*K+2, K+1)
+        # Reciprocal of 1-sH(s). Its nth coefficient represents the other class.
+        n = K+1
+        e = [sp.Integer(1)]
+        for i in range(1,2*n+1):
+            e.append(sp.expand(sum(h[j]*e[i-1-j] for j in range(min(i,n)))))
+        assert all(gb.reduce(e[i])[1] == 0 for i in range(n+1,2*n+1))
+        for cls in (-h[K], e[n]):
+            t = sp.Integer(1)
+            for i in range(n):
+                t = gb.reduce(sp.expand(t*cls))[1]
+                assert t != 0
+            assert gb.reduce(sp.expand(t*h[0]))[1] == 0
+        print("central fibre K", K, "length", count, "both top powers nonzero")
+    x, c, k, lam, eta, mu, b1, b2, b3 = sp.symbols('x c k lam eta mu b1 b2 b3')
+    B = mu*x**3+b1*x**2+b2*x+b3
+    D = sp.resultant(k*c**2+(lam*x**2+eta)*c+1, 2*lam*x*c+B, c)
+    assert sp.expand(D-(k*B**2-2*lam*x*(lam*x**2+eta)*B+4*lam**2*x**2)) == 0
+    assert sp.expand(D.coeff(x,6)-mu*(k*mu-2*lam**2)) == 0
+    for q in range(6, 1002, 2):
+        S = F(5,9) if q==6 else F(1,2)
+        eps = 1-F(2,q)
+        assert (S-F(1,q))*(q+3) >= 3+eps-F(2,q)
+        assert 4*S+3+eps < 6
+    for n, D2 in product((2,3),range(4,8)):
+        if 2*n <= D2:
+            assert ((2*n-1)*D2-2*n*n)//3 < F((D2+1)*(D2-3),4)
+    # Verify the polynomial positivity arguments for the next denominator.
+    u,v = sp.symbols('u v', nonnegative=True)
+    for L, t in ((u+v+7,u+4),(u+6,u+4),(u+6,u+5)):
+        ell = L+1
+        a = ell/(ell+L-t)
+        b = 1/L+1/ell
+        sigma = 1-2/(L*a) if L==u+v+7 else 1-2*(L*a+t)/(L*a*(2*t+(L-t)*a))
+        T = t-1
+        for val in (sigma-b, sigma*(2*sigma-T/t)-b*T/t,
+                    sigma/b-1-T+sigma*t, sigma*t-t+2, sigma*L*((2 if t==u+5 else 1)*ell+t)/(L+ell)-T):
+            for poly in sp.fraction(sp.cancel(val)):
+                P = sp.Poly(poly,u,v)
+                assert P.eval({u:0,v:0})>0 and min(P.coeffs())>=0
+    print('edge: central resultant, 498 cutoffs, 6 small widths, 15 signs')
+
+
+def repeated_edge_tests():
+    import sympy as sp
+    u, v, w = sp.symbols('u v w')
+    count = 0
+    for z, h, c0 in [(1,v+4,2), (2,v+3,2), (3+w,v+2,1)]:
+        r = 2+u
+        t, L = r+h, r+h+z
+        ell = L+r
+        # A = L*ell. Write sigma = S/A, B = B0/A, a = ell/(ell+z).
+        A = L*ell
+        S = A-(r+1)*(ell+z)
+        B0 = ell+L
+        signs = [S-B0, S*(2*t*S-h*A)-B0*h*A,
+                 S*L*(c0*ell+t)-h*A*(L+ell)]
+        if c0 == 2:
+            signs.append(2*ell*t*S-h*(ell*(A-ell)+A*t))
+        for expr in signs:
+            P = sp.Poly(expr, u, v, w)
+            assert P.eval({u:0,v:0,w:0})>0 and min(P.coeffs())>=0
+            count += 1
+    terminal = set()
+    for K in range(6, 201):
+        L = K+1
+        indices = {2}
+        for r in range(2, L-4):
+            if r in indices:
+                indices.update((r+1, r+2))
+        for r in indices:
+            if r > L-5:
+                assert L-4 <= r <= L-3
+                terminal.update((b-r, i) for b in range(r+1,L)
+                                for i in range(1,L-b))
+    assert terminal == {(1,1),(2,1),(1,2)}
+    print("repeated edge: polynomial signs", count, "terminal", sorted(terminal))
+
+
 if __name__ == "__main__":
     diagonal()
     third()
@@ -432,3 +538,5 @@ if __name__ == "__main__":
     width_tests()
     shifted_tests()
     second_width_tests()
+    edge_tests()
+    repeated_edge_tests()

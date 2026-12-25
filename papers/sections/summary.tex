@@ -184,6 +184,20 @@ $v=2,3$ は補正次数を問わず排除される（定理\ref{th:line-field-hi
 $K\ge3$ なら簡約後の $a$ の初項は $c_*/d_*$ に比例する。
 このとき初項を消した後の多項式 $U_2$ の全次数も $K$ に決まる
 （定理\ref{th:line-field-slope}、\ref{th:line-field-edge}）。
+さらに $f=Y=0$ の座標環から根のスキームを復元し、重複度を込めて
+\[
+              \deg p=\binom{2K+2}{K+1}
+\]
+を得る（定理\ref{th:line-edge-one}）。これは重根も許し、最初の値は $6,20,70,252$ である。
+従って $K$ は $\deg p$ から一意に決まり、全ての $K$ で $W_*\sim c_*/d_*$ を得る。
+$K\ge2$ では最初の二回の補正に同じ行列成分を使える
+（定理\ref{th:line-edge-two}、\ref{th:line-edge-side}）。
+さらに $K\ge6$ では定理\ref{th:line-edge-repeat}によりこれを反復し、
+最後の切り詰めに残る項は $d^r$ を除くと $dh,d^2h,dh^2$ の三つに限られる。
+根のスキームの座標環には行列成分から重みが入り、$n=K+1$ として
+その随伴次数環は $\operatorname{Gr}(n,2n)$ の偶数次コホモロジー環となる。
+$K\ge2$ では根の座標の初項が、補正に使う成分に応じて普遍商束または
+普遍部分束の最高 Chern 類の定数倍になる（定理\ref{th:line-edge-graded}）。
 正則な座標変換への移行と固定点の排除は未解決である。
 固定の場合の一つには定理\ref{th:line-six-jets}の比較と
 定理\ref{th:line-norm}のノルムの計算があり、系\ref{cor:line-minimal}の

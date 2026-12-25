@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月25日\quad v0.101（研究草稿）}
+\date{2026年12月25日\quad v0.102（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -728,6 +728,23 @@ $v=2,3$ は補正次数を問わず排除される（定理\ref{th:line-field-hi
 $K\ge3$ なら簡約後の $a$ の初項は $c_*/d_*$ に比例する。
 このとき初項を消した後の多項式 $U_2$ の全次数も $K$ に決まる
 （定理\ref{th:line-field-slope}、\ref{th:line-field-edge}）。
+さらに $f=Y=0$ の座標環から根のスキームを復元し、重複度を込めて
+\[
+              \deg p=\binom{2K+2}{K+1}
+\]
+を得る（定理\ref{th:line-edge-one}）。これは重根も許し、最初の値は $6,20,70,252$ である。
+従って $K$ は $\deg p$ から一意に決まり、全ての $K$ で $W_*\sim c_*/d_*$ を得る。
+$K\ge2$ では最初の二回の補正に同じ行列成分を使える
+（定理\ref{th:line-edge-two}、\ref{th:line-edge-side}）。
+さらに $K\ge6$ では定理\ref{th:line-edge-repeat}によりこれを反復し、
+最後の切り詰めに残る項は $d^r$ を除くと $dh,d^2h,dh^2$ の三つに限られる。
+根のスキームの座標環には行列成分から重みが入り、$n=K+1$ として
+その随伴次数環は $\operatorname{Gr}(n,2n)$ の偶数次コホモロジー環となる。
+$K\ge2$ では根の座標の初項が、補正に使う成分に応じて普遍商束または
+普遍部分束の最高 Chern 類の定数倍になる（定理\ref{th:line-edge-graded}）。
+ここで用いるコホモロジー環の表示は古典的である\cite[式(1)--(2)]{BCF97Grass}。
+本稿では $d$ に沿う二つの表示を比較し、重根を許す中心からこの表示と
+二つの Chern 類がどのように生じるかを示す。
 この補正では一般に $c,d$ の分母を許し、もとの行列の次数を下げる
 正則な剪断が得られるかは未解決である。
 
@@ -1229,6 +1246,11 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \input{sections/line-shift-start}
 \input{sections/line-field-shifted}
 \input{sections/line-field-slope}
+\input{sections/line-edge-one}
+\input{sections/line-edge-two}
+\input{sections/line-edge-side}
+\input{sections/line-edge-repeat}
+\input{sections/line-edge-graded}
 \input{sections/line-common-linear}
 \input{sections/line-general-kernel}
 \input{sections/line-off-power}

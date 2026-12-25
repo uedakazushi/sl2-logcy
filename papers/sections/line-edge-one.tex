@@ -1,0 +1,270 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{中心の零ファイバーと補正の係数から決まる長さ}
+\label{subsec:line-edge-one}
+
+$B_p$ の中心で $Y=0$ とすると、パラメータは $p$ の根を重複度込みで動く。
+この上で $d$ が直線の座標になることを用いて、根のスキームを
+行列式と補正多項式の有限個の係数だけから復元する。
+
+\begin{theorem}\label{th:line-edge-one}
+定理\ref{th:line-field-contact}の仮定の下で、$B_p$ の
+$q=2L_p,\ L_p=\deg p,\ v=q-1$ の場合を考える。
+$s=d^{-1},\ h=c/d^K,\ z=b-\kappa c,\ w=d^{K+1}B$ とし、
+定理\ref{th:line-field-slope}のように $h$ を平行移動して
+\[
+ d^{1-K}z=P(h,s)+s^{2K}w,\qquad
+ P(h,0)=\lambda h^2+\eta,\qquad P\in\C[h,s],\quad\lambda\ne0
+\]
+と書く。ここで $P$ は $B$ を含まない部分を表す。
+不定元 $H_0,\ldots,H_K$ により
+\[
+ H(s)=\sum_{j=0}^K H_j s^j,\qquad A_i=[s^i]P(H(s),s)
+\]
+と置く。このとき次の同型がある。
+\begin{equation}\label{eq:line-edge-one-ring}
+ \chi\colon
+ \frac{\C[H_0,\ldots,H_K]}
+ {(A_K,\ldots,A_{2K-1},\ 1+\kappa H_K^2+H_K A_{K-1})}
+ \ \xrightarrow{\ \sim\ }\ S_0=\C[u]/(p(u)).
+\end{equation}
+実際、模型の $f=Y=0$ の座標環は $S_0[d]$ であり、
+$X=u,\ Z=0$、この上で $c=\sum_{j=0}^K\chi(H_j)d^{K-j}$ である。
+
+全ての $K$ に対して
+\[
+                      L_p=\binom{2K+2}{K+1}.
+\]
+特に $K=1$ では $B_1(x)=[s]P(x,s)$ として
+\[
+   L_p=\deg_x\big(\kappa B_1(x)^2
+       -2\lambda x(\lambda x^2+\eta) B_1(x)+4\lambda^2 x^2\big)=6 .
+\]
+さらにこのとき $[x^3]B_1=\lambda^2/\kappa$ であり、
+定理\ref{th:line-field-slope}の簡約で $W_*\sim c_*/d_*$ となる。
+\end{theorem}
+\begin{proof}
+\smallskip\noindent\textbf{中心上での $d$ の係数。}
+模型の変数は $X,Y,Z,\ f=Z(Z+1)-XY$ とし、修正前の環を $R=\C[X,Y,Z]$ とする。
+定理\ref{th:line-field-laurent}と定理\ref{th:line-field-plane}の被覆は
+\[
+           (f,Y,Z)=(\zeta^{L_p},x^2\zeta,t x\zeta)
+\]
+であり、$d_*\sim t^q=Z^q/(fY^{L_p})$ である。
+定理\ref{th:line-semigroup}の証明の $H_n$ を、ここでは $\mathcal H_n$ と書く。
+$d$ から $\mathcal H_{L_p}/(fY^{L_p})$ の適当な非零定数倍を引くと
+直線次数は $2L_p-1$ 以下になる。従って差に $f$ を掛ければ $R$ に入り、
+その $f^0$ の係数での $Y$ の分母は高々 $L_p-1$ 乗である。
+実際、同定理から差の $f$ の分母は高々一位で、$Y$ の負冪は
+$Z(Z+1)-f=XY$ による同定理の整除性で除ける。
+従って $D=fd\in R$ である。
+
+修正前の $f=0$ の $Z+1\ne0$ 上では
+$u=X/(Z+1)$ と置くと $Z=uY,\ X=u(1+uY)$ である。
+$Y$ を可逆にした表示で $\mathcal H_{L_p}|_{f=0}$ は
+$(Z+1)^{L_p}Y^{L_p}(p(Z/Y)-Y)$ である。上の差に $f$ を掛けたものを
+$f=0$ に制限すると、同じく $Y^{L_p}(p(Z/Y)-Y)$ で割れ、
+商の $Y$ の分母は高々 $L_p-1$ 乗である。
+最後の評価は割る式の $Y$ の定数項が $p_{L_p}Z^{L_p}\ne0$ であることによる。
+よってある $\delta\in\C^*$ と多項式 $J$ で
+\[
+         D|_{f=0}=(p(u)-Y)\big(\delta+YJ(u,Y)\big),\qquad
+         D(X,0,0)=\delta p(X)
+\]
+となる。
+
+模型上で $f=0$ の像は中心にあり、$Y=0$ も課せば $Z=0$ なので、
+上記の $Z+1\ne0$ の範囲で十分である。そこでは修正前の中心のイデアルは
+$(f,p(u)-Y)$ であり、修正は座標 $e=(p(u)-Y)/f$ を添加する。
+従って $f=Y=0$ の座標環は $S_0[e]$ で、$X=u,\ Z=0$ である。
+$D$ の表示を持ち上げると $d$ はこの環で $\delta e$ と $S_0$ の元の和になり、
+この環を $S_0[d]$ と書ける。
+
+\smallskip\noindent\textbf{$d$ の逆数を零にする座標。}
+$d$ を可逆にした環は $\C[s^{\pm1},h,w]$ である。
+$s,h,w$ の初項は代数的に独立で直線次数は $-q,q-1,2$ である。
+上記の被覆で
+\[
+ h_*\sim t^{q-1}x,\qquad
+ w_*=t^2(\rho\zeta+\sigma(x)),\qquad
+ \rho\in\C^*,\quad\sigma(0)=0 .
+\]
+実際、$c_*/t^{Kq+v}$ は平面座標の一次式で、指標 $1\bmod q$ より
+$x$ に比例する。$w=d^{K+2}(B/d)$ には定理\ref{th:line-field-laurent}の
+第二の座標の式を使い、指標 $-2\bmod q$ より定数項がない。
+また $X_*=Z^2/Y=t^2\zeta$ である。
+
+$f,Y,Z,X$ の直線次数は $0,0,1,2$ だから、いずれも $\C[s,h,w]$ に入る。
+実際、$s$ の負冪を含む単項式の直線次数は少なくとも $q$ である。
+$s=0$ で $f,Y$ は定数となり、その定数は零である。
+これは初項の式で $x=0$ とすると $f=\zeta^{L_p}$ は $s_* w_*^{L_p}$ の
+定数倍、$Y$ は零になることから分かる。同じく $X$ の $s=0$ での値は
+$X_0=\rho^{-1}w+\beta$、$\beta\in\C$ である。
+$Z$ は $s=0$ で定数となり、$\mathcal H_0/f$ の直線次数も $L_p<q$ なので
+$\mathcal H_0=Y^{L_p}(p(Z/Y)-Y)$ は $s=0$ で零となる。
+従って $Z|_{s=0}=0$ である。
+
+$f=sD$ と $Y$ の直線次数から
+\[
+       f=s\delta p(X_0)+O(s^2),\qquad
+       Y=s(\epsilon h+Q(w))+O(s^2)
+\]
+と書ける。ここで $\epsilon\ne0$ である。実際、零点のない体積形式の比較から
+\[
+ \frac{dX\wedge dY\wedge df}{(2Z+1)f}
+       =\mathrm{const}\cdot\frac{d(d)\wedge dc\wedge db}{d}
+       =\mathrm{const}\cdot ds\wedge dh\wedge dw
+\]
+であり、定数は非零である。二つ目の等号は $c=s^{-K}h$ と
+$b$ の $w$ 係数 $s^{K+1}$ による。左辺を $p(X_0)\ne0$ で $s=0$ において
+比較すれば $\epsilon\ne0$ を得る。
+
+\smallskip\noindent\textbf{両方向の準同型。}
+$S_0[[s]]$ 上で $X=u,\ Y/s=0$ を満たす $h,w$ を取れる。
+実際、$s=0$ の二式は可逆な三角形の座標変換であり、逐次決定の各段でも
+同じ可逆なヤコビ行列を使える。$p(u)=0$ より $D(u,0,Z)$ は $Z$ で割れる。
+従って $Z(Z+1)=f=sD(u,0,Z)$ と $Z|_{s=0}=0$ より $Z=f=0$ となる。
+この代入は $s$ を可逆にすると、上記の $S_0[d]$ で $d=s^{-1}$ としたことに等しい。
+従って $h=s^K c$ は $s$ の次数 $K$ 以下の多項式であり、
+$s^{K-1}z$ も $s$ の次数 $K-1$ 以下の多項式である。
+実際、これらは形式冪級数であり、$c,z$ は $d$ の多項式だからである。
+この $h$ の係数を $H_j$ の像に取れば、$s^{K-1}z=P(h,s)+s^{2K}w$ より
+$A_K,\ldots,A_{2K-1}$ の像は零で、$d=0$ における行列式から最後の関係も従う。
+従って式\eqref{eq:line-edge-one-ring}の準同型 $\chi$ が定まる。
+また $w|_{s=0}=-\chi(A_{2K})$ なので
+$u=-\rho^{-1}\chi(A_{2K})+\beta$ より $\chi$ は全射である。
+
+逆に同式の左辺を $S_1$ とし、$S_1[d]$ で
+\[
+ c=d^K H(1/d),\qquad z=\sum_{i=0}^{K-1}A_i d^{K-1-i},
+ \qquad b=\kappa c+z,\qquad a=(1+bc)/d
+\]
+とする。最後の関係により $a$ も多項式である。
+$d$ を可逆にすると $h=H(s)$ で、
+$w=s^{-2K}\big(s^{K-1}z-P(H(s),s)\big)$ も $s$ の多項式となる。
+従ってこの行列における $f,Y,Z$ は $d$ の多項式であると同時に
+$s$ の定数項のない多項式なので恒等的に零であり、$X$ も定数である。
+よって $S_0[d]\to S_1[d]$ が得られ、$X=u$ の像から $S_0\to S_1$ が定まる。
+これと $\chi$ の合成は $c$ の係数を比較すれば $S_1$ 上の恒等写像である。
+以上は $p$ に重根がある場合にも有効である。
+
+\smallskip\noindent\textbf{長さの計算。}
+$K\ge2$ または $\alpha=1$ とする。$0\le e\le 2K-1$ の範囲で
+\[
+        \deg_h [s^e]P\le e+2,\qquad
+        [s^e h^{e+2}]P=\lambda(\lambda/\kappa)^e
+\]
+である。実際、$K\ge2$ では補題\ref{lem:line-shift-start}で
+$b-B$ のうち $d$ 指数が $-K-1$ より大きい部分を取った結論である。
+$\alpha=1$ では定理\ref{th:line-field-contact}から従う。
+$H_j$ の重みを $j+1$ とすると、$A_i$ は $i\le2K-1$ に対し
+重み $i+2$ 以下で、その重みの部分は
+\[
+         A_i^+=[s^i]\frac{\lambda H(s)^2}{1-(\lambda/\kappa)sH(s)}
+\]
+である。最後の関係の重み $2K+2$ の部分は
+$\kappa H_K^2+H_K A_{K-1}^+$ である。
+
+これら $K+1$ 本の関係の指定した重みの部分の共通零点で
+$Q_0(s)=\sum_{i=0}^{K-1}A_i^+s^i$ と置くと
+\[
+          \lambda H(s)^2=(1-(\lambda/\kappa)sH(s))Q_0(s)
+\]
+が成り立つ。実際、次数 $2K-1$ までの係数は最初の $K$ 本の関係から一致し、
+次数 $2K$ では最後の関係を用いた。$H(s)$ と $1-(\lambda/\kappa)sH(s)$ は
+互いに素なので、$H(s)=0$ となる。
+従って $H_j=U_j^{j+1}$ として通常の次数で斉次化すると無限遠に共通零点がない。
+この置換は階数 $(K+1)!$ の有限自由な拡大である。
+Bézout の定理と式\eqref{eq:line-edge-one-ring}より
+\[
+         (K+1)!\,L_p=(2K+2)\prod_{i=K}^{2K-1}(i+2)
+                     =\frac{(2K+2)!}{(K+1)!}
+\]
+を得る。
+
+最後に $K=1$ とし、$x=H_0,\ C=H_1$ と書く。
+$B_1$ の次数は三以下である。実際、$s h^i$ が現れて $i\ge3$ なら
+$(i-2)(q-1)<q$ である。
+$S_1$ は
+\[
+      \kappa C^2+(\lambda x^2+\eta)C+1=0,\qquad
+      2\lambda x C+B_1(x)=0
+\]
+で与えられる。最初の式の商は $\C[x]$ 上自由階数二で、第二式の左辺による
+乗算の行列式は主張の多項式を $\kappa$ で割ったものである。
+余核 $S_1$ は有限次元だから行列式は非零で、その次数は単因子分解により
+$\dim_\C S_1=L_p$ に等しい。
+
+\smallskip\noindent\textbf{指数一の二つの純冪の排除。}
+$\mu=[x^3]B_1,\ \epsilon=1-2/q,\ V=3+\epsilon$ とし、
+$q=6$ なら $S=5/9$、$q\ge8$ なら $S=1/2$ とする。
+$d,h,B$ の重み $1,1-S,-1-\epsilon$ は $q$ で割った直線次数から
+$h$ の重みだけを下げる。補題\ref{lem:line-shift-start}の冒頭と同様に
+この重みで負となる底の非定数函数 $H$ を取る。
+$b-B$ のこの重みが $-1-\epsilon$ 以下の項を $B$ に加え $B'$ とする。
+$b-B'$ は $d,h$ の全次数二以下である。実際、$h^i d^{-e}$ で $e<i-2$
+なら $e>(i-2)(1-1/q)$ より $i\ge q+3$ であり、
+$(S-1/q)(q+3)\ge 3+\epsilon-2/q$ から $(1-S)i-e<-1-\epsilon$ となる。
+
+同補題の重み $L$ の議論で $d,h,B'$ の重みを $1,1,2$ とすると、
+$H$ の最高部を $d=1$ とした多項式 $G(x,y)$ で $x=h$、
+\[
+ y=\varphi(h)+T,\qquad \varphi(h)=\kappa h+\lambda h^2+\mu h^3+O(h^4)
+\]
+となる。$T$ は $B'$ に対応する。重み $(2,1),(1,2)$ による最大次数を
+$A,B_0$、代入後の $h,T$ の重み $S,V$ による最低次数を $w$ とすると
+$A(G),B_0(G)\le D<w(G)$ である。実際、最高部の関係は $ad=bc$ であり、
+重み $D$ の項の $h^iT^j$ は元の重み $D-Si-Vj$ を持つ。
+
+$\mu=0$ または $\mu=2\lambda^2/\kappa$ と仮定し、順に
+\[
+         g=y-\kappa x-\lambda x^2,\qquad
+         g=x-y/\kappa+\lambda y^2/\kappa^3
+\]
+を取ると $r=\ord_0 g(h,\varphi(h))\ge4$ である。
+$g=0$ の径数を順に $x,y$ とすれば $h$ の位数は一、$T$ の位数は $r$ であり、
+$w(g)=w_0=\min(Sr,V)$ である。以下後者では $A,B_0$ を交換する。
+$G=g^b G_1,\ g\nmid G_1$ とする。$G_1$ のこの曲線への制限は非零で、
+径数について次数 $B_0(G_1)$ 以下なので、$\Lambda=\max(S,V/r)$ と置くと
+$w(G_1)\le\Lambda B_0(G_1)$ である。$r=\infty$ では $V/r=0$ とする。
+$A(g)=4,\ B_0(g)=2$ より
+\[
+   D<w(G)\le w_0 b+\Lambda\min\{D-2b,2(D-4b)\}.
+\]
+ところが $\Lambda<1,\ w_0<4$ であり、$4\Lambda+w_0\le4S+V<6$ である。
+実際、$4\le r\le V/S$ では $(r-4)(V/r-S)\ge0$ を使う。
+従って $b=0,D/6,D/4$ で右辺は全て $D$ 以下であり矛盾する。
+これで $\mu(\kappa\mu-2\lambda^2)\ne0$、従って $L_p=6$ を得た。
+
+
+\smallskip\noindent\textbf{指数一での係数の決定。}
+今や $q=12$ なので、同じ議論で $S=1/3,\ V=23/6$ としてよい。
+実際、$(S-1/q)(q+3)=15/4>3+\epsilon-2/q$ である。
+$w(g)>D_g=(A(g)+B_0(g))/2$ となる $G$ の既約因子を取る。
+$n=\deg g$ とすれば $D_g\ge3n/2$ であり、$n\ge4$ では
+補題\ref{lem:line-contact-delta}から
+\[
+       (n-1)(n-2)\ge 2\delta_0>
+       \frac{(3n/2)(3n/2-S-V)}{SV}>(n-1)(n-2)
+\]
+となる。$n=3$ では $w(g)>9/2>\max(3S,S+V)$ なので、
+局所座標 $h,T$ の重み $1,2$ による最低次数は四以上であり、
+同補題から $2\delta_0\ge4$ となる。一次式も $2S<3/2$ から不可能である。
+従って $g$ は一次項を $y-\kappa x$ とする既約二次式に取れる。
+$x^2,y^2$ の双方を含めば $D_g=4>V$ であり、
+どちらか一方だけが二次の部分なら三次までの一致から先ほど除いた $\mu$ の値になる。
+
+$x^2,xy$ をともに含むとし、$G=g^bG_1,\ g\nmid G_1$ と書く。
+$A(g)=4,\ B_0(g)=3$ で $r=\ord_0 g(h,\varphi(h))>7/(2S)$ である。
+$g=0$ で $y$ は分子二次、分母一次の $x$ の有理函数であり、
+$G_1$ を制限して分母を払った分子は次数 $\deg G_1+\deg_y G_1\le 3B_0(G_1)/2$
+以下である。よって $\Lambda'=3SV/7=23/42$ とすると
+\[
+ D<w(G)\le Vb+\Lambda'\min\{D-3b,2(D-4b)\}.
+\]
+$b=0,D/5,D/4$ で右辺は $V+2\Lambda'<5$ と $V<4$ により $D$ 以下となり矛盾する。
+$y^2,xy$ でも両変数を入れ替えて同じである。従って二次の部分は $xy$ の定数倍で、
+$\varphi(h)$ は $\kappa h/(1-\lambda h/\kappa)$ と三次まで一致する。
+このとき定理\ref{th:line-field-slope}の $W$ における $d^0 h^3$ の係数は
+$\lambda-(\kappa/\lambda)\mu=0$ となるので、同定理の $j=1,\ s=0$ を得る。
+
+\end{proof}

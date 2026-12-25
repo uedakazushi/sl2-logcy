@@ -1,0 +1,179 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{一つの成分による補正の反復}
+\label{subsec:line-edge-repeat}
+
+残る指数が大きい場合にも、一段ごとに新しい不等式を作る必要はない。
+分母を払う指数を段数で割ると、片側の成分を変えずに済む範囲を一様に評価できる。
+
+\begin{theorem}\label{th:line-edge-repeat}
+定理\ref{th:line-edge-side}の記号を用い、$K\ge6,\ L=K+1$ とする。
+$C=xy+R_0(d)$ の $x$ を固定する。$r=2$ から始めて
+\[
+  y_r=d^r y-T_r(d),\qquad
+  C^{(r)}=d^r C-xT_r(d)-E^{(r)}(d)=xy_r+R_r(d)
+\]
+と置く。$T_r$ は次数 $r$ 未満、定数項非零とし、$E^{(r)}$ は $d^r C-xT_r(d)$ のうち
+$T_0=d^KB$ と $h$ を含まず $d$ 指数が $r$ より大きい項の和とする。$C^{(r)}$ のうち $T_0$ を含まず
+$d$ 指数が $r$ より大きい項の和を $U^{(r)}$ とする。
+
+次の規則で $L-4\le r\le L-3$ となるまで進められる。
+初めに $T_2$ は一次式で、$U^{(2)}$ の全次数は $L-1$ 以下にできる。
+$2\le r\le L-5$ では $U^{(r)}$ は非零で、その全次数 $t$ と
+次数 $t$ の部分を $d=1$ とした $\psi(h)$ は
+\[
+    z=L-t\in\{1,2\},\qquad
+    \psi(h)\equiv\lambda_r X+\mu_r\pmod{h^{t-r}},\qquad
+    \lambda_r\ne0
+\]
+を満たす。従って $T_{r+z}=d^z T_r+\lambda_r$ とすれば、
+$U^{(r+z)}$ の全次数は再び $L-1$ 以下となる。
+特に増分は一または二で、補正する側は変わらない。
+最終段で残り得る $U^{(r)}$ の項 $d^b h^i$ は
+\[
+            b>r,\quad i\ge1,\qquad (b-r)+i\le3
+\]
+を満たす。
+\end{theorem}
+
+\begin{proof}
+定理\ref{th:line-edge-side}の $C_3$ はここでの $C^{(1)}$ に当たる。
+同定理の $\gamma,\lambda$ について $T_2=d\gamma+\lambda$ とすればよい。
+実際、一般に主張の合同があれば
+$d^z C^{(r)}-\lambda_r x$ のうち $d$ 指数が $r+z$ より大きく
+$T_0$ を含まない部分では、全次数 $L$ の項の $h$ 指数は $t-r$ 未満である。
+この範囲で $x$ の全次数 $L$ の部分は $d=1$ で $X$ と一致する
+（$u=b$ の場合は補題\ref{lem:line-shift-start}）。
+従って $h$ によらない項を除くと全次数は $L-1$ 以下に下がる。
+同じ議論を $r=1,\ z=1$ にも使った。
+ここで $R_r=d^r R_0-E^{(r)}$ は次数 $2L+r$、定数項零である。
+実際、$E^{(r)}$ の次数は高々 $L+r-1$ である。
+
+以下 $2\le r\le L-5$ で全次数の上界を仮定する。
+$U^{(r)}=0$ なら $t=r$ と約束し、それ以外では
+$t\ge r+2$ である。$z=L-t,\ \ell=L+r$ と置く。
+$V_r=C^{(r)}-U^{(r)}$ とすると $\nu'(V_r)=r$ である。
+実際、$d,h,T_0$ の重み $1,0,-1$ では $V_r$ の初項に
+$-p_0 d^{r+1}T_0$ が現れ、$xT_r(d)$ の $T_0$ を含む項はこれより低い。
+従って $d,h,V_r$ の初項は独立である。
+
+\smallskip\noindent\textbf{分母の二つの評価。}
+前定理と同じ $H,F=d^mH$ を用い、$m=0$ で $F$ が $d$ で割れる場合は
+その因子を全て除いておく。依然 $\nu'(F)<m$ である。
+$F_r=d^nF\in\C[d,x,y_r]$ となる最小の $n\ge0$ は
+\[
+      n=\max_s\{r\deg_y[d^s]F-s\}\ge rm .
+\]
+実際、$y=(y_r+T_r(d))/d^r$ を代入し、最小の $d$ 指数で
+$x^i(y_r+T_r(0))^j$ の独立性を使う。$m>0$ なら
+$(1+x(y+\beta))^m\mid F(0,x,y)\ne0$ を使った。
+\[
+       N=m+n,\qquad \eta=N/(r+1),\qquad a=\ell/(\ell+z)
+\]
+と置く。$F_r$ の標準表示 $d^s (C^{(r)})^j x^i,\ d^s(C^{(r)})^j y_r^i$
+で $s+tj+Li,\ s+tj+\ell i$ の最大値を $D$ とし、$I=\deg_xF_r$ とする。
+すると
+\begin{equation}\label{eq:line-repeat-denom}
+       D\ge La\,n/r\ge La\eta,\qquad D\ge tI+a\eta .
+\end{equation}
+
+第一式には $F_r(0,x,y_r)\ne0$ の $x^i$ の非零係数を取る。
+これは $(y_r+T_r(0))^{\lceil n/r\rceil}$ で割れるので指数幅は $n/r$ 以上である。
+$R_r(0)=0$ だから前定理の両端の比較で
+$D\ge ti+za n/r$ かつ $D\ge\ell n/r-(\ell-t)i$ である。
+$i=an/r$ の両側で使い分ければよい。
+
+第二式には $[x^I]F_r$ の最小 $d$ 指数 $p$ を取る。
+$y_r=-T_r(d)-\beta d^r+Z$ として $y+\beta=Z/d^r$ を代入する。
+$[x^I d^s]F$ は $(y+\beta)^{\max(m-s,0)}$ で割れるので、
+$d^p Z^j$ に寄与する項は
+$p=n+s-rj,\ j\ge m-s$、従って $(r+1)j\ge N-p$ を満たす。
+$p$ の最小性から元の $[d^p x^I]F_r$ の $y_r$ 指数幅は
+$\eta-p/(r+1)$ 以上である。この $x$ 次数では各 $C^{(r)}$ から必ず
+$xy_r$ を取るため、前定理と同じく
+\[
+      D\ge p+tI+za\max(0,\eta-p/(r+1))
+          \ge tI+\min(za,r+1)\eta
+\]
+を得る。これで式\eqref{eq:line-repeat-denom}を得た。
+
+\smallskip\noindent\textbf{一様な接触の評価。}
+$d,h,V_r$ の重みを $1,1,t$ とすれば、前定理と同じ積の関係から
+$x,y_r$ の重みは $L,\ell$ であり、$d=1$ での最高部は $X,p_0q_0/X$ である。
+$Y=\psi(h)+V_r$（$t=r$ なら $\psi=0$）として、$F_r$ の最高部を
+$G(X,Y)$ と書く。$h,V_r$ に重み $1,j_0=t-r$ を与えた最低次数を $w$ とし、
+\[
+        B=1/L+1/\ell,\qquad \sigma=1-\frac{r+1}{La}
+\]
+と置く。$\nu'(F_r)<N$ と前定理と同じ逆冪の展開から
+\[
+          w(G)>D-N\ge\sigma D .
+\]
+$t=r$ なら $w(G)\le BD$ だが、$z=L-r\ge5$ より
+$L\ell(\sigma-B)=r(z-5)+z(z-4)>0$ なので矛盾する。
+
+$t>r$ とする。前定理と同じく $X^iY^j$ に対し
+\[
+ A=\max(Li+tj),\qquad B'=\max(-\ell i+tj),\qquad
+ D'=\frac{\ell A+L B'}{L+\ell}
+\]
+と置く。ここで次の不等式を使う。
+\begin{equation}\label{eq:line-repeat-sign}
+ \begin{gathered}
+    \sigma>B,\qquad
+    \sigma(2\sigma-j_0/t)>B j_0/t,\qquad
+    \sigma L(c_0\ell+t)/(L+\ell)>j_0,\qquad
+    c_0=\begin{cases}2&z=1,2,\\1&z\ge3.\end{cases}
+ \end{gathered}
+\end{equation}
+また $z=1,2$ では
+\begin{equation}\label{eq:line-repeat-sign-2}
+          La-r-1>\frac{j_0}{2\ell}
+                  \left(\ell\frac{La-a}{t}+La\right).
+\end{equation}
+これらは $L=r+z+j_0$ を代入して確認できる。
+具体的には $r=2+u$ とし、$(z,j_0)$ に
+$(1,4+v),(2,3+v),(3+w',2+v)$ を順に用いる。
+いずれの差も正の分母を払った分子が $u,v,w'$ の非負係数の多項式で、
+定数項が正である。さらに $La>t$ から $\sigma t>j_0-1$ である。
+
+$D'(G)\le D$ なので、$w(g)>\sigma D'(g)$ となる非単元既約因子 $g$ を取れる。
+$e=D'(g),\ k=\deg_Yg$ と置く。$k=0$ なら $e=1/B$、$w(g)\le1$ だから
+式\eqref{eq:line-repeat-sign}の第一式に反する。
+$k\ge2$ なら前定理の終結式の比較から
+\[
+          w(g)(w(g)-j_0)/j_0
+          \le B((2k-1)e-tk^2)\le B e(e-t)/t
+\]
+となる。$e\ge2t$ であるから第二式と矛盾する。
+実際、$\sigma(\sigma e-j_0)-B j_0(e-t)/t$ は $e=2t$ で正で、
+傾き $\sigma^2-Bj_0/t$ も正である。後者は $\sigma<j_0/t$ なら第二式から、
+$\sigma\ge j_0/t$ なら第一式から従う。
+
+従って $k=1$ である。$Y$ の係数は $h=0$ で非零である。
+消えれば $w(g)>0$ により定数項も消え、共通因子を持つからである。
+よって $w(g)\le j_0$ であり、$Y$ の係数の指数幅 $b_1$ に対し
+\[
+         j_0>\sigma e\ge\sigma(t+b_1/B)>j_0-1+b_1
+\]
+となる。従って単元倍で $g=Y-\ell_1(X)$ と書ける。
+$w(g)>j_0-1$ は $\ell_1(X)\equiv\psi(h)\pmod{h^{j_0}}$ を意味する。
+$\psi$ は非定数で次数 $j_0-1$ 以下なので $\ell_1$ は非定数である。
+絶対値 $c_0$ 以上の指数があると $e\ge L(c_0\ell+t)/(L+\ell)$ であり、
+式\eqref{eq:line-repeat-sign}の第三式に反する。これで $z=1,2$ かつ
+$\ell_1$ の指数は $-1,0,1$ に限られる。
+
+\smallskip\noindent\textbf{同じ側にとどまること。}
+$X^{-1}$ の係数が非零なら、$P=\max(i+j)$ として前定理の最後の評価を使える。
+実際、$j_0\ge3$ かつ $\ell=t+z+r\le3t$ から $j_0(\ell+t)\ge4\ell$ である。
+従って
+\[
+    w(G)\le\frac{j_0}{2\ell}(\ell P(G)+B'(G))
+           \le\frac{j_0}{2\ell}\left(\ell\frac{D-a\eta}{t}+D\right)
+           \le D-(r+1)\eta .
+\]
+最後は右辺との差が $D$ に関して増加することと、
+$D\ge La\eta$、式\eqref{eq:line-repeat-sign-2}による。これは矛盾である。
+従って $\ell_1=\lambda_r X+\mu_r,\ \lambda_r\ne0$ である。
+以上で増分 $z$ の操作を繰り返せる。最後は $L-4\le r\le L-3$ だから、
+$b+i\le L-1$ より主張の上界を得る。
+\end{proof}

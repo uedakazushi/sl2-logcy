@@ -1,0 +1,111 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{根のスキームのフィルトレーションと二つの最高 Chern 類}
+\label{subsec:line-edge-graded}
+
+\begin{theorem}\label{th:line-edge-graded}
+定理\ref{th:line-edge-one}の状況で $n=K+1$ とし、
+式\eqref{eq:line-edge-one-ring}の $H_j$ に重み $j+1$ を与えた増大フィルトレーションを
+$\chi$ で $S_0=\C[u]/(p(u))$ に移す。このとき
+\[
+          \operatorname{gr} S_0\simeq
+          H^{2\bullet}(\operatorname{Gr}(n,2n),\C)
+\]
+が次数付き環として成り立つ。特にフィルトレーションの最高次数は $n^2$ である。
+
+さらに $K\ge2$ なら、根のスキーム上の座標 $u=X$ の次数はちょうど $n$ である。
+定理\ref{th:line-edge-two}または定理\ref{th:line-edge-side}の補正に使う行列成分を
+ここでは $u_{\mathrm{mat}}$ と呼ぶ。上の同型を下の証明のように選べば、$u$ の初項は
+$u_{\mathrm{mat}}=c$ のとき普遍商束の、$u_{\mathrm{mat}}=b$ のとき普遍部分束の
+最高 Chern 類の非零定数倍である。
+従って $0\le i\le n$ で $u^i$ の次数は $in$ である。
+\end{theorem}
+\begin{proof}
+\smallskip\noindent\textbf{随伴次数環。}
+定理\ref{th:line-edge-one}の長さの計算の $A_i^+$ を用いる。
+$K=1$ でも同定理の最後の係数の決定から $i=0,1$ で同じ式が成り立つ。
+\[
+  B(s)=1-(\lambda/\kappa)sH(s)=1+\sum_{i=1}^n b_i s^i,\qquad
+  B(s)^{-1}=\sum_{i\ge0} e_i s^i
+\]
+と置く。ここで $B(s)$ は補正の変数とは別の多項式である。
+$A_i^+$ は $(\kappa^2/\lambda)(B^{-1}-2+B)$ の $s^{i+2}$ 係数だから、
+$A_K^+,\ldots,A_{2K-1}^+$ は $e_{n+1},\ldots,e_{2n-1}$ の非零定数倍である。
+行列式の最高部は
+\[
+          \kappa H_K^2+H_K A_{K-1}^+
+                     =-(\kappa^3/\lambda^2)b_ne_n .
+\]
+$B(s)B(s)^{-1}=1$ の $s^{2n}$ 係数から、先の関係を法として $b_ne_n=-e_{2n}$ となる。
+従って
+\[
+      \C[b_1,\ldots,b_n]/(e_{n+1},\ldots,e_{2n})
+                    \longrightarrow\operatorname{gr} S_0
+\]
+は全射である。左辺は $b_i$ を普遍商束の第 $i$ Chern 類とする
+Grassmann 多様体の古典的表示である
+\cite[第1節、式(1)--(2)]{BCF97Grass}。実際、同文献の $Y_i$ に対して
+$e_i=(-1)^iY_i$ であり、$e_i$ は普遍部分束の Chern 類に当たる。
+左辺は Schubert 胞体の数から次元 $\binom{2n}{n}$ を持ち、右辺も
+定理\ref{th:line-edge-one}により同じ次元なので全射は同型である。
+
+\smallskip\noindent\textbf{定数項に寄与する単項式の上界。}
+$K\ge2$ とし、定理\ref{th:line-field-slope}の $W$ と
+$C=dW-\beta u_{\mathrm{mat}}-E(d)$ を使う。
+$C$ の $T_0=d^K B$ を含まない項 $d^b h^i$ で
+\[
+                        b\ge0\quad\Longrightarrow\quad b+i\le K
+\]
+を示す。$K=2$ では定理\ref{th:line-edge-two}の第二の切り詰めにより従う。
+$K\ge3$ では $b>0$ について既に示した。$b=0$ を扱うため、
+$d,h,T_0$ の重みを $1,1/2,-1$ として、$W$ の $T_0$ を含まない項で
+$b+i/2>-1$ のものの和を $\widetilde U$ とする。
+$W_*\sim c_*/d_*$ より、この和の最大の全次数は $K$ である。
+実際、$a'=b+i>K$ とすると
+\[
+         1+q(a'-K)<i<2(a'+1)
+\]
+となり、$q=2\binom{2K+2}{K+1}>2(K+2)$ に反する。
+$d^{K-1}h$ はこの和に残る。
+
+定理\ref{th:line-edge-two}の最初の終結式の比較を
+$M=K,\ L=K+1,\ S=1/2,\ T=K+1$ で行う。
+すなわち $W-\widetilde U$ の重みは $-1$ で初項に $-p_0T_0$ を含み、
+底の非定数函数を厳密に負に取れる。全次数 $K$ の部分を $d=1$ で
+$\widetilde\psi(h)$ とすると、双曲線上に $w(g)>D_g$ なる既約因子があり、
+$Y$ 次数が二以上なら
+\[
+            (1-1/K)(D_g-K)<1,\qquad D_g\ge2K
+\]
+となり不可能である。$X$ だけの因子は $S<L/2$ から除かれる。
+$Y$ 次数一なら $Y$ の係数の幅 $l$ に対し
+$K+Ll/2\le D_g<w(g)\le K+1$ なので、単元倍で $g=Y-\ell_1(X)$ となる。
+ここでは $X=h-p_0$ である。$\widetilde\psi$ の一次係数は非零だから
+$\ell_1$ は非定数であり、$D_g<K+1$ より
+$\ell_1$ は定数と $X$ または $X^{-1}$ の一次結合である。
+従って $D_g=K+1/2$ であり、
+$\widetilde\psi$ と $\ell_1(h-p_0)$ は次数 $2K+1$ まで一致する。
+次数 $K$ までの一致でこの一次結合は一意で、定理\ref{th:line-field-edge}の
+$\ell$ に等しい。
+
+$b-B$ で $d$ 指数が非負の項の全次数は $K+1$ 以下であり、
+全次数 $K+1$ の部分は $d=1$ で $\kappa h/(1-h/p_0)$ と次数 $K+1$ まで一致する
+（補題\ref{lem:line-shift-start}）。上の比較から $dW$ と $\beta u_{\mathrm{mat}}$
+では $d^0h^{K+1}$ の係数まで一致するので、所要の上界を得る。
+
+\smallskip\noindent\textbf{中心上の座標。}
+$S_0[d]$ に制限し $d^0$ の係数を比較する。
+$C=dW-\beta u_{\mathrm{mat}}-E(d)$ ではこれは $-\beta u_{\mathrm{mat}}(0)$ である。
+一方、$h=H(s),\ s=1/d$ とした $d^b h^i$ の定数項は $b<0$ なら零であり、
+$b\ge0$ なら重み $b+i$ 以下である。$T_0$ を含む項では $w=dT_0$ が
+$s$ の多項式であることから、定数項への寄与は $-p_0 w(0)$ だけである。
+実際、$C$ の $w$ の係数は $-p_0$ に $s$ の正冪の項を加えたものである。
+定理\ref{th:line-edge-one}より $w(0)=\rho(u-\beta_0)$
+（ここで $\beta_0$ は同定理の $X_0$ の定数項）だから、
+$u$ は重み $n-1$ 以下の項を除き $u_{\mathrm{mat}}(0)$ の非零定数倍である。
+その重み $n$ の部分は $c(0)$ なら $H_K=-(\kappa/\lambda)b_n$、
+$b(0)$ なら $\kappa H_K+A_{K-1}^+=(\kappa^2/\lambda)e_n$ である。
+これらの $n$ 乗は非零である。実際、商束の $n$ 本の一般の定数切断が同時に消えるのは
+指定した $n$ ベクトルを含むただ一つの部分空間で、局所グラフ座標で横断的である。
+部分束の双対には一般の $n$ 個の共変ベクトルで同じ議論を使える。
+これで最後の主張も従う。
+\end{proof}

@@ -1,0 +1,330 @@
+% !TeX root = ../sl2-logcy.tex
+\subsection{指数二での二段の接触}
+\label{subsec:line-edge-two}
+
+$K=2$ では、補助次数で $h$ に正の重みを与えて終結式の上界を使う。
+次いで接線を共有する二本の曲線への制限と、二変数の次数の同時評価を用いる。
+
+\begin{theorem}\label{th:line-edge-two}
+定理\ref{th:line-field-contact}の仮定の下で $K=2$ とする。
+定理\ref{th:line-field-slope}の簡約では $j=s=1$ であり、
+$W_*\sim c_*/d_*$ となる。
+$T_0=d^2 B$ とし、$Z$ の $T_0$ を含まない項 $d^b h^i$ のうち
+$i>0,\ b+i/2>r$ を満たすものの和を $[Z]_{>r}$ と書く。
+$u\in\{c,b\}$ と $\beta,\beta'\in\C^*$ を選んで
+\[
+         [dW-\beta u]_{>0},\qquad
+         [d(dW-\beta u)-\beta' u]_{>1}
+\]
+の全次数をともに二以下にできる。第一の式は $dh$ の項を含み、
+その二次の部分を $d=1$ とした $\psi_2(h)$ は
+\[
+ \psi_2(h)\equiv
+ \begin{cases}
+      \beta' h & u=c,\\
+      \displaystyle\beta'\frac{\kappa h}{1-h/p_0} & u=b
+ \end{cases}
+ \pmod{h^4},
+ \qquad p_0=\kappa/\lambda
+\]
+を満たす。ここで全次数は $d,h$ の指数の和の最大値であり、負の $d$ 指数も許す。
+\end{theorem}
+
+\begin{proof}
+\smallskip\noindent\textbf{最初の切り詰め。}
+定理\ref{th:line-field-edge}より $B_p$ で $v=q-1,\ q\ge6$ である。
+定理\ref{th:line-field-slope}の $W$ を
+\[
+   W=a-Pb-Qc-R,\qquad x=c-dP,\quad y=b-dQ
+\]
+と書き直す。すなわち $Q$ は同定理の $Q$ から $\kappa P$ を引いたものである。
+$P,Q$ の最高項はそれぞれ $p_0d^2,q_0d^2$ で、$q_0=-\kappa p_0$ とする。
+$j=1$ なら $s=0,1$、$j=3$ なら $s=1,2$ である。
+ただし補題\ref{lem:line-shift-start}の $N=5$ での合同から、
+$W$ の $d^2 h^3$ の係数は零である。実際、この係数は
+\[
+        (h-p_0)\frac{\kappa h}{1-h/p_0}-q_0h
+\]
+の三次係数である。ここに使う $b-B$ の項は全て同補題の切り詰めに残り、
+$h$ の平行移動はその全次数三の部分を変えない。
+
+$d,h,T_0$ の重みを $1,r,-1$ とした最大次数を $\nu_r$ とし、
+$j=1$ では $r=1/2$、$j=3$ では $r=1/3$ とする。
+補題\ref{lem:line-shift-start}の証明と同じく、非定数 $H\in\C[f,Y_{\mathrm{base}}]$ を
+$\nu_r(H)<0$ となるように選べる。実際、$q$ で割った直線次数に比べ、
+$h,T_0$ の重みをともに真に下げるので、底の函数では定数項を除けばよい。
+
+$U$ を $W$ の $T_0$ を含まない項のうち $b+ri>-1$ のものの和とする。
+$h$ を含まない項は簡約で除かれている。
+$V=W-U$ は $\nu_r(V)=-1$ で、初項に $-p_0 T_0$ を含む。
+従って $d,h,V$ の初項は代数的に独立である。
+\[
+       M=s+j,\qquad S=1-r,\qquad T=M+1
+\]
+と置くと、$U$ の全次数は $M$ である。
+実際、$d^b h^i$ が $U$ に現れ $a'=b+i>M$ なら、
+$W$ の直線次数の最高部が単項式であることと切り詰めの条件から
+\[
+              j+q(a'-M)<i<\frac{a'+1}{S}
+\]
+となる。$a'=M+1$ では $(M,j)=(1,1),(2,1),(4,3)$ の順に
+$7<i<6,\ 7<i<8,\ 9<i<9$ が必要となり、整数解はない。
+$a'$ を増せば左端が右端より速く増える。これで主張が従う。
+
+\smallskip\noindent\textbf{低い次数での終結式。}
+定理\ref{th:line-field-higher}と同じく $d,h,V$ に重み $1,1,M$ を与える。
+$M<5$ であるから $d=1$ での $x,y,W$ の最高部は
+\[
+       X=h-p_0,\qquad p_0q_0/X,\qquad Y=\psi(h)+V
+\]
+である。$\psi$ は $U$ の全次数 $M$ の部分を $d=1$ としたものである。
+$\nu_r(H)<0$ より式\eqref{eq:line-higher-contact}と同じ展開で、
+$H$ の最高部のある既約因子 $g\in\C[X^{\pm1},Y]$ は
+\[
+  w(g)>D_g,\qquad
+  D_g=\tfrac12\big(\max(3i+Mk)+\max(-3i+Mk)\big)
+\]
+を満たす。最大値は $g$ の項 $X^iY^k$ について取り、
+$w$ は代入後の $h,V$ の重み $S,T$ による最低次数とする。
+$X$ のみの因子は $S<3/2$ で除かれる。
+$n=\deg_Y g\ge2$ なら式\eqref{eq:line-higher-resultant}と局所交点数の比較から
+\[
+       \left(1-\frac{2ST}{3M}\right)(D_g-M)<1,\qquad D_g\ge2M
+\]
+となる。$M=2,4$ では左辺はそれぞれ $1,16/9$ 以上なので不可能である。
+$M=1$ では $2\le D_g<4$ であり、$w(g)\ge D_g+1/2$ だから、
+局所交点数の上下界より
+\[
+ (D_g+1/2)(D_g-3/2)
+ \le\left\lfloor\frac{2}{3}\big((2n-1)D_g-n^2\big)\right\rfloor .
+\]
+$D_g=2,5/2,3,7/2$ の順に $2\le n\le D_g$ での右辺の最大値は
+$1,2,4,5$ であり、いずれも左辺より小さい。
+
+従って $n=1$ である。$Y$ の係数は $X=-p_0$ で非零である。
+実際、そこで消えれば $w(g)>0$ より定数項も消え、既約性に反する。
+ゆえに $w(g)\le T$ であり、$Y$ の係数の指数幅を $l$ とすると
+\[
+                 M+3l/2\le D_g<M+1 .
+\]
+従って単元倍で $g=Y-\ell(X)$ とできる。
+$M=1$ なら $\ell$ は定数であり、$\psi$ の一次係数が非零であることと
+$S\ord_0(\psi(h)-\ell(h-p_0))>D_g$ が矛盾する。
+$M=4$ なら $\ell$ の指数は $-1,0,1$ に限られる。
+簡約により $\psi$ は三次から始まり、その三次係数は非零である。
+上の接触から $\ell(h-p_0)$ は二次まで零でなければならず、従って $\ell=0$ となるが、
+$3S\le D_g$ で矛盾する。
+よって $M=2,\ j=s=1$ である。今度は $\ell$ が定数なら一次係数が合わず、
+$X,X^{-1}$ がともにあれば $D_g\ge3$ となる。
+従って $\ell$ は定数と $X$ または $X^{-1}$ の非零定数倍の和で、
+$D_g=5/2$ となり、$\psi(h)$ と $\ell(h-p_0)$ は五次まで一致する。
+
+\smallskip\noindent\textbf{第二の切り詰めと分母。}
+以下 $r=1/2$ である。$b-B$ の項 $d^b h^i$ のうち $b+i/2>0$ のものは
+全次数三以下である。実際、$a'=b+i\ge4$ とすると直線次数の最高部
+$\kappa d^2h$ との比較で $1+q(a'-3)<i<2a'$ となり不可能である。
+全次数三の部分では $i\le5$ であるから、補題\ref{lem:line-shift-start}の合同が使える。
+従って $\ell$ の向きに応じて $u=c$ または $b$ とし、$\beta\ne0$ を選んで
+\[
+            C=dW-\beta u-E(d),\qquad U_2=[C]_{>0}
+\]
+と置くと、$U_2$ の全次数は二以下である。
+ここで $E(d)$ は $T_0$ を含まず $h$ に依存しない正の $d$ 冪の項を除く。
+$V_2=C-U_2$ は $\nu_r(V_2)=0$ で、初項に $-p_0dT_0$ を含むから
+$d,h,V_2$ の初項は独立である。
+
+定理\ref{th:line-field-edge}と同じ定数移動を $x,y$ に施し、
+$u=b$ の場合にはさらに $x,y$ を交換して
+\[
+          C=xy+R_0(d),\qquad R_0(0)=1,\quad\deg R_0=6
+\]
+とする。$d=1$ での $x$ の最高部を改めて $X$ と書く。
+これは $h-p_0$ または $p_0q_0/(h-p_0)$ で、$X_0=X|_{h=0}\ne0$ である。
+$F=d^mH\in\C[d,x,y]$ となる最小の $m\ge0$ を取ると、
+式\eqref{eq:line-field-width-div}と同様に
+\[
+        (1+x(y+\beta))^{\max(m-s,0)}\mid [d^s]F
+\]
+となる。$m>0$ なら $F(0,x,y)\ne0$ である。
+
+$U_2$ の全次数を $t$ とし、$U_2=0$ なら $t=0$ とする。
+$d,h,V_2$ に重み $1,1,t$ を与え、$F$ の最大次数を $D$ とする。
+$D$ は標準表示 $d^s C^k x^i,\ d^s C^k y^i$ での $s+tk+3i$ の最大値である。
+$U_2$ の全次数 $t$ の部分を $d=1$ として $\psi_2(h)$ と書き、
+$U_2=0$ なら $\psi_2=0$ とする。
+$F$ の最高部は $d=1$ で $G(X,Y),\ Y=\psi_2(h)+V_2$ と書ける。
+$\nu_r(F)<m$ より、代入後の $h,V_2$ の重み $1,2t$ による最低次数を $w$ とすると
+\begin{equation}\label{eq:line-edge-two-contact}
+         w(G)>2(D-m),\qquad [X^iY^k]G\ne0\ \Longrightarrow\ 3|i|+tk\le D .
+\end{equation}
+ここでは $\nu_r$ との差を二倍している。実際、最高部での項 $h^i V_2^k$ は
+$\nu_r$ で $D-i/2-tk$ の項に対応する。
+$x,y$ を交換した場合も、交換前の $x$ の逆冪を用いて展開すればよい。
+
+式\eqref{eq:line-edge-denom}と同じ両端の比較で、$I=\deg_x F$ とすれば
+\begin{equation}\label{eq:line-edge-two-degree}
+       D\ge\frac{9+3t-t^2}{6-t}m,\qquad
+       D\ge tI+\min\left(1,\frac{3(3-t)}{6-t}\right)m .
+\end{equation}
+後者を確かめるため、$[d^s]F$ に $x^I$ が現れる最小の $s$ を取り、
+$m'=\max(m-s,0)$ と置く。標準表示で各項の $x$ 次数は $I$ 以下であり、
+$x^I$ を得るには $C$ から全て $xy$ を取る必要がある。
+従って $x^I y^j$ の各項で $s+3|I-j|+t\min(I,j)\le D$ である。
+$x^I$ の係数の $y$ 指数の幅は $m'$ 以上であるから、その最小指数を $p$ として
+\[
+ D\ge s+tI+\max((3-t)(I-p),3(m'-I+p))
+   \ge s+tI+\frac{3(3-t)}{6-t}m'
+\]
+となる。これで後者が従う。
+$t=0$ なら $G$ の各 $Y$ 係数の指数幅は高々 $2D/3$ であり、
+$w(G)\le2D/3\le2(D-m)$ となり矛盾する。
+
+\smallskip\noindent\textbf{接線を共有する二曲線への制限。}
+Laurent 多項式の各項 $X^iY^k$ に対して
+\[
+   A=\max(3i+tk),\quad B'=\max(-3i+tk),\quad
+   P'=\max(i+k),\quad Q'=\max(-i+k),\quad J=\max k
+\]
+とする。これらは積で加法的であり、$G$ では $A,B'\le D,\ P',J\le I$ である。
+後の二つは標準表示での $x$ 次数の上界による。
+
+$t=1$ と仮定すると $\psi_2(h)=\gamma h,\ \gamma\ne0$ である。
+$X-X_0$ を局所座標とし、$\psi_2$ の一次係数をこの座標で $\gamma'$ として、
+\[
+       g=Y-\gamma'(X-X_0),\qquad
+       g'=Y-\gamma' X_0(X-X_0)/X
+\]
+を取る。両式とも $w=2$ である。
+$G=g^a(g')^{a'} G_1$ とし、$G_1$ はこれらの因子を持たないとする。
+$G_1$ の各量には添字一を付ける。二本の曲線に制限すると
+\[
+         w(G_1)\le P'_1+B'_1/3,\qquad
+         w(G_1)\le Q'_1+A_1/3
+\]
+を得る。実際、いずれの制限でも $V_2$ は位数二以上となり、
+Laurent 多項式の指数は順に $[-B'_1/3,P'_1],[-Q'_1,A_1/3]$ の範囲にある。
+また
+\[
+ \begin{gathered}
+       A_1\le D-3a-a',\quad B'_1\le D-a-3a',\quad P'_1,J_1\le I-a-a',\\
+       3Q'_1\le B'_1+2J_1,\qquad 3P'_1\le 2A_1+B'_1 .
+ \end{gathered}
+\]
+従って $w(G)=2a+2a'+w(G_1)$ に対し
+\[
+   w(G)\le I+D/3+2a/3,\quad
+   w(G)\le (2D+2I)/3+2a'/3,\quad
+   w(G)\le 4D/3-2(a+a')/3
+\]
+を得る。三式を加え、式\eqref{eq:line-edge-two-degree}の
+$I\le D-m,\ D-m\ge6D/11$ を使えば
+\[
+                 w(G)\le(5I+7D)/9\le2(D-m)
+\]
+となり式\eqref{eq:line-edge-two-contact}に反する。
+
+\smallskip\noindent\textbf{三次までの一致。}
+よって $t=2$ である。$\psi_2$ は $h$ 次数三以下の非定数多項式である。
+$\ell_2\in\langle 1,X,X^{-1}\rangle$ を $\psi_2$ と二次まで一致するように取る。
+三次で異なると仮定すると $g=Y-\ell_2(X)$ は $w(g)=3$ であり、
+$P'(g)=Q'(g)=1$ である。$G=g^aG_1,\ g\nmid G_1$ とすれば
+$Y=\ell_2(X)$ 上で $V_2$ の位数は三なので
+\[
+             \tfrac34 w(G_1)\le P'_1+Q'_1
+\]
+となる。$3Q'\le B'+J,\ a\le J\le I$ を使って
+\[
+ \begin{aligned}
+   w(G)&\le 3a+\tfrac43(P'+Q'-2a)
+          \le(19I+4D)/9\le 2(D-m)
+ \end{aligned}
+\]
+を得る。最後は $D\ge 11m/4,\ 2I\le D-3m/4$ による。
+従って $\ell_2$ は $\psi_2$ と三次まで一致し、非定数である。
+
+\smallskip\noindent\textbf{第二の補正の向き。}
+$I_y=\deg_y F$ とすると
+\[
+                 m\le I_y,\qquad 3I_y\le D+I .
+\]
+前者は $d=0$ での整除性による。後者は標準表示の各項で $k\le I$ であり、
+$C^k y^i$ の $y$ 次数について $3(k+i)\le D+k$ となることから従う。
+さらに標準表示の各項 $d^s C^k y^i$ で
+\[
+                         i\le I_y-m+s
+\]
+となる。実際、$[d^s]F$ で因子 $(1+x(y+\beta))^{\max(m-s,0)}$ を除いた余因子の
+$y$ 次数は $I_y-\max(m-s,0)$ 以下である。
+除いた因子では各項の $y$ 指数は $x$ 指数を超えず、
+$xy$ を $C-R_0(d)$ で置き換えても指数差は不変で $d$ 指数は減らない。
+
+Laurent 多項式に対してさらに
+\[
+          B''=\max(-4i+2k),\qquad \mathcal E=(4P'+B'')/6
+\]
+と置く。$G$ で負の指数 $-i$ に対応する項については
+$3i+2k+s=D$、$i\le I_y-m+s$ だから $4i+2k\le D+I_y-m$ である。
+従って $B''(G)\le D+I_y-m$ となる。
+
+$\ell_2$ の $X^{-1}$ の係数が非零と仮定する。
+$g=Y-\ell_2(X)$ は $w(g)=4,\ P'(g)=1,\ B''(g)=4$ なので
+$w(g)=3\mathcal E(g)$ である。
+$G=g^aG_1,\ g\nmid G_1$ とすると、今度は $Y=\ell_2(X)$ で
+$V_2$ の位数が四以上だから
+\[
+           w(G_1)\le P'_1+Q'_1\le 2\mathcal E(G_1)
+\]
+を得る。実際、$J\le\mathcal E,\ 4Q'\le B''+2J$ である。
+従って加法性により
+\[
+ \begin{aligned}
+   w(G)&\le 3\mathcal E(G)\le(4I+D+I_y-m)/2\\
+       &\le(13I+4D-3m)/6
+          \le 7D/4-21m/16\le 2(D-m).
+ \end{aligned}
+\]
+最後の二つの評価には式\eqref{eq:line-edge-two-degree}の
+$2I\le D-3m/4,\ D\ge11m/4$ を使った。
+これは式\eqref{eq:line-edge-two-contact}に反する。
+
+従って $\ell_2$ は定数と $X$ の非零定数倍の和である。
+$\psi_2(0)=0$ と $\kappa h/(1-h/p_0)=q_0+p_0q_0/(h-p_0)$ から主張の合同を得る。
+特に一次係数は非零である。$[d(dW-\beta u)-\beta' u]_{>1}$ では
+全次数三なら $i\le3$ なので、この合同により全次数三の項も全て消える。
+\end{proof}
+
+\smallskip\noindent\textbf{備考（二次拡大のノルム）。}
+両側の項が同時に現れる場合だけは、分母の次数をノルムでも評価できる。
+実際、上の三次までの一致で $\ell_2$ に $X,X^{-1}$ がともに現れるなら、
+適切な $\gamma,\delta\in\C^*$ と次数三以下の $E_1(d)$ で
+\[
+             Z=dC-\gamma x-\delta y-E_1(d),\quad U_3=[Z]_{>1},\quad V_3=Z-U_3
+\]
+と置く。$E_1$ は $T_0,h$ に依存しない $d$ の二次以上の冪を除く。
+全次数三で切り詰めに残り得る $i\le3$ の項は合同で消えるから、
+$U_3$ は零または $dh$ の定数倍である。$\nu_r(V_3)=1$ で、
+初項に $-p_0d^2T_0$ が現れる。
+$d,h,V_3$ に重み $1,1,2$ を与えると、$d=1$ での最高部は
+\[
+   x^+=X,\quad y^+=p_0q_0/X,\quad C^+=\gamma X+\delta p_0q_0/X+[d^3]E_1,
+   \quad Z^+=Y=U_3(1,h)+V_3 .
+\]
+実際、$xy=C-R_0(d),\ \gamma x+\delta y=dC-Z-E_1(d)$ から、
+交換前の $x=c-dP$ を既知として他方を解くと、分母は $d(c-dP)$ と定数の差で重み四、
+分子では $dR_0(d)$ が重み七の最高項を与える。
+
+$F$ を $\C[d,C,Z]$ 上で $A_0+xA_1$ と書ける。
+$X$ は $C^+$ の有理函数体上二次で、$Y$ は $X$ と独立だから最高部で相殺がない。
+$F$ の最大次数を $D'$ とすれば、$A_0,A_1$ の重み $1,2,2$ での最大次数は順に
+$D',D'-3$ 以下である。$m>0$ のとき $d=0$ で二次拡大のノルムを取れば、
+$F(0,x,y)$ のノルムは非零で重み $2D'$ 以下であり、$(C+\beta x)^m$ のノルム
+\[
+       \left(C^2-\frac{\beta}{\gamma}CZ+
+                   \frac{\beta^2\delta}{\gamma}(C-1)\right)^m
+\]
+で割れる。従って $D'\ge2m$ である。
+しかし $F$ の最高部の $X^iY^k$ は $2|i|+2k\le D'$ を満たすから、
+$Y$ の最高次数の係数の指数幅を使えば、$h,V_3$ の重み $1,2$ での最低次数は
+$D'$ 以下である。一方、分母 $d(c-dP)$ と定数の差の逆冪を展開すれば
+式\eqref{eq:line-edge-two-contact}と同じく、この最低次数は
+$2(D'-m)\ge D'$ より大きく、矛盾となる。
