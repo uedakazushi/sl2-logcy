@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-26 / v0.145（分類稿・補論集・次数評価）／独立稿 v0.144
+2026-12-26 / v0.146（分類稿・補論集・次数評価）／独立稿 v0.144
 
 [研究方針](00_research_plan.md) · [作業指示](AGENTS.md) · [研究ノート](01_research_notes.md)
 
@@ -27,7 +27,9 @@
 
 分類稿の[系46.3](papers/sections/unmarked-model.tex)は、再埋め込みを許したアフィン二列の表示 (P) と、全ての $\deg p\ge3$ について $B_p\not\simeq\mathrm{SL}_2$ となる条件 (B) の同値を証明する。[系46.5](papers/sections/summary.tex)で六項の網羅性もこの二条件と同値になる。ここまで独立稿を使わず、定理1.1の証明で定理46.4（独立稿の定理9.1）から (B) を得る。楕円型と $D_4$ 型の分類に必要な証明はそれぞれ第11–14節、第18・26–29節にある。周囲を指定しない二つの関連稿との比較は[補論C5](papers/sections/intrinsic-open.tex)に置いた。補論集と次数評価の結論を分類の前提にしていない。
 
-[独立稿の全証明の検証](01_research_notes.md#独立稿の全証明の検証)では、微分同相型と非同型の論証を別々に再構成した。[命題6.1](papers/sections/cone-descent.tex)は二重化と余茎の比較で証明し、底への全射性は仮定しない。[補題8.2](papers/sections/cone-transport.tex)は一つの余球面束の中で全頂点を結ぶ接触イソトピーを構成する。系5.6は既存の二系列との代数的な比較である。定理1.1で用いる形式は、滑らかで下に有界な固有狭義多重劣調和函数から得る。この判定の対象は独立稿で、分類稿全体の検証、外部査読、形式証明、新規性の確定は未了である。[研究方針](00_research_plan.md)に残る検証課題を記す。
+[独立稿の全証明の検証](01_research_notes.md#独立稿の全証明の検証)では、微分同相型と非同型の論証を別々に再構成した。[命題6.1](papers/sections/cone-descent.tex)は二重化と余茎の比較で証明し、底への全射性は仮定しない。[補題8.2](papers/sections/cone-transport.tex)は一つの余球面束の中で全頂点を結ぶ接触イソトピーを構成する。系5.6は既存の二系列との代数的な比較である。定理1.1で用いる形式は、滑らかで下に有界な固有狭義多重劣調和函数から得る。
+
+[分類稿の論理点検の範囲](01_research_notes.md#分類稿の論理点検の範囲)に第1–46節の検討箇所と、独立稿を使う段階を記す。第20節では根格子の指標を最短の代表で扱い、[補題41.5](papers/sections/marked-quadric.tex)では二次曲面と三次模型に共通な降下の条件を取り出した。現段階は内部点検までである。外部査読、形式証明、先取性の確定は行っていない。[研究方針](00_research_plan.md#分類稿の検証順序)に査読時の重点を記す。
 
 ## 組版
 
@@ -42,9 +44,15 @@ latexmk -norc -r .latexmkrc papers/degree-estimates.tex
 
 出力は build/ にある同名の PDF と SyncTeX。VS Code ではリポジトリを開き LaTeX Workshop の既定レシピを使う。二稿が共有する[二チャート表示](papers/sections/quadric-atlas.tex)と[ポテンシャルの比較](papers/sections/exact-spheres.tex)を編集したときは両方を組み直す。
 
+四冊を組んだ後、PyMuPDF 1.26.6 を使って次の[組版検査](scripts/verify_manuscripts.py)を実行できる。組版と文献のログ、SyncTeX、本文の余白、目次全46節、PDF 内と冊子間のリンク先、独立稿の定理9.1と分類稿の定理46.4を含む主要な参照番号を調べる。外部 URL の到達性とエディタの操作は検査の対象外である。
+
+~~~sh
+python3 -I -B scripts/verify_manuscripts.py
+~~~
+
 ## 検算
 
-Python 3 と SymPy 1.14.0 で確認した。次のループは[Fricke 型の行列式と各根対の恒等式](scripts/check_recognition.py)、[分裂時の重みの相殺と無限遠の巡回](scripts/check_cycle.py)、[交換同型と特異スキーム](scripts/check_swap.py)、[楕円型の鎖の交点公式と三重根を持つ鉛筆](scripts/check_elliptic.py)、[二列の交換の周期・打ち切りと第40節の四回目の交換](scripts/check_exchange.py)、[二チャートと円錐](scripts/check_unmarked.py)、[二列と端](scripts/check_affine_ends.py)、[零上の方向・根の重複度と三候補](scripts/check_zero_candidates.py)、[第44節の二次形式・合同式と補論C8の別証](scripts/check_node.py)、次数評価の計算を含む21本を実行する。三次模型の二つの掲載コードは [check_cubic_pell.py](scripts/check_cubic_pell.py) が読み込む。
+Python 3 と SymPy 1.14.0 で確認した。次のループは[Fricke 型の行列式と各根対の恒等式](scripts/check_recognition.py)、[分裂時の重みの相殺と無限遠の巡回](scripts/check_cycle.py)、[交換同型と特異スキーム](scripts/check_swap.py)、[楕円型の鎖の交点公式と三重根を持つ鉛筆](scripts/check_elliptic.py)、[二列の交換の周期・打ち切りと第40節の等方射線・四回目の交換](scripts/check_exchange.py)、[二チャートと円錐](scripts/check_unmarked.py)、[二列と端](scripts/check_affine_ends.py)、[零上の方向・根の重複度と三候補](scripts/check_zero_candidates.py)、[第44節の二次形式・合同式と補論C8の別証](scripts/check_node.py)、次数評価の計算を含む21本を実行する。三次模型の二つの掲載コードは [check_cubic_pell.py](scripts/check_cubic_pell.py) が読み込む。
 
 ~~~sh
 for f in scripts/check_*.py; do python3 -I -B "$f" || exit 1; done

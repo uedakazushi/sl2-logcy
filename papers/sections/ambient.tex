@@ -210,7 +210,8 @@ $k=0$ に達するか、正のまま $2k\le n,\ 2n\le bk$ で止まる。
 $k_x+k_u+m=4$ だから、定理\ref{th:punctures}の証明の等号条件より成分数は一である。
 \end{proof}
 
-式\eqref{eq:single-jump}の $j=1$ は第\ref{sec:family}節の族で (II) の $n=1$ として実現する。
+なお第四項から除いた $j=1$ では、第\ref{sec:family}節の族から
+$P=(1-t)u-t,\ Q=x^b-t$ という $k=n=1$ の表示が得られる。
 $V_1$ は $x=1+uW$ を消去し $S=t-(c+d)/2$、$\kappa=(c-d)^2/4$ と置けば
 \[
  V_1\simeq\{u(WX-S^2+\kappa)+X+1=0\}\subset\A^4
@@ -250,13 +251,14 @@ $G$ の順な自己同型群の有限部分群が線形化可能であること�
 \begin{itemize}
 \item いずれも $\A^2_*$ 上の非自明な $\mathbb G_a$ 束なので微分同相であり、
 $X_*\times\A^1\simeq G\times\A^1$ である（\cite[1.3]{DF}）。
-$N$ 元体上の点の数はともに $N^3-N$ で、Makar-Limanov 不変量は自明である（\cite[1.3]{DF}）。
+$N$ 元体上の点の数はともに $N^3-N$ で、Makar-Limanov 不変量は自明である（\cite[Remark 1.4]{DF}）。
 \item 留数 $r\ne0$、すなわち零点のない三形式の類が $H^3$ を生成すること。
 \item 命題\ref{prop:plane-period}の周期と、定理\ref{th:axis}の端の条件。
 系\ref{cor:xstar}の曲線はこれらを満たす。
 \item 三形式の周期による双線形形式 $(f,g)\mapsto\int fg\,\Omega$ は、
 $G$ ではコンパクト実形上の積分なので非退化である。系\ref{cor:xstar}の $G_F$ でも、重みで分解して
-重み $0,1,2$ の成分について $\C[p,q]$ の次数 $3$ 以下と $8$ 以下の単項式の間の行列を
-計算した範囲では退化しない。
+重み $m$ と $-m$（$m=0,1,2$）で係数をそれぞれ次数 $3$ 以下、$8$ 以下の
+$p,q$ の単項式に限ると、三つの $10\times45$ 行列の階数は全て $10$ である
+（\texttt{scripts/check\_recognition.py}）。これは全体の非退化性を保証しない。
 \end{itemize}
 \end{remark}

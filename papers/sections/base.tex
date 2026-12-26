@@ -71,31 +71,25 @@ $D,E$ 型でこのような指標が存在しないことを示す。
 $\Pi$ を $L$ に作用する Galois 群の像とする。負定値性より有限であり、
 定理\ref{th:recognition}より $L^\Pi=0$ である。従って
 $\sum_{\gamma\in\Pi}\gamma R=0$ から $\varphi(R)^{|\Pi|}=1$ が従う。
-$M=\operatorname{Hom}(L,\Z)$ とし、$\varphi=\exp(2\pi\sqrt{-1}\,\theta)$ と
-なる $\theta\in M_{\mathbb R}$ を選ぶ。$\theta$ はどの超平面
+交叉形式の負で $L_{\mathbb R}$ をその双対と同一視する。
+$\varphi(x)=\exp(2\pi\sqrt{-1}\,\langle\theta,x\rangle)$ となる
+$\theta\in L_{\mathbb R}$ のうち、ノルムが最小のものを取る。
+選択の自由度は双対格子 $L^\vee$ だけの平行移動である。
+根 $\alpha$ に対して $\theta\pm\alpha$ と比較すれば
+$|\langle\theta,\alpha\rangle|\le1$ であり、$\varphi(\alpha)\ne1$ だから
 \[
- H_{\alpha,n}=\{v:v(\alpha)=n\},\qquad \alpha\in\Phi,\quad n\in\Z
+ 0<|\langle\theta,\alpha\rangle|<1 .
 \]
-にも載らない。$\Pi$ の各元に対するアフィン変換
-$v\mapsto\theta+\gamma(v-\theta)$ の平行移動部分は $M$ に属する。
-従ってこれらは $M$ と超平面配置を保ち、$\theta$ を含む部屋を保つ。
+$\theta$ との内積が正の根を正根とする。$\gamma\in\Pi$ に対し
+$\lambda=\theta-\gamma\theta$ は指標の不変性から $L^\vee$ に属する。
+従って正根 $\alpha$ に対し $-1<\langle\lambda,\alpha\rangle<2$、すなわち
+$\langle\lambda,\alpha\rangle\in\{0,1\}$ である。
 
-ここで各部屋の閉包は有界多面体であり、その格子点は空でなく、一つの壁に含まれる。
-これを直接示す。符号を変えた正定値の根系に単純根を取り、正根全てについて
-$0<v(\alpha)<1$ を課した部屋を考える。単純根に十分小さな正の値を与えれば
-この領域に入る。各根の値が入る整数間の区間を全て指定したので領域は一つの部屋である。
-単純根での値は座標をなし、閉包は有界で原点を含む。
 Dynkin 図の三叉点の単純根を $\beta$、隣の三根を $\beta_1,\beta_2,\beta_3$ とする。
-$2\beta+\beta_1+\beta_2+\beta_3$ は平方長二なので正根である。
-従って閉包の格子点は全て $v(\beta)=0$ にある。
-他の部屋にも同じ事実が従う。実際、各 $H_{\alpha,n}$ に関する鏡映は
-根の鏡映と $M$ の元による平行移動の合成で、配置と格子を保つ。
-二つの部屋の内点を、余次元二の交差を避ける一般の線分で結ぶと、
-局所有限性から有限回の壁の鏡映で一方の部屋を他方に移せる。
-
-$\theta$ の部屋の閉包で全頂点の重心は内部にあり、全格子点の重心は境界にある。
-両者とも上のアフィン作用で固定されるから、その差は
-$M_{\mathbb R}$ の非零の $\Pi$ 不変元である。これは $L^\Pi=0$ に反する。
+$2\beta+\beta_1+\beta_2+\beta_3$ は平方長二の正根なので、
+$\langle\lambda,\beta\rangle=0$ でなければならない。
+従って$\langle\gamma\theta,\beta\rangle=\langle\theta,\beta\rangle>0$ である。
+これは $L^\Pi=0$ より $\sum_{\gamma\in\Pi}\gamma\theta=0$ となることに反する。
 以上から $D,E$ 型では必ず非定数係数がある。
 
 \subsection{二列で周期が一定の場合}

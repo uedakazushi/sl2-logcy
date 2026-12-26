@@ -43,6 +43,22 @@ def check_two_values():
     print(f"Two marked fibers: {steps} simultaneous states checked")
 
 
+def check_isotropic_ray():
+    """Track the two horizontal orders and the orders on the component over c."""
+    for n, m in [(1, 4), (2, 2)]:
+        # z_i has n_i centers on its own axis. The degree of z_i in
+        # z_(i-1) z_(i+1) is the number on the neighboring axis.
+        h_prev, h = -2 // n, -1
+        a_prev, a = 1, n
+        for i in range(100):
+            degree = m if i % 2 == 0 else n
+            h_prev, h = h, degree * min(h, 0) - h_prev
+            a_prev, a = a, degree * a - a_prev
+            assert h == (-2 // n if i % 2 == 0 else -1)
+            assert 2*a == -n*(i+3)*h
+    print("Isotropic horizontal and vertical orders: 200 steps checked")
+
+
 def check_right_end():
     """Section 40. At the right end the first exchange replaces z_(g-1)."""
     # A horizontal valuation sees the degree term at a pole and the
@@ -93,5 +109,6 @@ if __name__ == "__main__":
     for degree, count in [(1, 5), (2, 6), (3, 4)]:
         check(degree, count)
     check_two_values()
+    check_isotropic_ray()
     check_right_end()
     check_cutoff()

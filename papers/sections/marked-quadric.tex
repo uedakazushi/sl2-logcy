@@ -59,6 +59,42 @@ $f_0$ はこの軌道上で非零定数だから $P(s)^a-\lambda Q(s)^b$ も非�
 を得るが、$M\ge4$ より $a,b\ge2$ であり矛盾する。
 \end{proof}
 
+例外面を指定すると、体積形式から定まる導分を使って修正前の環を復元できる。
+小節\ref{subsec:marked-cubic}でも使えるよう、修正の中心が特異な場合も含めて述べる。
+
+\begin{lemma}[修正前の環の復元]\label{lem:recover-ring}
+滑らかなアフィン三次元多様体の座標環 $R\subset A$ と $0\ne h\in R$ が
+$R[h^{-1}]=A[h^{-1}]$ を満たすとする。$S=\operatorname{Spec}(R/(h))$ は整で、
+$I=R\cap hA$ は真のイデアルとし、$S$ 上で $I/(h)$ を保つ局所冪零導分は
+零に限るとする。このとき $A$ 上で $h$ を殺す局所冪零導分 $\delta$ は
+$\delta(R)\subset hR$ を満たす。
+
+さらに $R$ 上の零点のない正則三形式 $\omega$ に対し、
+$\Omega=\omega/h$ が $A$ 上の零点のない正則三形式とする。
+$f\in A$ に対し
+\[
+ \partial_f(b)\,\Omega=dh\wedge df\wedge db,\qquad
+ \mathcal H=\{f\in A:\partial_f\text{ は局所冪零}\}
+\]
+と置くと $\mathcal H\subset R$ である。特に $R$ が $\C[\mathcal H]$ 上整なら、
+$R$ は $\C[\mathcal H]$ の $A$ 内での整閉包である。
+この環は $h,\Omega$ をそれぞれ非零定数倍しても変わらない。
+\end{lemma}
+\begin{proof}
+$h^k\delta(R)\subset R$ となる最小の非負整数 $k$ を取る。
+$R$ の有限生成性からそのような $k$ がある。$h^k\delta$ は $A$ 上で局所冪零で、
+$R$ と $hA$、従って $I$ を保つ。仮定より $R/(h)$ で零だから
+$h^k\delta(R)\subset hR$ であり、最小性から $k=0$ となる。
+
+$f\in\mathcal H$ とし、共通の函数体上で $D_f=\partial_f/h$ と置く。
+第一の主張より $D_f(R)\subset R$ である。
+$f\notin R$ なら $g=h^mf\in R\setminus hR$ となる $m>0$ を取る。
+$D_g=h^mD_f$ は $R$ を $hR$ に写すから、
+$dh\wedge dg\wedge db=D_g(b)\,\omega$ は全ての $b\in R$ について $S$ の各点で消える。
+従って $S$ の滑らかな部分で $g|_S$ の微分は零で、$S$ は整なので $g|_S$ は定数である。
+$g\in I$ よりこの定数は零となり矛盾する。整閉包に関する主張は $R$ の正規性による。
+\end{proof}
+
 \begin{theorem}\label{th:relative-quadric}
 $\deg p,\deg q\ge3$ とする。
 \begin{enumerate}
@@ -76,49 +112,26 @@ $(\A^3,S,\Gamma_p)\simeq(\A^3,S,\Gamma_q)$ に一意に降りる。
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-第一項。$R_p[h^{-1}]=R[h^{-1}]$ なので、
-$h^k\delta(R)\subset R$ となる最小の非負整数 $k$ を取れる。
-$h^k\delta$ は $h$ を殺すから $R_p$ 上で、従って $R$ 上でも局所冪零である。
-$R\cap hR_p=I_p$ が成り立つ。実際、左辺の元は $E_p$ の像 $\Gamma_p$ 上零であり、
-逆の包含は修正の定義による。従ってこの導分は $I_p$ を保つ。
-補題\ref{lem:quadric-immobile}により $R/(h)$ 上の導分は零である。
-最小性から $k=0$ であり、$\delta(R)\subset hR$ を得る。
+$R_p[h^{-1}]=R[h^{-1}]$ で、$R\cap hR_p=I_p$ である。
+実際、左辺の元は $E_p$ の像 $\Gamma_p$ 上零で、逆の包含は修正の定義による。
+従って補題\ref{lem:quadric-immobile}、\ref{lem:recover-ring}から第一項を得る。
 
-第二項。$B_p$ の単元は $R[h^{-1}]$ 上で $h$ の整数冪の定数倍であり、
-$E_p$ 上でも可逆だから定数である。
-従って対の同型 $\rho$ による $h$ の引き戻しは $h$ の定数倍である。
-$h$ は $E_p$ 上では臨界点を持たず、その外でただ一点
-$X=Y=0$, $Z=-1/2$ を臨界点に持つので、臨界値 $-1/4$ の比較から
-$\rho^*h=h$ である。
-さらに
+$R_p$ の単元は $R[h^{-1}]$ で $h$ の整数冪の定数倍であり、
+$E_p$ 上でも可逆だから定数である。従って対の同型で $h$ と
 \[
- \Omega=\frac{dX\wedge dY\wedge dZ}{h}
+ \Omega=(dX\wedge dY\wedge dZ)/h
 \]
-は $B_p$ 上で零点のない正則三形式である。
-実際、$\Gamma_p$ の近くで $h,g$ を正則座標の一部に取ると
-$g=hL$ の代入で分母が消える。従って $\rho^*\Omega=\kappa\Omega$,
-$\kappa\in\C^*$ である。
+はそれぞれ非零定数倍に移る。実際、$E_p$ は $h$ の被約零因子で、
+$\Gamma_p$ の近くで $h,g$ を正則座標の一部に取れば $g=hL$ の代入により
+$\Omega$ は零点のない正則三形式となる。さらに $h\ne0$ では
+$X=Y=0,\ Z=-1/2$ だけが臨界点なので、臨界値 $-1/4$ の比較から $h$ は保たれる。
 
-$R[h^{-1}]$ 上で $D_f(b)$ を
-\[
- dh\wedge df\wedge db=D_f(b)\,dX\wedge dY\wedge dZ
-\]
-により定める。$D_X,D_Y$ は $R$ 上で $h$ を殺す局所冪零導分である。
-例えば $D_X(X)=0$, $D_X(Z)=X$, $D_X(Y)=2Z+1$ である。
-$D=D_X,D_Y$ のいずれでも $hD$ は $R_q$ に延びる。
-実際、$hD(I_q/h)\subset R$ であり、局所冪零性は $R[h^{-1}]$ 上で分かる。
-$f=\rho^*X$ または $\rho^*Y$ とすると、上の体積形式の比較により
-$hD_f$ はこの標的の導分の移送の定数倍であり、$R_p$ 上で局所冪零である。
-第一項を使うと $D_f(R)\subset R$ となる。
-
-$f=h^{-m}g$, $m>0$, $g\in R\setminus hR$ と仮定する。
-$D_g(R)=h^mD_f(R)\subset hR$ だから、$g|_S$ は定数である。
-実際、$S$ は滑らかなので $dh\wedge dg$ が $S$ の各点で消えれば
-$g|_S$ の微分が零となる。ところが $g\in R\cap hR_p=I_p$ だから
-この定数は零であり、矛盾である。従って $\rho^*X,\rho^*Y\in R$ であり、
-$Z^2+Z=h+XY$ と $R$ の正規性から $\rho^*Z\in R$ でもある。
-逆写像にも同じ議論を適用すれば $\rho^*R=R$ となる。
-$R\cap hR_p=I_p$ により中心も対応し、一意性は $h\ne0$ 上で明らかである。
+補題\ref{lem:recover-ring}で $h,X,Y\in\mathcal H$ である。
+実際、$D_X(X)=0,\ D_X(Z)=X,\ D_X(Y)=2Z+1$ より $D_X$ は $R$ 上で局所冪零であり、
+$h$ を殺す。従って $\partial_X=hD_X$ は $R[h^{-1}]$ 上で、ゆえに
+$\partial_X$ が保つ $R_p$ 上でも局所冪零である。$Y$ も同様である。
+$Z^2+Z=h+XY$ より $R$ は $\C[\mathcal H]$ 上整だから、対の同型は
+修正前の環を保つ。交わりの式から中心も対応し、一意性は $h\ne0$ 上で明らかである。
 
 最後に、$S$ 上で $\Gamma_p$ を $\Gamma_q$ に移す同型の存在から
 式\eqref{eq:relative-quadric-test}が従うのは

@@ -1,9 +1,7 @@
 % !TeX root = ../sl2-logcy.tex
 \section{二列の交換と補空間問題}\label{sec:swap}
 \subsection{逆写像を伴う交換公式}
-交換の出発点は、二列の根をともに $z\mapsto-1/z$ で移すことである。
-この変換は座標軸上では定義されない。そこで、軸をまたぐときに
-補題\ref{lem:one-split-mutations}の交換を使って分母を消す。
+定理\ref{th:class}の第二条件で、一般ファイバーの二列の対応を全体の同型に延ばす。
 データ \eqref{eq:special} では $s=y$ は単元であり、
 \[
  H_q(u,s)=(-1)^{q-1}u^q-s(1+u),\qquad
@@ -16,6 +14,14 @@
 実際 $w=ub+(1+u)B(x)/x$ と取ればよい。逆に $u\ne0$ ではこの式、
 $x\ne0$ では元の式から $b$ が決まる。$x=u=0$ は不可能なのでこれらが全体を覆う。
 
+$s'=\kappa/s$ とすると、二列の根はともに $z\mapsto-1/z$ で移り合う。実際、
+\[
+ H_a(-1/x,s')=-\frac{K_a(x,s)}{sx^a},\qquad
+ K_q(-1/u,s')=\frac{\kappa(-1)^{q-1}H_q(u,s)}{su^q}.
+\]
+この二つの反転を補題\ref{lem:one-split-mutations}の座標交換で実現する。
+まず $u=0$ 上の函数 $-1/x$ は $xw=-s$ により $w/s$ として全体に延びる。
+
 \begin{proposition}\label{prop:swap}
 次の式は $G\setminus D_{a,q}$ から $G\setminus D_{q,a}$ への同型を与える。
 \begin{equation}\label{eq:swap}
@@ -24,15 +30,11 @@ $x\ne0$ では元の式から $b$ が決まる。$x=u=0$ は不可能なので�
 \end{equation}
 \end{proposition}
 \begin{proof}
-$u=0$ の座標環では $xU=-1$ であり、
-\[
- H_a(-1/x,\kappa/s)=-K_a(x,s)/(sx^a)=0.
-\]
-従って $X_1$ は正則である。次に $U=0$ の座標環では $X_1u=-1$ なので
-\[
- K_q(-1/u,\kappa/s)=\kappa(-1)^{q-1}H_q(u,s)/(su^q)=0.
-\]
-従って $V$ も正則である。像は $X_1W=H_a(U,s'),\ UV=K_q(X_1,s')$ を満たす。
+$u=0$ の座標環で $U=-1/x$ かつ $K_a(x,s)=0$ だから、
+第一の恒等式より $H_a(U,s')$ は $u$ で割り切れ、$X_1$ は正則である。
+次に $U=0$ の座標環で $X_1s'u=H_a(0,s')=-s'$、従って $X_1=-1/u$ である。
+ここでは $H_q(u,s)=xsU=0$ なので、第二の恒等式より $K_q(X_1,s')$ は $U$ で割り切れる。
+こうして $V$ も正則となり、像は $X_1W=H_a(U,s'),\ UV=K_q(X_1,s')$ を満たす。
 $a,q$ を交換して同じ式を適用すると $W/s'=u,\ sU=w$ であり、
 稠密開集合上で残りの座標も復元される。従って互いに逆である。
 \end{proof}
@@ -46,20 +48,23 @@ $a,q$ を交換して同じ式を適用すると $W/s'=u,\ sU=w$ であり、
 さらに定理\ref{th:class}で $B$ の唯一の非零根は $1$ に正規化されているから、
 次数対と $\kappa$ は交換を除いて復元される。$D_{a,q}$ の $xu\ne0$ の外には
 $M=\{x=1,u=0\}$ と $L=\{x=u=0\}$ の二本の直線だけがある（いずれも因子上で考える）。
-$M$ に沿い滑らかである。$L$ の近傍では $1+u$ は可逆で、$r$ を消去し
+$x=1$ は $B$ の単根なので $M$ に沿って滑らかである。
+$L$ の近傍では $1+u$ は可逆で、$r$ を消去し
 $t=b+\kappa x^{a-2}(x-1),\ m=a-1,\ n=q,\ \varepsilon=(-1)^{q-1}$ とすれば局所方程式は
 \[
  \varepsilon u^n+\kappa x^m(1-x)-xut=0 .
 \]
 従って $a=2$ なら滑らか、$a\ge3$ なら特異集合は $L$ である。
+これで $a,q$ の一方だけが二の場合は、両因子を区別できた。
 
-$a,q\ge3$ の場合を比較する。$\operatorname{Fitt}_2\Omega^1_{D_{a,q}}$ が定める
-内在的な特異スキームでは
+$a,q\ge3$ では両因子とも一本の直線に沿って特異である。
+そこで $\operatorname{Fitt}_2\Omega^1_{D_{a,q}}$ が定める特異スキームの冪零根基を比較する。
+局所方程式を偏微分すると、このスキーム上で
 \[
  xu=0,\qquad ut=\kappa x^{m-1}(m-(m+1)x),\qquad
- xt=\varepsilon n u^{n-1}.
+ xt=\varepsilon n u^{n-1}
 \]
-第二式に $x$、第三式に $u$ を掛けると、$L$ の近くで $x^m=u^n=0$ を得る。
+となる。第二式に $x$、第三式に $u$ を掛けると、$L$ の近くで $x^m=u^n=0$ を得る。
 逆にこれらの関係を課せば元の方程式は自動的に成り立つ。従って特異スキームの環は
 \[
  \C[t,x,u]/(xu,\ x^m,\ u^n,\ tx-\varepsilon n u^{n-1},\ tu-\kappa m x^{m-1})
@@ -69,7 +74,7 @@ $a,q\ge3$ の場合を比較する。$\operatorname{Fitt}_2\Omega^1_{D_{a,q}}$ �
 最後の二式の重なり $txu$ はどちらから簡約しても零になり、
 $tx^m,tu^n$ も $xu=0$ で零になる。従って $x^{m-1},u^{n-1}$ はともに非零で、
 冪零根基 $(x,u)$ の冪零指数は $\max(a-1,q)$ である。
-$a\ne q$ ならこれは $\max(q-1,a)$ と異なる。
+例えば $a>q$ ならこの指数は $a-1$ であり、順序を交換すると $a$ になる。
 \end{proof}
 
 \begin{corollary}\label{cor:torsion}

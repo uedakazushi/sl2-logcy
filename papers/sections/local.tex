@@ -15,13 +15,18 @@ $U_{i,\beta}\simeq U_{i',\beta'}$ であることと、$\lambda\in\C^*$ があ�
 従って同型類は $\beta(0)\beta(1)\ne0$ で単根のみを持つ $\beta$ の係数から $\lambda$ を除いた $d$ 次元の族を、位数二の変換で割ったものである。
 \end{proposition}
 \begin{proof}
-十分性。$(u,W,X,t)\mapsto(u,W,\lambda X,\lambda t)$ が第一を与える。第二は命題\ref{prop:line-row-types}の第三項の
-座標交換 $u\mapsto W=-1/u$ に $u\mapsto-u$ を合成したもので、同じ多様体の別の表示である。
-実際 $u^dP(t,1/u)=-\bigl(u^{d-i-1}(u-1)t+u^d\beta(1/u)\bigr)$ であり、符号は $t$ と $X$ の定数倍で調整する。
+十分性。$(u,W,X,t)\mapsto(u,W,\lambda X,\lambda t)$ が第一を与える。
+第二では $(u',W',t')=(-W,-u,-\lambda t)$ と置く。
+$x=1+uW=1+u'W'$ を法として $uu'\equiv1$ なので、
+\[
+ P'(-\lambda t,u')=\lambda(u')^dP(t,1/u')
+ \equiv\lambda(u')^dP(t,u)\equiv0\pmod x .
+\]
+従って $X'=P'(t',u')/x$ は正則であり、$\lambda$ を $1/\lambda$ に替えれば逆射を得る。
 
 必要性。単元の対応を $t'=\lambda t^\epsilon$ とする。
 長さ $d\ge3$ の列は長さ一の列と交換できず、その根の積は
-$(-1)^d\beta(0)/\beta_d$ で一定だから、上の倍率も定数である。
+$(-1)^d\beta(0)/\beta_d$ で一定だから、補題\ref{lem:one-split-mutations}の根の倍率も定数である。
 $t\to0$ では根が全て有限非零の値に近づき、$t\to\infty$ では
 $0,1,\infty$ にそれぞれ $i,1,d-i-1$ 個が近づく。
 従って $\epsilon=1$ で、無限遠での唯一の有限非零の極限から倍率は一である。
@@ -57,8 +62,8 @@ $p=q=0$ の高々一点でしか分岐しない（定理\ref{th:polyrow-standard
 第三の生成元は $p$ を $q/s=S/(sp)$ に替えるので、補題\ref{lem:one-split-mutations}の
 反転を打ち消し、$p'=\nu p,\ \nu\in K^*$ としてよい。
 $S'=\lambda t-\varphi'_0$ とすれば式\eqref{eq:second-row-ii}の $Q_2$ の根の積から
-$\nu^4=(s/s')^2(S'/S)^2$ となる。$S'/S$ に単純零点は許されず、
-$S'=\lambda S$、$\nu$ は定数である。
+$\nu^4=(s/s')^2(S'/S)^2$ となる。$S'$ と $S$ の零点が異なれば右辺の零点の位数は二となり、
+左辺が四乗であることに反する。よって $S'=\lambda S$ であり、$\nu$ は定数である。
 
 従って $q'=(\lambda/\nu)q$ である。$p,p'$ の極はそれぞれ $0,\infty$ だから
 被覆の同型は $\tau'=\rho\tau^{\pm1}$ である。

@@ -28,7 +28,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月26日\quad v0.145（研究草稿）}
+\date{2026年12月26日\quad v0.146（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -211,9 +211,11 @@ SNC 因子を除く問題を扱う。$A_1$ 型のファイバーは $G$ であ�
 定理\ref{th:conic}の多角形のリストと係数の条件は既に同稿にある。
 本稿では補集合に純余次元性も正規交叉も仮定しない。
 第\ref{sec:open}節でアフィン化との差を調べ、二成分以上では同じリストで尽きることを示す。
-一成分では同稿に楕円型の対角二次式と、第二列の長さが二の曲面族がある。
+一成分では同稿に楕円型の対角二次式と、式\eqref{eq:family}で $P$ が非零定数の二列の族がある。
+実際、同稿の $(z-d_0)(r-c_0)$ は $z/d_0,d_0r$ を座標に取れば $P=-c_0d_0$、
+従って $q=2$ に当たる。同稿は $c=0$ の特殊化も扱う。
 定理\ref{th:ell-main}は一次項を含む標準形の必要性と同型条件を与える。
-二列では両方の長さを動かし、補空間の抽象同型と除去できる曲線を調べる。
+二列では両方の長さを動かし、原点の重根も許して、直線を除いた開部分を含め同型を判定する。
 命題\ref{prop:wedge}は同稿第13節の法円の付着を直線の除去と特異因子に適用する。
 本稿の分類は wrapped 圏の同定には依存しない。
 
@@ -273,8 +275,10 @@ $K$ 上の Picard 群であり、幾何的 Picard 群の階数は正でもよい
 二列の交換は階数二の一般化クラスター変異に現れる \cite[§2]{ChekhovShapiro}。
 $P=1+u^m,\ Q=1+x^n$ の場合、Blanc--Dolgachev
 \cite[Theorem 1, Proposition 7.1]{BlancDolgachev} は同型類と全自己同型群を決定した。
+両表示の各列の長さが二以上なら、二項式以外でも型 $(0,0,-m,-n)$ の四辺は
+同論文の標準多角形対であり、補空間の同型の分解定理 \cite[Proposition 3.7]{BlancDolgachev} が使える。
 また $K$ 上で $P(0)=Q(0)=1$ に規格化すると二列の曲面は $xuz=Q(x)+P(u)-1$ と書ける
-（\cite[Lemma 2.12]{deSaintGermainZhang}、第\ref{sec:period}節）。
+（第\ref{sec:period}節。非負整数係数での同じ公式は \cite[Lemma 2.12(1)]{deSaintGermainZhang}）。
 Kollár--Villalobos-Paz \cite[Paragraph 26, Theorem 28]{KollarVillalobosPaz} は
 この形の交換を記述し、始域と終域の次数対がともに $(3,3)$ なら既約性の仮定なしで
 全ての同型が交換と線形同型から得られることを示した。
@@ -325,14 +329,21 @@ Chunaev--Perepechko--Shunin \cite[序論、Theorem 6.12]{Triangles} は、
 全空間 $G$ 上の式\eqref{eq:fricke}を復元する。
 
 \paragraph{アフィン修正と周囲の同型}
-Blanc--van Santen \cite[Proposition 4.5, Theorem 3(3)]{BVS} は
+修正 $R[I/h]$ では、$I$ と $(h)$ を保つ自己同型は一意に持ち上がる
+\cite[Proposition 2.1, Corollary 2.2]{KZModifications}。
+逆向きの降下について Blanc--van Santen \cite[Corollary 4.2]{BVS} は、
+$t^n u=F(t,x,y)$ で $F(0,x,y)$ がどの平面座標の一変数多項式にもならないとき、
+$t$ を保つ自己同型が修正前の $\A^3$ に降りることを示した。
+同論文 \cite[Proposition 4.5, Theorem 3(3)]{BVS} は
 $\mathrm{SL}_2=\{xy-tu=1\}$ を $\A^3_{t,x,y}$ のアフィン修正と見て、
 $t$ を保つ自己同型を修正前の自己同型で記述し、さらに周囲の自己同型で移り合わない
 アフィン平面を無限個構成した。
 同論文の補題2.2は、滑らかなアフィン二次曲面上の直線 $\nu_p$ の同値条件を
-$\deg p\ge3$ で決定する。修正 $B_\varphi$ の中心はこの直線である。
-本稿では、例外面を保つ同型が修正前の三次元空間の同型に降りることを示し、
-この補題を使って例外面付きの同型を判定する（定理\ref{th:relative-quadric}）。
+$\deg p\ge3$ で決定する。修正 $B_\varphi$ の中心はこの直線で、修正する因子は二次曲面である。
+本稿では例外面の方程式と体積形式を固定し、局所冪零な Hamilton 導分を与える函数で
+生成した代数の整閉包として修正前の環を復元する（補題\ref{lem:recover-ring}）。
+これで例外面を保つ同型を降ろし、同論文の補題から対の同型条件を得る（定理\ref{th:relative-quadric}）。
+同じ降下法は中心が特異な三次模型にも使える（定理\ref{th:relative-cubic}）。
 行列成分が一つの平面座標について一次以下の閉埋め込みの標準性は
 補論集 \cite{GeometricComplements} の「例外面と三次模型」で扱う。
 この条件は同論文の Definition 1.2 で行列成分の一つを平面座標にする条件とは区別する。

@@ -59,30 +59,23 @@ $x=a^2,T=ab,X=b^2$ 上で $\Gamma_h$ の逆像の既約式は
 $a^5-a^3h(b/a)$ である。実際、$a\ne0$ で $a^2=h(b/a)$、三次式は平方でなく、
 元の式は $a$ で割れない。その最高部 $a^5-cb^3$ は $f$ の最高部の因子となる。
 両指数が二以上なので同補題の一般軌道での次数不等式に反する。
-従って定理\ref{th:relative-quadric}の第一項の証明を $R_h[u^{-1}]=R[u^{-1}]$
-と上記の交わりに適用して、$u$ を殺す $R_h$ の局所冪零導分 $\delta$ には
-$\delta(R)\subset uR$ が成り立つ。
 
 \smallskip\noindent\textbf{対の同型の降下。}
-同定理の第二項と同様に同型 $\rho:(Y_h,E_h)\to(Y_g,E_g)$ を考える。
 $xX+(u+2)^2-T^2=4$ より $R$ は $G$ の座標環であり、$u$ は素元である。
-従って $R_h[u^{-1}]$ の単元は $u$ の整数冪の定数倍で、$R_h$ の単元は定数に限る。
-従って $\rho^*u$ は $u$ の定数倍で、$u\ne0$ における唯一の臨界値 $-4$ を
-比べると $\rho^*u=u$ となる。
-留数体積形式 $\omega=du\wedge d\log x\wedge dT$ に対し $\omega/u$ は
-$Y_h$ 上で消えない正則三形式である。実際、第二チャートで $z=T/x$ とすれば、
+$R_h[u^{-1}]=R[u^{-1}]$ より $R_h$ の単元は定数に限る。
+従って対の同型 $\rho:(Y_h,E_h)\to(Y_g,E_g)$ は $u$ を定数倍に移し、
+$u\ne0$ での唯一の臨界値 $-4$ を比べれば $\rho^*u=u$ である。
+留数体積形式 $\omega=du\wedge d\log x\wedge dT$ に対し
+$\Omega=\omega/u$ は $Y_h$ 上で消えない正則三形式である。
+実際、第二チャートで $z=T/x$ とすれば、
 $uW=x^3(x-h(z))$ の右辺の $x$ 微分は $E_h$ 上で非零である。
-従って $\rho^*\omega=\kappa\omega$、$\kappa\in\C^*$ である。
+残る余次元二の集合を越えて形式もその逆も延びる。
 
-$D_f(b)\omega=du\wedge df\wedge db$ と置く。
-$D=D_x,D_X$ は $R$ 上で $u$ を殺す局所冪零導分であり、$uD$ は $R_g$ に延びる。
-実際、第二チャートで $uD(W)=D(x^3(x-g(T/x)))$ は正則で、
-余次元二を越えて延び、局所冪零性は $u\ne0$ 上で分かる。
-従って定理\ref{th:relative-quadric}と同じく $f=\rho^*x,\rho^*X$ に対し
-$D_f(R)\subset R$ を得る。$m>0$ で $F=u^mf\in R\setminus uR$ なら
-$D_F(R)\subset uR$ より $F$ は $S$ の滑らかな部分で定数だが $F\in I_h$ に反する。
-よって $f\in R$ で、二次関係と正規性から $\rho^*T\in R$ となる。
-逆写像も同様で、$R\cap uR_h=I_h$ より中心も対応する。
+ここで補題\ref{lem:recover-ring}を $R\subset R_h$ と $u$ に適用する。
+同補題の記号で $D_x(x)=0,\ D_x(T)=x,\ D_x(X)=2T$ だから
+$uD_x$ は $R[u^{-1}]$ 上で局所冪零である。$X$ についても同様で、
+$u,x,X\in\mathcal H$ となる。$T^2=xX+u(u+4)$ より $R$ は $\C[\mathcal H]$ 上整である。
+従って $\rho$ は修正前の同型に一意に降り、$I_h=R\cap uR_h$ より中心も対応する。
 
 \smallskip\noindent\textbf{係数の比較。}
 $\Gamma_h$ の正規化は $z=T/x$ を座標とする直線なので、誘導される同型を
