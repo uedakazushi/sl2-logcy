@@ -1,7 +1,42 @@
 % !TeX root = ../complements.tex
 \section{余りのある場合の二つの軸}\label{subsec:unit-axes}
 
-命題\ref{prop:remainder}の仮定と結論の下で
+式\eqref{eq:collision-integral}の表示で、前節の $S$ の上界は課さない。
+本節では特殊ファイバーの直線上で二つの除算が競合する局所模型を扱う。
+$v=\ord_s$ とし、上線を特殊化とする。$P(t,X)=P(t,0)+XH(t,X)$ と書き、
+$\ell\ge1$ を取って
+\[
+ (\alpha,\gamma,\beta,\delta,P_0)=\pi^{-\ell}(A,C,b,d,P(t,0)),\quad
+ R=\alpha Y^2+\gamma Z^2-\beta Y-\delta Z+P_0
+\]
+が正則で $\bar\beta\ne0,\ \bar\gamma=\bar\delta=\bar P_0=0$ とする。
+特に $e>2\ell$ で、$W=-R/X$ は $G_s$ の一般点を含めて正則である。
+\begin{equation}\label{eq:deeper-model}
+ YZ+H(t,X)=\pi^\ell W,\qquad XW+R=0 .
+\end{equation}
+$N=\ord_{X=0}\bar F$ とし、$H=\sum h_iX^i$ の第 $i$ 項以降を $X^iH_i$ と書く。
+$K(t,u)=\pi^{-3\ell}F(t,\pi^\ell u)$ は
+$(u^2-4\alpha\gamma)(uH(t,\pi^\ell u)+P_0)+\gamma\beta^2+\alpha\delta^2-u\beta\delta$
+に等しい。$\bar\beta\ne0$ より定数項から順に比較すると
+\begin{equation}\label{eq:line-content}
+ \kappa=v(K)=\min\{v(\gamma),v(\delta),v(P_0),\min_i(i\ell+v(h_i))\}.
+\end{equation}
+実際、最小値に達する項はそれぞれ次数 $0,1,2,i+3$ に現れ、残りは高次である。
+$\kappa=j\ell+d,\ 0<d<\ell,\ N\ge j+5,\ v(h_j)>d$ の場合を考える。
+ここから $d$ は余りを表し、式\eqref{eq:collision-integral}の係数とは区別する。
+次の三つを大域的な入力とする。$r_s$ は $s$ での $X_i$ の巡回数である。
+\begin{enumerate}
+\item $\chi_c(G_s\cap\{X=0\})$ は零または無限大に向かう巡回の総数に一を加えた数。
+\item $D_F=\operatorname{disc}_X F$ に対して
+$\sum_{a\in\C\setminus\{s\}}\ord_a D_F\le r_s+1$ かつ
+$\deg_t D_F>r(r-1)e/2$。
+\item $a_\infty=0$（無限遠に向かう根がない）とする。
+$0<v(X_i)<\ell$ の根で、他の巡回と位数を共有しない長さ $M$ の一巡回があり、
+特殊ファイバーの特異点が孤立して Milnor 数の総和が $r-r_s-(M-1)$ であれば、
+その巡回の先頭係数は相異なる。
+\end{enumerate}
+第三条件は例えば、$s=0$ で定理\ref{th:signed}の原始性が成り立てば従う。
+実際、$v(X_i)<e/2$ なので $\lambda_i\sim X_i$ と選べる。
 \[
  K_*=\pi^{-\kappa}K,\quad f=\deg\bar K_*,\quad
  m=N-j-4,\quad n=j+3-f
@@ -38,7 +73,7 @@ $\pi=x=0$ の外で一致する正規アフィン模型が両側でこの集合�
 式\eqref{eq:deeper-model}は $zT+H=\pi^\ell W,\ xW-T+Q=0$ になる。
 $B_0=Q,\ B_{i+1}=(zB_i+h_i)/\pi^\ell$ と置くと、
 式\eqref{eq:line-content}より $0\le i\le j$ で $B_i$ は $\pi^{\kappa-i\ell}$ で
-割り切れる。式\eqref{eq:line-repeat}と同じ反復で $W_{-1}=T,\ W_0=W$ から
+割り切れる。二式に順次代入し、 $W_{-1}=T,\ W_0=W$ から
 \[
  zW_{i-1}+H_i=\pi^\ell W_i,\qquad x W_i-W_{i-1}+B_i=0
  \qquad(0\le i\le j)
@@ -87,8 +122,10 @@ Milnor 数への寄与は $a-1$ である。実際、特殊化した式は局所
 
 $\pi=x=Y=Z=0$ の部分の Euler 数を $h_c$ とし、
 $0<\ord_s X_i<\ell$ の巡回数を $b_c$ とする。
-$Y\ne0$ の直線は命題\ref{prop:lineend}と同じである。
-補題\ref{lem:line-negative}と式\eqref{eq:collision-euler}から
+$a_\infty$ を無限大に向かう巡回数とする。$X=\pi=0,\ Y\ne0$ では
+式\eqref{eq:deeper-model}から $Z=0,\ \bar\alpha Y=\bar\beta$ となる。
+解があれば $Y,Z$ の Jacobian は可逆で $W$ は自由だから、余次元二の比較により
+ここには一本の直線がある。従って第一条件より
 \begin{equation}\label{eq:unit-count}
  1+a_\infty+b_*+b_c+\#\{u\to0\text{ の巡回}\}
  =\mathbf1_{\{\bar\alpha\ne0\}}+b_*+h_c .
@@ -137,8 +174,13 @@ $\pi=x=z=0$ の上に残る条件は
  \end{pmatrix}.
 \]
 $\pi=x=0$ の外では余次元三、その上では $z\ne0$ の場合も含め次元高々一である。
-全成分が消えるのは高々原点だけなので、命題\ref{prop:double}の証明で述べる
-交代行列の複体と同じ深さの議論で Cohen--Macaulay である。
+行列を $D$、符号付き Pfaffian の列を $v_D$ とする。
+正則な周囲で $v_D,D,v_D^{\mathsf t}$ の順に階数 $1,5,5,1$ の自由加群を結ぶ複体を取る。
+行列の成分が一つでも単元なら二次の交代ブロックを分離でき、
+可縮部分と残る三成分の Koszul 複体になるので正次数で完全である。
+全成分が消えるのは高々原点であり、そこでも最初の写像は単射である。
+続く二つの余核の深さは順に五以上、四以上だから、各段で有限長のホモロジーを
+部分加群に持たない。従って商環は深さ三以上で Cohen--Macaulay である。
 従ってこの模型は余分な成分を持たず正規であり、上の比較によって $G$ を与える。
 特に $h_c$ は式\eqref{eq:unit-center}の相異なる解の数である。
 各解で $S$ が自由な直線となるためである。
@@ -265,15 +307,12 @@ $l\ge2,\ B_\pi(0,0)\ne0$ となる。
 その位数は $l+1+\nu$ である。
 $n\ge3,\ i\ge1,\ l\ge2$ では $(n-1)\nu>1$ となり矛盾する。
 
-$s=0$ なら定理\ref{th:signed}から $\gcd((i+1)l,M)=1$ を得る。
-$s\ne0$ では、長さ $M$ のこの巡回を除く各巡回はその長さより一小さい
-Milnor 数を与える。従って補題\ref{lem:collision-period}の指数は
-$1+r-r_s-\mu=M$ である。全て正の巡回なので、同補題の根は一巡回内の差である。
-他の巡回では元の底座標 $X$ の先頭係数は一巡回の中で共通であり、
-$\lambda_i\sim X_i$ と選べば指数化された周期の極限は一である。
-従って原始 $M$ 乗根を与える差はこの $M$ 根の中にある。
-元の $X$ の位数は $\nu$ または $2l-\nu$ だから、
-やはり $\gcd((i+1)l,M)=1$ となる。よってこの群の先頭係数は全て異なる。
+この群の位数は $0<v(z)<l$ で他の巡回とは異なり、$a_\infty=0$ である。
+$X$ の有限非零根の近くでも二次部が非退化で、平方完成により局所式は $UV=F$ となる。
+滑らかな全空間では重複度 $k$ の根は一巡回と Milnor 数 $k-1$ を与える。
+従ってこの群以外の寄与は合計 $r-r_s-(M-1)$ で、第三条件により先頭係数も相異なる。
+実際、元の $X$ の位数は $\nu$ または $2l-\nu$ で、
+軸の交換は先頭係数の比を反転するだけである。
 
 \paragraph{次数の比較}
 全ての場合に $a_\infty=0$ であり、異なる二根の差の位数は
@@ -282,13 +321,13 @@ $\lambda_i\sim X_i$ と選べば指数化された周期の極限は一である
 位数を加える。これは軸を交換しても変わらない。
 実際、$xz=\pi^\ell$ なので、同じ位数の二根の比から一を引いたものの位数は
 交換で保存される。全ての根の位数は $\ell$ 以下であり、
-余分な位数の和は $r-r_s$ 以下だから、命題\ref{prop:deeper}と同じ次数計算により
+余分な位数の和は $r-r_s$ 以下だから、第二条件の有限部分の上界を加えると
 \[
  \deg_t\operatorname{disc}_X F\le r+1+r(r-1)\ell
  <\tfrac12r(r-1)e
 \]
 となる。最後に $e\ge2\ell+1,\ r\ge5$ を用いた。
-式\eqref{eq:growth}に反するので、解集合は有限ではない。
+第二条件の下界に反するので、解集合は有限ではない。
 
 最後に式\eqref{eq:unit-center}で $ab\ne0$ ならば解は有限である。
 $ab=0$ ならば $U=0$ または $V=0$ なので、無限解を持つには

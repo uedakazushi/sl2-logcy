@@ -1,4 +1,4 @@
-"""Symbolic checks in the proof for affine two-row ends (sections 48 and C7)."""
+"""Symbolic checks in the proof for affine two-row ends (sections 40 and C7)."""
 from sympy import cancel, expand, symbols, resultant
 from itertools import combinations
 

@@ -32,7 +32,7 @@ $0,1,\infty$ にそれぞれ $i,1,d-i-1$ 個が近づく。
 \subsection{(II) の同型}
 定理\ref{th:polyrow-standard}の (II) の厳密なものを $U(\varphi;\gamma,a,\beta)$ と書き、$\varphi_0=0$ も許す。
 命題\ref{prop:standard-iso}の位数八以下の群を $\mathcal G$ とし、$g\in\mathcal G$ が $c$ を $\epsilon_gc$ ($\epsilon_g=\pm1$) に移すとする。
-$s^2=a(1+a)$、$\sigma=2a+1$、$\delta=\sigma\gamma-2\beta$ と置く。
+$s^2=a(1+a)$ と置く。
 
 \begin{theorem}\label{th:polyrow-II-iso}
 $U(\varphi;\gamma,a,\beta)\simeq U(\varphi';\gamma',a',\beta')$ であることと、$g\in\mathcal G$ と $\mu\in\C^*$ があって
@@ -42,10 +42,9 @@ $U(\varphi;\gamma,a,\beta)\simeq U(\varphi';\gamma',a',\beta')$ であること�
 となることは同値である。従って $\deg\varphi=d$ の (II) の同型類は $d+3$ 次元の族を有限群で割ったものである。
 \end{theorem}
 \begin{proof}
-十分性。$\mathcal G$ の生成元は $\Gamma_0$ の同型 $\tau\mapsto\rho\tau^{\pm1}$ と $p,q$ の交換・定数倍 $(p,q,c)\mapsto(\alpha p,\beta q,\alpha\beta c)$ から来る。
-前者は $A,B$ を固定する $G_0$ の自己同型 $(P,Q)\mapsto(\rho P,\rho^{-1}Q)$、$P\leftrightarrow Q$ に延び、
-後者は $\alpha\beta=\epsilon_g$ なので $t=pq+\varphi(A)$ を $\epsilon_gt$ に移すには $\varphi$ を $\epsilon_g\varphi$ に替えればよい。
-$t$ は $p,q$ について対称である。$(A,B)\mapsto(\mu A,\mu^{-1}B)$ は $\varphi(A)$ を $\varphi(\mu A)$ に替える。
+十分性。命題\ref{prop:standard-iso}の各変換は $A,B$ を固定したまま
+$G_0$ に延びて $pq$ を $\epsilon_gpq$ に移す。
+$(A,B)\mapsto(A/\mu,\mu B)$ を併せれば $t'=\epsilon_g t$ となる。
 
 必要性。単元を $t'=\lambda t^\epsilon$ として対応させる。
 第二列の被覆 $\tau\mapsto pq+\varphi_0$ は無限遠で分岐型 $(2,2)$ を持つ。
@@ -54,28 +53,18 @@ $p=q=0$ の高々一点でしか分岐しない（定理\ref{th:polyrow-standard
 第一列の被覆 $u\mapsto\varphi(u)$ は無限遠上に一点しか持たず、
 零上の分岐点も高々一点である。従って $\epsilon=1$ で、$d=4$ でも両列は交換されない。
 
-$S=t-\varphi_0$、$C=-(\delta^2-\gamma^2)/4-1$ と置く。
-式\eqref{eq:second-row-ii}を展開すると
-\[
- Q_2(S,x)=-s^2x^4+\tfrac{\sigma\delta-\gamma}{2}x^3+(\sigma S+C)x^2-\delta Sx-S^2 .
-\]
-第三の生成元は $\tau'=a/(s\tau)$ によって $(p',q')=(q/s,sp)$ を与える。
-従って根の反転 $p\mapsto S/(sp)$ が可能で、第二列の対応を
-$p'=\nu p$、$\nu\in K^*$ としてよい。
-$S'=\lambda t-\varphi'_0$ とすれば、根の積から
+第二列の函数体 $\C(\tau)$ で $S=t-\varphi_0=pq$ とする。
+第三の生成元は $p$ を $q/s=S/(sp)$ に替えるので、補題\ref{lem:one-split-mutations}の
+反転を打ち消し、$p'=\nu p,\ \nu\in K^*$ としてよい。
+$S'=\lambda t-\varphi'_0$ とすれば式\eqref{eq:second-row-ii}の $Q_2$ の根の積から
 $\nu^4=(s/s')^2(S'/S)^2$ となる。$S'/S$ に単純零点は許されず、
 $S'=\lambda S$、$\nu$ は定数である。
 
-$Q'_2(S',x)=k\nu^4 Q_2(S,x/\nu)$ の係数を比較する。
-\[
- s'^2=ks^2,\quad k\nu^4=\lambda^2,\quad
- \sigma'\lambda=k\nu^2\sigma,\quad C'=k\nu^2 C .
-\]
-$\sigma'^2=k\sigma^2$ と $\sigma^2-4s^2=\sigma'^2-4s'^2=1$ から $k=1$。
-$\eta=\nu^2/\lambda=\pm1$ とすると $\sigma'=\eta\sigma$ であり、
-一次と三次の係数から $\delta'=\eta\nu\delta,\ \gamma'=\nu\gamma$ を得る。
-$C'=\nu^2 C$ に代入すれば $\nu^2=1$ なので
-$\lambda=\eta$、$\beta'=\lambda\nu\beta$ となる。これは最初の二生成元の積である。
+従って $q'=(\lambda/\nu)q$ である。$p,p'$ の極はそれぞれ $0,\infty$ だから
+被覆の同型は $\tau'=\rho\tau^{\pm1}$ である。
+よって命題\ref{prop:standard-iso}の証明の $p,q$ の係数比較がそのまま使え、
+最初の二生成元の積を得る。実際、この係数比較には $c\ne0$ も零点数の仮定も使わず、
+$\varphi'_0=\lambda\varphi_0$ は既に分かっている。
 
 第一列では $d\ge2$ なら命題\ref{prop:ad-family-iso}の証明の
 $\epsilon=1$ の場合から $\varphi'(u)=\lambda\varphi(\mu u)$ を得る。

@@ -1,4 +1,4 @@
-"""Intersection numbers in section 52 and nodal obstructions in section C8.
+"""Intersection numbers in section 44 and nodal obstructions in section C8.
 
 Run python3 scripts/check_node.py. The argument and the full bounds are in
 papers/sections/{special-intersection,node,special-intersection-alt}.tex.
@@ -182,7 +182,7 @@ def diagonal_terms():
         e, f = a+b, 3*c
         assert a+3*b == 5*c and gcd(e, f) == 1
         assert a*a + b*b + 3*c*c - e*f == surplus
-    print("Section 52: both unramified and all six ramified diagonal tests verified.")
+    print("Section 44: both unramified and all six ramified diagonal tests verified.")
 
 
 if __name__ == "__main__":

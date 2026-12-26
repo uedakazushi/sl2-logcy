@@ -7,15 +7,11 @@ $(2,1,1)$ または $(1,1,2)$、有限の端の値の一つが零であるとす
 位数ベクトル $(a,e)$ が一致すれば $e=1$ である。
 \end{theorem}
 \begin{proof}
-定理\ref{th:winding}によりベクトル $(a,e)$ は原始的である。
-ここで第一列では $a=\ord u$、第二列では $a=\ord x$、両列で $e=\ord t$ であり、
-位数は根の曲線の正規化で測る。交換は同方向の端の値の一致を保つ。
-交換で $e$ は不変で、同じ列のベクトルが等しいという関係も保たれる。
-零の上に単独の端を持つ表示があれば、それ以外の点は全て $a=0$ である。
-これらは $e=1$ で値が相異なるので、命題\ref{prop:automatic-zero}の証明の通り結論を得る。
-以下、全表示で両列に零端があるとする。従って最高次係数は零で単元である。
-$a=0$ なら $e=1$ で、定理\ref{th:axes}の滑らかな曲線 $C_x,C_u$ 上の点なので
-分離は明らかである。以下、$a>0$ の端だけを数える。
+定理\ref{th:winding}より $(a,e)$ は原始的である。
+命題\ref{prop:automatic-zero}の冒頭の通り、交換で同方向の二点と値の一致は保たれ、
+$e$ も変わらない。単独端の場合はこれでよい。全表示で両列に零端がある場合も、
+$a=0$ の点は滑らかな開曲線上にあり、$e=1$ かつ値は相異なるので、
+$a>0$ の端だけを考える。
 
 補題\ref{lem:zero-gram}の記号を使う。同じベクトル $(a,e)$ の二端 $i,j$ が
 第一列にあるとし、$\sum_C n_C b_C=\mathbf e_i-\mathbf e_j$ と書く。
@@ -42,23 +38,19 @@ $h$ を一律に $A'B$ に置き換えれば $\sum n_{C'}v_{C'}=0$ により零�
 その差の総和は $e$ の倍数である。大きい側からも同様で、
 滑らかな成分の方向は節点の閉錐の外にあるので全てを尽くす。
 
-非零係数の滑らかな成分は一つにつき少なくとも $e$ を寄与する。
-節点の $v_C$ は一次独立である。実際、分裂節点なら二本の射線を使い切り、
-非分裂節点だけなら異なる射線をそれぞれ二度使う。
-ゆえに滑らかな成分の係数が少なくとも一つは非零である。
-一つだけなら節点も必要で、分裂節点または一つの非分裂節点では
-方向の制限に反する。二つの非分裂節点があれば、
-重み付きの三ベクトル $n_Cv_C$ は和が零で方向が相異なる。
-この場合の積分は任意の二ベクトルの行列式の絶対値に等しい。
-実際、傾き順に三ベクトルを $(a_j,a_j s_j)$ と書けば積分は
-$a_1^2(s_2-s_1)+a_3^2(s_3-s_2)$ であり、和が零なので
-$|a_1a_2|(s_2-s_1)$ に等しい。
-滑らかな方は式\eqref{eq:zero-row-div}で $e$ の倍数、非分裂の方は二の倍数だから、
-積分だけで $2e$ 以上となり矛盾する。
+$n_C\ne0$ の項に限る。滑らかな成分は一つにつき少なくとも $e$ を寄与する。
+節点の $v_C$ は独立（分裂節点が一つ、または相異なる射線の非分裂節点）だから、
+滑らかな成分は少なくとも一つある。一つだけなら、方向の制限と
+$\sum n_Cv_C=0$ により非分裂節点が二つ必要である。
+傾き順に三つの $n_Cv_C$ を $(a_j,a_j s_j)$ と書けば、積分は和が零であることから
+\[
+ a_1^2(s_2-s_1)+a_3^2(s_3-s_2)=|a_1a_2|(s_2-s_1)
+\]
+で、これは任意の二つの行列式の絶対値である。滑らかな方は式\eqref{eq:zero-row-div}で
+$e$ の倍数、非分裂の方は二の倍数だから積分だけで $2e$ 以上となり矛盾する。
 
-従って滑らかな二成分 $C_+,C_-$ があり、積分は零である。
-各射線で指示函数の跳びが零なので節点の係数は全て零となり、
-両成分は同じ方向を持つ。式\eqref{eq:zero-row-div}と等号から
+従って滑らかな二成分 $C_\pm$ で等号が成り立ち、積分は零である。
+各射線で指示函数の跳びが消えるので節点の係数は零、二成分は同方向となり
 \begin{equation}\label{eq:zero-twin-rows}
  n_{C_\pm}=\pm1,\qquad
  v_{C_+}=v_{C_-}=e(p,q),\qquad \gcd(p,q)=1,\qquad
@@ -66,94 +58,61 @@ $|a_1a_2|(s_2-s_1)$ に等しい。
 \end{equation}
 
 \smallskip\noindent\textbf{横断面上の補間。}
-$e>1$ と仮定し、$C=C_+$ の一行だけを見る。
-一般ファイバーの軸上の根を零端 $\nu$ ごとに $e_\nu$ 個ずつ数え、
-その一つ一つに添字 $\lambda$ を付ける。対応する $b_{C\nu}$ を $b_\lambda$ とも書く。
-式\eqref{eq:zero-twin-rows}と式\eqref{eq:zero-row-gram}の対角項から、
-$y_\lambda=b_\lambda/e$ と置くと
+$e>1$ と仮定し $C=C_+$ を取る。零端 $\nu$ に対応する一般ファイバーの各根 $\lambda$
+に $b_\lambda=b_{C\nu}$ を付す。$y_\lambda=b_\lambda/e$ とすれば
+式\eqref{eq:zero-twin-rows}と式\eqref{eq:zero-row-gram}の対角項より
 \[
- \sum_\lambda y_\lambda=p+q,\qquad
- \sum_\lambda y_\lambda^2=pq+\frac1e .
+ \sum y_\lambda=p+q,\qquad \sum y_\lambda^2=pq+1/e .
 \]
-各根で課す重複度を $m_\lambda=\lfloor y_\lambda\rfloor$ とし、
-\[
- h_\lambda=y_\lambda-m_\lambda,\qquad
- W=\sum_\lambda y_\lambda m_\lambda,\quad
- V=\sum_\lambda h_\lambda(1-h_\lambda),\quad
- J=\sum_\lambda\frac{m_\lambda(m_\lambda+1)}2
-\]
-と置く。二行 $b_{C_\pm}$ の重み付きノルムは等しく、差は
-$\mathbf e_i-\mathbf e_j$ だから $b_{Ci}-b_{Cj}=1$ である。
-少なくとも片方は $e$ の倍数ではない。その端の $e$ 個の根だけで
-$\sum y_\lambda h_\lambda\ge e(1/e)^2=1/e$ を得る。従って $0\le W\le pq$ である。
+$m_\lambda=\lfloor y_\lambda\rfloor,\ h_\lambda=y_\lambda-m_\lambda$ と置く。
+二行の重み付きノルムが等しいから $b_{Ci}-b_{Cj}=1$ で、
+一方の端の $e$ 個の根だけで $\sum y_\lambda h_\lambda\ge e(1/e)^2$ となる。
+従って $W=\sum y_\lambda m_\lambda\le pq$ である。
 
 重み $p\alpha+q\beta<W$ の単項式 $x^\alpha u^\beta$
-（$\alpha,\beta\in\Z_{\ge0}$）の個数を $F(W)$ とする。次の不等式が鍵となる。
+（$\alpha,\beta\in\Z_{\ge0}$）の個数を $F(W)$ とすると
 \begin{equation}\label{eq:zero-interpolate}
-                            F(W)\le J .
+                   F(W)\le J:=\sum m_\lambda(m_\lambda+1)/2 .
 \end{equation}
-逆に $F(W)>J$ とする。十分小さい一般の $\epsilon\ne0$ に対し、
-これらの単項式の線形結合で、各根が定める平面の点 $(0,f(\epsilon))$ または
-$(g(\epsilon),0)$ において重複度 $m_\lambda$ 以上で消える非零多項式
-$H_\epsilon(x,u)$ がある。実際、全次数 $m_\lambda$ 未満の Taylor 係数を
-零と置く条件は合計 $J$ 本の線形方程式である。
+逆なら、小さい一般の $t\ne0$ でこれらの単項式の非零線形結合 $H_t$ を
+各根の定める平面の点で重複度 $m_\lambda$ 以上消えるように取れる。
+Taylor 係数に課す条件は計 $J$ 本だからである。
+横断面に座標 $t,y$ を取れば、$H_t(x(t,y),u(t,y))$ は $y=0$ に近づく零点を
+重複度込みで少なくとも $\sum b_\lambda m_\lambda=eW$ 個持つ（または恒等的に消える）。
+実際、第一列の単純根 $u=\lambda$ では $xX=P$ より
+$(x,u-\lambda)=(x)$ で、$x$ の零点の重複度の和が $b_\lambda$ である。第二列も同様である。
 
-$C$ の一般点で横断面に座標 $t,\eta$ を取る。
-この面の $t=\epsilon$ 上で $H_\epsilon(x,u)$ は原点近くに重複度込みで
-少なくとも $\sum b_\lambda m_\lambda=eW$ 個の零点を持つか、恒等的に消える。
-実際、第一列の根 $f(\epsilon)$ の上では $u-f(\epsilon)$ が $x$ で割れるから、
-平面の点のイデアルは円板上で $(x)$ となる。そこでの $x$ の零点の重複度の和が
-$b_\lambda$ であり、第二列も同様である。異なる根に対応する零点は交わらない。
+係数のノルムを一にそろえ、$t\to0$ の部分列で非零の極限 $H_0$ を取る。
+$p,q$ は互いに素なので $pq$ 未満の重みは全て異なる。
+従って $x(0,y),u(0,y)$ の位数 $ep,eq$ より、極限の位数は
+$H_0$ の最低重みの $e$ 倍で $eW$ 未満となり、Rouché の定理に反する。
 
-係数のノルムを一にそろえ、$\epsilon\to0$ の部分列で係数が収束するようにする。
-極限の多項式 $H_0$ は非零である。$\gcd(p,q)=1$ により $pq$ 未満の
-単項式の重みは全て異なる。従って $x(0,\eta),u(0,\eta)$ の位数が $ep,eq$ であることから
+長方形 $[0,q]\times[0,p]$ の格子点から斜辺の両端を除き二等分すると
+$2F(pq)=pq+p+q-1$ である。除く重みは高々 $pq-W$ 個なので
+式\eqref{eq:zero-interpolate}より
 \[
- \ord_{\eta=0}H_0(x(0,\eta),u(0,\eta))
- =e\min_{[x^\alpha u^\beta]H_0\ne0}(p\alpha+q\beta)<eW .
-\]
-上に数えた零点は全て $\eta=0$ に近づくので、
-小さい閉円板上での一様収束と Rouché の定理に反する。
-これで式\eqref{eq:zero-interpolate}を得る。
-
-格子三角形の点を数えると $F(pq)=(pq+p+q-1)/2$ である。
-実際、長方形 $[0,q]\times[0,p]$ の格子点から斜辺の両端を除き二等分すればよい。
-$W$ 以上 $pq$ 未満の整数の各々は高々一度しか現れないので
-\[
- F(W)\ge F(pq)+W-pq .
-\]
-他方、$m_\lambda=y_\lambda-h_\lambda$ を展開すれば
-\[
- 2J=2W-pq+p+q-V-\frac1e .
+ 2W-pq+p+q-1\le 2J=2W-pq+p+q-1/e-\sum h_\lambda(1-h_\lambda).
 \]
 従って
 \begin{equation}\label{eq:zero-fraction}
-                         V\le 1-\frac1e .
+                         \sum h_\lambda(1-h_\lambda)\le 1-1/e .
 \end{equation}
-ところが $b_{Ci},b_{Cj}$ のうち $e$ で割り切れないものは、
-その $e$ 個の根だけで $V$ に少なくとも $e(1/e)(1-1/e)$ を寄与する。
-ゆえにそのような端はただ一つで、それ以外の全ての $b_{C\nu}$ は $e$ の倍数である。
-巻き数の等式を $e$ を法として見れば、その一つの成分に $a$ を掛けたものも
-$e$ の倍数でなければならず、$\gcd(a,e)=1$ に反する。従って $e=1$ である。
+$e$ で割れない方の端だけで少なくとも $e(1/e)(1-1/e)$ を寄与するので、
+他の $b_{C\nu}$ は全て $e$ の倍数である。
+巻き数の等式を $e$ を法として見れば $\gcd(a,e)=1$ に反し、$e=1$ を得る。
 
 \smallskip\noindent\textbf{先頭係数の比較。}
-どちらの横断面でも $t,y$ を座標に取り $A=ep,\ B=eq$ とする。
-固定した小さい $t\ne0$ に対し、重複度込みで
+$C_\pm$ の各横断面で $x(0,y),u(0,y)$ の先頭係数を $x_0,u_0$ とする。
+Weierstrass の準備定理で両函数を単元とモニック多項式に分けると、
+重複度込みの根の差の積が符号を除き約され
 \[
- \frac{\prod_{x(t,y)=0} u(t,y)}{\prod_{u(t,y)=0} x(t,y)}
- \ \longrightarrow\
- (-1)^{AB}\frac{u_0^A}{x_0^B}=(-1)^{AB}z_C^e\qquad(t\to0)
+ \frac{\prod_{x(t,y)=0}u(t,y)}{\prod_{u(t,y)=0}x(t,y)}
+ \ \longrightarrow\ (-1)^{pq}u_0^p/x_0^q=(-1)^{pq}z_C
+ \qquad(t\to0)
 \]
-である。ただし $x(0,y),u(0,y)$ の先頭係数を $x_0,u_0$ とした。
-実際、Weierstrass の準備定理で両函数を単元とモニック多項式に分けると、
-根の差の積は符号を除き約される。
-この式を $C_+,C_-$ で割り合わせる。式\eqref{eq:zero-twin-rows}から
-左辺に残るのは二端のそれぞれに属する根の積の比であり、
-その極限は $u^e/t^a$ の二端での値の比に等しい。
-実際、局所座標 $\sigma$ で $t=\sigma^e$ とすれば
-$\sigma$ の取り方による積の符号は両端で共通である。
-従って二端の値の比は $(z_{C_+}/z_{C_-})^e$ である。
-両中心は異なるから $e=1$ ならこの比は一でない。第二列も同様である。
+となる。両式を割れば式\eqref{eq:zero-twin-rows}により左辺には二端の根の比だけが残る。
+$e=1$ だから $u/t^a$ の二端での値の比は $z_{C_+}/z_{C_-}\ne1$ である。
+第二列も同様である。
 \end{proof}
 
 \begin{corollary}\label{cor:zero-finished}

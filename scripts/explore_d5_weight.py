@@ -1,11 +1,8 @@
-"""Exploration (not a proof): does Proposition 38.2 with a freely chosen weight a
+"""Exploratory search for a weight in the rank-five double-line model.
 
-exclude the large-e range of D5, case 2 of Theorem 37.3?  Data are sampled
-within the bounds (39.5), Corollary 39.3 (sum w_i <= 21) and e-2p <= 41,
-with e about 400.  For each sample, a runs over (0, e/2) in steps of 1/4 and the
-hypotheses of Proposition 38.2 are tested.  Result (seed 5): most samples admit
-no such a, because the hypothesis "k' = 0 or v(beta) = rho" fails; see the
-research notes.
+Test the initial coefficient conditions in the research notes, with four
+coefficients, e near 400, e - 2p <= 41 and sum of pole orders at most 21.
+The search uses steps of 1/4. A missing weight need not obstruct existence.
 """
 import random
 from fractions import Fraction as Fr

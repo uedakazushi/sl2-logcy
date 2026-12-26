@@ -1,22 +1,22 @@
 # SL₂ の厳密 log CY 開部分の分類
 
-2026-12-26 / v0.136
+2026-12-26 / v0.137
 
 ## 研究固有の目標と現状
 
 [分類稿](papers/sl2-logcy.tex)で $G=\mathrm{SL}_2(\mathbb C)$ 内の厳密 log CY 開部分の実現と抽象同型を決定する。埋め込みの軌道や任意の充填の一意性は別問題である。[作業指示](AGENTS.md)・[研究ノート](01_research_notes.md)・[再現手順](README.md)を併用する。
 
-[定理1.1](papers/sl2-logcy.tex)に六項の分類を掲げ、[第54節](papers/sections/summary.tex)で証明を完結する。単元階数二以上、楕円型、$D_4$ 型、一般点上トーラスの $A$ 型、一列、二列である。[分岐図](papers/sections/classification-tree.tex)を入口に、実現・必要性・同型判定・重複の除去を別々に点検する。独立査読、形式検証、先取性の確定は未了である。
+[定理1.1](papers/sl2-logcy.tex)に六項の分類を掲げ、[第46節](papers/sections/summary.tex)で証明を完結する。単元階数二以上、楕円型、$D_4$ 型、一般点上トーラスの $A$ 型、一列、二列である。[分岐図](papers/sections/classification-tree.tex)を入口に、実現・必要性・同型判定・重複の除去を別々に点検する。独立査読、形式検証、先取性の確定は未了である。
 
 分類の論理は次の三つに分かれる。
 
-1. 楕円型は第11–14節、$D_4$ 型は第18・26–28節で必要な証明を完結させた。周囲を与えない問題は [elliptic-logcy](https://github.com/uedakazushi/elliptic-logcy) と [d4-logcy](https://github.com/uedakazushi/d4-logcy) で扱う。これらの稿の内在的認識や toric4-mirror の wrapped HMS を分類の前提にしない。
-2. [系54.3](papers/sections/unmarked-model.tex)と系54.5により、六項の網羅性、アフィン二列に多項式グラフまたは一次の直線型の表示があること (P)、全ての $\deg p\ge3$ に対する $B_p\not\simeq G$ (B) が同値である。三次模型は命題54.1で $Y_h\simeq B_{h/2}$ に統合する。有限非零二値で $M=N=1$ の場合は二項式で扱い、長さの和が三以上の延長定理を適用しない。
+1. 楕円型は第11–14節、$D_4$ 型は第18・26–29節で必要な証明を完結させた。周囲を与えない問題は [elliptic-logcy](https://github.com/uedakazushi/elliptic-logcy) と [d4-logcy](https://github.com/uedakazushi/d4-logcy) で扱う。これらの稿の内在的認識や toric4-mirror の wrapped HMS を分類の前提にしない。
+2. [系46.3](papers/sections/unmarked-model.tex)と系46.5により、六項の網羅性、アフィン二列に多項式グラフまたは一次の直線型の表示があること (P)、全ての $\deg p\ge3$ に対する $B_p\not\simeq G$ (B) が同値である。三次模型は命題46.1で $Y_h\simeq B_{h/2}$ に統合する。有限非零二値で $M=N=1$ の場合は二項式で扱い、長さの和が三以上の延長定理を適用しない。
 3. [独立稿](papers/quadric-modifications.tex)で (B) より強い双正則非同型の証明を与える。微分同相型の証明（定理3.1）は超局所層から独立である。全次数に一様な排除を使うことで、個別の次数評価を分類の前提から外した。[次数評価の別冊](papers/degree-estimates.tex)は仮想的な同型への代数的制約を保持する。次数法だけで全てを排除する証明は未完成である。
 
-分類稿は六項を得るための証明と補空間問題を軸にする。独立に使える次数制約、内在的認識との比較、非厳密な局所模型、零での別証、例外面や加法群作用は[補論集](papers/complements.tex)に置く。分類稿から補論集の結果に依存しない。組版順は分類稿、補論集、次数評価で、独立稿は単独で組める。
+分類稿は六項を得るための証明と補空間問題を軸にする。$D,E$ 型では[有限非零値の正規性](papers/sections/exceptional-normal.tex)と[根の周期の次数公式](papers/sections/exceptional-exclusion.tex)を共有する。有限値での周期の制約から $D_4$ の係数次数を定め、階数五以上は[一定の分岐値](papers/sections/constant.tex)と[衝突](papers/sections/collision.tex)に分けて排除する。独立に使える次数制約、内在的認識との比較、非厳密な局所模型、零での別証、例外面や加法群作用は[補論集](papers/complements.tex)に置く。分類稿から補論集の結果に依存しない。組版順は分類稿、補論集、次数評価で、独立稿は単独で組める。
 
-[定理45.2](papers/sections/polyrow.tex)第三項で二列を構成するには $pq|_\Gamma$ が非定数であることを課す。第二列が底を支配するため順方向では自動的である。反例は[研究ノート](01_research_notes.md)に記す。一般ファイバーの交換を補題44.1で先に扱い、両端の原始性を用いて系24.2で負の巡回を制限する。零上の二候補は[補題52.1](papers/sections/zero-gram.tex)で交点数を比較して除く。節点の有限列挙は補論C8の別証にだけ使う。
+[定理37.2](papers/sections/polyrow.tex)第三項で二列を構成するには $pq|_\Gamma$ が非定数であることを課す。第二列が底を支配するため順方向では自動的である。反例は[研究ノート](01_research_notes.md)に記す。一般ファイバーの交換を補題36.1で先に扱い、両端の原始性を用いて系24.2で負の巡回を制限する。零上の二候補は[補題44.1](papers/sections/zero-gram.tex)で交点数を比較して除く。節点の有限列挙は補論C8の別証にだけ使う。
 
 ## 公表前の検証順序
 
@@ -25,9 +25,9 @@
 | 1 | 独立稿の[命題5.3・系5.4](papers/sections/quadric-cones.tex) | 重根を含む正の横断性、正則化最大値の Levi 形式、原始形式の完全差、非零周期の移送を追う。 |
 | 1 | [命題7.2・補題7.3](papers/sections/cone-sheaves.tex)と[補題8.2・定理8.3](papers/sections/cone-transport.tex) | 佐藤の三角を積の近傍で再計算し、接触埋め込みの法偏極との比較、全頂点に共通の円周と最後の小周回の補正を照合する。 |
 | 1 | [命題6.1・補題6.2・定理9.1](papers/sections/cone-descent.tex) | Nadler–Shende v4 の定理8.3の三条件を、Li–Nadler–Shende v2 補題3.2.8の摂動を施した族で追う。充満忠実性と自己射の有限性を区別する。 |
-| 2 | 分類稿の第48–54節 | [非零二値の延長](papers/sections/two-value-extension.tex)、[レンズ空間の二重化](papers/sections/lens-sheaf.tex)、[直線型の BV 作用素](papers/sections/line-bv.tex)、[零上の分離](papers/sections/zero-separation.tex)の入力を系54.3から逆にたどる。 |
-| 2 | 分類稿の第44–47・52節 | 交換が列の座標を函数体上で比較すること、零上の交点数行列の整数基底性と有限平坦性、二列の正規形の仮定を照合する。 |
-| 2 | 構造論 | 楕円型の両端の鎖と相対消滅、Fricke 表示の整係数化と局所欠損、定理29.15の対数変形と同時解消、定理39.14の対数 BMY と等号を検証する。 |
+| 2 | 分類稿の第40–46節 | [非零二値の延長](papers/sections/two-value-extension.tex)、[レンズ空間の二重化](papers/sections/lens-sheaf.tex)、[直線型の BV 作用素](papers/sections/line-bv.tex)、[零上の分離](papers/sections/zero-separation.tex)の入力を系46.3から逆にたどる。 |
+| 2 | 分類稿の第36–39・44節 | 交換が列の座標を函数体上で比較すること、零上の交点数行列の整数基底性と有限平坦性、二列の正規形の仮定を照合する。[命題34.5](papers/sections/ambient.tex)では二項式の位数を交換で下げてから半整数の重みを使い、[定理42.3](papers/sections/binomial-bv.tex)で単元係数を残すことを確認する。 |
+| 2 | 構造論 | 楕円型の両端の鎖と相対消滅、Fricke 表示での付値の和の最小化、定理26.6の対数変形、定理26.9の導手と鉛筆、有限非零値での同時解消、五つの退化値が有界な場合の付値比較を検証する。 |
 
 独立稿の比較に欠落が見つかった場合、影響する非同型、(P)、分類の網羅性、補論の系C11.9の再埋め込みに関する主張を条件付きに戻す。代替の判別にはシンプレクティックコホモロジーを検討する。いずれの議論も $B_p$ 相互の同型分類や、既知のエキゾチック球面の全系列との分離を与えていない。
 

@@ -27,7 +27,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月26日\quad v0.136（研究草稿）}
+\date{2026年12月26日\quad v0.137（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -94,8 +94,8 @@ $a\ne q$ なら二つの被約既約因子は同型でない。特に $q\ge3$ �
 $D_{2,q}$ は滑らかで、$D_{q,2}$ は一本の直線に沿って特異である。
 \end{theorem}
 この例で $t$ は $\kappa/t$ に移る（命題\ref{prop:swap}）。
-一般ファイバーの根の比は二サイクル上の積分で復元できるが、二列を交換する自由が残る。
-その交換が全体の同型になる条件を定理\ref{th:class}で決定し、
+一般点上の二列の根の積から底の写像を決め、各列を定める有理函数の零点と極から
+交換が全体の同型になる条件を求める（定理\ref{th:class}）。
 二因子は特異スキームの冪零指数で区別する。
 
 \subsection{分類の証明}
@@ -117,22 +117,23 @@ $D_{2,q}$ は滑らかで、$D_{q,2}$ は一本の直線に沿って特異であ
 \end{theorem}
 
 \paragraph{分裂トーラスを含まない輪型}
-可能なのは $D_4$ 型だけである。一般点上の Fricke 三次曲面の三つの対合から
-有限直線上の方程式を得て、円錐曲線束の四次判別式で係数を決める
+可能なのは $D_4$ 型だけである。一般点上の Fricke 三次曲面の三対合で
+座標の付値を規格化し、円錐曲線束の四次判別式の根の極から係数の次数を決める
 （定理\ref{th:integral-fricke}、\ref{th:all-fricke}）。
 式\eqref{eq:fricke}の五つ組を式\eqref{eq:fricke-sym}の有限群で割ればよく、
 全ての同型は $G$ に延びる。
 
-除外の鍵は両端のモノドロミーである。境界面の巡回被覆上の管から作る根は
-動く部分を整数格子として生成する（定理\ref{th:trace}、\ref{th:primitive-moving}）。
-$E$ 型では根の周期の零極の総次数を比較し、両端での接触を対数変形で排除する
-（定理\ref{th:etype-none}）。
-$D_r$ 型で $r\ge5$ のとき、二重切断の分岐値が衝突しなければ
-定理\ref{th:constant}の標準形が射影性に反する（定理\ref{th:vertex}）。
-衝突があれば特殊化する直線の交点数と判別曲線の対数 Bogomolov--Miyaoka--Yau 不等式
-\cite[Theorem~0.1]{LangerOrbifold}を組み合わせる。
-$r=5$ ではさらに四本の横断面の一次関係が必要になる
-（定理\ref{th:collision-gram}、\ref{th:collision-bmy}、\ref{th:five-none}）。
+$D,E$ 型に共通するのは、根の周期を一で評価した積の次数公式
+\eqref{eq:etype-balance}である。有限非零値では水平境界が分かれるときも
+射影ファイバーの正規性を示し、内部の有理二重点での寄与を数える。
+両端では対数変形により周期の一への接触を排除する。
+境界面の巡回被覆上の管から作る根は動く部分を整数格子として生成する
+（定理\ref{th:trace}、\ref{th:primitive-moving}）。
+これを次数公式と合わせて、例外型を除き、$D$ 型の円錐曲線束の分岐値を調べる。
+特に $r\ge5$ で分岐値が衝突するときは零でしか衝突できず、
+無限遠の周期の極の総次数は高々一になる。この制約と境界の付値の比較が
+高階数を排除する（定理\ref{th:etype-none}、\ref{th:constant}、\ref{th:collision}、
+系\ref{cor:D-complete}）。
 
 \paragraph{分裂トーラスを含む輪型}
 可約値があれば $G$ と単元は $AB=F(p,q),\ t=pq+c$ の形になり、
@@ -206,8 +207,8 @@ $\deg p\ge3$ で決定する。修正 $B_\varphi$ の中心はこの直線であ
 本稿の滑らかな $D_{2,q}$ は一次ホモロジーに捩れを持つ。
 Dubouloz--Finston \cite{DF} は穴あき平面上の $\mathbb G_a$ 束の全空間を調べ、
 零点のない三形式の類による判定法と、$\mathrm{SL}_2$ と微分同相で同型でない例を与えた。
-留数が非零の場合も含めるため、本稿では可換な冪零行列対の既約性
-\cite{BaranovskyPairs}を用いて長さを保ったまま曲線上の有限スキームに変形し、
+本稿では留数の値によらず、束の類の Laurent 展開から明示的な一変数変形を作る。
+変形後の零化イデアルが滑らかな曲線の方程式を含むように選び、
 Casals--Murphy \cite{CasalsMurphy} の柔軟性から閉完全球面の非存在を移す。
 また Seidel--Solomon \cite[Example 6.4]{SeidelSolomon} の dilation による障害を
 有限被覆上の局所模型に適用する。特に $S^2$ での標数二の例外
@@ -311,10 +312,8 @@ Ike \cite[(4.41)--(4.51)]{IkeClean} の清浄交叉の計算を使い、
 \input{sections/charge}
 \input{sections/primitive-moving}
 \input{sections/signed}
-\input{sections/words}
-\input{sections/quartic}
 
-\pdfbookmark[0]{例外型と高階数の排除}{group-six}
+\pdfbookmark[0]{根の周期と非分裂型の分類}{group-six}
 \input{sections/six}
 \input{sections/exceptional-ends}
 \input{sections/exceptional-deformation}
@@ -322,20 +321,11 @@ Ike \cite[(4.41)--(4.51)]{IkeClean} の清浄交叉の計算を使い、
 \input{sections/exceptional-normal}
 \input{sections/exceptional-contact}
 \input{sections/exceptional-exclusion}
+\input{sections/words}
+\input{sections/quartic}
 \input{sections/constant}
 \input{sections/vertex}
 \input{sections/collision}
-\input{sections/deeper}
-\input{sections/growth}
-\input{sections/four}
-\input{sections/line}
-\input{sections/lineend}
-\input{sections/double}
-\input{sections/weight}
-\input{sections/logslope}
-\input{sections/special-cost}
-\input{sections/collision-gram}
-\input{sections/collision-five}
 
 \pdfbookmark[0]{一列と二列の復元}{group-axes}
 \input{sections/axes}

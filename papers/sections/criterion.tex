@@ -1,17 +1,13 @@
 % !TeX root = ../sl2-logcy.tex
 \section{二列の開部分の厳密性の判定法}\label{sec:criterion}
-第\ref{sec:axes}節の記号で、$C_x,C_u$ を $\C[t]$ 上原始的な既約多項式 $P(t,u)$、$Q(t,x)$ の定める
-$\{u\ne0\}$、$\{x\ne0\}$ 内の滑らかな有理曲線とし、式\eqref{eq:row-charts}の二つのチャートを貼った多様体を $V_{P,Q}$ と書く。
-ここでは周囲を $G$ と仮定せずに、二つのチャートの和の厳密性を調べる。
-
-$C_x^\circ=C_x\cap\{t\ne0\}$ を $(u,t)$ のトーラス $\Gm^2$ 内の曲線と見て、その滑らかな完備化で $C_x^\circ$ に属さない点を
-$C_x^\circ$ の端と呼ぶ（$C_x$ の端と $t$ の零点）。$C_u^\circ$ も $(x,t)$ のトーラスで同様に定める。
+式\eqref{eq:row-charts}の二チャートの和 $V_{P,Q}$ で、
+$P,Q$ は $\C[t]$ 上原始的な既約多項式、$C_x,C_u$ は滑らかな有理曲線とし、周囲は指定しない。
+$C_x^\circ=C_x\cap\{t\ne0\}$ の端は $C_x$ の端と $t$ の零点を合わせたものとする。$C_u^\circ$ も同様である。
 \begin{description}
 \item[(E)] $C_x^\circ$ の各端 $e$ でベクトル $(a,b)=(\ord_eu,\ord_et)$ は原始的であり、
 同じベクトルを持つ二つの端では $u^bt^{-a}$ の値が異なる。$C_u^\circ$ についても $(\ord_ex,\ord_et)$ で同じことが成り立つ。
 \end{description}
-$\ord_et=0$ の端では (E) は、$u$（または $x$）が単純な零点か単純な極を持ち、同じ側の端では $t$ の値が異なることを意味する。
-これは一列の場合の条件 (i)、(ii) を二つの列の両方に課したものである。
+$\ord_et=0$ なら、同じ側の端で座標の零・極は単純で $t$ の値は異なるという条件である。
 
 \begin{theorem}\label{th:criterion}
 \begin{enumerate}
@@ -21,64 +17,44 @@ $\{t\ne0\}$ の部分が厳密なら、$\ord_et\ne0$ の各端でベクトルは
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-第一項。$(t,x,u)$ のトーラス $T$ の滑らかな射影トーリック多様体 $Z$ を次のように取る。$(\mathbb P^1)^3$ から始め、
-$x=u=0$ の不変曲線を吹いて二つの面 $D_x=\{x=0\}$、$D_u=\{u=0\}$ の狭義変換を交わらなくする。
-$D_x$ はトーラス $(u,t)$ のトーリック曲面で、その扇は $N/\Z e_x$ の上の商扇である。
-二つの隣接する射線の和を挿入する曲面の細分は、三次元では対応する二次元錐の星状細分、すなわち不変曲線のブローアップで実現できる。
-従って不変曲線のブローアップを繰り返して、$D_x$ の扇が $C_x^\circ$ の全ての端のベクトルを射線に持ち、
-$D_u$ の扇が $C_u^\circ$ の全ての端のベクトルを射線に持つようにできる。トーリックなブローアップでは例外因子を境界に加え、
-$K_Z+\partial Z\sim0$ と SNC 性が保たれる。
+第一項。命題\ref{prop:compact}と同じく $(\mathbb P^1)^3_{x,u,t}$ の $x=u=0$ を吹き、
+二面 $x=0,\ u=0$ を分離する。各面の扇に全ての端のベクトルを射線として入れる。
+隣接する射線の和の挿入は、三次元で対応する二次元錐の星状細分、すなわち境界交線の吹き上げで実現できる。
 
-$C_x^\circ$ の $D_x$ での閉包 $\bar C_x$ を考える。(E) の前半により、各端の枝は対応する境界曲線の
-トーラス軌道の点に横断的に達する。実際、ベクトルに対し位数一を持つ単項式と $u^bt^{-a}$ が局所座標を与える。
-後半によりその点は端ごとに異なる。$C_x^\circ$ は滑らかなので $\bar C_x$ は滑らかで、境界の滑らかな部分にだけ横断的に交わる。
-$\bar C_u\subset D_u$ も同様で、二つの面は交わらないので $\bar C_x\cap\bar C_u=\varnothing$ である。
+$x=0$ 面で各端の枝は、対応する境界曲線の開軌道に横断し、他の枝と交わらない。
+実際、位数一の単項式と $u^bt^{-a}$ を局所座標に取れば (E) がこれを意味する。
+$u=0$ 面も同様である。従って両曲線の滑らかな閉包を吹き例外因子を境界に加えなければ、
+対数標準束の自明性と SNC 性が保たれる。端の上の例外曲線は他の境界に含まれ、
+残るチャートは $X=P/x,\ W=Q/u$ を加えた式\eqref{eq:row-charts}の $t\ne0$ の部分である。
 
-$\bar C_x$ は境界の一枚 $D_x$ に含まれ、他の境界と横断的に交わる滑らかな曲線である。これを吹いて例外因子を境界に加えないと、
-対数標準束は引き戻しのままで、境界の狭義変換は SNC である（命題\ref{prop:compact}の証明の第二の規則）。$\bar C_u$ も同様に吹く。
-開部分は $T$ に、$C_x^\circ$ と $C_u^\circ$ の各点の上のアフィン直線を加えたものである。
-端の点の上の例外曲線は他の境界の狭義変換に含まれるからである。$D_x$ の近傍で $x$ は面の方程式であり、
-例外因子のチャートの座標は $X=P(t,u)/x$ で、$\{xX=P(t,u),\ u\ne0,\ t\ne0\}$ となる。$C_u$ の側も同様で、
-重なりで式\eqref{eq:row-charts}と一致する。従って開部分は $V_{P,Q}\setminus\{t=0\}$ である。
-
-第二項。開部分のファイバーは一般点で式\eqref{eq:K-models}の二列の曲面であり、根の被覆は $C_x$、$C_u$ の $t$ への射である。
-定理\ref{th:winding}は $t=0,\infty$ の上の各点で分岐指数と根の位数が互いに素であることを述べる。
-これはベクトルの原始性に等しく、有限非零の根の値で分岐しないことは $t$ の零点の単純性である。
-補集合が余次元二以上の場合も $x,u,X,W,t$ は正則に延びる。
-$x\ne0$ または $u\ne0$ の部分は元のチャートに戻る射を持ち、
-合成は稠密開集合で恒等写像だから分離性より新しい点はない。
-従って補集合では $x=u=0$、特に $P(t,0)=Q(t,0)=0$ である。
-これは有限個の $t$ の値に限るので、一般ファイバーは変わらない。
+第二項。余次元二以上を加えても $x,u,X,W,t$ は正則に延びる。
+$x\ne0$ または $u\ne0$ なら元のチャートへの逆射を持つので、分離性により
+加わる点では $x=u=0$、従って $P(t,0)=Q(t,0)=0$ である。
+よって一般ファイバーは変わらず、定理\ref{th:winding}の分岐指数と根の位数の互いに素な条件が
+$t=0,\infty$ 上の原始性を与える。$C_x,C_u$ 上で根の位数は零だから分岐指数は一である。
 \end{proof}
 
 \begin{corollary}\label{cor:criterion}
-\begin{enumerate}
-\item 命題\ref{prop:compact}の $X^\circ$、命題\ref{prop:ad-family}の第二項、命題\ref{prop:line-row-types}の第一項は
-定理\ref{th:criterion}の特別な場合である。定理\ref{th:polyrow-strict}は $E$ を含む開部分を与える別の構成であり、
-その $E$ を除いた開部分には (E) が成り立つとは限らない（注意\ref{rem:criterion}）。
-\item 命題\ref{prop:binomial-candidates}の $V_1$ と定理\ref{th:binomial}の各表示、第\ref{sec:bundle-rows}節の束型で $e,f\ge2$ のもの
-（係数の非零根が単純な場合）はいずれも (E) を満たし、抽象的には厳密な log CY である。
-\item 両列が (E) を満たし、二つの列の同じ $t$ の値に零端がなければ（$E=\varnothing$）、$V_{P,Q}$ がアフィンなら
-$V_{P,Q}\setminus\{t=0\}$ はアフィンな厳密 log CY である。
-\end{enumerate}
+命題\ref{prop:compact}の $X^\circ$、命題\ref{prop:ad-family}第二項と
+命題\ref{prop:line-row-types}第一項の例は、単根条件のもとで (E) を満たす。
+定理\ref{th:binomial}の全表示（$V_1$ を含む）と、式\eqref{eq:bundle-rows}で
+$e,f\ge2$、$\beta,\delta$ の非零根が単純な場合も同様である。
+いずれも $V_{P,Q}$ がアフィンなら $t\ne0$ の部分もアフィンな厳密 log CY である。
 \end{corollary}
 \begin{proof}
-第一項は各構成の端の条件が (E) であることを確かめればよい。第二項。$V_1$ では $C_x$ は $t$ 上のグラフ $u=1/((t-c)(t-d))$ で、
-端は $t=c,d$（$u$ の単純極、$t$ の値が異なる）、$t=\infty$（ベクトル $(2,-1)$）、$t=0$（$u$ は有限非零）である。
-$C_u=\{x=1\}$ の端は $t=0,\infty$ でベクトル $(0,\pm1)$ である。束型では $C_x$ は $u$ 上のグラフで、$u=0,\infty$ でのベクトルは
-$(1,-e)$ と $(-1,e-\deg\beta)$ で（後者は $\deg\beta=e$ なら $t$ の値が $\beta_e/\kappa\ne0$ の端）、互いに異なる。$\Gm$ 上の端は $t=0$ の単純根である。$C_u$ も同様である。定理\ref{th:binomial}の表示の端は第\ref{sec:binomial}節の最後の命題の証明で確かめた。
-第三項は第一項と定理\ref{th:punctures}の証明の $E$ の記述による。
+二項式は第\ref{sec:binomial}節末で確認した。他の列は座標が一定か $t$ が有理函数のグラフである。
+前者のベクトルは $(0,\pm1)$ で、後者では座標の零・極で第一成分が $\pm1$、
+残る端は有限非零座標での $t$ の単純零点と単純極で、各点は座標の値で区別できる。
 \end{proof}
 
 \begin{remark}\label{rem:criterion}
-非アフィンな開部分では定理\ref{th:removal-ends}で選ぶ表示に対して (E) が必要となる。
-アフィンな場合の単独の有限非零端については補題\ref{lem:jump-at-c}を参照。
-$E$ を含めた開部分の構成には命題\ref{prop:compact}や定理\ref{th:polyrow-strict}を使う。
-
-定理\ref{th:polyrow-standard}の (II)(III) で $\varphi_0\ne0$ とする。このとき $\Gamma\cap(p=0)$ が二点（$\gamma\ne\pm2$）または重複した一点（$\gamma=\pm2$）で、
-いずれも $t=\varphi_0$ にある。$E$ を除いた $X^\circ$ では、前者は $C_u^\circ$ の二つの零端が同じベクトル $(1,0)$ と同じ値 $\varphi_0$ を持ち、
-後者はベクトル $(2,0)$ が原始的でない。従って (E) は成り立たず、定理\ref{th:criterion}は $X^\circ$ に適用できない。
-(I) で $\gamma\ne0$ の場合（$\Gamma\cap(p=0)$ が被約な一点）は単根条件のもとで (E) が成り立ち、$X$ と $X^\circ$ がともに厳密である（命題\ref{prop:compact}）。
+有限非零値の単独の端にも補題\ref{lem:jump-torsion}から原始性が必要である。
+非アフィンの場合は定理\ref{th:removal-ends}で選ぶ表示に対し (E) 全体が必要になる。
+一方 $E$ を含めた構成（定理\ref{th:polyrow-strict}）では区別が要る。
+定理\ref{th:polyrow-standard}の (II)(III) で $\varphi_0\ne0$ なら、
+$p=0$ の二端は同じベクトル $(1,0)$ と値 $\varphi_0$ を持つか、
+$\gamma=\pm2$ では重なって $(2,0)$ となり、(E) を満たさない。
+(I) で $\gamma\ne0$ なら被約一点で、単根条件のもと $X,X^\circ$ ともに厳密である。
 \end{remark}
 
 \subsection{直線の除去}
@@ -90,15 +66,13 @@ $\varphi$ のグラフの閉包の $z$ の上のファイバーの $Y$ への像
 特に $\varphi$ は $Z$ のどの一般点でも定義されず、$Y$ の素因子で $X$ 上の中心が $Z$ に含まれるものはない。
 \end{proposition}
 \begin{proof}
-$Y$ の素因子は $B$ の成分か $U$ と交わる。前者は $\eta$ の対数的食い違いが零で、$\eta$ が零点のない正則形式である $X$ に中心を持たない。
-後者の $X$ 上の中心はそれ自身で $U$ と交わる。これが最後の主張である。
-
-$X$ は正規なので Zariski の主定理により $K_z$ は連結である。一般の $z$ で $K_z$ が一点なら、$\varphi$ は $z$ の近傍で射である。
-$\varphi(Z)$ が曲線なら $\varphi$ はそこで準有限な双有理射で、$Y$ は正規だから開埋め込みである。$\varphi|_U$ は恒等写像なので $\varphi(z)\notin U$、
-すなわち $\varphi(z)\in B$ となり、$X$ 上正則で零点のない $\eta$ が $B$ に沿って極を持つことに反する。
-$\varphi(Z)$ が一点なら、滑らかな $Y$ への双有理射の例外集合は純余次元一である（\cite[Corollary 2.63]{KM}）が、それは $Z$ に含まれ矛盾する。
-従って一般の $K_z$ は正次元である。$\bigcup_zK_z$ が因子を含めばその因子の $X$ 上の中心は $Z$ に含まれ、最初の段落に反する。
-よって $\bigcup_zK_z$ は有限個の曲線で、一般の $z$ では $K_z$ は一定の曲線 $C$ である。$K_z$ が $U$ の点を含めば、グラフ上でその点は $(u,u)$ の形で $z=u\in U$ となるので、$C\subset B$ である。
+$Y$ の素因子は $U$ と交わるか $\eta$ の極であり、後者は $X$ に中心を持たない。
+従って $\bigcup_{z\in Z}K_z$ の閉包の次元は高々一である。
+グラフの $X\times U$ への制限は対角線だから $K_z\subset B$ である。
+もし $\varphi$ が $z$ で正則なら、その近傍で $\varphi^*B$ が
+余次元二の集合 $X\setminus U$ に台を持つ非零有効 Cartier 因子となり矛盾する。
+従って Zariski の主定理より $K_z$ は連結かつ正次元である。
+有限個の既約曲線のうち $K_z$ に含まれるものは一般の $z$ で一定だから結論を得る。
 \end{proof}
 
 $X$ 自身も厳密な場合には、除去曲線を両側の滑らかな模型の食い違いで比べられる。
@@ -116,20 +90,22 @@ $B'\cdot\bar Z=1$ ならその一般の元は $\bar Z$ と同じく $B'$ と一�
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-第一項。$\eta$ は $X$ 上零点のない正則形式なので、
-$\ord_E\eta=-1$ の付値は $X$ にも $U$ にも中心を持たない。
+両対の対数的食い違いは共に $1+\ord_E\eta$ で、第一項を得る。
+前命題によりグラフの閉包は $Z\times C$ を含む。
+正規化上でこれを支配する素因子 $E$ を取ると、
+$Y'$ 上の中心は $\bar Z\not\subset B'$ なので
+\[
+ a(E,Y)-\operatorname{mult}_EB=a(E,Y')\ge1
+\]
+である。$C\subset B$ から第二項が従う。
 
-第二項。$\varphi:X\dashrightarrow Y$ のグラフの閉包 $\Gamma\subset X\times Y$ を取る。$Y$ は完備なので $\Gamma\to X$ は固有であり、
-命題\ref{prop:removal-flop}より一般の $z\in Z$ 上のファイバーは $\{z\}\times C$ を含む。従って $\Gamma$ は二次元の既約閉集合 $Z\times C$ を含み、
-その正規化上の素因子を $E$ とすればよい。$E$ の $Y'$ 上の中心は $\bar Z\not\subset B'$、$Y$ 上の中心は $C\subset B$ である。
-両方の対で $\operatorname{div}\eta=-B,-B'$ なので $A_{(Y,B)}(E)=1+\ord_E\eta=A_{(Y',B')}(E)$ であり、
-$a(E,Y)-\operatorname{mult}_EB=a(E,Y')-\operatorname{mult}_EB'=a(E,Y')$ を得る。$C\subset B$ より $\operatorname{mult}_EB\ge1$、
-$Y'$ は $Z$ の一般点で滑らかで中心は余次元二なので $a(E,Y')\ge1$ である。$K$ に関するフロップは全ての食い違いを保つので最後の主張が従う。
-
-第三項。$Z\simeq\A^1$（定理\ref{th:lines}）は完備でないので $\bar Z$ は $B'$ と交わり、$\bar Z\not\subset B'$ だから $B'\cdot\bar Z\ge1$、
-$K_{Y'}+B'\sim0$ より $K_{Y'}\cdot\bar Z=-B'\cdot\bar Z$ である。正規化 $f:\mathbb P^1\to Y'$ について
-$\dim_{[f]}\operatorname{Hom}(\mathbb P^1,Y')\ge-K_{Y'}\cdot\bar Z+3$（\cite[\S1.2]{KM}）であり、$\operatorname{Aut}\mathbb P^1$ で割れば像の族の次元は $B'\cdot\bar Z$ 以上である。
-$B'\cdot\bar Z=1$ なら$\bar Z$ は $B'$ の滑らかな点で横断的に交わり、近くの元も $B'$ に含まれず同じ交点数一を持つので一点で交わる。従って $X$ 内の部分の正規化は $\A^1$ であり、単元 $t$ はその上で定数である。
+最後に $\bar Z$ は $B'$ に含まれずこれと交わるので
+$-K_{Y'}\cdot\bar Z=B'\cdot\bar Z\ge1$ である。
+正規化 $f:\mathbb P^1\to Y'$ で
+$\dim_{[f]}\operatorname{Hom}(\mathbb P^1,Y')\ge-K_{Y'}\cdot\bar Z+3$
+（\cite[\S1.2]{KM}）だから、$\operatorname{Aut}\mathbb P^1$ で割れば所要の次元を得る。
+交点数一なら近くの像も $B'$ と一点で横断し、$X$ 内の部分の正規化は $\A^1$ で、
+その上で単元 $t$ は一定である。
 \end{proof}
 以下では射影埋め込みを使って除去集合を特定する。
 \input{sections/removal}

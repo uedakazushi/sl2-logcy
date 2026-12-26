@@ -4,7 +4,7 @@
    of the derivations, the Cech classes, the residue and the length of the
    class.  The one-row test example and the third binomial row give classes of
    length two with non-zero residue.
-2. Section 40 constraints (Theorem 40.2, Lemma 40.3) on all normalizations of
+2. Section 32 constraints (Theorem 32.2, Lemma 32.3) on all normalizations of
    the binomial affinizations in a finite window.
 3. The two one-row families with a removable line and a monomial q.
 4. Cover coordinates, jets, the binomial chart and the exchange inequalities.
@@ -184,7 +184,7 @@ def check_v1_and_row2():
     """Row 1: V_1 = {x X = (t-c)(t-d)u - 1, u W = x - 1} equals
     {Y(1+uW) - W = (t-c)(t-d)} and {u(WX - S^2 + kappa) + X + 1 = 0};
     the derivation dY = dW = 0, du = 2t-c-d, dt = YW is locally nilpotent.
-    Row 2 (remark in section 41): the four factors give SL_2."""
+    Row 2 (remark in section 33): the four factors give SL_2."""
     Y, S = symbols("Y S")
     xx = 1 + u * W
     XX = u * Y - 1
@@ -360,7 +360,7 @@ def section28_ok(Ptab, Qtab, alpha, beta, at_infinity):
     ok = (kx - 1) + (ku - 1) + m <= 2 and N >= 4
     if kx == 1 and ku == 1:
         ok = ok and m == 2 and len(set(groups)) == 2
-    # Lemma 40.3: no c with ord_c P(t,0) >= 2 and ord_c Q(t,0) >= 2
+    # Lemma 32.3: no c with ord_c P(t,0) >= 2 and ord_c Q(t,0) >= 2
     p0, q0 = Poly(P.subs(u, 0), t), Poly(Q.subs(x, 0), t)
     if not p0.is_zero and not q0.is_zero:
         for cval, mult in roots(p0).items():
@@ -398,7 +398,7 @@ def check_section28():
         print("jump", (b0, j0), surv)
         for al, be, n, e in surv:
             assert be == 0 or (be == -1 and n > 0)
-    print("section 40 constraints: survivors as stated")
+    print("section 32 constraints: survivors as stated")
 
 
 # ---------------------------------------------------------------- part 3

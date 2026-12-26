@@ -1,11 +1,11 @@
-"""Checks for section 43 (one-row case with a standard hyperbola, v0.12).
+"""Checks for section 35 (one-row case with a standard hyperbola).
 
-1. Lemma 43.4: tame automorphisms built from affine and de Jonquieres maps;
+1. Lemma 35.4: tame automorphisms built from affine and de Jonquieres maps;
    those passing condition (i) at the ends of the hyperbola are exactly
    "affine, then one de Jonquieres map" (random words, exact arithmetic).
-2. Theorem 43.3: the end vectors of types (I) and (II) and the failure of
+2. Theorem 35.3: the end vectors of types (I) and (II) and the failure of
    q = P + h(P+Q+gamma) for deg h >= 2 (equal leading ratios at both ends).
-3. Proposition 43.5: the isomorphisms of type (I) and the three generators of
+3. Proposition 35.5: the isomorphisms of type (I) and the three generators of
    the order-eight group for type (II), via the implicit equations.
 Requires SymPy (checked with 1.14.0).
 """

@@ -1,10 +1,10 @@
-"""Checks for sections 46 and C6 (isomorphisms of the line type and the local model
+"""Checks for sections 38 and C6 (isomorphisms of the line type and the local model
 at two ends with the same vector and the same value).
 
-1. Proposition 46.1: for P = u^i (u-1) t - beta(u) the product of the u-roots
+1. Proposition 38.1: for P = u^i (u-1) t - beta(u) the product of the u-roots
    is independent of t (i >= 1), and the coordinate change u -> -1/u gives
    i' = deg(beta) - i - 1 with a new beta' satisfying beta'(0) != 0.
-2. Proposition C6.1: for type (III) of Theorem 45.5 the open set p != 0 is the
+2. Proposition C6.1: for type (III) of Theorem 37.5 the open set p != 0 is the
    one-row open set with c = phi(0): F(p, (t - phi(A))/p) - F(p, (t - phi(0))/p)
    is divisible by A in C[A, p^{+-1}, t].
 3. Proposition C6.2: for type (III) with deg h = n the two branches of
@@ -64,7 +64,7 @@ def check_line_type():
             assert cancel(ct / (u**ip * (1 + u))).is_constant(), (i, d, ct)
             b0 = Poly(new, t).all_coeffs()[1]
             assert b0.subs(u, 0) != 0
-            # Proposition 46.1 (2): u^d P(t, 1/u) = -(u^(d-i-1)(u-1)t + u^d beta(1/u))
+            # Proposition 38.1 (2): u^d P(t, 1/u) = -(u^(d-i-1)(u-1)t + u^d beta(1/u))
             lhs = expand(cancel(u**d * (u**i * (u - 1) * t - beta).subs(u, 1 / u)))
             rhs = expand(-(u**ip * (u - 1) * t + cancel(u**d * beta.subs(u, 1 / u))))
             assert expand(lhs - rhs) == 0

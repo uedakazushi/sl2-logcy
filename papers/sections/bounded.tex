@@ -1,14 +1,28 @@
 % !TeX root = ../complements.tex
 \section{高階数の円錐曲線束の有界な表示と同型条件}\label{sec:bounded}
 
-前節の同型判定に使う方程式を有界な範囲に規格化する。
-ここでも系\ref{cor:D-complete}による $D_r$ 型（$r\ge5$）の排除は用いない。
-定理\ref{th:positive}から開部分は $U=\{t\ne0\}\subset G$ であり、
-定理\ref{prop:special-cost}により唯一の衝突点は $s=0$ である。
-以下では射影模型によるこの排除も保留し、$s=0$ と $s\ne0$ を比較する。
+系\ref{cor:D-complete}で除かれる高階数の型でも、円錐曲線束自体について
+同型を判定する問題は残る。そこで本節では周囲を滑らかなアフィン三次元多様体 $G$ とし、
+$t\colon G\to\A^1$ の各ファイバーは整、$U=G\setminus G_0$ とする。
+一般点上の二成分模型は前節の $D_r$ 型（$r\ge5$）とし、$t'=\kappa t^{\pm1}$ を指定する。
+以下が必要な表示の仮定である。$\pi=t-s,\ c=\pi^e,\ A=\pi^p,\ C=\pi^{e-p},\ 0<p<e$ とし、
+多項式 $b,d\in\C[t],\ P\in\C[t,X]$ により
+\begin{equation}\label{eq:collision-integral}
+ \begin{gathered}
+ AY^2+XYZ+CZ^2-bY-dZ+P=0,\\
+ F=(X^2-4c)P+Cb^2+Ad^2-Xbd=A\zeta\iota(\zeta),\\
+ X=\lambda+c/\lambda,\quad \iota(\lambda)=c/\lambda,\quad
+ \zeta=(\lambda-c/\lambda)(Y+\lambda Z/A)+d-\lambda b/A .
+ \end{gathered}
+\end{equation}
+第一式は $(\pi,X)=(0,0)$ の外で $G$ を与え、$X$ は各 $G_a$ 上非定数とする。
+$F$ は原始的で $X$ の最高次係数は $\pi^{d_F}$ の定数倍、$X$ 次数は $r$ とする。
+$G_s$ の一般点で $\lambda$ の位数が零の延長では $\zeta$ の位数は $-p$ である。
+実際、$\bar\lambda=\bar X$ であり、$\pi^p\zeta$ の剰余は
+$\bar X(\bar X\bar Z-\bar b)$ で、第一式で $\bar Z$ は自由である。
+従って $\lambda,\zeta$ の位数と先頭係数の代数的独立性でこの延長が決まる。
 
 \subsection{衝突点を除いた表示}
-第\ref{sec:logslope}節の記号を使い、
 \[
  e=2h+\epsilon,\qquad (r-2)h-p=2L+\delta,\qquad
  \epsilon,\delta\in\{0,1\}
@@ -24,10 +38,21 @@ $R=\C[t^{\pm1},\pi^{-1}]$ 上で次の超曲面である。
      =\pi^{-rh+\delta}F(t,\pi^h x).
  \end{gathered}
 \end{equation}
-実際、命題\ref{prop:collision-integral}で
+実際、式\eqref{eq:collision-integral}で
 $X=\pi^h x,\ Y=\pi^L y,\ Z=\pi^{p+L-h}z$ と取ればよい。
 この節では小文字の $z$ を超曲面の座標に使い、分裂座標を別に書く。
 
+次の評価に限り、$X_i$ を $F$ の根として
+\[
+ S=\sum_i\left(\max\{0,e/2-\ord_s X_i\}+
+               \max\{0,-\ord_\infty X_i-e/2\}\right)
+ \le B_r=\frac{(4r-6)(r+1)}{r-1}
+\]
+を仮定する。これは根の極の位数だけで検査できる。例えば分類稿の
+式\eqref{eq:etype-balance}が成り立つなら、$D_r$ の根 $\pm e_i\pm e_j$ の周期を使うと
+$(r-1)S\le D_s^{\mathrm{per}}+D_\infty^{\mathrm{per}}\le r+2$ で十分である。
+実際、二座標の絶対値を $w_i,w_j$ とすれば、二つの正根の寄与は
+$2\max(w_i,w_j)\ge w_i+w_j$ となる。
 \begin{proposition}\label{prop:bounded}
 式\eqref{eq:bounded}の $B,D,P_*,F_*$ の係数は $\pi$ の Laurent 多項式で、
 その指数の絶対値は $B_r+(r+2)/2$ 以下である。
@@ -41,10 +66,14 @@ $\C[U]$ は $\C[U^\circ]$ の中で次の一つの付値が非負となる部分
  \end{gathered}
 \end{equation}
 右辺は $\C(\pi,\mu,w)$ の単項式付値を表し、その制限を使う。
-特に $r\ge6$ なら、階数を固定すれば付値の三つの整数の候補も有限である。
+$r\ge6$ で $M=\ord_s F(t,\pi^{e/2}\xi)<5e/2$ なら、階数を固定すれば
+この三つの整数の候補も有限である。位数は係数の最小値とする。
 \end{proposition}
 \begin{proof}
-$\pi=u^2$ とすると $F_*(u^2,u^\epsilon\xi)=u^{r\epsilon+2\delta}\mathcal F(u,\xi)$
+$\pi=u^2$ とし $\mathcal F=u^{-re}F(s+u^2,u^e\xi)$ と置く。
+$S$ の二つの和を順に $S_s,S_\infty$ と書くと、根の積表示から
+$\mathcal F$ の最低・最高指数は $2(d_F-S_s),2(d_F+S_\infty)$ である。
+原始性より $d_F=\sum_i\max(0,-\ord_s X_i)\le S_s$ だから $F_*(u^2,u^\epsilon\xi)=u^{r\epsilon+2\delta}\mathcal F(u,\xi)$
 となる。従って両端の指数は
 $[-2B_r+r\epsilon+2\delta,2B_r+r\epsilon+2\delta]$ に入る。
 $\xi=\pm2$ での値は $(D\mp u^\epsilon B)^2$ だから、平方根で指数の範囲は半分になり、
@@ -55,14 +84,15 @@ $x$ 次数は $F_*$ で $r$、$P_*$ で $r-2$ なので、$u$ から $\pi$ に�
 
 $s\ne0$ のとき補う素因子は整な $G_s$ 一つである。
 式\eqref{eq:collision-integral}の $\lambda$ と分裂座標は
-$\pi^h\mu$ と $\pi^{h+L}w$ であるから、同命題の証明で用いた
+$\pi^h\mu$ と $\pi^{h+L}w$ であるから、冒頭の
 $\lambda$ の位数が零の延長から式\eqref{eq:bounded-val}を得る。
-正規アフィン性で主張が従い、最後は定理\ref{th:logslope}による。
+正規アフィン性で主張が従う。最後に $M=re/2+d_F-S_s$ だから
+$(r-5)e/2<B_r$ となり、$p$ も有界である。
 \end{proof}
 
 \subsection{分裂座標による比較}
 二つの開部分の記号をプライムで区別し、
-定理\ref{th:base}による候補 $t'=\kappa t^{\pm1}$ を固定する。
+底の変換 $t'=\kappa t^{\pm1}$ を固定する。
 プライム付きの函数にはこの代入を行う。
 定理\ref{th:ruling}により $X'=aX$、$a^2=c'/c$ が必要である。
 実際、二つの分岐値の中点は両側で原点であり、第\ref{sec:ruling}節の
@@ -181,7 +211,7 @@ $Y',Z'$ の式が従う。
 
 逆にこの変換は超曲面の式を単元倍で保つ。
 実際、$A'/A$ も $\C[t^{\pm1}]$ の単元である。
-命題\ref{prop:collision-integral}から $\pi=X=0$ の外で同型を与え、
+表示の仮定から $\pi=X=0$ の外で同型を与え、
 除いた部分は両側で余次元二以上である。
 従って正規アフィン性で $U$ 全体の同型を得る。
 \end{proof}
@@ -189,25 +219,26 @@ $Y',Z'$ の式が従う。
 従って $s\ne0$ なら $e$ と順序を忘れた $\{p,e-p\}$ は開部分の不変量である。
 
 \begin{corollary}\label{cor:bounded-extension}
-$s\ne0$ の場合、開部分同士の全ての同型は周囲の $G$ の同型に一意に延長する。
+$s,s'\ne0$ とし、双方で $\infty$ におけるある根の極の位数が $e/2$ を超え、
+$p=e/2$ なら $\ord_s b\ne\ord_s d$ と仮定する。
+上の同型は周囲の同型に一意に延長する。
 定理\ref{th:bounded-nonzero}では $t'=(s'/s)t$ だけを調べればよく、
-$a,H$ は定数である。特に自己同型群は位数四以下の可換群である。
+$a,H$ は定数である。特にこの形の自己同型群は位数四以下の可換群である。
 \end{corollary}
 \begin{proof}
 $t'=\kappa/t$ と仮定すると $\ord_0 a=-e/2$ である。
 一方、$t=0$ で $F$ の最高次係数は単元であるため全ての $X_i$ は有界である。
 従って $aX_i$ の極の位数は高々 $e/2$ であり、$t'=\infty$ で
-定理\ref{th:growth}の正の巡回が持つ極の位数に届かない。
+仮定した極の位数に届かない。
 よって $t'=\kappa t,\ \kappa=s'/s$ である。
 $a^2=\kappa^e$、$A'/A=\kappa^p$ であり、比 $F'(t',aX)/F(t,X)$ は
 今度は零を含む全ての有限値で分子、分母が原始的なので定数である。
 従って $H$ も定数である。式\eqref{eq:bounded-diagonal}をそのまま $t=0$ まで使い、
-命題\ref{prop:collision-integral}と両側の正規アフィン性を使えば
+表示の仮定と両側の正規アフィン性を使えば
 $G$ の同型が得られる。一意性は稠密性による。
 
-自己同型なら $\kappa=1$ である。交換を要するには $p=e/2$ が必要だから、
-定理\ref{th:remaining}の第一の場合に限られる。
-しかしこの場合は $\ord_s b=\ell<\ord_s d$ であり、交換後に
+自己同型なら $\kappa=1$ である。交換を要するには $p=e/2$ が必要だが、このとき
+$\ord_s b\ne\ord_s d$ なので交換後に
 式\eqref{eq:bounded-diagonal}を満たすことはない。従って交換はなく、
 $a=\pm1$ である。$P$ の $X$ 次数 $r-2$ の係数から $H^2=a^{r-2}$ となる。
 $b$ または $d$ が非零なら $H=a$ または $H=1$ である。
@@ -224,11 +255,13 @@ $t'=\kappa t$、$e'=e$ を課し、定理\ref{th:bounded-nonzero}の交換と
 \begin{proof}
 周囲に延びれば $t'$ の引き戻しは $G$ 上正則だから逆数は使えない。
 第\ref{sec:ruling}節の底の規格化を今度は $G_0$ の付値にも用いる。
-実際、命題\ref{prop:collision-integral}により $X,X'$ は対応する零ファイバー上で
+実際、仮定により $X,X'$ は対応する零ファイバー上で
 ともに非定数であり、$X'=aX$ において $a$ は零でも単元である。
 よって $e'=e$ となり、$G_0$ の付値の二つの延長を比較すれば、
 定理\ref{th:bounded-nonzero}と系\ref{cor:bounded-extension}の議論が
 そのまま使える。逆も同じく余次元二からの延長による。
-自己同型で $t$ を固定するもののうち延びるものは高々四つであるが、
-系\ref{cor:rotation}で $t$ を固定する無限位数の自己同型がある。
+$t$ を固定して延びる同型は、交換の有無を固定すれば $a^2=1$ と
+最高次係数で $H^2$ が決まり有限個である。一方、$t$ を固定し $\zeta$ を
+$(\lambda^2/c)\zeta$ に替える変換は、定理\ref{th:bounded-zero}の割り算により
+$U$ の無限位数の自己同型を与える。
 \end{proof}

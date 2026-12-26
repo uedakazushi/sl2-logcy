@@ -155,67 +155,33 @@ $v(f)=1$ より中心を通る垂直成分は一枚で、その重複度は一�
 $H$ の狭義変換に対する $v$ の値は一つ減る。この操作を繰り返せば前者になり、
 定理\ref{th:elliptic}は新しい鎖にも適用できる。
 
-\smallskip
-\noindent\textbf{半豊富な因子の構成。}
-$Y'=g^{-1}(\A^1)$ と置く。境界成分で表示した豊富 Cartier 因子
+$Y'=g^{-1}(\A^1)$ 上で、境界に台を持つ因子
+$A=\alpha H+\sum m_j\lambda_j V_j$ に対し
 \[
- A=\alpha H+\sum_{j=1}^r\beta_jV_j
+ A\cdot C_j=m_j(\lambda_j-\lambda_{j+1})d_{j+1}\qquad(1\le j<r)
 \]
-を $Y'$ 上に取る。$\alpha>0$ であり、主因子 $g^*0$ の整数倍を引いて
-$m_i=1$ により $\beta_i=0$ とできる。
-$\lambda_j=\beta_j/m_j$ は狭義単調減少する。実際 $r\ge2$ なら
-$A|_{V_r}\sim_{\Q}m_{r-1}(\lambda_{r-1}-\lambda_r)C_{r-1}$ から
-$\lambda_{r-1}>\lambda_r$ である。$1<j<r$ では一般の母線との交点数より
-\[
- m_{j-1}(\lambda_{j-1}-\lambda_j)+m_{j+1}(\lambda_{j+1}-\lambda_j)>0
-\]
-となるので逆向きの帰納法でよい。そこで
-\[
- P=\alpha H+\sum_{1\le j<i}\beta_jV_j
-\]
-と置く。これは有効で $g$ に関してネフである。実際、非零ファイバーおよび $1\le j<i$ の
-$V_j$ への制限は $A$ と同じで、$j>i$ の $V_j$ には自明に制限される。
-$V_i$ への制限は $C_{i-1}$ の正の倍数であり、定理\ref{th:elliptic}の証明より
-$i<r$ の場合の $C_i$ を除く全ての既約曲線と正に交わる。
+である。実際、$\lambda_{j+1}g^*0$ を引いて $V_{j+1}$ 上で計算すればよい。
+$0\ne a\in\C[G]$ の主因子を $A+R$（$R$ は境界成分を含まない）と書くと、
+$R$ は有効で、$C_j$ は $V_{j+1}$ 上自己交点数が正の既約曲線ゆえネフだから
+$A\cdot C_j=-R\cdot C_j\le0$。従って $j\ge i$ では
+$\lambda_j\ge\lambda_i=\ord_D(a)\ge0$ となり、$a$ は $W$ 上正則である。
+これで射 $h\colon W\to G$ を得た。
 
-$A$ に $g^*0$ の十分大きい倍数を加え、全境界成分で係数が正の $A'$ を取る。
-十分小さい正の有理数 $\epsilon$ に対して
-\[
- \Delta=H+\sum_{j=1}^rV_j-\epsilon A'
-\]
-は有効で $(Y',\Delta)$ は klt、$-(K_{Y'}+\Delta)\sim_{\Q}\epsilon A'$ は相対豊富である。
-$P$ は相対ネフな Cartier 因子なので $P-(K_{Y'}+\Delta)$ は相対豊富である。
-$g|_{Y'}$ は射影的で、対は klt だから非対数標準 locus は空である。従って相対基点自由定理
-\cite[Theorem 3.3]{KM}\cite[Theorem 4.5.5]{FujinoKV} により $P$ は相対半豊富である。
-十分な倍数の定める射の Stein 分解を $h\colon Y'\to T$ とすれば、
-$T$ は $\A^1$ 上射影的かつ正規で、$h_*\mathcal O_{Y'}=\mathcal O_T$ である。
-ある $n>0$ で $\mathcal O_{Y'}(nP)$ は $T$ 上の相対豊富な束の引き戻しであり、
-$nP$ を定める切断も射影公式で降りる。降りた切断の零点の補集合 $T^\circ$ はアフィンで、
-$W=h^{-1}(T^\circ)$ である。従って $W\to T^\circ$ は固有であり、
-$T^\circ$ は $W$ のアフィン化に一致する。
+逆に $\operatorname{Pic}(U)=0$ を用いて相対甚豊富因子を上の $A$ の形に書き、
+$m_i=1$ より主因子 $g^*0$ の倍数を引いて $\lambda_i=0$ とする。
+今度は $\alpha>0$ かつ各 $A\cdot C_j>0$ なので、$A$ の正の部分の台は
+ちょうど $Y'\setminus W$ である。そこに点 $b$ を取る。
+底がアフィンだから $b$ で消えない $\mathcal O(A)$ の大域切断を有理函数 $a$ として取れる。
+$a$ は $U$ と $V_i$ の一般点で正則ゆえ $\C[G]$ に属し、一方 $1/a$ は
+$b$ の近くで正則で $b$ で消える。従って $Y'\times_{\A^1}G$ 内のグラフの閉包は
+$\operatorname{pr}_1^*(1/a)\cdot\operatorname{pr}_2^*a=1$により $b$ 上に点を持たない。
+ゆえにグラフは閉で、$Y'\to\A^1$ の固有性から $h$ も固有である。
 
-\smallskip
-\noindent\textbf{正則関数環。}
-$W$ の正則関数は $U$ で正則で $V_i$ に極を持たないから、
-$\ord_{V_i}=\ord_D$ より $\C[G]$ に属する。逆に $0\ne a\in\C[G]$ とし、
-$\mu_j=\ord_{V_j}(a)/m_j$ と置く。$\mu_i\ge0$ である。
-$Y'$ 上の $\operatorname{div}(a)$ から垂直成分の項と $H$ の項を除いた部分は有効で、
-各 $V_j$ を成分に持たない。$j>i$ では $H$ と交わらないので、
-$i<r$ なら $V_r$ 上の一般の超平面切断との交点数から
-$m_{r-1}(\mu_{r-1}-\mu_r)\le0$ を得る。
-$i<j<r$ では一般の母線との交点数から
-\[
- m_{j-1}(\mu_{j-1}-\mu_j)+m_{j+1}(\mu_{j+1}-\mu_j)\le0
-\]
-である。よって $\mu_r\ge\cdots\ge\mu_i\ge0$ であり、$a$ は $W$ 上正則となる。
-以上から $T^\circ=G$ で、$h|_W$ は $U$ 上恒等な固有双有理射である。
-
-\smallskip
-\noindent\textbf{縮約と接錐。}
-$i=r$ なら $h|_W$ は正次元のファイバーを持たず、正規性により同型である。
-$i<r$ なら $P$ の制限から、$V_{i+1}\cup\cdots\cup V_r$ は一点 $p\in D$ に写る。
-$V_i\setminus C_{i-1}$ 上で縮約される完備曲線は $C_i$ に限られる。
-ファイバーの連結性から $p$ 上に他の点はなく、$p$ の外では射は同型である。
+$h$ の Jacobian 因子は $\operatorname{div}_W(\Omega)=\sum_{j>i}(m_j-1)V_j$ である。
+従って $i=r$ なら固有双有理かつエタールで同型となる。
+$i<r$ なら連結な射影集合 $\bigcup_{j>i}V_j$ は一点 $p\in D$ に写り、
+その外ではエタールである。ファイバーの連結性と正規性から
+この集合は $p$ の逆像であり、$p$ の外では同型となる。
 従って $D$ は $p$ の外で滑らかな整超曲面なので正規で、
 $V_i\setminus C_{i-1}\to D$ は例外曲線 $C_i$ を持つ解消である。
 

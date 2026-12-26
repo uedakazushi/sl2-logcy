@@ -1,8 +1,8 @@
-"""E-type end monodromies (Corollary 29.1 and Remark 29.2).
+"""E-type end monodromies (Corollary 26.1 and Remark 26.2).
 
 For L = E_l (l = 6, 7, 8), with the Dynkin diagram of Section 9 (a chain of l-1
 nodes and one node attached to the third), this script
-1. recomputes the table of Corollary 29.1: the A-type parabolic subdiagrams with
+1. recomputes the table of Corollary 26.1: the A-type parabolic subdiagrams with
    r_inf = 1, 2 nodes removed, recorded by the ranks of their components;
 2. for every entry T_inf of the table, finds (by random conjugation, fixed seed)
    T_0 = an A-type parabolic Coxeter element with r_0 >= 1 and reflections
@@ -11,8 +11,8 @@ nodes and one node attached to the third), this script
        sum of the moving lattices = L (Smith normal form),
        <T_0, T_inf> absolutely irreducible on L (commutant of dimension one),
    so that Theorem 22.1 (both equalities and the condition on sub-local systems),
-   Corollary 29.1 at both ends and r_inf <= 2 (Theorem 23.1) all hold.
-The conclusion (Remark 29.2) is that these lattice-theoretic constraints do not
+   Corollary 26.1 at both ends and r_inf <= 2 (Theorem 23.1) all hold.
+The conclusion (Remark 26.2) is that these lattice-theoretic constraints do not
 exclude the E types.  Requires NumPy and SymPy.
 """
 
@@ -118,4 +118,4 @@ for l in (6,7,8):
     for k,v in sorted(ex.items()): print("   T_inf",k,"-> example T_0",v[0],"nodal fibers",v[1])
     missing=[(r,t) for r in (1,2) for t in table[r] if (r,t) not in ex]
     assert not missing, (l, missing)
-print("Corollary 29.1 table confirmed; every T_inf type admits lattice-admissible monodromy data (E6, E7, E8)")
+print("Corollary 26.1 table confirmed; every T_inf type admits lattice-admissible monodromy data (E6, E7, E8)")

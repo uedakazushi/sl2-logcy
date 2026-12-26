@@ -2,12 +2,12 @@
 \subsection{根の積の次数と零での良い還元}
 
 \begin{proposition}\label{prop:etype-good}
-$E_l$ 型が実現すると仮定する。このとき
-$q_H=0$ かつ $\epsilon_0=0$ である。
-さらに $T_0|_L=1$ ならば $r_\infty=1$ である。
+$D_r$ ($r\ge4$) または $E_l$ 型が実現すれば $q_H=0$ である。
+さらに $E_l$ 型では
+$\epsilon_0=0$ であり、 $T_0|_L=1$ ならば $r_\infty=1$ である。
 \end{proposition}
 \begin{proof}
-第\ref{sec:base}節の多項式を一で評価した
+$l=\operatorname{rank}L$ とし、第\ref{sec:base}節の多項式を一で評価した
 $\mathcal P_S(1)=\prod_\alpha(1-\varphi(\alpha))\in\C(t)^*$ を使う。
 有限非零値での一への接触は定理\ref{th:etype-local-contact}が与え、
 定理\ref{th:etype-no-end-contact}より両端では接触しない。従って主因子の次数と定理\ref{th:parabolic}から
@@ -16,9 +16,11 @@ $\mathcal P_S(1)=\prod_\alpha(1-\varphi(\alpha))\in\C(t)^*$ を使う。
  = r_0+r_\infty-\sum_{s\in\Gm}(m_s-1)
 \end{equation}
 となる。$m_s$ は式\eqref{eq:etype-local-contact}の $m$ である。
-ここで各点の寄与は分岐指数で割った位数で、根の重複も数えている。
+ここで両型とも $u_s=\ord_s\varphi$、
+$D_s^{\mathrm{per}}=\sum_{\alpha>0}|u_s(\alpha)|$ である。
+各点の寄与は分岐指数で割った位数で、根の重複も数えている。
 
-$q_H=1$ なら定理\ref{th:etype-split-matrix}より $l=6,7$ であり、
+$q_H=1$ とする。定理\ref{th:etype-split-matrix}より $E_8$ 型は除かれる。
 分裂する値 $s$ で $m=m_s$ と置く。式\eqref{eq:etype-period-order}を
 部分和で書くと $u_s$ は符号を除いて補題\ref{lem:etype-split-weights}の
 $m^{-1}\sum_i\mu_i$ である。一つの $\mu_i$ に対し
@@ -26,15 +28,18 @@ $m^{-1}\sum_i\mu_i$ である。一つの $\mu_i$ に対し
  \sum_{\alpha>0}|\langle\alpha,\mu_i\rangle|
  =\sum_{\alpha>0}\langle\alpha,\mu_i\rangle^2
  =\frac{|\Phi|}{l}\|\mu_i\|^2
- =\begin{cases}16& (l=6),\\27&(l=7).\end{cases}
+ =\begin{cases}16& (E_6),\\27&(E_7),\\
+ 2(r-1)(1+b_0)&(D_r).\end{cases}
 \]
 二つ目の等号は鏡映不変な二次形式の比例定数を跡で求めたものである。
 平均に移るとき、相殺は $\pm(\mu_i-\mu_j)$ の対ごとに $2/m$ だけで、
-合わせて $m-1$ を失う。従って式\eqref{eq:etype-balance}から
-$r_0+r_\infty\ge16$ となり $r_0\le l,\ r_\infty\le2$ に反する。
+合わせて $m-1$ を失う。従って上式の値は
+$D_s^{\mathrm{per}}+m-1$ であるが、どの場合も $l+1$ を超える。
+$q_H=1$ なら定理\ref{th:charge}より $r_\infty=1$ だから
+式\eqref{eq:etype-balance}の $r_0+r_\infty\le l+1$ に反する。
 
-これで $q_H=0$ であり、有限非零値での $u_s$ は零である。
-さらにその各点で $[c_s]=0$ である。実際、モノドロミーを内部特異点の
+これで $q_H=0$ であり、有限非零値では $u_s=0$ となる。
+以下 $E_l$ 型に限る。さらにその各点で $[c_s]=0$ である。実際、モノドロミーを内部特異点の
 Milnor 球内で支える。球の外と境界の襟では円板全体で対の自明化が取れる。
 任意の二サイクルの移動との差は、各 Milnor ファイバーでの相対二サイクルを
 移動して差を取った絶対二サイクルの和である。
@@ -56,14 +61,15 @@ $[c_\infty]=0$ であり $\epsilon_\infty=1$。
 \end{proof}
 
 \begin{remark}\label{rem:etype-elementary}
-命題\ref{prop:etype-good}の証明に必要な不等式だけなら
+$D,E$ 型で $u_s\ne0$ なら $D_s^{\mathrm{per}}\ge r_s$ である。
+さらに $E$ 型で命題\ref{prop:etype-good}の証明に必要な不等式も
 命題\ref{prop:etype-width}の列挙を使わずに確認できる。
 $u_s\ne0$ のとき、正の付値の根全体は $L_\Q$ を張る。
 実際、一つの単純根の値が正になるよう支配的に取る。
 その根から各頂点までの道の和は根であり、これらの差で各単純根を得る。
 各 $T_s$ 軌道から固定部分への射影は一つなので少なくとも $r_s$ 軌道あり、
 軌道ごとの付値の和は正整数である。従って $D_s^{\mathrm{per}}\ge r_s$。
-$r_s=1$ なら、零となる根は系\ref{cor:parabolic-coxeter}の表の
+以下 $E$ 型に限る。$r_s=1$ なら、零となる根は系\ref{cor:parabolic-coxeter}の表の
 $A$ 型の直和に属する。従って正の付値を持つ根は少なくとも
 $36-15,63-21,120-28$ 個ずつであり、表から分かる $T_s$ の最大位数
 $10,15,30$ より多い。よって $D_s^{\mathrm{per}}>1$ である。
@@ -85,7 +91,7 @@ $E_8$ で $(23,13,9,11,14,19,29,17)$ となり、Cartan 行列の逆行列だけ
 \end{remark}
 
 \begin{lemma}\label{lem:etype-good-model}
-$\epsilon_0=0$ とし、$T_0|_L$ の位数を $m$ とする。
+$L=E_l$ で $\epsilon_0=0$ とし、$T_0|_L$ の位数を $m$ とする。
 $t=u^m$、$R=\C[[u]]$ と置く。このとき一般点上の開曲面は $R$ 上で、
 滑らかな del Pezzo 曲面族から節点を一つ持つ既約な相対反標準曲線を除いた
 滑らかなアフィン模型 $\mathcal S$ に延びる。節点の二枝は分裂している。

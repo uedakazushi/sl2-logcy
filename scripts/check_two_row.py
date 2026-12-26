@@ -1,14 +1,14 @@
-"""Checks for section 44 (two-row presentations of bundle and line type).
+"""Checks for section 36 (two-row presentations of bundle and line type).
 
-1. Proposition 44.2: for P = kappa u^e t - beta(u), Q = gamma x^f t - delta(x)
+1. Proposition 36.2: for P = kappa u^e t - beta(u), Q = gamma x^f t - delta(x)
    the G_a action t -> t + s x u preserves both charts, the Cech class is
    delta/(gamma x^(f+1) u) - beta/(kappa x u^(e+1)), and its residue and length
    are delta_f/gamma - beta_e/kappa and e+f (e,f >= 1), e+f+1 (ef = 0).
    The annihilator has a nonzero linear part exactly when min(e,f) <= 1.
-2. Theorem 44.3: e = f = 0 gives x X' - u W' = r with inverse maps;
-   row 3 of Theorem 41.1 has length two and residue d - c;
+2. Theorem 36.3: e = f = 0 gives x X' - u W' = r with inverse maps;
+   row 3 of Theorem 33.1 has length two and residue d - c;
    P = u t - 1 - u^2, Q = x t - 1 - x^2 has residue zero.
-3. Theorem 44.8: the peeling isomorphism from
+3. Theorem 36.8: the peeling isomorphism from
    (1 + u W) X + beta(u) = u^i (u - 1) t to (u - 1) t' - V X' = beta(1),
    with its inverse, for i = 0..4 and random beta (ideal membership).
 4. Family (4.1) with a = 1 becomes a line row after x -> P(t,0)/x.
@@ -141,7 +141,7 @@ def check_bundle():
     for e_ in (a * XX - (tt - beta.subs(u, b)), b * WW - (tt - delta.subs(x, a))):
         _, rem = reduced(expand(e_), rel2, d, c, a, b)
         assert rem == 0
-    # row 3 of Theorem 41.1: P = (t-c)u - 1, Q = (t-d)x - 1
+    # row 3 of Theorem 33.1: P = (t-c)u - 1, Q = (t-d)x - 1
     cc, dd = symbols("cc dd")
     xi = h1_part((dd * x + 1) / (x**2 * u) - (cc * u + 1) / (x * u**2))
     assert expand(xi[(1, 1)] - (dd - cc)) == 0

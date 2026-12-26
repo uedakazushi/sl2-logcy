@@ -1,4 +1,4 @@
-"""Symbolic identities and finite integer checks for sections 18–19, 29–39 and C3."""
+"""Symbolic identities and finite integer checks for sections 18–19, 26, 30–31 and C3–C4."""
 from itertools import product
 
 from sympy import cancel, expand, symbols
@@ -36,7 +36,7 @@ print(f"Fricke and nodal identities OK, {count} slope checks OK")
 from sympy import Matrix, Poly, discriminant
 a, b, c, d, p = symbols("a b c d p")
 
-# Section 30. Split coordinate on the conic and the surviving even models.
+# Section 30. Split coordinate and even-degree examples.
 lam = symbols("lambda")
 theta = lam-1/lam
 coord = theta*(y+lam*z)+d-lam*b
@@ -48,7 +48,7 @@ for n in range(3, 9):
     assert Poly(discriminant(model, x), t).degree() == 2*n+2
 print("Split norm and six even-model discriminant degrees OK")
 
-# Sections 29 and 31. Delete vertices from E_l and check the printed table.
+# Section 26. Delete vertices from E_l and check the printed table.
 from itertools import combinations
 def parabolic_types(rank, omitted):
     edges = [(i, i+1) for i in range(rank-2)]+[(2, rank-1)]
@@ -102,7 +102,7 @@ for height in range(1, 21):
             count += 1
 print(f"E diagrams, vertex identities and {count} lifting inequalities OK")
 
-# Sections 32–34. A and C are independent before specializing their orders.
+# Sections 31 and C3–C4. A and C are independent before specializing their orders.
 A, C, b, d, P, H, l = symbols("A C b d P H l")
 theta = lam-A*C/lam
 split = theta*(Y+lam*Z/A)+d-lam*b/A
@@ -126,7 +126,7 @@ for e in range(1, 24, 2):
     assert expand(J-a**2*J1) == 0
 print("Twisted norm, inverse, scaled pencil, axis discriminant and 12 weight substitutions OK")
 
-# Sections 35–37. Scaled Vieta change, Pfaffians and the second division.
+# Local computations for C4, including alternative Pfaffian charts.
 from sympy import Matrix
 W, T, S, M, H, Q, L, B, b, p, z0 = symbols("W T S M H Q L B b p z0")
 R = A*Y**2+C*Z**2-b*Y-d*Z-P
@@ -234,3 +234,34 @@ target=model_terms(a*x,H*y/a,H*J*z/(a**2*A),J,a**2*A*C/J,
 for lhs,rhs,scale in zip(target,base,(H**2*J/(a**2*A),H**2*J/A,H)):
     assert cancel(lhs-scale*rhs)==0
 print("Bounded model, ruling swap, diagonal isomorphism and split coordinates OK")
+
+# Section 26. Use doubled weights for integral arithmetic.
+for rank in range(4, 17):
+    vector = [[2 * int(i == j) for i in range(rank)] for j in range(rank)]
+    spin = [[1] * rank] + [
+        [1 - 2 * (i in (0, j)) for i in range(rank)] for j in range(1, rank)
+    ]
+    for weights in (vector, spin):
+        size = 2 * (rank - 1) if weights is vector else rank * (rank - 1) // 2
+        assert size > rank + 1
+        for count in range(1, rank + 1):
+            total = [sum(col) for col in zip(*weights[:count])]
+            degree = sum(abs(total[i] + sign * total[j])
+                         for i, j in combinations(range(rank), 2) for sign in (-1, 1))
+            assert degree == 2 * count * (size - (count - 1))
+
+# Section 27. A single positive cycle with width at most one.
+from math import gcd
+cases = set()
+for rank in range(4, 51):
+    for e in range(-32, 33):
+        for omitted in (0, 2 + e % 2):
+            length = rank - omitted
+            for twice_gap in range(3):
+                twice_k = length * e + twice_gap
+                if twice_k % 2 or gcd(twice_k // 2, length) != 1:
+                    continue
+                if (2 * rank - length - 1) * twice_gap <= 2:
+                    cases.add((rank, length, e % 2, twice_gap))
+assert cases == {(5, 2, 1, 0)}
+print("D-type weight cancellation and the single positive cycle checked")

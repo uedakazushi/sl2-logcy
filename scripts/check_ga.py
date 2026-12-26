@@ -7,7 +7,7 @@
    delta_0: P -> A, B -> Q (A, Q fixed) and
    delta_c: P -> A, Q -> -A, B -> Q - P
    kill AB - PQ; delta_c vanishes on the two lines A = 0, P = Q = +-1.
-3. Theorem C11.3 / Proposition C11.4: for types (I), (II), (III) of Theorem 45.5 the
+3. Theorem C11.3 / Proposition C11.4: for types (I), (II), (III) of Theorem 37.5 the
    canonical derivation (delta t = p A) is delta_0 (type (I)) or delta_c (types II, III).
 4. Theorem C11.3: with x = sigma_1(a,b), u = sigma_2(a,b), sigma(0) = (0, u0),
    t = c*alpha + d*beta has a simple pole at u = u0 along x = 0 (examples).

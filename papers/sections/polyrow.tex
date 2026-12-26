@@ -19,23 +19,18 @@ $\alpha$ の相異なる非零根の数を $a$、$e=\ord_0\alpha$ とし、$\gam
 厳密な場合は定理\ref{th:polyrow-standard}の (I) で $\gamma\ne0$ のもの、すなわち式\eqref{eq:family}の族に一致する。
 \end{proposition}
 \begin{proof}
-$C_x$ は $u\in\Gm$ のうち $\alpha(u)\ne0$ の部分のグラフで、端は $u=0,\infty$ と $\alpha$ の非零根である。
-非零根では $t$ は極を持つ。$u=0$ は $e\ge1$ なら $t$ の極、$e=0$ なら零端である。
-$u=\infty$ は $\deg\beta>\deg\alpha$ なら $t$ の極、そうでなければ座標の極で $t$ が有限な端である。
-従って $k_x$ と $C_x$ の単独に数える有限の端の数の和は $a+[e\ge1]+1$ である。$C_u$ も同様である。
-零端は $e=0$ と $f=0$ のときに一つずつあり、同じ値ならまとめて一組になる。よって
+$C_x$ の端は $u=0,\infty$ と $\alpha$ の非零根の計 $a+2$ 個で、
+零端は $e=0$ のときの $u=0$ だけである。$C_u$ も同様だから
 \[
- (k_x-1)+(k_u-1)+m=a+g+2-[\,e=f=0\ \text{かつ二つの零端が同じ値}\,].
+ k_x+k_u+m=a+g+4-[\,e=f=0\ \text{かつ両零端が同じ値}\,].
 \]
-これが二以下となるのは主張の二つの場合と、$a=g=0$ で零端が同じ値の場合である。
-最後の場合には $\alpha,\gamma$ は定数なので $t$ は両列で座標の多項式となり、$k_x=k_u=1$、$m=1$ となる。
-これは定理\ref{th:punctures}の後半に反する。
-第二の場合、例えば $a=1$ なら $g=f=0$ で $\gamma$ は定数なので $C_u$ は多項式のグラフである。
-厳密な場合、$t$ の有限非零の座標での極は定理\ref{th:winding}により単純である。
-その座標を $u=-1$、共通の零端の値を $t=c$ とすれば、
-$s=\lambda(t-c)$ に対し二列は $s=uF(u)/(1+u),\ s=-B(x)$ と書ける。
-$\lambda$ を選び $F(-1)=1$ とすれば式\eqref{eq:family}となる。
-実際、両チャートの同型は余次元二を除いて周囲を同定し、正規アフィン性から全体に延びる。
+従って定理\ref{th:punctures}より二つの場合に限る。
+第二の場合、例えば $a=1$ なら $C_u$ は多項式のグラフであり、
+厳密なら $\alpha$ の非零根は定理\ref{th:winding}より単純である。
+この根を $-1$、共通の値を $c$ とすれば $s=\lambda(t-c)$ により
+$s=uF(u)/(1+u),\ s=-B(x)$ と書ける。
+$F(-1)=1$ に規格化すれば式\eqref{eq:family}であり、
+二チャートの同型は余次元二を越えて正規アフィンな周囲に延びる。
 \end{proof}
 
 \subsection{多項式グラフの列と周囲の超曲面}
@@ -61,35 +56,27 @@ $x=p$、$u=A$ は上の形の二列の表示を与える。第二列 $C_u$ は $
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-第一項。二列の表示で $Q(t,0)$ は零多項式でないので $x\nmid Q(t,x)$ である。$x^iX^j$ を $t$ と $x$ で書けば
-$x^{i-j}(t-\varphi_0)^j$ だから、$x^kF$ が $\C[x,t-\varphi_0]$ に入ることは全ての単項式の重みが $k$ 以下であることと同値である。
-重み $k$ の単項式がなければ $Q(t,0)=0$ となり矛盾する。
+第一項。$X=(t-\varphi_0)/x$ を代入すると $x^iX^j$ の $x$ 次数は $i-j$ で、
+同じ次数の項は $(t-\varphi_0)$ の次数が異なる。従って $Q(t,0)\ne0$ より最大重みは $k$ である。
 
-第二項。第一の方程式から $t=xX+\varphi(u)$ は $\C[x,X,u]$ に入る。
-$Q(xX+\varphi(u),x)-Q(xX+\varphi_0,x)$ は $u$ で割り切れるので、その商を $S(x,X,u)$ とする。
-第二のチャートで $uW=Q(t,x)$ だから $u(W-S)=x^kF(x,X)$ である。
-$Y=(W-S)/x^k$ は $x\ne0$ で正則で、$u\ne0$ では $F/u$ に等しく正則である。
-従って $Y\in\C[V_{P,Q}]=\C[G]$ で $uY=F(x,X)$ が成り立つ。
-$H=\{uY=F(x,X)\}\subset\A^4$ とし、$Z=H\cap\{x=u=0\}$ と置く。$Z$ は $F(0,X)$ の各根の上の直線の和である。
-$H\cap\{u\ne0\}$ は $t=xX+\varphi(u)$ により第一のチャートと、$H\cap\{x\ne0\}$ は
-$t=xX+\varphi(u)$、$W=x^kY+S$ により第二のチャートと同型である。逆写像は $X=(t-\varphi(u))/x$、$Y=(W-S)/x^k$ と $Y=F/u$ で与えられる。
-これらは重なりで一致するので $V_{P,Q}\simeq H\setminus Z$ である。$Z$ は余次元二で $H\setminus Z$ は滑らかだから、
-超曲面 $H$ は正規であり、$\C[H]=\C[H\setminus Z]=\C[G]$ から $G\simeq H$ を得る。
-特に $H$ は滑らかなので $\Gamma$ は滑らかである。$G$ は一意分解整域なので、Arzhantsev--Shakhmatov \cite[Theorem 1]{AS} により $F$ は素元である。
-$A\ne0$ の部分は $\Gm\times\A^2$、$A=0$ は $\Gamma\times\A^1$ なので $e(\Gamma)=e(G)=0$ であり、
-滑らかな既約アフィン曲線 $\Gamma$ は $\Gm$ である。$E$ の記述は $Z$ の記述である。
+第二項。$t=xX+\varphi(u)$ とし
+\[
+ S=\frac{Q(t,x)-Q(xX+\varphi_0,x)}u\in\C[x,X,u]
+\]
+と置く。$H=\{uY=F(x,X)\}$ の $u\ne0$ 部分は $Y=F/u$ により第一のチャートで、
+$x\ne0$ 部分は $X=(t-\varphi(u))/x,\ W=x^kY+S$ により第二のチャートである。
+従って $V_{P,Q}\simeq H\setminus Z$、$Z=(x=u=0)$ は $F(0,X)$ の各根上の直線の和である。
+超曲面 $H$ は余次元一で滑らかだから正規で、アフィン化により $H\simeq G$、$Z=E$ を得る。
+特に $\Gamma$ は滑らかで、階乗性から $F$ は素元である
+（Arzhantsev--Shakhmatov \cite[Theorem 1]{AS}）。
+$u\ne0$ の部分は $\Gm\times\A^2$、残りは $\Gamma\times\A^1$ なので、
+Euler 数が零の滑らかな既約アフィン曲線 $\Gamma$ は $\Gm$ である。
 
-第三項。$pq|_\Gamma$ が非定数なので、各 $t$ のファイバーは
-$A=0$ の上で有限本の直線、$p=0,\ A\ne0$ でも有限本の直線である。
-$pA\ne0$ の部分は $q=(t-\varphi(A))/p,\ B=F/A$ によりトーラスとなる。
-従って各ファイバーは被約既約である。$p,A$ もそれぞれ
-$AB=F(0,q)$、$\Gamma\times\A^1_B$ を零点とする素元であり、
-二列は $t=\varphi(A)$ と $t|_{\Gamma}=pq+\varphi_0$ で与えられる。
-第二項の座標変換を逆に使えば両チャートを得る。
-
-第二列は底を支配するため、順方向で $pq|_\Gamma$ の非定数性は自動的に成り立つ。
-逆向きでこの条件を落とすと、例えば $F=pq-1,\ \varphi(A)=A-1$ では
-$t=A(B+1)$ が可約になる。
+逆に第三項では $p,A$ はそれぞれ $AB=F(0,q)$、$\Gamma\times\A_B^1$ を零点とする素元で、
+上の変換が二チャートを与える。各ファイバーは $pA\ne0$ でトーラス、
+その外では $\varphi$ と $pq|_\Gamma$ が非定数ゆえ有限本の直線だから、被約既約である。
+後者の非定数性は順方向では第二列が底を支配することから従う。
+逆向きでこれを落とすと $F=pq-1,\ \varphi(A)=A-1$ では $t=A(B+1)$ となる。
 \end{proof}
 
 \begin{corollary}\label{cor:polyrow-reduction}
@@ -116,29 +103,23 @@ $\varphi$ の非零根が全て単純で、$c=\varphi_0$ として $\Gamma$ が 
 逆に $U_{F,\varphi}$ が厳密なら、$\varphi$ の非零根は単純であり、(i) の前半（ベクトルの原始性）が成り立つ。
 \end{theorem}
 \begin{proof}
-十分性。命題\ref{prop:compact}の証明の二種類のブローアップを使う。$(p,y)$ のトーリック曲面 $V$ を、
-定理\ref{th:axis}の十分性の証明と同じく (i) の全ての原始ベクトルを射線に加えて取る。
-$V\times\mathbb P^1_A$ をトーリック境界とともに取り、さらに $A=y=\infty$ の境界の交線を
-$\varphi$ の次数だけ吹いて、曲線
-\[
- S=\{p=0,\ y=\varphi(A)\}
-\]
-の閉包が $A=\infty$ で開軌道に横断するようにする。$S$ は境界 $p=0$ の中の滑らかな曲線で、
-非零の $A$ では $y=0$ の境界に $\varphi$ の単純根で横断的に交わる。$\varphi_0\ne0$ なら $A=0$ の面とは $y=\varphi_0$ で横断的に交わる。
-$\varphi_0=0$ なら、先に $A=0$ の面と $y\to0$ 側の隣接境界の交線を $\ord_0\varphi$ 回吹いて、$S$ をこの面から離す。
-$S$ を吹き、例外因子を境界から外す。$q=(y-\varphi(A))/p$ により、$A\ne0,\infty$ の上の開部分は
-$\{(A,p,q):A\in\Gm,\ pq+\varphi(A)\ne0\}$ である。
-$A=0$ の面の狭義変換は、$\varphi_0\ne0$ なら $V$ を $(0,\varphi_0)$ で吹いた曲面で、その開部分は $\A^2_{p,q}\setminus(y=0)$ である。
-$\varphi_0=0$ なら面は $V$ のままで、開部分は $(\Gm)^2_{p,q}$ である。
-いずれも定理\ref{th:axis}の十分性の証明に現れた曲面であり、(i)、(ii) から
-$\Gamma^\circ$ の閉包はこの面の中で滑らかで、境界の滑らかな部分に横断的に交わる。
-$A=0$ の面は境界に残したまま、この閉包を吹いて例外因子を境界から外す。命題\ref{prop:compact}と同じ計算で、
-面の開部分の座標 $(p,q)$ と $A$ のチャートでは $B=F(p,q)/A$ が座標となり、全体の開部分は $U_{F,\varphi}$ となる。各段階で対数標準束は自明のままである。
+十分性。$y=pq+\varphi(A)$ とし、定理\ref{th:axis}の証明で使った $(p,y)$ の
+滑らかな射影トーリック曲面 $V$ に $\mathbb P^1_A$ を掛ける。
+$p=0$ 面のグラフ $y=\varphi(A)$ を命題\ref{prop:compact}と同じ二種類の吹き上げで処理する。
+すなわち $A=\infty$、さらに $\varphi_0=0$ なら $A=0$ でも、角を
+$\varphi$ の極・零の位数だけ吹いてグラフを開軌道に横断させる。
+非零根は単純なので、次にグラフを吹いて例外を境界から外せる。
+$A\in\Gm$ 上で残るチャートは $q=(y-\varphi(A))/p$ を加えたものである。
 
-必要性。$U_{F,\varphi}$ の一般ファイバーは定理\ref{th:polyrow}の第三項の二列の表示を持つので、定理\ref{th:winding}を
-$t=0,\infty$ で両列に使う。$C_x$ の $u\ne0$ の点では $w=0$ なので分岐指数は一で、$\varphi$ の非零根は単純である。
-$C_u$ の $p$ が有限非零の点でも同じく $t$ の零点は単純である。$\Gamma$ の端と $p=0$ の点では $(m,w)$ は (i) のベクトルの成分の絶対値なので、
-原始性が従う。
+$A=0$ 面の狭義変換は、$\varphi_0\ne0$ なら $V$ の $(0,\varphi_0)$ での吹き上げ、
+$\varphi_0=0$ ならグラフを既に離したので $V$ のままである。
+どちらも開部分は $\A^2_{p,q}\setminus(pq+\varphi_0=0)$ となり、(i)、(ii) により
+$\Gamma^\circ$ の閉包は滑らかで他の境界と横断する（定理\ref{th:axis}の十分性の証明）。
+この閉包を吹き、例外を境界から外せば $B=F(p,q)/A$ のチャートを得る。
+これで対数標準束と SNC 性を保って $U_{F,\varphi}$ を構成した。
+
+必要性は定理\ref{th:polyrow}第三項の両列に定理\ref{th:winding}を使えばよい。
+$t=0,\infty$ 上で両列のベクトルは原始的で、有限非零の根の値では分岐しない。
 \end{proof}
 
 \subsection{\texorpdfstring{$\Gamma$}{Gamma} が標準の場合の分類}
@@ -164,29 +145,19 @@ $\Gamma_0$ 上の $pq=0$ の各点で $\gcd(\ord p,\ord q)=1$ となることが
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-$G_F\simeq G_0$ を $F\circ\sigma\in\C^*(PQ-1)$ となる $\sigma\in\operatorname{Aut}(\A^2)$ で与え、$(p,q)=\sigma(P,Q)$ とする。
-$p,q$ の交換、$P,Q$ の交換、$(P,Q)\mapsto(\lambda P,\lambda^{-1}Q)$ は $t=pq+\varphi(A)$ の形を保ち、
-$p,q$ の定数倍は $t$ と $\varphi$ の定数倍に吸収される。
+$F\circ\sigma\in\C^*(PQ-1)$ となる平面自己同型で $(p,q)=\sigma(P,Q)$ とする。
+補題\ref{lem:jung-ends}の第二の場合は $t|_\Gamma$ の極で
+$(\ord p,\ord t)$ が原始的でなく、定理\ref{th:winding}に反する。
+従って定理\ref{th:standard}と同じ規格化を使い、$p=P+Q+\gamma,\ q=P+h(p)$ で
+$\deg h\ge2$ となる場合を (III) として残せばよい。この場合の排除は定理\ref{th:no-III}に譲る。
 
-補題\ref{lem:jung-ends}の第二の場合、その端 $e$ で $t|_\Gamma$ は位数 $d_e(p)+d_e(q)$ の極を持ち、第二列の座標 $x=p$ の位数は $-d_e(p)$ である。
-両者の最大公約数は $\gcd(d_e(p),d_e(q))\ge2$ となり、定理\ref{th:winding}に反する。
-従って第一の場合であり、定理\ref{th:standard}の証明と同じく (I) を得るか、$p=P+Q+\gamma$、$q=P+h(p)$ となる。
-後者で $\deg h\le1$ の場合は同じ証明で (I) に帰着するか (II) となり、残りが (III) である。
-
-厳密性。定理\ref{th:polyrow-strict}の十分性と、定理\ref{th:standard}の証明で $c$ を $\varphi_0$ に替えた計算による。
-そこでは (I)、(II) で (i)、(ii) が単純零点の条件と同値であることを示した。必要性は定理\ref{th:polyrow-strict}の必要性で、
-$\varphi_0\ne0$ なら $p=0$ の点で $t=\varphi_0\ne0$ なので、$t$ の零点はすべて $p$ が有限非零の点にある。
-(III) では両端で $p$ は単純極、$q$ は $n$ 位の極なので両端のベクトルは $(-1,-n-1)$ で原始的であり、
-$t/p^{n+1}$ の極限は両端とも $h$ の最高次係数となって (i) の後半を満たさない。
-
-$\varphi_0=0$ のとき (I)、(II) の $\tau=0,\infty$ での計算は同じである。
-実際 (I) の $\gamma=0$ なら $\tau=0$ で $pq\to1$、$\gamma\ne0$ なら単純極である。
-$\tau=\infty$ では $p$ が単純極で、$H=0$ なら $pq\to1$、それ以外は $pq$ も極を持つ。
-(II) の両端では $pq/p^2$ の値は $a,1+a$ で異なる。
-$\Gamma_0$ 上の零点のベクトルは $(i,i+j)$、$i=\ord p,\ j=\ord q$ であり、
-原始性は上の最大公約数の条件に等しい。$i=0$ または $j=0$ なら他方は一で、
-同じベクトルの端はそれぞれ $p$ または $1/q$ の値で区別される。
-$i,j>0$ となる点は座標変換の可逆性から高々一点である。これで条件 (i)、(ii) を確認した。
+(I)、(II) では定理\ref{th:polyrow-strict}を適用する。
+$\varphi_0\ne0$ のときは定理\ref{th:standard}の証明で (i)、(ii) が
+$Y_{\mathrm I},Y_{\mathrm{II}}$ の非零根の単純性と同値であることを見た。重根は原始性に反する。
+$\varphi_0=0$ でも無限遠二点の計算は同じで、$\Gamma_0$ 内の $pq$ の零点では
+$i=\ord p,\ j=\ord q$ とするとベクトルは $(i,i+j)$ である。
+原始性は $\gcd(i,j)=1$ と同値で、$ij=0$ のとき同じベクトルの点は
+$p$ または $1/q$ の値で区別される。$ij>0$ の点は高々一つである。
 
 第一項。$\mu$ は $\Gamma_0$ 上の $p$ の零点の数である。(I) では $p=\tau+\gamma$、(II)、(III) では $p=\tau+\tau^{-1}+\gamma$ である。
 第二項。$\gamma=0$ なら $p=P$ で、$t=PQ+PH(P)+\varphi(A)$ は $a=P,d=Q,b=A,c=B$ として $D(P)=PH(P)$ の $f_{D,\varphi}$ になる。

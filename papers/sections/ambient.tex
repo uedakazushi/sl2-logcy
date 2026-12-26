@@ -35,23 +35,17 @@ $\ell(\kappa\phi^*\xi)=\ell(\xi)$ である。$r(\xi)\ne0$ は全空間の同型
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-$\phi$ は原点を固定する $\A^2$ の自己同型に延び、$\phi^*$ は環同型で
-$\phi^*(g\xi)=\phi^*(g)\phi^*(\xi)$ を満たす。従って
-$\operatorname{Ann}\phi^*\xi=\phi^*\operatorname{Ann}\xi$ であり長さは等しい。
-留数の主張は \cite[Theorem 2.5]{DF} の証明そのものである。
-零点のない三形式は定数倍を除き一意で、その $H^3_{\mathrm{dR}}$ の類が生成元であることと
-$r(\xi)\ne0$ が同値になる。
+$\phi$ は原点を固定する平面自己同型に延びるから
+$\operatorname{Ann}(\kappa\phi^*\xi)=\phi^*\operatorname{Ann}\xi$ である。
+留数の非消滅は、定数倍を除き一意の零点のない三形式が $H^3_{\mathrm{dR}}$ を生成することに等しい
+（\cite[Theorem 2.5]{DF} の証明）。
+長さ一は $\operatorname{Ann}\xi=\mathfrak m$ と同値だから第二項の形になり、
+$G\to\A^2_*$ の第一列への射影の類は $(ab)^{-1}$ である（\cite[Example 1.1]{DF}）。
 
-$\ell(\xi)=1$ なら $\operatorname{Ann}\xi=\mathfrak m$ であり、$a\xi=b\xi=0$ から
-$\xi=\xi_{11}a^{-1}b^{-1}$ を得る。$xv-yu=1$ の一列目への射影は類 $(xy)^{-1}$ を持つ
-（\cite[Example 1.1]{DF}）。
-
-$\ell(\xi)=2$ なら $\mathfrak m/\operatorname{Ann}\xi$ は一次元で、中山の補題から
-$\mathfrak m^2\subset\operatorname{Ann}\xi$ である。従って一次形式 $\lambda$ で
-$\operatorname{Ann}\xi=(\lambda)+\mathfrak m^2$ となる。線形座標変換で $\lambda=b$ とすれば
-$\xi=\xi_{11}a^{-1}b^{-1}+\xi_{21}a^{-2}b^{-1}$、$\xi_{21}\ne0$ である。
-$(a,b)\mapsto(\kappa a,b)$ による引き戻しは比 $\xi_{11}/\xi_{21}$ を $\kappa$ 倍する。
-$\xi_{11}=r(\xi)\ne0$ なので比は任意の非零値に合わせられ、残りは定数倍である。
+長さ二なら $\mathfrak m/\operatorname{Ann}\xi$ が一次元でその平方は零だから、
+線形座標変換で $\operatorname{Ann}\xi=(b,a^2)$ とできる。
+従って $\xi=(\xi_{21}+\xi_{11}a)/(a^2b)$、$\xi_{21}\ne0$ で、
+$\xi_{11}\ne0$ なら $a$ と $\xi$ の定数倍で表示した形にできる。
 \end{proof}
 
 長さは束としての不変量にすぎない。\cite[Example 2.4]{DF} によれば
@@ -162,43 +156,46 @@ $t=0$ で閉じる場合 $x_G=t^{-\alpha}x,\ u_G=t^{-\beta}u$ とし、$P,Q$ を
 定理\ref{th:axes}の二つのチャートを貼った多様体を候補と呼ぶ。
 
 \begin{proposition}\label{prop:binomial-candidates}
-定理\ref{th:punctures}と補題\ref{lem:wt}を満たす候補は次に限る。
+周囲が $G$ であれば、必要に応じて座標を交換して次のいずれかの表示が得られる。
 \begin{enumerate}
 \item 第一行：$V_1=\{xX=(t-c)(t-d)u-1,\ uW=x-1\}$。$t=\infty$ で閉じた候補も
 定数倍で同じ形になる。
 \item 第二行：$t=0$ と $t=\infty$ で閉じた $(\alpha,\beta)=(0,0)$ の表示。
 前者は第\ref{sec:binomial}節の注意で $G$ に同型である。
 \item 第三行：系\ref{cor:xstar}の $V_3$ と $t=\infty$ での同じ形の候補。いずれも $X_*$ に同型である。
-\item 式\eqref{eq:single-jump}で $j\not\equiv\pm1\pmod b$ のとき：$n\equiv \pm j\pmod b$、$n\ne0$ に対し
+\item 式\eqref{eq:single-jump}で $j\not\equiv\pm1\pmod b$ のとき、ある
+$n\ge2,\ n\equiv\pm j\pmod b$ に対し、式\eqref{eq:row-charts}の二式は
 \[
- \text{(I)}\ \ xX=(t-1)u-1,\ uW=Q_n(t,x),\qquad
- \text{(II)}\ \ xX=(t-1)u-t,\ uW=x^b-t^n\ (n>0).
+ xX=A(t)u-B(t)t^k,\qquad uW=C(t)x^b-D(t)t^n
 \]
-ここで $Q_n=x^b-t^n$ ($n>0$)、$t^{-n}x^b-1$ ($n<0$) である。(I) は $x=u=0$ を含まず、
-(II) の $x=u=0$ の部分は定理\ref{th:punctures}から一つの既約成分を持たねばならない。
+となる。$A,B,C,D$ は零で消えない多項式で、$B(0)=C(0)=D(0)=1$ とできる。
+可能性は (I) $k=0$ と (II) $k=1,\ 2n\le b$ であり、
+零上の $x=u=0$ は (I) で空、(II) で既約である。
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-$t=0$ で閉じる場合を示す。$t=\infty$ では $s=1/t$ に置き換えて同じ計算をする。
-このときはあらかじめ $s$ の冪と定数を掛け、表の三行を
-$c,d$ の代わりに $1/c,1/d$ を用いた同じ形にしてから指数を測る。
-式\eqref{eq:single-jump}では $j$ を $-j$ に替えればよい。
-いずれの表示でも両列の曲線は無限遠の上に端を一つずつ持つので、
-定理\ref{th:punctures}から有限の端の組はちょうど二つで値が異なる。
+$t=\infty$ で閉じるときは $t$ を逆にし、座標にその冪と定数を掛けて
+$c,d$ を $1/c,1/d$、$j$ を $-j$ に替えた同じ形に戻す。
+どの場合も定理\ref{th:punctures}より有限の端は値の異なる二組である。
+表の三行では $c,d$ に既に二組あり、零上で両座標は単元だから $(\alpha,\beta)=(0,0)$ に限る。
 
-表の三行では $t=c,d$ の二組が既にある。第一行で $C_x$ に二つの極端、
-第二行で $C_x$ に極端と零端、第三行で両列に一つずつ極端がある。
-$t=0$ では両列の座標が有限非零だから、非自明な冪を掛けると第三の組を生じる。
-従って $(\alpha,\beta)=(0,0)$ である。
+式\eqref{eq:single-jump}では零での式\eqref{eq:two-reflections}の位数を
+$(r,s)=(k,n/b)$ と書く。初め $(k,n)=(-\beta,j-\alpha b)$ で、
+交換後も $n\equiv\pm j\pmod b$、従って $|n|\ge2$ である。
+一の上の組が消えず、零の上に一組しか許されないので、
+$k=0$ または $k,n>0$ となる。
+$k=0$ なら $x$ の交換で $n$ を正にできる。
+$k,n>0$ なら $k\mapsto n-k$ または $n\mapsto bk-n$ により
+$k+n$ を減らせる限り減らす。正のまま止まれば
+$2k\le n,\ 2n\le bk$ である。
 
-式\eqref{eq:single-jump}では $C_u$ は $x^b=t^n$、$n=j-\alpha b$ で
-$t=0$ にただ一つの端を持つ。$C_x$ は $t=1$ の極端を持つ。
-$\beta=0$ なら組は二つで (I) を得る。$\beta>0$ では $t=0$ の極端が加わる。
-$\beta<0$ では $t=0$ の零端が $C_u$ の零端（$n>0$）とまとまる場合に限り組は二つである。
-$p(t)=P(t,0)=-t^{-\beta}$、$q(t)=Q(t,0)=-t^n$ なので、補題\ref{lem:wt}は
-$-\beta\ge2$ かつ $n\ge2$ を禁じる。$n=1$ なら $j\equiv1$ である。
-従って新しい候補は $\beta=-1$ の (II) である。
-$x=u=0$ の部分の成分数は定理\ref{th:punctures}の $N-4$ で与えられる。
+いずれも原始性より表示した二式を得る。定数倍は $X,W,x$ で調整する。
+正のまま止まり $k\ge2$ なら、$t,x,u$ に重み $1,k/2,k$ を付けると
+$v(P)=k,\ v(Q)=n\ge2k$ となり補題\ref{lem:wt}に反する。
+よって (I), (II) に限られる。(II) の零上の成分については、
+定理\ref{th:punctures}の証明で各組の零端の小円が張る空間の
+$w$ の核の次元が成分数の上界であった。全ての組の上界の和が $N-4$ に等しく、
+零上では二端だから成分は一つである。
 \end{proof}
 
 式\eqref{eq:single-jump}の $j=1$ は第\ref{sec:family}節の族で (II) の $n=1$ として実現する。
@@ -223,20 +220,13 @@ $\Gamma\simeq\Gm$ が標準双曲線と同値でなく $G_F\simeq G$ ならば�
 後者は冪単上三角行列の右からの掛け算と共役でない。
 \end{theorem}
 \begin{proof}
-$G_F$ 上の作用 $A\mapsto\lambda A$、$B\mapsto\lambda^{-1}B$ は商 $\C[p,q]$ を持ち、
-固定点集合 $A=B=0$ は商で $\Gamma$ に同型に写る。同型で移した作用が線形化可能なら、
-商と固定点集合の像の組は線形作用のものと $\A^2$ の自己同型で一致する。
-$G$ を $\mathrm{SL}_2$ と同一視すると $O_4$ の単位成分は左右からの掛け算 $(\mathrm{SL}_2\times\mathrm{SL}_2)/\pm1$ で、
-一次元トーラスの作用は有限被覆を取れば $g\mapsto\operatorname{diag}(\lambda^a,\lambda^{-a})\,g\,
-\operatorname{diag}(\lambda^{b},\lambda^{-b})$ に共役である。行列成分の重みは
-$\pm a\pm b$ であり、固定点があるのは $a=\pm b$ に限る。$a=b\ne0$ なら
-固定点集合は反対角トーラスで、商は二つの非対角成分を座標とする平面、
-固定点集合の像はその積が $-1$ の双曲線である。
-$a=-b$ も同様である。これは標準双曲線なので仮定に反する。
-
-$X_*$ には命題\ref{prop:graph-type}の $m=2$ の $G_F$ を使う。$\mathbb G_a$ 作用の主張は、
-共役な自由作用が $\operatorname{Aut}(\A^2_*)\times\C^*$ で移り合う類を持つことと
-補題\ref{lem:bundle-length}による。右掛け算の類は $(xy)^{-1}$ で長さは一である。
+$G_F$ で $A,B$ の重みを $\pm1$ とする作用は、商平面 $(p,q)$ に固定曲線を
+$\Gamma$ として写す。一方、$O_4$ 内のトーラスでは重み零の部分空間は非退化で、
+固定曲線があれば次元二である。直交補の二座標は互いに反対の非零重みを持ち、
+その積は二次式の関係から重み零の二座標で表せる。
+従って商はこの二座標の平面で固定曲線は標準双曲線だから、両作用は共役でない。
+$X_*$ は命題\ref{prop:graph-type}の $m=2$ の例で、自由な加法群作用の非共役性は
+束の類の長さが右掛け算で一、ここでは二であることによる（補題\ref{lem:bundle-length}）。
 \end{proof}
 
 $\C^3$ では $\Gm$ 作用の線形化 \cite{KKMLR} と自由な $\mathbb G_a$ 作用の平行移動性
