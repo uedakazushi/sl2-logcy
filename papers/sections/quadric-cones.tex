@@ -25,6 +25,8 @@ $B_p$ を非零ファイバーとし、中心ファイバーが
 \begin{proof}
 $R=\C[X,Y,Z]$ とし、$R[r,r^{-1}]$ の部分環 $R[r,I_p/r]$ のスペクトルから
 $\epsilon=f/r$ により直線に写す。$\epsilon\ne0$ では $r=f/\epsilon$ を消去する。
+実際、局所化した環は $R[I_p/f][\epsilon,\epsilon^{-1}]$ となる。
+$r\ne0,\ \epsilon=0$ では $d\epsilon=df/r\ne0$ である。
 $r=0$ の上では $\Gamma$ の近くで $f,g,b$ を局所座標、$I_p=(f,g)$ と取ると
 $f=r\epsilon,\ g=r\lambda$ である。従って射は滑らかである。
 $g'=Ag+Bf$ なら $\lambda'=A\lambda+B\epsilon$ なので中心で所望の貼り合わせになる。
@@ -181,7 +183,12 @@ $H$ と $CB-A$ の垂直 Levi 形式はともに正定値である。
 ホモトピックなので、積分は $\Sigma$ 上で計算できる
 （半径 $\rho$ の小円を除いて比較すると、側面積は $O(\rho)$ である）。
 留数は符号を除き $dv\wedge dY$ で、制限は
-$-R^2\,dv\wedge d\bar v/(R^2+|v|^2)^2$ だから積分は零でない。
+$-R^2\,dv\wedge d\bar v/(R^2+|v|^2)^2$ である。従って向きによる符号を除き
+\[
+ \int_\Sigma\operatorname{Res}_{S}\frac{dX\wedge dY\wedge dZ}{f}
+ =4\pi i R^2\int_0^\infty\frac{u\,du}{(R^2+u^2)^2}=2\pi i,\qquad
+ \int_K\Omega_0=\pm4\pi^2 .
+\]
 \end{proof}
 
 \begin{corollary}\label{cor:carry-link}
@@ -197,13 +204,15 @@ $K$ の像の零切断への射影は全射である。
 連続なので非零のままである。従って $B_p$ での三次ホモロジー類は非零である。
 実際、中心での最初の移動による周期の不変性は $\Omega_0$ の閉性による。
 その後の移送では固定した有限個の区分的滑らかな鎖に沿う積分の連続性を使った。
+頂点の近くでは Darboux 座標でリンクを半径倍する写像を用いれば、
+半径零まで滑らかな $[0,b]\times T^2$ 上の積分になる。
 仮定の同型と再度の補題\ref{lem:psh-quadric}で余接束へ移す。
 この移動も同型と包含の合成にホモトピックであるから、射影が一点を欠けば
 三次ホモロジー類が零となり矛盾する。
 \end{proof}
 
 \begin{remark}\label{rem:exact-transfer}
-同じ結論は $B_p$ 上の下に有界な固有狭義多重劣調和函数 $\Phi$ に対し
+同じ結論は $B_p$ 上の滑らかで下に有界な固有狭義多重劣調和函数 $\Phi$ に対し
 $(B_p,\lambda_\Phi)$ と標準余接束の完全シンプレクティック同型が存在する場合にも成り立つ。
 実際、非零ファイバーへ移した後、補題\ref{lem:psh-quadric}の第一の主張で
 $(B_p,C'\lambda_\Phi)$ へ移し、仮定した同型と余接ファイバーの $C'$ 倍を合成すればよい。

@@ -26,7 +26,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{二次曲面に沿うアフィン修正と\\エキゾチック・アフィン三次元球面}
 \author{}
-\date{2026年12月26日\quad v0.137（研究草稿）}
+\date{2026年12月26日\quad v0.138（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -58,10 +58,13 @@ $R=\C[X,Y,Z]$ で $f=Z(Z+1)-XY$、$S=(f=0)\subset\A^3$ とする。
 $\deg p\ge3$ ならば、重根の有無によらず次が成り立つ。
 \begin{enumerate}
 \item $B_p$ は $G$ と双正則同型でなく、従って代数的にも同型でない。
-\item $B_p$ 上の下に有界な固有狭義多重劣調和函数 $\Phi$ に対し、
+\item $B_p$ 上の滑らかで下に有界な固有狭義多重劣調和函数 $\Phi$ に対し、
 $(B_p,-d\Phi\circ J)$ は標準余接束 $T^*S^3$ と完全シンプレクティック同型でない。
 \end{enumerate}
 \end{theorem}
+ここで完全とは原始形式の差が完全形式であることをいう。
+微分同相型の主張から $H^1(B_p;\mathbb R)=0$ なので、
+第二項ではシンプレクティック同型があれば自動的に完全となる。
 
 \paragraph{証明の構成}
 位相の主張を定理\ref{th:quadric-topology}で証明する。
@@ -100,6 +103,8 @@ Abouzaid--Seidel \cite{AbouzaidSeidel} は Lefschetz ファイブレーション
 無限個の有限型の構造を与えた。
 本稿の対象は明示的な環 $R[I_p/f]$ の複素構造から来る形式である。
 特殊化には Nadler--Shende \cite[定理8.3]{NSQuant} を用いる。
+始点の有限射影については Li--Nadler--Shende \cite[補題3.2.8]{LNSCorrespondences}
+の結論を、本稿の次元で五点の配置空間を使って直接確かめる。
 一頂点での四直線の模型 \cite{NadlerFour,NadlerCone,TreumannZaslow} から
 複数の頂点で共通の円周指標を得るため、偏極の比較と二つの周回の向きを記す。
 
@@ -109,7 +114,8 @@ $\nu_p$ は閉埋め込みである。実際、$p$ が非定数なら $v$ は $\
 $Z+1\ne0$ なら $v=X/(Z+1)$、$Y\ne0$ なら $v=Z/Y$ で、
 この二つの開集合は像を覆う。$\Gamma_p$ の近くで $I_p=(f,g)$ とすれば
 修正は $f l=g$ となり滑らかである。$E_p$ は $\Gamma_p$ 上の
-アフィン直線束で、線形部分と平行移動部分はともに $\A^1$ 上で自明なので
+アフィン直線束で、$\operatorname{Pic}(\A^1)=0$ により線形部分を自明化した後、
+$H^1(\A^1,\mathcal O)=0$ により平行移動部分も消せるので
 $E_p\simeq\A^2$ である。次の表示は、二次錐を使った別の模型にも同じ結論を適用するために便利である。
 \input{sections/quadric-atlas}
 \input{sections/quadric-topology}

@@ -117,8 +117,15 @@ $R\Gamma(B;\C_{A_i})=0$ は二つの可縮な閉上方集合の間の制限か�
  \bigoplus_i\operatorname{Hom}(V_i,V/V'_i)\right],\qquad
  A\longmapsto (\operatorname{pr}'_i A|_{V_i})_i
 \]
-を次数 $0,1$ に得る。最初の三直線で核の元はスカラーとなる。第四の条件と
-両項の次元が四であることから所要の次元が分かる。
+を次数 $0,1$ に得る。実際、$G|_{A_i}$ は値 $V/V'_i$ の定数層である。
+$A$ の成分を行ごとに並べ、商を $\det(-,v'_i)$ で測ると微分の行列は
+\[
+ \begin{pmatrix}
+ 0&0&-1&0\\0&1&0&0\\1&1&-1&-1\\z'&zz'&-1&-z
+ \end{pmatrix}
+\]
+で、行列式は $z'-z$ である。最初の三行の共通核はスカラーなので、
+$z=z'$ のときだけ核と余核がともに一次元となる。
 
 この計算が超局所化で保持されることも示す。$\dot\pi:T^*B\setminus 0_B\to B$ とし、
 $D'F_z=R\mathcal Hom(F_z,\C_B)$ と置く。$F_z$ は有限個の半代数的な層に
@@ -129,7 +136,8 @@ $D'F_z=R\mathcal Hom(F_z,\C_B)$ と置く。$F_z$ は有限個の半代数的な
  \longrightarrow R\dot\pi_*\mu\mathrm{hom}(F_z,G)
  \xrightarrow{+1}
 \]
-が使える。第一項の消滅は次の二段階で確認する。
+が使える。第一項は $t>h(X)$ では茎が $\operatorname{End}(V)$ である。
+以下の二段階で、この項の $B$ 上の導来大域切断が零になることを示す。
 
 まず $i:\{0\}\hookrightarrow B$ に対し $i^!F_z=0$ である。
 実際、$E$ と $\{t\ge h_i\}$ はそれぞれ原点の近くで閉半空間に同相で、

@@ -84,7 +84,7 @@ def check_cross_ratios():
     matrix = s.Matrix([[a*d, b*d, -a*c, -b*c] for (a,b),(c,d)
                        in zip(lines, lines[:3]+[(1, w)])])
     assert matrix[:3, :].rank() == 3
-    assert s.cancel(matrix.det()/(z-w)) in (1, -1)
+    assert s.expand(matrix.det()) == w-z
     assert matrix.subs(w,z)*s.Matrix([1,0,0,1]) == s.zeros(4,1)
 
 
@@ -109,6 +109,33 @@ def check_darboux():
     assert s.expand(AA.subs({A:v*(1+v*P), B:P, Z:v*P}) - (v-k)*(1+(v-k)*P)) == 0
 
 
+def check_real_sphere():
+    """Isolate all intersections in three examples of Lemma 5.2 over QQ."""
+    v, x, y = s.symbols("v x y", real=True)
+    R = 20
+    # The coordinates (x,y-x) preserve orientation and separate the roots by y.
+    z = x + s.I*(y-x)
+    for p in ((v-1)**3, v**3+v+1, (v-1)**2*(v+2)**2):
+        F = (R**2+x**2+(y-x)**2)*p.subs(v,z)+s.conjugate(z)
+        A, B = map(s.expand, F.as_real_imag())
+        G = s.groebner([A,B], x,y, order="grevlex", domain=s.QQ).fglm(order="lex")
+        # Triangular basis x-X(y), P(y).  Every real root gives exactly one point.
+        assert [g.LM().exponents[0] for g in G.polys] == [1,0]
+        P = s.Poly(G[1], y, domain=s.QQ)
+        J = A.diff(x)*B.diff(y)-A.diff(y)*B.diff(x)
+        D = s.Poly(G.reduce(J)[1], y, domain=s.QQ)
+        intervals = P.intervals(eps=s.Rational(1,10**60))
+        assert len(intervals) == s.degree(p,v)
+        for (a,b),m in intervals:
+            assert m == 1
+            # Horner evaluation by rational interval arithmetic.
+            lo = hi = 0
+            for c in D.all_coeffs():
+                ends = (a*lo,a*hi,b*lo,b*hi)
+                lo,hi = min(ends)+c, max(ends)+c
+            assert lo > 0
+
+
 def check_primitive():
     rho, delta = s.symbols("rho delta", positive=True)
     chi = s.Function("chi")(rho)
@@ -123,7 +150,9 @@ if __name__ == "__main__":
     for degree in range(3, 11):
         check_charts(degree)
     check_darboux()
+    check_real_sphere()
     check_primitive()
     check_front()
     check_cross_ratios()
-    print("OK: charts L=3..10, cubic change and involution, Darboux pullback, translation, radial primitive, front, two characters, Hom matrix")
+    print("OK: charts L=3..10, cubic change and involution, Darboux pullback, translation, "
+          "positive real intersections R=20 (3, 3, 4), radial primitive, front, two characters, Hom matrix")
