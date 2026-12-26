@@ -23,6 +23,7 @@ $(\operatorname{Spec}R,S,\Gamma_h)\simeq(\operatorname{Spec}R,S,\Gamma_g)$ に
 である。
 \end{theorem}
 \begin{proof}
+\smallskip\noindent\textbf{アフィン化と例外面。}
 $h$ の最高次係数を $c$ とする。$D=-(u+4)\ne0$ 上で
 命題\ref{prop:zero-23-model}の証明の局所模型を
 \[
@@ -43,20 +44,29 @@ $\A^1_u$ 上で局所的にアフィンなので全体もアフィンであり�
 $x\ne0$ の上では $E_h$ は $h(z)\ne0$ とする $z=T/x$ と $W$ の積で、
 $u$ は単純に消える。これで被約既約性も従う。
 
+\smallskip\noindent\textbf{中心を保つ加法群作用。}
 $R_h=\C[Y_h]$ とし、$I_h\subset R$ を $\Gamma_h$ のイデアルとする。
-$E_h$ の像は $\Gamma_h$ に稠密だから $R\cap uR_h=I_h$ である。
-$S$ 上で $\Gamma_h$ を保つ局所冪零導分は零である。
-実際、補題\ref{lem:quadric-immobile}の証明で $x,T,X$ に重み $3,4,5$ を与える。
+$E_h$ は被約で像は $\Gamma_h$ に稠密だから $R\cap uR_h=I_h$ である。
+$S$ 上で $\Gamma_h$ を保つ非零の局所冪零導分があると仮定する。
+対応する加法群は頂点を固定するから、$\Gamma_h$ の正規化 $\A^1_z$ でも
+空でない有限集合 $h(z)=0$ を保つ。従って正規化への作用は自明である。
+導分を $\partial$ とし、局所冪零性から
+$\partial^2f_1=0,\ \partial f_1\ne0$ なる $f_1$ を選ぶ。
+すると $f=\partial f_1$ は $\Gamma_h$ 上で消える非零不変函数である。
+
+補題\ref{lem:quadric-immobile}の証明と同様に $x,T,X$ に重み $3,4,5$ を与える。
 $x=a^2,T=ab,X=b^2$ 上で $\Gamma_h$ の逆像の既約式は
 $a^5-a^3h(b/a)$ である。実際、$a\ne0$ で $a^2=h(b/a)$、三次式は平方でなく、
-元の式は $a$ で割れない。その最高部 $a^5-cb^3$ は不変函数の最高部の因子となり、
-両指数が二以上なので同じ一般軌道の議論が適用できる。
+元の式は $a$ で割れない。その最高部 $a^5-cb^3$ は $f$ の最高部の因子となる。
+両指数が二以上なので同補題の一般軌道での次数不等式に反する。
 従って定理\ref{th:relative-quadric}の第一項の証明を $R_h[u^{-1}]=R[u^{-1}]$
 と上記の交わりに適用して、$u$ を殺す $R_h$ の局所冪零導分 $\delta$ には
 $\delta(R)\subset uR$ が成り立つ。
 
-同定理の第二項と同じく対の同型 $\rho$ の降下を示す。
-$R$ は $G$ の座標環で $u$ は素元だから、$R_h$ の単元は定数だけである。
+\smallskip\noindent\textbf{対の同型の降下。}
+同定理の第二項と同様に同型 $\rho:(Y_h,E_h)\to(Y_g,E_g)$ を考える。
+$xX+(u+2)^2-T^2=4$ より $R$ は $G$ の座標環であり、$u$ は素元である。
+従って $R_h[u^{-1}]$ の単元は $u$ の整数冪の定数倍で、$R_h$ の単元は定数に限る。
 従って $\rho^*u$ は $u$ の定数倍で、$u\ne0$ における唯一の臨界値 $-4$ を
 比べると $\rho^*u=u$ となる。
 留数体積形式 $\omega=du\wedge d\log x\wedge dT$ に対し $\omega/u$ は
@@ -74,6 +84,7 @@ $D_F(R)\subset uR$ より $F$ は $S$ の滑らかな部分で定数だが $F\in
 よって $f\in R$ で、二次関係と正規性から $\rho^*T\in R$ となる。
 逆写像も同様で、$R\cap uR_h=I_h$ より中心も対応する。
 
+\smallskip\noindent\textbf{係数の比較。}
 $\Gamma_h$ の正規化は $z=T/x$ を座標とする直線なので、誘導される同型を
 $z'=\lambda z+\mu$ と書く。$S$ の頂点のイデアルは正規化上で $(h(z))$ を生成するから
 $g(\lambda z+\mu)=\delta h(z)$、$\delta\in\C^*$ である。

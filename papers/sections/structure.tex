@@ -20,6 +20,7 @@ $B$ は滑らかな楕円曲線か、二成分以上の滑らかな有理曲線�
 \end{theorem}
 
 \begin{proof}
+\smallskip\noindent\textbf{単元を射に延ばす。}
 厳密なコンパクト化を $(Y,D)$ と書く。境界の交叉層のブローアップにより
 $y$ を射 $g:Y\to\mathbb P^1$ に延ばしてよい。
 実際、$y$ は局所的に境界座標の単項式の単元倍である。
@@ -33,6 +34,7 @@ $y$ を射 $g:Y\to\mathbb P^1$ に延ばしてよい。
 一般ファイバーの既約性は第\ref{sec:open}節で見たので Stein 分解により全ファイバーは連結である。
 $U$ で $y$ は単元だから両端 $0,\infty$ の逆像は全て境界に入る。
 
+\smallskip\noindent\textbf{垂直境界の位置。}
 この射は \cite[Definition 3.2]{FG} の lc-trivial fibration である。
 実際、$K_Y+D\sim0$ で、係数 $-1$ の食い違いを除いた丸め上げの直像は
 $Y$ 上で $\mathcal O_Y$ となる。SNC 模型上では非例外係数が零で、
@@ -44,9 +46,12 @@ $Y$ 上で $\mathcal O_Y$ となる。SNC 模型上では非例外係数が零�
 \[
  0\sim_{\Q} K_{\mathbb P^1}+\sum_t(1-\lambda_t)[t]+M,\qquad \deg M\ge0.
 \]
-$0\le\lambda_t\le1$ で両端では零である。次数を比較すると他の全ての点で
-$\lambda_t=1$ であり、第一項の結論を得る。
+$0\le\lambda_t\le1$ で両端では零である。従って
+$\sum_{t\in\Gm}(1-\lambda_t)+\deg M=0$ である。
+各項は非負なので $t\in\Gm$ では $\lambda_t=1$ となる。境界成分を含めば
+閾値は零、重複度が二以上の成分があれば高々 $1/2$ になるので、第一項を得る。
 
+\smallskip\noindent\textbf{射影ファイバーと境界。}
 定理\ref{th:holes}より一般点上のファイバーは $X$ のそれに等しく、
 座標環は $\C[G]$ の局所化である。一般の $S$ も $X_t$ に等しくアフィンである。
 一般滑らかさを全ての層に適用し随伴を用いると $W$ は滑らかで $K_W+B\sim0$ となる。
@@ -63,13 +68,18 @@ $B$ は大きい。実際 $S$ 上の独立な二正則函数はともにある $
 既約な $B$ が大きければ $nB$ を豊富因子と有効因子の和にして $B$ と交わらせると
 $B^2>0$ が従い、矛盾する。
 
-最後に $\operatorname{Pic}(U)=0$ なので $\operatorname{Pic}(Y)$ は境界成分で生成され、
+\smallskip\noindent\textbf{交叉形式。}
+$\operatorname{Pic}(U)=0$ なので $\operatorname{Pic}(Y)$ は境界成分で生成され、
 境界成分の制限の張る空間に $W$ の豊富類がある。
 $H_2(S,\Z)\to H_2(W,\Z)$ の像はこの類と直交するから負定値である。
-一方 $H_3(W,\Z)=0$ なので核は $H_3(W,S;\Z)\simeq H^1(B,\Z)$ に等しい。
-同じ完全列で $H_2(W,S;\Z)\simeq H^2(B,\Z)$ への写像は各境界成分との交点数である。
-従って根基で割った格子は、$H_2(W,\Z)$ 内の境界直交格子に一致する。
-ここで閉部分集合に対する双対性を使った。以上から根基は $H^1(B,\Z)$ に同型で、階数は主張の通りである。
+$H_3(W,\Z)=0$ なので、対 $(W,S)$ の完全列と閉集合 $B$ に対する双対性から
+\[
+ 0\longrightarrow H^1(B,\Z)\longrightarrow H_2(S,\Z)
+ \longrightarrow H_2(W,\Z)\xrightarrow{\,(\,\cdot B_i)_i\,}
+ H^2(B,\Z)\simeq\bigoplus_i\Z
+\]
+を得る。$S$ の交叉形式は $W$ のものの引き戻しだから、根基は $H^1(B,\Z)$、
+商は境界直交格子そのものである。楕円曲線と輪の一次 Betti 数はそれぞれ二と一である。
 同型で $y$ が定数倍と逆数を除いて決まることから最後の結論を得る。
 \end{proof}
 

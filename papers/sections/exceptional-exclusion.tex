@@ -1,5 +1,5 @@
 % !TeX root = ../sl2-logcy.tex
-\subsection{根の積の次数と零での良い還元}
+\subsection{根の周期の積の次数と零での良い還元}
 
 \begin{proposition}\label{prop:etype-good}
 $D_r$ ($r\ge4$) または $E_l$ 型が実現すれば $q_H=0$ である。
@@ -7,19 +7,30 @@ $D_r$ ($r\ge4$) または $E_l$ 型が実現すれば $q_H=0$ である。
 $\epsilon_0=0$ であり、 $T_0|_L=1$ ならば $r_\infty=1$ である。
 \end{proposition}
 \begin{proof}
-$l=\operatorname{rank}L$ とし、第\ref{sec:base}節の多項式を一で評価した
-$\mathcal P_S(1)=\prod_\alpha(1-\varphi(\alpha))\in\C(t)^*$ を使う。
-有限非零値での一への接触は定理\ref{th:etype-local-contact}が与え、
-定理\ref{th:etype-no-end-contact}より両端では接触しない。従って主因子の次数と定理\ref{th:parabolic}から
+\smallskip\noindent\textbf{次数公式。}
+$l=\operatorname{rank}L$ とする。各 $s\in\mathbb P^1$ で
+$u_s(\alpha)=\ord_s\varphi(\alpha)$、$D_s^{\mathrm{per}}=\sum_{\alpha>0}|u_s(\alpha)|$
+と置く。位数は底の局所座標の位数を一として測る。$\alpha$ と $-\alpha$ の周期は
+互いに逆数だから、二つの因子 $1-\varphi(\pm\alpha)$ の極の位数の和は
+$|u_s(\alpha)|$ である。従って定理\ref{th:etype-no-end-contact}、
+\ref{th:etype-local-contact}より
+\[
+ \ord_s\mathcal P_S(1)+D_s^{\mathrm{per}}=
+ \begin{cases}
+ 0 & s=0,\infty,\\
+ l-r_s-(m_s-1) & s\in\Gm .
+ \end{cases}
+\]
+ここで $m_s$ は式\eqref{eq:etype-local-contact}の $m$ である。
+第\ref{sec:base}節より $\mathcal P_S(1)\in\C(t)^*$、定理\ref{th:parabolic}より
+$\sum_{s\in\mathbb P^1}(l-r_s)=2l$ だから、和を取ると
 \begin{equation}\label{eq:etype-balance}
  \sum_{s\in\mathbb P^1}D_s^{\mathrm{per}}
  = r_0+r_\infty-\sum_{s\in\Gm}(m_s-1)
 \end{equation}
-となる。$m_s$ は式\eqref{eq:etype-local-contact}の $m$ である。
-ここで両型とも $u_s=\ord_s\varphi$、
-$D_s^{\mathrm{per}}=\sum_{\alpha>0}|u_s(\alpha)|$ である。
-各点の寄与は分岐指数で割った位数で、根の重複も数えている。
+を得る。
 
+\smallskip\noindent\textbf{水平境界の分裂の排除。}
 $q_H=1$ とする。定理\ref{th:etype-split-matrix}より $E_8$ 型は除かれる。
 分裂する値 $s$ で $m=m_s$ と置く。式\eqref{eq:etype-period-order}を
 部分和で書くと $u_s$ は符号を除いて補題\ref{lem:etype-split-weights}の
@@ -32,14 +43,20 @@ $m^{-1}\sum_i\mu_i$ である。一つの $\mu_i$ に対し
  2(r-1)(1+b_0)&(D_r).\end{cases}
 \]
 二つ目の等号は鏡映不変な二次形式の比例定数を跡で求めたものである。
-平均に移るとき、相殺は $\pm(\mu_i-\mu_j)$ の対ごとに $2/m$ だけで、
-合わせて $m-1$ を失う。従って上式の値は
-$D_s^{\mathrm{per}}+m-1$ であるが、どの場合も $l+1$ を超える。
+絶対値を取る前に平均すると、補題\ref{lem:etype-split-weights}より
+相殺は $\alpha=\pm(\mu_i-\mu_j)$ の場合に限る。この正負のうち正根一つにつき、
+内積の列には $1,-1$ が一つずつ現れ、他は零である。従って上式と
+$D_s^{\mathrm{per}}$ の差は $\binom m2(2/m)=m-1$ である。
+特に $D_s^{\mathrm{per}}+m-1>l+1$ となる。
 $q_H=1$ なら定理\ref{th:charge}より $r_\infty=1$ だから
 式\eqref{eq:etype-balance}の $r_0+r_\infty\le l+1$ に反する。
 
-これで $q_H=0$ であり、有限非零値では $u_s=0$ となる。
-以下 $E_l$ 型に限る。さらにその各点で $[c_s]=0$ である。実際、モノドロミーを内部特異点の
+以上で $q_H=0$ が分かった。定理\ref{th:etype-local-contact}の証明より、
+有限非零値では $u_s=0$ である。
+
+\smallskip\noindent\textbf{例外型の両端。}
+以下 $E_l$ 型に限る。各 $s\in\Gm$ で $[c_s]=0$ である。
+実際、モノドロミーを内部特異点の
 Milnor 球内で支える。球の外と境界の襟では円板全体で対の自明化が取れる。
 任意の二サイクルの移動との差は、各 Milnor ファイバーでの相対二サイクルを
 移動して差を取った絶対二サイクルの和である。
@@ -50,14 +67,12 @@ $c_s\in L$ となる。特に $[c_0]=-[c_\infty]$ である。
 
 $\epsilon_0=1$ なら定理\ref{th:charge}より $r_\infty=1$ で、
 命題\ref{prop:etype-finite}より $\epsilon_\infty=1$ である。
-命題\ref{prop:etype-width}で両端とも $D_s^{\mathrm{per}}>r_s$ となり、
-式\eqref{eq:etype-balance}に反する。
-よって $\epsilon_0=0$ である。ここで $r_\infty=2$ なら、
-命題\ref{prop:etype-finite}の第一行、すなわち $T_0=1$ の場合は
-$[c_\infty]=0$ であり $\epsilon_\infty=1$。
-すると $D_\infty^{\mathrm{per}}>l+2$ となって矛盾する。
-命題\ref{prop:etype-finite}の第二、第三行の場合には $r_\infty$ の値を限定していない。
-この場合は以下で零における分岐から直接矛盾を得る。
+このとき $D_0^{\mathrm{per}}\ge r_0$、$D_\infty^{\mathrm{per}}>1$ であり、
+式\eqref{eq:etype-balance}に反する。よって $\epsilon_0=0$ である。
+さらに $T_0|_L=1$ なら命題\ref{prop:etype-finite}より $[c_0]=0$、従って
+$[c_\infty]=0$ である。$r_\infty=2$ なら同命題より $\epsilon_\infty=1$ であり、
+$D_\infty^{\mathrm{per}}>l+2$ となって再び次数公式に反する。
+ここで用いた三つの不等式は命題\ref{prop:etype-width}の表からも、次の議論からも従う。
 \end{proof}
 
 \begin{remark}\label{rem:etype-elementary}
@@ -84,10 +99,12 @@ $h_i=2\sum_aM_{ai}$ と置く。除いた二頂点 $j$ では $(Mx)_j$ が正整
  \ \ge\ l+3
 \]
 となる。ここで最後の $j$ は三叉点でない方を取った。
-括弧内の最小値は順に $9,10,11$ である。実際、各行での最小値は
+括弧内の最小値は順に $9,10,11$ である。各行の最小値は $i=j$ で達成される。
+実際、$j$ 以外の添字で $(M_{ai}-M_{aj}M_{ji}/M_{jj})_{a,i}$ は
+$C$ から第 $j$ 行と第 $j$ 列を除いた行列の逆行列なので成分ごとに非負である。
+従って $h_i/M_{ji}\ge h_j/M_{jj}$ となる。対角での比は
 $E_6$ で $(12,9,7,9,12,11)$、$E_7$ で $(17,11,8,10,13,18,14)$、
-$E_8$ で $(23,13,9,11,14,19,29,17)$ となり、Cartan 行列の逆行列だけで計算できる。
-以上の三不等式で直前の証明の二つの比較ができる。
+$E_8$ で $(23,13,9,11,14,19,29,17)$ となる。
 \end{remark}
 
 \begin{lemma}\label{lem:etype-good-model}
@@ -105,7 +122,7 @@ $\C((u))$ 上で全ての類が固定される。実際、標識の有限被覆�
 各々その類で一意なのでこの体で定義される。各曲線は境界と一点で交わり
 有理点を持つので収縮できる。収縮先の射影平面の形式も節点という有理点を持ち分裂する。
 
-平面上の節点三次曲線を固定のものに移す。その正規化上で節点の二枝を
+平面上の節点三次曲線を、底に依存しない一つの曲線に移したい。その正規化上で節点の二枝を
 $0,\infty$ とし、滑らかな点の座標を $z$ とする。次数三の束の貼り合わせを
 定数にするには $z$ を定数倍すればよいが、この段階では三乗根の添加が
 必要になり得る。そこでまず一つの吹き上げ点を $z_1=1$ に取り、

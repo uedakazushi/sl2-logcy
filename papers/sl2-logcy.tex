@@ -27,40 +27,45 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月26日\quad v0.137（研究草稿）}
+\date{2026年12月26日\quad v0.140（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
-$\mathrm{SL}_2(\C)$ の厳密な log Calabi--Yau 開部分を抽象同型で分類する。
-単元階数と一般ファイバーにより六項に分け、楕円型の七次元族、$D_4$ 型の五次元族と
-$A$ 型の二列の四族を得る。網羅性を二次曲面に沿うアフィン修正の認識に帰着し、
-別稿の双正則非同型定理を用いる。また滑らかな既約因子と特異な既約因子で
-同型な厳密 log Calabi--Yau 補空間を持つものを構成する。
+$\mathrm{SL}_2(\C)$ の厳密な log Calabi--Yau 開部分を、補集合の滑らかさや
+純余次元性を仮定せず、抽象代数多様体として分類する。
+楕円型と $D_4$ 型では同型が周囲に一意に延びる。分裂トーラスを含む
+一般ファイバーを持つ場合には、滑らかな因子と特異な因子で補空間が同型な例を構成する。
+分類の網羅性を一系列のアフィン修正の認識に帰着し、別稿の非同型定理を用いる。
 \end{abstract}
 
 \section{序論}
 複素数体上で $G=\{xb+rz=1\}\subset\A^4_{x,b,r,z}$ と置く。
 これは $\mathrm{SL}_2$ であり、線形座標変換で $\sum_{j=1}^4 x_j^2=1$ とも書ける。
-$U\subset G$ を滑らかな射影多様体 $Y$ と被約単純正規交叉（SNC）因子 $B$ によって
-$U=Y\setminus B,\ K_Y+B\sim0$ と書けるとき、厳密な log Calabi--Yau（log CY）と呼ぶ。
-分類の同値関係は開多様体の代数的同型である。埋め込み、体積形式、単元の基底は指定しない。
+空でない開部分 $U\subset G$ が、滑らかな射影多様体 $Y$ と被約単純正規交叉（SNC）因子 $B$ により
+$U=Y\setminus B,\ K_Y+B\sim0$ と書けるとき、$U$ を厳密な log Calabi--Yau（log CY）と呼ぶ。
+同型には埋め込み、体積形式、単元の基底を保つことを課さない。
 
-単元階数 $\ell=\operatorname{rank}(\mathcal O(U)^*/\C^*)$ は補集合の素因子の数に等しい。
+単元階数 $\ell=\operatorname{rank}(\Gamma(U,\mathcal O)^*/\C^*)$ は補集合の素因子の数に等しく、
 その素因子だけを $G$ から除くとアフィン化 $X$ を得る。
-$X\setminus U$ が空でなければ $\ell=1$ で、差は一本のアフィン直線である
-（定理\ref{th:holes}、\ref{th:lines}、\ref{th:reducible}、系\ref{cor:two-final}）。
-
-$\ell=1$ では除いた素因子の方程式 $t$ が原始単元を与える。
-一般ファイバー $S$ の $H_2(S,\Z)$ の交叉形式の根基を $R$ とする。
-$\operatorname{rank}R=2$ なら楕円型、$1$ なら輪型と呼ぶ。
-輪型の格子 $H_2(S,\Z)/R$ は $A,D,E$ 型に分かれる。
-$A$ 型では $\C(t)$ 上の曲面が分裂トーラスを含む。
-その補集合の素因子を一列ずつ数えると、列数は $2$ からこの曲面の単元階数を引いた数である
-（定理\ref{th:structure}、\ref{th:recognition}、\ref{th:reducible}）。
+$\ell=1$ のとき、除いた素因子の方程式 $t$ は定数倍を除いた単元群を生成する。
+一般の複素ファイバー $S$ に対し
+\[
+ R=\rad H_2(S,\Z),\qquad L=H_2(S,\Z)/R,\qquad
+ r=\operatorname{rank}\big(\Gamma(S_K,\mathcal O)^*/K^*\big)
+ \quad(K=\C(t))
+\]
+と置く。$R$ は交叉形式の根基、$S_K$ は一般点上のファイバーである。
+$t$ の自由度は定数倍と反転だけなので、$R,L,r$ は同型不変である。
 
 \begin{theorem}[完全分類]\label{th:complete}
-$G$ の厳密な log CY 開部分は次頁の図の互いに素な六項に尽きる。
-実現条件と同型判定は図の参照先に従う。第六項は次の四族に重複なく分かれる。
+$G$ の厳密な log CY 開部分は、次頁の分類図の六項に重複なく分かれる。
+第一項は $\ell=2,3$ の場合である。$\ell=1$ では、第二項は
+$\operatorname{rank}R=2$ の楕円型、第三項は $\operatorname{rank}R=1,\ L\simeq D_4$ の場合であり、
+それぞれ七次元、五次元の族をなす。残る場合は $S_K$ が分裂トーラスを含み、
+$r=2,1,0$ に応じて第四、第五、第六項となる。
+$U\ne X$ が起こるのは第五、第六項だけで、そのとき $X\setminus U\simeq\A^1$ である。
+
+第六項の四族とその同型判定は次の通りである。
 \begin{enumerate}
 \renewcommand{\labelenumi}{(\alph{enumi})}
 \item 式\eqref{eq:family}の $X$ と $c\ne0$ の $X^\circ$。
@@ -75,11 +80,11 @@ $i\ge1,\ \deg\beta\ge i+2$、$\beta$ の非零根が全て単純なもの
 （命題\ref{prop:line-iso}、\ref{prop:line-row-types}）。
 \end{enumerate}
 \end{theorem}
-第\ref{sec:summary}節の証明で別稿 \cite[定理9.1]{QuadricModifications} を使うのは、
-アフィン二列の網羅性に限る（系\ref{cor:complete-link}）。
-
 \input{sections/classification-tree}
-\subsection{同じ開部分を与える異なる因子}
+\subsection{同型が周囲に延びない補空間}
+楕円型と $D_4$ 型では開部分の同型が $G$ の自己同型に一意に延びる
+（定理\ref{th:ends}、\ref{th:fricke}）。第六項では、開部分からは補集合の因子の
+滑らかささえ復元できない。
 $u=z-1$ とし、$a,q\ge2,\ \kappa\in\C^*$ に対し
 \[
  P_q(z)=\frac{(1-z)^{q-1}-1}{z},\qquad
@@ -93,15 +98,26 @@ $G\setminus D_{a,q}$ と $G\setminus D_{q,a}$ は同型な厳密 log CY であ�
 $a\ne q$ なら二つの被約既約因子は同型でない。特に $q\ge3$ のとき
 $D_{2,q}$ は滑らかで、$D_{q,2}$ は一本の直線に沿って特異である。
 \end{theorem}
-この例で $t$ は $\kappa/t$ に移る（命題\ref{prop:swap}）。
+この例では、方程式の両辺の差を $t$ とすると、交換により $t$ は $\kappa/t$ に移る（命題\ref{prop:swap}）。
 一般点上の二列の根の積から底の写像を決め、各列を定める有理函数の零点と極から
 交換が全体の同型になる条件を求める（定理\ref{th:class}）。
 二因子は特異スキームの冪零指数で区別する。
 
-\subsection{分類の証明}
+\subsection{証明の構成}
+第\ref{sec:open}節でアフィン化が付け加える曲線を調べ、
+第\ref{sec:conic}節で第一項を分類する。定理\ref{th:counter}の証明は
+第\ref{sec:family}--\ref{sec:swap}節だけで読める。
+以下では $\ell=1$ の分類を、一般ファイバーの型の決定と、
+その型を実現する三次元多様体の復元とに分けて説明する。
 \paragraph{楕円型と輪型の分岐}
 単元を射影対上の射に延ばすと、境界の垂直成分は $0,\infty$ の上に集中する。
-一般ファイバーの境界は楕円曲線か有理曲線の輪で、前者では両端の境界面が鎖をなす。
+一般ファイバーの境界は楕円曲線か有理曲線の輪である。閉包との対の完全列から
+その境界の一次コホモロジーが $R$ に一致し、階数が順に二、一となる
+（定理\ref{th:structure}）。後者を輪型と呼ぶ。
+輪型では $L$ は高々二つの $A$ 型根格子の直和、または $D,E$ 型の根格子である
+（定理\ref{th:recognition}）。ここでは零格子も $A$ 型に含める。
+
+楕円型では両端の境界面が鎖をなす。
 二つの末端の重複度は $1,2$ である。この非対称性と二次式の鉛筆の判別式から
 次の表示を得る（定理\ref{th:ends}、\ref{th:reconstruction}、\ref{th:quadrics}、系\ref{cor:quad-aut}）。
 \begin{theorem}\label{th:ell-main}
@@ -123,7 +139,7 @@ $D_{2,q}$ は滑らかで、$D_{q,2}$ は一本の直線に沿って特異であ
 式\eqref{eq:fricke}の五つ組を式\eqref{eq:fricke-sym}の有限群で割ればよく、
 全ての同型は $G$ に延びる。
 
-$D,E$ 型に共通するのは、根の周期を一で評価した積の次数公式
+$D,E$ 型に共通するのは、根 $\alpha$ の周期 $\varphi(\alpha)$ から作る積 $\prod_\alpha(1-\varphi(\alpha))$ の次数公式
 \eqref{eq:etype-balance}である。有限非零値では水平境界が分かれるときも
 射影ファイバーの正規性を示し、内部の有理二重点での寄与を数える。
 両端では対数変形により周期の一への接触を排除する。
@@ -136,6 +152,9 @@ $D,E$ 型に共通するのは、根の周期を一で評価した積の次数�
 系\ref{cor:D-complete}）。
 
 \paragraph{分裂トーラスを含む輪型}
+この場合が $A$ 型に当たる。$S_K$ に埋め込んだ分裂トーラスの補集合の
+$K$ 上の素因子を列と呼ぶ。指標の位数を取る完全列より列数は $2-r$ であり、
+一列ごとに幾何的な成分数をその長さとする。$r$ は $t$ の可約値の数にも等しい。
 可約値があれば $G$ と単元は $AB=F(p,q),\ t=pq+c$ の形になり、
 判別曲線 $\Gamma$ は $\Gm$ に同型である。可約値が二つならその比が逆数を除き完全不変量となる。
 一つなら、厳密性による端の制約から $\Gamma$ を標準双曲線に移せる
@@ -148,10 +167,12 @@ $D,E$ 型に共通するのは、根の周期を一で評価した積の次数�
 非アフィンなら、除去直線に合わせて表示を選ぶと (a) に帰着する
 （定理\ref{th:removal-presentation}、\ref{th:nonaffine-two}、系\ref{cor:two-final}）。
 
-アフィンの場合に必要なのは次の表示の存在である。
+アフィン二列の分類で鍵となるのは次の主張である。ここで二列の表示とは
+定理\ref{th:axes}の $xX=P(t,u),\ uW=Q(t,x)$ の二チャートを指す。
 \begin{description}
-\item[(P)] $G$ への埋め込みを選び直せば、多項式グラフの列を持つか、
-$\deg_tP=1$ の直線型になる。
+\item[(P)] 任意のアフィン二列は、$G$ への埋め込みと列の順序を選び直せば、
+$P=t-\varphi(u)$（$\varphi$ は非定数多項式）または
+$Q=x-1,\ \deg_t P=1$ の表示を持つ。
 \end{description}
 有限の端が非零の二値にある場合、列の長さの和が三以上なら
 同型は周囲に一意に延びる（定理\ref{th:two-value-extension}）。
@@ -159,8 +180,13 @@ $\deg_tP=1$ の直線型になる。
 零に端がある場合は、二つの横断面で $t,x,u$ の値が一致する点を数える。
 得られる交点数の公式（補題\ref{lem:zero-gram}）で長さ三の列の二候補を除き、
 零上の枝を分離する（定理\ref{th:zero-67}、\ref{th:zero-45-exclude}、\ref{th:zero-separation}）。
-両者で最後に残る周囲は、いずれも滑らかな二次曲面内の曲線に沿う
-アフィン修正 $B_p$ である。特に三次模型は $Y_h\simeq B_{h/2}$ となる。
+この二つの場合で (P) を妨げ得る周囲は、前者で $B_p$、後者で三次模型 $Y_h$ である。
+ここで $B_p$ は $\A^3$ を二次曲面 $Z(Z+1)=XY$ 上の曲線
+\[
+ (X,Y,Z)=\bigl(v(1+vp(v)),p(v),vp(v)\bigr)
+\]
+に沿って修正したものである（小節\ref{subsec:relative-quadric}）。
+二チャートを比較すると $Y_h\simeq B_{h/2}$ となる。
 この統合により (P) は全ての $\deg p\ge3$ に対する $B_p\not\simeq G$ と同値になる
 （命題\ref{prop:one-ambient}、系\ref{cor:single-test}）。
 
@@ -204,7 +230,9 @@ $\deg p\ge3$ で決定する。修正 $B_\varphi$ の中心はこの直線であ
 行列成分が一つの平面座標について一次以下の閉埋め込みの標準性は
 補論集 \cite{GeometricComplements} の「例外面と三次模型」で扱う。
 この条件は同論文の Definition 1.2 で行列成分の一つを平面座標にする条件とは区別する。
-本稿の滑らかな $D_{2,q}$ は一次ホモロジーに捩れを持つ。
+本稿の滑らかな $D_{2,q}$ は一次ホモロジーに捩れを持つ（系\ref{cor:torsion}）。
+
+\paragraph{加法群束と完全 Lagrange 球面}
 Dubouloz--Finston \cite{DF} は穴あき平面上の $\mathbb G_a$ 束の全空間を調べ、
 零点のない三形式の類による判定法と、$\mathrm{SL}_2$ と微分同相で同型でない例を与えた。
 本稿では留数の値によらず、束の類の Laurent 展開から明示的な一変数変形を作る。
@@ -239,6 +267,9 @@ $\A^3$ の del Pezzo ファイブレーションへの完備化を構成し、�
 $G$ であり、さらに一つのファイバーを除いて厳密な対を持つことが次数の制約を生む。
 
 \paragraph{射影対と大域的な復元}
+単元の写像はここでは準 Albanese 写像である。対数小平次元零の場合の
+川又の定理 \cite[Theorem 10.1]{Fujino} から、単元階数の上界と
+一般ファイバーの既約性が同時に従う。さらに単元階数一のとき、
 Fujino--Gongyo \cite[Theorem 3.6]{FG} によるモジュライ部分の数値的半正値性から、
 単元の有限非零値の上では垂直境界がないことを導く。楕円型ではこれに階乗性を合わせて
 アフィン性を得る。両端を含めて切断を持ち上げるときには
@@ -265,15 +296,16 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 近接サイクルの交代トレースでこの構成が全ての非自明な巡回を捉えることを示す。
 二列の具体族では非零点での衝突はこの原始性と両立しない。
 
-\paragraph{シンプレクティックな障害}
+\paragraph{レンズ空間とアフィン修正}
 二列の二次式を二つの対合で貼り合わせた周囲 $Z_k$ では、
 無限遠を順序付ける二重被覆から Euler 数の絶対値が $2k+3$ の円束を作る。
 その完全 Lagrange 浸入の二重点に沿って、
 Kuo--Li \cite[Theorems 4.1, 4.3]{KuoLiMicrolocalization} の二重化と
 Ike \cite[(4.41)--(4.51)]{IkeClean} の清浄交叉の計算を使い、
 異なる二指標を選んで自己交叉の寄与を消す（補題\ref{lem:lens-sheaf}、定理\ref{th:quad-lens}）。
-一方、$B_p$ に対しては別稿 \cite{QuadricModifications} が
-円錐点を持つ完全 Lagrange 部分集合上の二つの直交対象の特殊化を使う。
+$B_p$ に対しては別稿 \cite[定理9.1]{QuadricModifications} が
+円錐点を持つ完全 Lagrange 部分集合上に直交する二対象を構成し、
+その近傍の余接束へのシンプレクティック埋め込みを排除する。本稿で使うのは双正則非同型の帰結である。
 これらの判別と独立に得られる行列成分の次数制約は別冊に譲る。
 
 

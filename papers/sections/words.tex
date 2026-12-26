@@ -1,6 +1,12 @@
 % !TeX root = ../sl2-logcy.tex
 \section{有限値での周期と Fricke 三次曲面の対合}\label{sec:words}
 
+まず任意の $D_r$ 型で、退化値が有限点に極を持ち得る場合を絞る。
+二重切断の二分岐値を $\pm2$ に移すと、退化値は
+$X_i/\sqrt c=\lambda_i/\sqrt c+\sqrt c/\lambda_i$ となる。
+これらが全て $s$ で有界であることは、全ての $\lambda_i/\sqrt c$ が単元であること、
+従って第\ref{sec:signed}節の周期の比と積の公式により $u_s=0$ であることと同値である。
+
 \begin{lemma}\label{lem:finite-periods}
 $D_r$ 型 ($r\ge4$) では有限非零値で $u_s=0$ である。
 さらに $u_0\ne0$ なら $r_\infty=1,\ r=5$ であり、
@@ -8,14 +14,12 @@ $D_r$ 型 ($r\ge4$) では有限非零値で $u_s=0$ である。
 全ての $X_i/\sqrt c=(\lambda_i+c/\lambda_i)/\sqrt c$ は無限遠で有界である。
 \end{lemma}
 \begin{proof}
-命題\ref{prop:etype-good}の $q_H=0$ と式\eqref{eq:charge-defects}より
-有限非零値で $\epsilon_s=0$、従って $u_s=0$ である。
-実際、式\eqref{eq:etype-period-integral}の積分は有限被覆上で一価なので、
-指数化した周期の巻き数は零である。
-$u_0\ne0$ とすると $\epsilon_0=1$ なので $r_\infty=1$、
-式\eqref{eq:etype-balance}より $D_0^{\mathrm{per}}+D_\infty^{\mathrm{per}}=r_0+1$ となる。
-$u_0\ne0$ なので注意\ref{rem:etype-elementary}冒頭の軌道の議論から
-$D_0^{\mathrm{per}}\ge r_0$ である。
+有限非零値での消滅は命題\ref{prop:etype-good}の証明で得た。
+$u_0\ne0$ とする。モノドロミーが有限位数なら式\eqref{eq:etype-period-integral}の積分が
+有限被覆上で一価となり、周期の巻き数は零になる。従って $\epsilon_0=1$ である。
+定理\ref{th:charge}より $r_\infty=1$ だから、式\eqref{eq:etype-balance}と
+注意\ref{rem:etype-elementary}より
+$D_\infty^{\mathrm{per}}=r_0+1-D_0^{\mathrm{per}}\le1$ となる。
 一方、無限遠の正の巡回は一つである。その長さを $n$ とし、
 その上で $-\ord_\infty\lambda_i=k/n\ge e/2$ となるように成分を選ぶ。
 負の巡回上では $-\ord_\infty\lambda_i=e/2$ だから、第\ref{sec:signed}節の周期公式より
@@ -31,6 +35,7 @@ $n=1$ なら $e$ は偶数で、負の巡回は高々二座標だから $r\le3$ 
 $k=ne/2$ だから全ての $\lambda_i/\sqrt c$ は単元である。
 \end{proof}
 
+特に $D_4$ 型では零でも全ての周期が単元である。
 以下 $D_4$ 型の厳密な開部分 $U$ を考え、$K=\C(t)$ とする。
 命題\ref{prop:twisted-fricke}で一般点上の曲面の表示を一つ取り、
 Vieta 対合が生成する群を
@@ -40,16 +45,17 @@ $\Gamma=\langle s_x,s_y,s_z\mid s_x^2=s_y^2=s_z^2=1\rangle$ とする。
 $s\in\C$ で $t=s+\pi^2$ として $R=\C[[\pi]],\ k=\C((\pi))$ に移る。
 この二次の底変換で $K$ の非零元の平方根を同時に取れる。
 実際、$t-s$ の整数冪を除いた単元には非零定数項の平方根を選んで二項展開を使えばよい。
-式\eqref{eq:twisted-fricke}で $x_i$ を $\rho_i x_i$ に取り替える。
-$\rho_i^2=p_i/(p_1p_2p_3)$、$\rho_1\rho_2\rho_3=1/(p_1p_2p_3)$ と選べば、
-新しい式は
+式\eqref{eq:twisted-fricke}の座標から $(x,y,z)=(\rho_1x_1,\rho_2x_2,\rho_3x_3)$ を作る。
+命題\ref{prop:twisted-fricke}に従い $\rho_i^2=p_i/(p_1p_2p_3)$、
+$\rho_1\rho_2\rho_3=1/(p_1p_2p_3)$ と選ぶと
 \begin{equation}\label{eq:words-fricke}
  F=xyz+x^2+y^2+z^2-\alpha x-\beta y-\gamma z-\delta=0,
  \qquad \alpha,\beta,\gamma,\delta\in k
 \end{equation}
-となる。三対合もこの式の三対合に移る。例えば $s_x(x)=\alpha-yz-x$ である。
+を得る。三対合もこの式の三対合に移る。例えば $s_x(x)=\alpha-yz-x$ である。
 
-系\ref{cor:fricke-extension}の証明により、$s=0$ も含めて $G_s$ は被約既約であり、
+$G_s=(f=s)\subset G$ は $s=0$ では素因子で、他でも系\ref{cor:fricke-extension}の
+証明により被約既約であり、
 その一般点で射は滑らかである。
 $R$ への底変換後も特殊ファイバーは同じであり、その一般点の離散付値を
 $v(\pi)=1$ と正規化して $v$ と書く。元の函数体上では $v$ は元の付値の二倍である。
@@ -160,7 +166,12 @@ $D_4$ 型の厳密な開部分 $U$ と $t=f$ に対して、$G$ 自身が $\A^1_
 \end{theorem}
 
 \begin{proof}
-$s$ を固定し、$u=t-s=\pi^2$ とする。まず正規化した式\eqref{eq:words-fricke}で
+$s\in\C$ を固定し、$u=t-s=\pi^2$ とする。
+まず周期から係数を抑え、次に Vieta 対合で付値を下げる。
+最後に $G$ の滑らかさを使って、極が一つも残らないことを示す。
+
+\smallskip\noindent\textbf{係数の正則性。}
+正規化した式\eqref{eq:words-fricke}で
 $\alpha,\beta,\gamma,\delta$ が全て $\pi=0$ で正則であることを示す。
 $y$ の鉛筆の判別式は定数倍を除いて
 \begin{equation}\label{eq:words-disc}
@@ -169,22 +180,22 @@ $y$ の鉛筆の判別式は定数倍を除いて
 この鉛筆は無限遠の三角形のうち固定辺を除いたもので、残る二辺の一方を収縮すると
 二成分の自己交叉数は $(0,0)$ になる。四根は退化値であり、
 二重切断の座標で $y_i=\lambda_i+1/\lambda_i$ と書ける。
-補題\ref{lem:finite-periods}より $u_s=0$ なので、
-第\ref{sec:signed}節の $\lambda_i/\lambda_j,\lambda_i\lambda_j$ は全て単元である。
-よって各 $\lambda_i$ も単元で、四根は有界となる。
-付値が零であることは $\pi$ や標識を加える有限被覆で変わらない。
+有限被覆での位数の零・非零は不変だから、
+補題\ref{lem:finite-periods}とその直前の観察より四根は全て有界である。
 三次と二次の係数から $\beta,\delta$ の正則性を得る。他の二つの鉛筆も同様である。
 
+\smallskip\noindent\textbf{付値の最小化。}
 三変数に同じ $\Gamma$ の元を作用させて $a+b+c$ を最小にし、$a\le b\le c$ と並べる。
 これは補題\ref{lem:words-weights}の非負性による。上の正則性と
 $z\,s_z(z)=x^2+y^2-\alpha x-\beta y-\delta$ から
 \begin{equation}\label{eq:words-move}
  -v(s_z(z))\le2b-c
 \end{equation}
-なので、最小性により $b=c$ である。
-$a>0$ なら補題\ref{lem:words-weights}の証明の $\bar P$ は $XYZ$ だけになり、
-次数二以上の既約因子を持たない。従って $a=0$ が必要である。
+を得る。最小性から左辺は $c$ 以上なので $b=c$ である。
+$a>0$ なら補題\ref{lem:words-weights}の証明の $\bar P$ は $XYZ$ となり、
+三変数の剰余が全て非零であることに反する。従って最小の三つ組は $(0,b,b)$ である。
 
+\smallskip\noindent\textbf{底変換前の模型。}
 $R_s=\C[t]_{(t-s)}$ と置く。各対合は $K$ 上で定義されるので、
 上で選んだ語で移した式\eqref{eq:twisted-fricke}の各変数に $u$ の適切な整数冪を
 掛けて、$G_s$ で位数零となる三変数 $X,Y,Z$ を取る。三次項の係数を一に戻すと
@@ -207,15 +218,18 @@ $G\times_{\A^1}\operatorname{Spec}R_s$ そのものを与える。
 両側の水平素因子の付値は一致し、唯一の垂直素因子の付値も剰余の関係から一致する。
 従って正規アフィン性から主張を得る。
 
+\smallskip\noindent\textbf{滑らかさによる排除。}
 $b>0$ を仮定する。$\pi^{2b}F(X,\pi^{-b}Y,\pi^{-b}Z)$ の係数を見れば、
 $p_x$ の $u$ 進位数は $b$、$q_x,d$ の位数は $b$ 以上である。
 一方 $u=Y=Z=0$ に沿って全空間が滑らかだから、
 $p'_x(s)X^2-q'_x(s)X-d'(s)$ は非零定数でなければならない。
 $b=1$ なら二次で、$b>1$ なら零なので、いずれも矛盾する。
 
+\smallskip\noindent\textbf{全有限値での同時規格化。}
 これで最小の三つ組は $(0,0,0)$ となる。
 式\eqref{eq:words-fricke}の三対合はいずれも正則係数の多項式で与えられるから、
-任意の語で移しても極は生じない。ゆえに元の三つ組も $(0,0,0)$ である。
+任意の語で移しても極は生じない。補題\ref{lem:words-weights}の非負性から、
+選んだ語を逆にたどっても三つ組は常に $(0,0,0)$ である。
 三変数を $K^*$ の元で倍して全ての有限値で位数零にできる。
 実際、それぞれの函数が零極を持つ垂直素因子は有限個しかない。
 こうして式\eqref{eq:local-fricke}は多項式係数となり、全ての有限値で既に示した同型を与える。

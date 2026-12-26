@@ -2,8 +2,8 @@
 \section{多項式グラフの列を持つ二列の場合}\label{sec:polyrow}
 第\ref{sec:bundle-rows}節の記号を使う。一方の列が多項式グラフなら、
 周囲と単元を平面曲線 $\Gamma$ と多項式 $\varphi$ から復元できる。
-$\Gamma$ が標準双曲線と同値な場合に正規形を決め、
-この仮定を導く範囲は定理\ref{th:polyrow-restricted}で扱う。
+この $\Gamma$ が標準双曲線と同値であることを示し、正規形を決める。
+一般の平面曲線に関する予想\ref{conj:hyperbola}は用いない。
 
 \subsection{両列がグラフの場合}
 $P=\alpha(u)t-\beta(u)$、$Q=\gamma(x)t-\delta(x)$ とし、$\alpha,\beta$ と $\gamma,\delta$ はそれぞれ互いに素とする。
@@ -72,28 +72,64 @@ $x\ne0$ 部分は $X=(t-\varphi(u))/x,\ W=x^kY+S$ により第二のチャート
 $u\ne0$ の部分は $\Gm\times\A^2$、残りは $\Gamma\times\A^1$ なので、
 Euler 数が零の滑らかな既約アフィン曲線 $\Gamma$ は $\Gm$ である。
 
-逆に第三項では $p,A$ はそれぞれ $AB=F(0,q)$、$\Gamma\times\A_B^1$ を零点とする素元で、
+第三項では $\Gamma\simeq\Gm$ より $p\nmid F$ である。$F$ の単項式の
+重みの最大値を $k$ とすれば、第一項の式で定めた $Q$ は $x$ で割れず、
+$x$ を逆にした環での座標変換から既約となる。この曲線から $t$ 直線への射は
+$pq|_\Gamma$ の非定数性により優勢である。
+従って $\deg_xQ>0$ で第二列が得られる。$p,A$ はそれぞれ $AB=F(0,q)$、$\Gamma\times\A_B^1$ を零点とする素元で、
 上の変換が二チャートを与える。各ファイバーは $pA\ne0$ でトーラス、
 その外では $\varphi$ と $pq|_\Gamma$ が非定数ゆえ有限本の直線だから、被約既約である。
 後者の非定数性は順方向では第二列が底を支配することから従う。
 逆向きでこれを落とすと $F=pq-1,\ \varphi(A)=A-1$ では $t=A(B+1)$ となる。
 \end{proof}
 
-\begin{corollary}\label{cor:polyrow-reduction}
-定理\ref{th:polyrow}で $k=0$ なら、第二列も多項式グラフとなり、
-$U$ のアフィン化は命題\ref{prop:ad-family}の $U_{D,B}$ である。
-$k>0$ でも、予想\ref{conj:hyperbola}のもとでは定理\ref{th:polyrow-standard}の正規形に帰着する。
-\end{corollary}
+\subsection{多項式グラフの列と双曲線の認識}
+\label{subsec:polyrow-restricted}
+定理\ref{th:polyrow}の表示を
+\[
+ G_F=\{AB=F(p,q)\}\simeq G,\qquad t=pq+\varphi(A),\qquad c=\varphi(0)
+\]
+と書く。$\Gamma=(F=0)\simeq\Gm$ の上で $y=pq+c$ と置く。
+これは第二列の根の被覆の底への函数であり、非定数である。
+$\Gamma$ の二つの無限遠点での制約を、一列の場合と比較する。
+
+\begin{theorem}\label{th:polyrow-restricted}
+$G$ の厳密な二列の開部分 $U$ が多項式グラフの列を持てば、
+その表示から得られる $\Gamma$ は平面自己同型で標準双曲線に移る。
+$U$ のアフィン性や除去直線の位置は仮定しない。
+さらに定理\ref{th:polyrow}で $k=0$ なら第二列も多項式グラフとなり、
+アフィン化は命題\ref{prop:ad-family}の $U_{D,B}$ である。
+\end{theorem}
 \begin{proof}
-$k=0$ なら $F(0,X)$ は非零定数で $\Gamma$ は $p=0$ と交わらない。
-定理\ref{th:full-monomial}から $\Gamma$ は標準双曲線 $PQ=1$ と同値である。
-この双曲線に交わらない直線は二本の座標軸だけだから、必要なら $P,Q$ を交換して
-$p$ は $P$ の定数倍、$q$ は $Q$ の定数倍と $P$ の多項式の和になる。
-従って $\Gamma$ 上で $t=pq+\varphi_0$ は $p$ の多項式である。
-後半は $G_F\simeq G$ に予想を適用すれば従う。
+$\Gamma$ が一方の軸を避ける場合は定理\ref{th:full-monomial}による。
+両軸と交わるとし、補題\ref{lem:plane-toric}の条件を確かめる。
+留数は命題\ref{prop:plane-period}により非零である。
+$y$ が極を持つ無限遠点では $\ord y=\ord p+\ord q$ だから、
+定理\ref{th:winding}より $(\ord p,\ord q)$ は原始的である。
+
+無限遠点で $y$ が有限値 $b_0$ を取るとする。そこでは一方の座標が極、
+他方が零点を持つ。$y$ は非定数なので、残る無限遠点は極である。
+第一列 $t=\varphi(u)$ の有限の端は $u=0$ だけで値は $c$ である。
+第二列 $C_u=\Gamma\setminus\{p=0\}$ では $x=p,\ t=y$ であり、
+$\Gamma$ 内の $p=0$ の点は全て値 $c$ の零端である。
+従って $k_x=k_u=1$ で、有限の端の値は $c,b_0$ に限る。
+定理\ref{th:punctures}より $b_0\ne c$ であり、
+$pq$ はこの無限遠点で単元、$\ord p=-\ord q$ である。
+
+$b_0=0$ なら $c\ne0$ で、定理\ref{th:winding}より
+$(\ord p,\ord y)$ は原始的である。
+$b_0\ne0$ ならその上の端は一つだから、補題\ref{lem:jump-torsion}により
+$|\ord p|=|\ord q|=1$ である。同補題は非アフィンの場合にも適用できる。
+これで補題\ref{lem:plane-toric}の全ての条件が揃い、第一の主張を得た。
+
+$k=0$ なら $F(0,q)$ は非零定数で、$\Gamma$ は $p=0$ と交わらない。
+$\Gamma$ を $PQ=1$ に移すと、直線 $p=0$ の像では $PQ-1$ は直線上の単元だから定数である。
+$PQ$ が非零定数なら $P,Q$ ともに定数となるので、この像は座標軸の一方である。
+従って交換後 $p$ は $P$ の定数倍、$q$ は $Q$ の定数倍と $P$ の多項式の和となる。
+$\Gamma$ 上の $t=pq+c$ は $p$ の非定数多項式だから、命題\ref{prop:ad-family}を適用できる。
 \end{proof}
 
-\subsection{厳密性の十分条件}
+\subsection{厳密性と端の条件}
 第\ref{sec:reducible}節の条件 (i)、(ii) は $y=pq+c$ の $\Gamma$ の端についての条件である。$c=0$ のときは、
 $pq=0$ となる $\Gamma$ の点も $\Gamma^\circ=\Gamma\cap(y\ne0)$ の端として同じ条件を課す。
 
@@ -118,14 +154,16 @@ $\Gamma^\circ$ の閉包は滑らかで他の境界と横断する（定理\ref{
 この閉包を吹き、例外を境界から外せば $B=F(p,q)/A$ のチャートを得る。
 これで対数標準束と SNC 性を保って $U_{F,\varphi}$ を構成した。
 
-必要性は定理\ref{th:polyrow}第三項の両列に定理\ref{th:winding}を使えばよい。
+必要性。定理\ref{th:polyrow}第三項により、$U_{F,\varphi}$ の $pA\ne0$ の部分は
+座標 $p,A,t$ のトーラスで、補集合の素因子は $p,A$ の主因子である。
+従って Picard 群は零であり、定理\ref{th:winding}の証明直後の議論を適用できる。
 $t=0,\infty$ 上で両列のベクトルは原始的で、有限非零の根の値では分岐しない。
 \end{proof}
 
-\subsection{\texorpdfstring{$\Gamma$}{Gamma} が標準の場合の分類}
+\subsection{標準双曲線上の正規形}
 $G_0=\{AB=PQ-1\}$、$\Gamma_0=\{PQ=1\}$ とし、第\ref{sec:standard}節と同じく $\Gamma_0$ を $\tau=P$ で $\Gm$ と同一視する。
 \begin{theorem}\label{th:polyrow-standard}
-定理\ref{th:polyrow}で $\Gamma$ が標準双曲線と同値とする。このとき $U$ のアフィン化は $G_0\setminus\{pq+\varphi(A)=0\}$ と同型で、
+定理\ref{th:polyrow-restricted}の $U$ のアフィン化は $G_0\setminus\{pq+\varphi(A)=0\}$ と同型で、
 $(p,q)$ は次のいずれかに取れる。必要なら $p,q$ を交換するので、最初に指定した列の座標が $q$ となることもある。
 \begin{description}
 \item[(I)] $p=P+\gamma$、$q=Q+H(P)$。ただし $(\gamma,H)\ne(0,0)$。
@@ -145,13 +183,15 @@ $\Gamma_0$ 上の $pq=0$ の各点で $\gcd(\ord p,\ord q)=1$ となることが
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-$F\circ\sigma\in\C^*(PQ-1)$ となる平面自己同型で $(p,q)=\sigma(P,Q)$ とする。
+定理\ref{th:polyrow-restricted}により $F\circ\sigma\in\C^*(PQ-1)$ となる平面自己同型を選び、 $(p,q)=\sigma(P,Q)$ とする。
 補題\ref{lem:jung-ends}の第二の場合は $t|_\Gamma$ の極で
 $(\ord p,\ord t)$ が原始的でなく、定理\ref{th:winding}に反する。
 従って定理\ref{th:standard}と同じ規格化を使い、$p=P+Q+\gamma,\ q=P+h(p)$ で
 $\deg h\ge2$ となる場合を (III) として残せばよい。この場合の排除は定理\ref{th:no-III}に譲る。
 
-(I)、(II) では定理\ref{th:polyrow-strict}を適用する。
+(I)、(II) の十分性には定理\ref{th:polyrow-strict}を使う。
+必要性で使う定理\ref{th:winding}は、$U$ とそのアフィン化の差が有限個の
+単元値の上にしかないので、どちらの一般ファイバーで計算しても同じ条件を与える。
 $\varphi_0\ne0$ のときは定理\ref{th:standard}の証明で (i)、(ii) が
 $Y_{\mathrm I},Y_{\mathrm{II}}$ の非零根の単純性と同値であることを見た。重根は原始性に反する。
 $\varphi_0=0$ でも無限遠二点の計算は同じで、$\Gamma_0$ 内の $pq$ の零点では

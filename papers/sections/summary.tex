@@ -1,6 +1,13 @@
 % !TeX root = ../sl2-logcy.tex
 \subsection{六項の網羅性と同型判定}
-\begin{proof}[定理\ref{th:complete}の証明]
+\begin{corollary}\label{cor:complete-link}
+定理\ref{th:complete}の一覧の網羅性、(P)、\eqref{eq:unmarked-test} は同値である。
+\end{corollary}
+\begin{proof}
+(P) と \eqref{eq:unmarked-test} の同値は系\ref{cor:single-test}で示した。
+ここでは定理\ref{prop:link-test}を使わずに、(P) と一覧の網羅性を比較する。
+
+\smallskip\noindent\textbf{第一項から第五項まで。}
 単元階数は同型で保たれる。定理\ref{th:holes}、\ref{th:conic}で第一項を得る。
 以下 $\ell=1$ とする。単元の定数倍と反転は一般ファイバーの交叉形式を変えない。
 定理\ref{th:structure}の二分で楕円型なら定理\ref{th:ell-main}により第二項である。
@@ -12,13 +19,19 @@ $D_4$ 型に限る。定理\ref{th:positive}より $U=X$ で、
 残る $A$ 型は一般点上の単元階数が順に $2,1,0$ の三つの場合に分かれる。
 階数二は定理\ref{th:reducible}の第一項、階数一は系\ref{cor:one-final}により
 定理\ref{th:standard}の二つの正規形と直線除去に尽きる。
-これで第四、第五項と、大項目相互の分離が従う。
+これで第四、第五項と、六項相互の分離が従う。一列の同型判定には
+定理\ref{th:one-row-iso}と命題\ref{prop:standard-iso}を使う。
 
+\smallskip\noindent\textbf{第六項。}
 二列で $U\ne X$ なら定理\ref{th:removal-presentation}、\ref{th:removal-ends}と
 系\ref{cor:two-final}により (a) の $X^\circ$ で $c\ne0$ の場合に限る。
-以下 $U=X$ とする。系\ref{cor:single-test}と定理\ref{prop:link-test}から (P) を得る。
-(P) の表示で多項式グラフの列があれば、系\ref{cor:polyrow-restricted-recognition}により
-定理\ref{th:polyrow-standard}の正規形を持つ。定理\ref{th:no-III}で (III) が除かれ、
+ここまでに (P) は必要ない。
+
+以下 $U=X$ とし、(P) を仮定する。
+多項式グラフの列があれば、定理\ref{th:polyrow-restricted}により
+判別曲線は標準双曲線と同値である。定理\ref{th:polyrow-standard}の三つの表示のうち
+(III) は定理\ref{th:no-III}で除かれ、(II) は (c) である。
+
 (I) の $\gamma=0$ は $U_{D,B}$、$\gamma\ne0$ は式\eqref{eq:family}の族となる。
 $\min(\deg D,\deg B)=1$ の $U_{D,B}$ は命題\ref{prop:ad-family}第三項により
 式\eqref{eq:family}に含まれ、それ以外は含まれない。
@@ -26,17 +39,20 @@ $\min(\deg D,\deg B)=1$ の $U_{D,B}$ は命題\ref{prop:ad-family}第三項に�
 残りは同式の族と $U_{D,B}$ の双方から分離される（命題\ref{prop:line-row-types}第三・四項）。
 (II) と他の三族の分離は定理\ref{th:polyrow-standard}第三項による。
 各族の実現は掲げた厳密性判定の十分性から従う。
-一列の同型には定理\ref{th:one-row-iso}と命題\ref{prop:standard-iso}、
-二列には図の各判定を使う。一般の二列表示からの有限判定は系\ref{cor:two-row-finite}による。
+各族内の同型は分類図に掲げた条件で判定できる。任意の二列表示から
+アフィン化の同型を判定する有限手順は系\ref{cor:two-row-finite}にある。
+
+逆に一覧が網羅的なら、アフィンな第六項は (a) の $X$ と (b)--(d) のいずれかである。
+(a) では式\eqref{eq:family}の $s=-B(x)$ が、(b) では両列が、
+(c) では $t=\varphi(A)$ が多項式グラフであり、(d) は一次の直線型である。
+従って (P) が成り立つ。
 \end{proof}
 
-\begin{corollary}\label{cor:complete-link}
-定理\ref{th:complete}の一覧の網羅性、(P)、\eqref{eq:unmarked-test} は同値である。
-\end{corollary}
-\begin{proof}
-一覧のアフィン二列は全て (P) の表示を持ち、他の項からは上の不変量で区別される。
-逆に上の証明で定理\ref{prop:link-test}を用いた箇所は (P) の導出だけである。
-最後の二条件の同値は系\ref{cor:single-test}による。
-ここで (P) は周囲の取り替えを許す。固定した埋め込みでの表示の判定は
-命題\ref{prop:finite-p}で行う。
+\begin{proof}[定理\ref{th:complete}の証明]
+定理\ref{prop:link-test}が排除する双正則同型には代数的同型も含まれる。
+従って \eqref{eq:unmarked-test} が成り立ち、系\ref{cor:complete-link}とその証明から
+網羅性、各族の実現および同型判定が従う。
 \end{proof}
+
+(P) で許した埋め込みの取り替えは、与えられた $G,t$ に関して列を交換する操作とは
+区別される。後者だけで表示が得られるかどうかは命題\ref{prop:finite-p}で判定できる。

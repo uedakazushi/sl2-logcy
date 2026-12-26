@@ -1,75 +1,38 @@
 % !TeX root = ../sl2-logcy.tex
-\subsection{多項式グラフの列と双曲線の認識の範囲}
-\label{subsec:polyrow-restricted}
-定理\ref{th:polyrow}により周囲を
-\[
- G_F=\{AB=F(p,q)\}\simeq G,\qquad t=pq+\varphi(A),\qquad c=\varphi(0)
-\]
-と書く。$\Gamma=(F=0)\simeq\Gm$ の上で $y=pq+c$ と置く。
-これは第二列の根の被覆の底への函数であり、非定数である。
-$\Gamma$ の二つの無限遠点での制約を、一列の場合と比較する。
+\subsection{周囲を指定しない場合の指数と二列の実現}
+定理\ref{th:polyrow-restricted}の証明では、判別曲線が一方の座標軸を避ける場合に
+$G_F\simeq G$ を用いた。ここでは周囲を固定せず、同じ無限遠点の制約を課す。
 
-\begin{theorem}\label{th:polyrow-restricted}
-$U$ は多項式グラフの列を持つ厳密な二列の開部分とする。
-$U$ はアフィンであるか、または今の表示で
-$X\setminus U=E(x,u)$ かつ両列が条件 (E) を満たすと仮定する。
-ここで $X=G_F\setminus\{t=0\}$ である。
-\begin{enumerate}
-\item $\Gamma$ が両座標軸と交わるなら、標準双曲線と同値である。
-\item 一方の座標が $\Gamma$ 上で単元となり、その写像度が一なら、
-周囲は命題\ref{prop:graph-type}のグラフ型である。
-\item 一方の座標が $\Gamma$ 上で単元となり、その写像度が二以上なら、
-$c\ne0$ かつ $y|_\Gamma$ は単元である。
-従って交換と定数倍の後で $c=-1$,
-$\Gamma=\Gamma_{j,s}$, $|j|\ge2$ となる
+\begin{proposition}\label{prop:polyrow-monomial}
+$\Gamma\simeq\Gm$ を平面の閉曲線とし、$y=pq+c$ は $\Gamma$ 上で非定数とする。
+各無限遠点で補題\ref{lem:plane-toric}の三つの位数条件を課し、
+$y$ が有限ならその値は $c$ と異なるとする。
+一方の座標が単元で写像度が二以上なら、交換と定数倍を除いて
+$c=-1$、$\Gamma=\Gamma_{j,s}$、$|j|\ge2$ となる
 （定理\ref{th:monomial-ambient-test}の記号）。
-\end{enumerate}
-\end{theorem}
+\end{proposition}
 \begin{proof}
-\smallskip\noindent\textbf{有限の値を取る無限遠点。}
-最初の列は $t=\varphi(u)$, $u\in\Gm$ であり、$k_x=1$、
-有限の端は $u=0$ の一つだけで値は $c$ である。
-もう一方は $C_u=\Gamma\setminus\{p=0\}$, $x=p$, $t=y$ である。
-$\Gamma$ 内の $p=0$ の点は全て値 $c$ の零端になる。
-$\Gamma$ の無限遠点で $y$ が有限なら、一方の座標は極、他方は零点を持つ。
-そのような点は高々一つであり、あれば $k_u=1$ である。
-この点での値を $b_0$ とすると
-\[
- b_0\ne c .
-\]
-実際、定理\ref{th:punctures}から有限の端に二つの異なる値が必要である。
-よって $pq$ はそこで単元であり、$p,q$ の位数は互いに反対である。
-$b_0\ne0$ ならば、$b_0$ の上の端は一つだから、アフィンの場合は
-補題\ref{lem:jump-at-c}、もう一方では (E) により、両位数の絶対値は一である。
-$b_0=0$ なら $c\ne0$ で、定理\ref{th:winding}より
-$(\ord p,\ord y)$ は原始的である。$y$ の極でも同じ原始性が成り立つ。
-以上と命題\ref{prop:plane-period}より補題\ref{lem:plane-toric}を適用でき、第一項が従う。
-
-\smallskip\noindent\textbf{一方の軸を避ける場合。}
-第二項は命題\ref{prop:graph-type}そのものである。
-第三項では、必要なら $p,q$ を交換して $\Gamma$ のパラメータ $\tau$ に対し
-$p=\tau^j$, $|j|\ge2$ と書く。
-上で得た $y$ の零点または極となる無限遠点での原始性は、
-この交換で変化しない。$y$ の極では $\ord y=\ord p+\ord q$ だからである。
+必要なら $p,q$ を交換して $p=\tau^j$、$|j|\ge2$ と書く。
+極での原始性と、有限値 $b_0\ne c$ での二条件はこの交換で変わらない。
 一の原始 $|j|$ 乗根 $\zeta$ に対し
 \[
  y(\tau)-y(\zeta\tau)=p(\tau)\big(q(\tau)-q(\zeta\tau)\big)
 \]
 は埋め込みの単射性から $\Gm$ 上に零点を持たず、単項式である。
-両方の無限遠点で $y$ が極ならば、原始性より最高次と最低次の指数は
-ともに $j$ と互いに素である。従って差に異なる二項が残り、矛盾する。
-有限の値を取る無限遠点では $|j|\ge2$ から $b_0=0$ であり、$c\ne0$ となる。
-その点を $\tau=0$ と取ると $y$ は定数項が零の多項式で、最低次と最高次の
-指数はやはり $j$ と互いに素である。従って二指数は一致し、$y$ は単項式である。
-定数倍による規格化で結論を得る。
+両無限遠点で $y$ が極なら、原始性から最高次と最低次の指数は
+ともに $j$ と互いに素なので差に二項が残り、矛盾する。
+一方の無限遠点で $y$ は有限であり、$|j|\ge2$ からその値は零となる。
+よって $c\ne0$ である。その点を $\tau=0$ に取ると $y$ は定数項が零の多項式で、
+最低次と最高次の指数はやはり $j$ と互いに素だから両者は一致する。
+定数倍で $c=-1,\ y=\tau^s$ とすれば $\Gamma=\Gamma_{j,s}$ となる。
 \end{proof}
 
 \begin{proposition}\label{prop:polyrow-index-shift}
 $\varphi(0)=-1,\ M=\deg\varphi\ge1$ とし、
-$G_{j,s}$ の中で $t=pq+\varphi(A)$ を逆にした開部分を考える。
+$G_{j,s}$ の開部分 $\{t=pq+\varphi(A)\ne0\}$ を考える。
 $\varphi,s$ を固定して $j'\equiv\pm j\pmod s$ ならば、
 $j$ と $j'$ に対するこれらの開部分は $t$ を保って同型である。
-ただし両方の指数とも非零とし、周囲の認識は仮定しない。
+ただし $j,j'$ はともに非零で $s$ と互いに素とする。周囲の認識は仮定しない。
 \end{proposition}
 \begin{proof}
 $R=\C[t,t^{-1}]$ 上で
@@ -101,9 +64,9 @@ $(P,Q)\mapsto(P^*,Q)\mapsto(P^*,Q^*)\mapsto(P,Q^*)$ とできる。
 定理\ref{th:polyrow-standard}の (I), (II) とその許される直線除去で尽くされる。
 \end{corollary}
 \begin{proof}
-同定理の第一項、および一軸を避けるときの定理\ref{th:full-monomial}から
-もとの表示で $\Gamma$ が標準双曲線と同値である。
-あとは定理\ref{th:polyrow-standard}と定理\ref{th:no-III}による。
+アフィン化の表示は定理\ref{th:polyrow-restricted}、\ref{th:polyrow-standard}と
+定理\ref{th:no-III}による。非アフィンの場合の除去は
+定理\ref{th:nonaffine-two}と系\ref{cor:nonaffine-realization}で判定する。
 命題\ref{prop:polyrow-index-shift}で得た開部分の同型は
 周囲の同型を意味しない。
 \end{proof}
@@ -124,6 +87,7 @@ $X_*$ は定理\ref{th:torsor-recognition}、$V_1$ は系\ref{cor:line-bv}によ
 $G$ と同型でない。定理\ref{th:nonaffine-two}と系\ref{cor:nonaffine-realization}から第一項を得る。
 第二項で、型 $(2,2,0)$ は命題\ref{prop:two-pole-coordinate}と命題\ref{prop:bundle-rows}により
 束の長さが $e+f\ge2$ だから定理\ref{th:torsor-recognition}に反する。
-型 $(3,1,0)$ は定理\ref{th:three-poles}と系\ref{cor:line-bv}による。
+型 $(3,1,0)$ は命題\ref{prop:line-row}により直線型なので、
+定理\ref{th:line-bv}から直ちに一次となる。
 第三項は定理\ref{th:single-jump-recognition}と命題\ref{prop:binomial-candidates}を使う。
 \end{proof}

@@ -8,39 +8,23 @@
 十分性は第\ref{sec:binomial}節末尾の構成と定理\ref{th:binomial}による。
 $j\not\equiv\pm1\pmod b$ とし、命題\ref{prop:binomial-candidates}の
 (I), (II) の周囲が $G$ に同型となる可能性を調べる。
-このとき $n\equiv\pm j\pmod b$ であり、$\gcd(n,b)=1$ である。
+二つの場合は $P(t,0)$ が原点で単元か単純零点かで分かれる。
+\[
+ P(t,u)=A(t)u-B(t)t^k,\qquad Q(t,x)=C(t)x^b-D(t)t^n
+\]
+と書く。四係数はいずれも原点で単元であり、$n\ge2$ である。
 
-(I) では $x\ne0$ のチャートで
-\[
- x=\epsilon^n v,\quad t=\epsilon^b z,\quad
- u=\epsilon L,\quad W=\epsilon^{bn-1}R
-\]
-とし、$v=w^n,\ z=w^b y,\ L=a,\ R=w^{bn}b'$ と置く。
-この巡回被覆では
-\begin{equation}\label{eq:jump-bv-patch}
- ab'=C(t)-D(t)y^n\longrightarrow 1-y^n,\qquad t=\epsilon^b w^b y .
-\end{equation}
-被覆変換は $w,y$ にそれぞれ $\zeta,\zeta^{-b}$（$\zeta^n=1$）を掛ける。
-$v,L,R$ と $-\epsilon^n X=(B(t)-A(t)\epsilon L)/v$ は $G$ 全体で正則で、
-その絶対値の二乗和はコンパクト範囲で滑らかに
-\[
- |w|^{2n}+|w|^{-2n}+|a|^2+|w|^{2bn}|b'|^2
-\]
-に収束する。$n\ge2$ ゆえ補題\ref{lem:bv-patch}に反する。
+(I) では $k=0$ なので $P(0,0)\ne0$ である。
+定理\ref{th:line-bv}の局所的な議論を二列を入れ替えて使う
+（命題\ref{prop:single-bv}）。実際、$Q$ は既約で $t$ に依存するため
+$\C(x)$ 上分離的である。従って $Q(t,0)$ の原点での位数は一でなければならず、
+$\ord_0 Q(t,0)=n$ に反する。
 
-(II) では $ABCD\ne0$ に制限し、$X,W$ を $B,C$ で割り
-$p=A/B,\ q=D/C$ とする。$t=pu-xX$ より
+(II) では $k=1,\ 2n\le b$ であり、$Q$ の各根の位数は $n/b$ である。
+$X$ を $-B(t)$ で割って式\eqref{eq:jump-transform}を $t=0$ で使うと、
+$S=n$ で狭義変換は
 \[
- x^b-qt^n=x^n(x^{b-n}-q(-X)^n)+uS
+ F(x,X)=C(xX)x^{b-n}-D(xX)X^n=0
 \]
-と書ける（$S\in\C[t,(ABCD)^{-1}][x,X,u]$）。従って
-$Y=(W-S)/x^n=(x^{b-n}-q(-X)^n)/u$ によって二チャートの和は完全交叉
-\[
- t=pu-xX,\qquad uY=x^{b-n}-q(-X)^n
-\]
-の $x=u=0$ を除いた部分と同型である。逆は $W=x^nY+S$ で与えられる。
-除いた部分は $t=x=u=X=0$ の直線で、$b-n,n\ge2$ よりそこでの特異点は
-$Y=0$ の一点だけである。従って完全交叉は正規である。
-$G$ 側も除いた集合は余次元二以上なので、正則函数環を取れば
-この同型は両正規アフィン多様体の同型に延び、$G$ の滑らかさに反する。
+となる。$b-n,n\ge2$ より原点で特異となり、同式で示した滑らかさに反する。
 \end{proof}

@@ -1,9 +1,14 @@
 % !TeX root = ../sl2-logcy.tex
 \section{例外型と \texorpdfstring{$D$}{D} 型の周期}\label{sec:etype}
-$E_l$ と $D_r$ ($r\ge4$) を扱う。
-両端での対数変形と有限非零値の同時解消により、根の周期の零極と一への接触を比較する。
-特に、両型で水平境界の分裂を同じ次数公式から排除する。
-例外型で残る良い還元の場合は、被覆上の特殊面と $G$ の零ファイバーの付値を比べる。
+$D_r$ ($r\ge4$) と $E_l$ ($l=6,7,8$) に共通する制約は、根の周期の積
+$\mathcal P_S(1)=\prod_{\alpha\in\Phi}(1-\varphi(\alpha))$
+の主因子から得られる。両端では対数変形で周期の一への接触を排除し
+（定理\ref{th:etype-no-end-contact}）、有限非零値では射影ファイバーの正規性を示し、
+同時解消で接触次数を計算する（定理\ref{th:etype-normal}、\ref{th:etype-local-contact}）。
+こうして得る次数公式\eqref{eq:etype-balance}により、両型で水平境界の分裂を排除する。
+$E_l$ 型ではさらに零での良い還元を導き、被覆上の特殊面と $G$ の零ファイバーの付値を
+比較して矛盾を得る（定理\ref{th:etype-none}）。最初に、この最後の議論に必要な
+例外型のモノドロミーを調べる。
 \subsection{例外型での放物部分群}
 \begin{corollary}\label{cor:parabolic-coxeter}
 $L=E_l$ ($l=6,7,8$) とし、$s=0,\infty$ で $T=T_s$、$r_s=\dim(L\otimes\Q)^T$ とする。
