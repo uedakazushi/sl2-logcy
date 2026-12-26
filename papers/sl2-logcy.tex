@@ -28,7 +28,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月26日\quad v0.142（研究草稿）}
+\date{2026年12月26日\quad v0.143（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -99,6 +99,7 @@ $D_{2,q}$ は滑らかで、$D_{q,2}$ は一本の直線に沿って特異であ
 一般点上の二列の根の積から底の写像を決め、各列を定める有理函数の零点と極から
 交換が全体の同型になる条件を求める（定理\ref{th:class}）。
 両因子が特異な場合にも、特異スキームの冪零指数が二つの順序を区別する。
+平面の既約曲線の厳密な補空間は、対照的に、曲線の埋め込みまで決める（系\ref{cor:strict-plane}）。
 
 \subsection{証明の構成}
 開部分の同型はアフィン化 $X$ に一意に延びる。そこで $X$ を決めた上で、
@@ -145,8 +146,9 @@ $D,E$ 型に共通するのは、根 $\alpha$ の周期 $\varphi(\alpha)$ から
 \eqref{eq:etype-balance}である。有限非零値では水平境界が分かれるときも
 射影ファイバーの正規性を示し、内部の有理二重点での寄与を数える。
 両端では対数変形により、付値零の根の周期が一に特殊化することを排除する
-（定理\ref{th:etype-no-end-contact}）。例えば Fricke 三次曲面の零ファイバーに
-特異点があれば、消滅球面の周期が一に近づくので、この制約に反する。
+（定理\ref{th:etype-no-end-contact}）。例えば Fricke 三次曲面では、この積は円錐曲線束の
+四次式の判別式である。零ファイバーに特異点があれば二つの退化値が合流し、
+ある根の周期が一に特殊化して矛盾する。
 境界面の巡回被覆上の管から作る根は動く部分を整数格子として生成する
 （定理\ref{th:trace}、\ref{th:primitive-moving}）。
 これを次数公式と合わせて、例外型を除き、$D$ 型の円錐曲線束の分岐値を調べる。
@@ -203,8 +205,92 @@ $Q=x-1,\ \deg_t P=1$ の表示を持つ。
 最後に別稿 \cite[定理9.1]{QuadricModifications} の双正則非同型から結論を得る。
 
 \subsection{先行研究との関係}
-\paragraph{曲面の周期と退化}
-根の周期は境界への制限 \cite[Definition 1.5]{GHK} で定義する。
+\paragraph{同じ三次元多様体の開部分}
+先行する研究稿 \cite[§§11--13]{AK} は $A_1,A_2$ 型 Milnor ファイバーから
+SNC 因子を除く問題を扱う。$A_1$ 型のファイバーは $G$ であり、二成分以上のとき、
+定理\ref{th:conic}の多角形のリストと係数の条件は既に同稿にある。
+本稿では補集合に純余次元性も正規交叉も仮定しない。
+第\ref{sec:open}節でアフィン化との差を調べ、二成分以上では同じリストで尽きることを示す。
+一成分では同稿に楕円型の対角二次式と、第二列の長さが二の曲面族がある。
+定理\ref{th:ell-main}は一次項を含む標準形の必要性と同型条件を与える。
+二列では両方の長さを動かし、補空間の抽象同型と除去できる曲線を調べる。
+命題\ref{prop:wedge}は同稿第13節の法円の付着を直線の除去と特異因子に適用する。
+本稿の分類は wrapped 圏の同定には依存しない。
+
+\paragraph{単元と準 Albanese 写像}
+$Y$ は有理的なので、単元の写像が準 Albanese 写像である。
+対数小平次元零に関する川又の定理
+\cite[Theorem 28, Corollary 29]{Kawamata81}（証明は \cite[Theorem 10.1]{Fujino}）
+から $\ell\le3$ と一般ファイバーの既約性を得る。
+また $B=\sum_{i=1}^s B_i$ を素因子分解とすると、因子の完全列より
+$\operatorname{rank}\langle[B_i]\rangle=s-\ell$ である。
+従ってこの分解の複雑度は $3+\operatorname{rank}\langle[B_i]\rangle-s=3-\ell$ となる
+（\cite[Definition 1.1]{BMSZ}、\cite[Lemma 1.5]{ZhuQuasi}）。
+特に $\ell=3$ の結論は複雑度零のトーリック性
+\cite[Theorem 1.2]{BMSZ} からも従う（\cite[Corollary 1.2]{ZhuQuasiII} も参照）。
+
+Zhu \cite[Theorems 1.3, 1.4]{ZhuQuasi} は射影 log canonical Calabi--Yau 対の
+klt 軌跡上で準 Albanese 写像の平坦性とファイバーの半対数標準性を示し、
+クレパントな dlt 模型上で局所安定な族を構成した。
+本稿で階数一のときに必要なのは、境界層を吹き上げて写像を解消した模型で、
+有限非零値の上に垂直境界がないことである。これは Fujino--Gongyo
+\cite[Theorem 3.6]{FG} のモジュライ部分の半正値性から直接従う。
+楕円型では階乗性からアフィン性を導き、相対消滅定理
+\cite[Theorem 3.2.9]{FujinoKV} で両端を含めて切断を持ち上げる。
+$G$ の Hodge--Deligne 多項式と Euler 数が順に係数の次数を制約する。
+$\A^3$ を完備化する del Pezzo ファイブレーションの閉ファイバーとして
+多くの del Pezzo 曲面を実現した Dubouloz--Kishimoto--Nagaoka
+\cite[Theorem A]{DKN} と比べると、ここでは周囲 $G$ と一つのファイバーの補空間の厳密性が指定されている。
+
+\paragraph{補空間が因子を決めるか}
+Blanc--Furter--Hemmig \cite[Theorems 1, 3]{BFH} によれば、平面の既約曲線の
+補空間の同型が平面に延びないとき、両曲線は $\A^1$ から同数の点を除いた曲線に同型である。
+対数小平次元が零なら補空間の Euler 数は一なので
+\cite[Proposition 5.2]{KojimaPlane}、除く点は一点である。
+しかし $\Gm$ の埋め込みはなお一意でない。
+系\ref{cor:strict-plane}では厳密性の下で、同型が延びるかどうかにかかわらず
+曲線が $xy=1$ と同値になることを示す。証明は $G$ の二成分の場合と共通である。
+
+Poloni \cite[Lemma 3.1, Proposition 3.4]{Poloni} は $\A^3$ 内で
+\[
+ x^2y+z^2+xz^2=0,\qquad x^2y+z^2+x=0
+\]
+の補空間の同型を構成した。前者は直線 $x=z=0$ に沿って特異で、後者は滑らかである。
+各左辺を $t$ と書くと、補空間の $x\ne0$ は座標 $(x,t,z)$ の $\Gm^2\times\A^1$ である。
+零点のない最高次形式は直線の無限遠で二位の極を持つので、厳密な log CY にはならない。
+この同型は $t$ を保つ。定理\ref{th:counter}では厳密性の下でも因子の滑らかさが変わり、
+二列の交換は $t$ を $\kappa/t$ に移す。
+
+\paragraph{分裂トーラスと二列の交換}
+複素数体上の Looijenga 対は境界の節点を吹き上げればトーリック模型を持つ
+\cite[Proposition 1.3]{GHKmirror}。そのトーラスが $K=\C(t)$ 上で分裂するかどうかは別問題である。
+Keel--Yu \cite[Theorem 1.2]{KeelYu} の Frobenius 代数の構成では
+滑らかなアフィン log CY に開分裂トーラスの存在を仮定する。
+Harpaz \cite[Theorem 1.3]{Harpaz} は幾何的 Picard 群が零の ample log K3 曲面を
+五角形への Galois 作用で分類した。第\ref{sec:recognition}節で消滅を仮定するのは
+$K$ 上の Picard 群であり、幾何的 Picard 群の階数は正でもよい。
+
+二列の交換は階数二の一般化クラスター変異に現れる \cite[§2]{ChekhovShapiro}。
+$P=1+u^m,\ Q=1+x^n$ の場合、Blanc--Dolgachev
+\cite[Theorem 1, Proposition 7.1]{BlancDolgachev} は同型類と全自己同型群を決定した。
+また $K$ 上で $P(0)=Q(0)=1$ に規格化すると二列の曲面は $xuz=Q(x)+P(u)-1$ と書ける
+（\cite[Lemma 2.12]{deSaintGermainZhang}、第\ref{sec:period}節）。
+Kollár--Villalobos-Paz \cite[Paragraph 26, Theorem 28]{KollarVillalobosPaz} は
+この形の交換を記述し、始域と終域の次数対がともに $(3,3)$ なら既約性の仮定なしで
+全ての同型が交換と線形同型から得られることを示した。
+本稿では各列の $K$ 上の既約性を用い、一方の次数が一の場合も含めて
+軸上の次数を下げて同型を分解する。一般点での規格化は有限値で極を生じ得る。
+全体への延長条件を使うと調べるべき交換列が有限個に絞られる（系\ref{cor:two-row-finite}）。
+
+\paragraph{周期と退化}
+Gross--Hacking--Keel の Torelli 定理 \cite[Theorem 1.8]{GHK} は標識と錐の情報を使う。
+トーリック模型での周期と余次元二を除く同型については
+\cite[Theorems 3.9, 5.5]{Cluster} も参照されたい。本稿では開曲面のコンパクトな
+二サイクルを使い、射影対への同型の延長を仮定しない。
+定理\ref{th:base}では周期の非定数性と根格子上の Galois 作用の分岐から、単元の取り替えを制限する。
+
+本稿で根と呼ぶのは境界の直交補に属する自乗 $-2$ の類である。
+その周期は境界への制限 \cite[Definition 1.5]{GHK} で定義する。
 滑らかな有理曲面と反標準の輪の対では Friedman
 \cite[Proposition 3.12, Theorems 3.14, 3.16]{FriedmanPairs} が積分表示と微分を与えた。
 Engel--Friedman \cite[§2, Corollary 7.9, Proposition 8.7]{EngelFriedman} は
@@ -217,20 +303,30 @@ Hirzebruch--Inoue 曲面を含む III 型の反標準対で周期の微分と平
 有限非零値では Brieskorn \cite{Brieskorn68} の同時解消とモノドロミーを用い、
 内部と境界の接触を区別して次数公式\eqref{eq:etype-balance}を得る。
 
-\paragraph{補空間の同型とアフィン修正}
-Blanc--Furter--Hemmig \cite[定理1]{BFH} によれば、平面上の幾何的既約閉曲線の
-補空間の同型が平面に延びない場合、両曲線はアフィン直線の開部分に同型である。
-$\A^n$ ($n\ge3$) では Poloni \cite[Theorem 1.1(2), §3]{Poloni} が
-滑らかな超曲面と特異な超曲面の補空間が同型になる例を与えた。
-その例では積の変数を可逆化し、超曲面の方程式の値を座標にして一次の変数を消去すると、
-補空間の稠密開集合がアフィン直線を因子に持つ。零点のない最高次形式が直線の無限遠で
-二位の極を持つため、厳密な log CY にはならない。
-定理\ref{th:counter}では $G$ 内の厳密な log CY で補集合の滑らかさが変わる。
-この族の同型判定には二組の点配置と単元の値を使う（定理\ref{th:class}）。
+良い還元を持ち組合せ型が変わらない場合には Karwa--Lai
+\cite[Theorem 6.14]{KarwaLai} が非アルキメデス的な骨格から得られる周期と代数的周期を比較している。
+本稿では垂直境界の各面にトーリック模型を取り、法方向の巡回被覆で中心の逆像を結ぶ管を作る。
+そのモノドロミー和が一般ファイバーの交叉形式の根基の原始元になることと、
+近接サイクルの交代トレースから、二列での非零点における衝突を排除する。
 
-Blanc--van Santen \cite[§§4--5]{BVS} は $\mathrm{SL}_2$ のアフィン修正による表示を使い、
-アフィン平面の埋め込みと周囲の自己同型を調べた。
-とくに同論文の補題2.2は、滑らかなアフィン二次曲面上の直線 $\nu_p$ の同値条件を
+\paragraph{Fricke 三次曲面}
+複素数体上での四点付き球面の相対指標多様体としての記述は
+Goldman--Toledo \cite[Theorems 1, 2]{GoldmanToledo} に、
+係数と特異点の $D_4$ 型の根による記述は
+\cite[Lemma 3.2, Corollary 3.4]{OblomkovCubic}、\cite[§3, 式(16), Theorem 3.5]{IwasakiUehara} にある。
+三つの Vieta 対合と座標の対称性による自己同型群の記述は Èl'-Huti に遡る
+（\cite[Theorem 3.1 とその証明]{CantatLoray}、\cite[Proposition 6.7, Theorem 6.12]{Triangles}）。
+Chunaev--Perepechko--Shunin の三角形完備化の木からは、代数閉体上の異なる二曲面間の同型の分解も従う。
+ここでは函数体上で係数の平方類を追い、単元の取り替えが五つのパラメータに及ぼす作用を決める。
+逆に一般点上の型と周期の極から
+全空間 $G$ 上の式\eqref{eq:fricke}を復元する。
+
+\paragraph{アフィン修正と周囲の同型}
+Blanc--van Santen \cite[Proposition 4.5, Theorem 3(3)]{BVS} は
+$\mathrm{SL}_2=\{xy-tu=1\}$ を $\A^3_{t,x,y}$ のアフィン修正と見て、
+$t$ を保つ自己同型を修正前の自己同型で記述し、さらに周囲の自己同型で移り合わない
+アフィン平面を無限個構成した。
+同論文の補題2.2は、滑らかなアフィン二次曲面上の直線 $\nu_p$ の同値条件を
 $\deg p\ge3$ で決定する。修正 $B_\varphi$ の中心はこの直線である。
 本稿では、例外面を保つ同型が修正前の三次元空間の同型に降りることを示し、
 この補題を使って例外面付きの同型を判定する（定理\ref{th:relative-quadric}）。
@@ -242,59 +338,13 @@ $\deg p\ge3$ で決定する。修正 $B_\varphi$ の中心はこの直線であ
 \paragraph{加法群束と完全 Lagrange 球面}
 Dubouloz--Finston \cite{DF} は穴あき平面上の $\mathbb G_a$ 束の全空間を調べ、
 零点のない三形式の類による判定法と、$\mathrm{SL}_2$ と微分同相で同型でない例を与えた。
-本稿では留数の値によらず、束の類の Laurent 展開から明示的な一変数変形を作る。
+本稿では可約値がある場合に、平面曲線に沿う留数から体積形式の周期を計算する。
+また留数の値によらず、束の類の Laurent 展開から明示的な一変数変形を作る。
 変形後の零化イデアルが滑らかな曲線の方程式を含むように選び、
-Casals--Murphy \cite{CasalsMurphy} の柔軟性から閉完全球面の非存在を移す。
+Casals--Murphy \cite[Theorem 1.1(a), Corollary 4.4]{CasalsMurphy} の柔軟性から閉完全球面の非存在を移す。
 また Seidel--Solomon \cite[Example 6.4]{SeidelSolomon} の dilation による障害を
 有限被覆上の局所模型に適用する。特に $S^2$ での標数二の例外
-\cite{MenichiSpheres}が、被覆変換で不変でない部分多様体も使える理由となる。
-
-\paragraph{開曲面と点配置}
-Gross--Hacking--Keel の Looijenga 対の Torelli 定理 \cite[Theorem 1.8]{GHK}
-は標識と錐の情報を使う。トーリック模型での周期と余次元二を除く同型については
-\cite[Theorems 3.9, 5.5]{Cluster} も参照されたい。本稿では開曲面のコンパクトな
-二サイクルを使うので、射影対への同型の延長は仮定しない。単元の値を動かすと
-係数を復元でき、定理\ref{th:base}でも Galois 作用を保った周期の非定数性で足りる。
-
-先行する研究稿 \cite[§§11--13]{AK} には $A_1,A_2$ 型 Milnor ファイバーの
-SNC 因子補空間で二成分以上の場合の分類、および一成分で二列の点を持つ曲面族の構成がある。
-本稿の第\ref{sec:conic}節ではその $A_1$ の論証を、補集合への仮定を除くために記し直した。
-一成分ではそこでの $A_1$ の第二列は二点であり、ここでは列の長さを独立に動かし、
-補空間の抽象同型と余次元二の曲線を調べる。命題\ref{prop:wedge}は同稿第13節で
-用いた法円の付着を、直線を除いた開部分と特異因子の補空間に適用する。以下の証明は wrapped 圏の同定に依存しない。
-
-Harpaz \cite[Theorem 1.3]{Harpaz} は幾何的 Picard 群が零の ample log K3 曲面を
-五角形への Galois 作用で分類した。第\ref{sec:recognition}節で仮定するのは
-基礎体上の Picard 群の消滅であり、幾何的 Picard 群の階数は正でもよい。
-また Dubouloz--Kishimoto--Nagaoka \cite[Theorem A]{DKN} は
-$\A^3$ の del Pezzo ファイブレーションへの完備化を構成し、閉ファイバーとして
-多くの del Pezzo 曲面が実現することを示した。本稿で固定するアフィン三次元多様体は
-$G$ であり、さらに一つのファイバーを除いて厳密な対を持つことが次数の制約を生む。
-
-\paragraph{射影対と大域的な復元}
-単元の写像は準 Albanese 写像である。対数小平次元零の場合の川又の定理
-\cite[Theorem 10.1]{Fujino} から単元階数の上界と一般ファイバーの既約性を得る。
-階数一では Fujino--Gongyo \cite[Theorem 3.6]{FG} によるモジュライ部分の数値的半正値性が
-有限非零値の上の垂直境界を排除する。楕円型ではさらに階乗性からアフィン性を導き、
-相対消滅定理 \cite[Theorem 3.2.9]{FujinoKV} で両端を含めて切断を持ち上げる。
-$G$ の Hodge--Deligne 多項式と Euler 数を順に使うことで、
-係数の次数を仮定せずに定理\ref{th:ell-main}の表示が得られる。
-
-Cantat--Loray \cite[Theorem 3.1]{CantatLoray} は個々の Fricke 三次曲面で三対合が
-生成する群と自己同型群の関係を調べた。本稿では異なる曲面の間の写像を一般点上で比較し、
-底への作用から五つの係数を復元する。さらに第\ref{sec:quartic}節では、一般点上の型から
-全空間 $G$ 上の函数を決定する。可約値がある場合には Dubouloz--Finston
-\cite[Theorem 2.5]{DF} の判別と関連して、平面曲線に沿う留数から体積形式の周期を計算する。
-$X\setminus U$ の滑らかさには、対数標準中心なら Fujino
-\cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、それ以外では特殊ファイバーの
-二つの曲面模型の間で極を追う。
-
-単根条件の必要性には、Gross--Hacking--Keel のトーリック模型の存在定理
-\cite[Proposition 1.3]{GHKmirror}を、三次元のコンパクト化の各垂直境界面に適用する。
-法方向の巡回被覆で中心の逆像を結ぶ管を作ると、そのモノドロミー和が
-一般ファイバーの交叉形式の根基の原始元になる。
-近接サイクルの交代トレースでこの構成が全ての非自明な巡回を捉えることを示す。
-二列の具体族では非零点での衝突はこの原始性と両立しない。
+\cite[Theorem 24]{MenichiSpheres}が、被覆変換で不変でない部分多様体も使える理由となる。
 
 \paragraph{レンズ空間とアフィン修正}
 二列の二次式を二つの対合で貼り合わせた周囲 $Z_k$ では、
@@ -431,5 +481,9 @@ $B_p$ に対しては別稿 \cite[定理9.1]{QuadricModifications} が
 \input{sections/unmarked-model}
 \input{sections/summary}
 \bibliographystyle{alpha}
+\begingroup
+\small
+\pdfbookmark[0]{参考文献}{bibliography}
 \bibliography{references}
+\endgroup
 \end{document}

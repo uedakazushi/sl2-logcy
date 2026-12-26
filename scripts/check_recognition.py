@@ -46,6 +46,7 @@
 40. Successive plane relations, a polynomial arc and orders at the origin.
 41. The adjacent exponents, conjugate graphs, exceptional pole and integrality.
 42. The D4 plane cover, pure powers, exchanges and denominator bounds.
+43. Section 18: conic determinant and four root factors per pair.
 Requires SymPy (checked with 1.14.0).
 """
 from fractions import Fraction
@@ -3002,7 +3003,19 @@ def check_first_power():
     print("D4 cover, pure power graphs, exchanges and denominators: OK")
 
 
+def check_fricke_discriminant():
+    a, b, c, h, m, t, z = symbols("a b c h m t z")
+    d = z**2 - (c+t)*z - h + m*t
+    twice = Matrix([[2, z, -a], [z, 2, -b], [-a, -b, 2*d]])
+    quartic = (z**2-4)*d + a**2 + b**2 - a*b*z
+    assert expand(-twice.det()/2 - quartic) == 0
+    u, v = symbols("u v")
+    factors = (1-u/v)*(1-v/u)*(1-u*v)*(1-1/(u*v))
+    assert cancel(factors - (u+1/u-v-1/v)**2) == 0
+
+
 if __name__ == "__main__":
+    check_fricke_discriminant()
     check_first_power()
     check_adjacent_tower()
     check_next_tower()

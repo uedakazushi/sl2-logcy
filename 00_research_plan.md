@@ -1,12 +1,14 @@
 # SL₂ の厳密 log CY 開部分の分類
 
-2026-12-26 / v0.142
+2026-12-26 / v0.143
 
 ## 研究固有の目標と現状
 
 [分類稿](papers/sl2-logcy.tex)で $G=\mathrm{SL}_2(\mathbb C)$ 内の厳密 log CY 開部分の実現と抽象同型を決定する。埋め込みの軌道や任意の充填の一意性は別問題である。[作業指示](AGENTS.md)・[研究ノート](01_research_notes.md)・[再現手順](README.md)を併用する。
 
 [定理1.1](papers/sl2-logcy.tex)に六項の分類を掲げ、[第46節](papers/sections/summary.tex)で証明を完結する。単元階数二以上、楕円型、$D_4$ 型、一般点上トーラスの $A$ 型、一列、二列である。[分岐図](papers/sections/classification-tree.tex)を入口に、実現・必要性・同型判定・重複の除去を別々に点検する。独立査読、形式検証、先取性の確定は未了である。
+
+公表用の推敲では、[序論第1.3節](papers/sl2-logcy.tex)と[文献の比較](01_research_notes.md#先行研究と本稿の境界)を併用する。SNC 補集合に対する既知の分類、二列の一般点上の交換、三角形完備化の同型分解は、仮定の違いと重なる範囲を明示する。特に既約性と全空間への延長は別の条件である。平面の厳密な補空間の分類（[系3.3](papers/sections/conic.tex)）は定理1.2との比較であり、三次元の分類の入力にはしない。
 
 分類の論理は次の三つに分かれる。
 
@@ -16,9 +18,9 @@
 
 分類稿は六項を得るための証明と補空間問題を軸にする。$D,E$ 型では[有限非零値の正規性](papers/sections/exceptional-normal.tex)と[根の周期の次数公式](papers/sections/exceptional-exclusion.tex)を共有する。有限値での周期の制約から $D_4$ の係数次数を定め、階数五以上は[一定の分岐値](papers/sections/constant.tex)と[衝突](papers/sections/collision.tex)に分けて排除する。独立に使える次数制約、内在的認識との比較、非厳密な局所模型、零での別証、例外面や加法群作用は[補論集](papers/complements.tex)に置く。分類稿から補論集の結果に依存しない。組版順は分類稿、補論集、次数評価で、独立稿は単独で組める。
 
-[定理26.6](papers/sections/exceptional-deformation.tex)は輪型に共通である。半安定模型から二変数変形を代数化し、留数で規格化した周期の対数微分と特殊化を比べる。[定理18.1](papers/sections/fricke.tex)では消滅球面の周期に適用し、特異な零ファイバーを排除する。この適用には第18節に依存しない周期の積分表示 (25.1) が必要である。$A$ 型では例外曲線の差の周期を使うと、[定理39.1](papers/sections/criterion.tex)の必要性が零と無限遠で分離まで含む。型 (III) と三極の衝突はここで除かれる。有限非零値にはこの結論を使わない。
+[定理26.6](papers/sections/exceptional-deformation.tex)は輪型に共通である。半安定模型から二変数変形を代数化し、留数で規格化した周期の対数微分と特殊化を比べる。[定理18.1](papers/sections/fricke.tex)では四根の各対に属する四つの因子の積が退化値の差の平方となる。第20・25節の境界への制限だけを使って周期の積を四次式の判別式に同定し、特異な零ファイバーを排除する。[補題27.2](papers/sections/words.tex)では周期から先に係数を整にし、Vieta 対合で極を減らし、随伴の逆で垂直付値を決める。$A$ 型では例外曲線の差の周期を使うと、[定理39.1](papers/sections/criterion.tex)の必要性が零と無限遠で分離まで含む。型 (III) と三極の衝突はここで除かれる。有限非零値にはこの結論を使わない。
 
-[補題45.1](papers/sections/lens-sheaf.tex)の二重化は、有限射影への摂動可能性を五点の横断性で示し、尖点上の超局所 Hom で二端の指標を比べる。平行移動に関する左右の連続性は佐藤の三角と Verdier 双対から確認した。ここまでと定理26.6は引用箇所と証明を独立に点検した。両者は独立稿の結果を使わない。
+[補題45.1](papers/sections/lens-sheaf.tex)の二重化は、有限射影への摂動可能性を五点の横断性で示し、尖点上の超局所 Hom で二端の指標を比べる。平行移動に関する左右の連続性は佐藤の三角と Verdier 双対から確認した。[命題45.2・定理45.3](papers/sections/lens-sheaf.tex)の円束の二枝、原始函数の差、相対境界での Moser の流れも点検した。周囲の非同型に必要なパラメータ条件は $c\ne d$ だけである。ここまでと定理26.6は引用箇所と証明を独立に点検した。両者は独立稿の結果を使わない。
 
 [定理37.2](papers/sections/polyrow.tex)第三項で二列を構成するには $pq|_\Gamma$ が非定数であることを課す。第二列が底を支配するため順方向では自動的である。反例は[研究ノート](01_research_notes.md)に記す。[定理37.3](papers/sections/polyrow.tex)は多項式グラフの列を持つ厳密な二列の判別曲線を、アフィン性と除去直線の位置によらず標準双曲線に移す。有限非零値の単独の端で[補題33.2](papers/sections/binomial.tex)を適用し、一般の予想35.2には依存しない。
 
@@ -36,7 +38,7 @@
 
 | 優先 | 点検する論証 | 具体的な確認箇所 |
 | --- | --- | --- |
-| 1 | 独立稿を使う直前の分類 | [系46.3](papers/sections/unmarked-model.tex)の表から、[非零二値の延長](papers/sections/two-value-extension.tex)、[直線型の BV 作用素](papers/sections/line-bv.tex)、[零上の分岐](papers/sections/zero-separation.tex)へ仮定をさかのぼる。特に [命題45.2・定理45.3](papers/sections/lens-sheaf.tex)の円束の二枝、原始函数の差、相対境界での Moser の流れが、補題45.1に必要な解析性と完全性を保つことを独立に検証する。 |
+| 1 | 独立稿を使う直前の分類 | [系46.3](papers/sections/unmarked-model.tex)の表から、[非零二値の延長](papers/sections/two-value-extension.tex)、[直線型の BV 作用素](papers/sections/line-bv.tex)、[零上の分岐](papers/sections/zero-separation.tex)へ仮定をさかのぼる。[定理45.3](papers/sections/lens-sheaf.tex)の周囲の平行移動が除去ファイバーを変えることに注意し、系45.4では元の仮定で延長を使う。 |
 | 1 | 両端と有限非零値 | [第11節](papers/sections/elliptic.tex)の隣接項の行列式から第13節の相対消滅までを照合する。輪型は定理26.6の特殊化と有限非零値の議論を分け、[定理26.9](papers/sections/exceptional-normal.tex)の導手と鉛筆、同時解消の被覆変換を確認する。第31節は五つの退化値が有界な場合に式 (31.4) の各付値の取り方を点検する。 |
 | 2 | 二列を定める曲線と付値 | 補題36.1の垂直付値、定理37.3の有限端、定理39.1の必要条件の範囲と系39.12の倍率を照合する。[補題44.1](papers/sections/zero-gram.tex)では核の飽和性と二横断面の積の有限平坦性を、合同式の検算から独立に確認する。命題34.5の半整数の重みと定理42.3の単元係数も確認する。 |
 

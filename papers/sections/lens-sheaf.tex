@@ -327,14 +327,16 @@ $\rho+\delta(b g-b')$ を $b>0,b'$ の選択で作り、正則化最大値で貼
 浸入像の近傍から $T^*S^3$ への滑らかな完全埋め込み $j$ があると仮定する。
 近傍を縮めれば $\lambda_\Phi$ は実解析的である。標準形式を $\lambda$ として
 $j^*\lambda-\lambda_\Phi=dH_0$ と書く。
-浸入像のコンパクト近傍上で $j,H_0$ を実解析的な $j',H_0'$ で
+浸入像のコンパクト近傍 $K_0\subset\operatorname{int} K_1$ を二つ取り、
+$K_1$ 上で $j,H_0$ を実解析的な $j',H_0'$ で
 $C^2$ 近似する。実際、アフィン埋め込みの周囲の実 Euclid 空間へ滑らかに延長し、
 コンパクト台に切り、Gauss 核で畳み込めばよい。値域は
 $T^*S^3\subset\mathbb R^4\times\mathbb R^4$ への実解析的管状射影で戻せる。
 十分良い近似では $j'$ は埋め込みで、
 $\beta=(j')^*\lambda-\lambda_\Phi-dH_0'$ は実解析的かつ $C^1$ で小さい。
 $\lambda_\Phi+s\beta$ に対して Moser の方程式 $\iota_{V_s}d(\lambda_\Phi+s\beta)=-\beta$ を解くと、
-近傍を少し縮めて時刻一まで実解析的な流れ $\varphi_s$ が存在する。
+二形式の逆は一様に有界で、$V_s$ の大きさは $K_0$ から $\partial K_1$ までの距離より小さくできる。
+従って $K_0$ の近傍から時刻一まで実解析的な流れ $\varphi_s$ が存在する。
 Cartan の公式より $\partial_s\big(\varphi_s^*(\lambda_\Phi+s\beta)\big)$ は完全形式である。
 従って $j'\circ\varphi_1$ は実解析的完全埋め込みである。
 原始函数に加わる項は浸入像の近傍の一価な函数の引き戻しなので、
@@ -345,12 +347,18 @@ Cartan の公式より $\partial_s\big(\varphi_s^*(\lambda_\Phi+s\beta)\big)$ �
 \end{proof}
 
 \begin{theorem}\label{th:quad-lens}
-定理\ref{th:gap-quadratic}の仮定のもとで $Z_k(c,d;p,q)$ が $G$ に
-双正則同型であるための必要十分条件は $k=0$ である。
+$c,d,p,q\in\C$、$c\ne d$、$k\ge0$ とする。
+小節\ref{subsec:gap-quadratic}の貼り合わせで得る $Z_k(c,d;p,q)$ が
+$G$ に双正則同型であるための必要十分条件は $k=0$ である。
 \end{theorem}
 \begin{proof}
 $k=0$ では $t$ を消去すると
 $x(X+x+q)-u(W+u+p)=d-c\ne0$ であり、代数的に $G$ と同型である。以下 $k\ge1$ とする。
+周囲だけを考えるので、$t,c,d$ に同じ定数を足してよい。
+$C=t-c,\ D=t-d$ が変わらず、二つのチャートと貼り合わせも変わらないからである。
+有限個の値を避ければ $c,d\ne0$ と式\eqref{eq:quad-distinct}を仮定できる。
+この平行移動は $U_k$ を定める除去ファイバーを変えることに注意する。
+
 $c,d$ を固定し、式\eqref{eq:quad-distinct}を満たす $(p,q)$ の開集合を $P$ と置く。
 これはそれぞれ二点を除いたアフィン直線二本の積なので、連結で原点を含む。
 原点で得た埋め込みの障害をこの族に沿って移すには、
@@ -395,6 +403,8 @@ $\rho_u\le R$ の族を取り、始点の内部にこの像のコンパクト部
 終点が $G$ に双正則同型なら、移したコンパクト集合に
 再び補題\ref{lem:psh-quadric}を使って
 $T^*S^3$ へ完全に埋め込めるので、命題\ref{prop:lens-geometry}に反する。
+ここで移送は滑らかであればよい。実解析的な補正は全ての写像を合成した後、
+始点の浸入像の近傍で一度だけ行う。
 \end{proof}
 
 \begin{corollary}\label{cor:nonzero-again}
