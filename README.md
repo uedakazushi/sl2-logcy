@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-26 / v0.144（分類稿・独立稿・補論集・次数評価）
+2026-12-26 / v0.145（分類稿・補論集・次数評価）／独立稿 v0.144
 
 [研究方針](00_research_plan.md) · [作業指示](AGENTS.md) · [研究ノート](01_research_notes.md)
 
@@ -44,7 +44,7 @@ latexmk -norc -r .latexmkrc papers/degree-estimates.tex
 
 ## 検算
 
-Python 3 と SymPy 1.14.0 で確認した。次のループは[Fricke 型の行列式と各根対の恒等式](scripts/check_recognition.py)、[分裂時の重みの相殺と無限遠の巡回](scripts/check_cycle.py)、[交換同型と特異スキーム](scripts/check_swap.py)、[楕円型の鎖の交点公式と三重根を持つ鉛筆](scripts/check_elliptic.py)、[二列の交換の周期と打ち切り](scripts/check_exchange.py)、[二チャートと円錐](scripts/check_unmarked.py)、[二列と端](scripts/check_affine_ends.py)、[第44節の二次形式・合同式と補論C8の別証](scripts/check_node.py)、次数評価の計算を含む20本を実行する。三次模型の二つの掲載コードは [check_cubic_pell.py](scripts/check_cubic_pell.py) が読み込む。
+Python 3 と SymPy 1.14.0 で確認した。次のループは[Fricke 型の行列式と各根対の恒等式](scripts/check_recognition.py)、[分裂時の重みの相殺と無限遠の巡回](scripts/check_cycle.py)、[交換同型と特異スキーム](scripts/check_swap.py)、[楕円型の鎖の交点公式と三重根を持つ鉛筆](scripts/check_elliptic.py)、[二列の交換の周期・打ち切りと第40節の四回目の交換](scripts/check_exchange.py)、[二チャートと円錐](scripts/check_unmarked.py)、[二列と端](scripts/check_affine_ends.py)、[零上の方向・根の重複度と三候補](scripts/check_zero_candidates.py)、[第44節の二次形式・合同式と補論C8の別証](scripts/check_node.py)、次数評価の計算を含む21本を実行する。三次模型の二つの掲載コードは [check_cubic_pell.py](scripts/check_cubic_pell.py) が読み込む。
 
 ~~~sh
 for f in scripts/check_*.py; do python3 -I -B "$f" || exit 1; done

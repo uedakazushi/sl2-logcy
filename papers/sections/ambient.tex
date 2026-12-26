@@ -60,7 +60,7 @@ $q|_\Gamma$ が同型 $\Gamma\simeq\Gm$ を与えるとする。
 \item 座標を選び直すと $L=(q=0)$、$F=q^mp-h(q)$、$m\ge1$、
 $h(0)\ne0$、$\deg h<m$ と書ける。
 \item $G_F\to\A^2_*$、$(A,B,p,q)\mapsto(q,A)$ は主 $\mathbb G_a$ 束で、類は
-$h(q)/(q^mA)$、長さは $m$、留数は $h_{m-1}$ である。後者は命題\ref{prop:plane-period}の留数の符号違いである。
+$h(q)/(q^mA)$、長さは $m$、留数は $h_{m-1}$ である。$t=q$ と取れば命題\ref{prop:plane-period}の留数に一致する。
 \item $m=1$ なら $\Gamma$ は標準双曲線で $G_F\simeq G$ である。$h_{m-1}=0$ なら $G_F\not\simeq G$ である。
 $m=2$、$h_1\ne0$ なら $G_F\simeq X_*$ である。$m\ge2$ なら $\Gamma$ は標準双曲線と
 $\A^2$ の自己同型で同値でない。
@@ -74,7 +74,9 @@ $s\in\mathbb G_a$ を $(A,B,p,q)\mapsto(A,B+sq^m,p+sA,q)$ と作用させる。
 $h(0)\ne0$ より $q=A=0$ は起こらず、$q\ne0$ と $A\ne0$ 上の束座標は
 $B/q^m$ と $p/A$ である。差は $p/A-B/q^m=h(q)/(q^mA)$ で、
 $h_0\ne0$ より $\operatorname{Ann}\xi=(A,q^m)$ を得る。
-留数 $h_{m-1}$ の符号は命題\ref{prop:plane-period}で $p,q$ を入れ替えたことによる。
+実際、$p=h(q)/q^m$ より $\operatorname{Res}_{q=0}p\,dq=h_{m-1}$ である。
+命題\ref{prop:plane-period}直後の例と符号が逆なのは、
+座標の交換で $p\,dq$ が $d(pq)-p\,dq$ に替わるためである。
 
 $m=1$ なら $qp=h_0$ が標準双曲線である。全空間の主張は補題\ref{lem:bundle-length}による。
 最後に、$\Gamma$ と交わらない任意の閉直線上で $F$ は単元なので定数である。

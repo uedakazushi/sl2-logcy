@@ -1,4 +1,4 @@
-"""Coordinate identities and finite tests of the valuation arguments in §39."""
+"""Coordinate identities and finite tests of the valuation arguments in §§39–40."""
 from itertools import product
 
 from sympy import cancel, symbols
@@ -43,6 +43,26 @@ def check_two_values():
     print(f"Two marked fibers: {steps} simultaneous states checked")
 
 
+def check_right_end():
+    """Section 40. At the right end the first exchange replaces z_(g-1)."""
+    # A horizontal valuation sees the degree term at a pole and the
+    # constant term at a nonnegative order, independently of the base.
+    for n in (2, 4):
+        m = 4 // n
+        for p in range(m, 30):
+            for g in range(2, 20, 2):
+                x, u = (g, -p), (g-1, 1-n*p)
+                for step in range(1, 5):
+                    if step % 2:
+                        u = (g+step, n*min(x[1], 0) - u[1])
+                    else:
+                        x = (g+step, m*min(u[1], 0) - x[1])
+                    if step == 3:
+                        assert (x, u) == ((g+2, p-m), (g+3, 1))
+                assert (x, u) == ((g+4, m-p), (g+3, 1))
+    print("Right end for mn=4: fourth axis and horizontal orders checked")
+
+
 def check_cutoff():
     """Check both orders for mn >= 4, m+n <= 6, entries in [-2, 2]."""
     cases = periodic = 0
@@ -73,4 +93,5 @@ if __name__ == "__main__":
     for degree, count in [(1, 5), (2, 6), (3, 4)]:
         check(degree, count)
     check_two_values()
+    check_right_end()
     check_cutoff()

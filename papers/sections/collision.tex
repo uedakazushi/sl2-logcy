@@ -48,30 +48,31 @@ $\left(\begin{smallmatrix}2&X\\X&2c\end{smallmatrix}\right)$ の余核を
 $\iota(\lambda)=c/\lambda$ に対し $z\iota(z)=F$ であり、
 $F$ は $X_i$ を単根とする次数 $r$ の多項式である。
 
-補題\ref{lem:conic-gauss}より、$G_s$ の付値の二つの延長は
-$(\pi,\lambda,z)$ の単項式付値である。
-$\lambda$ の位数が零である方の延長で、$z$ の位数を $b_+$ と置く。
-$F(t,\pi^{e/2}\xi)$ を $\xi$ の多項式とみて、係数の最小位数を $2\beta$ とする。
+\smallskip\noindent\textbf{両端に共通の規格化。}
+ここから式\eqref{eq:collision-bound}までは、$\pi$ は底の任意の点での一様化元とし、
+$\ell=\ord_\pi c$ と置く。有限の衝突点では $\ell=e$ だが、無限遠では負の値も用いる。
+$q=\#\{i:\ord_\pi X_i\ge\ell/2\}$ とする。
+$F(t,\pi^{\ell/2}\xi)$ を $\xi$ の多項式とみて、係数の最小位数を $2\beta$ とする。
 $\beta\in\frac14\Z$ である。重みを
 \begin{equation}\label{eq:collision-weight}
- v_*(\pi)=1,\qquad v_*(\lambda)=e/2,\qquad v_*(z)=\beta
+ v_*(\pi)=1,\qquad v_*(\lambda)=\ell/2,\qquad v_*(z)=\beta
 \end{equation}
 とする単項式付値を考える。値群は $\frac14\Z$ に含まれる。
 
 $\pi^{1/4}$ を加え、$\lambda,z,X,Y,Z$ をそれぞれ
 \[
- \pi^{e/2},\qquad\pi^\beta,\qquad\pi^{e/2},
- \qquad\pi^{\beta-e/2},\qquad\pi^{\beta-e}
+ \pi^{\ell/2},\qquad\pi^\beta,\qquad\pi^{\ell/2},
+ \qquad\pi^{\beta-\ell/2},\qquad\pi^{\beta-\ell}
 \]
 で割った変数を取る。これらの剰余を $\Lambda,\zeta,\xi,y_0,z_0$ とし、
-$c_0$ を $c/\pi^e$ の剰余とする。
+$c_0$ を $c/\pi^\ell$ の剰余とする。
 実際に全て位数が非負であることを確かめる。
-$F(t,\pi^{e/2}\xi)/\pi^{2\beta}$ は整係数で、剰余 $F_0(\xi)$ は次数 $q$ である。
-実際、根による積表示の各因子をその最小位数で割ると、$\ord_s X_i\ge e/2$ のとき
+$F(t,\pi^{\ell/2}\xi)/\pi^{2\beta}$ は整係数で、剰余 $F_0(\xi)$ は次数 $q$ である。
+実際、根による積表示の各因子をその最小位数で割ると、$\ord_\pi X_i\ge \ell/2$ のとき
 だけ一次式が残る。
 $X=\pm2\sqrt c$ での $F$ の値は $(d\mp\sqrt c\, b)^2$ なので、
-$d/\pi^\beta,b/\pi^{\beta-e/2}$ は整である。
-従って $P(t,\pi^{e/2}\xi)/\pi^{2\beta-e}$ もモニック除法により整となる。
+$d/\pi^\beta,b/\pi^{\beta-\ell/2}$ は整である。
+従って $P(t,\pi^{\ell/2}\xi)/\pi^{2\beta-\ell}$ もモニック除法により整となる。
 $Y,Z$ の主張は $z,\iota(z)=F/z$ からの逆変換
 \[
  Z=\frac{z+\iota(z)-2d+Xb}{\theta^2},\qquad
@@ -83,9 +84,9 @@ $\Lambda,\zeta$ は代数独立である。剰余の式は $\C(\xi)$ 上で
 非退化な円錐曲線を与えるので整である。
 
 \subsection{最高係数による下界}
-$0\ne g\in\C[G]$ に対し $m=v_*(g)$ とする。
+一般点上の開曲面の零でない正則函数 $g$ に対し $m=v_*(g)$ とする。
 $\pi^{-m}g$ の剰余 $g_0$ は上の剰余のアフィン円錐曲線束の正則函数である。
-実際、$g$ は一般点上で $X,Y,Z$ の多項式であり、規格化した $Y$ に関して
+実際、$g$ は $K$ 上 $X,Y,Z$ の多項式であり、規格化した $Y$ に関して
 モニックな二次関係を使い次数を一以下とする。
 剰余でもこの関係はモニックかつ既約なので、残った単項式は一次独立である。
 従って $m$ は規格化後の係数の最小位数であり、主張を得る。
@@ -106,27 +107,18 @@ $\Lambda\notin\C(\xi)$ より相殺はなく $D=N$ である。
 同じ議論から $N=0$ なら $g_0\in\C[\xi]$ となる。
 
 \smallskip\noindent\textbf{二つの付値の間の比較。}
-$G_s$ の付値での正則性を $v_*$ での初項の制約に変える。
-無限遠にも適用できるよう、$\lambda$ の重みを下げる幅を $d_*>0$ として
+$(\pi,\lambda,z)$ の重みが $(1,\ell/2-d_*,\beta-\sigma d_*)$ である
+単項式付値 $v$ を取る。$d_*>0,\ v(g)\ge0$ とする。
+$\Lambda,\zeta$ に重み $1,\sigma$ を与え、分子と分母の最高次数の差を
+$\deg_\sigma$ と書けば
 \[
- v_u(\pi)=1,\qquad v_u(\lambda)=e/2-u,\qquad
- v_u(z)=\beta-\sigma u\qquad (0\le u\le d_*)
+ 0\le v(g)\le m-d_*\deg_\sigma g_0 .
 \]
-で単項式付値を定め、$v_{d_*}(g)\ge0$ と仮定する。
-今は $d_*=e/2,\ \sigma=2(\beta-b_+)/e$ とすれば
-$v_0=v_*$、$v_{d_*}$ は $b_+$ に対応する $G_s$ の付値の延長となる。
-以下の比較では $e=\ord c$ の符号は問わない。
-
-$u\mapsto v_u(g)$ は凹である。実際、逆変換により分母は
-$\theta$ の冪と $\pi$ の有理函数の積で足り、
-$v_u(\theta)=e/2-u$ は一次函数だからである。
-$g_0$ において $\Lambda,\zeta$ に重み $1,\sigma$ を付けた重み付き次数を
-$\deg_\sigma g_0$ とする。有理函数の次数は分子と分母の最高次数の差である。
-$u=0$ での右微分は $-\deg_\sigma g_0$ に等しい。実際、共通分母を払うと、
-初項に寄与する各単項式の位数の右微分のうち最小のものを取ればよい。従って
-\[
- 0\le v_{d_*}(g)\le m-d_*\deg_\sigma g_0 .
-\]
+実際、\pageref{par:initial-comparison}頁の比較で $\nu=v_*$ とする。
+逆変換により、$K[\lambda^{\pm1},z^{\pm1}]$ での分母は $\theta$ の冪で足り、
+$\theta$ の両項が $v_*$ で最低位だから分母の条件を満たす。
+$\lambda^i z^j$ の重みが $d_*(i+\sigma j)$ だけ下がるので
+$v(\operatorname{in}_{v_*}g)=m-d_*\deg_\sigma g_0$ である。
 
 $N>0$ なら $\Phi$ の最大と最小の指数を $h,k$ と書く。
 $\zeta^{N},\zeta^{-N}$ の二項の重み付き次数は、$\deg F_0=q$ と対合の式から
@@ -144,8 +136,13 @@ $\sigma$ が消え、$N=0$ の場合と合わせて
 \end{equation}
 を得る。
 
+特に $q\ge5$ なら $m\ge0$ であり、$m=0$ のとき $g_0$ は定数に限る。
+
 \subsection{滑らかな点での体積形式}
-$d_*=e/2$ とする。$q\ge5$ だから式\eqref{eq:collision-bound}より
+有限の衝突点に戻る。補題\ref{lem:conic-gauss}より $G_s$ の付値の延長のうち
+$v(\lambda)=0$ となるものは $(\pi,\lambda,z)$ の単項式付値である。
+$\ell=e,\ d_*=e/2,\ \sigma=(\beta-v(z))/d_*$ とすれば上の比較が使える。
+全ての $0\ne g\in\C[G]$ で $v(g)\ge0$ だから、$q\ge5$ と仮定すると
 $v_*$ は $G$ 上に中心を持ち、位数零の函数の剰余が全て定数なので
 中心は閉点 $p$ となる。$p$ の正則パラメータ $g_1,g_2,g_3$ を
 $\C[G]$ 内に選ぶと
@@ -234,7 +231,9 @@ $J/\alpha^2=0$ は
 $\rho=0$ で被約成分があればその一般点を取る。
 そうでなければ特殊化は $(R-r_0)^2$ で、$R=r_0+\rho R_1$ と置き
 式を $\rho$ で割り直す。すると特殊化は $L$ のモニック二次式であり、
-判別式が $x_1$ の三次式なので整である。いずれの場合も得た付値 $v_0$ は
+判別式の最高次項は $-4A_3(0)x_1^3$ である。
+$A_3(0)\ne0$ だから判別式は平方でなく、この特殊面は整である。
+いずれの場合も被約成分の一般点では $\rho$ が一様化元で、そこでの付値 $v_0$ は
 \[
  v_0(\rho)=1,\qquad v_0(\eta)=0
 \]
@@ -247,28 +246,23 @@ $v(\rho)=1,\ v(\eta)=-1$ である任意の素因子の付値 $v$ を考える�
 式\eqref{eq:ruling-form}より分裂体への延長は $(\rho,\lambda,z)$ の単項式付値となる。
 実際、有限拡大で対数的な極は保たれ、トーラスの対数体積形式の極は単項式付値である
 （補題\ref{lem:nodal-bounded}の証明）。
-延長を選んで $a=-v(\lambda)\ge e/2$ とする。等号なら
+$v(\rho)=1$ のまま、必要なら被覆変換を合成して延長を選び、
+$a=-v(\lambda)\ge e/2$ とする。等号なら
 $\lambda+c/\lambda$ の二項は単項式付値で相殺せず $v(X)=-e/2$ となる。
 $e$ は奇数で $X$ は元の体に属するので、これは不可能である。
 
-$0\ne g\in\C[G][t^{-1}]$ とし $v(g)\ge0$ とする。
-$(\rho,\lambda,z)$ に重み $(1,-e/2,-5e/4)$ を与える単項式付値を $v_*$ とし、
-$\mu=v_*(g)$ と置く。第\ref{sec:collision}節の最高係数の計算を
+そこで $\pi=\rho,\ \ell=-e$ として式\eqref{eq:collision-bound}を使う。
+規格化した $F$ の五根は有界で最高次係数は単元だから
 \[
- (1,-e/2-w,-5e/4-\sigma w),\qquad
- 0\le w\le a-e/2,\qquad
- \sigma=\frac{-v(z)-5e/4}{a-e/2}
+ q=5,\qquad \beta=-5e/4,\qquad
+ d_*=a-e/2>0,\qquad \sigma=(\beta-v(z))/d_* .
 \]
-に適用する。実際、$\theta$ の位数は $-e/2-w$ で一次であり、
-$\alpha^{10e}F$ の剰余の次数は $q=5$ である。
-$g$ は一般点上で $X,Y,Z$ の多項式であり、$J$ で $y$ の次数を一以下にすれば、
-$\alpha^{-4\mu}g$ は正則係数の $x,y,u$ の多項式である。
-その剰余を $g_0$ とする。式\eqref{eq:collision-bound}を $\ord_\rho c=-e$、
-$d_*=a-e/2>0$、$q=5$ として用いる。
-$N>0$ ならば $\mu\ge(a-e/2)N/2>0$、
-$N=0$ ならば $\mu\ge(a-e/2)\deg_x g_0$ である。
-従って $\mu\ge0$、等号なら $g_0$ は定数である。
-$v_0$ の延長で $\alpha,x,y,u$ は全て正の位数を持つので、
+従って $0\ne g\in\C[G][t^{-1}]$ が $v(g)\ge0$ を満たせば、
+$m=v_*(g)\ge0$ で、等号なら初項は定数である。
+このときの規格化した三変数はちょうど $x,y,u$ である。
+従って $\alpha^{-4m}g$ は $\alpha$ について正則な係数の $x,y,u$ の多項式であり、
+$m=0$ のときは $\alpha=0$ で定数になる。
+$v_0$ の延長で $\alpha,x,y,u$ は全て正の位数を持つから、
 $v_0(g)\ge0$ であり、その剰余は必ず定数となる。
 
 定理\ref{th:positive}より $\mathcal O(U)=\C[G][t^{-1}]$ である。

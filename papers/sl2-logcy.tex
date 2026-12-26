@@ -28,7 +28,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月26日\quad v0.144（研究草稿）}
+\date{2026年12月26日\quad v0.145（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -314,9 +314,12 @@ Hirzebruch--Inoue 曲面を含む III 型の反標準対で周期の微分と平
 Goldman--Toledo \cite[Theorems 1, 2]{GoldmanToledo} に、
 係数と特異点の $D_4$ 型の根による記述は
 \cite[Lemma 3.2, Corollary 3.4]{OblomkovCubic}、\cite[§3, 式(16), Theorem 3.5]{IwasakiUehara} にある。
-三つの Vieta 対合と座標の対称性による自己同型群の記述は Èl'-Huti に遡る
-（\cite[Theorem 3.1 とその証明]{CantatLoray}、\cite[Proposition 6.7, Theorem 6.12]{Triangles}）。
-Chunaev--Perepechko--Shunin の三角形完備化の木からは、代数閉体上の異なる二曲面間の同型の分解も従う。
+三つの Vieta 対合と線形自己同型による生成は Èl'-Huti \cite{ElHuti} に遡る
+（\cite[Theorem 3.1 とその証明]{CantatLoray}、\cite[Proposition 6.7]{Triangles}）。
+Chunaev--Perepechko--Shunin \cite[序論、Theorem 6.12]{Triangles} は、
+一次項のない場合の Perepechko \cite{PerepechkoMarkov} の記述を含めて自己同型群を求めた。
+同論文の三角形完備化の木と各辺の記述
+\cite[Lemmas 3.8, 3.12, 6.5]{Triangles}からは、代数閉体上で異なる二曲面間の同型の分解も従う。
 ここでは函数体上で係数の平方類を追い、単元の取り替えが五つのパラメータに及ぼす作用を決める。
 逆に一般点上の型と周期の極から
 全空間 $G$ 上の式\eqref{eq:fricke}を復元する。
@@ -342,9 +345,12 @@ Dubouloz--Finston \cite{DF} は穴あき平面上の $\mathbb G_a$ 束の全空�
 また留数の値によらず、束の類の Laurent 展開から明示的な一変数変形を作る。
 変形後の零化イデアルが滑らかな曲線の方程式を含むように選び、
 Casals--Murphy \cite[Theorem 1.1(a), Corollary 4.4]{CasalsMurphy} の柔軟性から閉完全球面の非存在を移す。
-また Seidel--Solomon \cite[Example 6.4]{SeidelSolomon} の dilation による障害を
-有限被覆上の局所模型に適用する。特に $S^2$ での標数二の例外
-\cite[Theorem 24]{MenichiSpheres}が、被覆変換で不変でない部分多様体も使える理由となる。
+Seidel--Solomon \cite[Example 6.4]{SeidelSolomon} による $T^*S^3$ の dilation は
+完全な部分領域に制限できる \cite[Propositions 3.8, 3.9]{ZhouDilation}。
+補題\ref{lem:bv-cover}では可縮な軌道の全ての持ち上げを足し、この性質を標数二のまま
+有限被覆に移す。そこで Menichi \cite[Theorem 24]{MenichiSpheres} による
+$S^2$ の自由ループ空間の計算を使い、被覆上の完全 Lagrange 部分多様体
+$S^2\times S^1$ を排除する。部分多様体自体の被覆変換による不変性は要らない。
 
 \paragraph{レンズ空間とアフィン修正}
 二列の二次式を二つの対合で貼り合わせた周囲 $Z_k$ では、

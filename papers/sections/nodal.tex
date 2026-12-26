@@ -126,27 +126,25 @@ $\lambda^{-1}U_1,\lambda U_2$ に、第二の変換は互いに交換する。
 こうして取り直した $A,B$ も $v_0$ で位数一以上である。
 以後この座標と記号を用いる。新たな $s,\lambda,U_1$ についても $v$ は単項式付値である。
 実際、$U_1$ の $\lambda$ 倍による変換は単項式的で、$U_2$ への交換についても、
-$U_2=\lambda^{-1}p/U_1$ を代入したとき異なる $U_2$ の冪の間に相殺はなく、
-$p$ の初項は単項式である。
+$U_2=\lambda^{-1}p/U_1$ を代入したとき異なる $U_2$ の冪の間に相殺はない。
 
-\smallskip
-\noindent\textbf{重みの比較。}
-$a_*=1/(k-1)$ と置く。まず
+\smallskip\noindent\phantomsection\textbf{二つの重みの比較。}\label{par:initial-comparison}
+同じ変数の二つの単項式付値 $\nu,v$ を考える。
+Laurent 多項式 $P$ の $\nu$ で最低位の項の和を $\operatorname{in}_\nu P$ とし、
+分数では分子と分母の初項の比を取る。すると
 \[
- \Delta\le(k-1)(a-a_*)
+ v(P/Q)\le v\bigl(\operatorname{in}_\nu(P/Q)\bigr)
+ \qquad\text{ただし}\quad v(Q)=v(\operatorname{in}_\nu Q)
 \]
-の場合を扱う。これは $k\ge3$ なら常に成り立ち、$k=2$ でも整数性から
-$\Delta<a$ なら成り立つ。$0\le t\le1$ に対し
-\[
- a_t=a_*+(a-a_*)t,\qquad \Delta_t=t\Delta
-\]
-とし、$s,\lambda,U_1$ にそれぞれ重み $1,-a_t,(2-ka_t-\Delta_t)/2$ を与える
-単項式付値を $\nu_t$ とする。ここで $\nu_1=v$ であり、
-$\nu_0$ は先の $v_0$ とは異なる。$g$ の展開で $\lambda$ のみに依存する
-分母を払えば、その分母の位数は $t$ の一次函数である。
-従って $g\ne0$ に対し $\nu_t(g)$ は有限個の一次函数の最小値であって凹である。
+である。実際、分子の項を減らしても $v$ の最小値は下がらない。
+以下の分母は $\lambda$ だけの多項式と単項式の積に取れるので、
+両付値で $\lambda$ の位数が負なら分母の条件は自動的に成り立つ。
 
-$\nu_0$ で $A,B$ の位数はともに $b_*=1-ka_*/2\in[0,1)$ である。
+$a_*=1/(k-1)$ とし、まず $\Delta\le(k-1)(a-a_*)$ の場合を扱う。
+$k\ge3$ なら常に成り立ち、$k=2$ でも整数性から $\Delta<a$ なら成り立つ。
+$s,\lambda,U_1$ に重み $1,-a_*,b_*=1-ka_*/2$ を与える
+単項式付値を $\nu$ とし、その初項をバーで表す。
+$\nu$ で $A,B$ の位数はともに $b_*\in[0,1)$ である。
 実際 $U_1,U_2$ の位数が $b_*$ で、逆変換での $\lambda^{-1}$ の項と平行移動項は
 より高い位数を持つ。
 \[
@@ -157,7 +155,7 @@ $\nu_0$ で $A,B$ の位数はともに $b_*=1-ka_*/2\in[0,1)$ である。
 書けるので、$g$ はこの環上の $1,A,B,A^2$ の線形結合である。
 実際、混合項は $AB$、三乗は $A(A^2+B^2)-B(AB)$ とその対称式を用いて次数を下げる。
 
-$\nu_0$ の初項をバーで表す。$\bar x=\delta\bar\lambda$ であり、
+$\bar x=\delta\bar\lambda$ であり、
 $C$ を $P$ の最高次係数の負として
 \[
  \bar A=\bar s\,\bar x^{k/2}\alpha,\qquad
@@ -167,7 +165,7 @@ $C$ を $P$ の最高次係数の負として
 \]
 ここで $\bar A=\bar U_1$ により $\alpha$ を定め、必要なら $\bar x$ の平方根を加える。
 第二式は $U_1U_2=\lambda^{-1}p$ の初項から従う。
-$\bar s,\bar x,\alpha$ は代数独立なので $\nu_0(L)=1$ となる。
+$\bar s,\bar x,\alpha$ は代数独立なので $\nu(L)=1$ となる。
 また $\alpha\mapsto\epsilon C+\delta(\alpha^2+C^2\alpha^{-2})$ は次数四の有理函数で、
 $1,\alpha,\alpha^{-1},\alpha^2$ はその函数の生成する体上一次独立である。
 従って $g$ を
@@ -175,20 +173,18 @@ $1,\alpha,\alpha^{-1},\alpha^2$ はその函数の生成する体上一次独立
  s^c x^j L^h A^p B^q,\quad
  c\in\Z,\quad j,h\ge0,\quad(p,q)=(0,0),(1,0),(0,1),(2,0)
 \end{equation}
-の定数係数線形結合としたとき、同類項をまとめれば $\nu_0$ で最低次項の相殺はない。
+の定数係数線形結合としたとき、同類項をまとめれば $\nu$ で最低次項の相殺はない。
 
-$\nu_t(g)$ の $t=0$ での右微分は $\nu_0$ で残る各 Laurent 単項式の重みの
-微分の最小値である。実際、共通分母の初項は $\bar\lambda$ の単項式の定数倍であり、
-これを割った形で計算してよい。式\eqref{eq:nodal-monomials}の初項を
-$\bar s,\bar x,\alpha$ で展開すると、$\bar x$ の指数 $i$ と $\alpha$ の指数 $N$ は
+そこで $\bar g$ の各項に $v$ を適用する。
+$\bar s,\bar x,\alpha$ は $s,\lambda,U_1$ の単項式の定数倍で、
+その重みは $\nu$ では $(1,-a_*,0)$、$v$ では $(1,-a,-\Delta/2)$ である。
+式\eqref{eq:nodal-monomials}の各初項を展開すると、$\bar x,\alpha$ の指数 $i,N$ は
 \[
  i=j+(k-1)h+\tfrac{k}{2}(p+q),\qquad |N|\le2h+p+q .
 \]
-$\alpha$ の重みの微分は $-\Delta/2$ なので、いずれの微分も
-\[
- -(a-a_*)i-\tfrac{\Delta}{2}N\le0
-\]
-である。従って凹性から $0\le v(g)=\nu_1(g)\le\nu_0(g)$ となる。
+従ってどの項でも重みの変化は
+$-(a-a_*)i-\Delta N/2\le0$ であり、
+$0\le v(g)\le v(\bar g)\le\nu(g)$ となる。
 この結果、各項で $c-a_*j+h+b_*(p+q)\ge0$ である。
 一方で $v_0(x)=1,\ v_0(A),v_0(B)\ge1,\ L=-s+O(s^2)$ だから、
 $v_0$ での位数は $c+j+h+p+q$ 以上である。

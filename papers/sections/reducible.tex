@@ -58,8 +58,13 @@ $Y$ 上の対数三形式
 $R=\C[p,q]$、$S=\C[G]$ は $R^*=S^*=\C^*$ を満たすから、
 補題\ref{lem:restore-conic}を $\omega=dp\wedge dq$ に適用して
 $G\simeq G_F$ と $\Gamma=(F=0)$ の滑らかさと既約性を得る。
-第\ref{sec:conic}節の円周への収縮により $H_1(\Gamma,\Z)\simeq H_3(G,\Z)=\Z$、
-従って滑らかな既約アフィン曲線 $\Gamma$ は $\Gm$ である。
+滑らかな因子 $D_A=(A=0)=\Gamma\times\A^1_B$ の補集合は
+$\Gm\times\A^2$ なので、その二次と三次のホモロジーは零である。
+従って Thom 同型により、$D_A$ との交わりは同型
+\[
+ H_3(G_F,\Z)\xrightarrow{\;\sim\;}H_1(D_A,\Z)=H_1(\Gamma,\Z)
+\]
+を与える。左辺は $\Z$ だから、滑らかな既約アフィン曲線 $\Gamma$ は $\Gm$ である。
 
 特に $F$ は $q$ の定数倍ではない。よって $q$ も素元であり、$n_c=2$ である。
 他の可約値があるのは $F$ が $pq-a$ ($a\ne0$) の定数倍のときに限る。
@@ -274,27 +279,23 @@ $\Gamma\simeq\Gm$ の座標を $t$ とする。$G_F$ が $G$ に同型ならば
 が必要である。
 \end{proposition}
 \begin{proof}
-$G_F$ の留数形式 $\Omega_F=d\log A\wedge dp\wedge dq$ は零点のない正則形式である。
-任意の単元は $A\ne0$ 上で $A$ の整数冪の定数倍なので、$A=0$ での位数により定数である。
-従って $\Omega_F$ のコホモロジー類の非消滅は同型で保たれる。
+$G_F$ の留数形式 $\Omega_F=d\log A\wedge dp\wedge dq$ は零点のない正則三形式である。
+$G_F\simeq G$ ならば、$G$ の単元は定数だけなので、
+$\Omega_F$ は $G$ の左不変な体積形式の非零定数倍となる。
+その $\mathrm{SU}(2)$ への制限は Haar 体積の非零定数倍である。
+実際、$\mathfrak{su}(2)$ の複素化は $\mathfrak{sl}_2(\C)$ である。
+従って $\Omega_F$ は非零の周期を持つ。
 
-$\Gamma$ の生成ループ $\gamma$ を $\A^2$ 内の二鎖 $\Sigma$ で張る。
-第\ref{sec:conic}節の円周への収縮と相対ホモロジーの同定により、
-$\Sigma$ 上で $|A|=|B|$ とした円周を取り $\Gamma$ 上でつぶした三サイクルは
-$H_3(G_F,\Z)$ の生成元である。積分すると、向きの選択のもとで
+$H_3(G_F,\Z)$ の生成元を表す三サイクル $M$ を $D_A=(A=0)$ に横断的に取る。
+$G_F\setminus D_A\simeq\Gm\times\A^2$ を使った先の Thom 同型により $M\cap D_A$ は $\Gamma$ 上の生成元を与える。
+$D_A$ の外で $\Omega_F=-d(d\log A\wedge p\,dq)$ なので、
+$M$ から $M\cap D_A$ の小管を除いて Stokes の定理を適用し、
+法円上で $d\log A$ を積分すると、向きを選んで
 \[
- \int\Omega_F
-   =2\pi i\int_\Sigma dp\wedge dq
-   =2\pi i\int_\gamma p\,dq
-   =(2\pi i)^2\operatorname{Res}_{t=0}p(t)\,dq(t).
+ 0\ne\int_M\Omega_F
+ =2\pi i\int_{M\cap D_A}p\,dq
+ =(2\pi i)^2\operatorname{Res}_{t=0}p(t)\,dq(t).
 \]
-最初の等号は $\Gamma$ の外で $A=\sqrt{|F|}e^{i\theta}$ と書いて円周積分することで得る。
-詳しくは、$\Sigma$ を境界で $\Gamma$ に対し法方向に出る滑らかな円板の像とし、
-内部では $\Gamma$ に横断的に取れる。境界のカラーでは法方向の実変数を半径の二乗に置き換える。
-内部の横断交点では $F$ を局所実二次元座標として $F=r^2e^{i\varphi}$ と書き、
-$A=re^{i\theta},\ B=re^{i(\varphi-\theta)}$ とすれば、$r=0$ で円周をつぶす部分も
-積分を変えない。標準例 $F=pq-1$ では $p=t,q=t^{-1}$ として留数は $-1$ であり、
-主張が従う。
 \end{proof}
 
 例えば $F=p^m q-R(p)$、$m\ge1,\ R(0)\ne0,\ \deg R<m$ なら

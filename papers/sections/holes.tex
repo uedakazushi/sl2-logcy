@@ -151,12 +151,18 @@ $E$ に台を持つ有効因子 $N$ である。随伴により
 空でない場合、$\mathcal O_E(-E)$ は全成分上で次数が非負である。
 従って $m\ge0$ で $H^1(E,\mathcal O_E(-mE))=0$、かつこの束は大域切断で生成される。
 これは鎖の端から各射影直線の切断の値を合わせればよい。
-よって $\mathcal O_E(-E)$ の切断で $E\cap Z_R$ で消えないものを、逐次
-$\mathcal O_{mE}(-E)$ の切断に持ち上げられる。
-$E$ の定義イデアルの冪と $p$ の極大イデアルの引き戻しの冪が互いに共終であることと
-\href{https://stacks.math.columbia.edu/tag/02OC}{形式函数定理}、
-$\pi_*\mathcal O_R=\mathcal O_{\bar S}$ により、これは $p$ の完備局所環の元を与える。
-$Z_R$ での制限は横断性により一位の零点を持つ。
+$I_E=\mathcal O_R(-E)$ と置く。$m\ge1$ で
+\[
+ 0\to\mathcal O_E(-(m+1)E)\to I_E/I_E^{m+2}
+    \to I_E/I_E^{m+1}\to0
+\]
+だから、$E\cap Z_R$ で消えない $\mathcal O_E(-E)$ の切断を
+$I_E/I_E^{m+1}\subset\mathcal O_{(m+1)E}$ の切断に整合的に持ち上げられる。
+$I_E$ と $\mathfrak m_p\mathcal O_R$ の冪は互いに共終である。
+従って \href{https://stacks.math.columbia.edu/tag/02OC}{形式函数定理} と
+$\pi_*\mathcal O_R=\mathcal O_{\bar S}$ により、
+この切断の族は $\widehat{\mathcal O}_{\bar S,p}$ の元を与える。
+$Z_R$ と $E$ の横断性から、その $Z_R$ への制限は一位で消える。
 従って $Z$ の完備局所環の正規化への像は一様化変数を含む。
 正規化は有限全単射で、完備化後もこの写像は単射であるから、完備局所環は
 一変数形式的冪級数環となる。これで $Z$ は滑らかであり、

@@ -25,8 +25,8 @@ $\epsilon_s=0$、無限位数なら $\epsilon_s=1$ とする。
 \]
 
 \begin{theorem}\label{th:charge}
-$q_s=r_s+2$ である。$q_H$ は各水平成分の $\Gm$ 上のファイバーに現れる
-節点の総数である。各 $\delta_s$ は非負であり、
+$s=0,\infty$ で $q_s=r_s+2$ である。$q_H$ は各水平成分の $\Gm$ 上のファイバーに現れる
+節点の総数である。各 $\delta_s$ は非負で $\sum_{s\in\C}\delta_s\le1$ となり、
 \begin{equation}\label{eq:charge-defects}
  2=r_\infty+\sum_{s\in\C}(\epsilon_s+\delta_s+e_s),\qquad
  q_H-h=\sum_{s\in\C^*}(\epsilon_s+\delta_s+e_s)\ge0 .
@@ -41,14 +41,14 @@ $q_s=r_s+2$ である。$q_H$ は各水平成分の $\Gm$ 上のファイバー�
 \end{theorem}
 
 \subsection{垂直成分と水平成分}
-一般の射影ファイバー上の境界成分の類は有理係数で一次独立である。
-実際、第\ref{sec:recognition}節の二列の模型では二本の無限遠の辺に加え、
-他の二辺の類はそれぞれの列の例外類で区別できる。$D,E$ 型では二成分境界の
-交叉行列が非退化である。節点のブローアップは独立性を保つ。
-これらの議論は幾何的一般点上で適用でき、一般の複素ファイバーでは
-定理\ref{th:structure}の証明で見たように成分の張る空間に豊富類があるため、
-同じ非退化な交叉行列を使える。よって同定理の相対ホモロジー列の交点数写像は
-有理係数で全射で、$H_1(S,\Q)=0$ である。
+幾何的一般ファイバーで境界成分の類は有理係数で一次独立である。
+実際、関係があれば分母を払って、ある有限拡大上で境界に台を持つ
+非零の主因子が得られる。補題\ref{lem:split-cycle}により各成分は
+$K$ 上で定義されるので、定義函数のノルムの因子は元の因子の拡大次数倍となる。
+これは $S_K$ 上の非定数単元を与え、可約値がないことに反する
+（定理\ref{th:reducible}）。第\ref{sec:parabolic}節の比較により
+一般の複素ファイバーでも独立である。従って定理\ref{th:structure}の
+相対ホモロジー列の交点数写像は有理係数で全射で、$H_1(S,\Q)=0$ となる。
 
 $s$ での交代トレース \eqref{eq:local-trace} を $T_s|_{L_\Q}$ の位数と全重複度の
 公倍数を周期として平均する。右辺では重複度 $m_i$ の係数の平均が一である。
@@ -84,9 +84,11 @@ $\operatorname{Pic}(U)=0$ と単元階数一から $\rho(Y)=n-1$ であり、
  \chi_c(U)=2n-p-q_0-q_\infty-q_H=4-q_0-q_\infty-q_H .
 \]
 $\chi_c(G)=0$ と定理\ref{th:lines}により $\chi_c(D)=-\chi_c(U)-h$ であり、
-式\eqref{eq:charge}の等式を得る。より一般に $\mathbb L=uv$ とし、
-$d_i$ を $B_i$ 上の辺数とすれば $\chi_c(B_i^\circ)=2+\rho(B_i)-d_i$、
-$\sum_i d_i=2e$ である。同じ層別と双対性により Hodge--Deligne 多項式は
+式\eqref{eq:charge}の等式を得る。
+$\mathbb L=uv$ とする。全ての境界面が有理なので Hodge--Deligne 多項式 $E(B)$ は
+$\mathbb L$ の多項式で、定数項は $n-e+p=2$、二次の係数は $n$ である。
+$E(Y)=1+(n-1)(\mathbb L+\mathbb L^2)+\mathbb L^3$ から差を取り、
+$\mathbb L=1$ での値で一次の係数を決めると
 \[
  E(U)=\mathbb L^3-\mathbb L^2+(5-q_0-q_\infty-q_H)\mathbb L-1,\qquad
  E(D)=\mathbb L^3-(1+h)\mathbb L-E(U)
@@ -103,15 +105,20 @@ $\mathcal L=R^2 f_!\Z$ と書けば、コンパクト台の基底変換と Leray
 \]
 特に $\mathcal L$ は点に台を持つ非零切断を持たない。
 $f$ が局所自明となる稠密開集合の埋め込みを $j$ とすると
-$\mathcal L\to j_*j^*\mathcal L$ は単射であり、余核は有限集合に台を持つ。
-右辺のコンパクト台大域切断は零なので、余核の各茎は
-$H_c^1(\A^1,\mathcal L)$ に入り捩れがない。すなわち
+$\mathcal L\to j_*j^*\mathcal L$ は単射であり、余核 $\mathcal Q$ は有限集合に台を持つ。
+右辺のコンパクト台大域切断は零なので
+\[
+ \bigoplus_{s\in\C}\mathcal Q_s=H_c^0(\A^1,\mathcal Q)
+ \hookrightarrow H_c^1(\A^1,\mathcal L)\hookrightarrow\Z .
+\]
+各茎での特殊化写像
 \begin{equation}\label{eq:charge-integral}
  H_c^2(D_s,\Z)\hookrightarrow H_c^2(S,\Z)^{T_s}
  \simeq H_2(S,\Z)^{T_s}
 \end{equation}
 は捩れのない余核を持つ。最後はモノドロミーと可換な Poincaré 双対性である。
-従って $\delta_s\ge0$ で、等号なら整数上でも同型である。
+従って $\delta_s=\operatorname{rank}\mathcal Q_s$ は非負で、総和は高々一である。
+特に $\delta_s=0$ なら式\eqref{eq:charge-integral}は整数上でも同型である。
 
 有理係数に移ると右辺の次元は $1+r_s-\epsilon_s$ である。実際、境界の分裂から補題\ref{lem:node-period}と同じく、
 どの $s$ でも $T_s$ は $\tau$ を固定する。商の不変元を持ち上げて
@@ -141,7 +148,7 @@ $\chi_c(G)=0$ と $\chi_c(\A^1)=1$ より
 
 \subsection{水平境界の節点と小トーラス}
 \begin{lemma}\label{lem:escape}
-輪型の模型を有限非零値の小円板 $\Delta$ に制限し、水平境界を $B$ とする。
+輪型の模型を有限非零値の十分小さい開円板 $\Delta$ に制限し、水平境界を $B$ とする。
 $H_3(Y_\Delta,U_\Delta;\Z)=H_c^3(B,\Z)$ は、水平面のファイバーに
 節点があれば零、なければ $\Z$ である。
 \end{lemma}

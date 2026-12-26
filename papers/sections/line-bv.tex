@@ -28,33 +28,33 @@ $k$ の最大性より $\gamma_i$ は相異なる。最高次係数と各一次�
  P(c(r)+r^kz,r^m)=r^d F(r,z),\qquad
  F(0,z)=\kappa\prod_{i\in I}(z-\gamma_i),\qquad \kappa\ne0
 \]
-となる。ここで $d\in\Z$、$F$ は $z$ の多項式で係数は $r=0$ で正則である。
+となる。ここで $d\in\Z$ である。$c(r)$ は有限 Laurent 多項式だから、
+$r=0$ で正則な $F$ は実際に $\C[r,z]$ に属する。
 
 \smallskip\noindent\textbf{有限被覆。}
-$\epsilon>0$ を小さく取り、$u\ne0$ で
+$\epsilon>0$ に対し
 \[
  r=\epsilon w,\quad u=r^m,\quad t=c(r)+r^k z,\quad
  x=\epsilon a,\qquad X=\epsilon^{d-1}w^d b
 \]
-と置く。これで $M_\epsilon=\{ab=F(\epsilon w,z),\ w\ne0\}$ の
-固定した各コンパクト範囲からこのチャートへの局所同型を得る。
-$\zeta^m=1$ のうち $c(\zeta r)=c(r)$ が恒等的に成り立つもののなす部分群は
+と置く。$w\ne0$ では可逆な座標変換なので
 \[
- (w,z,a,b)\longmapsto(\zeta w,\zeta^{-k}z,a,\zeta^{-d}b)
+ M_\epsilon=\{ab=F(\epsilon w,z),\ w\ne0\}
+ \simeq (H_P|_{u\ne0})\times_{(\Gm)_u}(\Gm)_w
 \]
-で自由に作用し、像は変わらない。
-実際、$r\mapsto\zeta r$ の下で $u,t,x,X$ を固定する条件は
+は $H_P|_{u\ne0}$ の有限エタール被覆である。$\zeta\in\mu_m$ は
 \[
- w'=\zeta w,\quad
- z'=\zeta^{-k}\left(z+\frac{c(r)-c(\zeta r)}{r^k}\right),\quad
- a'=a,\quad b'=\zeta^{-d}b
+ (w,z,a,b)\longmapsto
+ \left(\zeta w,\ \zeta^{-k}\left(z+\frac{c(r)-c(\zeta r)}{r^k}\right),
+       \ a,\ \zeta^{-d}b\right)
 \]
-である。部分群に属さない $\zeta$ では
+と作用する。$c$ の安定化部分群は座標ごとの定数倍で作用する。
+それ以外の $\zeta$ では $c$ の各項の次数が $k$ 未満なので、
 $(c(r)-c(\zeta r))/r^k$ の絶対値は $\epsilon\to0$ で
-$w$ の任意のコンパクト環帯上一様に無限大になるから、
-$z$ が有界な二点はその変換で同一視されない。
+$w$ の任意のコンパクト環帯上一様に無限大になる。
 従って固定したコンパクト範囲を含む相対コンパクトな不変開近傍を取り、
-その後 $\epsilon$ を十分小さくすれば、この部分群による商から開埋め込みを得る。
+その後 $\epsilon$ を十分小さくすれば、有界な $z$ 同士を同一視するのは安定化部分群だけで、
+その商から開埋め込みを得る。
 
 \smallskip\noindent\textbf{大域函数。}
 $u,x,X$ とともに大域的に正則な函数 $B_\epsilon$ がこの模型上で

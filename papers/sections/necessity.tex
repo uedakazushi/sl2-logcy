@@ -18,14 +18,14 @@ $P,Q$ のうち存在する各多項式について、根を与える被覆の�
 従って $L$ は各列の係数和零の格子の直和で $T$ は $\sigma$ により作用する。
 とくに $L$ 上の非不変部分の次元は長さ $m>1$ の各巡回から $m-1$ ずつ寄与する。
 
-補題\ref{lem:primitive-trace}の $\alpha$ を商格子に写すと、
+重複度 $d>1$ の垂直成分で補題\ref{lem:primitive-trace}の $\alpha$ を商格子に写すと、
 平方 $-2$ より一方の列の根 $e_i-e_j$ となる。巡回和が商で零になるので、
 $i,j$ は $\sigma$ の同一の巡回に属する。その長さを $l$ とすると
-$T^m\alpha=\alpha$ より $l\mid m$ である。
+$T^d\alpha=\alpha$ より $l\mid d$ である。
 $T^l\alpha-\alpha=k\tau$ と書けば $T$ は $\tau$ を固定するので
-$(m/l)k=0$、従って $T^l\alpha=\alpha$ となる。
-よって\eqref{eq:primitive-trace}の和は $m/l$ 倍に割り切れ、
-$\tau$ の原始性から $l=m$ が従う。
+$(d/l)k=0$、従って $T^l\alpha=\alpha$ となる。
+よって\eqref{eq:primitive-trace}の和は $d/l$ 倍に割り切れ、
+$\tau$ の原始性から $l=d$ が従う。
 二つの中心が同じ巡回に対応したとすると、一方の根を置換で動かして
 他方と少なくとも一つの添字を共有させられる。この二根は直交しないから矛盾である。
 
@@ -43,8 +43,13 @@ $p_j$ から $p_{j+1}$ への次の軌跡になる。端の円板は相殺し、
 \[
  N_m\beta=\pm w\tau,\qquad N_m=1+T+\cdots+T^{m-1}.
 \]
-巡回の任意の二点の差の持ち上げは $\beta$ の移動の和と $\tau$ の整数倍との和である。
-従って $N_m\alpha\in(w\Z+m\Z)\tau$ であり、\eqref{eq:primitive-trace}から結論を得る。
+巡回上の差の格子を $A$ とする。$v\in A$ の任意の持ち上げ
+$\widetilde v$ に対し $N_m\widetilde v=a\tau$ と書ける。
+持ち上げを変えると $a$ は $m$ の倍数だけ変わるので、
+$v\mapsto a\bmod m$ は $A\to\Z/m\Z$ の準同型を定める。
+$A$ は $e_0-e_1$ の巡回移動で生成され、それらの像はいずれも
+$\pm w\bmod m$ である。一方、対応する中心の $\alpha$ により
+像は $\pm1$ を含む。従って $\gcd(m,w)=1$ である。
 \end{proof}
 
 \paragraph{周囲を指定しない場合}
