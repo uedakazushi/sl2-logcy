@@ -232,9 +232,14 @@ $L\ge3$ とする。$B_p$ は次のいずれとも代数的に同型でない。
 \begin{proof}
 $B_p$ の単元は $\A^3\setminus S$ 上で $c f^n$ と書け、$E_p$ に沿う位数から $n=0$ である。
 $\omega=dX\wedge dY\wedge dZ/f$ は局所方程式 $g=f l$ により零のない
-代数的三形式に延びる。系\ref{cor:carry-link}の証明で非零ファイバーへ移した
-サイクル上の周期は非零である。この部分に双正則同型の仮定は使っていない。
-従ってどの代数的体積形式も完全でない。
+代数的三形式に延びる。実形 $\Sigma$ は $S$ の変形収縮先となる実球面である。
+定理\ref{th:quadric-topology}の証明で用いた Thom 同型により、
+$\Sigma$ 上の小法円束 $T\subset\A^3\setminus S$ は $H_3(B_p;\Z)$ の生成元を表す。
+法円での留数積分と命題\ref{prop:quadric-link}の留数の計算から
+\[
+  \int_T\omega=\pm2\pi i\int_\Sigma\operatorname{Res}_S\omega=\pm4\pi^2 .
+\]
+従って $\omega$ も、その非零定数倍である任意の代数的体積形式も完全でない。
 
 第一の全空間は \cite[定理2.3、系2.6の証明]{DF} により
 $x^{d-1}v-yu=1$ と同型である。$(x,y,u,v)$ に重み $(1,1,-1,1-d)$ を与えると、

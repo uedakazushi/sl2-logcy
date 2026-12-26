@@ -9,6 +9,9 @@ def check_ends():
                      if m*d <= 9 and 12-d == m*(12-m*d)}
     assert {(d, m) for d, m in possibilities if m > 1} == {(4, 2), (3, 3)}
     assert {(d, m) for d, m in possibilities if m*d == 8 and d != 8} == {(4, 2)}
+    # If both terminal surfaces remained, the coefficient of uv would give 17.
+    assert all(d*(m+n) != 17 for d in range(1, 10)
+               for m, n in product(range(1, 4), repeat=2))
     return len(possibilities)
 
 
@@ -53,8 +56,26 @@ def check_pencils():
                      - sp.discriminant(D, T)*D.subs(T, t)**2) == 0
 
 
+def check_nodal_pencil():
+    # A ramified branch and a constant section meet in a node above t=2.
+    T, t = sp.symbols("T t")
+    M = sp.diag(-T, 1-T, 2-T, 3-T, T-t)
+    M[0, 4] = M[4, 0] = 1
+    pencil = M.det()
+    assert sp.expand(pencil + (T**2-t*T+1)*(1-T)*(2-T)*(3-T)) == 0
+    assert M.subs({T: 1, t: 2}).rank() == 3
+    fibre = sp.Poly(pencil.subs(t, 2), T)
+    assert sp.roots(fibre) == {1: 3, 2: 1, 3: 1}
+    disc = sp.discriminant(pencil, T)
+    assert sp.degree(disc, t) == 8
+    assert sp.limit(disc/(t-2)**3, t, 2) not in (0, sp.oo, -sp.oo)
+    # The ordinary node adds two to the order, ramification adds one.
+    assert 2*1 + (2-1) == 5 - len(sp.roots(fibre)) + 1
+
+
 if __name__ == "__main__":
+    check_nodal_pencil()
     count = check_ends()
     check_chain()
     check_pencils()
-    print(f"{count} degree/multiplicity pairs, chain identities, 3 pencil determinants, 12 degrees and leading coefficients: OK")
+    print(f"{count} degree/multiplicity pairs, chain identities, 3 pencil determinants, 12 degrees and leading coefficients, nodal pencil: OK")

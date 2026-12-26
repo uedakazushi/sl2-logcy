@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-26 / v0.143（分類稿・補論集・次数評価。独立稿は v0.139）
+2026-12-26 / v0.144（分類稿・独立稿・補論集・次数評価）
 
 [研究方針](00_research_plan.md) · [作業指示](AGENTS.md) · [研究ノート](01_research_notes.md)
 
@@ -18,6 +18,8 @@
 補空間問題だけを読む場合は、定理1.2から第4–6節に進める。[構成とホモトピー型](papers/sections/family.tex)、[一般ファイバーからの係数の復元](papers/sections/period.tex)、[交換写像と特異スキーム](papers/sections/swap.tex)で証明が完結する。単元階数二の分類も第2–3節で完結する。[式 (3.1)](papers/sections/conic.tex) は三次ホモロジーから判別曲線の種数と端の数を同時に制限する。
 
 [序論第1.3節](papers/sl2-logcy.tex)と[文献の比較](01_research_notes.md#先行研究と本稿の境界)では、SNC 補集合の既知の分類、平面の補空間問題、二列の交換と Fricke 型の同型分解の適用範囲を記す。[系3.3](papers/sections/conic.tex)は、平面の既約曲線の補空間が厳密なら曲線は標準双曲線と同値になることを示す。補空間の同型自体が平面に延びるとは限らない。
+
+楕円型では、[第12節](papers/sections/ends.tex)で境界の Picard 数から末端を決める。[補題13.3](papers/sections/defect.tex)は二次式の鉛筆を二通りに数え、判別曲線の分岐と節点が Euler 数をどれだけ減らすかを求める。
 
 一般の二列の同型は、[補題5.2](papers/sections/period.tex)で函数体上の座標を交換し、[補題36.1](papers/sections/rows.tex)で垂直付値を調べてアフィン化への延長を判定する。[系39.12](papers/sections/nonaffine-iso.tex)で交換を有限回で打ち切れる理由を示す。[定理37.3](papers/sections/polyrow.tex)は、多項式グラフの列を持つ厳密な二列なら、アフィン性や除去直線の位置によらず判別曲線を標準双曲線に移せることを示す。
 
@@ -42,7 +44,7 @@ latexmk -norc -r .latexmkrc papers/degree-estimates.tex
 
 ## 検算
 
-Python 3 と SymPy 1.14.0 で確認した。次のループは[Fricke 型の行列式と各根対の恒等式](scripts/check_recognition.py)、[分裂時の重みの相殺と無限遠の巡回](scripts/check_cycle.py)、[交換同型と特異スキーム](scripts/check_swap.py)、[楕円型の鎖の交点公式と鉛筆](scripts/check_elliptic.py)、[二列の交換の周期と打ち切り](scripts/check_exchange.py)、[二チャートと円錐](scripts/check_unmarked.py)、[二列と端](scripts/check_affine_ends.py)、[第44節の二次形式・合同式と補論C8の別証](scripts/check_node.py)、次数評価の計算を含む20本を実行する。三次模型の二つの掲載コードは [check_cubic_pell.py](scripts/check_cubic_pell.py) が読み込む。
+Python 3 と SymPy 1.14.0 で確認した。次のループは[Fricke 型の行列式と各根対の恒等式](scripts/check_recognition.py)、[分裂時の重みの相殺と無限遠の巡回](scripts/check_cycle.py)、[交換同型と特異スキーム](scripts/check_swap.py)、[楕円型の鎖の交点公式と三重根を持つ鉛筆](scripts/check_elliptic.py)、[二列の交換の周期と打ち切り](scripts/check_exchange.py)、[二チャートと円錐](scripts/check_unmarked.py)、[二列と端](scripts/check_affine_ends.py)、[第44節の二次形式・合同式と補論C8の別証](scripts/check_node.py)、次数評価の計算を含む20本を実行する。三次模型の二つの掲載コードは [check_cubic_pell.py](scripts/check_cubic_pell.py) が読み込む。
 
 ~~~sh
 for f in scripts/check_*.py; do python3 -I -B "$f" || exit 1; done

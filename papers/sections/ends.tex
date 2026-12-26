@@ -43,9 +43,14 @@ $e(G)=L^3-L$ であり、$G'$ の係数も $-1$ である。
 すなわち $\sum_V(\rho(V)-2)=1-c$ である。
 $H$ と中間面は射影直線束なのでこの和には寄与しない。末端の Picard 数は
 Noether の公式より $10-Md$ である。
-$i=r$ なら $c=1$ で、和に残るのは無限遠の末端だけである。
-$i<r$ なら $c=2$ で、零の末端は射影平面なのでその寄与 $-1$ が右辺に等しい。
-従っていずれの場合も無限遠の末端の Picard 数は二、すなわち
+もし $i<r$ なら $c=2$ で両末端が残るから
+\[
+ (8-M_0d)+(8-M_\infty d)=-1,\qquad d(M_0+M_\infty)=17 .
+\]
+しかし式\eqref{eq:elliptic-degrees}より $1\le d\le9$、$2\le M_0+M_\infty\le6$ であり、
+$17$ は素数なので不可能である。
+従って $i=r$ で $M_0=m_i=1$ となり、定理\ref{th:filling}から $D$ の記述を得る。
+今度は $c=1$ で無限遠の末端だけが和に残る。よってその Picard 数は二、すなわち
 \begin{equation}\label{eq:infty-degree}
  M_\infty d=8
 \end{equation}
@@ -65,8 +70,6 @@ $\mathbb P^1\times\mathbb P^1$ である。
 
 以上と \eqref{eq:elliptic-degrees} から $M_\infty=2,d=4$ で、
 無限遠の末端は $\mathbb P^1\times\mathbb P^1$ である。
-定理\ref{th:filling}の $i<r$ なら $d=3$ という結論と両立しないので、
-$i=r$ かつ $M_0=1$ となり、同定理から $D$ の記述を得る。
 \end{proof}
 
 \subsection{開部分から回復する付値}

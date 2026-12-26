@@ -96,7 +96,10 @@ $p,r$ を $M\times I$ から $M,I$ への射影、$g(q,h,s)=(q,h-s)$ として�
  \mathcal R=Rr_*R\mathcal Hom(p^*A,g^*B)
         \longrightarrow \mathcal R_W
 \]
-を $W\times I$ への制限で定める。右辺は値
+を $W\times I$ への制限で定める。$j:W\times I\hookrightarrow M\times I$ を開埋め込み、
+$\mathcal D_I=R\mathcal Hom(p^*A,g^*B)$ とする。
+比較射は単位 $\mathcal D_I\to Rj_*j^*\mathcal D_I$ の $Rr_*$ による像である。
+右辺は値
 $R\operatorname{Hom}_{\mathrm{Loc}(Q)}(L_A,L_B)$ の定数層である。
 実際、$I$ の任意の開小区間上の切断は二つの局所系の射であり、
 二つの区間因子を縮めて計算できる。
@@ -112,7 +115,11 @@ $i_s:\{s\}\to I$ と $\tilde i_s:M\to M\times I$ を切片とする。随伴に�
  \end{aligned}
 \end{equation}
 最後は $(g,r)$ が $s$ を保つ微分同相で、向き付けた区間の点の余茎に
-$[-1]$ が付くためである。$W$ 上も同様で、誘導される射は制限である。
+$[-1]$ が付くためである。$W$ 上の切片を $\tilde i_{s,W}$、$W\hookrightarrow M$ を $j_s$ とする。
+$j^*\tilde i_{s!}\simeq\tilde i_{s,W!}j_s^*$ と
+$j_s^*\tilde i_s^!\simeq\tilde i_{s,W}^!j^*$ は開集合への制限による同型である。
+従って上の随伴を通すと、余茎での比較射は
+$A$ から $T_{s*}B$ への射を $W$ に制限する写像の $[-1]$ シフトとなる。
 $s=0$ で通常の逆像と内部射を交換すると、共通の特異方向があるため
 正当化できない。余茎にはこの問題がない。
 
@@ -149,7 +156,9 @@ $h-1/(h-c)$ の開劣位集合を使う。$\mathcal D$ は高さの上下で零�
 \[
  i_0^!\mathcal C\simeq i_0^*(R\Gamma_{\{s\ge0\}}\mathcal C)=0 .
 \]
-同型は正側での消滅、最後の等号は $(0,+ds)\notin SS(\mathcal C)$ による。
+実際、$R\Gamma_{\{s\ge0\}}\mathcal C$ は原点だけに台を持つので、
+$R\Gamma_{\{s=0\}}\mathcal C$ と一致する。
+最後の等号は $(0,+ds)\notin SS(\mathcal C)$ による。
 再び\eqref{eq:costalk-hom}を使えば $s=0$ での制限が同型となり、
 $A\mapsto L_A$ の充満忠実性が従う。
 \end{proof}
