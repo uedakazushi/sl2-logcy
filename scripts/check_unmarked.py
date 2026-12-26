@@ -156,6 +156,37 @@ def check_quadric_derivations():
         assert derive(quadric) == 0 and derive(derive(derive(b0))) == 0
 
 
+def check_cusp():
+    """Proposition 6.1. The shear is strict at every time of the isotopy."""
+    P, U, h, t, v = s.symbols("P U h t v")
+    height = h-8*t*P**3/27
+    base = U+4*t*P**2/9
+    for q in (P, U, h):
+        assert s.expand(height.diff(q)+P*base.diff(q)-(h.diff(q)+P*U.diff(q))) == 0
+    tip = {P: -3*v/2, U: 0, t: 1}
+    assert height.subs(tip) == h+v**3 and base.subs(tip) == v**2
+
+
+def check_contact_tube():
+    """Lemma 8.2. Check the sign and the conformal term with height-dependent b."""
+    # The coordinate pairs not involved in the momentum shift are spectators.
+    x, p, h, v, a, w, c = s.symbols("x p h v a w c")
+    coords = (x, p, h, v, a, w, c)
+    gamma = s.Matrix([p, 0, 1, a, 0, c, 0])
+    J = gamma.jacobian(coords)
+    b = s.Function("b")(x, p, h)
+    F = -w*b
+    dF = s.Matrix([F.diff(q) for q in coords])
+    field = s.Matrix(s.symbols("X0:7"))
+    # (J-J.T) X lists d(gamma)(X,partial_q).  Determine X from its definition.
+    equations = list((J-J.T)*field-F.diff(h)*gamma+dF) + [gamma.dot(field)-F]
+    X, = s.linsolve(equations, tuple(field))
+    assert s.Matrix(X).subs({v: 0, w: 0}) == s.Matrix([0, 0, 0, 0, 0, 0, b])
+    assert F.diff(h).subs(w, 0) == 0
+    assert (J*s.Matrix(X)+s.Matrix(X).jacobian(coords).T*gamma
+            - F.diff(h)*gamma).applyfunc(s.expand) == s.zeros(7, 1)
+
+
 def check_positive_front():
     """Research notes. Compare velocities and front tangents at two unit covectors."""
     p, q = s.symbols("p q", real=True)
@@ -179,7 +210,9 @@ if __name__ == "__main__":
     check_front()
     check_cross_ratios()
     check_quadric_derivations()
+    check_cusp()
+    check_contact_tube()
     check_positive_front()
     print("OK: charts L=3..10, cubic change and involution, Darboux pullback, translation, "
           "positive real intersections R=20 (3, 3, 4), radial primitive, front, two characters, "
-          "Hom matrix, quadric derivations, positive front crossing")
+          "Hom matrix, quadric derivations, cusp, contact tube, positive front crossing")

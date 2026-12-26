@@ -3,6 +3,7 @@
 Run from the repository root after latexmk. This checks destinations and
 numbering, not the truth of any mathematical statement or an external URL.
 """
+import argparse
 from collections import Counter
 import gzip
 from pathlib import Path
@@ -21,7 +22,14 @@ LABELS = {
         "prop:one-ambient": "46.1", "cor:single-test": "46.3",
         "prop:link-test": "46.4", "cor:complete-link": "46.5",
     },
-    "quadric-modifications": {"prop:one-ambient": "2.1", "prop:link-test": "9.1"},
+    "quadric-modifications": {
+        "th:main-modification": "1.1", "prop:one-ambient": "2.1",
+        "th:quadric-topology": "3.1", "cor:carry-link": "5.4",
+        "prop:cone-specialization": "6.1", "eq:costalk-hom": "6.2",
+        "prop:cone-characters": "7.2", "lem:cone-product": "7.3",
+        "lem:cone-thickening": "8.2", "th:cone-comparison": "8.3",
+        "prop:link-test": "9.1",
+    },
 }
 
 
@@ -78,7 +86,12 @@ def check_pages(name, doc, destinations):
 
 
 def main():
-    files = {stem + ".pdf": pdf.open(BUILD / (stem + ".pdf")) for stem in DOCS}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--quadric-only", action="store_true",
+                        help="Check only the standalone paper on exotic affine spheres.")
+    args = parser.parse_args()
+    stems = ("quadric-modifications",) if args.quadric_only else DOCS
+    files = {stem + ".pdf": pdf.open(BUILD / (stem + ".pdf")) for stem in stems}
     destinations = {name: set(doc.resolve_names()) for name, doc in files.items()}
     for name, doc in files.items():
         check_build(Path(name).stem)
