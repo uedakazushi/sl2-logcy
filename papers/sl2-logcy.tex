@@ -27,7 +27,7 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月26日\quad v0.140（研究草稿）}
+\date{2026年12月26日\quad v0.141（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -142,7 +142,8 @@ $D_{2,q}$ は滑らかで、$D_{q,2}$ は一本の直線に沿って特異であ
 $D,E$ 型に共通するのは、根 $\alpha$ の周期 $\varphi(\alpha)$ から作る積 $\prod_\alpha(1-\varphi(\alpha))$ の次数公式
 \eqref{eq:etype-balance}である。有限非零値では水平境界が分かれるときも
 射影ファイバーの正規性を示し、内部の有理二重点での寄与を数える。
-両端では対数変形により周期の一への接触を排除する。
+両端では対数変形により、付値零の根の周期が一に特殊化することを排除する
+（定理\ref{th:etype-no-end-contact}）。
 境界面の巡回被覆上の管から作る根は動く部分を整数格子として生成する
 （定理\ref{th:trace}、\ref{th:primitive-moving}）。
 これを次数公式と合わせて、例外型を除き、$D$ 型の円錐曲線束の分岐値を調べる。
@@ -162,6 +163,12 @@ $K$ 上の素因子を列と呼ぶ。指標の位数を取る完全列より列�
 
 可約値のない二列では、一般点上の二つの方程式を $G$ 上で規格化して
 二本の有理曲線 $C_x,C_u$ を得る（定理\ref{th:axes}）。
+ここでも定理\ref{th:etype-no-end-contact}を使う。同じ列の二根の比は
+例外曲線の差の周期なので、$t=0,\infty$ で二根の先頭単項式が一致することはない。
+この一つの制約から、端の位数ベクトルの原始性と同方向の端の分離がともに従う
+（定理\ref{th:criterion}）。特に多項式グラフの場合には、標準双曲線の二つの端を
+比較するだけで型 (III) を除ける（定理\ref{th:no-III}）。
+
 各曲線で $t$ が極を持つ端の数を $k_x,k_u$、有限の端を第\ref{sec:axes}節の規則で
 まとめた組の数を $m$ とすれば、$k_x+k_u+m\le4$ である。
 非アフィンなら、除去直線に合わせて表示を選ぶと (a) に帰着する
@@ -178,8 +185,8 @@ $Q=x-1,\ \deg_t P=1$ の表示を持つ。
 同型は周囲に一意に延びる（定理\ref{th:two-value-extension}）。
 長さがともに一なら二項式の表を用いる。
 零に端がある場合は、二つの横断面で $t,x,u$ の値が一致する点を数える。
-得られる交点数の公式（補題\ref{lem:zero-gram}）で長さ三の列の二候補を除き、
-零上の枝を分離する（定理\ref{th:zero-67}、\ref{th:zero-45-exclude}、\ref{th:zero-separation}）。
+得られる交点数の公式（補題\ref{lem:zero-gram}）で長さ三の列の二候補を除く
+（定理\ref{th:zero-67}、\ref{th:zero-45-exclude}、系\ref{cor:zero-finished}）。
 この二つの場合で (P) を妨げ得る周囲は、前者で $B_p$、後者で三次模型 $Y_h$ である。
 ここで $B_p$ は $\A^3$ を二次曲面 $Z(Z+1)=XY$ 上の曲線
 \[
@@ -197,7 +204,9 @@ Friedman \cite[Proposition 3.12, Theorems 3.14, 3.16]{FriedmanPairs} は
 滑らかな有理曲面と反標準の輪の対で、この周期を積分と同定し微分を記述する。
 定理\ref{th:etype-no-end-contact}では、滑らかなファイバー上の微分を
 半安定模型の対数導分で実現し、豊富類を境界に保つ二変数変形で
-特殊化を制限する。
+特殊化を制限する。具体的には、根自身の対数 Chern 類が与える変形に沿う
+周期の対数微分は符号を除き $-2$ である。一方、境界に台を持つ偏極があると、
+一に特殊化する周期はこの方向での微分も特殊ファイバー上で零になり、矛盾する。
 関連する退化の周期について、Engel--Friedman
 \href{https://arxiv.org/abs/1609.08031}{\textit{Smoothings and Rational Double Point
 Adjacencies for Cusp Singularities}}（§2, Corollary 7.9, Proposition 8.7）は
@@ -299,10 +308,13 @@ Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
 \paragraph{レンズ空間とアフィン修正}
 二列の二次式を二つの対合で貼り合わせた周囲 $Z_k$ では、
 無限遠を順序付ける二重被覆から Euler 数の絶対値が $2k+3$ の円束を作る。
-その完全 Lagrange 浸入の二重点に沿って、
-Kuo--Li \cite[Theorems 4.1, 4.3]{KuoLiMicrolocalization} の二重化と
-Ike \cite[(4.41)--(4.51)]{IkeClean} の清浄交叉の計算を使い、
-異なる二指標を選んで自己交叉の寄与を消す（補題\ref{lem:lens-sheaf}、定理\ref{th:quad-lens}）。
+補題\ref{lem:lens-sheaf}では Nadler--Shende
+\cite[\S7.2, Proposition~7.14, Theorem~7.17]{NSQuant} の尖点による二重化を用いる。
+尖点の両枝を結ぶ超局所 Hom で捻りを同定し、二つの指標を選んで
+清浄な二重点の円の寄与を消す。ここで使うのは Ike \cite[(4.41)--(4.51)]{IkeClean}
+の局所計算と佐藤の三角 \cite[Proposition~2.18]{KuoLiMicrolocalization} である。
+こうして得る直交性は二重化の幅をいくら伸ばしても保たれ、底 $S^3$ の単連結性と矛盾する
+（定理\ref{th:quad-lens}）。
 $B_p$ に対しては別稿 \cite[定理9.1]{QuadricModifications} が
 円錐点を持つ完全 Lagrange 部分集合上に直交する二対象を構成し、
 その近傍の余接束へのシンプレクティック埋め込みを排除する。本稿で使うのは双正則非同型の帰結である。
@@ -407,7 +419,7 @@ $B_p$ に対しては別稿 \cite[定理9.1]{QuadricModifications} が
 \input{sections/special-intersection}
 \input{sections/cubic-ambient}
 
-\section{レンズ空間による排除と零上の分離}
+\section{レンズ空間による排除と零上の分岐}
 \input{sections/lens-sheaf}
 \input{sections/zero-separation}
 

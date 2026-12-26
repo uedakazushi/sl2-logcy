@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-26 / v0.140（分類稿・補論集・次数評価。独立稿は v0.139）
+2026-12-26 / v0.141（分類稿・補論集・次数評価。独立稿は v0.139）
 
 [研究方針](00_research_plan.md) · [作業指示](AGENTS.md) · [研究ノート](01_research_notes.md)
 
@@ -16,6 +16,8 @@
 | [行列座標と次数の制約](papers/degree-estimates.tex) | 分類に使わない代数的な必要条件を収めた研究資料。D1–D23 の節番号を使う。 |
 
 二列の同型は、[補題5.2](papers/sections/period.tex)で函数体上の座標を交換し、[補題36.1](papers/sections/rows.tex)で垂直付値を調べてアフィン化への延長を判定する。[定理37.3](papers/sections/polyrow.tex)は、多項式グラフの列を持つ厳密な二列なら、アフィン性や除去直線の位置によらず判別曲線を標準双曲線に移せることを示す。
+
+[定理26.6](papers/sections/exceptional-deformation.tex)は輪型の両端で根の周期が一に特殊化しないことを示す。二列では同じ列の二根の比に適用し、零と無限遠での原始性と分離を得る（[定理39.1](papers/sections/criterion.tex)）。[補題45.1](papers/sections/lens-sheaf.tex)は、清浄な二重点の円を持つレンズ空間の完全浸入を二指標で排除する。両証明の検証範囲と引用の使い方は[研究ノート](01_research_notes.md)を参照。
 
 分類稿の[系46.3](papers/sections/unmarked-model.tex)は、再埋め込みを許したアフィン二列の表示 (P) と、全ての $\deg p\ge3$ について $B_p\not\simeq\mathrm{SL}_2$ となる条件 (B) の同値を証明する。[系46.5](papers/sections/summary.tex)で六項の網羅性もこの二条件と同値になる。ここまで独立稿を使わず、定理1.1の証明で定理46.4（独立稿の定理9.1）から (B) を得る。楕円型と $D_4$ 型の分類に必要な証明はそれぞれ第11–14節、第18・26–29節にある。周囲を指定しない二つの関連稿との比較は[補論C5](papers/sections/intrinsic-open.tex)に置いた。補論集と次数評価の結論を分類の前提にしていない。
 

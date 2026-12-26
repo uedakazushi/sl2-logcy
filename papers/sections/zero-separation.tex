@@ -1,132 +1,42 @@
 % !TeX root = ../sl2-logcy.tex
-\subsection{横断面の交点数と零の上の端の分離}
+\subsection{零の上の分岐と二列の帰着}
 \begin{theorem}\label{th:zero-separation}
 $U=G\setminus\{t=0\}$ がアフィンな厳密 log CY で、二列の端の型が
 $(2,1,1)$ または $(1,1,2)$、有限の端の値の一つが零であるとする。
-このとき両列は零の上で (E) を満たす。さらに、同じ列の相異なる二点で
-位数ベクトル $(a,e)$ が一致すれば $e=1$ である。
+このとき両列は零の上で (E) を満たす。さらに、同じ列で零の上の
+相異なる二点の位数ベクトル $(a,e)$ が一致すれば $e=1$ である。
 \end{theorem}
 \begin{proof}
-定理\ref{th:winding}より $(a,e)$ は原始的である。
-命題\ref{prop:automatic-zero}の冒頭の通り、交換で同方向の二点と値の一致は保たれ、
-$e$ も変わらない。単独端の場合はこれでよい。全表示で両列に零端がある場合も、
-$a=0$ の点は滑らかな開曲線上にあり、$e=1$ かつ値は相異なるので、
-$a>0$ の端だけを考える。
-
-補題\ref{lem:zero-gram}の記号を使う。第一列に同じベクトル $(a,e)$ の二端
-$i,j$ があるとする。二端の差は巻き数の核に入るので、同補題より一意に
+零の上での (E) は定理\ref{th:criterion}第二項による。
+同じ列の零の上に、同じ $(a,e)$ を持つ相異なる二点があり、$e>1$ と仮定する。
+原始性から $a\ne0$ である。このような二点の存在は $t$ を保つ同型で不変である。
+実際、補題\ref{lem:one-split-mutations}により、対応する列の根の被覆は
+$\C(t)$ 上で同型で、列の座標は $z\mapsto g(t)z^\epsilon$
+（$g\in\C(t)^*,\ \epsilon=\pm1$）で移る。従って滑らかな完備化の対応する点で
 \[
- \mathbf e_i-\mathbf e_j=\sum_C n_C b_C,\qquad n_C\in\Z
+             (a,e)\longmapsto(\epsilon a+e\ord_0g,e)
 \]
-と書ける。$e_i=e_j=e$ より $\sum_C n_Cv_C=0$ である。
-まずこの整数関係を二成分の差に絞り、次に平面上の補間で $e=1$ を示す。
-最後に二つの横断面で終結式を比較する。
+となる。
 
-\smallskip\noindent\textbf{二端の差を担う二成分。}
-式\eqref{eq:zero-row-gram}を係数 $n_C$ で両側から縮約すれば
-\[
- 2e=\sum_C k_C n_C^2+
- \int_0^\infty\left(\sum_C n_C
-      \sum_{(A,B)\in V_C} A\,\mathbf 1_{\{s<B/A\}}\right)^2ds .
-\]
-実際、二つの指示函数の積の積分に $AA'$ を掛けると $h$ になる。
-ここで滑らかな各成分について
-\begin{equation}\label{eq:zero-row-div}
-                       e\mid k_C n_C
-\end{equation}
-を示す。片側だけ縮約した式の左辺は $e(b_{Ci}-b_{Cj})$ である。
-射線を傾き $B/A$ の順に並べ、小さい側から最初の節点の射線に達するまで
-（節点がなければ最後まで）帰納する。
-$v_C=(A,B)$ に対して $\sum_{C'} n_{C'}\sum_{v'\in V_{C'}}h(v_C,v')$ で
-$h$ を一律に $A'B$ に置き換えれば $\sum n_{C'}v_{C'}=0$ により零である。
-差があるのは傾きがより小さい場合だけで、既に $e\mid k_{C'}n_{C'}$ だから
-その差の総和は $e$ の倍数である。大きい側からも同様で、
-滑らかな成分の方向は節点の閉錐の外にあるので全てを尽くす。
+型 $(1,1,2)$ では定理\ref{th:zero-two}により両列が多項式グラフとなる。
+各列の座標は完備化のパラメータで、零点も極も一つしかないから矛盾する。
+型 $(2,1,1)$ には定理\ref{th:zero-gap}を適用する。
+この帰着で系\ref{cor:zero-first}、\ref{cor:zero-four}の交換も
+命題\ref{prop:zero-reparam}の座標変換も $t$ を保つ。
+二点のある列の長さは少なくとも $2e\ge4$ だから、同定理の三候補では
+$(M,N,R,S)=(2,4,2,3)$ の第二列に限る。
+このとき $e=2$ で二点が零の上の全ての点を尽くす。
+$Q$ の最高次係数は零で単元なので、根の積の位数を取ると
+$3=S=2a$ となり矛盾する。
 
-$n_C\ne0$ の項に限る。滑らかな成分は一つにつき少なくとも $e$ を寄与する。
-節点の $v_C$ は独立である。実際、分裂節点なら一つしかなく、
-非分裂節点なら各 $v_C$ は一つの原始ベクトルの二倍で、射線は互いに異なり高々二本である。
-ゆえに滑らかな成分は少なくとも一つある。一つだけなら、方向の制限と
-$\sum n_Cv_C=0$ により非分裂節点が二つ必要である。
-傾き順に三つの $n_Cv_C$ を $(a_j,a_j s_j)$ と書けば、積分は和が零であることから
-\[
- a_1^2(s_2-s_1)+a_3^2(s_3-s_2)=|a_1a_2|(s_2-s_1)
-\]
-で、これは三ベクトルのうち任意の二つの行列式の絶対値である。
-実際、$a_1+a_2+a_3=0$ かつ $a_1(s_2-s_1)=a_3(s_3-s_2)$ である。
-滑らかな成分のベクトル $n_C v_C$ は式\eqref{eq:zero-row-div}で $e$ の倍数、
-非分裂節点のベクトルは二の倍数だから、積分だけで $2e$ 以上となり矛盾する。
-
-従って滑らかな成分はちょうど二つである。各々 $k_C n_C^2=e$ だから
-式\eqref{eq:zero-row-div}より $|n_C|=1,\ k_C=e$ である。
-積分は零なので各射線で指示函数の和の跳びが消える。
-節点の射線には他の成分がないから節点の係数は零、滑らかな二成分 $C_\pm$ は同方向となり
-\begin{equation}\label{eq:zero-twin-rows}
- n_{C_\pm}=\pm1,\qquad
- v_{C_+}=v_{C_-}=e(p,q),\qquad \gcd(p,q)=1,\qquad
- b_{C_+}-b_{C_-}=\mathbf e_i-\mathbf e_j .
-\end{equation}
-
-\smallskip\noindent\textbf{横断面上の補間。}
-$e>1$ と仮定し $C=C_+$ を取る。零端 $\nu$ に対応する一般ファイバーの各根 $\lambda$
-に $b_\lambda=b_{C\nu}$ を付す。$y_\lambda=b_\lambda/e$ とすれば
-式\eqref{eq:zero-twin-rows}と式\eqref{eq:zero-row-gram}の対角項より
-\[
- \sum y_\lambda=p+q,\qquad \sum y_\lambda^2=pq+1/e .
-\]
-$m_\lambda=\lfloor y_\lambda\rfloor,\ h_\lambda=y_\lambda-m_\lambda$ と置く。
-二行の重み付きノルムが等しいから $b_{Ci}-b_{Cj}=1$ である。
-少なくとも一方は $e$ で割れず、その端の $e$ 個の根だけで
-$\sum y_\lambda h_\lambda\ge e(1/e)^2$ となる。
-従って $W=\sum y_\lambda m_\lambda\le pq$ である。
-
-重み $p\alpha+q\beta<W$ の単項式 $x^\alpha u^\beta$
-（$\alpha,\beta\in\Z_{\ge0}$）の個数を $F(W)$ とすると
-\begin{equation}\label{eq:zero-interpolate}
-                   F(W)\le J:=\sum m_\lambda(m_\lambda+1)/2 .
-\end{equation}
-逆なら、小さい一般の $t\ne0$ でこれらの単項式の非零線形結合 $H_t$ を
-各根の定める平面の点 $(0,\lambda)$ または $(\lambda,0)$ で
-重複度 $m_\lambda$ 以上消えるように取れる。
-Taylor 係数に課す条件は計 $J$ 本で、条件の独立性は要らない。
-横断面に座標 $t,y$ を取れば、$H_t(x(t,y),u(t,y))$ は $y=0$ に近づく零点を
-重複度込みで少なくとも $\sum b_\lambda m_\lambda=eW$ 個持つ（または恒等的に消える）。
-実際、第一列の単純根 $u=\lambda$ では $xX=P$ より
-$(x,u-\lambda)=(x)$ で、$x$ の零点の重複度の和が $b_\lambda$ である。第二列も同様である。
-
-係数のノルムを一にそろえ、$t\to0$ の部分列で非零の極限 $H_0$ を取る。
-$p,q$ は互いに素なので $pq$ 未満の重みは全て異なる。
-従って $x(0,y),u(0,y)$ の位数 $ep,eq$ より、極限の位数は
-$H_0$ の最低重みの $e$ 倍で $eW$ 未満となり、Rouché の定理に反する。
-
-長方形 $[0,q]\times[0,p]$ の格子点から斜辺の両端を除き二等分すると
-$2F(pq)=pq+p+q-1$ である。除く重みは高々 $pq-W$ 個なので
-式\eqref{eq:zero-interpolate}より
-\[
- 2W-pq+p+q-1\le 2J=2W-pq+p+q-1/e-\sum h_\lambda(1-h_\lambda).
-\]
-従って
-\begin{equation}\label{eq:zero-fraction}
-                         \sum h_\lambda(1-h_\lambda)\le 1-1/e .
-\end{equation}
-$e\nmid b_{C\nu}$ となる $\nu\in\{i,j\}$ を一つ取る。
-この端だけで少なくとも $e(1/e)(1-1/e)$ を寄与するので、他の全ての端で
-$b_{C\nu'}$ は $e$ の倍数となる。従って巻き数の等式から
-$a b_{C\nu}\equiv0\pmod e$ となり、$\gcd(a,e)=1$ に反する。ゆえに $e=1$ である。
-
-\smallskip\noindent\textbf{先頭係数の比較。}
-$C_\pm$ の各横断面で $x(0,y),u(0,y)$ の先頭係数を $x_0,u_0$ とする。
-Weierstrass の準備定理により $x,u$ は単元と $y$ に関する次数 $p,q$ の
-モニック多項式の積に分かれる。$t\ne0$ が十分小さければ両多項式に共通根はない。
-二つの終結式は符号 $(-1)^{pq}$ を除いて一致し、各単元の値は $x_0,u_0$ に収束するので
-\[
- \frac{\prod_{x(t,y)=0}u(t,y)}{\prod_{u(t,y)=0}x(t,y)}
- \ \longrightarrow\ (-1)^{pq}u_0^p/x_0^q=(-1)^{pq}z_C
- \qquad(t\to0)
-\]
-となる。両式を割れば式\eqref{eq:zero-twin-rows}により左辺には二端の根の比だけが残る。
-$e=1$ だから $u/t^a$ の二端での値の比は $z_{C_+}/z_{C_-}\ne1$ である。
-第二列も同様である。
+多項式グラフの列を持つ場合には、その座標がパラメータなので二点は他方の列にある。
+定理\ref{th:polyrow}により、後者は滑らかな平面曲線 $\Gamma\simeq\Gm$ 上で
+$z=p,\ t=pq+c$（$c=\varphi(0)$）と書ける。非定数函数 $t$ は $\Gamma$ の外の二点の
+少なくとも一方に極を持つから、問題の二点の少なくとも一方は $\Gamma$ 上にある。
+そこでは $a>0$、従って $c=0$ であり、$\ord q=e-a\ge0$ となる。
+原始性と $e>1$ から等号は起こらない。従って二点のいずれでも
+$\ord p=a>0,\ \ord q=e-a>0$ であり、滑らかな $\Gamma$ の原点の上に
+相異なる二点があることになって矛盾する。
 \end{proof}
 
 \begin{corollary}\label{cor:zero-finished}
@@ -134,13 +44,12 @@ $e=1$ だから $u/t^a$ の二端での値の比は $z_{C_+}/z_{C_-}\ne1$ であ
 \begin{enumerate}
 \item 型 $(1,1,2)$ ならば、開部分は式\eqref{eq:zero-two}の二つの多項式グラフの
 模型と $t$ 上で同型である。
-\item 型 $(2,1,1)$ で、多項式グラフの列を持つ開部分への帰着ができなければ、
+\item 型 $(2,1,1)$ で、多項式グラフの列を持つ開部分と $t$ 上で同型でなければ、
 最小表示は $(M,N,R,S)=(2,4,2,3)$ であり、
 ある三次多項式 $h$ について $Y_h\simeq G$ である。
 \end{enumerate}
 \end{corollary}
 \begin{proof}
-定理\ref{th:zero-separation}で零の上の仮定が満たされたので、
 第一項は定理\ref{th:zero-two}による。第二項は
 定理\ref{th:zero-gap}、\ref{th:zero-67}、\ref{th:zero-45-exclude}と
 命題\ref{prop:zero-cubic-ambient}を順に適用すればよい。

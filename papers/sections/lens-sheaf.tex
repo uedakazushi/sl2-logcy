@@ -2,8 +2,8 @@
 ここで二列の分類に残る二つの場合を扱う。
 有限の端の値がともに非零のときは、二次式の貼り合わせ $Z_k$ に
 レンズ空間を浸入させ、$k>0$ での $G$ との双正則同型を排除する。
-値の一つが零のときは、補題\ref{lem:zero-gram}の交点数から
-零の上での分離を証明する。後者は前者の層理論から独立である。
+値の一つが零のときは、定理\ref{th:criterion}で得た端の分離と
+零ファイバーの計算から二列を帰着する。こちらには層理論を使わない。
 
 \subsection{円に沿う二重点と二つの指標}
 \label{subsec:lens-sheaf}
@@ -35,66 +35,95 @@ $t$ の正方向へ $s$ だけ動かす平行移動と層のその順像を $T_s
 各交わりは清浄な円である。実際、交叉接空間は余接束への射影で
 二枝の交叉接空間と同型である。
 
-\smallskip\noindent\textbf{使う層理論。}
+\smallskip\noindent\textbf{尖点上での二重化。}
 $\pi_1(L)=\Z/n$ の生成元には向き付けたファイバーを取る。
-$n$ は奇数なので、原始 $n$ 乗根 $\zeta$ を含む標数二の有限体 $\Bbbk$ がある。
-$\Bbbk$ 係数の階数一の局所系をこの生成元での値で表し、$\mathrm{RHom}$ は導来 Hom 複体とする。
-零切断を除いた特異台を正のスカラー倍で割り $\mathrm{SS}^{\infty}$ と書く。
-以下で扱う特異台は $\Lambda$ の有限個の互いに素な平行移動に含まれる。
-Kuo--Li \cite{KuoLiMicrolocalization} から使う事実を記す。
+原始 $n$ 乗根 $\zeta$ を含む標数二の有限体 $\Bbbk$ を取り、
+階数一の局所系を生成元での値で表す。滑らかな $\Lambda$ 上の超局所層の圏は
+局所的には複体の局所系の圏である
+（Nadler--Shende \cite[Corollary~6.4]{NSQuant}）。
+$\mathbb F_2$ 上、局所的に一次元の複体のシフトである単純対象 $E$ が
+大域的に存在し、シフトを除いて一意である。実際、その同型類の
+$\Z$ トーサーは $H^1(L;\Z)=0$ により自明で、負次数の自己 Ext はなく
+$\mathbb F_2^*=1$ だから自己同型空間も可縮である。
+係数拡大して指標 $\xi$ で捻った対象を $E_\xi$ とする。
 
-\begin{enumerate}
-\item 滑らかな $\Lambda$ に沿う超局所層の圏は局所的には係数体上の複体の圏である
-（同論文 Theorem~2.17 とその直前の量子化接触変換）。
-$\mathbb F_2$ 上、局所的に一次元の複体のシフトである単純対象の同型類は、
-シフトによる $\mathbb Z$ トーサーをなす。$H^1(L;\mathbb Z)=0$ より
-同型類を大域的に選べ、自己同型空間は可縮なので単純対象 $E$ が得られる。
-実際、一次元の複体の負次数の自己 Ext はなく、単元群 $\mathbb F_2^*$ は自明である。
-係数拡大後、局所系 $\xi$ で捻った対象を $E_\xi$ と書く。
+同論文の二重化に必要な有限射影への摂動可能性（Definition~7.10）を確認する。
+相異なる五点からなる $\Lambda$ の配置空間の次元は $15$、
+$X^5$ の小対角線の余次元は $16$ である。五点の互いに素な近傍で
+接触 Hamilton 函数の値と接触超平面への微分を独立に指定すれば、
+各点で任意の速度、従って前面への射影で任意の五つの速度を与えられる。
+配置空間の各コンパクト部分では有限個のこのような摂動で評価写像を沈め込みにできる。
+従ってパラメータ付き横断性により、この部分で小対角線を避ける条件は
+開かつ稠密である。実際、任意の小さい接触移動の像に同じ摂動を施せる。
+可算なコンパクト消尽と Baire の定理を、固定したコンパクト近傍に台を持つ
+滑らかな時間依存 Hamilton 函数に使えば、摂動後の各射影ファイバーは高々四点となる。
 
-\item $0<2a<A$ で $a/A$ が無理数となる十分小さい $a$ を選ぶ。
-同論文 Theorem~4.1 の充満忠実な二重化関手に $T_{a/2}$ とシフト $[-1]$ を施し、
-$n$ 個の $E_\xi$ の像を $F_\xi$ とする。$m$ を超局所化とすると、ある指標
-$\alpha_\xi,\beta_\xi$ に対し
+元の $\Lambda$ に対し、近くで正の接触移動 $T_s$ を使い、
+$S^*(X\times\mathbb R_v)$ に滑らかな Legendrian
 \[
- \mathrm{SS}^{\infty}(F_\xi)\subset\Lambda\cup T_a\Lambda,\qquad
- m_\Lambda F_\xi\simeq E_{\alpha_\xi},\qquad
- m_{T_a\Lambda}F_\xi\simeq T_a E_{\beta_\xi}[-1]
+ (x,t;[p:1]),r\longmapsto
+ (x,t+r^3,r^2;[p:1:-3r/2])\qquad (|r|\ll1)
 \]
-である。実際、Definition~4.19 の局所表示は
-$T_{-a/2}F_{\mathrm{loc}}\to T_{a/2}F_{\mathrm{loc}}$ の余ファイバーなので、
-両端での次数と階数は上の通りである。$E$ からの超局所 Hom を取れば
-各端の捻りは階数一の局所系で記述できる。前面を含む相対コンパクトな範囲では
-有限個の局所模型を使い、その外側では零を使えるので、$F_\xi$ はコンパクト台を持つ。
+を取る。$v>0$ での二枝は $T_{\pm v^{3/2}}\Lambda$ を与える。
+最短の弦の長さは $A$ なので、十分小さい $v>0$ で
+$a=2v^{3/2}<A/2$、$a/A$ が無理数となるように取れる。
+同論文 \cite[\S7.2, Proposition~7.14, Theorem~7.17]{NSQuant} により、
+この切片より少し先まで、非零特異台がこの尖点に沿い $v\le0$ で消える層で、
+切片の下側の枝での超局所化を指定したものが取れる。
+$E$ と $E_\xi$ を平行移動して指定した層をそれぞれ $D_0,D_\xi$ とする。
+$D_\xi$ の切片を $v^{3/2}$ だけ上に平行移動して得る層を $F_a^\xi$ と書く。
+これはコンパクト台を持つ。実際、前面の動くコンパクト集合の外では
+$v\le0$ から局所定数のまま零である。
 
-ここで得る層は有界構成可能で茎が完全である。この点は特異台からも分かる。
-実際、劣解析的前面の滑らかな超曲面部分を横切る際の茎の変化の錐は
-シフトを除き超局所茎である。前面の補集合の各点には、台の外から、
-余次元二以上の層を避け滑らかな超曲面だけを有限回横切る道で到達できる。
-従って補集合の茎は完全である。前面上の点でも、$\partial_t$ に十分近い
-一般方向の線分への制限は非特性的で、線分上の特異台は正方向だけを向く。
-始点の茎は正側の近くの茎に等しく、方向を一般に選べばそこは前面の外である。
-有界性はコンパクト台と劣解析的な有限層別化から従う。
+両端での超局所化は、$\xi$ によらない整数 $d$ に対して
+\[
+ m_\Lambda F_a^\xi=E_\xi,\qquad
+ m_{T_a\Lambda}F_a^\xi\simeq T_a E_\xi[d]
+\]
+となる。実際、尖点を含む滑らかな $\Lambda\times(-\epsilon,\epsilon)$ 上で
+$D_0\otimes_{\mathbb F_2}\Bbbk$ から $D_\xi$ への超局所 Hom は局所系である。
+切片への制限は非特性的で、各枝の余方向の近傍で $t\mapsto t\mp v^{3/2}$ により
+直積になるので、切片上での超局所 Hom を与える（同論文 Lemma~6.2、図式 (17)）。
+二枝は切片の余球面束で交わらず、尖点上で両端の包含はホモトピックだから、
+下端での局所系 $\xi$ が上端でも得られる。$D_0$ は上端でも単純であり、
+$\mathbb F_2$ 上の一意性を使えば評価写像が所望の同型を与える。
 
-\item コンパクト台の二つの層 $F,G$ に対し、十分小さい $\epsilon>0$ で
+これらの切片は完全な茎を持つ有界構成可能層である。実際、二つの劣解析的な
+前面には非零特異台を余法束の合併に含む Whitney 層別化が取れ、層は各層上局所定数である。
+前面の外の点へは台の外から余次元二以上の層を避け、滑らかな超曲面だけを
+有限回横切って到達できる。各回の茎の変化の錐はシフトを除き超局所茎だから、
+前面の外の茎は完全である。前面上でも $\partial_t$ に十分近い一般方向の
+線分は非特性的で、制限の非零特異台は正方向だけを向く。従って始点の茎は
+正側の近くの前面外の茎と同じである。台上の有限層別化から有界性も従う。
+
+\smallskip\noindent\textbf{平行移動による Hom の変化。}
+零切断を除いた特異台を正のスカラー倍で割り $\mathrm{SS}^\infty$ と書く。
+以下 $F,G$ はこのようなコンパクト台の層で、$\mathrm{SS}^\infty(F),\mathrm{SS}^\infty(G)$ はそれぞれ
+$\Lambda$ の有限個の互いに素な平行移動に含まれるとする。
+$C_{FG}(s)=\mathrm{RHom}_X(F,T_sG)$ と置く。$X\times\mathbb R_s$ 上で
+$p(x,t,s)=(x,t),\ g(x,t,s)=(x,t-s),\ q(x,t,s)=s$ とし、
+\[
+ D'F=R\mathcal Hom(F,\Bbbk_X),\qquad
+ \mathcal A_{FG}=Rq_*(p^*D'F\otimes g^*G)
+\]
+を考える。台上で $q$ は固有で、茎は $R\Gamma(X;D'F\otimes T_sG)$ である。
+二因子の非零特異台の $ds$ 成分はそれぞれ $0$ と $-\tau<0$ で、互いに逆向きにならない。
+従ってテンソル積と固有順像の特異台評価
+（Kuo--Li \cite[Proposition~2.2]{KuoLiMicrolocalization}）により、
+$\mathcal A_{FG}$ の非零特異台は負方向に限られ、$X$ 方向で打ち消し合う
+二つの余方向がある時刻、すなわち $F,T_sG$ の非零特異台が交わる時刻にしか現れない。
+従ってその茎は左連続である。一方、Verdier 双対より
+$C_{FG}(s)\simeq(\mathcal A_{GF,-s})^\vee[-4]$ は右連続である。
+ここで $\mathcal A_{GF,-s}$ は $-s$ での茎であり、$\dim X=4$ を使った。
+
+佐藤の三角（同論文 Remark~2.3、Proposition~2.18）による
+$\mathcal A_{FG,s}\to C_{FG}(s)$ は交叉のない区間では同型である。
+交叉時刻は有限個なので、十分小さい $\epsilon>0$ に対し
 \begin{equation}\label{eq:lens-jump}
-\begin{aligned}
- \mathrm{RHom}(F,T_{-\epsilon}G)&\longrightarrow
- \mathrm{RHom}(F,G)\longrightarrow
- R\Gamma(S^*X;\mu\mathrm{hom}(F,G))\xrightarrow{+1},\\
- \mathrm{RHom}(F,G)&\simeq\mathrm{RHom}(F,T_{\epsilon}G)
-\end{aligned}
+ C_{FG}(s-\epsilon)\longrightarrow C_{FG}(s)
+ \longrightarrow R\Gamma(S^*X;\mu\mathrm{hom}(F,T_sG))\xrightarrow{+1}
 \end{equation}
-を得る。これは同論文 Theorem~4.3、Propositions~2.18, 4.6 で、
-第二の矢印は超局所化である。実際、二つの特異台は十分小さい非零の移動の後で
-交わらない。交わらない区間では Hom 複体は局所定数である（同論文 Lemma~4.7）。
-以上の Reeb 流には、関係する特異台の近くで $\tau$ と一致する正の一次斉次
-Hamilton 函数を使う。$\tau>0$ 内で方向を切り替え、それ以外では
-積計量のノルムに取ればよい。量子化した流れはここで平行移動と一致する。
-実際、同論文 Theorem~3.5 により層の変形の特異台は特異台の軌跡に沿い、変形変数の余接成分は
-Hamilton 函数の負である。逆平行移動で戻すとこの成分は零となり、
-変形は定数になる。この確認は短い二重化の局所模型の内部でも使える。
-\end{enumerate}
+を得る。第二の矢印は超局所化である。
 
 清浄交叉の円に沿う $\mu\mathrm{hom}$ は、両辺を $E$ に取ると
 $\mathbb F_2$ の定数層のシフトである。ここでは
@@ -107,44 +136,15 @@ Ike \cite[(4.41)--(4.51)]{IkeClean} の局所計算だけを使う。
 交叉円では二つの持ち上げの向きが逆なのでホロノミーは $(\xi\eta)^{\pm1}$ である。
 一方、成分全体が一致するときには $\xi^{-1}\eta$ となる。
 
-\smallskip\noindent\textbf{短い二重化の両端の指標。}
-$K=R\Gamma(L;\Bbbk)$ と置く。$\xi\ne\eta$ なら $R\Gamma(L;\xi^{-1}\eta)=0$ である。
-実際、Hopf 束のファイバー上で位数 $n$ の巡回群を割れば $L$ を得る。
-被覆変換は $S^3$ のコホモロジーに自明に作用し、$n$ は係数体で可逆なので、
-不変部分を取ればよい。特に $K\simeq \Bbbk\oplus\Bbbk[-3]$ である。
-充満忠実性より
-\[
- C_{\xi\eta}(s):=\mathrm{RHom}(F_\xi,T_s F_\eta),\qquad
- C_{\xi\eta}(0)\simeq
- \begin{cases}K&\xi=\eta,\\0&\xi\ne\eta.\end{cases}
-\]
-$\xi\ne\eta$ とする。$X$ は向き付けられ、層はコンパクト台で完全な茎を持つので、
-Sabloff--Serre 双対 \cite[Proposition~4.10]{KuoLiMicrolocalization} より
-$C_{\xi\eta}(-\epsilon)$ はシフトを除き $C_{\eta\xi}(0)$ の双対であり、零である。
-式\eqref{eq:lens-jump}により $s=0$ での超局所 Hom の大域切断も零となる。
-二成分は互いに素だから $\alpha_\xi\ne\alpha_\eta,\ \beta_\xi\ne\beta_\eta$ を得る。
-従って $\alpha,\beta$ はともに指標の置換である。
-
-両置換が異なるなら $\xi\ne\eta$ で $\alpha_\xi=\beta_\eta\ne1$ となる組を取れる。
-$s=-a$ で共通成分は $\Lambda$ 一つ、その寄与は $K[-1]$ である。
-$-a<s<0$ に交叉はないので式\eqref{eq:lens-jump}から
-$C_{\xi\eta}(-a-\epsilon)\simeq K[-2]$ を得る。
-これは次数 $2,5$ の両方に非零なコホモロジーを持つ。
-他方、十分負の $s$ では台が交わらず、$s<-a$ での交叉は円だけである。
-時刻 $-A-a$ ではホロノミーが $(\alpha_\xi\beta_\eta)^{\pm1}\ne1$ なので寄与しない。
-残る各交叉は共通の平行移動で $\Lambda\cap T_{-A}\Lambda$ に戻る。
-時刻 $-A$ の二つの円では両端のシフトの差が零、
-$-A+a$ の円では始域だけに $[-1]$ がある。従って共通のシフトを除き、
-寄与し得るのは $R\Gamma(S^1;\Bbbk)$ とその $[1]$ だけである。
-式\eqref{eq:lens-jump}を順に使うと非零次数の幅は高々二となり矛盾する。
-これで $\alpha=\beta$ が従い、両端の共通の指標 $\xi$ で層を $F_a^\xi$ と書き直せる。
+$\xi\ne\eta$ のとき $R\Gamma(L;\xi^{-1}\eta)=0$ である。
+実際、各円ファイバー上でホロノミーが非自明なので $S^2$ への順像が消える。
 
 \smallskip\noindent\textbf{二重化の長さを伸ばす。}
 $\chi=\zeta,\ \psi=\zeta^2$ とする。$\xi,\eta\in\{\chi,\psi\}$ なら
 $n\ge5$ より $\xi\eta\ne1$ なので、交叉円に沿う超局所 Hom の
 大域切断は全て零である。
 $\ell=2^j a$ に対して、特異台を $\Lambda\cup T_\ell\Lambda$ に持ち、
-両端での超局所化が $E_\xi,T_\ell E_\xi[-1]$ となる
+両端での超局所化が $E_\xi,T_\ell E_\xi[d_\ell]$（$d_a=d$）となる
 コンパクト台の層 $F_\ell^\xi$ を帰納的に作る。
 $F=F_\ell^\xi$ とし、$s<0$ に対して
 $\mathrm{RHom}(T_\ell F,T_s F)$ を考える。十分負の $s$ では台が交わらず零である。
@@ -154,17 +154,17 @@ $s<0$ では二つの特異台に共通の平行移動成分はなく、
 $s=0$ では共通成分 $T_\ell\Lambda$ だけが交叉である。
 $\ell/A$ の無理性により他の交叉はない。従って超局所化は
 \[
- \mathrm{RHom}(T_\ell F,F[1])
+ \mathrm{RHom}(T_\ell F[d_\ell+1],F[1])
  \ \xrightarrow{\ \sim\ }\
  \mathrm{RHom}_{\mu\mathrm{sh}(T_\ell\Lambda)}
  (T_\ell E_\xi,T_\ell E_\xi)
 \]
 を与える。右辺の恒等射を持ち上げて結合射とする三角
 \[
- F\longrightarrow F_{2\ell}^\xi\longrightarrow T_\ell F\longrightarrow F[1]
+ F\longrightarrow F_{2\ell}^\xi\longrightarrow T_\ell F[d_\ell+1]\longrightarrow F[1]
 \]
 を取る。共通成分では結合射が同型なので中項の超局所化は消え、
-外側二成分ではそれぞれ所望の値を持つ。これで帰納が閉じる。
+外側二成分では $d_{2\ell}=2d_\ell+1$ とすれば所望の値を持つ。
 
 次に任意の $s$ に対し
 \begin{equation}\label{eq:lens-orthogonal}
@@ -181,7 +181,7 @@ $t<-B,\ t>\ell+B$ では零である。$V_\xi$ は零でない。
 もし零ならば左右の層に分離し、左だけを取って
 $\mathrm{SS}^{\infty}(D)=\Lambda$ で超局所化 $E_\xi$ のコンパクト台の層 $D$ を得る。
 $s>0$ に対し十分大きな値から $s$ を下げれば、円の交叉しかないので
-$\mathrm{RHom}(D,T_sD)=0$ を得る。しかし式\eqref{eq:lens-jump}の第二行から
+$\mathrm{RHom}(D,T_sD)=0$ を得る。しかし $s=0$ での右連続性から
 $\mathrm{RHom}(D,D)=0$ となり、恒等射に矛盾する。
 
 最後に $F=F_\ell^\chi,\ G=T_{\ell/2}F_\ell^\psi$ とし、$c=3\ell/4$ とする。
@@ -203,9 +203,13 @@ $M$ がコンパクトなので、$t$ への順像でも符号条件が保たれ
 Mayer--Vietoris により表示した同型が従う。
 
 $M$ は単連結なので、両局所系の各コホモロジー層は定数である。
-$V_\chi$ の最高非零コホモロジーへの射影と $V_\psi$ の最低非零コホモロジーからの
-射を、適当なシフトと定数層間の非零射でつなぐと非零射が得られる。
-これは式\eqref{eq:lens-orthogonal}に反する。
+$V_\chi$ の最高非零次数を $i$、$V_\psi$ の最低非零次数を $j$ とする。
+標準切断と定数層間の非零射による合成
+\[
+ V_\chi\longrightarrow H^i(V_\chi)[-i]\longrightarrow
+ H^j(V_\psi)[-i]\longrightarrow V_\psi[j-i]
+\]
+は $H^i$ 上非零である。これは式\eqref{eq:lens-orthogonal}に反する。
 \end{proof}
 
 \subsection{二次式の貼り合わせに現れるレンズ空間}

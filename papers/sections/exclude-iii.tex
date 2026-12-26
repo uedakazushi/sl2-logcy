@@ -7,123 +7,17 @@
 $U$ も厳密な log CY ではない。
 \end{theorem}
 \begin{proof}
-厳密と仮定し、定理\ref{th:structure}の射影 SNC 模型 $(Y,B_Y)$ を取る。
-有限個の単元値の除去は一般ファイバーも $R=\C[U]=\C[X]$ も変えない。
-$T=n+1,\ L=dT,\ M=2T$ とし、$t=z^{-L}$ と底変換して $z=0$ の近くで考える。
-
-\smallskip\noindent\textbf{二つの枝が出会う模型。}
-$a_0=z^T A,\ p_0=z^d p$ とする。二列の式を
+定理\ref{th:polyrow}第三項の第二列を $\Gamma_0$ 上で見ると
 \[
- \begin{aligned}
- P_0(V)&=1-z^L\varphi(z^{-T}V),\qquad R_0(S)=P_0(0)-S z^{dn}h(z^{-d}S),\\
- Q_0(S)&=R_0(S)\bigl(z^{d(n-1)}S(S-z^d\gamma)-R_0(S)\bigr)-z^{2dn}S^2
- \end{aligned}
+ p=P+P^{-1}+\gamma,\qquad q=P+h(p),\qquad t=pq+\varphi_0 .
 \]
-と取れる。実際、第二列では $p=P+Q+\gamma,\ q=P+h(p),\ PQ=1$ により
-$R_0(p_0)=z^LpP$ であり、この代入は $p_0\ne0$ 上で可逆である。
-$P_0,Q_0$ の次数は $d,M$ で、還元は $1-\varphi_d V^d,\ -(1-h_n S^T)^2$ となる。
-従って一般ファイバーの $p_0\ne0$ のチャートの模型
-$\mathcal M_0=\{a_0a_1=Q_0(p_0),\ p_0\ne0\}$ は、
-$h_n\lambda^T=1$ を満たす各 $m=(z,a_0,a_1,p_0)=(0,0,0,\lambda)$ で特異である
-（$Q_0(\lambda)$ は $z^2$ で割れる）。一般ファイバーは滑らか、特殊ファイバーは整で、
-超曲面は正規である。これはさらに $z$ の根を加えても同様である。
-
-\smallskip\noindent\textbf{交換による同じ特異点の表示。}
-$i\in\Z$ に対し、前後に交換して
+$P=(t-\varphi_0)/p-h(p)$ なので $P=0,\infty$ はこの列の正規化の相異なる二点である。
+いずれでも $p$ は単純極を持ち、$n\ge2$ より $q/p^n$ は $h$ の最高次係数 $h_n$ に収束する。
+従って両点で
 \[
- \begin{aligned}
- a_i a_{i+1}&=Q_i(p_i), &P_{i+1}(V)&=V^dP_i(Q_i(0)/V),\\
- p_{i-1}p_i&=P_i(a_i), &Q_{i+1}(S)&=S^M Q_i(P_{i+1}(0)/S)
- \end{aligned}
+  (\ord p,\ord t)=(-1,-n-1),\qquad (p^{-n-1}t)(P)=h_n .
 \]
-とする。両端の係数は常に単元だから逆向きにも解け、第\ref{sec:axes}節の通り
-$a_i,p_i$ は一般ファイバーで正則である。
-各模型 $\mathcal M_i=\{a_i a_{i+1}=Q_i(p_i),\ p_i\ne0\}$ は $m$ の近くで同型であり、
-全ての $a_i$ は $m$ で消え、各 $p_i(m)$ は還元後の $Q_i$ の非零重根である。
-実際、$p_{i+1}=P_{i+1}(a_{i+1})/p_i$ は単元であり、
-\[
- \frac{a_{i+2}}{p_{i+1}^M}=a_i+
- \frac{Q_i(P_{i+1}(0)/p_{i+1})-Q_i(p_i)}{a_{i+1}} .
-\]
-二引数の差は $a_{i+1}$ で割れ、重根ゆえ差商は $m$ で消える。逆も同様である。
-
-\smallskip\noindent\textbf{曲線の芽の熱帯化。}
-$m$ を通り $z=0$ に含まれない任意の形式的曲線の芽 $\eta$ を取る。
-$Y$ での端点を通る境界成分に、$\eta$ との交点数を $\ord_\eta z$ で割った重みを与え、
-準単項付値 $v$ とする。層を吹き上げて端点 $y$ がただ一つの境界成分 $D$ に載るようにすれば、
-$v$ は変わらず $\ord_D$ に比例し、$v(t)=-L$ である。
-体積形式は $A,p,t$ の対数微分の外積の定数倍なので、$v$ はこのトーラスの単項付値である。
-
-$y$ では $t^{-1}$ は $D$ の方程式の冪と単元の積だから、
-底変換の正規化は局所解析的に滑らかで、持ち上げた端点を垂直成分が一つだけ通る。
-その付値を $v(z)=1$ と規格化すると $v$ の単項延長である。
-実際、重み零の単項式の格子は有限指数だけ広がり、元の群環が剰余体に単射で入るから
-有限整拡大の後も核は零である。交換後の座標でも単項性は保たれる。
-交換は一変数をその逆数と他の変数の函数の積に替えるだけだからである。
-従って $\alpha_i=-v(a_i),\ \beta_i=-v(p_i)$ と置けば
-\begin{equation}\label{eq:collision-recurrence}
- \alpha_i+\alpha_{i+1}=M\max(\beta_i,0),\qquad
- \beta_{i-1}+\beta_i=d\max(\alpha_i,0).
-\end{equation}
-常に $\beta_i\ge0$ である。実際、一般ファイバーで正則な函数は端点を通る
-水平素因子に極がない（端点に水平境界はない）。よって $v(p_i)>0$ なら
-$p_i$ は端点で正則かつ零となり、$p_i(m)\ne0$ に反する。
-
-\smallskip\noindent\textbf{特異点での切断の比較。}
-$\operatorname{Pic}(U)=0$ より境界上に非常に豊富な因子を取り、基底切断を $f_j\in R$ とみる。
-$h(w)=-\min_j w(f_j)$ と置く。
-$v_*$ を $\mathcal M_0$ の特殊ファイバーの付値とする。
-これは $z$ に一、各 $a_i,p_i$ に零の重みを与える単項付値である。
-このとき
-\begin{equation}\label{eq:collision-ample}
- h(v)=-\min_j\frac{\ord_\eta f_j}{\ord_\eta z}<h(v_*).
-\end{equation}
-実際、等号は $y$ での基点自由性による。各 $z^{h(v_*)}f_j$ は一般ファイバーと
-特殊ファイバーの生成点で正則なので正規性から $m$ でも正則であり、弱い不等号を得る。
-
-もし右でも等号なら、一つは $m$ で消えず、$\mathcal M_0\dashrightarrow Y$ が
-$m$ の近くで定義される。$v_*$ の制限は lc place で、中心は $y$ を含む境界層だから
-$D$ である。従って $v=v_*$ となる。射を底変換の正規化へ持ち上げれば、
-逆写像も端点の近くで正則である。実際、$a_0,a_1,p_0$ は一般ファイバーで正則かつ
-垂直成分で位数零であり、$p_0$ は芽に沿う値から単元である。
-これは特異点の近傍と滑らかな近傍の同型を与え矛盾する。
-この厳密不等式は、さらに底変換し、芽が同じく特異点に達するように
-$a_i,a_{i+1}$ を底の冪で逆比に変えた模型に対しても成り立つ。
-その場合も特殊ファイバーの付値は $v_*$ と同様に単項的で、$z$ で規格化する。
-
-\smallskip\noindent\textbf{負の重みの位置。}
-$-v_*(f)=h(v_*)$ を満たす基底切断 $f$ を一つ選び、隣り合う $a_i,p_j$（$j=i-1,i$）で
-$z^{h(v_*)}f$ を Laurent 展開する。$z=0$ への還元 $g$ は零でなく、各項に対し
-\begin{equation}\label{eq:iii-collision-weight}
- a_i^k p_j^\ell\ \text{が $g$ に現れる}\quad\Longrightarrow\quad
- k\alpha_i+\ell\beta_j\le h(v)-h(v_*)<0
-\end{equation}
-となる。$a_i^{-I}$ ($I>0$) の係数は還元後の $Q_j^I$ の倍数である。
-実際、一般ファイバーでこの整除性が成り立ち（補題\ref{lem:wt}の証明）、
-両端の係数が単元だから還元でも保たれる。$p_j^{-J}$ と $P_i^J$ も同様である。
-
-全ての $\alpha_i$ が非負なら、隣接対 $(\alpha_i,\beta_j)=(\alpha,\beta)$ で和が最小のものを取る。
-重みは一つの離散群に属するからである。隣の対と比較すると
-式\eqref{eq:collision-recurrence}から $2\alpha\le M\beta,\ 2\beta\le d\alpha$ である。
-$g$ の両変数の極の次数を $I,J\ge0$ とする。
-$I>0$ なら上の整除性から $a_i^{-I}$ の係数の最高指数は $MI-J$ 以上で、
-その項の重みは $(M\beta-\alpha)I-\beta J\ge\alpha I-\beta J$ 以上である。
-$I=0$ でもこの下界は明らかで、対称的に最大重みは $\beta J-\alpha I$ 以上でもある。
-従って式\eqref{eq:iii-collision-weight}に反し、ある $\alpha_i<0$ を得る。
-
-この $i$ は全ての芽に使える。別の芽に対する重みを $\alpha'_i,\beta'_i$ とし、
-両端点を同時に上記の形にして同じ切断を使う。
-$\alpha_i<0$ なら $\beta_i=0$ なので、$a_i,p_i$ で書いた $g$ の各項で $k>0$ である。
-仮に $\alpha'_i\ge0$ なら $0\le\beta'_i\le d\alpha'_i$ であり、
-$\ell\ge0$ の項は重みが非負となる。$\ell=-J<0$ の項しかなければ、
-その係数は $P_i^J$ の倍数なので $k\ge1+dJ$ の項を持ち、やはり重みが非負となる。
-いずれも別の芽の式\eqref{eq:iii-collision-weight}に反する。
-
-\smallskip\noindent\textbf{最後の芽。}
-$\mathcal M_i$ で $a_i=a_{i+1}=0,\ Q_i(p_i)=0$ の枝を正規化して $m$ を通る芽を取る。
-$w=-\alpha_i>0$ とすれば $\alpha_{i+1}=w,\ \beta_i=0$ である。
-$z=s^e$ として $ew$ を整数とし、$a_i,a_{i+1}$ を $s^{-ew}a_i,s^{ew}a_{i+1}$ に替える。
-積の方程式は同じで、この芽は新しい模型でも両座標が零の特異点に達する。
-しかし新座標と $p_i$ で $v$ の重みは全て零なので、新しい特殊ファイバーの付値は
-$v$ 自身である。これは式\eqref{eq:collision-ample}に反する。
+一方、$X$ でも $U$ でも一般点上の二列は同じで、Picard 群は零である。
+厳密なら定理\ref{th:winding}の証明直後の輪型の模型が取れるので、
+定理\ref{th:etype-no-end-contact}直後の分離に反する。
 \end{proof}
