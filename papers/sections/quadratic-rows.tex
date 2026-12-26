@@ -270,6 +270,9 @@ $Z_k$ の $(t,H)$ への射を考える。底のアフィン平面の同型を�
 特に $k>0$ では、この射を $Z_0\simeq G$ の同じ構成の射に移す同型はない。
 \end{proposition}
 \begin{proof}
+この射の一般ファイバーは二点を除いた円錐曲線である。
+二点を戻して得る無限遠因子の法束から、貼り合わせの回数を読み取る。
+
 有限の $(t,H)$ 上で式\eqref{eq:quad-projective-D}、
 \eqref{eq:quad-projective-C}による射影化を使い、$\Sigma=(l=0)$ と置く。
 この射影化は射から復元できる。実際、一般点上の滑らかな円錐曲線から
@@ -288,22 +291,36 @@ $x$ について一次以下に簡約した表示が一意だからである。
 \]
 である。実際 $D\ne0$ では $W\ne0$ で $\lambda=Dx/W$、
 $C\ne0$ では $X'\ne0$ で $\mu=Cu'/X'$ である。
-これらの両立と
+貼り合わせがこの二つの座標をどう結ぶかを $CD\ne0$ 上で計算する。
+$l=0$ では一次の項が消え、式\eqref{eq:quad-H}の斉次部分から
 \[
- \frac{X'}{W}=\frac{\lambda^{2k+3}}{C^kD^{k+3}}
+  \frac{x}{W}=\frac{\lambda}{D},\qquad
+  \frac{u}{W}=\frac{\lambda^2}{D^2},\qquad
+  \frac{X}{W}=\frac{\lambda^3}{D^3}
 \]
-は、一般点で式\eqref{eq:quad-lattice}の $a=1/\lambda$ を使えば分かる。
-$l=0$ では平行移動は消え、$Z_1=U_1=0$、
-$Y=(1-CDa^2)x,\ V=(1-CDa^2)X'$ だからである。
+となる。ここで $\lambda^2-H\lambda+CD=0$ を用いた。
+この方向のベクトル $(x,u)$ に $\Theta$ の線形部分を作用させると、
+$x$ は $Hu/C-x$ に、続いて $u$ は $H(Hu/C-x)/D-u$ に移る。
+いずれも元の成分の $\lambda^2/(CD)$ 倍である。従って
+\[
+ \frac{Cu'}{X'}=\frac{CD}{\lambda}=\mu,\qquad
+ \frac{X'}{W}=\left(\frac{\lambda^2}{CD}\right)^k\frac{\lambda^3}{D^3}
+            =\frac{\lambda^{2k+3}}{C^kD^{k+3}} .
+\]
+これで二重被覆の表示が両立し、貼り合わせ一回につき
+遷移函数の $\lambda$ の指数が二だけ増えることが分かる。
 
 $\operatorname{Pic}(\Sigma)\simeq\Z$ であり、
 $D=\lambda=0$ の直線が生成元である。実際 $\lambda\ne0$ では
 $\A^1\times\Gm$ となるので、補集合の二本の直線が類群を生成する。
 両者の間の関係はこの開集合の単元から来る $\operatorname{div}(\lambda)$ だけである。
-余法線束の自明化 $l/W,\ l/X'$ の比を上式で比較すると、この類は
-符号を除いて生成元の $2k+3$ 倍である。
-実際、$l/W$ の有理切断としての因子を $D=0$ の二本で取ると、
-$\lambda$ の位数は一と零で、$D$ の位数はどちらも一だからである。
+余法線束の自明化 $l/W,\ l/X'$ の比は上で求めた $X'/W$ である。
+$D=0$ の二本の直線を $D_\lambda=(D=\lambda=0),\ D_\mu=(D=\mu=0)$ と書く。
+$\lambda$ の位数は順に一と零なので、有理切断 $l/W$ の因子は
+\[
+ kD_\lambda-(k+3)D_\mu\ \sim\ (2k+3)D_\lambda .
+\]
+ここで $D_\lambda+D_\mu=\operatorname{div}(D)$ を使った。
 従ってこの整数は射の同型で保たれる。
 この議論は周囲だけの抽象的な同型を排除するものではない。
 \end{proof}

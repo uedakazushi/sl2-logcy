@@ -16,21 +16,21 @@ $c$ の任意の零点 $s$ で $e=\ord_s c$ と置く。$\ord_s X_i\ge e/2$ を
 特に $c$ が非定数なら、零点は $0$ だけで $r_\infty=1$ である。
 \end{theorem}
 
-証明では、二つの分岐値の衝突の速さを基準に付値 $v_*$ を選ぶ。
-五つ以上の退化値が同じかそれ以上の速さで原点に近づけば、
-正則函数の最低次の項に強い制約が生じ、滑らかな三次元多様体の
-局所座標を三つ取れなくなる。
+二つの分岐値の衝突の速さに合わせて円錐曲線束の座標を拡大し、
+その剰余で正則函数の初項を調べる。この拡大が定める付値を $v_*$ とする。
+五つ以上の退化値が拡大後も有界なら、$v_*$ は閉点を中心とし、
+値 $1/4$ を持つ初項の空間は高々一次元になる。一方、体積形式から
+三つの局所座標の位数の和は一を超えず、独立な初項が二つ必要になる。
 
 \subsection{衝突点での重み}
-$t-s=\pi,\ e=\ord_s c>0$ とする。もしモノドロミーが有限位数ならば、
-第\ref{sec:signed}節の周期の計算から
+$t-s=\pi,\ e=\ord_s c>0$ とする。式\eqref{eq:etype-translation}より
+モノドロミーが有限位数であることは $u_s=0$ と同値である。
+第\ref{sec:signed}節で計算した $\lambda_i/\lambda_j$ と
+$\lambda_i\lambda_j/c$ の位数がともに零となる条件は
 \begin{equation}\label{eq:collision-balance}
  \ord_\pi\lambda_i=e/2\qquad(1\le i\le r)
 \end{equation}
-が成り立つ。実際、どの根の持ち上げも底の有限被覆に移れば不変である。
-その積分は一価だから、指数化した周期は小円上で巻き数零である。
-$\lambda_i/\lambda_j$ と $\lambda_i\lambda_j/c$ の位数がともに零となるので結論を得る。
-式\eqref{eq:collision-balance}が成立すれば全ての $X_i$ の位数は $e/2$ 以上である。
+である。このとき全ての $X_i$ の位数は $e/2$ 以上である。
 以下、より一般に $\ord_s X_i\ge e/2$ を満たす $X_i$ の個数 $q$ が
 五以上であると仮定して $G$ の滑らかさに矛盾を導く。
 
@@ -105,39 +105,48 @@ $y_0,z_0$ の総次数を $D>0$ とする。
 $\Lambda\notin\C(\xi)$ より相殺はなく $D=N$ である。
 同じ議論から $N=0$ なら $g_0\in\C[\xi]$ となる。
 
-$u\in[0,e/2]$ で重みを
+\smallskip\noindent\textbf{二つの付値の間の比較。}
+$G_s$ の付値での正則性を $v_*$ での初項の制約に変える。
+無限遠にも適用できるよう、$\lambda$ の重みを下げる幅を $d_*>0$ として
 \[
  v_u(\pi)=1,\qquad v_u(\lambda)=e/2-u,\qquad
- v_u(z)=\beta-\sigma u,\qquad
- \sigma=\frac{2(\beta-b_+)}{e}
+ v_u(z)=\beta-\sigma u\qquad (0\le u\le d_*)
 \]
-とする。$v_0=v_*$ であり、$v_{e/2}$ は $b_+$ に対応する $G_s$ の付値の延長である。
+で単項式付値を定め、$v_{d_*}(g)\ge0$ と仮定する。
+今は $d_*=e/2,\ \sigma=2(\beta-b_+)/e$ とすれば
+$v_0=v_*$、$v_{d_*}$ は $b_+$ に対応する $G_s$ の付値の延長となる。
+以下の比較では $e=\ord c$ の符号は問わない。
+
 $u\mapsto v_u(g)$ は凹である。実際、逆変換により分母は
 $\theta$ の冪と $\pi$ の有理函数の積で足り、
 $v_u(\theta)=e/2-u$ は一次函数だからである。
-零での右微分は、$g_0$ において $\Lambda,\zeta$ にそれぞれ重み $1,\sigma$ を
-付けた重み付き次数の負である。有理函数の重み付き次数は分子の最高次数から
-分母の最高次数を引いて定める。これは共通分母を払った上で、
-最小位数を与える各項の重みの右微分の最小値を取ればよい。
-従って $g_0$ の重み付き次数を $\deg_\sigma g_0$ と書けば
+$g_0$ において $\Lambda,\zeta$ に重み $1,\sigma$ を付けた重み付き次数を
+$\deg_\sigma g_0$ とする。有理函数の次数は分子と分母の最高次数の差である。
+$u=0$ での右微分は $-\deg_\sigma g_0$ に等しい。実際、共通分母を払うと、
+初項に寄与する各単項式の位数の右微分のうち最小のものを取ればよい。従って
 \[
- 0\le v_{e/2}(g)\le v_0(g)-\tfrac e2\deg_\sigma g_0
- =m-\tfrac e2\deg_\sigma g_0 .
+ 0\le v_{d_*}(g)\le m-d_*\deg_\sigma g_0 .
 \]
 
 $N>0$ なら $\Phi$ の最大と最小の指数を $h,k$ と書く。
-$\zeta^{N},\zeta^{-N}$ の二項の重み付き次数はそれぞれ
+$\zeta^{N},\zeta^{-N}$ の二項の重み付き次数は、$\deg F_0=q$ と対合の式から
 \[
- h-2N+\sigma N,\qquad -k-2N+(q-\sigma)N .
+ h-2N+\sigma N,\qquad -k-2N+(q-\sigma)N
 \]
-異なる冪の間で相殺はないので、二つの平均を取ると
+である。異なる冪の間では相殺が起きない。この二数の平均を取ると
+$\sigma$ が消え、$N=0$ の場合と合わせて
 \begin{equation}\label{eq:collision-bound}
- m\ge \frac e4 \bigl((q-4)N+h-k\bigr).
+ \frac{m}{d_*}\ge \deg_\sigma g_0\ge
+ \begin{cases}
+ ((q-4)N+h-k)/2 & N>0,\\
+ \deg_\xi g_0 & N=0
+ \end{cases}
 \end{equation}
-$N=0$ なら $m\ge(e/2)\deg_\xi g_0$ である。
+を得る。
 
 \subsection{滑らかな点での体積形式}
-以上より $v_*$ は $G$ 上に中心を持ち、位数零の函数の剰余が全て定数なので
+$d_*=e/2$ とする。$q\ge5$ だから式\eqref{eq:collision-bound}より
+$v_*$ は $G$ 上に中心を持ち、位数零の函数の剰余が全て定数なので
 中心は閉点 $p$ となる。$p$ の正則パラメータ $g_1,g_2,g_3$ を
 $\C[G]$ 内に選ぶと
 \begin{equation}\label{eq:collision-smooth}
@@ -154,18 +163,19 @@ $\pi=w^4,\ \lambda=w^{2e}\Lambda,\ z=w^{4\beta}\zeta$ と置けば
 従って少なくとも二つが $1/4$ である。
 $N=0$ で $m=1/4$ なら $g_0$ は定数となる。しかし $Y$ に関するモニック除法は
 規格化の前に $K$ 上で行えるから、定数項の位数は整数であり、これは不可能である。
-$N>0$ なら式\eqref{eq:collision-bound}から
+$m=1/4,\ N>0$ なら式\eqref{eq:collision-bound}から
 $q=5,\ e=1,\ N=1,\ h=k$ である。
-しかも上の二つの次数はともに $1/2$ であり、$h$ は一意に決まる。
+しかも $\zeta,\zeta^{-1}$ の両項の重み付き次数は平均と最大値がともに
+$1/2$ なので一致し、$h$ は一意に決まる。
 従って位数 $1/4$ の二つのパラメータがあれば、
 定数係数の線形結合で最高係数を消せる。対合から最低係数も同時に消えるので、
 線形結合の位数は $N=0$ の排除により真に上がる。
 この操作で正則パラメータの一つを取り替えると式\eqref{eq:collision-smooth}に反する
 （元の三つ全てが $1/4$ のときは二つを取り替える）。
 よって $q\le4$ であり、式\eqref{eq:collision-balance}は起こらない。
-これで $\epsilon_s=1$ となり、定理\ref{th:charge}と系\ref{cor:few-negative}から
-零点は一つで $r_\infty=1$ である。さらに命題\ref{prop:etype-good}より
-$q_H=0$ なので式\eqref{eq:charge-defects}から $s=0$ に限る。
+従って各零点で $u_s\ne0$、すなわち $\epsilon_s=1$ である。
+式\eqref{eq:charge-defects}が零点の個数の不等式を与え、
+補題\ref{lem:finite-periods}より零点は $0$ に限られ、その場合 $r_\infty=1$ である。
 これで定理\ref{th:collision}が従う。
 
 \subsection{無限遠で規格化した五つの退化値が有界な場合}
@@ -253,15 +263,10 @@ $\mu=v_*(g)$ と置く。第\ref{sec:collision}節の最高係数の計算を
 $\alpha^{10e}F$ の剰余の次数は $q=5$ である。
 $g$ は一般点上で $X,Y,Z$ の多項式であり、$J$ で $y$ の次数を一以下にすれば、
 $\alpha^{-4\mu}g$ は正則係数の $x,y,u$ の多項式である。
-その剰余を $g_0$ とする。式\eqref{eq:collision-bound}と同じ記号で、
-凹性と右微分の計算より
-\[
- \frac{\mu}{a-e/2}\ \ge\
- \begin{cases}
- (N+h-k)/2 & N>0,\\
- \deg_x g_0 & N=0 .
- \end{cases}
-\]
+その剰余を $g_0$ とする。式\eqref{eq:collision-bound}を $\ord_\rho c=-e$、
+$d_*=a-e/2>0$、$q=5$ として用いる。
+$N>0$ ならば $\mu\ge(a-e/2)N/2>0$、
+$N=0$ ならば $\mu\ge(a-e/2)\deg_x g_0$ である。
 従って $\mu\ge0$、等号なら $g_0$ は定数である。
 $v_0$ の延長で $\alpha,x,y,u$ は全て正の位数を持つので、
 $v_0(g)\ge0$ であり、その剰余は必ず定数となる。

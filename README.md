@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分と補空間問題
 
-2026-12-26 / v0.141（分類稿・補論集・次数評価。独立稿は v0.139）
+2026-12-26 / v0.142（分類稿・補論集・次数評価。独立稿は v0.139）
 
 [研究方針](00_research_plan.md) · [作業指示](AGENTS.md) · [研究ノート](01_research_notes.md)
 
@@ -10,14 +10,16 @@
 
 | 文書 | 内容と参照先 |
 | --- | --- |
-| [分類稿](papers/sl2-logcy.tex) | 1頁の定理1.1と2頁の[分類図](papers/sections/classification-tree.tex)から六項の実現条件と同型判定をたどる。[第46節](papers/sections/summary.tex)で網羅性と分離を証明する。定理1.2と[交換の公式](papers/sections/swap.tex)は補空間問題の例。 |
+| [分類稿](papers/sl2-logcy.tex) | 1頁の定理1.1、2頁の[分類図](papers/sections/classification-tree.tex)、7頁の目次から六項の実現条件と同型判定をたどる。[第46節](papers/sections/summary.tex)で網羅性と分離を証明する。定理1.2と[交換の公式](papers/sections/swap.tex)は補空間問題の例。 |
 | [二次曲面に沿うアフィン修正](papers/quadric-modifications.tex) | 分類を用いずに読める独立稿。定理3.1は微分同相型。次数三以上では定理9.1が円錐近傍の埋め込みと標準球面との双正則同型を排除する。定理1.1は全空間から三次元多様体の標準余接束へのシンプレクティック埋め込みを全て排除する。 |
 | [開部分の幾何とアフィン修正](papers/complements.tex) | 補論集。C1–C2 は次数と円錐曲線束、C3–C4 は表示と数値条件を明記した局所模型、C5 は周囲の認識、C6 は一致する端の局所模型、C7–C8 は三極と節点の別の議論、C9–C11 は例外面、対合、加法群作用。 |
 | [行列座標と次数の制約](papers/degree-estimates.tex) | 分類に使わない代数的な必要条件を収めた研究資料。D1–D23 の節番号を使う。 |
 
-二列の同型は、[補題5.2](papers/sections/period.tex)で函数体上の座標を交換し、[補題36.1](papers/sections/rows.tex)で垂直付値を調べてアフィン化への延長を判定する。[定理37.3](papers/sections/polyrow.tex)は、多項式グラフの列を持つ厳密な二列なら、アフィン性や除去直線の位置によらず判別曲線を標準双曲線に移せることを示す。
+補空間問題だけを読む場合は、定理1.2から第4–6節に進める。[構成とホモトピー型](papers/sections/family.tex)、[一般ファイバーからの係数の復元](papers/sections/period.tex)、[交換写像と特異スキーム](papers/sections/swap.tex)で証明が完結する。単元階数二の分類も第2–3節で完結する。[式 (3.1)](papers/sections/conic.tex) は三次ホモロジーから判別曲線の種数と端の数を同時に制限する。
 
-[定理26.6](papers/sections/exceptional-deformation.tex)は輪型の両端で根の周期が一に特殊化しないことを示す。二列では同じ列の二根の比に適用し、零と無限遠での原始性と分離を得る（[定理39.1](papers/sections/criterion.tex)）。[補題45.1](papers/sections/lens-sheaf.tex)は、清浄な二重点の円を持つレンズ空間の完全浸入を二指標で排除する。両証明の検証範囲と引用の使い方は[研究ノート](01_research_notes.md)を参照。
+一般の二列の同型は、[補題5.2](papers/sections/period.tex)で函数体上の座標を交換し、[補題36.1](papers/sections/rows.tex)で垂直付値を調べてアフィン化への延長を判定する。[系39.12](papers/sections/nonaffine-iso.tex)で交換を有限回で打ち切れる理由を示す。[定理37.3](papers/sections/polyrow.tex)は、多項式グラフの列を持つ厳密な二列なら、アフィン性や除去直線の位置によらず判別曲線を標準双曲線に移せることを示す。
+
+[定理26.6](papers/sections/exceptional-deformation.tex)は輪型の両端で根の周期が一に特殊化しないことを示す。[Fricke 型](papers/sections/fricke.tex)では消滅球面の周期に適用し、零ファイバーの滑らかさを導く。二列では同じ列の二根の比に適用し、零と無限遠での原始性と分離を得る（[定理39.1](papers/sections/criterion.tex)）。[補題45.1](papers/sections/lens-sheaf.tex)は、清浄な二重点の円を持つレンズ空間の完全浸入を二指標で排除する。両証明の検証範囲と引用の使い方は[研究ノート](01_research_notes.md)を参照。
 
 分類稿の[系46.3](papers/sections/unmarked-model.tex)は、再埋め込みを許したアフィン二列の表示 (P) と、全ての $\deg p\ge3$ について $B_p\not\simeq\mathrm{SL}_2$ となる条件 (B) の同値を証明する。[系46.5](papers/sections/summary.tex)で六項の網羅性もこの二条件と同値になる。ここまで独立稿を使わず、定理1.1の証明で定理46.4（独立稿の定理9.1）から (B) を得る。楕円型と $D_4$ 型の分類に必要な証明はそれぞれ第11–14節、第18・26–29節にある。周囲を指定しない二つの関連稿との比較は[補論C5](papers/sections/intrinsic-open.tex)に置いた。補論集と次数評価の結論を分類の前提にしていない。
 
@@ -38,7 +40,7 @@ latexmk -norc -r .latexmkrc papers/degree-estimates.tex
 
 ## 検算
 
-Python 3 と SymPy 1.14.0 で確認した。次のループは[分裂時の重みの相殺と無限遠の巡回](scripts/check_cycle.py)、[交換同型](scripts/check_swap.py)、[二チャートと円錐](scripts/check_unmarked.py)、[二列と端](scripts/check_affine_ends.py)、[第44節の代入と補論C8の別証](scripts/check_node.py)、次数評価の計算を含む20本を実行する。三次模型の二つの掲載コードは [check_cubic_pell.py](scripts/check_cubic_pell.py) が読み込む。
+Python 3 と SymPy 1.14.0 で確認した。次のループは[分裂時の重みの相殺と無限遠の巡回](scripts/check_cycle.py)、[交換同型と特異スキーム](scripts/check_swap.py)、[楕円型の鎖の交点公式と鉛筆](scripts/check_elliptic.py)、[二列の交換の周期と打ち切り](scripts/check_exchange.py)、[二チャートと円錐](scripts/check_unmarked.py)、[二列と端](scripts/check_affine_ends.py)、[第44節の二次形式・合同式と補論C8の別証](scripts/check_node.py)、次数評価の計算を含む20本を実行する。三次模型の二つの掲載コードは [check_cubic_pell.py](scripts/check_cubic_pell.py) が読み込む。
 
 ~~~sh
 for f in scripts/check_*.py; do python3 -I -B "$f" || exit 1; done

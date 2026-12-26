@@ -4,8 +4,11 @@
 定理\ref{th:structure}の状況で $\ell=1$ とし、以下では $G$ 上の因子を $D=(f=0)$、
 $g\colon Y\to\mathbb P^1$ を $f$ の延長とする。一般の $t$ で
 $Y_t=g^{-1}(t)$ の境界が一本の滑らかな楕円曲線 $E$ である場合を扱う。
-水平な境界成分を $H$ と書く。この場合には開部分のアフィン性に加え、
-$0,\infty$ の両端の退化と $D$ の特異点にも制限がある。
+水平な境界成分を $H$ と書く。楕円型の分類では、まず $H$ を起点に両端の
+境界面を並べ、零の側のどの面が $D$ の付値を表すかを調べる。
+次に第\ref{sec:ends}節で両端の重複度からこの面を特定し、
+第\ref{sec:reconstruction}節で両端の間に反標準系の切断を延ばして $G$ の座標を作る。
+面を特定する際にも切断を延ばす際にも、隣接する面の交曲線上で因子の次数を測る。
 
 \begin{theorem}\label{th:elliptic}
 $U=G\setminus D$ である。$g|_H$ は積 $E\times\mathbb P^1$ の第二射影に同型で、
@@ -48,6 +51,7 @@ $0\to\mathcal O_W(K_W)\to\mathcal O_W\to\mathcal O_A\to0$
 従って切断は互いに交わらないままで、各ブローアップは一方の切断上で行われる。
 
 \begin{proof}[定理\ref{th:elliptic}の証明]
+\noindent\textbf{水平境界によるアフィン性。}
 $Y^*=g^{-1}(\Gm)$ と置く。$\operatorname{Pic}(U)=0$ より
 $\operatorname{Pic}(Y^*)$ は $H$ の制限で生成される。
 一般ファイバー上の有効非零因子 $H|_{Y_t}$ と豊富因子の交点数は正なので、
@@ -57,6 +61,7 @@ $Y^*$ 上の豊富因子は $H$ の正の倍数と線形同値である。
 随伴公式から各 $t\in\Gm$ について $-K_{Y_t}\sim H|_{Y_t}$ である。
 一般の $Y_t$ は滑らかな有理曲面なので $1\le d\le9$ を得る。
 
+\smallskip\noindent\textbf{鎖と重複度。}
 $g$ と $g|_H$ は一般ファイバーの連結性と Stein 分解から全てのファイバーが連結である。
 $H$ 上には $0,\infty$ のファイバーの被約台 $A_0,A_\infty$ があり、
 随伴公式から $K_H+A_0+A_\infty\sim0$ である。上の曲面の事実よりこれらは二本の切断である。
@@ -74,9 +79,9 @@ $\operatorname{Pic}(Y)$ は境界成分で生成され、$g^*s|_{V_r}\sim0$ で�
 $Y$ の豊富因子は $V_r$ 上で $C_{r-1}$ の有理数倍と $\Q$ 線形同値である。
 その係数は正なので $V_r$ は del Pezzo 曲面である。
 
-$m_0=0$ と置く。$1\le j<r$ で $g^*s$ を $V_j$ の一般の母線に制限すると
+$m_0=0$ と置く。$1\le j<r$ で $g^*s$ を $V_j$ の一般の母線 $F_j$ に制限すると
 \[
- m_j\mid m_{j-1}+m_{j+1}
+ m_{j-1}+m_{j+1}=-m_j(V_j\cdot F_j)
 \]
 を得る。従って隣り合う重複度の最大公約数は常に $m$ であり、$m$ は全重複度を割る。
 $s=0$ において、$G$ 上の因子 $D$ の付値 $v$ は $Y$ 上に中心を持ち、
@@ -131,8 +136,26 @@ $V_r$ は $\mathbb P^2$ または $\mathbb P^1\times\mathbb P^1$ である。
 \eqref{eq:elliptic-degrees} が従う。
 \end{proof}
 
-\subsection{零ファイバーを戻す射}
-次に $s=0$ の鎖を用いて $G$ への双有理写像を調べる。
+\subsection{鎖に沿う交点数と零ファイバーを戻す射}
+各端 $s$ で、境界に台を持つ因子 $A$ の $V_j$ での係数を $a_j$ とする。
+$V_0=H,\ m_0=0$ とし、次の整数を使って $A$ の制限を記述する。
+\[
+ \Delta_j(A)=m_ja_{j-1}-m_{j-1}a_j\quad(1\le j\le r).
+\]
+$A$ にファイバー全体の倍数を加えても $\Delta_j(A)$ は変わらない。
+実際、$A-(a_j/m_j)g^*s$ を $V_j$ に制限すると
+\begin{equation*}
+ m_j A|_{V_j}\sim
+ \Delta_j(A) C_{j-1}-\Delta_{j+1}(A) C_j
+ \quad\text{（末端では第二項を省く）}.
+\end{equation*}
+$(C_{j-1}^2)_{V_j}=m_jd$ であり、中間面の二切断は交わらない。従って
+\begin{equation*}
+ A\cdot C_{j-1}=d\Delta_j(A)\quad(1\le j\le r),\qquad
+ A\cdot F_j=\frac{\Delta_j(A)-\Delta_{j+1}(A)}{m_j}\quad(1\le j<r).
+\end{equation*}
+中間面の母線 $F_j$ に関する第二式は第\ref{sec:reconstruction}節で用いる。
+まず第一式から、零の鎖の一部を残して $U$ に $D$ を付け加える射を作る。
 \begin{theorem}\label{th:filling}
 定理\ref{th:elliptic}の仮定の下で、$H$ と零ファイバーの交曲線のブローアップを
 必要に応じて繰り返せば、ある $i$ について $\ord_D=\ord_{V_i}$ となる。
@@ -155,19 +178,21 @@ $v(f)=1$ より中心を通る垂直成分は一枚で、その重複度は一�
 $H$ の狭義変換に対する $v$ の値は一つ減る。この操作を繰り返せば前者になり、
 定理\ref{th:elliptic}は新しい鎖にも適用できる。
 
-$Y'=g^{-1}(\A^1)$ 上で、境界に台を持つ因子
-$A=\alpha H+\sum m_j\lambda_j V_j$ に対し
+\smallskip\noindent\textbf{射の構成。}
+$Y'=g^{-1}(\A^1)$ 上で $0\ne a\in\C[G]$ の主因子を、境界に台を持つ部分
+$A=\alpha H+\sum_j m_j\lambda_jV_j$ とそれ以外の部分 $R$ に分ける。
+$a$ は $U$ 上正則なので $R$ は有効である。$C_j$ は $V_{j+1}$ 上自己交点数が正の
+既約曲線ゆえネフであり、$R|_{V_{j+1}}$ は有効である。従って
 \[
- A\cdot C_j=m_j(\lambda_j-\lambda_{j+1})d_{j+1}\qquad(1\le j<r)
+ d m_jm_{j+1}(\lambda_j-\lambda_{j+1})
+ =d\Delta_{j+1}(A)=A\cdot C_j=-R\cdot C_j\le0\qquad(1\le j<r).
 \]
-である。実際、$\lambda_{j+1}g^*0$ を引いて $V_{j+1}$ 上で計算すればよい。
-$0\ne a\in\C[G]$ の主因子を $A+R$（$R$ は境界成分を含まない）と書くと、
-$R$ は有効で、$C_j$ は $V_{j+1}$ 上自己交点数が正の既約曲線ゆえネフだから
-$A\cdot C_j=-R\cdot C_j\le0$。従って $j\ge i$ では
-$\lambda_j\ge\lambda_i=\ord_D(a)\ge0$ となり、$a$ は $W$ 上正則である。
-これで射 $h\colon W\to G$ を得た。
+よって $j\ge i$ では $\lambda_j\ge\lambda_i=\ord_D(a)\ge0$ となる。
+従って $a$ は $W$ 上正則であり、射 $h\colon W\to G$ を得る。
 
-逆に $\operatorname{Pic}(U)=0$ を用いて相対甚豊富因子を上の $A$ の形に書き、
+\smallskip\noindent\textbf{固有性。}
+相対甚豊富因子には逆向きの単調性が成り立つ。
+$\operatorname{Pic}(U)=0$ を用いてこれを上の $A$ の形に書き、
 $m_i=1$ より主因子 $g^*0$ の倍数を引いて $\lambda_i=0$ とする。
 今度は $\alpha>0$ かつ各 $A\cdot C_j>0$ なので、$A$ の正の部分の台は
 ちょうど $Y'\setminus W$ である。鎖の中で係数零の $V_i$ が正の部分と負の部分を
@@ -178,6 +203,7 @@ $b$ の近くで正則で $b$ で消える。従って $Y'\times_{\A^1}G$ 内の
 $\operatorname{pr}_1^*(1/a)\cdot\operatorname{pr}_2^*a=1$ により $b$ 上に点を持たない。
 ゆえにグラフは閉で、$Y'\to\A^1$ の固有性から $h$ も固有である。
 
+\smallskip\noindent\textbf{例外集合と特異点。}
 $h$ の Jacobian 因子は $\operatorname{div}_W(\Omega)=\sum_{j>i}(m_j-1)V_j$ である。
 従って $i=r$ なら固有双有理かつエタールで同型となる。
 $i<r$ なら連結な射影集合 $\bigcup_{j>i}V_j$ は一点 $p\in D$ に写り、

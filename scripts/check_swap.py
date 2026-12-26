@@ -1,8 +1,8 @@
-"""Finite checks of the exchange formula and the singular scheme (v0.9)."""
+"""Finite checks of the exchange formula and the singular scheme."""
 from fractions import Fraction
 from itertools import product
 
-from sympy import cancel, diff, groebner, symbols
+from sympy import QQ, cancel, diff, groebner, symbols
 
 
 def H(q, u, s):
@@ -37,8 +37,12 @@ def check():
         assert exchange(q, a, coeff, p1) == p
     for a, q in product(range(3, 9), repeat=2):
         m = a-1
-        g = (-1)**(q-1)*u**q + 7*x**m*(1-x) - x*u*t
-        basis = groebner([g, diff(g, x), diff(g, u), diff(g, t)], t, x, u)
+        g = (-1)**(q-1)*u**q + k*x**m*(1-x) - x*u*t
+        basis = groebner([g, diff(g, x), diff(g, u), diff(g, t)],
+                         t, x, u, order="lex", domain=QQ.frac_field(k))
+        expected = [x*u, x**m, u**q, t*x-(-1)**(q-1)*q*u**(q-1),
+                    t*u-k*m*x**(m-1)]
+        assert set(basis.exprs) == set(expected)
         def vanishes(poly):
             return basis.reduce(poly)[1] == 0
         assert vanishes(x*u) and vanishes(x**m) and vanishes(u**q)

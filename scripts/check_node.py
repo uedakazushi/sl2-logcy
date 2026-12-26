@@ -7,7 +7,7 @@ Cases 2 and 3 refer to the ramification index in case 45.
 """
 from fractions import Fraction
 from itertools import product
-from math import gcd
+from math import gcd, isqrt
 
 HALF = Fraction(1, 2)
 
@@ -173,6 +173,7 @@ def diagonal_terms():
         e, f = sum(row[:2]), sum(row[2:])
         assert sum(v*v for v in row) == norm
         assert e*f + gcd(e, f) == diagonal != norm
+    # The additional local test in 01_research_notes.md.
     for b, c in [(3, 1), (0, 1), (1, 2)]:
         a, d = 3*c-b, b
         e, f = a+b, 2*c+d
@@ -182,11 +183,48 @@ def diagonal_terms():
         e, f = a+b, 3*c
         assert a+3*b == 5*c and gcd(e, f) == 1
         assert a*a + b*b + 3*c*c - e*f == surplus
-    print("Section 44: both unramified and all six ramified diagonal tests verified.")
+    print("Section 44: two unramified rows and the six alternative substitutions verified.")
+
+
+def ramified_forms():
+    """Recover the binary forms from the weighted Gram diagonals in section 44."""
+    assert {-x*x % 7 for x in range(7)} == {0, 3, 5, 6}
+    for index, determinant, discriminant, factor in [(2, 3, 21, 3), (3, 6, 56, 1)]:
+        def evaluate(b, c):
+            if index == 2:
+                a, d = 3*c-b, b
+                assert a+3*b == 3*c+2*d
+                e, f = a+b, 2*c+d
+                norm = a*a+b*b+2*c*c+d*d
+            else:
+                a = 5*c-3*b
+                assert a+3*b == 5*c
+                e, f = a+b, 3*c
+                norm = a*a+b*b+3*c*c
+            return e, f, norm-e*f
+
+        e1, f1, A = evaluate(1, 0)
+        e2, f2, C = evaluate(0, 1)
+        B = evaluate(1, 1)[2] - A - C
+        assert abs(e1*f2-e2*f1) == determinant
+        assert (A, B, C) == {2: (3, -9, 5), 3: (10, -24, 13)}[index]
+        assert B*B-4*A*C == discriminant != isqrt(discriminant)**2
+        # All residues modulo 3 and 7, and the possible factor 2 in the gcd.
+        for b, c in product(range(42), repeat=2):
+            e, f, delta = evaluate(b, c)
+            assert delta == A*b*b+B*b*c+C*c*c
+            assert (delta+(factor*c-2*b)**2) % 7 == 0
+            if e % 3 == f % 3 == 0:
+                assert (b-c) % 3 == (delta+c*c) % 3 == 0
+            if gcd(b, c) == 1:
+                assert determinant % gcd(e, f) == 0
+                assert delta not in (0, gcd(e, f))
+        print("Section 44: index", index, "form", (A, B, C), "discriminant", discriminant)
 
 
 if __name__ == "__main__":
     diagonal_terms()
+    ramified_forms()
     run(67)
     run(45)
     ramified_norms()

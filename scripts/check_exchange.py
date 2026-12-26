@@ -1,4 +1,6 @@
-"""Verify coordinate identities for the two-row exchanges with mn < 4."""
+"""Coordinate identities and finite tests of the valuation arguments in §39."""
+from itertools import product
+
 from sympy import cancel, symbols
 
 
@@ -17,6 +19,58 @@ def check(m, period):
     print(f"m={m} pairs={period} x'=x u'=({scale})*u")
 
 
+def exchange(row, other):
+    shift = sum(max(v, 0) for v in other)
+    return tuple(shift - v for v in row)
+
+
+def check_two_values():
+    """The same alternating exchanges must match both marked fibers."""
+    steps = 0
+    for m in range(2, 22):
+        for e in range(1, m + 1):
+            # Multiply all valuations by the ramification index e.
+            for start in (0, 1):
+                c = [(e,), (1,)*e + (0,)*(m-e)]
+                d = [(e,), (0,)*m]
+                for k in range(100):
+                    if d == [(-e,), (0,)*m]:
+                        assert c[0] == (0,), (m, e, start, k)
+                    j = (k + start) % 2
+                    for pair in (c, d):
+                        pair[j] = exchange(pair[j], pair[1-j])
+                    steps += 1
+    print(f"Two marked fibers: {steps} simultaneous states checked")
+
+
+def check_cutoff():
+    """Check both orders for mn >= 4, m+n <= 6, entries in [-2, 2]."""
+    cases = periodic = 0
+    for m in range(1, 6):
+        for n in range(1, 7-m):
+            if m*n < 4:
+                continue
+            for vector in product(range(-2, 3), repeat=m+n):
+                initial = vector[:m], vector[m:]
+                a, b = initial
+                rising = False
+                for k in range(12):
+                    # Compare Z_i and Z_(i+1) using the signed squares.
+                    x, y = sum(a), sum(b)
+                    up = len(b)*x*abs(x) < len(a)*y*abs(y)
+                    assert not rising or up, (initial, k)
+                    rising = up
+                    a, b = b, exchange(a, b)
+                    if k == 3:
+                        returns = (a, b) == initial
+                assert returns != rising, initial
+                periodic += returns
+                cases += 1
+    print(f"Valuation pairs: {cases} checked, {periodic} return after four exchanges")
+
+
 if __name__ == "__main__":
     for degree, count in [(1, 5), (2, 6), (3, 4)]:
         check(degree, count)
+    check_two_values()
+    check_cutoff()

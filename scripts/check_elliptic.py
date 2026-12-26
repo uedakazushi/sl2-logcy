@@ -12,6 +12,27 @@ def check_ends():
     return len(possibilities)
 
 
+def check_chain():
+    """Compare intersection on a ruled component with the minors in §§11, 13."""
+    left, m, right, d = sp.symbols("m_prev m m_next d", positive=True)
+    a, b, c, shift = sp.symbols("a_prev a a_next shift")
+    # (C_prev, C_next) are disjoint sections with squares md and -md.
+    # V_j restricted to itself is determined by the full fiber.
+    self_restriction = -sp.Matrix([left, right]) / m
+
+    def restrict(x, y, z):
+        return sp.Matrix([x, z]) + y*self_restriction
+
+    A = restrict(a, b, c)
+    delta, successor = m*a - left*b, right*b - m*c
+    assert sp.expand(m*d*A[0] - d*delta) == 0
+    assert sp.expand(m*sum(A) - (delta - successor)) == 0
+    shifted = restrict(a + shift*left, b + shift*m, c + shift*right)
+    assert (shifted - A).applyfunc(sp.expand) == sp.zeros(2, 1)
+    # The backwards recursion in (13.1) forces degree zero on a ruling.
+    assert sp.cancel(sum(A).subs(a, (left + right)*b/m - c)) == 0
+
+
 def check_pencils():
     T, t = sp.symbols("T t")
     A = (1, 2, 4, 7)
@@ -34,5 +55,6 @@ def check_pencils():
 
 if __name__ == "__main__":
     count = check_ends()
+    check_chain()
     check_pencils()
-    print(f"{count} degree/multiplicity pairs, 3 pencil determinants, 12 degrees and leading coefficients: OK")
+    print(f"{count} degree/multiplicity pairs, chain identities, 3 pencil determinants, 12 degrees and leading coefficients: OK")

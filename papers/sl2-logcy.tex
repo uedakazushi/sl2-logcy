@@ -3,7 +3,8 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
 \usepackage{tikz}
 \usepackage[margin=24mm]{geometry}
-\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\definecolor{refblue}{HTML}{164D78}
+\usepackage[unicode,pdfusetitle,linktoc=all,colorlinks=true,allcolors=refblue]{hyperref}
 \setlength{\emergencystretch}{2em}
 \numberwithin{equation}{section}
 \newtheorem{theorem}{定理}[section]
@@ -27,57 +28,53 @@
 \newcommand{\lc}{\operatorname{lc}}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の log Calabi--Yau 開部分と補空間問題}
 \author{}
-\date{2026年12月26日\quad v0.141（研究草稿）}
+\date{2026年12月26日\quad v0.142（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
-$\mathrm{SL}_2(\C)$ の厳密な log Calabi--Yau 開部分を、補集合の滑らかさや
-純余次元性を仮定せず、抽象代数多様体として分類する。
-楕円型と $D_4$ 型では同型が周囲に一意に延びる。分裂トーラスを含む
-一般ファイバーを持つ場合には、滑らかな因子と特異な因子で補空間が同型な例を構成する。
-分類の網羅性を一系列のアフィン修正の認識に帰着し、別稿の非同型定理を用いる。
+$\mathrm{SL}_2(\C)$ の厳密な log Calabi--Yau 開部分を抽象同型で分類する。
+補集合の滑らかさや純余次元性は仮定しない。単元群と一般ファイバーの交叉形式から
+六つの場合を区別し、それぞれの実現条件と同型判定を与える。
+楕円型と $D_4$ 型では同型が周囲に一意に延びる。一方、二列の点配置を交換すると、
+滑らかな因子と特異な因子の補空間が同型になる。
 \end{abstract}
 
 \section{序論}
-複素数体上で $G=\{xb+rz=1\}\subset\A^4_{x,b,r,z}$ と置く。
-これは $\mathrm{SL}_2$ であり、線形座標変換で $\sum_{j=1}^4 x_j^2=1$ とも書ける。
-空でない開部分 $U\subset G$ が、滑らかな射影多様体 $Y$ と被約単純正規交叉（SNC）因子 $B$ により
-$U=Y\setminus B,\ K_Y+B\sim0$ と書けるとき、$U$ を厳密な log Calabi--Yau（log CY）と呼ぶ。
-同型には埋め込み、体積形式、単元の基底を保つことを課さない。
+複素数体上で $G=\mathrm{SL}_2=\{xb+rz=1\}\subset\A^4$ と置く。
+空でない Zariski 開部分 $U\subset G$ が、滑らかな射影多様体 $Y$ と
+被約単純正規交叉（SNC）因子 $B$ により $U=Y\setminus B,\ K_Y+B\sim0$ と書けるとき、
+$U$ を厳密な log Calabi--Yau（log CY）と呼ぶ。
+本稿の問題は、このような $U$ を抽象代数多様体として分類し、
+その同型がどこまで埋め込みを決めるかを調べることである。
 
-単元階数 $\ell=\operatorname{rank}(\Gamma(U,\mathcal O)^*/\C^*)$ は補集合の素因子の数に等しく、
-その素因子だけを $G$ から除くとアフィン化 $X$ を得る。
-$\ell=1$ のとき、除いた素因子の方程式 $t$ は定数倍を除いた単元群を生成する。
-一般の複素ファイバー $S$ に対し
+単元階数 $\ell=\operatorname{rank}(\Gamma(U,\mathcal O)^*/\C^*)$ は
+$G\setminus U$ の素因子の数に等しく、それらだけを除くとアフィン化 $X$ を得る。
+$\ell=1$ のときはこの素因子の方程式 $t$ を取る。
+$t:U\to\Gm$ の一般の複素ファイバーを $S$、一般点上のファイバーを $S_K$ とし、
+$K=\C(t)$ と置く。交叉形式の根基と商格子、および一般点上の単元階数を
 \[
  R=\rad H_2(S,\Z),\qquad L=H_2(S,\Z)/R,\qquad
- r=\operatorname{rank}\big(\Gamma(S_K,\mathcal O)^*/K^*\big)
- \quad(K=\C(t))
+ r=\operatorname{rank}\bigl(\Gamma(S_K,\mathcal O)^*/K^*\bigr)
 \]
-と置く。$R$ は交叉形式の根基、$S_K$ は一般点上のファイバーである。
-$t$ の自由度は定数倍と反転だけなので、$R,L,r$ は同型不変である。
+と書く。単元群の生成元は定数倍と反転を除いて一意なので、これらは同型不変である。
 
 \begin{theorem}[完全分類]\label{th:complete}
 $G$ の厳密な log CY 開部分は、次頁の分類図の六項に重複なく分かれる。
 第一項は $\ell=2,3$ の場合である。$\ell=1$ では、第二項は
 $\operatorname{rank}R=2$ の楕円型、第三項は $\operatorname{rank}R=1,\ L\simeq D_4$ の場合であり、
-それぞれ七次元、五次元の族をなす。残る場合は $S_K$ が分裂トーラスを含み、
+それぞれ七次元、五次元の族をなす。残る場合は $S_K$ が分裂トーラス $\Gm^2$ を開部分として含み、
 $r=2,1,0$ に応じて第四、第五、第六項となる。
 $U\ne X$ が起こるのは第五、第六項だけで、そのとき $X\setminus U\simeq\A^1$ である。
 
-第六項の四族とその同型判定は次の通りである。
+第六項は次の四族からなる。同型判定は次頁の各項の参照先に示す。
 \begin{enumerate}
 \renewcommand{\labelenumi}{(\alph{enumi})}
-\item 式\eqref{eq:family}の $X$ と $c\ne0$ の $X^\circ$。
-条件\eqref{eq:R}を課す（定理\ref{th:necessity}、\ref{th:class}）。
-\item 式\eqref{eq:ad-family}の $U_{D,B}$ で $\deg D,\deg B\ge2$。
-$B$ と $1+B(0)+D$ の非零根を単純とする
-（命題\ref{prop:ad-family}、\ref{prop:ad-family-iso}）。
-\item 定理\ref{th:polyrow-standard}の (II) で同定理の厳密性条件を満たすもの
-（定理\ref{th:polyrow-II-iso}）。
-\item 定理\ref{th:line-row}の一次の直線型で
-$i\ge1,\ \deg\beta\ge i+2$、$\beta$ の非零根が全て単純なもの
-（命題\ref{prop:line-iso}、\ref{prop:line-row-types}）。
+\item 条件\eqref{eq:R}を満たす式\eqref{eq:family}の $X$、および $c\ne0$ のときの $X^\circ$。
+\item 式\eqref{eq:ad-family}の $U_{D,B}$ で $\deg D,\deg B\ge2$、
+$B$ と $1+B(0)+D$ の非零根が全て単純なもの。
+\item 定理\ref{th:polyrow-standard}の (II) で同定理の厳密性条件を満たすもの。
+\item 定理\ref{th:line-row}の一次の直線型で $i\ge1,\ \deg\beta\ge i+2$、
+$\beta$ の非零根が全て単純なもの。
 \end{enumerate}
 \end{theorem}
 \input{sections/classification-tree}
@@ -91,7 +88,7 @@ $u=z-1$ とし、$a,q\ge2,\ \kappa\in\C^*$ に対し
  D_{a,q}=\{u(r+P_q(z))=\kappa x^{a-1}(x-1)\}\subset G
 \]
 と置く。右の記号では $\kappa$ を省略した。
-\begin{theorem}\label{th:counter}
+\begin{theorem}[補空間の同型と因子の非同型]\label{th:counter}
 $G\setminus D_{a,q}$ と $G\setminus D_{q,a}$ は同型な厳密 log CY であり、
 そのホモトピー型は常に $S^1\vee S^3\vee S^3$ である。
 この系列の補空間の同型類は順序を忘れた次数対 $\{a,q\}$ と $\kappa$ で一意に決まる。
@@ -101,14 +98,18 @@ $D_{2,q}$ は滑らかで、$D_{q,2}$ は一本の直線に沿って特異であ
 この例では、方程式の両辺の差を $t$ とすると、交換により $t$ は $\kappa/t$ に移る（命題\ref{prop:swap}）。
 一般点上の二列の根の積から底の写像を決め、各列を定める有理函数の零点と極から
 交換が全体の同型になる条件を求める（定理\ref{th:class}）。
-二因子は特異スキームの冪零指数で区別する。
+両因子が特異な場合にも、特異スキームの冪零指数が二つの順序を区別する。
 
 \subsection{証明の構成}
-第\ref{sec:open}節でアフィン化が付け加える曲線を調べ、
-第\ref{sec:conic}節で第一項を分類する。定理\ref{th:counter}の証明は
-第\ref{sec:family}--\ref{sec:swap}節だけで読める。
-以下では $\ell=1$ の分類を、一般ファイバーの型の決定と、
-その型を実現する三次元多様体の復元とに分けて説明する。
+開部分の同型はアフィン化 $X$ に一意に延びる。そこで $X$ を決めた上で、
+どの曲線を除けるか、またそれらが $X$ の自己同型で移り合うかを調べる。
+単元が二つ以上独立なら $U=X$ である。特に $\ell=2$ では単元の写像が円錐曲線束を定め、
+その判別曲線の種数と端を一つの不等式\eqref{eq:conic-budget}で抑えられる
+（第\ref{sec:open}、\ref{sec:conic}節）。
+
+以下の分類では $\ell=1$ とする。一般ファイバーの型を決めた後、
+単元の零点と極の両方で退化を調べ、三次元多様体を復元する。
+定理\ref{th:counter}の証明だけなら第\ref{sec:family}--\ref{sec:swap}節で完結する。
 \paragraph{楕円型と輪型の分岐}
 単元を射影対上の射に延ばすと、境界の垂直成分は $0,\infty$ の上に集中する。
 一般ファイバーの境界は楕円曲線か有理曲線の輪である。閉包との対の完全列から
@@ -119,8 +120,9 @@ $D_{2,q}$ は滑らかで、$D_{q,2}$ は一本の直線に沿って特異であ
 
 楕円型では両端の境界面が鎖をなす。
 二つの末端の重複度は $1,2$ である。この非対称性と二次式の鉛筆の判別式から
-次の表示を得る（定理\ref{th:ends}、\ref{th:reconstruction}、\ref{th:quadrics}、系\ref{cor:quad-aut}）。
-\begin{theorem}\label{th:ell-main}
+次の表示を得る。ここでは線形座標変換で $G$ を $\sum_{i=1}^4x_i^2=1$ と書く
+（定理\ref{th:ends}、\ref{th:reconstruction}、\ref{th:quadrics}、系\ref{cor:quad-aut}）。
+\begin{theorem}[楕円型の標準形]\label{th:ell-main}
 楕円型の全ての開部分はアフィンである。$G$ の自己同型で座標を選び直せば
 \[
  U=\left\{\sum x_i^2=1,\quad
@@ -143,11 +145,12 @@ $D,E$ 型に共通するのは、根 $\alpha$ の周期 $\varphi(\alpha)$ から
 \eqref{eq:etype-balance}である。有限非零値では水平境界が分かれるときも
 射影ファイバーの正規性を示し、内部の有理二重点での寄与を数える。
 両端では対数変形により、付値零の根の周期が一に特殊化することを排除する
-（定理\ref{th:etype-no-end-contact}）。
+（定理\ref{th:etype-no-end-contact}）。例えば Fricke 三次曲面の零ファイバーに
+特異点があれば、消滅球面の周期が一に近づくので、この制約に反する。
 境界面の巡回被覆上の管から作る根は動く部分を整数格子として生成する
 （定理\ref{th:trace}、\ref{th:primitive-moving}）。
 これを次数公式と合わせて、例外型を除き、$D$ 型の円錐曲線束の分岐値を調べる。
-特に $r\ge5$ で分岐値が衝突するときは零でしか衝突できず、
+特に階数五以上の $D$ 型で分岐値が衝突できるのは零の上だけであり、
 無限遠の周期の極の総次数は高々一になる。この制約と境界の付値の比較が
 高階数を排除する（定理\ref{th:etype-none}、\ref{th:constant}、\ref{th:collision}、
 系\ref{cor:D-complete}）。
@@ -196,42 +199,37 @@ $Q=x-1,\ \deg_t P=1$ の表示を持つ。
 二チャートを比較すると $Y_h\simeq B_{h/2}$ となる。
 この統合により (P) は全ての $\deg p\ge3$ に対する $B_p\not\simeq G$ と同値になる
 （命題\ref{prop:one-ambient}、系\ref{cor:single-test}）。
+第\ref{sec:summary}節では、この非同型を使う前に、(P) と六項の網羅性が同値であることを示す。
+最後に別稿 \cite[定理9.1]{QuadricModifications} の双正則非同型から結論を得る。
 
 \subsection{先行研究との関係}
 \paragraph{曲面の周期と退化}
-根の周期には Gross--Hacking--Keel \cite[Definition 1.5]{GHK} の境界への制限を使う。
-Friedman \cite[Proposition 3.12, Theorems 3.14, 3.16]{FriedmanPairs} は
-滑らかな有理曲面と反標準の輪の対で、この周期を積分と同定し微分を記述する。
-定理\ref{th:etype-no-end-contact}では、滑らかなファイバー上の微分を
-半安定模型の対数導分で実現し、豊富類を境界に保つ二変数変形で
-特殊化を制限する。具体的には、根自身の対数 Chern 類が与える変形に沿う
-周期の対数微分は符号を除き $-2$ である。一方、境界に台を持つ偏極があると、
-一に特殊化する周期はこの方向での微分も特殊ファイバー上で零になり、矛盾する。
-関連する退化の周期について、Engel--Friedman
-\href{https://arxiv.org/abs/1609.08031}{\textit{Smoothings and Rational Double Point
-Adjacencies for Cusp Singularities}}（§2, Corollary 7.9, Proposition 8.7）は
+根の周期は境界への制限 \cite[Definition 1.5]{GHK} で定義する。
+滑らかな有理曲面と反標準の輪の対では Friedman
+\cite[Proposition 3.12, Theorems 3.14, 3.16]{FriedmanPairs} が積分表示と微分を与えた。
+Engel--Friedman \cite[§2, Corollary 7.9, Proposition 8.7]{EngelFriedman} は
 Hirzebruch--Inoue 曲面を含む III 型の反標準対で周期の微分と平滑化に沿う延長を扱う。
-ここでは特殊面の全成分が有理的で水平境界も退化し得るので、
-射影的な半安定模型上で必要な変形を構成する。
-有限非零値では Brieskorn \cite{Brieskorn68} の
-有理二重点の同時解消とモノドロミーを使う。ここで必要なのは
-内部と境界で異なる接触の寄与、およびそれらの大域的な次数の等式
-\eqref{eq:etype-balance}である。
-
+本稿では特殊面の全成分が有理的で、水平境界も退化し得る。
+定理\ref{th:etype-no-end-contact}では射影半安定模型の対数導分を用いて
+境界に偏極を保つ二変数変形を構成する。根自身の対数 Chern 類の方向では、
+周期の対数微分は滑らかなファイバー上で $\pm2$ だが、周期が一に特殊化すれば
+特殊ファイバー上で零となる。これが両端での矛盾を与える。
+有限非零値では Brieskorn \cite{Brieskorn68} の同時解消とモノドロミーを用い、
+内部と境界の接触を区別して次数公式\eqref{eq:etype-balance}を得る。
 
 \paragraph{補空間の同型とアフィン修正}
-Blanc--Furter--Hemmig \cite[定理1]{BFH} は平面上の幾何的既約閉曲線の
-補空間の同型が平面に延びないとき、両曲線がアフィン直線の開部分に同型であることを示した。
-本稿の二列の交換は三次元の $G$ 上で起こり、因子そのものの滑らかさが変わり得る
-（定理\ref{th:counter}）。二列の長さを独立に動かすと、開部分の同型判定には
-一般ファイバー上の二組の点配置と単元の値がともに必要になる（定理\ref{th:class}）。
-Poloni \cite[Theorem 1.1(2), §3]{Poloni} は $\A^n$ ($n\ge3$) で
+Blanc--Furter--Hemmig \cite[定理1]{BFH} によれば、平面上の幾何的既約閉曲線の
+補空間の同型が平面に延びない場合、両曲線はアフィン直線の開部分に同型である。
+$\A^n$ ($n\ge3$) では Poloni \cite[Theorem 1.1(2), §3]{Poloni} が
 滑らかな超曲面と特異な超曲面の補空間が同型になる例を与えた。
-同論文の具体例では積に現れる変数を可逆化し、超曲面の方程式の値を座標にして
-一次の変数を消去すると、補空間にアフィン直線を因子とする稠密開集合がある。
-そのような開集合上で零点のない最高次形式は直線の無限遠で二位の極を持つので、
-本稿の厳密な条件を満たさない。Blanc--van Santen \cite[§§4--5]{BVS} は
-$\mathrm{SL}_2$ のアフィン修正による表示を使い、アフィン平面の埋め込みと周囲の自己同型を調べた。
+その例では積の変数を可逆化し、超曲面の方程式の値を座標にして一次の変数を消去すると、
+補空間の稠密開集合がアフィン直線を因子に持つ。零点のない最高次形式が直線の無限遠で
+二位の極を持つため、厳密な log CY にはならない。
+定理\ref{th:counter}では $G$ 内の厳密な log CY で補集合の滑らかさが変わる。
+この族の同型判定には二組の点配置と単元の値を使う（定理\ref{th:class}）。
+
+Blanc--van Santen \cite[§§4--5]{BVS} は $\mathrm{SL}_2$ のアフィン修正による表示を使い、
+アフィン平面の埋め込みと周囲の自己同型を調べた。
 とくに同論文の補題2.2は、滑らかなアフィン二次曲面上の直線 $\nu_p$ の同値条件を
 $\deg p\ge3$ で決定する。修正 $B_\varphi$ の中心はこの直線である。
 本稿では、例外面を保つ同型が修正前の三次元空間の同型に降りることを示し、
@@ -253,12 +251,10 @@ Casals--Murphy \cite{CasalsMurphy} の柔軟性から閉完全球面の非存在
 
 \paragraph{開曲面と点配置}
 Gross--Hacking--Keel の Looijenga 対の Torelli 定理 \cite[Theorem 1.8]{GHK}
-では標識と錐の情報が役割を果たす。トーリック模型での周期の記述および
-余次元二を除く同型については \cite[Theorems 3.9, 5.5]{Cluster} も参照されたい。
-本稿では開曲面のコンパクトな二サイクルを直接使い、射影対への同型の延長を仮定しない。
-三次元上で単元の値を動かすことが係数の復元に重要である。
-定理\ref{th:base}には \cite[Definition 1.5]{GHK} の束の制限による周期を用いる。
-そこで必要なのは Galois 作用を保った周期の非定数性であり、Torelli 定理は用いない。
+は標識と錐の情報を使う。トーリック模型での周期と余次元二を除く同型については
+\cite[Theorems 3.9, 5.5]{Cluster} も参照されたい。本稿では開曲面のコンパクトな
+二サイクルを使うので、射影対への同型の延長は仮定しない。単元の値を動かすと
+係数を復元でき、定理\ref{th:base}でも Galois 作用を保った周期の非定数性で足りる。
 
 先行する研究稿 \cite[§§11--13]{AK} には $A_1,A_2$ 型 Milnor ファイバーの
 SNC 因子補空間で二成分以上の場合の分類、および一成分で二列の点を持つ曲面族の構成がある。
@@ -276,27 +272,22 @@ $\A^3$ の del Pezzo ファイブレーションへの完備化を構成し、�
 $G$ であり、さらに一つのファイバーを除いて厳密な対を持つことが次数の制約を生む。
 
 \paragraph{射影対と大域的な復元}
-単元の写像はここでは準 Albanese 写像である。対数小平次元零の場合の
-川又の定理 \cite[Theorem 10.1]{Fujino} から、単元階数の上界と
-一般ファイバーの既約性が同時に従う。さらに単元階数一のとき、
-Fujino--Gongyo \cite[Theorem 3.6]{FG} によるモジュライ部分の数値的半正値性から、
-単元の有限非零値の上では垂直境界がないことを導く。楕円型ではこれに階乗性を合わせて
-アフィン性を得る。両端を含めて切断を持ち上げるときには
-相対消滅定理 \cite[Theorem 3.2.9]{FujinoKV} を用いる。
-二次式の同型判定だけでは一般の単元を扱えないので、
-$G$ 自身の Hodge--Deligne 多項式と Euler 数を二段階で使い、
-係数の次数に上限を設けずに定理\ref{th:ell-main}の表示を得る。
+単元の写像は準 Albanese 写像である。対数小平次元零の場合の川又の定理
+\cite[Theorem 10.1]{Fujino} から単元階数の上界と一般ファイバーの既約性を得る。
+階数一では Fujino--Gongyo \cite[Theorem 3.6]{FG} によるモジュライ部分の数値的半正値性が
+有限非零値の上の垂直境界を排除する。楕円型ではさらに階乗性からアフィン性を導き、
+相対消滅定理 \cite[Theorem 3.2.9]{FujinoKV} で両端を含めて切断を持ち上げる。
+$G$ の Hodge--Deligne 多項式と Euler 数を順に使うことで、
+係数の次数を仮定せずに定理\ref{th:ell-main}の表示が得られる。
 
-Cantat--Loray \cite[Theorem 3.1]{CantatLoray} は個々の Fricke 三次曲面で
-三つの対合が生成する群と自己同型群の関係を調べた。ここでは異なる曲面間の写像を
-一般点上で比較し、単元の底への作用から五つの係数を復元する。
-さらに一般点上でこの型が現れることだけから、全空間 $G$ 上の関数を
-決定する点が第\ref{sec:quartic}節の問題である。
-また可約値を持つ場合には、Dubouloz--Finston \cite[Theorem 2.5]{DF} の
-アフィン三次元多様体の判別と関連して、平面曲線に沿う留数で周囲の体積形式の周期を計算する。
-アフィン化の差を滑らかと示す際に、対数標準中心をなす曲線には
-Fujino \cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、
-それ以外は特殊ファイバーの二つの曲面模型の間で極を追跡する。
+Cantat--Loray \cite[Theorem 3.1]{CantatLoray} は個々の Fricke 三次曲面で三対合が
+生成する群と自己同型群の関係を調べた。本稿では異なる曲面の間の写像を一般点上で比較し、
+底への作用から五つの係数を復元する。さらに第\ref{sec:quartic}節では、一般点上の型から
+全空間 $G$ 上の函数を決定する。可約値がある場合には Dubouloz--Finston
+\cite[Theorem 2.5]{DF} の判別と関連して、平面曲線に沿う留数から体積形式の周期を計算する。
+$X\setminus U$ の滑らかさには、対数標準中心なら Fujino
+\cite[Theorem 9.1(3)]{FujinoCenters} の半正規性を使い、それ以外では特殊ファイバーの
+二つの曲面模型の間で極を追う。
 
 単根条件の必要性には、Gross--Hacking--Keel のトーリック模型の存在定理
 \cite[Proposition 1.3]{GHKmirror}を、三次元のコンパクト化の各垂直境界面に適用する。
@@ -321,6 +312,19 @@ $B_p$ に対しては別稿 \cite[定理9.1]{QuadricModifications} が
 これらの判別と独立に得られる行列成分の次数制約は別冊に譲る。
 
 
+\clearpage
+\pdfbookmark[0]{目次}{contents}
+\begingroup
+  \setcounter{tocdepth}{1}
+  \makeatletter
+  \renewcommand*{\l@section}{\@dottedtocline{1}{0pt}{2.7em}}
+  \makeatother
+  \small
+  \setlength{\baselineskip}{13.8pt}
+  \tableofcontents
+\endgroup
+\setcounter{tocdepth}{3}
+\clearpage
 \pdfbookmark[0]{単元とアフィン化}{group-open}
 \input{sections/open}
 \input{sections/conic}

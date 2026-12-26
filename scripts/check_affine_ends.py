@@ -7,6 +7,10 @@ L = lambda x, y: N*x*x - M*N*x*y + M*y*y
 D = M*N*q*a - M*q*b - N*p*a
 det = p*b - q*a
 assert expand(L(p,q)*L(a,b) - (D**2 + M*N*D*det + M*N*det**2)) == 0
+twice_B = M*N*(p*b+q*a)-2*(N*p*a+M*q*b)
+assert expand(twice_B-2*D-M*N*det) == 0
+assert cancel(twice_B/(p*a)-M*(q/p-b/a)**2+L(1,q/p)+L(1,b/a)) == 0
+assert expand(4*L(p,q)*L(a,b)-twice_B**2-M*N*(4-M*N)*det**2) == 0
 assert expand(L(a, N*a-b) - L(a,b)) == 0
 assert expand(L(M*b-a, b) - L(a,b)) == 0
 print("Polar identity and invariance under the two exchanges: OK")
@@ -97,6 +101,20 @@ u1 = H*x1/D-u
 assert cancel(u1-C*a*x1-(u-C*a*x)/(C*D*a**2)) == 0
 assert cancel(x1-D*a*u1-(x-D*a*u)*C*D*a**2) == 0
 print("Quadratic involutions, conic charts and eigenspaces: OK")
+
+# On the divisor at infinity put W=1 and diagonalize the gluing itself.
+# X'/W starts at lam**3/D**3 and gains lam**2/(C*D) at every gluing.
+lam = symbols("lam")
+H = lam+C*D/lam
+x0 = lam/D
+u0 = (H*x0-C)/D
+X0 = (H*u0-C*x0)/D
+x1 = H*u0/C-x0
+u1 = H*x1/D-u0
+assert cancel(u0-lam**2/D**2) == cancel(X0-lam**3/D**3) == 0
+assert cancel(C*u0/X0-C*D/lam) == 0
+assert cancel(x1/x0-lam**2/(C*D)) == cancel(u1/u0-lam**2/(C*D)) == 0
+print("Degree 2k+3 of the conormal bundle: initial ratio and multiplier OK")
 
 X, Y, Z, lam, mu, v, f = symbols("X Y Z lam mu v f")
 def lift(X, Y, Z):

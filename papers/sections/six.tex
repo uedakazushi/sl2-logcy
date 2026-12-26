@@ -1,13 +1,30 @@
 % !TeX root = ../sl2-logcy.tex
 \section{例外型と \texorpdfstring{$D$}{D} 型の周期}\label{sec:etype}
-$D_r$ ($r\ge4$) と $E_l$ ($l=6,7,8$) に共通する制約は、根の周期の積
-$\mathcal P_S(1)=\prod_{\alpha\in\Phi}(1-\varphi(\alpha))$
-の主因子から得られる。両端では対数変形で周期の一への接触を排除し
-（定理\ref{th:etype-no-end-contact}）、有限非零値では射影ファイバーの正規性を示し、
-同時解消で接触次数を計算する（定理\ref{th:etype-normal}、\ref{th:etype-local-contact}）。
-こうして得る次数公式\eqref{eq:etype-balance}により、両型で水平境界の分裂を排除する。
+各根の周期は多価でも、全ての根について取った積
+\[
+ \mathcal P_S(1)=\prod_{\alpha\in\Phi}(1-\varphi(\alpha))
+\]
+は第\ref{sec:base}節により $\mathbb P^1$ 上の非零有理函数である。
+局所的な枝ごとにこの積の零と極を数える。周期が一に近づけば零が生じ、
+周期が極を持てばその位数だけ極に寄与する。
+前者の総次数を特異ファイバーから計算すると、後者の総次数が決まる。
+これが $D_r$ ($r\ge4$) と $E_l$ ($l=6,7,8$) に共通する次数公式\eqref{eq:etype-balance}である。
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+底の点 & 周期が一に近づく根 & 証明 \\
+\midrule
+$0,\infty$ & なし（輪型全般） & 対数変形、定理\ref{th:etype-no-end-contact} \\
+$s\in\Gm$ & 内部の有理二重点の消滅根 & 同時解消、定理\ref{th:etype-normal}、\ref{th:etype-local-contact} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+次数公式から、水平境界が有限非零値で分裂しないことが従う（命題\ref{prop:etype-good}）。
+$D_r$ 型にはこの結論と次数公式を第\ref{sec:words}節以降で用いる。
 $E_l$ 型ではさらに零での良い還元を導き、被覆上の特殊面と $G$ の零ファイバーの付値を
-比較して矛盾を得る（定理\ref{th:etype-none}）。最初に、この最後の議論に必要な
+比較して矛盾を得る（定理\ref{th:etype-none}）。まずこの最後の議論に必要な
 例外型のモノドロミーを調べる。
 \subsection{例外型での放物部分群}
 \begin{corollary}\label{cor:parabolic-coxeter}

@@ -4,7 +4,7 @@
 \begin{proposition}\label{prop:etype-good}
 $D_r$ ($r\ge4$) または $E_l$ 型が実現すれば $q_H=0$ である。
 さらに $E_l$ 型では
-$\epsilon_0=0$ であり、 $T_0|_L=1$ ならば $r_\infty=1$ である。
+$\epsilon_0=0$ であり、$T_0|_L=1$ ならば $r_\infty=1$ である。
 \end{proposition}
 \begin{proof}
 \smallskip\noindent\textbf{次数公式。}
@@ -210,19 +210,23 @@ $G=\mathrm{SL}_2(\C)$ の単元階数一の厳密な log CY 開部分で、輪�
 そのような開部分があると仮定する。命題\ref{prop:etype-good}により
 補題\ref{lem:etype-good-model}の模型を取れる。
 命題\ref{prop:etype-finite}より $m=1,2,3$ であり、$m=3$ なら $l=6$ である。
+特殊面 $\mathcal S_0$ は平面の $l$ 点を吹いて Euler 数一の節点三次曲線の
+狭義変換を除いたものだから、$\chi_c(\mathcal S_0)=l+2$ である。
+この特殊面と $G$ の零ファイバーの付値が一致すれば Euler 数を直接比較できる。
+異なる場合には、特殊面が $G$ 上の一点に縮むことを使って被覆の次数を絞る。
 
 \smallskip\noindent\textbf{被覆変換。}
 $\mu_m$ の一般点上の半線形作用は $\mathcal S$ に延びる。
-実際、被覆変換 $\sigma$ は $\Xi$ を保つ。
-これは元の三形式の引き戻しが $\Xi$ の非零定数倍だからである。
-$\ord_V\circ(\sigma^{-1})^*$ が $\ord_V$ と異なるとする。
-この付値は $\sigma^*P$ ($P\in\Gamma(\mathcal S,\mathcal O)$) で非負なので
-補題\ref{lem:etype-pole}より全ての $\sigma^*P$ は正則で
-特殊面で定数になる。アフィン性から $\sigma$ は射に延びて特殊面を一点に写す。
-ところが $u\Xi$ は $\mathcal S$ の零点のない体積形式で、引き戻しも
-その定数倍なので収縮は不可能である。よって付値を保ち、
-一般点上の正則函数のうちその位数が非負のもの全体を保つ。
-これが $\mathcal S$ の座標環なので作用が延びる。
+実際、被覆変換 $\sigma$ は $u$ を一の冪根倍し、元の三形式の引き戻しの
+定数倍である $\Xi$ を保つ。従って $v_\sigma=\ord_V\circ(\sigma^{-1})^*$ は
+$v_\sigma(u)=1,\ \ord_{v_\sigma}\Xi=-1$ を満たす。
+$P\in\Gamma(\mathcal S,\mathcal O)$ に対し
+\[
+ v_\sigma(\sigma^*P)=\ord_V P\ge0 .
+\]
+$v_\sigma=\ord_V$ なら正規性により、そうでなければ補題\ref{lem:etype-pole}により、
+いずれも $\sigma^*P$ は $\mathcal S$ 上正則である。
+よって全ての被覆変換がこのアフィン模型の座標環を保つ。
 
 この作用の $\mathcal S_0$ への制限は忠実である。
 実際、$\operatorname{Pic}(\mathcal S)$ から一般面と特殊面の Picard 群への
@@ -255,9 +259,9 @@ $p$ での三つの局所座標の引き戻しを $u b_1,u b_2,u b_3$ と書け�
 その微分の外積は $u^2$ で割れる。従って $m-1\ge2$、すなわち $m=3,\ l=6$。
 このとき $u^2$ で割った外積はどこでも零にならないので、
 三つの $b_i$ は特殊面上で同時には消えない。
-ところが $\chi_c(\mathcal S_0)=8$ である。実際、平面の六点のブローアップから
-Euler 数一の節点三次曲線を除いたものである。
-三は八を割らないので位数三の作用に固定点がある。
-各 $u b_i$ は被覆変換で不変だから、固定点では三つの $b_i$ が全て消え、矛盾する。
+一方 $\chi_c(\mathcal S_0)=8$ なので位数三の作用に固定点がある。
+実際、なければ作用は自由で商への三重被覆により Euler 数が三の倍数になる。
+生成元が $u$ を $\zeta u$ に移すとき、各 $u b_i$ は不変なので
+$b_i$ は $\zeta^{-1}b_i$ に移る。従って固定点では三つの $b_i$ が全て消え、矛盾する。
 これで全ての場合を排除した。
 \end{proof}

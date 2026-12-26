@@ -15,7 +15,10 @@ $G$ の自己同型で座標を取り直すと
 
 \subsection{両端での切断の選択}
 定理\ref{th:ends}の模型と両端の鎖を使う。両端の添字は必要なときに限り明記する。
-各鎖に沿って整数 $a_j$ を
+求める因子 $P$ は、一般ファイバーでは反標準因子を切り、中間面では母線と
+直交するものとしたい。従って第\ref{sec:elliptic}節の交点数の式で
+$\Delta_1(P)=1$、$\Delta_j(P)=\Delta_{j+1}(P)$ とすればよい。
+さらに末端で係数が重複度より小さくなるように、各鎖に沿って整数 $a_j$ を
 \begin{equation}\label{eq:det-path}
  a_0=1,\qquad m_j a_{j-1}-m_{j-1}a_j=1\quad(1\le j\le r),\qquad
  a_r=\begin{cases}0& (t=0),\\1& (t=\infty)\end{cases}
@@ -45,7 +48,7 @@ $H$ での制限が各点で基底となる四切断を局所的に取る。
 \begin{proof}
 $H=E\times\mathbb P^1$ であり、$E$ 上の次数四の束の類は
 $\mathbb P^1$ に沿って一定なので、射影束の Picard 群の公式から表示が従う。
-$1\le j<r$ での制限は、$g^*s$ を用いて自己交叉項を消すと
+$1\le j<r$ での制限は $\Delta_j(P)=\Delta_{j+1}(P)=1$ より
 \[
  P|_{V_j}\sim_{\Q}(C_{j-1}-C_j)/m_j
 \]
@@ -55,8 +58,9 @@ $H$ 側から順に適用すると、どの交曲線でも制限は $L$ であ�
 末端では $P|_{V_r}\sim_{\Q} C_{r-1}/m_r$ であって、Picard 群に捩れがないから
 零で反標準束、無限遠で $\mathcal O(1,1)$ である。
 内点上では $P$ は相対豊富な $H$ に一致し、中間面では次数四の束の引き戻しで、
-両末端では豊富である。従って $P$ は $g$ に関してネフかつ大きい。
+両末端では豊富である。従って $P$ は $g$ に関してネフであり、一般ファイバー上で豊富だから相対的に大きい。
 
+ここで $P-H$ に対する消滅を得るには、両端で全ての垂直成分を一度ずつ加えればよい。
 $0<\epsilon\ll1$ とし $R=P+\epsilon g^*([0]+[\infty])$ とする。
 $Y$ は滑らかで $g$ は固有全射、$R$ は $P$ と同じく相対ネフかつ相対的に大きい。
 全ての成分で $\epsilon m_j<1$ とすれば、小数部分は SNC の台を持ち、
@@ -115,11 +119,17 @@ $G\to\mathcal S\cap\{h\ne0\}$ は各ファイバー上同型なので同型で�
 \subsection{無限遠での極と判別式の次数}
 \begin{proof}[定理\ref{th:reconstruction}の証明]
 補題\ref{lem:defect}の $\delta(t)$ を式\eqref{eq:family-quadrics}に適用する。
-$\chi_c(G)=0$、無限遠の楕円曲線の Euler 数も零で、一般ファイバーは
+有限値で測った判別式の次数と、無限遠の切断の極から測った次数を比較する。
+$\chi_c(G)=0$、各射影ファイバーの無限遠の楕円曲線の Euler 数も零で、一般ファイバーは
 次数四の del Pezzo 曲面なので Euler 数は八である。従って
 \begin{equation}\label{eq:degree-eight}
  \deg\delta=\sum_{a\in\A^1}\bigl(8-\chi_c(G_a)\bigr)=8 .
 \end{equation}
+
+ここで数えるのは重複度を込めた零点である。例えば
+$x^{\mathsf t}x=1,\ \sum_i\alpha_i x_i^2=t$（$\alpha_i$ は相異なる）の場合、
+鉛筆の行列式は定数倍を除き $(T-t)\prod_i(\alpha_i-T)$ となり、
+$\delta(t)$ は $\prod_i(t-\alpha_i)^2$ の定数倍である。各臨界値に二つの通常二重点がある。
 
 無限遠で $s=1/t$ とし、$V$ をその末端、$v=\ord_V$ と書く。$v(s)=2$ である。
 補題\ref{lem:defect}の証明で見たように、鉛筆の二式の定数係数での取り替えで

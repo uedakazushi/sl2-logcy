@@ -1,9 +1,10 @@
 % !TeX root = ../sl2-logcy.tex
-\subsection{例外型での整数モノドロミーと周期の付値}\label{sec:etype-ends}
+\subsection{整数モノドロミーと周期の付値}\label{sec:etype-ends}
 
-$L=E_l$ とし、交叉形式の負を内積に使う。
+まず $D,E$ 両型について、根基で割る前のモノドロミーから周期の付値を読み取る。
+交叉形式の負を内積に使い、
 $L^\vee=\operatorname{Hom}(L,\Z)$、$A_L=L^\vee/L$ と書く。
-近接する開曲面で $H_2(S,\Z)=\Z\tau\oplus L$ という加群の分裂を
+近接する開曲面で $H_2(S,\Z)=\Z\tau\oplus L$ という $\Z$ 加群の分裂を
 一つ選び、ループ $\gamma$ の作用を
 \[
  (a,x)\longmapsto (a+c_\gamma(x),T_\gamma x),\qquad c_\gamma\in L^\vee
@@ -26,10 +27,12 @@ $u_s(x)=\ord_s\varphi(x)$ とする。$N$ を $T_s$ の位数とすると
 実際、$N$ 周したときの $I$ の増分は右辺の $N$ 倍で、同時に
 $\varphi(x)$ の原点のまわりの回転数でもある。
 従って $u_s$ は $c_s$ の固定空間への直交射影であり、
-$u_s=0$ は $\epsilon_s=0$ と同値である。
+$u_s=0$ は $\epsilon_s=0$ と同値である。実際、商 $L$ 上の作用の位数 $N$ だけ
+周回すると、$H_2(S,\Z)$ 上で $(a,x)$ は $(a+Nu_s(x),x)$ に移る。
 
 \smallskip\noindent\textbf{各因子の判別群。}
-以下 $s=0,\infty$ の一方とする。系\ref{cor:parabolic-coxeter}に従い
+この小節の残りでは $L=E_l$ とし、$s=0,\infty$ の一方を取る。
+系\ref{cor:parabolic-coxeter}に従い
 $R_s=\bigoplus_i A_{m_i-1}$ と書く。添字は $m_i>1$ の因子を重複を込めて走る。
 
 \begin{lemma}\label{lem:etype-generator}
