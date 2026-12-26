@@ -127,39 +127,35 @@ $A$ の成分を行ごとに並べ、商を $\det(-,v'_i)$ で測ると微分の
 で、行列式は $z'-z$ である。最初の三行の共通核はスカラーなので、
 $z=z'$ のときだけ核と余核がともに一次元となる。
 
-この計算が超局所化で保持されることも示す。$\dot\pi:T^*B\setminus 0_B\to B$ とし、
-$D'F_z=R\mathcal Hom(F_z,\C_B)$ と置く。$F_z$ は有限個の半代数的な層に
-沿って構成可能で、茎は有限次元である。従って佐藤の三角
-\cite[第4.4節、定義4.5直後と式(4.6)]{SchapiraMicro}
+この計算と超局所化の比較を、非有界複体を許す圏の中で行う。
+$\pi:S^*B\to B$ として、$\Lambda$ の原点上のファイバーは $[dt]$ 一点である。
+従って \cite[補題7.7]{NSQuant} より、原点の茎で
 \[
- D'F_z\otimes G\longrightarrow R\mathcal Hom(F_z,G)
- \longrightarrow R\dot\pi_*\mu\mathrm{hom}(F_z,G)
- \xrightarrow{+1}
+        \mathrm{Sh}_\Lambda/\mathrm{Loc}\ \xrightarrow{\sim}\ \pi_*\mu\mathrm{sh}_\Lambda
 \]
-が使える。第一項は $t>h(X)$ では茎が $\operatorname{End}(V)$ である。
-以下の二段階で、この項の $B$ 上の導来大域切断が零になることを示す。
+となる。左辺の商によって $F_z$ からの射は変わらない。実際、$B$ 上の
+任意の局所系 $P$ は定数で、$g=-h,h_i$ のいずれについても
+\[
+ R\operatorname{Hom}_B(\C_{\{t\ge g\}},P)
+ \simeq \operatorname{fib}\big(R\Gamma(B,P)\longrightarrow R\Gamma(B\cap\{t<g\},P)\big)=0 .
+\]
+二つの領域がともに可縮だからである。上の核の表示と
+\eqref{eq:cone-ordinary}により $R\operatorname{Hom}_B(F_z,P)=0$ となる。
+よって $R\operatorname{Hom}_B(F_z,-)$ は局所系を消し、Verdier 商での
+$F_z$ の像からの射を計算する。これは $B$ を縮めても成り立つ。
+二項複体の制限は同型であり、圏の茎での射はこのフィルター余極限で計算できる
+（\cite[注意6.1]{NSQuant}）。
 
-まず $i:\{0\}\hookrightarrow B$ に対し $i^!F_z=0$ である。
-実際、$E$ と $\{t\ge h_i\}$ はそれぞれ原点の近くで閉半空間に同相で、
-原点は境界点に当たる。小さい閉半球とそこから境界の中心点を除いた集合は
-ともに可縮なので、これらの閉上方集合上の定数層の余茎は零である。
-上記の核の表示と\eqref{eq:cone-ordinary}を用いれば $i^!F_z=0$ を得る。
-Verdier 双対により $i^*D'F_z=0$ である。
-
-次に $\mathcal H=D'F_z\otimes G$ は重み $(1,1,1,2)$ の正の拡大に関して錐状である。
-実際、$E,A_i$ はこの拡大を保ち、原点外では動径方向に積となる。
-$\max\{|X|/b,\sqrt{|t|/a}\}=1$ の重み付きリンクを $S_B$ とすると、
-$B\setminus\{0\}=(0,1)\times S_B$ で $\mathcal H$ は $S_B$ 上の複体の引き戻しである。
-原点の茎が零だから $\mathcal H$ はその零延長である。
-$[0,1)\times S_B$ の零端を一点に潰す固有写像の下で、同じ零延長の導来直像を
-取っても、固有底変換により茎ごとに $\mathcal H$ に一致する。
-従って動径方向には $[0,1)$ と $\{0\}$ の相対コホモロジーを計算することになり、
-$R\Gamma(B;\mathcal H)=0$ を得る。
-
-$\mu\mathrm{hom}$ は超局所層の射の層である
-\cite[第6節、注意6.1の直後]{NSQuant}。その台は零切断外で $\Lambda$ に含まれ、
-正の拡大で余球面束に降りるので、第三項の導来切断が求める射である。
-$B$ を縮小しても計算も制限写像も変わらない。
+最後に、これは小さい円錐近傍全体での射でもある。
+$\Lambda\cap\pi^{-1}B$ は $R$ の上限だけが角度に連続に依存する開円錐である。
+二対象の内部射の層は頂点外で局所定数である\cite[系6.4]{NSQuant}。
+頂点を $i$、その補集合の包含を $j'$ とすると、内部射の層 $\mathcal H$ の三角
+\[
+ i_*i^!\mathcal H\longrightarrow\mathcal H\longrightarrow
+ Rj'_*j'^*\mathcal H\xrightarrow{+1}
+\]
+の両端の導来切断は同心の縮小で変わらない。第三項ではリンクとの積の
+動径区間を縮めればよい。従って中央も同じである。
 
 \smallskip\noindent\textbf{リンク。}
 滑らかな Legendrian 上の超局所層は局所的に局所系である
@@ -191,27 +187,20 @@ $[ij]=\det(v_i,v_j)$ と置き、$V/V_j$ を $\det(-,v_j)$ で測ると、
 基準対象の値で割れば結論を得る。
 \end{proof}
 
-\begin{lemma}[追加座標を持つ積の場合]\label{lem:cone-product}
-$W\subset\mathbb R^N$ を開球とし、$F_z$ を
-$F_z\boxtimes\C_W$ に置き換える。正の $dt$ チャートで
-追加余ベクトルは零であり、台は $\Lambda\times W$ に含まれる。
-この超局所層を圏の層の切断として任意の一切片 $\Lambda\times\{q\}$ に制限すると、
-頂点近傍の射と滑らかな部分の内部射の指標は命題\ref{prop:cone-characters}のままである。
+\begin{lemma}[法方向を加えた比較]\label{lem:cone-product}
+滑らかな閉埋め込み $i:N\hookrightarrow P$ に対し、
+$S^*P|_N$ のうち $(di)^t$ による制限が零でない部分を $D$ とし、
+制限を正数倍で割った写像を $r:D\to S^*N$ とする。
+局所閉集合 $A\subset S^*N$ に対し、$D$ 上で
+\[
+             r^{-1}\mu\mathrm{sh}_A\simeq\mu\mathrm{sh}_{r^{-1}A}|_D
+\]
+が成り立つ。特に、この $r$ の任意の切断に沿ってさらに逆像を取れば元の圏の層を得る。
 \end{lemma}
 \begin{proof}
-特異台の評価は $W$ 方向に局所定数であることによる。
-$\Lambda\times W$ 上での圏の層は $W$ 方向に局所定数である
-\cite[補題6.3とその直後]{NSQuant}。従って二つの切断の間の射の層も
-この方向に局所定数である。開球の可縮性によりその導来切断は任意の一切片への
-制限上で計算してよい。具体的には、積上での射の層は切片上の射の層の引き戻しであり、
-射影による導来直像で元に戻る。
-
-そこで積全体で計算する。$B\times W$ 上では\eqref{eq:cone-ordinary}に
-$\C_W$ を外積して同じ完全列が得られ、$E\times W,A_i\times W$ の可縮性により
-通常層の射は同じ二項複体となる。佐藤の三角の第一項も元の第一項と
-$\C_W$ の外積である。これは Verdier 双対の外積公式で双対化複体の
-次元シフトを両辺から除けば分かる。従ってその導来切断はやはり零である。
-リンク上では前面の各室、交差での直和分解および継続写像が全て $W$ との積となる。
-これで二指標も変わらない。ここでは個々の通常層の外積を用いたので、
-特異な頂点での超局所層を任意の通常層へ持ち上げる仮定は要らない。
+閉埋め込みの順像 $i_*$ を超局所化する公式
+\cite[補題4.9と命題4.20の証明]{CKNSPerverse} を用いる。
+同公式は $T^*P|_N$ に台を持つ圏の層を $(di)^t$ による逆像と同定する。
+制限が零でない場所で正数倍を除き、各点での消滅により更に $A$ の台条件を課す。
+最後の主張は切断と $r$ の合成が恒等写像であることによる。
 \end{proof}

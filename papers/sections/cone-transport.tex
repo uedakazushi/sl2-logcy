@@ -1,31 +1,25 @@
 % !TeX root = ../quadric-modifications.tex
 \section{頂点を結ぶ帯の上での同時比較}
 \label{subsec:cone-transport}
-系\ref{cor:carry-link}の完全埋め込みがあると仮定する。
-接触形式は $dh-\lambda_{\mathrm{can}}$ とする。$dh+\lambda_{\mathrm{can}}$ を使う規約とは余接側で
-$p\mapsto-p$ により移り合い、ファイバー偏極は変わらない。
-前節に合わせ、二乗ノルムからの原始形式と高さを一緒に半分にする
-（余接束内でもファイバーと高さを同じ倍率で縮める）。
-接触化の高さを完全形式の原始函数で補正して、埋め込みの前の
-$D_p$ の接触化で考える。具体的には完全埋め込み $\iota$ と
-$\iota^*\lambda_{\mathrm{can}}=\lambda_\Psi/2+df$ に対して
-$(u,s)\mapsto(\iota(u),s+f(u))$ で接触化を同一視する。
-$K$ の持ち上げは源で高さ零であり、偏極は
-$T^*S^3$ のファイバー偏極を引き戻したものである。
-ここでは次の局所比較条件 \textup{(H)} を証明する。
-\begin{enumerate}
-\item 各頂点の小近傍に、相異なる点で直交し自己射が全体で有限次元の対象があり、
-リンク制限が階数一の局所系のシフトである。標準円錐で共通の規約を用い、
-$e_1-e_2,e_2-e_3$ に関する指標を $x,y$ とすると、
-ある $A_1,A_2,A_3\in\C^*$、$\sigma=\pm1$ に対する
+以下、$Q$ を連結な向き付け可能な閉三次元多様体とし、
+命題\ref{prop:quadric-link}の $K$ の近傍に完全埋め込み
+$\iota$ があり
 \[
- A_1 x^\sigma y^\sigma + A_2 y^\sigma + A_3=0
+                 \iota^*\lambda_{\mathrm{can}}=\lambda_\Psi/2+df
 \]
-のトーラス内の各点を取れる。
-\item $K^*$ 上の超局所層を局所系に自明化して比較するとき、
-第一の指標の補正倍率は全頂点で同じにできる。
-\end{enumerate}
-個々の頂点で異なる同値を選ぶと、第二項は第一項だけからは分からない。
+を満たすと仮定する。係数 $1/2$ は前節の原始形式に合わせるためのもので、
+余接ファイバーを半分にすれば実現できる。
+$(u,s)\mapsto(\iota(u),s+f(u))$ は $ds-\lambda_\Psi/2$ と
+$dh-\lambda_{\mathrm{can}}$ を同一視する。高さ零の $K$ の像を
+$\widehat K\subset J^1Q$ と書く。これは $T^*Q$ に単射に射影し、
+滑らかな部分と各頂点は等方的な Whitney 層別をなす。実際、標準円錐では
+頂点からの割線方向が滑らかな点での接空間に入り、持ち上げも座標変換も
+滑らかな埋め込みの制限である。よって命題\ref{prop:cone-specialization}が適用できる。
+
+$K$ を $\widehat K$ と同一視して $\mu\mathrm{sh}_{\widehat K}$ を $K$ 上の圏の層と考える。
+目標は各頂点での命題\ref{prop:cone-characters}の計算を、円周方向の規格化を
+全頂点でそろえて実現することである。そのためにまず円錐模型への局所微分同相を
+帯に沿って延ばし、次にこの写像が単射でないことを補う余分な座標を導入する。
 
 \subsection{大域的な二つの周回と帯の模型}
 まず周回の向きを固定する。四直線の母数 $z$ と区別して、
@@ -94,137 +88,145 @@ $U$ のホモトピー型は $L-1$ 個の二球面の一点和である。
 $L-1$ 本の円柱の両端円をそれぞれ対応する頂点に潰したものである。
 \end{proof}
 
-\subsection{接触埋め込みによる対象の構成}
+\subsection{一つの余球面束の中での比較}
 
-$V_{\mathrm{st}}$ を前節の正の $dt$ チャート、$\beta=dt+2Y\cdot dX$ をその接触形式とし、
-$U$ 上に $\beta_U=j^*\beta$ を置く。$U$ 内で持ち上げた $K$ を $K_U$ と記す。
-$\mu\mathrm{sh}_{K_U;\tau}$ は、台を $K_U$ に制限し、余接束から来る偏極
-$\tau$ を用いた圏の層である。
+$V_{\mathrm{st}}$ を前節の正の $dt$ チャート、$\beta=dt+2Y\cdot dX$ とし、
+$U\subset J^1Q$ に $\beta_U=j^*\beta=dh-\eta\,dq$ を置く。
+$K_U=U\cap\widehat K$ とする。以下の写像による圏の層の逆像を $j^{-1}$ などと書く。
 
-\begin{lemma}[帯を通る基準対象]\label{lem:cone-thickening}
-各 $z\in\C\setminus\{0,1\}$ に対し、$\mu\mathrm{sh}_{K_U;\tau}$ の切断
-$\mathcal G_z$ を取れる。滑らかな部分で局所的に階数一のシフトであり、
-各頂点近傍での相互の射の複体と、リンク上の相互の内部射は、
+\begin{lemma}[帯を通る比較]\label{lem:cone-thickening}
+頂点の小球とそれらを結ぶ帯の上の円周積を残して $U$ を縮めると、
+$K_U$ 上に $\C$ 線形な圏の層の同値
+\[
+        (j|_{K_U})^{-1}\mu\mathrm{sh}_\Lambda
+             \ \simeq\ \mu\mathrm{sh}_{\widehat K}|_{K_U}
+\]
+がある。従って全ての $z\in\C\setminus\{0,1\}$ について、
+$F_z$ の超局所化をこの一つの同値で運んだ切断 $\mathcal G_z$ がある。
+各頂点近傍での相互の射とリンク上での相互の内部射は
 命題\ref{prop:cone-characters}のものに同定される。
 \end{lemma}
 \begin{proof}
-必要なのは一族の対象とその射を運ぶことである。
-$j$ が単射でない場合にも使えるよう、
-Nadler--Shende の定義\cite[第9.1節]{NSQuant}を次の埋め込みに適用する。
+二つの接触写像を高次元の一つの余球面束に入れ、余分な底座標を零とする
+部分集合の芽まで含めて接触イソトピーで結ぶ。この部分集合での圏は
+閉埋め込みの順像によって比較できる。
 
-\smallskip\noindent\textbf{埋め込みとその接触近傍。}
-十分大きな $N$ について
+\smallskip\noindent\textbf{接触埋め込みの族。}
+$Q$ の法束が自明な埋め込み $i:Q\hookrightarrow\mathbb R^m$ を取る。
+実際、$Q$ は平行化可能である\cite[定理1.1]{BenedettiLisca}。
+任意の Whitney 埋め込みに三つの零座標を加えれば、
+新しい法束は元の法束と $TQ$ の直和に同型である。
+法枠で管状座標 $\rho(q,v_0)$ を取り、$\rho(q,0)=i(q)$ とする。
+
+$u=(q,\eta,h)\in U$ に対し、二つの表示を
 \[
- J:U\lhook\joinrel\longrightarrow V_{\mathrm{st}}\times T^*\mathbb R^N,\qquad
- u\longmapsto(j(u),Q(u),0)
+ (X_0,P_0,h_0)=\big(i(q),(d\rho_{(q,0)}^{-1})^t(-\eta,0),h\big),
+ \qquad (X_1,P_1,h_1)=(X,2Y,t)\circ j
 \]
-と置く。右辺の接触形式は $\beta+P\cdot dq$ であり、
-$J^*(\beta+P\cdot dq)=\beta_U$ である。
-各頂点の小球で $Q$ は相異なる定数に取る。
-具体的には $U$ のユークリッド空間への埋め込み $b$ と、
-小球で一、少し大きな互いに素な座標球に台を持つ
-$0\le\chi_i\le1$ から
-$Q=((\chi_i)_i,(1-\sum\chi_i)b)$ とする。
-$\chi_i=1$ の領域では $j$ が単射であり、他では $Q$ から $b$ を復元できる。
-以下、頂点の閉小球とそれらを結ぶ閉じた帯の上の円周積を含む
-コンパクト集合の近くに $U$ を縮める。そこで $J$ は埋め込みである。
-
-法方向の Lagrange 部分束 $D$ として $q$ 方向を取る。
-実際、$P=0$ 上で $dJ(\ker\beta_U)$ は $P$ 成分を持たないので、
-$d\beta+dP\wedge dq$ に関し $D$ と直交する。
-$D$ の次元は接触法束の階数 $2N$ の半分である。
-この法偏極による厚み付けの座標は
-\begin{equation}\label{eq:cone-thickened}
- (u,v)\longmapsto(j(u),Q(u)+v,0),\qquad |v|<\epsilon
-\end{equation}
-となる。これが接触管状近傍から得られることを確かめる。
-$U\times T^*\mathbb R^N$ の形式 $\gamma=\beta_U+P\cdot dv$ に関し
-$H=P\cdot Q(u)$ の接触 Hamilton ベクトル場を
+と書く。いずれも $dh_k+P_k\,dX_k=\beta_U$ である。
+埋め込み $b:U\to\mathbb R^N$ を一つ選び、$Z=J^1\mathbb R^{m+3+N}$ に
+座標 $(x,p,l)$ と形式 $\widehat\beta=dl+p\,dx$ を入れる。
+$Z$ は余球面束の正の $dl$ チャートである。
+$0\le\theta\le\pi/2$ に対し $c=\cos\theta,\ s=\sin\theta$ とし
 \[
- \gamma(X_H)=H,\qquad
- \iota_{X_H}d\gamma=(R_\gamma H)\gamma-dH
+ e_\theta(u)=
+ \big((cX_0,sX_1,0),(cP_0,sP_1,sb(u)),c^2h_0+s^2h_1\big)
 \]
-で定める。$P=0$ では $H=R_\gamma H=0$、
-$dH=Q(u)\cdot dP$ なので $X_H=Q(u)\cdot\partial_v$ である。
-その時間一の流れに $j\times\mathrm{id}$ を合成すれば、$P=0$ 上で
-\eqref{eq:cone-thickened}となる接触局所微分同相を得る。
-この流れは $v=P=0$ から時間一まで存在し、合成はこの切断上で $J$ と一致する。
-従ってコンパクト性と逆函数定理で近傍を縮めれば接触埋め込みとなる。
-特に厚み付け $U^D$ は $P=0$ の開部分であり、その中で
-$K_U^D$ は $\Lambda\times\{(q,0)\mid q\in\mathbb R^N\}$ との共通部分である。
+と置く。最後の運動量に対応する底座標が零なので
+$e_\theta^*\widehat\beta=(c^2+s^2)\beta_U$ である。
+$\theta>0$ では $b$ により、$\theta=0$ では元の座標により埋め込みとなる。
 
-\smallskip\noindent\textbf{法偏極の選択と与えられた偏極。}
-$V_{\mathrm{st}}\times T^*\mathbb R^N$ は
-$S^*(\mathbb R^3_X\times\mathbb R_t\times\mathbb R_q^N)$ の正の
-$dt$ チャートであり、通常の余球面束の超局所層を用いる。
-\cite[定義9.2、注意9.3、定義9.4]{NSQuant}により、安定法偏極 $D$ による
-$K_U$ 上の圏の層は、$K_U^D$ に台を持つ超局所層の圏の層を
-$J(U)$ へ制限して得る。この制限は圏の層の逆像である。
-厚み方向の局所定数性は同論文の補題6.3である。
-以下、これが $\tau$ による圏の層と同値であることを示す。
-
-\cite[補題9.1、第10.1節の式(22)]{NSQuant}で、
-法偏極に対応する安定接偏極は両者の直和が周囲の標準偏極に
-ホモトピックとなるように決まる。ここでは $j$ で標準ファイバー偏極を引き戻した
-$\tau_j$ が使える。実際、$dJ$ の接触超平面上の部分を
+\smallskip\noindent\textbf{両端の管状座標。}
+$d=m+N$ とし、$U\times T^*\mathbb R^d$ に座標 $(u,v,\alpha)$ と
+形式 $\gamma=\beta_U+\alpha\,dv$ を取る。両端の埋め込みを零切断
+$v=\alpha=0$ 上で実現する接触管状写像を指定する。
+始点では $v=(v_0,v_1,v_2)$ を大きさ $m-3,3,N$ の三組に分ける。
+$\alpha$ も同様に分け、
 \[
- \xi\longmapsto (dj(\xi),a\,dQ(\xi),0),\qquad 1\ge a\ge0
+ \Phi_0=\big((\rho(q,v_0),v_1,v_2),
+      ((d\rho_{(q,v_0)}^{-1})^t(-\eta,\alpha_0),\alpha_1,\alpha_2),h\big)
 \]
-と変形する。この族はシンプレクティック単射からなり、各段階で
-$D$ はその法偏極である。$a=0$ では $\tau_j$ の像と $D$ の直和を、
-追加因子で $q$ 方向から $P$ 方向へ一斉に四分の一回転すると
-周囲のファイバー偏極になる。余球面束の通常の超局所層とファイバー偏極による
-定義の同定には \cite[注意9.5]{NSQuant}、\cite[補題4.19、命題4.20]{CKNSPerverse} を用いる。
+とする。これは管状座標の余接持ち上げである。
 
-$S^3$ は平行化可能なので $\tau$ は自明な実三次元束である。
-$\tau_j$ も標準チャートからの引き戻しで自明である。
-それぞれの枠に双対な枠を加えて $\ker\beta_U$ のシンプレクティック枠を得る。
-二つの枠の差は $U\to\mathrm{Sp}(6,\mathbb R)$ であり、
-補題\ref{lem:cone-bands}と
-$\pi_2(\mathrm{Sp}(6,\mathbb R))=\pi_2(\mathrm U(3))=0$ から零ホモトピックである。
-ここで枠への持ち上げが重要である。安定 Lagrange Grassmann 多様体
+終点では $v=(v'_0,v'_2)$ を大きさ $m,N$ に分け、
+$-\langle v'_2,b(u)\rangle$ の時間一の接触 Hamilton 流の後に
+$j\times\mathrm{id}$ を施し、座標を並べ直す。この写像を $\Phi_{\pi/2}$ とする。
+実際、$\gamma(X_F)=F$、
+$\iota_{X_F}d\gamma=(R_\gamma F)\gamma-dF$ の規約では、
+$v=0$ 上のベクトル場は $b(u)\partial_{\alpha'_2}$ である。従って
+\[
+ \Phi_{\pi/2}(u,0,\alpha)=
+    \big((0,X_1,0),(\alpha'_0,P_1,\alpha'_2+b(u)),h_1\big).
+\]
+流れは $v=0$ 上で時間一まで存在する。
+合成は局所微分同相で、零切断上では埋め込み $e_{\pi/2}$ なので、
+必要なコンパクト部分の近くに縮めると埋め込みとなる。
+
+\smallskip\noindent\textbf{両端を保つ補間。}
+$\ker\widehat\beta$ の中で $de_\theta(\ker\beta_U)$ のシンプレクティック直交補を
+$E_\theta$ とする。両端の $d\Phi_\theta$ は法座標 $(v,\alpha)$ により
+$E_\theta$ のシンプレクティック枠を与える。実際、接触形式の倍率は
+零切断上では一である。始点の枠をシンプレクティック接続で輸送すると、
+終点での指定との差は $U\to\mathrm{Sp}(2d,\mathbb R)$ で測られる。
+これは補題\ref{lem:cone-bands}と
+$\pi_2(\mathrm{Sp}(2d,\mathbb R))=\pi_2(\mathrm U(d))=0$ により零ホモトピックである。
+従って両端の指定を満たす滑らかな枠 $S_\theta$ が取れる。
+ここで使ったのは枠の空間であり、安定 Lagrange Grassmann 多様体
 $\mathrm U/\mathrm O$ 自身の第二ホモトピー群は零ではない。
-従って $\tau_j$ と $\tau$ の間のホモトピーが $U$ 全体で一つ取れる。
+枠の比較は補題\ref{lem:cone-bands}の開集合上で行い、以後はその内部の
+頂点と帯を含むコンパクト部分の近傍に制限する。
 
-このホモトピーに沿って、台を保つ $\C$ 線形な圏の層の同値
+$z'=(v,\alpha)$ として $e_\theta(u)+S_\theta(u)z'$ に、両端での指定写像との差
+$O(|z'|^2)$ を $\theta$ の切断函数で加えた写像を $\widetilde\Phi_\theta$ とする。
+零切断に沿って $\gamma_\theta=\widetilde\Phi_\theta^*\widehat\beta$ と
+$\gamma$ は余ベクトルとして一致し、外微分も $\ker\gamma$ 上で一致する。
+よって $\gamma_{\theta,r}=(1-r)\gamma+r\gamma_\theta$ は
+$0\le r\le1$ に対し一様な近傍で接触形式である。
+$\ker\gamma_{\theta,r}$ に属する場 $Y_{\theta,r}$ をその超平面上で
 \[
- J^{-1}\mu\mathrm{sh}_{K_U^D}\ \simeq\
- \mu\mathrm{sh}_{K_U;\tau_j}\ \simeq\ \mu\mathrm{sh}_{K_U;\tau}
+       \iota_{Y_{\theta,r}}d\gamma_{\theta,r}=-(\gamma_\theta-\gamma)
 \]
-を一つ固定する。第一の同値は上の厚み付けによる定義と法偏極の比較である。
-第二の同値には \cite[第10.1節、式(22)]{NSQuant} と
-\cite[補題4.18とその直前]{CKNSPerverse} を用いる。
-具体的には偏極は普遍の圏の層を引き戻す切断を定め、
-その層は偏極のファイバー方向に局所定数である。
-従って二切断を結ぶホモトピーは開集合への制限と両立する同値を与える。
-別々の頂点で比較を選び直す必要はない。
+により定める。零切断上でこの場は消え、両端では二つの一形式 $\gamma_\theta,\gamma$ が
+正の函数倍なので近傍全体で消える。$r$ 方向の流れを前合成すると
+接触埋め込みの族 $\Phi_\theta$ が得られる。
+共通の定義域はコンパクト性と逆函数定理で取れる。
+$\Phi_\theta\Phi_0^{-1}$ の生成 Hamiltonian を、必要なコンパクト部分の軌跡の
+近くで保って切れば、余球面束の接触イソトピーを得る。
 
-\smallskip\noindent\textbf{一つの通常層からの制限。}
-$F_z\boxtimes\C_{\mathbb R^N}$ は追加座標について定数なので、
-その特異台は追加余ベクトル $P=0$ 上にある。元の余ベクトルは
-命題\ref{prop:cone-characters}の特異方向か零である。
-従って $U^D$ の接触近傍での超局所化は $K_U^D$ に台を持つ。
-これを $J(U)$ に制限して上の同値で運んだものを $\mathcal G_z$ とする。
-同じ通常層を厚み付けの全域で用いたので、帯と小球の重なりでも
-同じ切断の制限となる。像が重なる複数のシートで降下の同型を選ぶ操作はない。
+\smallskip\noindent\textbf{台と圏の層。}
+底の閉埋め込み
+\[
+ i_0(q,h)=(i(q),0,0,h),\qquad i_1(X,t)=(0,X,0,t)
+\]
+を考え、各像の上で余ベクトルを $(di_k)^t$ により制限する写像を $r_k$ とする。
+正の高さ成分は変わらないので余球面束のチャートで定義できる。
+両端の式から、$v=0$ の像は各 $i_k$ の像の上の余球面束の開部分であり、
+そこで $r_0\Phi_0(u,0,\alpha)=u$、$r_1\Phi_{\pi/2}(u,0,\alpha)=j(u)$ である。
+従って $K_U\times\{v=0\}$ の両端の像の芽は、それぞれ
+$r_0^{-1}\widehat K$ と $r_1^{-1}\Lambda$ である。後者には $j^{-1}\Lambda=K_U$ を使った。
 
-各小球で $Q$ は定数なので補題\ref{lem:cone-product}を直接適用できる。
-従って射の複体も、基準対象からの内部射の二指標も保存される。
-とくに後者は各開集合で射を取って比較するため、偏極間の同値の選択に依存しない。
-帯の滑らかな部分でも局所的には同じ積の模型であり、
-階数一のシフトという性質は局所定数性で保たれる。
+補題\ref{lem:cone-product} により、これらの台を課した圏の層は
+それぞれ $r_0^{-1}\mu\mathrm{sh}_{\widehat K}$ と $r_1^{-1}\mu\mathrm{sh}_\Lambda$ である。
+上のイソトピーはこの二つの台の芽を移し合うので、\cite[補題6.6]{NSQuant} により
+圏の層を同一視する。両端でさらに $v=\alpha=0$ へ逆像を取ると所望の同値となる。
+$j$ は各頂点の近くでは微分同相で、同値は全ての開集合への制限と両立するから、
+射と内部射についての主張も従う。
 \end{proof}
 
 \subsection{滑らかな部分の自明化と二指標}
-\begin{theorem}[局所比較条件 \textup{(H)}]\label{th:cone-comparison}
-$z_0\in\C\setminus\{0,1\}$ を固定すると、第一項で
+\begin{theorem}[円周指標の同時規格化]\label{th:cone-comparison}
+$z_0\in\C\setminus\{0,1\}$ を固定し、
 \[
  x=\frac{1-z}{1-z_0},\qquad y=\frac{z_0}{z},\qquad
  (1-z_0)xy-y+z_0=0
 \]
-と取れる。$K^*$ 上の一つの自明化に関し、各リンクでの実際の制限指標は
-$(d x,c_i y)$ と書ける。$d,c_i\in\C^*$ は $z$ に依存せず、$d$ は $i$ にも依存しない。
-さらに $d=1$、$i<L$ では $c_i=1$ と規格化できる。
+と置く。$K^*$ 上で圏の層を局所系の圏の層に自明化して、各 $\mathcal G_z$ の
+第 $i$ のリンクへの制限が、円周と正の小周回について順に
+\[
+        (x,y)\quad(i<L),\qquad (x,cy)\quad(i=L)
+\]
+を指標に持つ階数一の局所系のシフトとなるようにできる。
+ここで $c\in\C^*$ は $z$ によらない。
 \end{theorem}
 \begin{proof}
 $K^*$ 上の圏の層は、局所的には複体の局所系を与える
@@ -257,8 +259,8 @@ $\mathcal E$ からの内部射は圏の層の自明化を与える。
 
 この自明化で $\mathcal G_{z_0}$ は $K_U\cap K^*$ 上の階数一の局所系になり、
 $T\times S^1$ で自明である。向き付けた円周は最後の帯を通って
-第 $L$ のリンクにも移るため、そこでも第一の指標は $d=1$ となる。
-第二の指標は $i<L$ で $c_i=1$ であり、残る $c_L$ の値は指定しない。
+第 $L$ のリンクにも移るため、そこでも第一の指標は $1$ となる。
+第二の指標は $i<L$ で $1$ であり、残る $c$ の値は指定しない。
 ここでは $\mathcal G_{z_0}$ 自身が最後の小周回も含めて
 $K^*$ へ延びるとは仮定していない。
 

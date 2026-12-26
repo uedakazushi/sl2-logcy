@@ -1,135 +1,169 @@
 % !TeX root = ../quadric-modifications.tex
-\section{零切断への特殊化と直交性}
+\section{二重化と中央の局所系}
 \label{subsec:cone-descent}
-係数は $\C$ とし、直交とは両向きの全次数の射の消滅をいう。
-系\ref{cor:carry-link}の完全埋め込みが存在すると仮定する。
-$K$ の像の完全持ち上げに沿う超局所層の圏を $\mu\mathrm{sh}(K)$ と書く。
-ここでは余接束のファイバー偏極を用いる。まず特殊化の幾何的仮定を確認し、
-次に標的の圏における直交性の制約を示す。
-
-\begin{proposition}\label{prop:cone-specialization}
-$K$ の近傍の $T^*S^3$ への完全埋め込みで、$K$ が底 $S^3$ に全射するものがあれば、
-充満忠実な関手
+$Q$ を連結な閉三次元多様体、$M=Q\times\mathbb R_h$ とする。
+余球面束 $S^*M$ では余ベクトルを正数倍で割り、$dh$ 成分が正の部分を
 \[
-                     \mu\mathrm{sh}(K)\longrightarrow\mathrm{Loc}(S^3)
-\]
-が存在する。右辺は複体の局所系の圏である。
-\end{proposition}
-\begin{proof}
-$M_\infty=S^3\times\mathbb R_h$ とし、$S^*M_\infty$ の $dh$ 成分が正のチャートを
-\[
- J^1S^3\longrightarrow S^*M_\infty,\qquad
+ J^1Q\longrightarrow S^*M,\qquad
  (q,\eta,h)\longmapsto(q,h,[dh-\eta\,dq])
 \]
-と書く。接触形式は $\alpha_J=dh-\eta\,dq$ である。
-$K$ の像を原始函数のグラフに持ち上げて $\widehat\Lambda\subset J^1S^3$ を得る。
-完全埋め込みを $K$ の近傍で取ったので、このグラフは頂点を含めて一価である。
-$\widehat\Lambda$ はコンパクトで、滑らかな部分と各頂点は等方的な Whitney 層別をなす。
-実際、標準円錐の各滑らかな点では頂点からの割線の方向が接空間に入るので
-Whitney の条件 (b) が成り立つ。持ち上げと座標変換は近傍で滑らかな埋め込みである。
+で同一視する。$T_s$ は高さに $s$ を足す平行移動とその持ち上げを表す。
 
-\smallskip\noindent\textbf{閉じた底と始点の有限射影。}
-高さの平行移動の持ち上げ $T_a$ で $\Lambda_1=T_a\widehat\Lambda$ を
-$h>2$ に移す。これは原始函数への定数の加算である。
-特殊化定理の証明で使われる \cite[定理5.1]{NSQuant} のコンパクト性を確保するため、
-十分大きな $P$ で $M=S^3\times(\mathbb R/P\Z)$ とし、
-$-1<h<P-1$ のチャートに $0\le h\le\max_{\Lambda_1}h<P-2$ の領域を収める。
-余球面束上の超局所層は台の近傍しか使わないので、この変更で始点の圏は変わらない。
+係数は非有界な複体を含む安定 $\infty$ 圏 $D(\C)=\mathrm{Mod}_{H\C}$ とする。
+層の演算と射の複体は全て導来の意味で取る。$\mathrm{Loc}(Q)$ は
+基本無限亜群から $D(\C)$ への関手の圏である。
+$SS^\infty$ は零切断を除き正数倍で割った特異台を表す。
+閉集合 $A\subset S^*M$ に対し $\mathrm{Sh}_A(M)$ は $SS^\infty\subset A$ を満たす
+通常層の圏である。$\mu\mathrm{sh}_A$ は \cite[第6節]{NSQuant} の規約で、
+局所化を層化した後、台が $A$ に含まれる対象を取った充満部分層とする。
+局所閉集合の場合も開近傍に制限して同じ記号を用いる。
 
-$1<h<P-1$ に台を持つ接触イソトピー $F_u$（$0\le u\le1$、$F_0=\mathrm{id}$）
-で、$F=F_1$ に対し $F\Lambda_1$ が $M$ へ有限対一に射影するものを取る。
-これは \cite[定義3.2.7、補題3.2.8]{LNSCorrespondences} の有限射影の条件である。
-ここでは頂点を含めて高々四対一にできることを直接示す。
-$\Lambda_1$ の各層から相異なる五点を順に取る配置空間を、各点の属する層を固定して考える。
-その次元は高々 $15$ であり、射影 $\pi:S^*M\to M$ による評価
+\begin{proposition}[二重化の中央への制限]\label{prop:cone-specialization}
+$\Lambda'\subset J^1Q$ をコンパクトで、有限個の滑らかな等方的な層からなる
+Whitney 層別を持つ集合とする。射影 $\Lambda'\to T^*Q$ が単射ならば、
+充満忠実な関手
 \[
- (x_1,\ldots,x_5)\longmapsto(\pi F(x_1),\ldots,\pi F(x_5))
+        \mu\mathrm{sh}_{\Lambda'}(\Lambda')\longrightarrow\mathrm{Loc}(Q)
 \]
-を $M^5$ の小対角に横断的にすれば、余次元 $16$ から逆像は空となる。
+が存在する。さらに $\Lambda'\to Q$ が全射でなければ左辺は零である。
+\end{proposition}
+\begin{proof}
+単射性により、$s\ne0$ なら $T_s\Lambda'$ は $\Lambda'$ に会わない。
+二つのコピーを上下に離し、その間で通常層を読む。射を計算するときは
+一方の層をさらにずらし、ずらす前との比較をパラメータの余茎で行う。
 
-実際、指定した高さの範囲に $\Lambda_1$ を内部に含むコンパクト近傍を固定し、
-そこに台を持つ時間依存接触 Hamiltonian の Fréchet 空間で零の小さい開近傍を取る。
-軌跡は固定した近傍の内部にある。各配置で五つの像 $F(x_i)$ は相異なり、
-互いに素な小球で Hamiltonian の値と接触超平面上の微分を指定すれば
-五点の速度を独立に任意に選べる。こうした微小な流れを $F_u$ に左合成する。
-配置空間の任意のコンパクト部分の近くでは、有限個の摂動を選ぶだけで
-パラメータを含む評価写像が沈め込みになる。パラメータ横断性により
-そのコンパクト部分で小対角を避ける条件は稠密で、かつ開である。
-各配置空間を可算個のコンパクト集合で尽くし、Baire の定理を使えば一つの $F$ で足りる。
+\smallskip\noindent\textbf{有限射影。}
+あらかじめ $\Lambda'$ を任意に小さく動かし、$M$ への射影を高々四対一にできる
+（\cite[定義3.2.7、補題3.2.8]{LNSCorrespondences}も参照）。
+ここで $T^*Q$ への単射性を保つため、$T^*Q$ 上のコンパクト台の
+時間依存 Hamiltonian の狭義接触持ち上げを使う。
+これは $T_s$ と可換で、$T^*Q$ 上の微分同相を覆う。
+相異なる五点の配置空間は、各点の属する層を指定すると次元が高々 $15$ で、
+$M^5$ の小対角の余次元は $16$ である。
+五点の $T^*Q$ での像は常に異なる。従って互いに素な小球で Hamiltonian の
+微分と値を指定すれば、それぞれ余接束内の速度と残る高さの速度を独立に動かせる。
 
-\smallskip\noindent\textbf{縮小と弦の一様な条件。}
-まず $F$ を作用させる前に
+詳しくは、射影像を内部に含む固定したコンパクト近傍に台を持つ
+Hamiltonian の Fréchet 空間で、零の小さい開近傍を取る。
+各流れに上の微小な流れを左合成すれば、配置空間の任意のコンパクト部分の近くで
+有限個の摂動によりパラメータを含む五点の終点評価を沈め込みにできる。
+パラメータ横断性から、このコンパクト部分で小対角を避ける条件は開稠密である。
+可算個のコンパクト集合で尽くし Baire の定理を使う。
+接触流は軌跡の近くで保ったまま余球面束内でコンパクト台に切れるので、
+\cite[補題6.6]{NSQuant} により圏は変わらない。
+底で一点を欠く場合は、その点を避けたまま摂動する。以下、摂動後も $\Lambda'$ と書く。
+
+\smallskip\noindent\textbf{二重化。}
+$\Lambda'$ 上で $|h|\le w$ とし、$H>3w>0$ を取る。
+$|s|\le H$ の $T_s\Lambda'$ の近くで $dh-\eta\,dq$ に等しい
+大域的接触形式を選べる。実際、積計量の余球面束の形式に正の函数を掛ければよい。
+この近くで Reeb 流は $T_s$ である。
+$\Lambda'$ は閉かつ有限射影で、短い正の弦がないから、
+Nadler--Shende \cite[命題7.14、定理7.17]{NSQuant} の二重化により、
+十分小さい補助時刻 $u>0$ に対し $a=u^{3/2}$ と置くと
 \[
- \Lambda_t=\{(q,t\eta,th)\mid(q,\eta,h)\in\Lambda_1\},
- \qquad 0<t\le1
+ \mu\mathrm{sh}_{\Lambda'}(\Lambda')
+   \longrightarrow \mathrm{Sh}_{T_{-a}\Lambda'\,\cup\,T_a\Lambda'}(M)
 \]
-と置く。$t=0$ まで含めた跡の像 $D=\bigcup_{0\le t\le1}\Lambda_t$ はコンパクトで、
-\cite[定義8.1]{NSQuant} の極限は
-$\Lambda_0=\{(q,0,0)\mid q\in S^3\}$ である。
-ここで全ての $q$ が現れることに系\ref{cor:carry-link}の全射性を使った。
-$D$ の近傍で $\alpha_J$ に等しく、チャートの外で積計量の
-単位余球面束の接触形式に等しい大域的接触形式 $\alpha$ を選ぶ。
-両者はチャート上で正の函数倍なのでこの選択ができる。
-縮小は $\eta\partial_\eta+h\partial_h$ の時間 $\log t$ の流れである。
-その接触 Hamiltonian $h$ を $D$ の近傍で保ち、チャート内にコンパクト台を
-持つように切れば、$\Lambda_t=\phi_t\Lambda_1$ となる $S^*M$ 上の
-接触イソトピー $\phi_t$ を得る。$\phi_1=\mathrm{id}$ であり、
-$t=0$ での写像の存在は仮定しない。
+という充満忠実な関手を得る。実際、補助変数つきの尖点上の圏から
+時刻を固定する制限が充満忠実で、下側のコピーへの超局所化との合成が同値である。
+下側のコピーを平行移動で元に戻して、この同値の逆を制限の前に合成する。像は $|h|>w+a$ で零である。
+補助変数の負側で零であり、この高さの範囲では制限時刻まで特異台の射影を
+通らないからである。同じ理由で、底で欠く点の上でも零である。
 
-$\alpha$ の Reeb 流を $R_s$ とする。$D$ のコンパクト性により
-ある $\epsilon>0$ があり、$D$ の全点上で $|s|\le\epsilon$ の間
-$R_s(q,\eta,h)=(q,\eta,h+s)$ が成り立つ。
-$t>0$ の各 $\Lambda_t$ は $T^*S^3$ に単射に射影する。
-実際、$(q,t\eta)$ から $(q,\eta)$ が定まり、グラフの一価性から高さも定まる。
-$t=0$ でも高さは零に限る。$\epsilon$ は上の高さチャート内で流れるように取ったので
+$a$ から $H$ まで $T_{-a}\Lambda',T_a\Lambda'$ を逆向きに離す。
+各時刻で二つは交わらず、時間を含めた二つの軌跡は互いに素なコンパクト集合である。
+それぞれの近くで速度 $-\partial_h,\partial_h$ を与える接触 Hamiltonian を
+コンパクト台で取れる。層量子化 \cite[系3.16]{KuoWrapped} による同値を合成すると、
+像の任意の層 $A$ は
+\begin{equation}\label{eq:double-support}
+ SS^\infty(A)\subset T_{-H}\Lambda'\cup T_H\Lambda',\qquad
+ \operatorname{supp}(A)\subset Q\times[-H-w,H+w]
+\end{equation}
+を満たす。後者は量子化の族がこの帯の外で局所定数であることから従う。
+中央 $-H+w<h<H-w$ では $A$ は局所系 $L_A$ の引き戻しである。
+底に欠けた点があれば、その点の上で同じく族が局所定数で零だから、
+連結性により $L_A=0$ となる。
+
+\smallskip\noindent\textbf{余茎による射の比較。}
+\eqref{eq:double-support}を満たす任意の $A,B$ に対し、
+中央への制限が射の複体の同型を誘導することを示す。
+$w<c<c'<H-w$ を選び、$W=Q\times(c,c')$ とする。
+$[0,H]$ を含む少し大きい開区間 $I\subset(-2H,2H)$ を、
+$(q,h)\in W,\ s\in I$ なら $h-s$ も中央に入るように取る。
+$p,r$ を $M\times I$ から $M,I$ への射影、$g(q,h,s)=(q,h-s)$ として、
 \[
- \bigcup_{0\le t\le1}
- \{s\in[-\epsilon,\epsilon]\mid R_s(\Lambda_t)\cap\Lambda_t\ne\varnothing\}
- =\{0\}.
+ \mathcal R=Rr_*R\mathcal Hom(p^*A,g^*B)
+        \longrightarrow \mathcal R_W
 \]
-これは \cite[定義2.9--2.10、注意2.23、8.6]{NSQuant} の gapped 条件である。
-一つの固定した接触形式で両符号の時間を扱い、同じ $t$ の二点を比較している。
-\cite[例2.14]{NSQuant} が示す通り、特異 Legendrian という仮定だけから
-短い弦の非存在を結論することはできない。
+を $W\times I$ への制限で定める。右辺は値
+$R\operatorname{Hom}_{\mathrm{Loc}(Q)}(L_A,L_B)$ の定数層である。
+実際、$I$ の任意の開小区間上の切断は二つの局所系の射であり、
+二つの区間因子を縮めて計算できる。
 
-\smallskip\noindent\textbf{全ての時刻での共役と極限。}
-上で一度選んだ $F$ により
+$i_s:\{s\}\to I$ と $\tilde i_s:M\to M\times I$ を切片とする。随伴により
+\begin{equation}\label{eq:costalk-hom}
+ \begin{aligned}
+ i_s^!\mathcal R
+ &\simeq R\operatorname{Hom}_{M\times I}
+            (r^*\C_{\{s\}}\otimes p^*A,g^*B)\\
+ &\simeq R\operatorname{Hom}_{M\times I}(\tilde i_{s!}A,g^*B)
+ \simeq R\operatorname{Hom}_M(A,T_{s*}B)[-1].
+ \end{aligned}
+\end{equation}
+最後は $(g,r)$ が $s$ を保つ微分同相で、向き付けた区間の点の余茎に
+$[-1]$ が付くためである。$W$ 上も同様で、誘導される射は制限である。
+$s=0$ で通常の逆像と内部射を交換すると、共通の特異方向があるため
+正当化できない。余茎にはこの問題がない。
+
+特異台の評価には \cite[命題2.37 (3),(4),(7)]{KuoWrapped} を使う。
+$p^*A$ の余方向の $ds$ 成分は零、$g^*B$ の非零余方向は
+$(\xi,\tau,-\tau)$、$\tau>0$ なので、共通の非零余方向はない。
+従って内部射の特異台は後者から前者を引いた集合に含まれる。
+$r$ は台上固有で、順像に非零余方向が残るには $M$ 成分が相殺しなければならない。
+このとき両者とも非零で、$-\xi/\tau$ が同じである。
+$\Lambda'\to T^*Q$ の単射性から二つの高さの差は $0,\pm2H$ のいずれかとなり、
 \[
- \Lambda'_t=F\Lambda_t,\qquad \phi'_t=F\phi_t F^{-1},\qquad
- \alpha'=(F^{-1})^*\alpha
+ SS(\mathcal R)\setminus 0_I\ \subset\
+          \{(0,-\tau\,ds)\mid \tau>0\}.
 \]
-とする。$t>0$ で $\Lambda'_t=\phi'_t\Lambda'_1$ であり、
-極限は $F\Lambda_0=\Lambda_0$ である。$\alpha'$ の Reeb 流は
-$F R_s F^{-1}$ だから弦の時間の集合は各 $t$ で変わらず、同じ $\epsilon$ が使える。
-有限射影の条件が必要なのは $\Lambda'_1$ と $\Lambda'_0$ のみである。
-前者は上の構成、後者は正の単位余法線のグラフであることから従う。
 
-最後に $\Lambda'_0$ は \cite[定義2.2]{NSQuant} の spdff 条件を満たす。
-積計量の測地流を $\mathcal P_s$ とすると、$\mathcal P_{-s}(\Lambda'_0)$ は高さ $-s$ の
-正の単位余法線の全体である。よって $(q,h_0)\in M$ に対し
-$\mathcal P_s(S^*_{(q,h_0)}M)$ が $\Lambda'_0$ に会うには $s\equiv-h_0\bmod P$ が必要である。
-$h_0\ne0$ なら零までの円周距離より短い時間、$h_0=0$ なら $0<|s|<P$ で交わらない。
-この条件では各ファイバーごとに時間幅を選べる。
-
-以上で \cite[定理8.3、注意8.4]{NSQuant} の三仮定がそろった。
-始点はコンパクトなので境界の襟に関する条件はない。
-\cite[補題6.6]{NSQuant} を $S^*M_\infty$ 上の $T_{ua}$ と $S^*M$ 上の $F_u$ に用いて始点の圏を同一視し、
-特殊化を合成すると
+\smallskip\noindent\textbf{正側での計算。}
+$s=H$ とする。$A$ が変化し得る帯の中心は $-H,H$、
+$T_{H*}B$ では $0,2H$ であり、いずれも半幅は $w$ である。
+非零特異台は互いに交わらないので
+$\mathcal D=R\mathcal Hom(A,T_{H*}B)$ にも差の評価が使える。
+$h<c'$ では最下の帯で $T_{H*}B$ が零だから、非零特異台の $dh$ 成分は正である。
+$h>c$ では最上の帯で $A$ が零だから、その成分は負である。
+従って非特性変形 \cite[命題2.1]{NSQuant} により
 \[
- \mu\mathrm{sh}(K)\simeq
- \mu\mathrm{sh}_{\Lambda'_1}(\Lambda'_1)\lhook\joinrel\longrightarrow
- \mu\mathrm{sh}_{\Lambda_0}(\Lambda_0)\simeq\mathrm{Loc}(S^3)
+ R\Gamma(M,\mathcal D)\ \xrightarrow{\sim}\
+ R\Gamma(\{h>c\},\mathcal D)\ \xrightarrow{\sim}\ R\Gamma(W,\mathcal D).
 \]
-を得る。最後の同値では \cite[系6.4]{NSQuant} による局所系のねじれを、
-高さ零のチャート内で閉半空間 $h\ge0$ 上の定数層の零延長により自明化した。
-この層は正の余法線の全点で微小茎が $\C$ である。
+一つ目は $-h$、二つ目は $\{h>c\}$ 上の狭義増加な固有函数
+$h-1/(h-c)$ の開劣位集合を使う。$\mathcal D$ は高さの上下で零なので、
+どちらも十分大きい劣位集合から始められる。
+
+以上と\eqref{eq:costalk-hom}から、比較射の錐 $\mathcal C$ は $H$ で余茎が零である。
+正側で局所定数なので $s>0$ で零となる。従って
+\[
+ i_0^!\mathcal C\simeq i_0^*(R\Gamma_{\{s\ge0\}}\mathcal C)=0 .
+\]
+同型は正側での消滅、最後の等号は $(0,+ds)\notin SS(\mathcal C)$ による。
+再び\eqref{eq:costalk-hom}を使えば $s=0$ での制限が同型となり、
+$A\mapsto L_A$ の充満忠実性が従う。
 \end{proof}
 
 \begin{lemma}\label{lem:cotangent-orthogonality}
-命題\ref{prop:cone-specialization}の仮定のもとで、$\mu\mathrm{sh}(K)$ には
+命題\ref{prop:cone-specialization}で $Q$ がさらに単連結なら、
+$\mu\mathrm{sh}_{\Lambda'}(\Lambda')$ には
 自己射の全コホモロジーが有限次元である非零対象の直交対は存在しない。
+直交とは両向きの全次数の射の消滅をいう。
 \end{lemma}
 \begin{proof}
+Poincaré 双対性より $Q$ はホモロジー三球面である。
+Hurewicz の定理で基本類を表す $S^3\to Q$ を取れば、単連結な空間の間の
+ホモロジー同値なのでホモトピー同値である。従って
 命題\ref{prop:cone-specialization}により $\mathrm{Loc}(S^3)$ で示せば十分である。
 ここでは非有界な複体の局所系も許す。基点でのモノドロミーによりその圏は
 $C_*(\Omega S^3;\C)$ 上の加群の圏である。実際、道の無限亜群は基点一つとその
@@ -158,25 +192,46 @@ $\C$ が自分自身と直交してしまう。
 \input{sections/cone-sheaves}
 \input{sections/cone-transport}
 
-\section{直交する二対象の降下と周囲の非同型}
+\section{円錐近傍の埋め込み障害}
 \begin{theorem}\label{prop:link-test}
-任意の $p\in\C[v]$、$\deg p=L\ge3$ に対して $B_p$ は $G$ と双正則同型でない。
-特に $B_p$ と $G$ は代数多様体として同型でない。
+$\deg p=L\ge3$ とする。命題\ref{prop:quadric-link}の
+$(D_p,d\lambda_\Psi)$ における $K$ のいかなる近傍も、
+境界のない任意の滑らかな三次元多様体の標準余接束にシンプレクティックに埋め込めない。
+従って $B_p$ は $G$ と双正則同型でなく、特に代数多様体として同型でない。
 \end{theorem}
 \begin{proof}
-双正則同型があるとし、系\ref{cor:carry-link}の完全埋め込みを取る。
+\smallskip\noindent\textbf{閉じた底への帰着。}
+そのような埋め込みがあると仮定する。定義域は単連結に縮められる。
+実際、頂点の円錐座標の中で小球を取り、残りの滑らかな部分の
+管状近傍を球内の環状領域ではリンクの管状近傍と動径区間との積に取る。
+球の外で管の太さを十分小さくすれば、重なりはそれぞれ一つのリンクと
+ホモトピー同値である。滑らかな部分の基本群はファイバー円と底の小周回で
+生成され、全ていずれかの球で消える。従って van Kampen の定理が適用できる。
+この近傍上で原始形式の差は完全であり、埋め込みは底の普遍被覆の余接束に持ち上がる。
+
+普遍被覆が閉じていればこれを $Q$ とする。非コンパクトなら、持ち上げた
+$K$ の射影を内部に含む連結な滑らかなコンパクト領域を取り、その二重を $Q$ とする。
+近傍を再び縮め、領域の内部の余接束を $T^*Q$ に含める。
+この場合は $Q$ の一部を射影が欠く。いずれの場合も $Q$ は向き付け可能で、
+余接ファイバーを半分にすれば第\ref{subsec:cone-transport}節の状況にある。
+前者では補題\ref{lem:cotangent-orthogonality}、後者では命題\ref{prop:cone-specialization}により、
+$\mu\mathrm{sh}_{\widehat K}(\widehat K)$ に自己射が全体で有限次元な
+非零の直交対は存在しない。
+
+\smallskip\noindent\textbf{指標の選択。}
 定理\ref{th:cone-comparison}の自明化を用いて、全ての頂点で同じ $z$ を選ぶ。
-円周の指標は $d x$ で共通、正の小周回の指標は $c_i y$ である。
+円周の指標は $x$ で共通、正の小周回の指標は最初の $L-1$ 点で $y$、最後で $cy$ である。
 $K^*=(S^2\setminus\{q_1,\ldots,q_L\})\times S^1$ の一次ホモロジーは
 ファイバーの類と正の小周回の類で生成され、唯一の関係は小周回の和が零となることである。
 従ってこれらが一つの階数一の局所系の指標になる必要十分条件は
 \[
-                        y^L=(c_1\cdots c_L)^{-1}
+                        y^L=c^{-1}
 \]
 である。右辺は零でない。$L$ 個の相異なる根のうち、$y=z_0$ だけが禁止され得る。
 $L\ge3$ なので少なくとも二解あり、
 $x=(y-z_0)/((1-z_0)y)$ より異なる解に対して $x$ も異なる。
 
+\smallskip\noindent\textbf{降下と直交性。}
 各解について $K^*$ の階数一の局所系と各円錐近傍 $U_i$ の対象を貼る。
 $U_i$ は互いに素に取り、$U_i\cap K^*$ はリンクと開区間の積になる。
 階数一の局所系のシフトは連結なこの重なりで次数と二指標により決定されるので、
@@ -198,5 +253,6 @@ $\mathcal H(W)=\operatorname{RHom}(E|_W,E'|_W)$ と置くと降下の三角は
 となる。ゆえに大域的な射も零である。$E,E'$ を入れ替えても同様である。
 自己射の場合には、同じ三角の中央と右の項の全コホモロジーが有限次元である。
 実際、$K^*$ と各リンクは有限 CW 型であり、$U_i$ では命題\ref{prop:cone-characters}が使える。
-従って大域的な自己射にも同じ有限性が成り立ち、補題\ref{lem:cotangent-orthogonality}に反する。
+従って大域的な自己射にも同じ有限性が成り立ち、どちらの $Q$ でも矛盾である。
+最後の双正則非同型は系\ref{cor:carry-link}から従う。
 \end{proof}

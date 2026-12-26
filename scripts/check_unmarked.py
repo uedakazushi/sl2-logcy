@@ -146,6 +146,30 @@ def check_primitive():
     assert s.expand(coeff) == 0
 
 
+def check_quadric_derivations():
+    """Corollary 5.6. Both triangular derivations preserve the denominator."""
+    X, Y, Z = s.symbols("X Y Z")
+    quadric = Z*(Z+1) - X*Y
+    for a0, b0 in ((X, Y), (Y, X)):
+        def derive(g):
+            return a0*g.diff(Z) + (2*Z+1)*g.diff(b0)
+        assert derive(quadric) == 0 and derive(derive(derive(b0))) == 0
+
+
+def check_positive_front():
+    """Research notes. Compare velocities and front tangents at two unit covectors."""
+    p, q = s.symbols("p q", real=True)
+    radius = s.sqrt(p**2 + q**2)
+    H = radius/2 + p**2/radius
+    gradient = s.Matrix([H.diff(p), H.diff(q)])
+    tangent = s.Matrix([-q, p])
+    velocity = s.hessian(H, (p, q))*tangent
+    for sign in (-1, 1):
+        point = {p: 1/s.sqrt(2), q: sign/s.sqrt(2)}
+        assert gradient.subs(point) == s.Matrix([s.sqrt(2), 0])
+        assert velocity.subs(point) == tangent.subs(point)
+
+
 if __name__ == "__main__":
     for degree in range(3, 11):
         check_charts(degree)
@@ -154,5 +178,8 @@ if __name__ == "__main__":
     check_primitive()
     check_front()
     check_cross_ratios()
+    check_quadric_derivations()
+    check_positive_front()
     print("OK: charts L=3..10, cubic change and involution, Darboux pullback, translation, "
-          "positive real intersections R=20 (3, 3, 4), radial primitive, front, two characters, Hom matrix")
+          "positive real intersections R=20 (3, 3, 4), radial primitive, front, two characters, "
+          "Hom matrix, quadric derivations, positive front crossing")
